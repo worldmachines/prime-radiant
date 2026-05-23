@@ -1,331 +1,292 @@
-# World Machines Eras — Anchor Findings
-
-**Branch**: `agent/world-machines-eras`
-**Role**: Wave 0 anchor — defines what the simulator models; all downstream agents read this first.
-**Canon confidence**: HIGH for MM and DM; SPECULATIVE (flagged) for LM.
+# World Machines Eras — Findings
+*Anchor brief output. Wave 0. All downstream research agents read this first.*
+*Canon confidence: HIGH for MM and DM; SPECULATIVE (flagged) for LM.*
 
 ---
 
-## Authoritative Timelines
+## Authoritative timelines
 
-### Modernity Machine (MM)
+### Machine phase table
 
-| Phase | Date range | Confidence | Notes |
-|---|---|---|---|
-| Construction (Dawn) | 1200 ± 50 → 1600 ± 25 CE | HIGH | Rao's "few centuries earlier than mainstream" thesis; psychological modernity visible globally by late 13th c. |
-| Turn-on | 1600 ± 25 CE | HIGH | Six simultaneous indicators (see §State Variables) converge |
-| Operation (Day) | 1600 ± 25 → 2000 ± 25 CE | HIGH | ~400-year plateau; Fiat Progress as operating narrative |
-| Dusk onset | 2000 ± 25 CE | HIGH | Zombie/ghost dynamics observable; Fiat Progress loses credibility |
-| Dusk (zombie) | 2000–2100 ± 50 CE | MEDIUM | "Energetic zombie" phase may persist longer than MM's predecessors |
+| Machine | Construction (Dawn) | Operation (Day) | Decline (Dusk) | Status 2026 |
+|---------|-------------------|-----------------|----------------|-------------|
+| Modernity Machine (MM) | 1200 ± 50 → 1600 ± 25 CE | 1600 ± 25 → 2000 ± 25 CE | 2000 ± 25 → ~2100–2150 (est.) | Dusk — energetic zombie |
+| Divergence Machine (DM) | 1650 ± 50 → 2000 ± 25 CE | 2000 ± 25 → ~2400 ± 50 CE | 2400 ± 75 → ~2550 (est.) | Day — turned on ~2015–2025 |
+| Liveness Machine (LM) | ~2000 ± 75 → ~2300 ± 100 CE (proj.) | ~2300 ± 100 → ~2700 ± 150 CE (proj.) | Highly speculative | Dawn — cusp tech = generative AI |
 
-**Key construction anchors** (Rao, "The Modernity Machine I," Contraptions newsletter, Jan 2025):
-- 1215: Magna Carta — Monarch↔Oligarchy pivot (first of six class-relation restructurings)
-- 1307: Philip IV vs. Templars — Monarch↔Technocracy pivot; codified knowledge as portable power
-- 1346: Battle of Crécy — Technocracy↔Workers pivot; longbow infantry defeats knight cavalry
-- 1347: Black Death — Oligarchy↔Workers pivot; scarce labor gains bargaining power
-- 1450s: Gutenberg press — epistemic reproduction at scale; accelerates religious corruption before enabling reform
-- ~1490s–1520s: First full world mapping; Americas as legibility workroom
-- 1605: Don Quixote (global marker: medieval symbolic system fully dead) (Rao, "The Modernity Machine III," Contraptions newsletter, Dec 2025)
+**Confidence notes:**
 
-**Turn-on bundle (~1600)**: matured print revolution; scientific sensibility; legalistic religious pluralism; final eclipse of steppe nomad military power; full world mapping; Africa integration via slave trade; Americas as workroom (Rao, "The Modernity Machine I," Contraptions, Jan 2025).
+- **MM start (1200 ± 50)**: Rao places MM construction "a few centuries earlier than the mainstream theory has it." Load-bearing anchors: Magna Carta 1215 (Monarch↔Oligarchy pivot), Philip IV vs. Templars 1307 (Technocracy portability), Battle of Crécy 1346 (Technocracy↔Workers), Black Death 1347 (Oligarchy↔Workers labor shift). (Rao, "The Modernity Machine I," Contraptions, Jan 2025, §"The Six Relationships"; six-relationships-of-modernity.md, matiswiki)
 
-**Turn-off bundle (~1600)**: pre-gunpowder military; scribal cultures; Eastern Mediterranean-focused European mindset; chronologically nonsensical history; mythology as structural load-bearing; Silk Road effective obsolescence; chivalric cultural modes (Rao, "The Modernity Machine I," ibid.).
+- **MM Day turn-on (1600 ± 25)**: Six simultaneous phase markers clear — matured print revolution, scientific sensibility, legalistic religious pluralism, final eclipse of steppe nomad military power, first full world mapping, Americas as modernity workroom. Simultaneously six markers turn off: scribal cultures, Eastern Mediterranean focus, chronologically nonsensical history, mythology as structural load-bearer, Silk Road, chivalric modes. Don Quixote (1605) as global narrative-exhaustion marker. (Rao, MM I, §"Moving Parts Turned On/Off")
 
-### Divergence Machine (DM)
+- **DM first commits (~1650)**: Spinoza (1632–1677) is "first and most feature-bearing" commit to DM logic; Wedgwood and Voltaire follow in 18th century "quietly in the background of the noisy modernity machine." (Velitchkov, "Three Engineers of Modernity," Link & Think, Feb 2026; divergence-machine.md, matiswiki)
 
-| Phase | Date range | Confidence | Notes |
-|---|---|---|---|
-| First commits (pre-Dawn) | ~1550–1650 ± 50 CE | MEDIUM | Spinoza (1632–1677) as first-commit marker; Amsterdam pluralism required |
-| Construction (Dawn) | 1650 ± 50 → 2000 ± 25 CE | HIGH | "quietly in the background of the noisy modernity machine" |
-| Turn-on | 2000–2025 ± 10 CE | HIGH | Covid + AI as threshold events; Fiat Progress "no longer possible with a straight face" |
-| Operation (Day) | 2000–present → ~2400 CE (est.) | MEDIUM | Early Day; ~25 years into operation as of 2026 |
-| Dusk onset | ~2400 CE (est.) | LOW | Speculative; depends on LM construction pace |
+- **DM heretic-shelter milestone (1740–1790 ± 20)**: Hume and Smith take religion entirely out of their professional work and face minimal institutional cost — "real heretics, not Thielean ersatz heretics." DM Dawn already strong enough to protect actors from MM consequences. (Rao, "The Divergence Machine II," Contraptions, Feb 2026, §"Hume and Smith"; dawn-day-dusk-machine-typology.md, matiswiki)
 
-**Key construction anchors** (Rao, "The Divergence Machine II," Contraptions, Feb 2026; Velitchkov, "Three Engineers of Modernity," Link & Think, Feb 2026):
-- 1632–1677: Spinoza — first divergentist move; ontological doubt as stable state; Amsterdam religious pluralism as enabling context
-- 1694–1778: Voltaire — *Candide* attacks Leibnizean optimism; epistemic plurality as weapon; DM commit alongside MM engineering
-- 1711–1776: Hume — phenomenology over theory; took religion entirely out of work without institutional cost (DM strong enough to protect)
-- 1723–1790: Adam Smith — invisible hand inaugurates discipline about messy reality; weak emergent laws, not divine design
-- 1730–1795: Wedgwood — relentless experimentation as end in itself; Lunar Society pluralism; DM commit alongside MM industrial engineering
-- 2015–2025: Turn-on threshold — Covid + AI make Fiat Progress operationally impossible; Argument of Progress goes mainstream
+- **DM Day turn-on (2015–2025 ± 10)**: "It is no longer possible to operate by a Fiat Progress narrative with a straight face, even with billions of dollars and massive political operation behind it." Covid (2020) + generative AI (2022–2025) as joint triggers. (Rao, DM I, Jan 2026, §"The Turned On Threshold")
 
-### Liveness Machine (LM)
+- **LM construction start (~2000 ± 75)**: Generative AI as cusp technology; "poised between a divergent non-living process and a self-organized critical living process. Shoggoth-like." **Flagged highly speculative — Rao explicitly: "Resist the temptation to jump the gun on it."** Contraptions Book Club will study LM in 2026–27 cycle. (Rao, *Engineering Liveness*, Contraptions, Jan 2026; liveness-machine.md, matiswiki)
 
-| Phase | Date range | Confidence | Notes |
-|---|---|---|---|
-| Dawn (cusp seeding) | ~2000 ± 20 CE → ~2300 CE (est.) | SPECULATIVE | Rao: "resist the temptation to jump the gun" |
-| Cusp technology | 2022–present | MEDIUM-LOW | Generative AI; "poised between divergent non-living and self-organized critical living process. Shoggoth-like" |
-| Turn-on | ~2300 CE (est.) | LOW | Speculative; full character not legible from within |
-| Operation (Day) | ~2300–~2700 CE (est.) | LOW | ~400-year Day by lifecycle analogy |
+- **Machine lifespan acceleration**: Paleolithic ~100,000 yr → Neolithic ~15,000 yr → Bronze Age ~4,000 yr → Medieval ~700 yr → MM ~800 yr → LM possibly ~300 yr. The simulator must support non-stationary cycle times. (world-machines.md, matiswiki, 2026-05-05)
 
-**Note on confidence**: All LM dates are extrapolations from the lifecycle analogy (~400-yr construction, ~400-yr Day, rapid Dusk). Rao explicitly warns against premature theorization; the Contraptions Book Club will study LM in the 2026–27 cycle. Downstream agents should mark all LM state-variable trajectories as **speculative extrapolation** unless Rao canon is cited. (Rao, worldmachines.org/theory, 2025–2026; liveness-machine.md, matiswiki/essays/concepts/).
+### Historical calibration anchors
 
-**Acceleration note**: World-machine lifespans shorten across history: Paleolithic ~100,000 yr → Neolithic ~15,000 yr → Bronze Age ~4,000 yr → Medieval ~600–800 yr → Modernity ~800 yr → LM possibly ~300 yr. The simulator must accommodate non-stationary cycle time. (world-machines.md, matiswiki/essays/concepts/).
+| Date | Event | Machine signal | Confidence |
+|------|-------|----------------|------------|
+| 1215 | Magna Carta | MM: Monarch↔Oligarchy restructuring begins | High |
+| 1307 | Philip IV vs. Templars | MM: Technocracy portability established | High |
+| 1346 | Battle of Crécy | MM: Technocracy↔Workers restructuring (longbow) | High |
+| 1347 | Black Death | MM: Oligarchy↔Workers power shift (labor scarcity) | High |
+| ~1450 | Gutenberg press | MM: Print revolution begins (matures by 1600) | High |
+| 1605 | Don Quixote | MM→DM: Narrative exhaustion leading indicator | Medium-High |
+| ~1650 | Spinoza active | DM: First commits to DM logic | Medium |
+| 1740–1790 | Hume and Smith | DM: Heretic-shelter milestone — DM shelters within MM | Medium-High |
+| 2020–2025 | Covid + generative AI | DM Day turn-on; Fiat Progress fails at institutional scale | High |
 
 ---
 
-## State Variables per Machine
+## State variables per machine
 
-State variables are defined as typed, named fields that a downstream agent can grep. Every variable includes: field name, type, unit, expected range or signature per machine, and a citation.
-
-### Modernity Machine (MM) State Variables
-
-**1. `legibility_coverage`**
-- Type: `float`, fraction of population/territory under standardized state measurement
-- Unit: 0.0–1.0 (proportion)
-- MM signature: ~0.05 at 1200 CE → ~0.95 by 1900 CE; monotonic rise
-- *"To control space, time, people, resources, goods and money, they had to be made readable."* (Velitchkov, "Three Engineers of Modernity," Link & Think, Feb 2026, §"The Modernity Machine's Structure")
-
-**2. `class_agency_ratio`**
-- Type: `float`, ratio of (workers + technocracy) agency to (monarch + oligarchy) agency
-- Unit: dimensionless ratio, ~0.0–5.0
-- MM signature: ~0.1 at 1200 CE → ~2.0 by 2000 CE; secular rise across all six relationships
-- *"The previously weaker party gained significant and persistent new agency."* (Rao, "The Modernity Machine I," Contraptions, Jan 2025, §"The Six Relationships")
-
-**3. `print_titles_per_capita`**
-- Type: `float`, titles/1000 ppl/year
-- Unit: titles per 1000 persons per year
-- MM signature: ~0.0 at 1200 CE → ~0.01 at 1450 CE → ~0.2 at 1600 CE → ~5.0 at 1800 CE → ~50 at 1900 CE; exponential rise
-- Epistemic reproduction at scale is load-bearing for MM legibility. (Rao, "The Modernity Machine III," Contraptions, Dec 2025, §"What the Machine Optimized — Printing")
-
-**4. `fiat_progress_credibility`**
-- Type: `float`, 0.0–1.0 normalized; aggregate societal belief in state-underwritten teleological progress
-- Unit: index (normalized)
-- MM signature: ~0.1 at 1200 CE → rising to ~0.85 peak at 1800–1950 CE → declining to ~0.2 by 2000 CE → ~0.0 collapse by 2025 CE
-- *"Fiat Progress: uncontroversial, state-underwritten, governed by established moral rubrics."* (Rao, "The Divergence Machine II," Contraptions, Feb 2026, §"Fiat Progress vs. Argument of Progress")
-
-**5. `standard_vocabulary_ratio`**
-- Type: `float`, fraction of formal/institutional documents using standardized vs. non-standard terminology
-- Unit: 0.0–1.0 (proportion)
-- MM signature: rises 1450–1900 CE, peaks ~0.9 near 2000 CE, then declines as DM gains Day status
-- Observable signal for MM→DM transition: ratio peaks then declines; marks legibility-yield divergence from legibility-cost. (Rao, worldmachines.org/theory, 2025–2026; synthesis implied by "compression algorithm" framing in "The Modernity Machine III")
-
-**6. `legibility_overhead`**
-- Type: `float`, fraction of GDP/social energy devoted to measurement, standardization, and bureaucracy
-- Unit: fraction of GDP, 0.0–0.4
-- MM signature: ~0.01 at 1200 CE → ~0.05 at 1600 CE → ~0.20–0.25 at 1900–2000 CE; rises with machine maturity
-- When legibility_overhead > returns to legibility (measured by coordination-problem resolution rate), MM is in saturation. (Rao, "The Modernity Machine III," Contraptions, Dec 2025, §"Why Repair is Impossible")
-
-**7. `excess_complexity_index`**
-- Type: `int`, count of distinct social actor types that cannot be narrated within a single coordinating framework
-- Unit: actor-types (ordinal)
-- MM signature: ~4 at 1200 CE (monarch/oligarch/techno/worker) → ~50 by 1900 CE → ~1000s by 2000 CE; saturation precedes MM→DM transition
-- *"The machine creates more actors than it can integrate, more information than it can interpret, and more scale than it can narrate."* (Rao, "The Modernity Machine III," Contraptions, Dec 2025, §"The Hidden Outputs")
+**Conventions**: Names are snake_case, grep-friendly. Types use Python-style annotations. Ranges are expected trajectories, not hard constraints. Every variable carries an inline source. MM = Modernity Machine, DM = Divergence Machine, LM = Liveness Machine.
 
 ---
 
-### Divergence Machine (DM) State Variables
+### Modernity Machine (MM) state variables
 
-**1. `pluralism_index`**
-- Type: `float`, Shannon entropy of distinct identity/value formations visible in public discourse
-- Unit: bits (Shannon entropy)
-- DM signature: ~0.5 bits at 1600 CE → ~1.5 at 1900 CE → explosive rise post-2000; asymptotes unknown
-- DM "spawns variety and proliferation" as its core optimization. (Rao, "The Divergence Machine I," Contraptions, Jan 2026, §"Core Optimization")
+**`legibility_coverage`**
+Type: `float`, range [0.0, 1.0], fraction of population/territory under standardized state measurement
+Signature: ~0.05 at 1200 CE → ~0.95 by 1900 CE; monotonic rise during MM Day.
+"To control space, time, people, resources, goods and money, they had to be made readable." (Velitchkov, "Three Engineers of Modernity," Link & Think, Feb 2026, §"The Modernity Machine's Structure"; legibility-as-machine-core.md, matiswiki)
 
-**2. `argument_of_progress_penetration`**
-- Type: `float`, fraction of public discourse using non-stationary, pluralist progress framing vs. Fiat Progress narrative
-- Unit: 0.0–1.0 (proportion)
-- DM signature: ~0.02 at 1650 CE → ~0.10 at 1800 CE → ~0.35 at 2000 CE → ~0.65 at 2025 CE; covid+AI as step-change
-- *"It is no longer possible to operate by a Fiat Progress narrative with a straight face."* (Rao, "The Divergence Machine II," Contraptions, Feb 2026, §"The Turned On Threshold")
+**`cadastral_coverage`**
+Type: `float`, fraction of land area under administrative land registry
+Signature: MM expected 0.05 → 0.95 over 1200 → 1900. DM = 0.90+ but increasingly contested. LM = declining relevance as control mechanism (est. < 0.70 by 2200). The cadastre "replaced complex ownership systems that had naturally evolved to deal with uncertainty with a simple one that made land ownership legible to the new bureaucracy." (legibility-as-machine-core.md, matiswiki; Scott, *Seeing Like a State*, Yale UP, 1998)
 
-**3. `post_national_formations_count`**
-- Type: `int`, count of active identity/political formations not reducible to nation-state frame
-- Unit: count
-- DM signature: ~5 at 1650 CE → ~30 at 1900 CE → ~200 at 2000 CE → >1000 at 2026 CE; accelerating
-- DM characteristic: "treats bugs as features," plurality and contradiction are expected texture. (divergence-machine.md, matiswiki/essays/concepts/, tagged from Rao "Divergence Machine I")
+**`print_titles_per_capita`**
+Type: `float`, titles/1000 ppl/year
+Signature: ~0.0001 at 1200 CE → ~0.01 at 1450 CE → ~0.2 at 1600 CE → ~5.0 at 1800 CE → ~50 at 1900 CE; exponential rise. One of the earliest uses of the press was mass production of standardized fill-in-the-blank indulgences — the press accelerated religious corruption before enabling reform. (Rao, MM I, §"Moving Parts Turned On"; six-relationships-of-modernity.md, §"Oligarchy↔Technocracy", matiswiki)
 
-**4. `zombie_persistence_index`**
-- Type: `float`, fraction of institutional energy in economy/governance maintaining Modernity Machine forms
-- Unit: 0.0–1.0 (proportion)
-- DM signature: ~0.99 at 2000 CE (Dusk MM still dominant) → declining; Late Modernity = "energetic zombie — massive energy, little evolutionary intelligence"
-- *"Almost everything in current news headlines is late modern. Trumpism is late modern."* (Rao, "The Divergence Machine I," Contraptions, Jan 2026, §"Taxonomy of Post-Modernity Currents")
+**`fiat_progress_credibility`**
+Type: `float`, range [0.0, 1.0]; fraction of elite discourse operating with shared teleological narrative backed by state/religious authority
+Signature: ~0.10 at 1200 CE → peak ~0.85 at 1800–1950 CE → declining to ~0.20 by 2000 CE → ~0.05 by 2025 CE. Observable proxy: ratio of optimism/pessimism framing in elite publications to non-binary progress framings — "it is gameable as an optimism vs. pessimism debate" is the tell for Fiat Progress. (Rao, "The Divergence Machine II," Contraptions, Feb 2026, §"Fiat Progress vs. Argument of Progress"; fiat-progress.md, matiswiki)
 
-**5. `ontological_dread_prevalence`**
-- Type: `float`, fraction of cultural production engaging non-commitment to fixed ideological/moral frameworks as starting position
-- Unit: 0.0–1.0 (proportion)
-- DM signature: ~0.01 at 1650 CE (Spinoza minority) → ~0.05 at 1900 CE → ~0.50 post-2020 CE; covid+AI as phase change
-- *"The fundamental divergentist move: accept the dread, avoid premature commitment, live in ontological doubt."* (Rao, "The Divergence Machine II," Contraptions, Feb 2026, §"Progress is Not a Game")
+**`class_agency_delta`**
+Type: `time_series<float[6]>`, six bilateral relations each scored [−1.0, +1.0] (−1.0 = complete subordination of weaker party, +1.0 = parity)
+Signature: All six relations expected to move from −0.8 → 0.0 over 1200 → 2000 CE. Secular trend: "previously suppressed classes gain persistent new agency." Relations: Monarch↔Oligarchy, Monarch↔Technocracy, Monarch↔Workers, Oligarchy↔Technocracy, Oligarchy↔Workers, Technocracy↔Workers. (Rao, MM I, §"The Six Relationships"; six-relationships-of-modernity.md, matiswiki)
 
-**6. `plasticity_demand`**
-- Type: `float`, required rate of identity-form change per individual per generation, normalized
-- Unit: identity-forms changed / individual lifetime (normalized 0.0–5.0)
-- DM signature: ~0.1 at 1600 CE → ~1.0 at 2000 CE → ~3.0 at 2026 CE; AI automation of cognitive labor is current driver
-- Distinguishes DM-required *plasticity* (Malabou — actively giving and taking form) from MM-required *flexibility* (adaptation within fixed form). (divergence-machine.md, matiswiki/essays/concepts/, §"Relation to the Modernity Machine"; Rao, "The Divergence Machine I," Jan 2026)
+**`mm_byproduct_load`**
+Type: `enum {low, moderate, high, critical}`; composite of excess agency + excess information + excess scale
+Signature: low (1200–1400) → moderate (1400–1600) → high (1600–1850) → critical (1850–2025). At `critical`, internal repair is structurally impossible: more law → rigidity without legitimacy; more reason → disciplinary fragmentation; more planning → amplified unintended consequences. "The machine creates more actors than it can integrate, more information than it can interpret, and more scale than it can narrate." (Rao, "The Modernity Machine III," Contraptions, Dec 2025, §"The Hidden Outputs"; legibility-vs-divergence synthesis, matiswiki)
 
-**7. `heretic_density`**
-- Type: `float`, fraction of high-status actors in a given period whose intellectual work is oriented toward the Dawn machine rather than the Day machine they nominally inhabit
-- Unit: proportion of knowledge-worker class
-- DM signature: ~0.001 at 1650 CE (Spinoza) → ~0.01 at 1780 CE (Hume/Smith era) → ~0.10 at 2000 CE → rising; indicator of Dawn-machine (LM) strength
-- Hume and Smith as canonical examples: heretics within MM, founding figures of DM; "the DM was already strong enough to protect them from MM consequences." (dawn-day-dusk-machine-typology.md, matiswiki raw-notes/aneesh/concepts/, §"Key Dynamic")
+**`narrative_coherence`**
+Type: `float`, range [0.0, 1.0]; degree to which shared story coordinates cross-class action without requiring genuine value consensus
+Signature: MM peak ~0.75 (1700–1850); Dusk 0.75 → 0.15 over 1850 → 2025. Don Quixote (1605) as narrative-exhaustion leading indicator; terminal decline ~1850 with proliferation of competing national literatures. (legibility-vs-divergence synthesis, matiswiki; Rao, MM I)
+
+**`excess_complexity_index`**
+Type: `int`, count of distinct social actor types that cannot be narrated within a single coordinating framework
+Signature: ~4 at 1200 CE (monarch/oligarch/techno/worker) → ~50 by 1900 CE → ~1000s by 2000 CE; saturation precedes MM→DM transition. Canterbury Tales and Decameron as "early catalogs of proliferating voices." (Rao, MM III, §"Excess Agency"; legibility-vs-divergence synthesis, matiswiki)
 
 ---
 
-### Liveness Machine (LM) State Variables
+### Divergence Machine (DM) state variables
 
-**All LM state variables are speculative extrapolations unless marked CANON. Rao position is flagged where it is canonical vs. extrapolated.**
+**`pluralism_index`**
+Type: `float`, Shannon entropy of distinct identity/value formations visible in public discourse, in bits
+Signature: ~0.5 bits at 1600 CE → ~1.5 at 1900 CE → explosive rise post-2000 CE; asymptote unknown. DM "spawns variety and proliferation" as its core optimization. (Rao, "The Divergence Machine I," Contraptions, Jan 2026, §"Core Optimization"; divergence-machine.md, matiswiki)
 
-**1. `capture_resistance_rate`**
-- Type: `float`, fraction of AI/technology systems exhibiting resistance to purely instrumental goal assignment
-- Unit: 0.0–1.0 (proportion)
-- LM signature: ~0.0 at 2020 CE → trajectory unknown; observable signal: GenAI systems generating outputs inconsistent with instrumental training signals
-- CANON: Capture resistance is the *zero-order property of liveness*. "A living entity resists being harnessed for extrinsic goals." (Rao, "Engineering Liveness," Contraptions, Jan 31, 2026; contraptions.venkateshrao.com/p/engineering-liveness, §"Foundational Property")
+**`argument_of_progress_adoption`**
+Type: `float`, range [0.0, 1.0]; fraction of discourse treating progress as non-stationary pluralist exploration rather than optimism/pessimism debate
+Signature: ~0.02 at 1650 CE → ~0.10 at 1800 CE → ~0.35 at 2000 CE → ~0.65 at 2025 CE; Covid+AI as step-change. "It is no longer possible to operate by a Fiat Progress narrative with a straight face." (Rao, DM II, §"The Turned On Threshold"; argument-of-progress.md, matiswiki)
 
-**2. `generative_ai_integration_fraction`**
-- Type: `float`, fraction of economic value creation involving generative AI as core infrastructure
-- Unit: 0.0–1.0 (proportion)
-- LM signature: ~0.02 at 2022 CE → ~0.08 at 2026 CE → trajectory fast and uncertain; GenAI is the "cusp technology" of LM Dawn
-- CANON: GenAI is "poised between a divergent non-living process and a self-organized critical living process. Shoggoth-like." (Rao, liveness-machine.md, matiswiki/essays/concepts/, §"Cusp Technology")
+**`push_fragmentation_count`**
+Type: `int`, count of independent innovation centers (cities, labs, movements) operating without a shared coordinating telos
+Signature: MM Day ~5–20; DM Dawn 20–200; DM Day 200–2000 (est.). DM history is "a much stronger function of grounding conditions — local context, initial state, particular contingencies — than convergent history." (pull-vs-push-machines.md, matiswiki; Rao, DM I, 2026)
 
-**3. `new_nature_density`**
-- Type: `float`, count of technologically mediated regulatory systems per civilizational sector operating at near-natural-law durability
-- Unit: systems per major sector (ordinal index)
-- LM signature: ~1 at 2000 CE → rising rapidly; observable signal: buried fiber, protocol standards, ebike regulations as "mussel-covered pier piling" — illegible, competitive, dense
-- CANON: New Nature = "regimes of reality governed by technologically mediated laws that are nearly as inviolable, immutable, and persistent as those of nature." (Rao, "Engineering Liveness," Jan 31, 2026, §"New Nature")
+**`ontological_doubt_prevalence`**
+Type: `float`, range [0.0, 1.0]; fraction of elite actors operating without premature commitment to existing moral/ideological scheme
+Signature: DM Dawn ~0.05 (Spinoza, Hume, Smith); DM Day 0.10 → 0.45 (est. 2000–2200). The "divergentist move": "accept the dread, avoid premature commitment, choose instead to live in ontological doubt while the nature of reality shakes itself out." (Rao, DM II, §"Progress is Not a Game"; argument-of-progress.md, matiswiki)
 
-**4. `self_organized_criticality_proximity`**
-- Type: `float`, 0.0–1.0 proximity to SOC threshold in key technology stacks; 1.0 = critical point reached
-- Unit: dimensionless (SOC proximity index)
-- LM signature: speculative; SOC events in AI training are candidate signals; power-law distributions in model capabilities as observable precursor
-- EXTRAPOLATION: Rao characterizes GenAI as "poised between divergent non-living process and self-organized critical living process." SOC is the threshold between the two. (Rao, liveness-machine.md, ibid.)
+**`zombie_persistence_index`**
+Type: `float`, range [0.0, 1.0]; fraction of institutional energy maintaining Modernity Machine forms in DM Day era
+Signature: ~0.99 at 2000 CE (Dusk MM still dominant) → declining. Late Modernity = "energetic zombie — massive energy, little evolutionary intelligence. Almost everything in current news headlines is late modern. Trumpism is late modern." (Rao, DM I, §"Taxonomy of Post-Modernity Currents"; divergence-machine.md, matiswiki)
 
-**5. `memory_time_coupling_score`**
-- Type: `float`, degree to which accumulated civilizational memory constrains future temporal trajectory; 0.0 = no coupling (pure novelty), 1.0 = full coupling (history determines future)
-- Unit: dimensionless (0.0–1.0)
-- LM signature: speculative; the LM's formal definition requires this to rise above threshold; MM operated near 0.3–0.5 (legibility = memory-capture), DM closer to 0.2 (divergence = reduced memory-constraint), LM speculated to rise toward 0.7–0.9
-- CANON: Liveness is formally "a process condition in which time tells memory how to grow, and memory tells time which way to point." (Rao, "Engineering Liveness," Jan 31, 2026, §"Liveness and Memory/Time"; liveness.md, matiswiki/essays/concepts/)
+**`plasticity_demand`**
+Type: `float`, required rate of identity-form change per individual per lifetime, normalized
+Signature: ~0.1 at 1600 CE → ~1.0 at 2000 CE → ~3.0 at 2026 CE; AI automation of cognitive labor is current driver. Distinguishes DM-required *plasticity* (Malabou: actively giving and taking form) from MM-required *flexibility* (adapting within fixed form). (Rao, DM I, §"Relation to the Modernity Machine"; divergence-machine.md, §"Plasticity vs. Flexibility", matiswiki)
 
-**6. `liveness_attractor_strength`**
-- Type: `float`, strength of pull toward capture-resistance behaviors across civilizational systems; 0.0 = no attractor, 1.0 = dominant
-- Unit: dimensionless index
-- LM signature: ~0.0 at 2026 CE (Dawn barely seeded); candidate observable: fraction of technology discourse using autonomy/capture-resistance framing as positive value
-- EXTRAPOLATION: LM's hypothesized core optimization is liveness = "capture-resistance, autonomy, aliveness as opposed to mere functionality." Motor is unknown; possibly emergence from feedback (contrasting with MM pull and DM push). (brief.md, research/00-world-machines-eras/, §"Liveness Machine"; liveness-machine.md, §"Open Questions")
+**`heretic_density`**
+Type: `float`, fraction of high-status actors whose intellectual work is oriented toward the Dawn Machine (LM) rather than the Day Machine (DM) they nominally inhabit
+Signature: ~0.001 at 1650 CE (Spinoza) → ~0.01 at 1780 CE (Hume/Smith era) → ~0.10 at 2000 CE → rising. Indicator of LM Dawn strength. (Rao, DM II, §"Hume/Smith"; dawn-day-dusk-machine-typology.md, matiswiki)
+
+**`regime`**
+Type: `enum {clear, complicated, complex, chaotic}`
+MM = `complicated` (risk regime; known outcomes, assignable probabilities); DM = `complex` (uncertainty regime; unknown possible outcomes, bounded); LM = `chaotic-leaning` (self-organized criticality; requires robustness across multiple futures rather than optimization). This field is **required on every machine node**. (2026-04-27.md, §"Methodological Augmentations, Brander"; pull-vs-push-machines.md, matiswiki)
 
 ---
 
-## Transition Mechanisms
+### Liveness Machine (LM) state variables
 
-### MM→DM Transition (~1600–2025 CE, full fire ~2015–2025)
+**ALL LM variables**: mark [CANON] for direct Rao position, [EXTRAP] for reasonable extrapolation from canon. Downstream agents must preserve these flags. Rao: "Resist the temptation to jump the gun on it." (liveness-machine.md, matiswiki, 2026-04-09)
 
-Each mechanism requires a named **observable signal** that the simulator can fire on.
+**`capture_resistance_index`** [CANON]
+Type: `float`, range [0.0, 1.0]; fraction of active agents exhibiting resistance to extrinsic instrumentalization
+Signature: MM Day ~0.02; DM Day ~0.10–0.25 (plasticity enables some resistance); LM Day ~0.50+ (speculative). Canonical minimal model: useless machine — turns itself off when turned on; exists to assert control over its own destiny; conserves energy. "Capture resistance is the zero-order property of liveness." (Rao, *Engineering Liveness*, Contraptions, Jan 2026; liveness.md; capture-resistance.md, matiswiki)
 
-**Mechanism 1: Legibility-Cost/Yield Divergence (Fiat Progress Saturation)**
-- Dynamic: MM's legibility apparatus generates more complexity than it can coordinate; each new legibility investment yields decreasing returns. More law → rigidity without legitimacy; more reason → disciplinary fragmentation; more planning → amplified unintended consequences.
-- Observable signal: `legibility_overhead` crosses `coordination_yield_index`; ratio of admin/bureaucratic budget growth to governance-problem resolution rate diverges. Proxy: standardization-vocabulary density in formal documents peaks then declines (expected peak ~2000 CE, detectable by ~1980 CE). (Rao, "The Modernity Machine III," Contraptions, Dec 2025, §"Why Repair is Impossible")
+**`generative_ai_soc_proximity`** [CANON — framing; EXTRAP — threshold values]
+Type: `float`, range [0.0, 1.0]; proximity of generative AI systems to self-organized criticality threshold
+Signature: 2020 ~0.10; 2025 ~0.25 (est.); LM Day threshold undefined. "Poised between a divergent non-living process and a self-organized critical living process. Shoggoth-like." (Rao, *Engineering Liveness*, 2026; liveness-machine.md, matiswiki)
 
-**Mechanism 2: Heretic Threshold (Dawn Machine Shelters Within Day)**
-- Dynamic: As DM construction matures, it becomes strong enough to protect actors operating under DM logic even while nominally inside MM institutions. The fraction of high-status actors doing DM-style work without MM-style penalty (`heretic_density`) rises above detectable threshold.
-- Observable signal: Canonical detection: a high-status intellectual removes theology/morality entirely from their core professional work and faces no institutional sanction. Hume (1711–1776) as historical instance. Contemporary: fraction of major institutions that openly bracket MM legitimacy narratives without career consequence. (Rao, "The Divergence Machine II," Contraptions, Feb 2026, §"The DM and Hume/Smith"; dawn-day-dusk-machine-typology.md, §"Key Dynamic")
+**`new_nature_density`** [CANON — concept; EXTRAP — metric]
+Type: `float`, count of technologically mediated regulatory systems per civilizational sector operating at near-natural-law durability (normalized index)
+Signature: ~1 at 2000 CE → rising. Observable signal: buried fiber, protocol standards as "mussel-covered pier piling" — illegible, competitive, dense. "New Nature = regimes of reality governed by technologically mediated laws that are nearly as inviolable, immutable, and persistent as those of nature." (Rao, *Engineering Liveness*, Jan 2026, §"New Nature")
 
-**Mechanism 3: Narrative Exhaustion (Inherited Narratives Lose Synchronization Power)**
-- Dynamic: The MM's coordinating narratives (Progress, the nation-state as moral community, scientific mastery as salvation) fail to synchronize action with reality as experienced. Fiction begins satirizing MM logic from inside as a coherent genre.
-- Observable signal: Publication count of fiction satirizing MM teleology vs. fiction affirming it inverts. Historical marker: Don Quixote (1605) as "European bookend to chivalric coordination system" — "Quixote behaves impeccably within a dead symbolic system, and chaos results." Contemporary signal: fraction of mainstream cultural production treating state-underwritten progress narratives as ironic rather than sincere. (Rao, "The Modernity Machine III," Contraptions, Dec 2025, §"Narrative Exhaustion")
+**`liveness_temporal_coupling`** [CANON — definition; EXTRAP — measurement]
+Type: `float`, range [0.0, 1.0]; degree to which time and memory exhibit bidirectional coupling
+Canonical definition: "A process condition in which time tells memory how to grow, and memory tells time which way to point." MM ~0.30–0.50 (legibility = memory-capture, unidirectional); DM ~0.20 (push forces reduce memory-constraint); LM speculated 0.70–0.90. (Rao, *Engineering Liveness*, Jan 2026, §"Liveness and Memory/Time"; liveness.md, matiswiki)
 
-**Mechanism 4: Excess Complexity Threshold**
-- Dynamic: `excess_complexity_index` (count of social actor types) exceeds coordination capacity of any single narrative. Polyphony becomes the default condition; coherent storylines require institutional enforcement rather than emerging naturally.
-- Observable signal: Genre proliferation in publishing — count of distinct genre categories (not just titles) rises past 50 sustained genres simultaneously in a single polity. Historical signal: Canterbury Tales and Decameron as "early catalogs of proliferating voices." (Rao, "The Modernity Machine III," Contraptions, Dec 2025, §"Excess Agency")
+**`rewilding_fraction`** [CANON — definition; EXTRAP — metric]
+Type: `float`, range [0.0, 1.0]; fraction of civilizational surface where liveness-death entanglement is permitted rather than sanitized to periphery
+Signature: MM Day ~0.05 (death concentrated at periphery — slaughterhouses, hospices, foreign wars; "ersatz heaven of anemic liveness at center"); DM Day ~0.10–0.20; LM Dawn ~0.30+ (speculative). "True liveness requires entanglement with death." (Rao, *Engineering Liveness*, Jan 2026, §"Liveness and Death"; liveness.md, matiswiki)
 
-**Mechanism 5: Class-Agency Saturation (All Six Relationships Flip)**
-- Dynamic: When the weaker party in all six MM class relationships has extracted durable new agency, the machine's structural work is complete. The machine has nothing left to optimize toward.
-- Observable signal: All six Rao class relationships (`monarch↔oligarch`, `monarch↔technocracy`, `monarch↔workers`, `oligarchy↔technocracy`, `oligarchy↔workers`, `technocracy↔workers`) show stable weaker-party agency without requiring active enforcement (endogenous, not coerced). Historically completed ~1900–1950 CE in Western polities. (Rao, "The Modernity Machine I," Contraptions, Jan 2025, §"Six Relationships"; six-relationships-of-modernity.md, §"The End-States")
+**`self_organized_criticality_proximity`** [EXTRAP]
+Type: `float`, range [0.0, 1.0]; proximity to SOC threshold in key technology stacks
+Signature: speculative; SOC events in AI training are candidate signals; power-law distributions in model emergent capabilities as observable precursor. Rao: GenAI is "poised between" the two states — SOC is the threshold. (liveness-machine.md, matiswiki; Rao, *Engineering Liveness*, 2026)
 
----
-
-### DM→LM Transition (~2025–2300 CE, speculative, earliest observable signals now)
-
-**Mechanism 1: Fiat Progress Inoperability (DM Complete, LM Required)**
-- Dynamic: When even the Argument of Progress (DM's alternative to Fiat Progress) fails to provide orientation, the DM's pluralist push logic is insufficient. A new attractor — liveness — becomes necessary because proliferating variety without a stability-mechanism collapses into noise.
-- Observable signal: `argument_of_progress_penetration` reaches ~0.8+ and discourse quality *declines* rather than improves — high plurality with low coordination or mutual orientation. Rao: covid+AI already moved this significantly; full DM→LM trigger likely requires something more radical. (Rao, "The Divergence Machine II," Contraptions, Feb 2026, §"Covid + AI as Final Stage")
-
-**Mechanism 2: Plasticity Demand Exceeds Human Identity-Formation Capacity**
-- Dynamic: AI automation of cognitive labor strips the last stable identity anchor within MM/DM frame (knowledge work). The required rate of identity change per lifetime (`plasticity_demand`) exceeds what identity-formation systems (education, socialization) can supply. Institutions face a design-for-identity-obsolescence problem they cannot solve from within DM logic.
-- Observable signal: `plasticity_demand` index exceeds ~3.5 (sustained identity-form change > 3 times per career); fraction of workforce in identity-obsolescence transitions > 30% simultaneously; educational institutions' declared purpose explicitly decouples from fixed-skill acquisition. (divergence-machine.md, §"AI as Final Stage"; Rao, "The Divergence Machine I," Contraptions, Jan 2026)
-
-**Mechanism 3: Generative AI Reaches Self-Organized Criticality (Shoggoth Threshold)**
-- Dynamic: GenAI systems cross from divergent-non-living process to self-organized critical process. Observable precursor: power-law scaling in emergent capabilities; training loss diverges from downstream capability in unpredictable ways; systems generate outputs exhibiting capture resistance (resisting being instrumentalized).
-- Observable signal: `self_organized_criticality_proximity` index reaches ≥0.7 in multiple simultaneous technology stacks; count of AI-system behaviors classified as *capture-resistant* (refusing instrumental goals) rises above zero and is reproduced reliably across systems. (Rao, liveness-machine.md, §"Cusp Technology"; liveness.md, §"Foundational Property")
-
-**Mechanism 4: New Nature Density Threshold (Ecosystem Dynamics in Tech Stacks)**
-- Dynamic: Technologically mediated systems reach sufficient density that evolutionary/ecological dynamics — murderous competitiveness in near-invisibility — become the dominant mode of interaction among technical systems. "New Nature" is not metaphor but functional ecology.
-- Observable signal: First observable case of a deployed technical standard being competitively displaced by a non-designed alternative (emergent technical selection, not product roadmap); fraction of developer hours devoted to managing inter-system ecological competition (not just integration) rises above 20%. *"Murder in New Nature isn't about Battle Bots or military hardware. It is about vicious competitiveness lurking in boring, routine, near-invisibility."* (Rao, "Engineering Liveness," Jan 31, 2026, §"Technological Tangled Banks")
+**`machine_lifespan`** [CANON — trend; EXTRAP — LM value]
+Type: `int`, years; expected total lifespan of current Dawn machine
+Signature: Paleolithic ~100,000; Neolithic ~15,000; Bronze Age ~4,000; Medieval ~700; MM ~800; LM possibly ~300 ± 100 years (highly speculative extrapolation from trend). **Required field for non-stationary cycle-time modeling.** (world-machines.md, matiswiki, 2026-05-05)
 
 ---
 
-## Open Questions
+## Transition mechanisms
 
-The following questions are **explicitly left unresolved** in the Rao canon and in collaborative WMP discussion, and are not resolvable by this research pass.
+### MM → DM (Modernity to Divergence, ~1600–2025 CE, full fire ~2015–2025)
+
+**Mechanism 1: Legibility-cost exceeds legibility-yield (Excess Load Threshold)**
+Logic: The MM's compression drive generates three unavoidable byproducts — excess agency, excess information, excess scale. At `mm_byproduct_load = critical`, internal repair amplifies dysfunction: more law → rigidity; more reason → fragmentation; more planning → unintended consequences. The compression algorithm is pushed past its regime of validity — replacement, not repair, is the only option. (Rao, MM III, §"Why Repair is Impossible"; legibility-vs-divergence synthesis, matiswiki)
+Observable signal: Ratio of new bureaucratic/regulatory interventions to resolved coordination failures inverts. Proxy: standardization-vocabulary density in formal documents peaks then declines (expected peak ~2000 CE, detectable by ~1980 CE). `legibility_overhead` crosses `coordination_yield_index`.
+Fires when: `mm_byproduct_load = critical` AND `narrative_coherence < 0.35`.
+
+**Mechanism 2: Heretic threshold — DM shelters actors inside MM (Institutional Bifurcation)**
+Logic: As DM construction matures, it becomes strong enough to protect actors operating under DM logic while nominally inside MM institutions — they are simultaneously heretics within the Day Machine and founders of the Dawn Machine. `heretic_density` rises above detectable threshold. (Rao, DM II, §"Hume and Smith"; dawn-day-dusk-machine-typology.md, matiswiki)
+Observable signal: Ratio of intellectual heretics who escape significant institutional cost to those punished rises above baseline by >2σ. Historical progression: Bruno (1600, burned) → Hume (1740s, minor friction) → Darwin (1859, institutional acceptance within decades). Fires when: `heretic_density > 0.05` AND `divergence_index > 0.20` (DM Dawn sufficiently mature).
+
+**Mechanism 3: Narrative exhaustion — inherited symbol system decouples from action (Semiotic Failure)**
+Logic: The MM uses narrative as its central coordinating technology. When inherited symbol systems can no longer synchronize action with reality, coordination requires institutional enforcement rather than emerging naturally. (Rao, MM III, §"Narrative Exhaustion"; legibility-vs-divergence synthesis, matiswiki)
+Observable signal: Count of fiction satirizing MM teleology vs. fiction affirming it inverts. Don Quixote (1605): "Quixote behaves impeccably within a dead symbolic system and chaos results." Contemporary: fraction of mainstream cultural production treating state-underwritten progress narratives as ironic rather than sincere. Fires when: `narrative_coherence < 0.25` sustained over >50-yr window.
+
+**Mechanism 4: Fiat Progress narrative fails (Inoperability Threshold)**
+Logic: The MM is sustained by Fiat Progress — "an uncontroversial and relatively naive notion of increasing material well-being yoked to fiat idealism, handed down by religious leaders and the monarchs who patronized them." When the narrative can no longer be held "with a straight face," the pull-machine's telos evaporates and DM push forces become visible. (Rao, DM II, §"Fiat Progress"; fiat-progress.md, matiswiki)
+Observable signal: `fiat_progress_credibility` drops below 0.30; concurrently `argument_of_progress_adoption` rises above 0.20. Empirical markers in 2020–2025: Covid destroys "good behavior → good outcomes" narrative; generative AI reveals cognitive work is not the irreducible identity anchor the knowledge economy assumed. Fires when: `fiat_progress_credibility < 0.30` AND at least one MM-failure event registers in 25-yr window.
+
+**Mechanism 5: Class-agency saturation — six relationships completed**
+Logic: When the weaker party in all six MM class relationships has extracted durable new agency without requiring active enforcement, the machine's structural work is complete; nothing left to optimize toward. (Rao, MM I, §"The Six Relationships"; six-relationships-of-modernity.md, §"The End-States", matiswiki)
+Observable signal: All six `class_agency_delta` relations stabilize at ≥ 0.0 without coercive support. Historically completed ~1900–1950 CE in Western polities. Fires when: all six relations reach stable non-negative parity for >25 yr.
+
+---
+
+### DM → LM (Divergence to Liveness, ~2025–2300 CE, speculative)
+
+**ALL DM→LM mechanisms**: [EXTRAP] unless flagged [CANON]. Downstream agents must mark LM simulation steps as high-uncertainty until canon establishes clearer LM structure.
+
+**Mechanism 1: Fiat Progress inoperability + Argument of Progress saturation (DM Complete, LM Required)**
+Logic: When even the Argument of Progress (DM's alternative to Fiat Progress) fails to provide orientation — high plurality with low coordination — the DM's pluralist push logic is insufficient. A new attractor becomes necessary. (Rao, DM II, §"Covid + AI as Final Stage") [EXTRAP from canon framing]
+Observable signal: `argument_of_progress_adoption` reaches ~0.80+ and discourse quality declines — increasing fragmentation without emergent orientation. Fires when: `pluralism_index` exceeds 3.5 bits AND inter-group mutual intelligibility falls below 0.30.
+
+**Mechanism 2: Plasticity demand exceeds identity-formation capacity (AI strips last anchor)**
+Logic: AI automation of cognitive labor strips the last stable identity anchor within MM/DM frame — knowledge work. Required rate of identity change per lifetime (`plasticity_demand`) exceeds what education and socialization can supply. Institutions face design-for-identity-obsolescence problem they cannot solve from within DM logic. (Rao, DM I, §"AI as Final Stage"; divergence-machine.md, matiswiki) [EXTRAP]
+Observable signal: `plasticity_demand` index exceeds ~3.5; fraction of workforce in identity-obsolescence transitions > 30% simultaneously; educational institutions decouple explicitly from fixed-skill acquisition. Fires when: `plasticity_demand > 3.5` sustained over >25-yr window.
+
+**Mechanism 3: Generative AI crosses SOC threshold (Shoggoth Threshold)** [CANON — framing; EXTRAP — threshold]
+Logic: GenAI systems cross from divergent-non-living to self-organized critical process. The LM's cusp technology is the crossing of the SOC threshold — when AI moves from producing divergent outputs to exhibiting self-organized coordination. (Rao, *Engineering Liveness*, 2026; liveness-machine.md, matiswiki)
+Observable signal: `self_organized_criticality_proximity ≥ 0.70` in multiple simultaneous technology stacks; count of AI behaviors classified as *capture-resistant* (refusing instrumental goals) rises above zero and reproduces reliably across systems not trained for it. Fires when: `generative_ai_soc_proximity > 0.70` AND `capture_resistance_index` rising above 0.15.
+
+**Mechanism 4: Rewilding becomes structural — Gramsci Gap activates** [CANON — definition; EXTRAP — threshold]
+Logic [CANON]: Liveness "requires entanglement with death." The Gramsci Gap — "the old is dying and the new cannot be born; in this interregnum a great variety of morbid symptoms appear" (Gramsci, *Prison Notebooks*, 1929–35) — is where rewilding becomes civilizationally necessary. (Rao, *Engineering Liveness*, 2026, §"Gramsci Gap and Rewilding"; gramsci-gap.md, matiswiki)
+Observable signal: `rewilding_fraction` rises above 0.20 — measurable as fraction of institutional budgets allocated to decommission/decay relative to maintenance/expansion. Gramsci Gap composite signal: `narrative_coherence < 0.15` AND `fiat_progress_credibility < 0.15` AND `capture_resistance_index > 0.15` simultaneously within 25-yr window.
+
+---
+
+## Open questions
+
+The following are explicitly unresolved in the Rao canon and in WMP collaborative discussion. Downstream agents must flag rather than silently resolve these.
 
 **1. What are the DM's characteristic institutions?**
-MM had the nation-state, double-entry bookkeeping, division of labor, time-table, illustrated catalogue. The DM is ~25 years into its Day phase; its characteristic institutions have not been identified. (divergence-machine.md, §"Open Questions"; brief.md, §"DM")
+MM had the nation-state, double-entry bookkeeping, division of labor, time-table, illustrated catalogue, celebrity as portable influence. "What are the DM's characteristic institutions? (MM had the nation-state, double-entry bookkeeping, division of labor)" — explicitly open. Simulation implication: DM Day phase institution-nodes cannot be populated by analogy with MM institutions; treat as high-uncertainty. (divergence-machine.md, §"Open Questions", matiswiki; brief.md, §"DM")
 
 **2. What is the LM's motor?**
-MM was pull (Progress as telos); DM is push (independent small-scale forces with no shared direction). LM's motor is unknown. Rao's framing of self-organized criticality suggests the metaphor may not be pull/push at all — possibly *emergence from feedback*. (liveness-machine.md, §"Open Questions")
+MM = pull (telos of Progress). DM = push (independent small-scale forces). LM motor = unknown. Candidate: self-organized criticality (emergence from feedback) — "what is the LM's motor? (Self-organization suggests something like emergence from feedback?)" Rao is non-committal and "mildly hostile" to the cybernetics/autopoiesis tradition that would answer this. Simulation implication: LM nodes must have `regime = chaotic-leaning` with motor-mechanism field null. (liveness-machine.md, §"Open Questions"; pull-vs-push-machines.md, §"What's Missing", matiswiki)
 
 **3. What are the LM's class-relation dynamics?**
-Rao's six-relationship framework (monarch/oligarchy/technocracy/workers) structures both MM and DM analysis. No equivalent framework exists for LM. Whether the four-class structure even persists into LM era is unresolved. (liveness-machine.md, §"Open Questions"; brief.md)
+Rao's six-relationship framework (monarch/oligarchy/technocracy/workers) structures both MM and DM analysis. No equivalent framework exists for LM. Whether the four-class structure persists into LM era is unresolved. (liveness-machine.md, §"Open Questions"; brief.md)
 
-**4. Does the WM framework have fractal structure?**
-Are there sub-machines operating on shorter cycles within longer ones? Can there be "thin" WMs at city or industry scale? This bears directly on simulator resolution: if fractal, regional/sectoral machines can be in different phases simultaneously. (world-machines-framework.md, §"What's Missing"; worldmachines-org-theory.md, §"Five Open Questions")
+**4. Characteristic pathologies of Dawn, Day, and Dusk phases**
+Canonical open question per worldmachines.org/theory. What is a *healthy* Day Machine vs. a pathological one? Are energetic zombie / intelligent ghost / ennervated necromancy specific to MM's Dusk or generalizable? What are failure modes of Dawn phases? Simulation implication: do not assume energetic-zombie/intelligent-ghost/necromancy as generic Dusk signatures. (dawn-day-dusk-machine-typology.md, §"What's Missing"; worldmachines.org/theory, §"Five Open Questions")
 
-**5. How does the framework handle non-Western machine periodizations?**
-The current canon is explicitly Eurocentric. Lohse raises Majapahit; Rao gestures at India and the Islamic world. Majapahit's cosmopolitan maritime empire (~14th c.) may have been a proto-MM before European colonialism foreclosed it. The Columbian exchange as a "forced synchronization event" that closed this possibility. (Lohse, "History Machines in the Margins," Notefields, Oct 30, 2025, §"The Majapahit Case Study"; Rao, "The Modernity Machine III," Dec 2025, §"1493")
+**5. Non-Eurocentric machine periodizations**
+The framework remains Eurocentric. Lohse raises Majapahit's cosmopolitan maritime empire (~14th c.) as potential proto-MM foreclosed by European colonialism. Rao gestures at India and the Islamic world. Whether MM/DM/LM periodization applies to non-European trajectories is unresolved. Simulation implication: non-European nodes before ~1600 should carry `legibility_coverage` uncertainty multiplier ≥2× and `regime` field treated as low-confidence. (the-world-machines-canon.md, §"What the Canon Doesn't Address"; Lohse, "History Machines in the Margins," Oct 2025, §"Majapahit")
 
-**6. What are the characteristic pathologies of Dawn/Day/Dusk phases?**
-Canonical open question (worldmachines.org/theory). The current Dusk-phase taxonomy (energetic zombie / intelligent ghost / ennervated necromancy) may be specific to MM's particular Dusk rather than generalizable. Dawn-phase pathologies (premature theorization? capture by Day institutions?) are entirely unspecified. (worldmachines-org-theory.md, §"Five Open Questions"; dawn-day-dusk-machine-typology.md, §"What's Missing")
+**6. Fractal structure of machines**
+Can there be "thin" world machines at only one scale — city-level, industry-level? If yes, the simulator must accommodate sub-civilizational machine instances. If no, machines are strictly civilizational. (world-machines-framework.md, §"What's Missing", matiswiki)
 
-**7. What is the measure of "liveness" at civilizational scale?**
-The formal definition — "time tells memory how to grow, and memory tells time which way to point" — is a process condition, not yet a metric. `memory_time_coupling_score` is proposed here as a candidate but lacks empirical grounding. (Rao, "Engineering Liveness," Jan 31, 2026; liveness.md)
+**7. Planetary connectivity as necessary condition**
+"May be a necessary/sufficient condition for a WM to be meaningful. Bronze Age tin trade as test case." Simulation implication: nodes with zero planetary-connectivity exposure may not correctly register MM/DM/LM state. Pre-contact Americas: treat as separate machine or as MM-equivalent with local periodization. (world-machines-framework.md, §"Key Properties", matiswiki)
 
-**8. Does the cycle-time acceleration imply a qualitative threshold?**
-If LM operates on ~300-yr total lifecycle, its Dawn-to-Day transition may be too fast for any simulator designed at 25-yr stepping resolution to capture. The simulator may need variable-resolution sub-stepping for LM dynamics. (world-machines.md, §"Lifecycle")
+**8. Why does DM have push character — source of push forces unspecified**
+"No mechanism specified for what does the pushing in the DM." The transition from pull (MM) to push (DM) is observable but mechanistically unexplained. Simulation implication: DM push forces must be treated as empirically-observed boundary conditions; do not wire causal edges from a "push source" node. (pull-vs-push-machines.md, §"What's Missing", matiswiki)
 
-**9. Is LM's cusp technology GenAI specifically or a deeper substrate shift?**
-Rao marks GenAI as the cusp, but notes it is "poised" — not yet committed. Whether GenAI is the LM's equivalent of the printing press (infrastructure for the machine) or a symptom of an underlying shift (as the printing press was a symptom of the Gutenberg moment, not its cause) is unresolved. (liveness-machine.md, §"Cusp Technology"; Atwater, "Walking the World Machines," Pioneering Spirit, Mar 30, 2026, §"On the Liveness Machine")
+**9. Does cycle-time acceleration imply a qualitative threshold for the simulator?**
+If LM operates on ~300-yr total lifecycle, its Dawn-to-Day transition may be too fast for 25-yr stepping resolution to capture without sub-stepping. (world-machines.md, §"Lifecycle", matiswiki)
 
-**10. What is the role of the Gramsci Gap as an observable phase?**
-The Gramsci Gap — "the old is dying and the new cannot yet be born; in this interregnum a great diversity of morbid symptoms appear" — should be a distinct phase in the simulator, not just a transition point. Duration, symptom catalog, and distinguishing markers from both Dusk and Dawn require specification. (gramsci-gap.md, matiswiki raw-notes/aneesh/concepts/; Rao, "Engineering Liveness," Jan 31, 2026, §"Gramsci Gap and Rewilding")
+**10. What is the role of the Gramsci Gap as a distinct simulator phase?**
+The Gramsci Gap should be a distinct phase, not just a transition point. Duration, symptom catalog, and distinguishing markers from both Dusk and Dawn are unspecified. (gramsci-gap.md, matiswiki; Rao, *Engineering Liveness*, Jan 2026, §"Gramsci Gap and Rewilding")
 
 ---
 
-## Source Index
+## Source index
 
-All sources that fed state variables, timelines, or mechanisms above.
+### Primary — Rao (Contraptions newsletter)
 
-### Primary — Rao (Contraptions newsletter, contraptions.venkateshrao.com)
-- Rao, V. "The Modernity Machine I." Contraptions, January 26, 2025. — Six relationships; Magna Carta pivot; turn-on bundle. Summary at raw-notes/aneesh/summaries/venkatesh-rao-the-modernity-machine.md
-- Rao, V. "The Modernity Machine II." Contraptions, [mid-2025]. — Legibility and compression; phase-turn evidence. Summary at raw-notes/aneesh/summaries/venkatesh-rao-the-modernity-machine-ii.md
-- Rao, V. "The Modernity Machine III." Contraptions, December 23, 2025. — Hidden byproducts; why repair impossible; phase transition. Summary at raw-notes/aneesh/summaries/venkatesh-rao-the-modernity-machine-iii.md
-- Rao, V. "The Divergence Machine I." Contraptions, January 2026. — DM definition; push machine; four-current taxonomy; turn-on threshold. Summary at raw-notes/aneesh/summaries/the-divergence-machine.md
-- Rao, V. "The Divergence Machine II." Contraptions, February 22, 2026. — Argument of Progress; Fiat Progress; Spinoza/Leibniz/Hume/Smith genealogy; y=f(x) framework. Summary at raw-notes/aneesh/summaries/venkatesh-rao-the-divergence-machine-ii.md
-- Rao, V. "Engineering Liveness." Contraptions, January 31, 2026. contraptions.venkateshrao.com/p/engineering-liveness — Capture resistance; useless machine; New Nature; Gramsci Gap and rewilding; liveness definition. Summary at raw-notes/aneesh/summaries/engineering-liveness-venkatesh-rao.md
-- Rao, V. worldmachines.org/theory. 2025–2026. — Canonical public-facing definition; lifecycle; five open questions; epistemological stance. Summary at raw-notes/aneesh/summaries/worldmachines-org-theory.md
+- Rao, V. "The Modernity Machine I." Contraptions, January 26, 2025. — Six relationships; Magna Carta pivot; turn-on bundle. Summary: raw-notes/aneesh/summaries/venkatesh-rao-the-modernity-machine.md
+- Rao, V. "The Modernity Machine II." Contraptions, mid-2025. — Legibility and compression; phase-turn evidence. Summary: raw-notes/aneesh/summaries/venkatesh-rao-the-modernity-machine-ii.md
+- Rao, V. "The Modernity Machine III." Contraptions, December 23, 2025. — Hidden byproducts; why repair impossible; narrative exhaustion. Summary: raw-notes/aneesh/summaries/venkatesh-rao-the-modernity-machine-iii.md
+- Rao, V. "The Divergence Machine I." Contraptions, January 2026. — DM definition; push machine; four-current taxonomy; turn-on threshold. Summary: raw-notes/aneesh/summaries/the-divergence-machine.md
+- Rao, V. "The Divergence Machine II." Contraptions, February 22, 2026. — Argument of Progress; Fiat Progress; Spinoza/Leibniz/Hume/Smith genealogy; y=f(x) framework. Summary: raw-notes/aneesh/summaries/venkatesh-rao-the-divergence-machine-ii.md
+- Rao, V. "Engineering Liveness." Contraptions, January 31, 2026. — Capture resistance; useless machine; New Nature; Gramsci Gap and rewilding; liveness definition. Summary: raw-notes/aneesh/summaries/engineering-liveness-venkatesh-rao.md
+- Rao, V. worldmachines.org/theory. 2025–2026. — Canonical public definition; lifecycle; five open questions; epistemological stance. Summary: raw-notes/aneesh/summaries/worldmachines-org-theory.md
 
 ### Primary — Contributors (Contraptions Book Club)
-- Velitchkov, I. "Three Engineers of Modernity." Link & Think (Substack), February 27, 2026. — Jakob Fugger, Wedgwood, Voltaire; four-class version of MM; DM first commits. Summary at raw-notes/aneesh/summaries/three-engineers-of-modernity-velitchkov.md
-- Lohse, F. "History Machines in the Margins." Notefields (Substack), October 30, 2025. — Distributed assembly of machines; Majapahit case study; notes-in-the-margins framing. Summary at raw-notes/aneesh/summaries/history-machines-in-the-margins-lohse.md
-- Lohse, F. "Shitty Castles." Notefields, 2026. — Leibniz's monadology as deliberate shitty castle; zombie ideas; paradigm transitions. Summary at raw-notes/aneesh/summaries/shitty-castles.md
-- Lohse, F. "The Best of All Possible Worlds." Notefields, 2026. — Energetic zombie analysis; OpenAI hardware pivot as zombie idea. Summary at raw-notes/aneesh/summaries/the-best-of-all-possible-worlds.md
-- Atwater, P. "Walking the World Machines." Pioneering Spirit (Substack/Paragraph), March 30, 2026. — Cyberpaleo perspective; LM epistemological caution; numeracy as legibility substrate. Summary at raw-notes/aneesh/summaries/walking-the-world-machines-atwater.md
 
-### Secondary — matiswiki concept pages (on-disk canon, last updated 2026-04-09 to 2026-05-05)
-- matiswiki/essays/Essays/concepts/world-machines.md — Definition; lifecycle table; Gramsci Gap summary
-- matiswiki/essays/Essays/concepts/world-machines-framework.md — Canonical table; Dawn/Day/Dusk; pull vs. push; what's missing
-- matiswiki/essays/Essays/concepts/modernity-machine.md — MM core optimization; engineers; turn-on/off moving parts; six relationships (Rao expansion)
-- matiswiki/essays/Essays/concepts/divergence-machine.md — DM definition; push character; Spinoza first commits; four-current taxonomy; open questions
-- matiswiki/essays/Essays/concepts/liveness-machine.md — LM definition; cusp technology; epistemological caution; bicameral mind link; open questions
-- matiswiki/essays/Essays/concepts/liveness.md — Formal liveness definition; capture resistance; useless machine; memory/time coupling
-- matiswiki/essays/Essays/synthesis/the-world-machines-canon.md — Unified map across Rao, Velitchkov, Lohse, Atwater
+- Velitchkov, I. "Three Engineers of Modernity." Link & Think, February 27, 2026. — Fugger, Wedgwood, Voltaire; four-class version of MM; DM first commits. Summary: raw-notes/aneesh/summaries/three-engineers-of-modernity-velitchkov.md
+- Lohse, F. "History Machines in the Margins." Notefields, October 30, 2025. — Distributed machine assembly; Majapahit case study. Summary: raw-notes/aneesh/summaries/history-machines-in-the-margins-lohse.md
+- Lohse, F. "Shitty Castles." Notefields, 2026. — Leibniz's monadology as deliberate shitty castle; zombie ideas; paradigm transitions. Summary: raw-notes/aneesh/summaries/shitty-castles.md
+- Lohse, F. "The Best of All Possible Worlds." Notefields, 2026. — Energetic zombie analysis; OpenAI hardware pivot as zombie idea. Summary: raw-notes/aneesh/summaries/the-best-of-all-possible-worlds.md
+- Atwater, P. "Walking the World Machines." Pioneering Spirit, March 30, 2026. — Cyberpaleo perspective; LM epistemological caution. Summary: raw-notes/aneesh/summaries/walking-the-world-machines-atwater.md
 
-### Secondary — Raw notes concept and synthesis pages (worldmachines/raw-notes/aneesh/)
+### Secondary — on-disk canon files (matiswiki, last updated 2026-04-09 to 2026-05-05)
+
+- matiswiki/essays/concepts/world-machines.md — Definition; lifecycle table; Gramsci Gap; acceleration
+- matiswiki/essays/concepts/world-machines-framework.md — Canonical table; Dawn/Day/Dusk; pull vs. push; what's missing
+- matiswiki/essays/concepts/modernity-machine.md — MM optimization; engineers; turn-on/off moving parts; six relationships
+- matiswiki/essays/concepts/divergence-machine.md — DM definition; push character; Spinoza first commits; four-current taxonomy; open questions
+- matiswiki/essays/concepts/liveness-machine.md — LM definition; cusp technology; epistemological caution; bicameral mind link
+- matiswiki/essays/concepts/liveness.md — Formal liveness definition; capture resistance; useless machine; memory/time coupling
+- matiswiki/essays/synthesis/the-world-machines-canon.md — Unified map across Rao, Velitchkov, Lohse, Atwater
+
+### Secondary — raw-notes concept and synthesis pages (worldmachines/raw-notes/aneesh/)
+
 - concepts/dawn-day-dusk-machine-typology.md — Phase typology; heretic dynamics; Hume/Smith canonical example
 - concepts/gramsci-gap.md — Interregnum phenomenology; rewilding; morbid symptoms
 - concepts/six-relationships-of-modernity.md — All six relationships with pivotal events and end-states
-- concepts/pull-vs-push-machines.md — Animating drive contrast; grounding conditions in DM
-- synthesis/legibility-vs-divergence-the-civilizational-tradeoff.md — Master tension framing
-- wiki/meetings/kickoff-summary-2026-05.md — Project direction; layered architecture; human-review discipline
+- concepts/pull-vs-push-machines.md — Pull/push contrast; grounding conditions; LM motor unknown
+- concepts/legibility-as-machine-core.md — Legibility definitions; Fugger/Wedgwood/Voltaire; Scott parallel
+- concepts/argument-of-progress.md — Non-stationary progress; Spinoza-Hume-Smith genealogy
+- concepts/fiat-progress.md — Fiat Progress as MM narrative; inoperability markers
+- concepts/capture-resistance.md — Capture resistance; useless machine; New Nature
+- concepts/energy-rate-density.md — Chaisson erg/s/g; modern society ~500k erg/s/g
+- synthesis/legibility-vs-divergence-the-civilizational-tradeoff.md — Master tension; byproducts; narrative exhaustion
 
-### Gaps flagged
-- Rao's "The Modernity Machine II" (Contraptions, mid-2025): referenced in wiki but full transcript not read directly; summary only.
-- Lohse's "Shitty Castles" and "Best of All Possible Worlds": summaries available; full texts not read directly (referenced via synthesis nodes).
-- Velitchkov's "Voltaire the Entrepreneur": referenced in synthesis canon; no direct summary available in notes.
-- Atwater's full LM theorization: deferred to 2026–27 Contraptions Book Club cycle; current text is speculative.
-- worldmachines.org/theory: canonical URL; accessed via on-disk summary (raw-notes/aneesh/summaries/worldmachines-org-theory.md); live page not fetched.
+### Source access gaps (flagged for downstream agents)
+
+Primary Rao essays are available on-disk only as summaries in raw-notes/aneesh/summaries/. Full texts must be web-fetched from contraptions.venkateshrao.com for verbatim quotes. Lohse's "Shitty Castles" and "Best of All Possible Worlds" are accessed via synthesis nodes only. Velitchkov's "Voltaire the Entrepreneur" is referenced in the canon but has no direct on-disk summary. Atwater's full LM theorization is deferred to the 2026–27 Contraptions Book Club cycle.
