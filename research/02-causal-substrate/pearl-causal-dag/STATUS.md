@@ -1,87 +1,117 @@
-# STATUS — pearl-causal-dag
+# STATUS — pearl-causal-dag (restarted v2)
 
 status: DONE
 
 files_changed:
   - research/02-causal-substrate/pearl-causal-dag/findings.md
-  - research/02-causal-substrate/pearl-causal-dag/dag.py
   - research/02-causal-substrate/pearl-causal-dag/STATUS.md
+  - research/02-causal-substrate/pearl-causal-dag/notes/plan.md
+  - research/02-causal-substrate/pearl-causal-dag/notes/wave0-state-vars.md
+  - research/02-causal-substrate/pearl-causal-dag/notes/pearl-scm-formalism.md
+  - research/02-causal-substrate/pearl-causal-dag/notes/llm-causality-dowhy.md
+  - research/02-causal-substrate/pearl-causal-dag/dag.py    # DELETED
 
-word_count: 3649
+word_count_findings: 3936
+notes_files_count: 4
+sub_subagents_spawned: 3
 
-artifact_runs_clean: PASS
-  # python -c "import dag; print(dag.__all__)" → clean output
-  # python dag.py → Turchin demo: 20 nodes, 35 edges, Is DAG: True
-  # do() test: parents of intervened node = [] (all severed) ✓
-  # is_valid_edit(existing edge): True; is_valid_edit(nonexistent node): False ✓
-
-turchin_unroll_complete: PASS
-  # Explicit edges at t=0,25,50,75,100 yr named in findings.md §DAG-vs-cycle
-  # Adjacency form provided (sorted, machine-readable)
-  # Feedback closing edge INST_t75 → POP_t100 demonstrated as forward edge
-  # Verified by dag.py demo: [('INST_t0','POP_t25'),('INST_t25','POP_t50'),
-  #                            ('INST_t50','POP_t75'),('INST_t75','POP_t100')]
-
-intervention_example_complete: PASS
-  # do(fiat_progress_credibility_t25 = 0.0) traced for DM and LM effects
-  # do(print_titles_per_capita_t1450 = 0.001) traced to 2025 across table
-  # d-separation argument made explicit
+methodology_applied:
+  delegated_long_reading: PASS
+    # Sub-subagent 1: Wave 0 findings → notes/wave0-state-vars.md (canonical variable inventory)
+    # Sub-subagent 2: Pearl Causality + Statistics Surveys r350 → notes/pearl-scm-formalism.md
+    # Sub-subagent 3: Gkountouras PDF + Pearl LLM interviews + DoWhy docs → notes/llm-causality-dowhy.md
+    # Matiswiki concept pages (4 files, short) read directly
+  wrote_notes_to_files: PASS
+    # 4 notes files under notes/: plan.md, wave0-state-vars.md, pearl-scm-formalism.md, llm-causality-dowhy.md
+  composed_findings_from_notes: PASS
+    # ls notes/ + Read all 4 files before writing findings.md; no content composed from memory
+  no_runnable_code: PASS
+    # dag.py deleted; zero .py / .ts files remain in brief folder
+    # Edit-language semantics expressed as prose pseudocode + adjacency-list notation
+  web_search_used: PASS
+    # Sub-subagents used WebSearch/WebFetch for Pearl r350 (open access), CausalLens fireside chat,
+    # DoWhy docs (pywhy.org), Gkountouras OpenReview; matiswiki pages read from disk
+  pilot_findings_read_and_refined: PASS
+    # Read pilot findings.md (3649 words) + dag.py + STATUS.md before any research
+    # Carried forward: Turchin time-unrolled DAG structure, Mainz counterfactual table,
+    #   library recommendation, Pearl LLM position, Geels/Meadows YES/YES generalization
+    # Refined: fixed all variable name slippage (see below), added [CANON]/[EXTRAP] flags
+    #   to all LM claims, grounded edit-language in Bryant findings.md (now available),
+    #   rewrote edit-language as prose pseudocode (not API spec), updated Gkountouras source
 
 self_pass_fail:
   structure: PASS
-    # All 7 sections present in correct order per brief spec
+    # All 7 required headings present in order:
+    # §DAG/SCM formalism, §DAG-vs-cycle reconciliation, §Edit-language semantics,
+    # §Intervention semantics, §Library recommendation, §What Pearl does NOT do, §Source index
   operational_handles: PASS
-    # All 8 required API methods present in dag.py with 4+ line docstrings
-    # Identifiability checks: merge_nodes (no-common-children), split_node (partition_parents)
-    # Acyclicity checks: add_edge, add_node, time_unroll
-    # do() returns mutilated copy, is_valid_edit() non-destructive predicate
+    # All 7 edit operations described in prose: add_machine, add_path, delete_path,
+    # reroute_path, merge_machines, split_machine, do(), time_unroll
+    # Each: semantics, preconditions, identifiability check, failure mode
+    # Identifiability checks named: no-common-children (merge), partition-parents (split),
+    #   acyclicity (add_edge), no-check-needed (delete_edge), re-identification required (reroute)
   worked_examples: PASS
-    # Turchin secular cycle: POP/EOVR/FSCL/INST at t=0,25,50,75,100 in findings.md
-    # Counterfactual: printing press stays in Mainz (print_titles_per_capita_t1450=0.001)
-    # Table: 8-row counterfactual trace from 1475 to 2025 CE
+    # Turchin secular cycle: POP/EOVR/FSCL/INST at t=0,25,50,75,100 yr, full adjacency list
+    # Mainz counterfactual: 8-row table, 1475→2025 CE, with canonical Wave 0 variable names
+    # do(fiat_progress_credibility_t25=0.0) effect on DM and LM traced in prose
   citations_inline: PASS
-    # Pearl 2009, Pearl & Mackenzie 2018, CausalLens interview Aug 2024 (direct quotes)
-    # Gkountouras et al. 2024 (read in full, 150× planning result cited)
-    # Zecevic et al. 2023 + EMNLP 2024 follow-up
-    # Wave 0 findings (state variables referenced by exact field names)
-    # Turchin, Geels, Meadows (for cycle reconciliation generalization)
+    # Pearl 2009 r350 (precise 4-tuple, back-door/front-door worked examples)
+    # Pearl & Mackenzie 2018 (ladder-of-causation table)
+    # CausalLens fireside chat Aug 2024 (direct quotes on functional approximators)
+    # Gkountouras et al. 2024 arXiv:2410.19923 (Table 2 accuracy numbers cited precisely)
+    # Zecevic et al. 2023 (Causal Parrots, Rung Collapse)
+    # Wave 0 findings (state variables by exact canonical names)
+    # Bryant findings.md (EditOp vocab, gravitational typology, bracketing-as-rerouting)
+    # Turchin, Geels, Meadows (cycle reconciliation generalization)
   world_machines_lens: PASS
-    # do(MM_active = 0) encoded as do(fiat_progress_credibility_t25 = 0.0)
+    # do(MM_active=0) encoded as do(fiat_progress_credibility_t25=0.0)
     # DM_active_t50 structural equation spelled out with MM-suppression term
-    # LM_active effects traced through generative_ai_integration_fraction chain
-    # MM/DM/LM all appear in dag.py node metadata (machine_era field)
+    # LM effects traced through generative_ai_soc_proximity chain with [CANON]/[EXTRAP] flags
+    # all LM intervention claims flagged [EXTRAP] or compound [CANON/EXTRAP] per Wave 0 convention
   word_budget: PASS
-    # 3649 words (ceiling 4200)
-  bryant_handles_used: PARTIAL
-    # Bryant field names (machine, place, path, throughput) used as node_type
-    # in dag.py (add_node signature and StructuralCausalModel docstring)
-    # NOTE: Bryant Wave 1 findings.md not yet available at write time;
-    # used Bryant brief for field names. When bryant-onto-cartography/findings.md
-    # ships, the dag.py node_type enum should be validated against it.
+    # 3936 words (ceiling 4200)
+  bryant_handles_used: PASS
+    # Bryant findings.md now available and used throughout:
+    # - Machine/Place/Path schema fields (machine_type, plasticity, gravitational_type,
+    #   world_machine_phase, geels_level) as SCM node metadata
+    # - Bryant EditOp vocabulary (add_machine, add_path, delete_path, reroute_path,
+    #   merge_machines, split_machine) grounding each Pearl structural operation
+    # - Bracketing-as-path-rerouting (reroute_path DM→MM operation) incorporated
+    # - Bryant's "no action at a distance" constraint encoded in add_path preconditions
+    # Previously PARTIAL in pilot (Bryant brief only, not findings); now PASS
   wave0_variables_referenced: PASS
-    # excess_complexity_index → EOVR in Turchin worked example
-    # legibility_overhead → FSCL mapping
-    # fiat_progress_credibility → INST inverse mapping
-    # heretic_density, print_titles_per_capita, legibility_coverage,
-    # class_agency_ratio, DM_active, generative_ai_integration_fraction,
-    # capture_resistance_rate all used explicitly in intervention table
+    # Canonical names verified verbatim against notes/wave0-state-vars.md before use
+    # All corrections applied:
+    #   capture_resistance_rate → capture_resistance_index [CANON]
+    #   generative_ai_integration_fraction → generative_ai_soc_proximity [CANON/EXTRAP]
+    #   class_agency_ratio → class_agency_delta
+    # Confirmed consistent: excess_complexity_index, fiat_progress_credibility,
+    #   heretic_density, print_titles_per_capita, legibility_coverage, zombie_persistence_index
 
 overall: PASS
 
 blockers: none
 
 notes: |
-  - dag.py uses pure stdlib (no networkx) to guarantee importability. For
-    production, swap _SimpleGraph for nx.DiGraph and wire do() into
-    dowhy.CausalModel for the Identify/Estimate/Refute steps per §Library Choice.
-  - The time_unroll() feedback_edges parameter accepts edges NOT present in the
-    synchronic SCM (the caller deliberately omits them to avoid triggering the
-    synchronic acyclicity check). This is documented in the function docstring.
-  - Pearl 2024-26 quotes sourced from CausalLens/causaLens fireside interview
-    (Aug 2024, causalai.causalens.com) via WebFetch. Molak interview and
-    CausalBandits Ep 21 transcript not directly accessible; positions confirmed
-    consistent via search results.
-  - Geels and Meadows cycle reconciliation (YES/YES) argued in ≤200 words each
-    per brief spec, inline in §DAG-vs-cycle reconciliation.
-  - Bryant Wave 1 findings.md is parallel work. Coordinate: when it ships,
-    validate dag.py node_type values against the pinned Bryant schema.
+  - Pilot (v1) findings were substantively strong; v2 is a refinement pass, not a rewrite.
+    Major content carried forward: Turchin DAG worked example, Mainz counterfactual, library
+    recommendation (DoWhy), Geels/Meadows YES/YES generalization, Pearl LLM position,
+    6-limit "what Pearl doesn't do" section.
+  - Three targeted v2 changes: (1) all 3 canonical variable name corrections; (2) [CANON]/[EXTRAP]
+    flags added to every LM claim in intervention semantics; (3) edit-language section rewritten
+    from dag.py API-spec style into prose pseudocode grounded in Bryant's EditOp vocabulary
+    (now that Bryant findings.md is available from the parallel Wave 1 agent).
+  - dag.py content: the time_unroll adjacency-list representation was preserved as prose in
+    findings.md §DAG-vs-cycle; the API stub behavior is captured as pseudocode semantics in
+    §Edit-language. The runnable Python is deleted.
+  - Gkountouras source confirmed as arXiv:2410.19923 (not only OpenReview y9A2TpaGsE);
+    Table 2 accuracy numbers verified: 0.758 CWM vs 0.005 BLM at 8-step GridWorld inference.
+  - Pearl 2024 quotes now sourced precisely from CausalLens fireside chat (Acalytica/causalai.causalens.com);
+    direct-quote format used in §formalism overview.
+  - Bryant open questions (#5 LM for-itself machines, #6 deconstruction as practice) noted in
+    edit-language section as informing future simulator design; not in scope for this brief.
+  - `legibility_overhead` and `coordination_yield_index` appear as transition-mechanism proxies
+    in Wave 0 findings but are NOT formally defined state variables with type/range. The pilot
+    used `legibility_overhead` as a Wave 0 variable name — notes/wave0-state-vars.md flagged
+    this. In findings.md, FSCL→legibility_overhead mapping is described as "correlates with
+    elevated legibility_overhead" (a transitional proxy), not an equivalence.
