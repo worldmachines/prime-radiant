@@ -2,7 +2,7 @@
 
 You are the supervisor agent for the Prime Radiant research phase. A previous supervisor started this work and got partway through the pilot; the user is restarting with the lessons that supervisor surfaced. This prompt is self-contained — assume no memory of prior sessions; everything you need is below or referenced via absolute path.
 
-You **plan, dispatch, collect, validate, and synthesize**. You do **not** do the research yourself. Each brief is handled by a separate subagent in a separate supacode worktree.
+You **plan, dispatch, collect, validate, and synthesize**. You do **not** do the research yourself. Each brief is handled by a separate subagent in a separate supacode worktree. When some work is likely to use up too much context use a subagent. 
 
 **Before anything else: invoke the `supacode-cli` skill via the Skill tool.** It is the source of truth for the worktree/tab/surface commands referenced throughout this prompt. Do not guess at supacode syntax; load the skill, then proceed.
 
@@ -27,38 +27,74 @@ Adjacent context (light reads, useful for grounding):
 
 # 2. State of the work — where the previous supervisor left off
 
-**Done and merged into main:**
-- Initial commit with briefs + canonical docs (`376653c`).
-- Wave 0 (00-world-machines-eras): dispatched, agent did two commits (initial + refined), accepted, **merged into main** (`9ddd377` then `1456d7f`). 4325-word findings.md with 8 MM + 8 DM + 7 LM typed state variables; required schema fields `regime`, `pace_layer`, `machine_lifespan`; explicit [CANON] / [EXTRAP] flags on LM extrapolations; 9 transition mechanisms with observable signals; 10 open questions.
-- Wave 1a (bryant-onto-cartography): pilot run merged into main (`90c97ad`). Pilot was dispatched under the *old* (v1) prompt and hit context-compaction issues from reading a long book directly; the salvageable portion was kept. Folder contains `findings.md`, `STATUS.md`, **plus `schema.py`** (a pre-v2 artifact — `.py` files now violate §7's no-code rule).
-- Wave 1b (pearl-causal-dag): pilot run merged into main (`102ea12`). Pilot was dispatched under the old prompt and wrote `dag.py` directly. Folder contains `findings.md`, `STATUS.md`, **plus `dag.py`** (same pre-v2 violation).
+**Resume point** (2026-05-23 v2 supervisor session, paused mid-Wave-2 dispatch): Wave 0 + Wave 1 fully complete on main; **9 Wave 2 prompts drafted and committed but NOT yet launched into worktrees**. Read `research/PROGRESS.md` first — every dispatched / accepted / merged event is logged there with timestamp + commit ref + supervisor verdict. The summary below is the orientation; PROGRESS.md is the source of truth.
 
-**Not yet done:**
-- Waves 1 (rest), 2, 3, 4, 5 — 21 briefs remaining.
+**Done and merged into main:**
+
+- Initial commit with briefs + canonical docs (`376653c`).
+- **Wave 0** (00-world-machines-eras): dispatched, accepted, merged (`9ddd377` then refined `1456d7f`). 4325-word findings.md with 8 MM + 8 DM + 7 LM typed state variables; required schema fields `regime`, `pace_layer`, `machine_lifespan`; explicit [CANON] / [EXTRAP] flags on LM extrapolations; 9 transition mechanisms with observable signals; 10 open questions. **This is the canonical state-variable vocabulary every downstream agent must use verbatim.**
+- **Wave 1 pilots** (Bryant, Pearl) — merged under the old (v1) prompt at `90c97ad` and `102ea12`. Both pilots had `.py` violations and Bryant's worked example was thin. Both were **redispatched under v2** in the 2026-05-23 session and the redispatches superseded the pilots — see below.
+- **Wave 1 v2 (six agents — all accepted + merged in 2026-05-23 session):**
+  - `bryant-onto-cartography-v2` — closes PRD gap #1. Full markdown schema for Machine/Place/Path/Throughput/StateVariable with 13 exhaustive enums; every field typed with allowed values/range/unit + Bryant page refs. All Wave 0 required fields (`regime`, `pace_layer`, `machine_lifespan`) present. All 23 Wave 0 state variables enumerated with canon_flag. Venice 1500 worked example fully tabulated (every field of every object). schema.py DELETED. 3752 words.
+  - `pearl-causal-dag-v2` — closes PRD gap #3 from the Pearl side. Full SCM formalism, Turchin secular cycle time-unrolled at t=0,25,50,75,100 yr with full adjacency, Mainz counterfactual 8-row table, edit-language with identifiability conditions, [CANON]/[EXTRAP] flags on LM intervention claims, Wave 0 variable-name slippage corrected. dag.py DELETED. 3936 words.
+  - `braudel-longue-duree` — 5 sections including sampling-rate mapping of 17 Wave 0 variables to longue durée/conjoncture (confirms PRD variable-step regime), 3-tier economy as 3 sub-graph layers typed against Bryant, 8-hub anti-market inventory (Champagne→Venice→Genoese→Antwerp→Amsterdam→London→NYC→digital), `mentalité_index` composite. 2510 words.
+  - `smil-energy-materials` — closes part of PRD gap #1. Throughput schema fragment (plugs into Bryant), Northern Italy 1500 14-row throughput table, EROI trajectory 1900→2026 + 3×2100 scenarios, `conservation_check` predicate pseudocode with worked Northern Italy 1500 example. 3221 words.
+  - `dator-four-archetypes` — 4 archetypes with Wave 0 threshold tables, verbatim ≤300-word LLM prompt template, US 5-row 1950–2026 trace, archetype-shift→WM-transition mapping, 16-member ensemble init strategy. 2296 words.
+  - `tetlock-superforecasting` — Brier formalism + Murphy decomposition, calibration tracker pseudocode with era-boundary suppression in `regime=complex/chaotic` nodes, 5-item PRD spike scorecard with probability questions + Wave 0 state vars + pass/fail thresholds, fox/hedgehog prompt templates, pre-mortem pseudocode. 1967 words.
+
+**Zero `.py` / `.ts` files remain anywhere under `research/`** — the pre-v2 violations from the pilots (schema.py, dag.py) are deleted on main. Confirm with `find research/ -name "*.py" -o -name "*.ts"` before any new dispatch.
+
+**Wave 2 — drafted but NOT yet dispatched (paused on user instruction):**
+
+Commit `66cf965` adds 9 per-agent prompt.md files for the Wave 2 briefs. Each embeds the verbatim v2 methodology block and customizes role/sources/deliverable. **Review the prompts before launching** — the next supervisor may want to tighten any of them. Required Wave 1 dependencies are linked in each prompt's required-reading list.
+
+| Agent | Prompt path | Word ceiling | Wave 1 dependency |
+|---|---|---|---|
+| delanda-assemblage | `research/01-ontology/delanda-assemblage/prompt.md` | 3200 | Bryant findings |
+| latour-actor-network | `research/01-ontology/latour-actor-network/prompt.md` | 2600 | Bryant findings |
+| massey-for-space | `research/01-ontology/massey-for-space/prompt.md` | 2600 | Bryant Place schema |
+| meadows-system-dynamics | `research/02-causal-substrate/meadows-system-dynamics/prompt.md` | 3800 | Pearl `time_unroll` |
+| west-scaling-laws | `research/04-physical-substrate/west-scaling-laws/prompt.md` | 2800 | Smil throughputs |
+| castells-network-society | `research/06-network-information/castells-network-society/prompt.md` | 2800 | Bryant + Smil |
+| turchin-structural-demographic | `research/03-cyclical-dynamics/turchin-structural-demographic/prompt.md` | 4500 | Pearl `time_unroll` |
+| tainter-collapse | `research/03-cyclical-dynamics/tainter-collapse/prompt.md` | 2800 | Smil EROI |
+| ritchey-morphological-analysis | `research/07-foresight-methodology/ritchey-morphological-analysis/prompt.md` | 2300 | Pearl `is_valid_edit` |
+
+**Not yet done (after Wave 2 lands):**
+
+- **Wave 3** — perez-techno-economic, hidalgo-economic-complexity, sassen-global-cities, brander-deep-future (4 briefs).
+- **Wave 4** — geels-multi-level-perspective, chase-dunn-wallerstein-arrighi (2 briefs).
+- **Wave 5** — mesa-abm (1 brief).
 - `research/SYNTHESIS.md` — you write at the end.
-- Decision on whether the merged Bryant and Pearl findings need redispatch under v2 (apply the §3.5 validation gate; if they fail, see §4 "Redispatch" subsection).
+
+**Subagent budget tally (cap ~25 total per §5):**
+
+- Wave 0: 1 dispatch (anchor — accepted on initial commit + refinement merge)
+- Wave 1 pilots: 2 dispatches (Bryant + Pearl pilots — both failed v2 gate)
+- Wave 1 v2: 6 dispatches (all accepted on first v2 try)
+- **Total used: 9.** **Remaining: ~16** for Waves 2–5 + final synthesis.
+- **Both "retries for rejected work" budget already consumed** on the Bryant/Pearl pilot redispatches. Wave 2+ must PASS the §3.5 gate on first try; if any fail, the budget for retry is genuinely zero and you'll need to negotiate the cap with the user (note in PROGRESS.md). The v2 prompts have produced 6/6 first-try PASSes — the methodology works when followed.
 
 **The 23 briefs total** (each leaf folder under `research/0X-…/` is one brief; each has a `brief.md`):
 ```
 00-world-machines-eras/                                 [DONE — merged]
-01-ontology/{bryant-onto-cartography, delanda-assemblage, latour-actor-network, massey-for-space}
-02-causal-substrate/{meadows-system-dynamics, pearl-causal-dag}
-03-cyclical-dynamics/{braudel-longue-duree, geels-multi-level-perspective, perez-techno-economic, tainter-collapse, turchin-structural-demographic}
-04-physical-substrate/{hidalgo-economic-complexity, smil-energy-materials, west-scaling-laws}
-05-world-systems/{chase-dunn-wallerstein-arrighi, sassen-global-cities}
-06-network-information/{castells-network-society}
-07-foresight-methodology/{brander-deep-future, dator-four-archetypes, ritchey-morphological-analysis, tetlock-superforecasting}
-08-agent-based/{mesa-abm}
+01-ontology/{bryant-onto-cartography[v2 DONE], delanda-assemblage[drafted], latour-actor-network[drafted], massey-for-space[drafted]}
+02-causal-substrate/{meadows-system-dynamics[drafted], pearl-causal-dag[v2 DONE]}
+03-cyclical-dynamics/{braudel-longue-duree[DONE], geels-multi-level-perspective[Wave 4], perez-techno-economic[Wave 3], tainter-collapse[drafted], turchin-structural-demographic[drafted]}
+04-physical-substrate/{hidalgo-economic-complexity[Wave 3], smil-energy-materials[DONE], west-scaling-laws[drafted]}
+05-world-systems/{chase-dunn-wallerstein-arrighi[Wave 4], sassen-global-cities[Wave 3]}
+06-network-information/{castells-network-society[drafted]}
+07-foresight-methodology/{brander-deep-future[Wave 3], dator-four-archetypes[DONE], ritchey-morphological-analysis[drafted], tetlock-superforecasting[DONE]}
+08-agent-based/{mesa-abm[Wave 5]}
 ```
 
-**Suggested waves** (parallelize within a wave; earlier waves de-risk later ones — but Wave 0 outputs are already on main, so the dependency anchor is satisfied):
+**Suggested remaining waves:**
 
-- Wave 1: bryant-onto-cartography, pearl-causal-dag, braudel-longue-duree, smil-energy-materials, dator-four-archetypes, tetlock-superforecasting
-- Wave 2 (after Bryant/Pearl land): delanda-assemblage, latour-actor-network, massey-for-space, meadows-system-dynamics, west-scaling-laws, castells-network-society, ritchey-morphological-analysis, turchin-structural-demographic, tainter-collapse
-- Wave 3: perez-techno-economic, hidalgo-economic-complexity, sassen-global-cities, brander-deep-future
-- Wave 4: geels-multi-level-perspective, chase-dunn-wallerstein-arrighi
-- Wave 5: mesa-abm
-- Final: write `research/SYNTHESIS.md`
+- **Wave 2** (drafted; not dispatched): delanda-assemblage, latour-actor-network, massey-for-space, meadows-system-dynamics, west-scaling-laws, castells-network-society, ritchey-morphological-analysis, turchin-structural-demographic, tainter-collapse
+- **Wave 3** (after Wave 2 lands; many depend on Turchin/Tainter/Meadows): perez-techno-economic, hidalgo-economic-complexity, sassen-global-cities, brander-deep-future
+- **Wave 4**: geels-multi-level-perspective (needs Perez), chase-dunn-wallerstein-arrighi (needs Braudel + Sassen)
+- **Wave 5**: mesa-abm
+- **Final**: write `research/SYNTHESIS.md`
 
 ---
 
@@ -200,12 +236,15 @@ For each brief:
 
 ## 4.1 Redispatch when prior pilot work is already on main
 
-Some briefs (currently Bryant and Pearl) have pilot-era `findings.md` / `STATUS.md` / `notes/` already merged into main from runs that pre-date the v2 methodology. When you decide to redispatch one of these briefs (e.g., because the pilot fails the §3.5 gate, or because Wave 2+ downstream agents need richer handles than the pilot produced):
+**Status as of resume**: Bryant + Pearl pilots were redispatched under v2 in the 2026-05-23 session and the redispatched findings replaced the pilots on main. No `.py` violations remain. The protocol below is preserved for reference in case a future v2 finding itself needs redispatch (e.g., a Wave 2+ agent fails the §3.5 gate but produces partial work worth carrying forward), and as a worked example of how it was applied — see `research/01-ontology/bryant-onto-cartography/prompt.md` and `research/02-causal-substrate/pearl-causal-dag/prompt.md` for the §4.1 paragraph as actually used.
 
-- **Do not discard the merged work.** Branch the new worktree from main as usual; the prior `findings.md`, `STATUS.md`, and any `notes/` files will be visible inside the worktree.
-- In the redispatch prompt, add an explicit paragraph telling the agent: "A prior pilot run for this brief has already been merged into main. Read the existing `findings.md`, `STATUS.md`, and `notes/` in your brief folder before doing anything else. Treat them as a starting point: keep what is correct and useful, refine what is thin, replace what is wrong, and fill the gaps the §3.5 gate would catch. Do not start from a blank page. Cite the prior findings as a source when you carry forward a claim."
-- **Clean up `.py` violations**: have the agent delete any pre-v2 `.py` files (`schema.py`, `dag.py`, etc.) at the start of its run — `.py` files violate §7. The agent may freely reference their content in the new `findings.md` (as pseudocode, markdown tables, or adjacency-list prose), but the executable files must go before the run ends.
-- The validation gate (§3.5) applies to the new `findings.md`, not the pilot's. The pilot was a draft; the redispatch produces the canonical version.
+When you decide to redispatch a brief whose prior run is already on main:
+
+- **Do not discard the merged work.** Branch the new worktree from main as usual; the prior `findings.md`, `STATUS.md`, and any `notes/` files will be visible inside the worktree. Use a `-v2` (or `-v3`, etc.) suffix on the agent branch name to avoid collision with the merged prior branch.
+- In the redispatch prompt, add an explicit paragraph telling the agent: "A prior run for this brief has already been merged into main at commit `<sha>`. Read the existing `findings.md`, `STATUS.md`, and `notes/` in your brief folder before doing anything else. Treat them as a starting point: keep what is correct and useful, refine what is thin, replace what is wrong, and fill the gaps the §3.5 gate would catch. Do not start from a blank page. Cite the prior findings as a source when you carry forward a claim."
+- **Clean up any code violations**: have the agent delete any `.py` / `.ts` files at the start of its run — these violate §7. The agent may freely reference their content in the new `findings.md` (as pseudocode, markdown tables, or adjacency-list prose), but the executable files must go before the run ends.
+- The validation gate (§3.5) applies to the new `findings.md`, not the prior version. The prior was a draft; the redispatch produces the canonical version.
+- **Budget warning**: as of the 2026-05-23 resume point, both "retries for rejected work" slots in the §5 ~25 cap are already consumed on the Bryant/Pearl pilot redispatches. Any further redispatch goes beyond the cap and requires a note in PROGRESS.md justifying the spend, or a renegotiation with the user.
 
 ---
 
@@ -256,4 +295,19 @@ After ALL agents complete and SYNTHESIS.md is written, produce a single consolid
 
 Interim: keep PROGRESS.md current; that's the user's pull-based visibility into ongoing work.
 
-Now begin. Your first move is to read the context files (section 1), then handle the open Wave 1 work: (a) confirm Bryant has been killed by the user, clean its worktree, dispatch the v2 prompt; (b) dispatch Pearl using the prompt already at `research/02-causal-substrate/pearl-causal-dag/prompt.md`; (c) draft + dispatch the remaining Wave 1 briefs (braudel, smil, dator, tetlock) under the v2 template.
+Now begin.
+
+**Resume context** (2026-05-23 v2 supervisor session, paused mid-Wave-2 by user instruction "pause after drafting"). Wave 0 + Wave 1 are complete on main; 9 Wave 2 prompts are drafted at commit `66cf965` but no Wave 2 worktrees or tabs exist yet.
+
+**Your first move** is to read the context files (section 1), then `research/PROGRESS.md` (source of truth on what landed and when). After that:
+
+1. **Review the 9 drafted Wave 2 prompts** listed in §2's "Wave 2 — drafted but NOT yet dispatched" table. The user paused specifically so these can be reviewed before launch. Tighten any prompt whose role/sources/deliverable section looks thin; the methodology block in each is verbatim from the v2 template and should not be changed.
+2. **Verify pre-launch invariants** (cheap):
+   - `find research/ -name "*.py" -o -name "*.ts"` returns empty (no pre-v2 violations).
+   - `git status` is clean and on `main`.
+   - The 6 stale Wave 1 supacode worktrees (`bryant-onto-cartography-v2`, `pearl-causal-dag-v2`, `braudel-longue-duree`, `smil-energy-materials`, `dator-four-archetypes`, `tetlock-superforecasting`) may still exist; their branches are merged. Either leave them or `supacode worktree delete` — they will not interfere with Wave 2 names. New Wave 2 worktrees use distinct names (e.g., `agent/delanda-assemblage`).
+3. **Dispatch Wave 2** per §4 (9 worktrees + 9 tabs in parallel; append `dispatched` rows to PROGRESS.md; spawn 9 `run_in_background` polls watching each worktree's HEAD for the `Wave 2 findings (v2):` commit message). The Wave 1 v2 dispatches all passed §3.5 on first try — the methodology works when followed. **Heed the budget warning in §5**: there are zero retries available within the ~25 cap if any Wave 2 finding fails.
+4. **Validate + merge** each Wave 2 agent as its background poll fires, per §3.5 and §3.6.
+5. After Wave 2 lands, continue to Wave 3 (4 agents), Wave 4 (2 agents), Wave 5 (1 agent), then write `research/SYNTHESIS.md` per §6.
+
+If the user gave a different instruction at session start that supersedes this resume path, follow theirs.
