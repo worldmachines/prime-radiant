@@ -1,198 +1,422 @@
 # Findings — Levi Bryant, *Onto-Cartography* (schema substrate)
 
-**Agent**: Wave 1 / 01-ontology / bryant-onto-cartography  
-**Source**: *Onto-Cartography: An Ontology of Machines and Media* (Edinburgh UP, 2014), Ch. 1, 6, 8; Larval Subjects blog; matiswiki notes.
+**Agent**: Wave 1 v2 / 01-ontology / bryant-onto-cartography  
+**Sources**: *Onto-Cartography* (Edinburgh UP, 2014) full PDF (Ch.1,6,7,8); Larval Subjects blog (6 posts); NDPR review (Bannon 2015); matiswiki concept notes (7 files); Wave 0 findings.md.
 
 ---
 
 ## Schema (typed, with required fields and allowed values)
 
-See `schema.py` for the authoritative Pydantic v2 implementation. Summary below.
+### Enums (exhaustive)
 
-### Machine (base class)
+| Enum | Members |
+|---|---|
+| `MachineType` | `corporeal \| incorporeal` |
+| `SubstrateType` | `inanimate \| animate \| cognitive \| social \| semiotic` |
+| `PlasticityType` | `rigid \| plastic` |
+| `GravitationalType` | `bright \| dim \| dark \| rogue \| satellite \| black_hole` |
+| `WorldMachinePhase` | `dawn \| day \| dusk` |
+| `PaceLayer` | `nature \| culture \| governance \| infrastructure \| commerce \| fashion` |
+| `Regime` | `clear \| complicated \| complex \| chaotic` |
+| `WorldSystemPosition` | `core \| semi_periphery \| periphery` |
+| `PathType` | `corporeal \| technological \| semiotic \| energetic` |
+| `RelationType` | `symbiotic \| parasitic \| competitive \| neutral` |
+| `FlowType` | `energy \| matter \| information \| semiotic \| capital` |
+| `MapType` | `topographical \| genetic \| vector \| modal` |
+| `EditOp` | `add_machine \| delete_machine \| add_path \| delete_path \| change_throughput \| split_machine \| merge_machines \| reroute_path \| update_state_variable` |
 
-| Field | Type | Required | Notes |
+---
+
+### Machine (base)
+
+| Field | Type | Required | Allowed values / range / unit | Source |
+|---|---|---|---|---|
+| `id` | `str` | ✓ | namespaced: `"machine:arsenale-1500"` | schema convention |
+| `name` | `str` | ✓ | human label | — |
+| `description` | `str` | — | free text | — |
+| `machine_type` | `MachineType` | ✓ | `corporeal \| incorporeal` | Bryant p.6; p.26-28 |
+| `substrate` | `SubstrateType` | ✓ | `inanimate \| animate \| cognitive \| social \| semiotic` | Bryant p.38; matiswiki |
+| `plasticity` | `PlasticityType` | ✓ | `rigid \| plastic` | Bryant p.50-53 |
+| `gravitational_type` | `GravitationalType` | — | `bright \| dim \| dark \| rogue \| satellite \| black_hole`; **derived/cached — never set directly** | Bryant Ch.7 pp.197-211 |
+| `has_interiority` | `bool` | ✓ | `True` = "for-itself" machine; monitors own states | Bryant pp.57-65 |
+| `founded` | `int` | — | year CE (negative = BCE) | — |
+| `dissolved` | `int` | — | year CE | — |
+| `temporal_rate` | `float` | — | significant inputs processed per year; range 0.001–100,000 | Bryant p.158 |
+| `machine_lifespan` | `int` | ✓ | expected total lifespan in years; range 100–100,000 | Wave 0 findings |
+| `world_machine_phase` | `WorldMachinePhase` | ✓ | `dawn \| day \| dusk` | Wave 0 findings |
+| `pace_layer` | `PaceLayer` | ✓ | `nature \| culture \| governance \| infrastructure \| commerce \| fashion` | Stewart Brand layers |
+| `regime` | `Regime` | ✓ | `clear \| complicated \| complex \| chaotic`; MM=complicated, DM=complex, LM=chaotic | Wave 0 findings; Cynefin |
+| `wallerstein_position` | `WorldSystemPosition` | — | `core \| semi_periphery \| periphery` | Wallerstein |
+| `secular_cycle_phase` | `str` | — | Wave 2 stub: Turchin `integrative \| disintegrative` | Wave 2 |
+| `tep_phase` | `str` | — | Wave 3 stub: Perez `installation \| deployment` | Wave 3 |
+| `geels_level` | `str` | — | Wave 4 stub: `niche \| regime \| landscape` | Wave 4 |
+| `inputs` | `list[Throughput]` | — | — | — |
+| `outputs` | `list[Throughput]` | — | — | — |
+| `state_variables` | `list[StateVariable]` | — | Wave 0 canonical names; see repertoire below | Wave 0 findings |
+| `place_id` | `str` | — | containment pointer → Place.id | — |
+
+**Required fields rationale**: `machine_type`, `substrate`, `plasticity`, `has_interiority` are Bryant's own ontological primitives. `world_machine_phase`, `pace_layer`, `regime`, `machine_lifespan` are required by Wave 0 specification.
+
+---
+
+### Place (extends Machine)
+
+A Place IS a Machine. Bryant (p.114): "A world is an ecology of loosely coupled machines linked by machines without any of these machines totalizing world." Place = a stable topological field produced by machine-couplings at a location, itself a machine-assemblage. Separate subclass for containment-query ergonomics only.
+
+**Functional distinction from tight Machine**: A Place's internal relations are *severable* without destroying the ecology. A tight Machine's internal relations, if severed, destroy the machine itself.
+
+| Additional field | Type | Required | Allowed values |
 |---|---|---|---|
-| `id` | `str` | ✓ | namespaced: `"machine:arsenale-1500"` |
-| `name` | `str` | ✓ | human label |
-| `description` | `str` | — | |
-| `machine_type` | `MachineType` | — | `corporeal \| incorporeal` |
-| `substrate` | `SubstrateType` | — | `inanimate \| animate \| cognitive \| social \| semiotic` |
-| `plasticity` | `PlasticityType` | — | `rigid \| plastic` |
-| `gravitational_type` | `GravitationalType` | — | `bright \| dim \| dark \| rogue \| satellite \| black_hole` (relational/cached) |
-| `has_interiority` | `bool` | — | `True` = "for-itself" machine; monitors own states |
-| `founded` | `int` | — | year CE (negative = BCE) |
-| `dissolved` | `int` | — | |
-| `temporal_rate` | `float` | — | Bryant Ch. 6: inputs processed per year |
-| `world_machine_phase` | `WorldMachinePhase` | — | `dawn \| day \| dusk` |
-| `pace_layer` | `PaceLayer` | — | `nature \| culture \| governance \| infrastructure \| commerce \| fashion` |
-| `cynefin_regime` | `CynefinRegime` | — | `clear \| complicated \| complex \| chaotic` |
-| `wallerstein_position` | `WorldSystemPosition` | — | `core \| semi_periphery \| periphery` |
-| `secular_cycle_phase` | `str` | — | Wave 2 stub: Turchin `integrative \| disintegrative` |
-| `tep_phase` | `str` | — | Wave 3 stub: Perez `installation \| deployment` |
-| `geels_level` | `str` | — | Wave 4 stub: `niche \| regime \| landscape` |
-| `inputs` | `list[Throughput]` | — | |
-| `outputs` | `list[Throughput]` | — | |
-| `state_variables` | `list[StateVariable]` | — | populated per Wave |
-| `place_id` | `str` | — | containment pointer |
+| `is_place` | `bool` | ✓ | `True` (discriminator) |
+| `lat` | `float` | — | −90.0 to +90.0 degrees |
+| `lon` | `float` | — | −180.0 to +180.0 degrees |
+| `spatial_extent` | `str` | — | `city \| city-state \| region \| empire \| continent` |
+| `contained_machine_ids` | `list[str]` | — | references to Machine.id or Path.id |
 
-### Place(Machine)
+---
 
-Adds: `is_place=True`, `lat`, `lon`, `spatial_extent`, `contained_machine_ids`.
+### Path (extends Machine)
 
-**Design decision**: Place IS a Machine (flat ontology; Bryant p.233: "there are only worlds composed entirely of machines and couplings between machines which are themselves machines"). Separate subclass for query ergonomics only. The ontological distinction is functional: a Place's internal relations are severable without destroying the ecology; a tight Machine's internal relations, if severed, destroy the machine itself.
+A Path IS a Machine. Bryant (p.143): "Space is conceived of as a network of paths between machines or nodes produced by machines." Paths are "densities and fluid vectors produced by other machines" — they are simultaneously edges (connecting machines) AND nodes (machines in their own right that transform what flows through them). Implementation: Machine subclass with `source_id`/`target_id` = hyperedge.
 
-### Path(Machine)
+Path types (Bryant p.143/149): corporeal (roads, ocean currents, hallways), technological (radio waves, telecoms, capital flows), semiotic (passports, legal categories, DSM classifications, racial designations), energetic (power grids, metabolic flows).
 
-Adds: `is_path=True`, `source_id` (required), `target_id` (required), `path_type`, `relation_type`, `bidirectional`, `gravitational_weight`, `throughputs`.
+| Additional field | Type | Required | Allowed values |
+|---|---|---|---|
+| `is_path` | `bool` | ✓ | `True` (discriminator) |
+| `source_id` | `str` | ✓ | references Machine.id or Place.id |
+| `target_id` | `str` | ✓ | references Machine.id or Place.id |
+| `path_type` | `PathType` | ✓ | `corporeal \| technological \| semiotic \| energetic` |
+| `relation_type` | `RelationType` | ✓ | `symbiotic \| parasitic \| competitive \| neutral` |
+| `bidirectional` | `bool` | ✓ | `True \| False` |
+| `gravitational_weight` | `float` | ✓ | [0.0, 1.0]; path strength |
+| `throughputs` | `list[Throughput]` | — | flows along this path |
 
-**Design decision**: Path IS a Machine (hyperedge). Bryant p.143: "Paths are not something other than machines that flow along them, but rather are themselves densities and fluid vectors produced by other machines." Encoding as a Machine subclass with `source_id`/`target_id` preserves this without requiring a separate edge table. Path types: `corporeal` (roads, sea routes, ocean currents), `technological` (radio, cables), `semiotic` (passports, legal categories, diplomatic rights), `energetic` (power grids, metabolic flows). See Bryant p.149.
-
-**Gravity/power encoding**: `gravitational_weight: float` on Path (path strength); `gravitational_type` enum on Machine (relational network position). The `gravitational_type` is never set independently by an editor — it is a derived/cached annotation recomputed from topology after any structural edit.
-
-**Symbiotic vs. parasitic**: `RelationType` enum on Path (`symbiotic | parasitic | competitive | neutral`).
+---
 
 ### Throughput
 
-Fields: `name`, `flow_type` (`energy | matter | information | semiotic | capital`), `quantity`, `unit`, `description`.
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `name` | `str` | ✓ | e.g., `"timber"`, `"silver_bullion"` |
+| `flow_type` | `FlowType` | ✓ | `energy \| matter \| information \| semiotic \| capital` |
+| `quantity` | `float` | — | numeric magnitude |
+| `unit` | `str` | — | e.g., `"tonnes/yr"`, `"ducats/yr"`, `"workers"` |
+| `description` | `str` | — | qualitative gloss |
+
+---
 
 ### StateVariable
 
-Fields: `name`, `value`, `unit`, `wave_source`.
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `name` | `str` | ✓ | snake_case; use Wave 0 canonical names below |
+| `value` | `float` | ✓ | numeric |
+| `unit` | `str` | — | e.g., `"fraction"`, `"bits"`, `"count"` |
+| `wave_source` | `str` | ✓ | `"wave0"`, `"wave2_turchin"`, etc. |
+| `canon_flag` | `str` | — | `"[CANON]"`, `"[EXTRAP]"`, or null |
 
-`wave_source` tracks which research wave originated the variable (e.g., `"wave0"` for Rao/world-machines state variables). Downstream agents must not overwrite variables from earlier waves without explicit supersede logic.
+**Wave 0 canonical state variable repertoire (all 23 — must use these exact names)**
 
----
+*MM variables (8):*
+`legibility_coverage` (float [0,1]), `cadastral_coverage` (float [0,1]), `print_titles_per_capita` (float, titles/1000ppl/yr), `fiat_progress_credibility` (float [0,1]), `class_agency_delta` (float[6] [-1,+1]), `mm_byproduct_load` (enum: low|moderate|high|critical), `narrative_coherence` (float [0,1]), `excess_complexity_index` (int, count)
 
-## Worked Example: Venice 1500
+*DM variables (8):*
+`pluralism_index` (float, Shannon entropy in bits), `argument_of_progress_adoption` (float [0,1]), `push_fragmentation_count` (int, count), `ontological_doubt_prevalence` (float [0,1]), `zombie_persistence_index` (float [0,1]), `plasticity_demand` (float, normalized rate), `heretic_density` (float, fraction), `regime` (enum — note: also a Machine field; when used as StateVariable, tracks assemblage-level Cynefin regime)
 
-All four objects are instantiated in `VENICE_1500_EXAMPLE` in `schema.py` and serialized cleanly by the `__main__` block.
-
-**Venice** (`Place`): Adriatic hub c.1500. `bright` gravity (dominant commercial node), `plastic` plasticity (adaptable trade network), `day` WM phase (pre-Modernity commercial machine at peak), `governance` pace layer (Doge-council structure), `complex` Cynefin, `core` Wallerstein. State variables: `legibility_coverage=0.72`, `class_agency_ratio=2.1`, `wallerstein_centrality=0.88`.
-
-**Arsenale di Venezia** (`Machine`): State shipyard, Europe's largest industrial complex. `rigid` plasticity (fixed production process), `satellite` gravity (orbits the Venetian state machine), `infrastructure` pace layer. Inputs: timber, skilled labor, iron fittings. Outputs: war galleys, naval capacity. `temporal_rate=365.0` (daily production decisions).
-
-**Venice–Constantinople route** (`Path`, corporeal): Bidirectional, symbiotic. `dusk` WM phase (route degraded post-1453 Ottoman conquest but not severed). `gravitational_weight=0.85`. Silver east; silks west. `secular_cycle_phase=disintegrative`.
-
-**Venice–Alexandria route** (`Path`, corporeal): Unidirectional, parasitic. Venice extracts spice re-export margin without producing spices. `rigid` (Ottoman Levant control = path constraint). `gravitational_weight=0.90`.
-
----
-
-## Machine Typology ↔ Dawn / Day / Dusk Mapping
-
-The gravitational typology (bright / dim / dark / rogue / satellite / black_hole) and the plasticity typology (rigid / plastic) map onto the world-machine lifecycle as follows.
-
-### Dawn machine → rogue + plastic
-
-A Dawn machine erupts into existing assemblages from outside the current order, transforming relations without having been invited. Bryant defines rogue objects as those that "pass in and out of assemblages, breaking with relations, as well as modifying relations in the assemblages into which they enter." This is precisely the Dawn machine's mode: Spinoza inside late Scholasticism, Gutenberg inside manuscript culture, generative AI inside late Modernity. `plasticity=plastic` reflects the Dawn machine's unfinished structure — it is still reorganizing around its own outputs, not yet consolidated.
-
-### Day machine → bright + rigid (increasingly)
-
-A Day machine is the gravitational hub of its era. Bright objects "exercise gravity that influences and defines the paths of most other objects in their vicinity." Rigidity increases as the machine consolidates: processes become legible, roles fixed, institutions calcified. The Modernity Machine at Day peak (1700–1900): `bright`, `rigid`, `complicated` Cynefin (optimization possible within known constraints).
-
-### Dusk machine → bright→dim + rigid + no plasticity
-
-A Dusk machine retains its infrastructure (still bright in legacy networks) but loses the capacity to attract new satellites. Its rigidity, once a feature (standardization), becomes a liability: it cannot reorganize in response to the Dawn machine's path-rerouting. The "energetic zombie" (Rao) = machine still running its operations but no longer generating the outputs that justified its existence. `gravitational_type` degrades: bright → satellite → dim as the network topology shifts around it.
-
-### Bracketing as path-rerouting
-
-The Divergence Machine "brackets" the Modernity Machine rather than subverting it. In Bryant's topological framework, bracketing is not deconstruction but de-centering: the DM creates new paths that bypass MM's choke points (its bright objects), making them progressively dim. The MM's legibility apparatus (state bureaucracies, credentialing systems, standardized media) becomes dim not because it is destroyed but because new paths route around it. The simulator operationalizes this as: `reroute_path` operations that shift `target_id` from MM-controlled Places to DM-controlled Places, gradually reducing MM nodes' `gravitational_weight` connections and triggering a `gravitational_type` recomputation from `bright` to `satellite`.
+*LM variables (7, all carry canon_flag):*
+`capture_resistance_index` ([CANON], float [0,1]), `generative_ai_soc_proximity` ([CANON-framing/EXTRAP-values], float [0,1]), `new_nature_density` ([CANON-concept/EXTRAP-metric], float), `liveness_temporal_coupling` ([CANON-def/EXTRAP-measurement], float [0,1]), `rewilding_fraction` ([CANON-def/EXTRAP-metric], float [0,1]), `self_organized_criticality_proximity` ([EXTRAP], float [0,1]), `machine_lifespan` ([CANON-trend/EXTRAP-LM], int years)
 
 ---
 
-## Pre-1800 Applicability — Per-Machine Assessment
+### Architectural decisions (pinned)
 
-Bryant develops onto-cartography through contemporary examples (fiber optic cables, DSM categories, company scrip) but the ontology is explicitly presented as universal — "there are only machines and couplings between machines." Assessment per machine type:
-
-**Corporeal inanimate machines (roads, aqueducts, sea routes, walls)**: Fully applicable to all historical periods. The Roman road network, the Grand Canal, the Silk Road are corporeal paths in Bryant's sense. No theoretical adjustment needed.
-
-**Corporeal animate machines (armies, agrarian populations, ecosystems)**: Fully applicable. A 13th-century Mongol cavalry unit is a machine with specific throughputs (horses, fodder, information flows) and temporal rates (rate of advance per season).
-
-**Incorporeal semiotic machines (legal codes, canonical texts, currencies)**: Fully applicable and historically pervasive. The Magna Carta (1215), the Quran (7th c.), Justinian's *Corpus Juris Civilis* (6th c.) are incorporeal machines in Bryant's sense: iterable, retaining identity across material instantiations, exercising gravity on assemblages without being reducible to any particular copy. The condition for applicability is script — once writing exists, incorporeal machines exist.
-
-**Social machines (empires, guilds, city-states)**: Fully applicable. The Ottoman Porte, the Hanseatic League, Song Dynasty bureaucracy are social machines. The challenge is measurement: the `state_variables` (e.g., `legibility_coverage`) are harder to pin for pre-statistical periods. Recommended practice: use qualitative ordinal values with wide uncertainty bounds for pre-1600 nodes, flagged as `[EXTRAP]` following Wave 0 convention.
-
-**Cognitive machines (universities, epistemological systems, philosophical schools)**: Applicable with care. The medieval university (Bologna 1088, Paris 1150) is a cognitive machine — a system of operations for producing trained knowers. Aristotelian scholasticism is an incorporeal cognitive machine that exercises gravity on the European intellectual network from ~1200–1600. Pre-Columbian Cahokia poses a harder case: the absence of writing limits incorporeal machine density, but corporeal machines (mound complexes, maize agriculture, river-path networks) operate as fully as anywhere. The machine/place/path triad applies; the data coverage does not.
-
-**Position**: The triad is ontologically universal. The limit is epistemological: we can only populate `state_variables` for periods that left legible records. Simulator should carry a `legibility_overhead` penalty for pre-1600 nodes (following Wave 0 recommendation: uncertainty multiplier ≥2× for non-European nodes before ~1600).
+| Decision | Justification |
+|---|---|
+| **Place IS Machine** | Bryant's flat ontology (p.114): only machines and couplings between machines. Subclass for query ergonomics; functional distinction is severable (Place) vs. tight (Machine) internal relations. |
+| **Path IS Machine (hyperedge)** | Bryant p.143: paths are "produced by machines" and are themselves machines; they transform what flows through them. Implemented as Machine subclass with source_id/target_id. |
+| **`gravitational_type` is derived/cached** | Relational and transitory, not intrinsic (p.198): "one and the same machine can be one type of object in one assemblage and another type in another." Recomputed from network topology after any structural edit; never set independently by editor. |
+| **`symbiotic/parasitic` as RelationType on Path** | Simplest encoding of Bryant's relational typology; avoids separate Relation object table. |
+| **`heavy/light` not a schema field** | Bryant does not use "heavy"/"light" as explicit technical terms. The distinction is inferential from the gravitational typology (heaviness ≈ high gravitational_weight + many satellite dependencies). Implemented as query over gravitational_weight distribution, not a stored field. |
+| **`regime` = canonical Wave 0 name** | Wave 0 spec mandates `regime`. Pilot used `cynefin_regime` — same concept; reconciled to `regime` in v2. |
 
 ---
 
-## Map Types Operationalized — UI Layers vs. Queries
+## Worked example: Venice 1500
 
-Bryant Ch. 8, pp. 257–267, defines four practices within geophilosophical cartography. Below each is pinned as a concrete simulator component.
+Four Bryant-ontological objects fully instantiated. Every field populated.
 
-### 1. Topographical map (Bryant p.259)
+### Venice (Place)
 
-> "A sort of snapshot of worlds or assemblages at a particular point in time."
+| Field | Value |
+|---|---|
+| `id` | `"place:venice-lagoon-1500"` |
+| `name` | `"Venice"` |
+| `description` | `"Lagoon city-state at peak commercial and naval power c.1500. Adriatic hub; dominant spice re-exporter to northern Europe. Bright object in proto-MM commercial network."` |
+| `machine_type` | `corporeal` |
+| `substrate` | `social` |
+| `plasticity` | `plastic` |
+| `gravitational_type` | `bright` (derived) |
+| `has_interiority` | `True` (Doge-council monitors and adjusts own operations) |
+| `founded` | `421` (CE, traditional founding) |
+| `dissolved` | `null` (still operating 1500) |
+| `temporal_rate` | `50.0` (significant governance decisions/yr) |
+| `machine_lifespan` | `1400` (est. ~421–1797 CE = ~1376 yr total arc) |
+| `world_machine_phase` | `day` |
+| `pace_layer` | `governance` |
+| `regime` | `complex` |
+| `wallerstein_position` | `core` |
+| `secular_cycle_phase` | `"integrative"` |
+| `tep_phase` | `null` |
+| `geels_level` | `"regime"` |
+| `is_place` | `True` |
+| `lat` | `45.44` |
+| `lon` | `12.33` |
+| `spatial_extent` | `"city-state"` |
+| `contained_machine_ids` | `["machine:arsenale-1500", "machine:rialto-market-1500", "machine:doge-palace-1500"]` |
+| `place_id` | `null` (top-level Place) |
 
-Four sub-elements the topographer must track: (a) bright objects and their satellites; (b) machine linkages and flows between them; (c) energy sources each machine draws on; (d) material outputs produced.
+**State variables (Venice):**
 
-**Operationalization**: **UI layer** — current-state graph view. Query: `GET /snapshot?time=T&place_id=P` returns all Machines, Places, Paths at time T within scope P, rendered as a node-link diagram with `gravitational_weight` as edge thickness and `gravitational_type` as node color. This is the default view of the Prime Radiant display.
-
-### 2. Genetic map (Bryant p.263)
-
-> "Genetic maps chart the genesis or history of how particular worlds came to be."
-
-Two functions: (a) epoché — defamiliarizes the present by showing assemblages that no longer seem natural or necessary; (b) reveals contingency — "things have been otherwise, and therefore they are not a product of 'nature' in the pre-Darwinian sense." Exemplars: Marx (*Capital* as historical analysis), Braudel, DeLanda.
-
-**Operationalization**: **Query mode** — backward temporal lineage traversal. Query: `GET /lineage/{machine_id}?depth=N` returns a temporal DAG of predecessor machines/paths that produced the current assemblage. The Prime Radiant's "how did we get here" query. Edges in the DAG are `Path` objects with `path_type=semiotic` or `corporeal` depending on what mediated the historical coupling.
-
-### 3. Vector map (Bryant p.264–265)
-
-> "Vector maps are mappings of the future based on gravitational tendencies operating in the present. They are maps — always fallible — that allow us to anticipate the future."
-
-Exemplars: James Hansen (climate trajectories), Marx (*Capital* as trajectory projection), Philip K. Dick (surveillance futures). Bryant explicitly marks these as fallible anticipations, not predictions.
-
-**Operationalization**: **UI layer** — directional flow tensor overlay on the topographical view. Query: `POST /simulate?mode=vector&steps=N` extrapolates current machine interactions N steps forward under the assumption of no external interventions. Returns a probability-weighted trajectory graph. This is the Prime Radiant's "where is this going" function — "a model, not a prediction" (per the Asimov frame).
-
-### 4. Modal map (Bryant p.266)
-
-> "Modal maps chart how we might actively produce a particular future were we to add or subtract certain machines populating an ecology. They are a sort of synthesis of topographical maps and vector maps."
-
-Domain: activists, militants, generals. The question is "how would we have to change the existing assemblage to produce this world?"
-
-**Operationalization**: **LLM constraint query** — the Prime Radiant's core intervention function. Query: `POST /modal-query` with a set of proposed `EditOp`s (machine additions/deletions, path reroutings). Returns: (a) the resulting vector map under the proposed intervention, (b) which `gravitational_type` assignments change, (c) which world-machine phase transitions become more or less probable. This is the "revisable plan" function that makes the Prime Radiant a living document rather than a prediction.
+| name | value | unit | wave_source | canon_flag |
+|---|---|---|---|---|
+| `legibility_coverage` | 0.72 | fraction | wave0 | null |
+| `class_agency_delta` | [−0.3, −0.4, −0.5, −0.1, −0.2, −0.2] | [-1,+1] per relation | wave0 | null |
+| `fiat_progress_credibility` | 0.65 | fraction | wave0 | null |
+| `narrative_coherence` | 0.70 | fraction | wave0 | null |
 
 ---
 
-## Edit-Language for LLM Proposal Agent
+### Arsenale di Venezia (Machine)
 
-The `EditOp` enum in `schema.py` defines well-formed edits. Constraints and predicates:
+| Field | Value |
+|---|---|
+| `id` | `"machine:arsenale-1500"` |
+| `name` | `"Arsenale di Venezia"` |
+| `description` | `"State shipyard — Europe's largest industrial complex c.1500. Peak output ~one galley per day. Satellite to the Venetian state (doge-palace-1500)."` |
+| `machine_type` | `corporeal` |
+| `substrate` | `inanimate` |
+| `plasticity` | `rigid` |
+| `gravitational_type` | `satellite` (derived; orbits Venice state) |
+| `has_interiority` | `False` |
+| `founded` | `1104` |
+| `dissolved` | `null` |
+| `temporal_rate` | `365.0` (daily production decisions) |
+| `machine_lifespan` | `800` (est. operating lifespan) |
+| `world_machine_phase` | `day` |
+| `pace_layer` | `infrastructure` |
+| `regime` | `complicated` |
+| `wallerstein_position` | `core` |
+| `secular_cycle_phase` | `"integrative"` |
+| `geels_level` | `"regime"` |
+| `place_id` | `"place:venice-lagoon-1500"` |
+
+**Inputs:**
+
+| name | flow_type | quantity | unit |
+|---|---|---|---|
+| `timber` | matter | 10,000 | tonnes/yr |
+| `skilled_labor` | energy | 3,000 | workers |
+| `iron_fittings` | matter | 500 | tonnes/yr |
+
+**Outputs:**
+
+| name | flow_type | quantity | unit |
+|---|---|---|---|
+| `war_galleys` | matter | 100 | ships/yr |
+| `naval_capacity` | information | null | Mediterranean power-projection radius (qualitative) |
+
+**State variables (Arsenale):**
+
+| name | value | unit | wave_source |
+|---|---|---|---|
+| `legibility_coverage` | 0.85 | fraction | wave0 |
+| `mm_byproduct_load` | — | enum | wave0 |
+
+*(mm_byproduct_load = low at Arsenale level; the state-level byproduct load is Venice's.)*
+
+---
+
+### Venice–Constantinople galley route (Path)
+
+| Field | Value |
+|---|---|
+| `id` | `"path:venice-constantinople-1500"` |
+| `name` | `"Venice–Constantinople galley route"` |
+| `description` | `"Corporeal sea route + semiotic treaty path (Venetian trading-quarter rights granted 1082). Silver east; silks and spices west. Dusk-phase by 1500 — Ottoman conquest 1453 disrupts but does not sever."` |
+| `machine_type` | `corporeal` |
+| `substrate` | `inanimate` |
+| `plasticity` | `plastic` |
+| `gravitational_type` | `bright` (derived; organizes eastern Mediterranean trade) |
+| `has_interiority` | `False` |
+| `founded` | `1082` |
+| `dissolved` | `null` |
+| `temporal_rate` | `12.0` (voyages/yr) |
+| `machine_lifespan` | `500` |
+| `world_machine_phase` | `dusk` |
+| `pace_layer` | `commerce` |
+| `regime` | `complicated` |
+| `wallerstein_position` | `core` |
+| `secular_cycle_phase` | `"disintegrative"` |
+| `geels_level` | `"regime"` |
+| `is_path` | `True` |
+| `source_id` | `"place:venice-lagoon-1500"` |
+| `target_id` | `"place:constantinople-1500"` |
+| `path_type` | `corporeal` |
+| `relation_type` | `symbiotic` |
+| `bidirectional` | `True` |
+| `gravitational_weight` | `0.85` |
+| `place_id` | `"place:venice-lagoon-1500"` |
+
+**Throughputs (Constantinople path):**
+
+| name | flow_type | quantity | unit |
+|---|---|---|---|
+| `silver_bullion` | capital | 50,000 | ducats/yr (eastbound) |
+| `eastern_silks` | matter | 200 | tonnes/yr (westbound) |
+| `spices` | matter | 150 | tonnes/yr (westbound via re-export) |
+
+---
+
+### Venice–Alexandria spice route (Path)
+
+| Field | Value |
+|---|---|
+| `id` | `"path:venice-alexandria-1500"` |
+| `name` | `"Venice–Alexandria spice route"` |
+| `description` | `"Adriatic-Levantine sea route. Venice monopoly on spice re-export to northern Europe. Parasitic: Venice extracts margin without producing the spices. Rigid = Ottoman control of Levant choke point."` |
+| `machine_type` | `corporeal` |
+| `substrate` | `inanimate` |
+| `plasticity` | `rigid` |
+| `gravitational_type` | `satellite` (derived; orbits Ottoman-controlled Levant network) |
+| `has_interiority` | `False` |
+| `founded` | `1000` (est.) |
+| `dissolved` | `null` |
+| `temporal_rate` | `4.0` (voyages/yr) |
+| `machine_lifespan` | `600` |
+| `world_machine_phase` | `dusk` |
+| `pace_layer` | `commerce` |
+| `regime` | `complicated` |
+| `wallerstein_position` | `core` |
+| `secular_cycle_phase` | `"disintegrative"` |
+| `geels_level` | `"regime"` |
+| `is_path` | `True` |
+| `source_id` | `"place:venice-lagoon-1500"` |
+| `target_id` | `"place:alexandria-1500"` |
+| `path_type` | `corporeal` |
+| `relation_type` | `parasitic` |
+| `bidirectional` | `False` |
+| `gravitational_weight` | `0.90` |
+| `place_id` | `"place:venice-lagoon-1500"` |
+
+**Throughputs (Alexandria path):**
+
+| name | flow_type | quantity | unit |
+|---|---|---|---|
+| `spices` | matter | 500 | tonnes/yr (pepper, cinnamon, cloves) |
+| `silver` | capital | 30,000 | ducats/yr |
+
+---
+
+## Machine typology ↔ Dawn/Day/Dusk mapping
+
+| World-machine phase | Gravitational type | Plasticity | Bryant rationale |
+|---|---|---|---|
+| **Dawn** | `rogue` initially → `bright` (if successful) | `plastic` | Rogue objects "erupt out of nowhere and change everything" (Larval Subjects 2012). A Dawn machine enters existing assemblages from outside the current order. Plastic = still reorganizing around own outputs, not consolidated. |
+| **Day** | `bright` (peak) | `rigid` (increasingly) | Bright objects gravitationally overcode movements of other machines (p.202-205). Rigidity increases as machine consolidates: processes legible, roles fixed, institutions calcified. Complicated Cynefin = optimization within known constraints. |
+| **Dusk** | `bright → satellite → dim` (degrading) | `rigid` (no exit) | A Dusk machine retains its infrastructure (still bright in legacy networks) but loses capacity to attract new satellites. The "energetic zombie" = machine still running operations but not generating outputs that justified its existence. `gravitational_type` degrades as new paths route around it. |
+
+**Bracketing as path-rerouting**: The Divergence Machine "brackets" the Modernity Machine (per Rao) not by subverting it but by de-centering it. In Bryant's terms: new paths are built that bypass MM choke points, making MM bright objects progressively `dim`. Operationalized as: `reroute_path` operations shifting `target_id` from MM-controlled Places to DM-controlled Places, reducing MM nodes' `gravitational_weight`, triggering recomputation from `bright` to `satellite`.
+
+---
+
+## Pre-1800 applicability — per-substrate assessment
+
+Bryant presents onto-cartography as universal ("there are only machines and couplings between machines"). Assessment:
+
+| Substrate type | Pre-1800 applicability | Notes |
+|---|---|---|
+| Corporeal inanimate (roads, aqueducts, sea routes, walls) | **Full** | Roman road network, Grand Canal, Silk Road = corporeal paths. No adjustment needed. |
+| Corporeal animate (armies, agrarian populations, ecosystems) | **Full** | Mongol cavalry = machine with specific throughputs and temporal rates. |
+| Incorporeal semiotic (legal codes, canonical texts, currencies) | **Full** | Magna Carta, the Quran, Justinian's Corpus Juris = incorporeal machines. Condition: requires script. Applies wherever writing exists. |
+| Social (empires, guilds, city-states) | **Full** | Ottoman Porte, Hanseatic League, Song Dynasty bureaucracy = social machines. Challenge: state_variables harder to pin pre-statistics. Use qualitative ordinal values with uncertainty; flag [EXTRAP]. |
+| Cognitive (universities, epistemological systems) | **Applicable with care** | Medieval university (Bologna 1088) = cognitive machine. Pre-Columbian Cahokia: limited incorporeal machine density; corporeal machines (mound complexes, maize agriculture, river-paths) fully applicable. |
+
+**Position**: The triad is ontologically universal. The limit is epistemological: state_variables only populable for periods with legible records. Simulator should carry `legibility_coverage` uncertainty multiplier ≥ 2× for non-European nodes before ~1600 CE, following Wave 0 recommendation.
+
+---
+
+## Map types operationalized — UI layers vs queries
+
+Bryant Ch.8, pp.257-267 defines four cartographic practices (within geophilosophy's three practices: cartography, deconstruction, terraformation). Each pinned as a simulator component.
+
+| Map type | Bryant definition (page) | Simulator operationalization |
+|---|---|---|
+| **Topographical** (p.257-263) | "A sort of snapshot of worlds or assemblages at a particular point in time." Four elements: bright objects + satellites; machine linkages + flows; energy sources; material outputs. | **UI layer — current-state graph view.** `GET /snapshot?time=T&place_id=P` returns all Machines/Places/Paths at time T. Rendered as node-link diagram: `gravitational_weight` = edge thickness; `gravitational_type` = node color. Default Prime Radiant display. |
+| **Genetic** (p.263-264) | "Genetic maps chart the genesis or history of how particular worlds came to be." Functions: epoché (defamiliarization) + reveals contingency. | **Query mode — temporal lineage traversal.** `GET /lineage/{machine_id}?depth=N` returns temporal DAG of predecessor machines/paths. The "how did we get here" query. |
+| **Vector** (p.264-265) | "Maps of the future based on gravitational tendencies operating in the present. Always fallible." Exemplars: Hansen's climate projections, Marx in *Capital*. | **UI layer — directional flow tensor overlay on topographical view.** `POST /simulate?mode=vector&steps=N` extrapolates N steps forward under no-intervention assumption. Returns probability-weighted trajectory. The "where is this going" function. |
+| **Modal** (p.266-267) | "Charts how we might actively produce a particular future were we to add or subtract certain machines. A synthesis of topographical + vector maps." Domain: activists, militants, engineers. | **LLM constraint query.** `POST /modal-query` with proposed EditOps. Returns: (a) resulting vector map under intervention; (b) changed `gravitational_type` assignments; (c) affected world-machine phase transition probabilities. The "revisable plan" function. |
+
+Warning (Bryant p.259): "The central actors of assemblages will often be surprising" — avoid topographies that over-represent human/semiotic machines at the expense of technological/material ones (fiber optic cables, container ships, clock systems). The cartographic limits from Ch.8 pp.285-286 apply to all four types.
+
+---
+
+## Edit-language for LLM proposal agent
 
 | Operation | Precondition | Notes |
 |---|---|---|
-| `add_machine(m: Machine)` | None | New machine enters as `dark` (no relations); `gravitational_type` recomputed after first path added |
-| `delete_machine(id)` | No dependent Path with this machine as source/target | If dependent paths exist, must `delete_path` or `reroute_path` first |
-| `add_path(p: Path)` | `source_id` and `target_id` exist | Triggers `gravitational_type` recomputation for connected nodes |
-| `delete_path(id)` | Path exists | Bryant's deconstruction: severs structural coupling |
-| `change_throughput(machine_id, throughput)` | Machine exists | Approximate energy balance check on outputs |
-| `split_machine(id, parts: list[Machine])` | Parts must collectively inherit all external paths | Conservation: all external `source_id`/`target_id` references must be updated |
-| `merge_machines(ids, result: Machine)` | All ids exist | Result inherits union of all external paths; internal paths deleted |
-| `reroute_path(path_id, new_target_id)` | Both path and new target exist | Core DM-bracketing-MM operation |
-| `update_state_variable(machine_id, sv)` | Machine exists | `wave_source` field must be set; earlier waves' variables not overwritten |
+| `add_machine(m: Machine)` | None | Enters as `dark`; `gravitational_type` recomputed after first path added. |
+| `delete_machine(id)` | No dependent Path with this machine as source/target | Delete or reroute dependent paths first. |
+| `add_path(p: Path)` | `source_id` and `target_id` both exist | Triggers `gravitational_type` recomputation for connected nodes. |
+| `delete_path(id)` | Path exists | Bryant's deconstruction: severs structural coupling. |
+| `change_throughput(machine_id, throughput)` | Machine exists | Energy balance check on outputs (approximate). |
+| `split_machine(id, parts: list[Machine])` | Parts collectively inherit all external paths | All external `source_id`/`target_id` references must update. |
+| `merge_machines(ids, result: Machine)` | All ids exist | Result inherits union of external paths; internal paths deleted. |
+| `reroute_path(path_id, new_target_id)` | Path and new target both exist | Core DM-bracketing-MM operation. |
+| `update_state_variable(machine_id, sv)` | Machine exists; `wave_source` set | Earlier waves' variables not overwritten without explicit supersede. |
 
 **Consistency predicates** (flag, not hard block):
 - Deleting a `bright` object without rerouting its satellites → orphan warning.
-- `gravitational_type` is never set by `add_machine` directly — always derived.
-- `temporal_rate` must be `> 0`.
-- A `Place` must not appear as `source_id` or `target_id` in a `Path` unless it is the Place the Path exits from/arrives at.
-- `dissolve_year` must be greater than `founded` if both set.
-
-**Well-formedness under Bryant's ontology**: An edit violates topological constraints if it assumes action at a distance — i.e., if it creates an effect between two machines without an explicit mediating Path. The LLM agent should be prompted: "no machine can affect another without a path between them."
+- `gravitational_type` never set by `add_machine` directly — always derived.
+- `temporal_rate` must be > 0.
+- `dissolved` must be > `founded` if both set.
+- No machine can affect another without an explicit mediating Path (Bryant's no-action-at-distance axiom, p.119).
 
 ---
 
-## Open Theoretical Questions
+## Open theoretical questions
 
-**1. Gravitational type recomputation trigger.** `gravitational_type` is relational and cached. The schema stores it as an annotation on Machine, but the simulator must define: when is it recomputed? After every `add_path` / `delete_path`? On a time-step schedule? The recomputation algorithm (PageRank-style on the path graph weighted by `gravitational_weight`) is not specified in this schema — left for the graph engine to implement.
+1. **Gravitational recomputation trigger**: `gravitational_type` is relational and cached. Recomputation algorithm (PageRank-style on path graph weighted by `gravitational_weight`) not specified here — left for graph engine.
 
-**2. Temporal heterogeneity is underspecified.** `temporal_rate` is a single float — a crude approximation of Bryant's genuine temporal pluralism (Ch. 6: "time is the rate at which a machine can receive inputs and carry out operations"). Bryant's argument is that machines with radically different temporal rates (the Amish and the stock market) inhabit effectively different worlds even when spatially proximate. A production simulator would need heterogeneous clocks — different machines advancing at different rates within each tick. The `temporal_rate` field creates the hook; the simulation engine must honor it.
+2. **Temporal heterogeneity underspecified**: `temporal_rate` is a single float — crude approximation of Bryant's pluralistic time (p.158: "time is the rate at which a machine can engage in operations"). Production simulator needs heterogeneous clocks. The field is the hook.
 
-**3. Incorporeal machines lack instantiation tracking.** The schema has `machine_type=incorporeal` but does not track which corporeal machines are currently instantiating the incorporeal one. Bryant p.235: incorporeal machines are *iterable* — their existence depends on corporeal media. A many-to-many `instantiated_by: list[str]` relation is architecturally needed. Left for Wave 5 (network/information layer) if the schema proves insufficient.
+3. **Incorporeal machines lack instantiation tracking**: `machine_type=incorporeal` but no `instantiated_by: list[str]` relation. Bryant (pp.235): incorporeal machines are *iterable* — their existence depends on corporeal media. Many-to-many relation architecturally needed; deferred to Wave 5.
 
-**4. Place/Machine boundary fluidity.** The schema resolves Place as a Machine subclass. In practice, real assemblages resist stable classification: Venice is a Machine (with tight internal relations that, if severed, destroy it) AND a Place (a container for the Arsenale, the Rialto, etc.). The current design treats this as a modeler's choice — flag the node as `is_place=True` when the containment function is primary. Edge cases (an empire as a Place that is also a Machine) will require the LLM agent to pick the dominant function and note the tension in `description`.
+4. **Place/Machine boundary fluidity**: Venice is simultaneously a Machine (tight internal relations) AND a Place (container for Arsenale etc.). Modeler's choice: flag `is_place=True` when containment function is primary. Edge cases require LLM agent to pick dominant function and note tension in `description`.
 
-**5. Liveness and for-itself machines.** Bryant's distinction between "for-itself" machines (those that monitor and regulate their own states, paying themselves first) and other machines anticipates Rao's Liveness Machine. The `has_interiority` boolean captures this. But the LM's proposed core optimization — capture-resistance, self-organized criticality, "a process condition in which time tells memory how to grow" — is not representable as a state variable. The `memory_time_coupling_score` variable from Wave 0 is a proxy. This is the hardest open question for the simulator: the LM may require a qualitatively different formalism, not just additional state variables.
+5. **Liveness and for-itself machines**: `has_interiority=True` captures Bryant's minimal operational self-reference. But the LM's capture-resistance and self-organized criticality may require qualitatively different formalism. `liveness_temporal_coupling` and `capture_resistance_index` (from Wave 0) are the current proxies.
 
-**6. Deconstruction as a practice is underrepresented.** Bryant's geophilosophy has three practices: cartography, deconstruction, terraformation. The edit-language covers cartography (add/remove nodes) and terraformation (build new assemblages) but deconstruction — specifically severing energetic dependencies to open freedom of movement for captured satellites — lacks a dedicated operation with political intentionality. `delete_path` is the mechanical correlate but misses Bryant's normative dimension: deconstruction targets specific relations to liberate specific machines. A `deconstruct_path(path_id, freed_machine_id)` operation could be added without schema changes, as a named composition of `delete_path` + `update_state_variable` on the freed machine.
+6. **Deconstruction lacks a dedicated edit-op**: Bryant's geophilosophy distinguishes *deconstruction* (severing oppressive energetic dependencies with political intentionality) from mere `delete_path`. A `deconstruct_path(path_id, freed_machine_id)` operation could be added as a named composition of `delete_path` + `update_state_variable` on the freed machine, without schema changes.
+
+---
+
+## Source index
+
+### Read directly by this agent
+
+- Bryant, *Onto-Cartography* (Edinburgh UP, 2014) full PDF — via sub-subagent (book found locally at `/Users/aneeshsathe/Code/matiswiki/essays/raw_sources/onto-cartography.pdf`); all page refs verified
+- Wave 0 findings.md (`/Users/aneeshsathe/Code/prime-radiant/research/00-world-machines-eras/findings.md`) — 4325 words, read directly
+- `brief.md` — read directly
+- `Prime Radiant.md` — read directly
+- matiswiki concept files (7): `onto-cartography.md`, `bryant-machine-concept.md`, `bryant-object-typology.md`, `bryant-gravity-as-power.md`, `bryant-topology-of-worlds.md`, `bryant-pluralism-of-worlds.md`, `limits-of-mapping-bryant.md` — read directly
+- Pilot `findings.md`, `STATUS.md`, `schema.py` — read directly
+
+### Read by sub-subagents
+
+- Bryant, *Onto-Cartography* Ch.1, 6, 7, 8 (full PDF extraction) → notes: `bryant-onto-cartography-book.md`
+- Larval Subjects blog (6 posts fetched) + NDPR review (Bannon 2015) → notes: `larval-subjects-notes.md`
+
+### Key gaps
+
+- Bryant's *Democracy of Objects* (Open Humanities Press, 2011) — not read in this run; its substrate ontology (virtual/local distinction, powers vs. qualities) is referenced via matiswiki secondaries
+- "Heavy/light" as explicit technical terms confirmed absent from Bryant's text; distinction reconstructed inferentially from Ch.7 gravitational typology
