@@ -1058,4 +1058,307 @@ Each entry: **what the briefs disagreed on**, the **reconciliation chosen**, and
 
 ---
 
-(Sections §5 — 5 reconciliations — and §6 — open questions — to follow in Step 4.)
+## §5 — The 5 reconciliations (Step 4)
+
+Each reconciliation is decided **from research only**, with no exposure to the prior supervisor's prescribed spec (`brief.md` Appendices A/B), `MVP_PLAN.md §2`, or `research/SYNTHESIS.md §2`. Where research is genuinely silent on a decision criterion, the gap is flagged as a Step-4 open question and propagated into §6.
+
+### §5-R1 — Coupling severity representation: `black_hole_dependency` kind OR `severity_scalar` field?
+
+**Cited evidence.**
+- `01-cross-era-coupling-typology/findings.md` pins 6 cross-era coupling kinds: `zombie_dependency, adapted_inheritance, hostile_inheritance, parasitic_extraction, substrate_provision, sublimation_coupling`. None encode existential single-node dependency.
+- `09-atlas/dm-mm-industrial-stubs/findings.md` §3.3.9 explicitly defers the decision: "ASML→TSMC is a single-node chokepoint where failure collapses the entire semiconductor supply chain within 2–3 years. No existing `Coupling.kind` captures severity of single-node existential dependency. Fix: add `black_hole_dependency` to Coupling.kind, OR add `severity_scalar: float` to Coupling."
+- `01-bryant` Ch. 7 includes `black_hole` in the `GravitationalType` enum — Bryant's typology already has a primitive for "single-node gravitational dominance"; the language is established at the node level.
+
+**Decision.** **Both.** Add `black_hole_dependency` as a value in `CrossEraCouplingKind` (§3.19); ALSO add an optional `severity_scalar: float ∈ [0.0, 1.0]` field to both `Coupling` (§2.4) and `CrossEraCoupling` (§2.5).
+
+**Rationale.** The atlas language ("severity of single-node existential dependency") signals that two things are at stake:
+
+1. A **typological distinction** — `black_hole_dependency` is qualitatively different from `substrate_provision`. Substrate is foundational but typically reproducible (DARPA → ARPANET → TCP/IP has multiple substrate-provision targets that could in principle have been provided by other actors). A black-hole dependency is *not reproducible at all* — there is no alternative single source. This is a kind, not a degree.
+2. A **gradient** — within any kind, severity matters. A `parasitic_extraction` with severity 0.9 (Facebook gutting newspaper ad revenue) is operationally different from one at severity 0.3 (a niche extractor). A `substrate_provision` with severity 0.9 is harder to substitute than one at 0.3.
+
+Picking only the new enum value loses the gradient; picking only the scalar loses the typological distinction (black-hole-style would degrade into "high-severity substrate_provision," which is wrong — single-node existential dependency is a different relationship). Adopting both keeps the kind/severity orthogonal, matching Bryant's flat-ontology preference for orthogonal categorical and continuous attributes.
+
+**Discriminator rule for `black_hole_dependency` vs. `substrate_provision`+high-severity** (added to §3.19 commentary): the schema considers a CrossEraCoupling a `black_hole_dependency` when ALL of the following hold:
+- Severity scalar ≥ 0.85.
+- No viable alternative substrate Machine exists in the same `path_type`.
+- Substitution time-to-replace > 18 months under crisis pressure.
+- The target's `gravitational_type` is `black_hole` (Bryant-derived).
+
+Below those thresholds, `substrate_provision` with `severity_scalar` is the correct encoding.
+
+**Flagged open question.** Whether the schema should *auto-detect* black-hole-promotion via the four-criterion rule or whether the analyst sets `kind` explicitly. v0.1 keeps the analyst in the loop; promotion-auto-detection is a v0.2 feature.
+
+### §5-R2 — Fed-1913 → Fed-Fiat-1971 → Fed-QE-2008: one card or three?
+
+**Cited evidence.**
+- `01-machine-substitution-lineage/findings.md` base discrimination rule: same Machine across snapshots iff input/output categories + substrate set + `machine_type` + coupling typology all remain identifiable through human reading AND DeLanda `coding` remains recognizable.
+- The six `TypologyBreakPattern` values (§3.21): `substrate_replacement`, `substrate_addition`, `input_set_replacement`, `output_category_replacement`, `coupling_typology_shift`, `operational_grammar_collapse`.
+- The brief's "Failure 1" example uses this exact case verbatim: "Federal Reserve 1913 vs. post-1971 fails [the shared-name + zombie persistence] test → genuine break." (`01-machine-substitution-lineage` §"Constraints / Failure modes / Failure 1".) — *Research explicitly endorses a break between Fed-1913 and Fed-Fiat-1971.*
+- `09-atlas` §3.3.10: "Federal Reserve QE-era operations and Federal Reserve 1913 are the same legal institution using fundamentally different tool sets... The `lineage_of` coupling kind is structurally misleading — it implies institutional succession, not tool-set evolution within a single institution."
+- `09-atlas` §3.4.12 endorses a similar 3-card split for Gold Standard (Classical / Interwar / Bretton Woods) on the same logic.
+- Wave 9 atlas also calls out an inline tension marker: `DM-20: federal-reserve-1913-mm[lineage-of CRITICAL SCHEMA STRESS]`.
+
+**Decision.** **Three cards** connected by lineage edges, with `succession_type = adaptation` between each pair:
+
+```
+Fed-1913  ──succession_type: adaptation──▶  Fed-Fiat-1971  ──succession_type: adaptation──▶  Fed-QE-2008
+typology_break_pattern:                     typology_break_pattern:
+  [substrate_replacement,                     [coupling_typology_shift,
+   output_category_replacement,                operational_grammar_collapse]
+   coupling_typology_shift]
+```
+
+Each card carries its own snapshot trajectory. The three share an `identity_lineage_id`. The structural fact "same legal institution" is encoded by the lineage chain (identity), not by collapsing into a single card.
+
+**Rationale.**
+- Fed-1913 → Fed-Fiat-1971 trivially clears the discrimination rule: gold-backed substrate flips to fiat (`substrate_replacement`), gold-redemption obligation is dropped from outputs (`output_category_replacement`), Bretton Woods couplings dissolve and floating-rate couplings appear (`coupling_typology_shift`). Three patterns fire — well above the proposed minimum threshold.
+- Fed-Fiat-1971 → Fed-QE-2008: the substrate (fiat) is stable; inputs (member-bank deposits, treasury liabilities) are stable. But the operational grammar (rate-setting via overnight market) is augmented with LSAP / balance-sheet management — `operational_grammar_collapse` is partially fired (the rule-set generating outputs has been re-categorized). Coupling typology shifts: the Fed acquires new cross-era couplings to repo markets, agency MBS, and shadow-banking infrastructure. **Two patterns fire**; meets the proposed ≥2-pattern minimum (Wave 1 lineage brief §"Tensions").
+- **Why not encode Fed-Fiat-1971 → Fed-QE-2008 as `tool_set_evolution_of` cross-era coupling on a single card?** Because tool-set evolution alone is a within-card concept (Wave 9 §3.3.10 explicitly distinguishes "tool-set evolution within a single institution" from cross-card succession). But Fed-QE-2008 differs from Fed-Fiat-1971 not only in tool set but in *what the Fed does for whom*: post-2008 the Fed routinely intervenes in shadow-banking and Treasury markets at trillion-dollar scale, which is a coupling-typology shift, not just a tool change. The `tool_set_generations` sub-field is the right encoding for the Fed-1913 → Fed-Fiat-1971 case if-and-only-if the supervisor disagrees with the discrimination-rule reading; the canonical analysis says the threshold is met.
+
+**Counter-argument considered:** the user could choose to collapse all three into a single card by setting `tool_set_generations: [{1913 tools}, {1971 tools}, {2008 tools}]`. The schema *admits* this representation. But the discrimination rule (which research endorses) flags the substrate flip (1971) as a hard break and the operational-grammar shift (2008) as a soft break above the proposed minimum. The canonical answer is three cards; the single-card collapse is available as a non-canonical analyst override.
+
+**Flagged open question** (already in §6): the minimum-break threshold is not yet pinned. If the supervisor sets it to ≥3 patterns (rather than ≥2), then Fed-Fiat-1971 → Fed-QE-2008 would NOT trigger a break and the canonical answer would shift to two cards (Fed-1913 + Fed-Fiat-onwards) with the 2008 changes as snapshots-plus-tool_set_generations. The schema accommodates either pinning.
+
+### §5-R3 — Hume / Smith DM-Dawn intellectual network hosted inside MM institutions
+
+**Cited evidence.**
+- `00-world-machines-eras/findings.md`: Hume and Smith are named "heretics" — actors operating under Dawn machine logic while nominally inside Day machine institutions. The brief explicitly types heretic-sheltering as a "typed cross-machine actor-role."
+- `01-machine-substitution-lineage/findings.md` §3.20: `crypto_continuation` succession_type explicitly cites this case: "Example: open-source projects performing JSC-Platform functions while denying corporate identity; **Hume/Smith seeding DM inside MM shell**."
+- `01-cross-era-coupling-typology/findings.md` `CouplingKind` values relevant:
+  - `parasitic_extraction` — newer routes itself into older's value-generating paths, redirects flows via Latour's `betray_translation`, provides no maintenance.
+  - `substrate_provision` — older's outputs are foundational substrate; older does not modify.
+- `01-latour`: `TranslationEvent.current_moment = betrayed` captures the moment when an enrolled actor (Hume/Smith inside MM university) defects to the rival translation (DM-Dawn network).
+- `RESEARCH_AUDIT_BRIEF.md` §6.1 classes-first rule applies: Hume/Smith are not individual cards; the *class* is a DM-Dawn intellectual-network.
+
+**Decision.** Hand-author **one DM-Dawn class card** (preliminary name `dm-dawn-intellectual-network-mm-hosted`, slug TBD by the worked-example agent) with the following structure:
+
+- `parent_machine = DM`, `phase_in_parent = dawn`, `t_active_start ≈ 1740`, `t_active_end ≈ 1790` (or `ongoing` if generalized to all crypto-continuation intellectual networks).
+- `actant_type = organization`, `machine_type = incorporeal`, `substrate ⊇ {cognitive, semiotic, social}`.
+- `succession_type = crypto_continuation` with `successor_of = [<MM scholastic intellectual lineage card id>]` and `identity_lineage_id` shared with the MM scholastic intellectual lineage chain.
+- `typology_break_pattern = [coupling_typology_shift, operational_grammar_collapse]` — the grammar of inquiry shifts from theological deduction to empirical-skeptical reasoning under Dawn-machine logic.
+- `cross_era_couplings`:
+  - `parasitic_extraction` → MM University card. The DM-Dawn network extracts MM-university institutional access (chair appointments, libraries, salaries) without sustaining the MM-university's theological mission.
+  - `substrate_provision` → MM Print Culture card. Print infrastructure is a foundational substrate for cross-actor coordination; the DM network would not function without MM print.
+  - `substrate_provision` → MM scholastic legitimacy card. The credentialing-shell the network operates under is foundational substrate.
+- `notable_instances`: David Hume (1711–1776), Adam Smith (1723–1790), and a small number of other Scottish Enlightenment figures attached as InstanceRef entries (the schema supports either inline summary or pointer to standalone instance cards; per `RESEARCH_AUDIT §6.1`, the singularly load-bearing test fails for individual figures vs. the class card).
+- Companion `TranslationEvent` entries in the process log: `begin_translation` events whose `current_moment` reaches `enrolment` but never `stabilized` for MM's purification-attempt to colonize moral philosophy (REF → MOR per `01-latour`); successful `stabilized` events for the DM-Dawn network's internal coordination.
+
+**Rationale.**
+- The schema's `crypto_continuation` succession_type was *built for this case* (the lineage brief cites Hume/Smith explicitly). Using it preserves the identity-claim while flagging the genealogical denial.
+- The `parasitic_extraction` cross-era coupling correctly types the asymmetry: the network draws from MM's institutional shell without sustaining MM's theological purpose. This is a different relationship from `adapted_inheritance` (which would imply MM university reterritorializes to serve DM logic — historically wrong: the universities resist).
+- `substrate_provision` on print culture is the schema's encoding of Wave 0's note that print is what enables DM-Dawn coordination at scale.
+- Classes-first means we don't pin Hume and Smith as separate Machine cards. They are notable instances of the class.
+- An alternative considered — encode Hume/Smith as `notable_instances` on an MM University card with a tag — was rejected because the network's class identity is *not* MM-University. It is a DM-Dawn class hosted inside an MM container; the host relationship is via cross-era coupling, not via class membership.
+
+**Open question.** Whether to also represent the MM University → DM-Dawn relationship as a TranslationEvent with `current_moment = betrayed` (the MM university attempts to enrol Hume/Smith as theological scholars; the enrolment betrays toward the rival DM-Dawn translation). The schema admits this; v0.1 records it as an analyst-choice annotation. The atlas may have additional input.
+
+### §5-R4 — OpenAI nonprofit → capped-profit LP → PBC: typology break or `organizational_history` sub-field?
+
+**Cited evidence.**
+- `09-atlas/dm-mm-industrial-stubs/findings.md` §3.5.21: "OpenAI: nonprofit(2015) → capped-profit LP(2019) → PBC subsidiary with nonprofit 26% ownership(2025). The schema has no mechanism to record legal-form mutation within a single machine card without either a sub-field or self-coupling."
+- Inline stress marker: `DM-36: [SCHEMA STRESS: nonprofit→capped-profit LP→PBC legal mutation]`.
+- `01-machine-substitution-lineage` discrimination rule: same Machine iff input/output categories + substrate set + machine_type + coupling typology all identifiable.
+
+**Test against discrimination rule.**
+
+| Axis | 2015 nonprofit | 2019 LP | 2025 PBC | Break? |
+|---|---|---|---|---|
+| `substrate` | incorporeal + cognitive + social + semiotic | same | same | NO |
+| `machine_type` | incorporeal | incorporeal | incorporeal | NO |
+| Input categories | researchers, compute, capital (grants) | + LP investor capital | + PBC structure | quantitative expansion, no category replacement |
+| Output categories | AI research artifacts, models | same | same | NO |
+| Coupling typology | grant-makers, academic peers | + LP-investor couplings | + regulatory-PBC couplings | partial shift (additive, not replacement) |
+| Operational grammar | publish/release frontier AI | same | same | NO |
+| DeLanda `coding` | recognizable | recognizable | recognizable | NO |
+
+Zero hard `TypologyBreakPattern` values fire. `coupling_typology_shift` is partial (additive, not displacive). Operational grammar is stable.
+
+**Decision.** **Single card** with `organizational_history: list[OrganizationalForm]` sub-field (§2.16):
+
+```yaml
+organizational_history:
+  - {legal_form: "nonprofit (501c3)", year_start: 2015, year_end: 2019}
+  - {legal_form: "capped-profit LP", year_start: 2019, year_end: 2025}
+  - {legal_form: "PBC", year_start: 2025, year_end: null, nesting: "subsidiary-of-nonprofit-26pct"}
+```
+
+**Rationale.**
+- The discrimination rule from Wave 1 is clear: legal-form mutation alone does not change the operational typology. The schema's discrimination axis is *what the machine does*, not *how it's incorporated*. OpenAI's machine identity (frontier AI research lab releasing systems with high cross-era couplings to compute infrastructure and DM-Day platforms) is stable across all three forms.
+- The `organizational_history` sub-field was added to the schema specifically because the atlas surfaced this case (§3.5.21). Using it is the canonical encoding.
+- Treating OpenAI as a 3-card lineage would over-fire the lineage mechanism and conflate legal-corporate-structure changes (frequent in the platform era) with the genuinely rare operational typology breaks (Fed substrate flip, JSC substrate jump).
+
+**Counter-argument considered.** A reader might argue that the LP → PBC shift in 2025 introduces a regulatory-coupling typology change so large that it qualifies as a break. The schema position: regulatory-coupling expansion that does not replace existing couplings is `coupling_typology_shift` only when the existing couplings *cease to be load-bearing*. OpenAI's grant-maker couplings ceased to be load-bearing in 2019; LP investor couplings did not displace, they added. By the discrimination rule, additive shifts without displacement are within-card.
+
+**Open question** (also in §6): the schema does not encode "how much additive coupling-typology shift" tips into a break. The Wave 1 rule's "must displace" criterion is precise but the boundary cases (additive vs. displacive) are not always crisp.
+
+### §5-R5 — ICANN / IETF / W3C: class card with 3 instance stubs, or tag on 3 instances with no parent class?
+
+**Cited evidence.**
+- `09-atlas` §3.4.13 — explicit recommendation: "ICANN/IETF/W3C are 3 bodies in 1 card (1986/1994/1998, different scope/authority). Recommend: 1 class card + 3 instance stubs."
+- `RESEARCH_AUDIT_BRIEF.md` §6.1 — "Cards are classes by default. Named instances attach to a class card via `notable_instances: list[InstanceRef]` UNLESS the instance is singularly load-bearing for an era's identity."
+- The three bodies have distinct founding contexts:
+  - IETF (1986) — protocol standards; volunteer; oldest; tep5 ICT-paradigm exemplar.
+  - W3C (1994) — web-layer standards; MIT-hosted consortium model.
+  - ICANN (1998) — name-space governance; US-gov-spinout in California.
+
+These are functionally adjacent but structurally distinct (different motors: IETF=emergence, W3C=push, ICANN=push+regulatory; different `wallerstein_position_geographic` profiles: IETF=trans_national, W3C=core, ICANN=core+contested).
+
+**Decision.** **Class card + three separate Machine cards** (not InstanceRefs alone):
+
+1. Class card: `internet-governance-bodies` (or similar; final name by worked-example agent).
+   - `class_card = true`, `lifecycle_status = stub` initially.
+   - `parent_machine = DM`, `phase_in_parent = day`.
+   - `notable_instances` lists three `InstanceRef` entries each carrying `instance_id` → the standalone card below.
+2. Three standalone Machine cards, each `class_card = false`, each with its own snapshot trajectory:
+   - `ietf-1986`
+   - `w3c-1994`
+   - `icann-1998`
+
+The class card encodes the general template (purpose, common architectural pattern, shared cross-era couplings to MM telecom regulation and to MM Internet substrate via DARPA → ARPANET). Each instance card encodes its body's specifics (motor, wallerstein position, scope of authority, distinct coupling profile).
+
+**Rationale.**
+- The atlas explicitly recommends "1 class card + 3 instance stubs" — the schema's job is to operationalize that recommendation.
+- The `notable_instances` mechanism with `instance_id` pointing to a standalone Machine card is the schema's existing pattern for the case where instances are concrete and load-bearing enough to deserve their own attribute sets.
+- The alternative — InstanceRef-only with no standalone instance cards — would force the three bodies' distinct attribute profiles (motor, wallerstein position, scope) into the InstanceRef sub-record, which is too narrow to carry full snapshot trajectories.
+- The further alternative — three instance cards with no parent class — would lose the class-level template that explains why these three bodies are functionally adjacent and that supports cross-era prediction queries like "which DM-Day class of governance bodies is the LM-Dawn successor to?"
+- The atlas's word "stub" here is consistent with `lifecycle_status = stub` in the schema's lifecycle enum — meaning each instance is a minimal-validity card that can be elaborated later.
+
+**Counter-argument considered.** Should the class card be omitted because internet-governance is functionally definable as the union of the three bodies, with no class-level template above them? Counter: there is a real class-level template — these are all "standards bodies for layered internet protocols, multi-stakeholder, non-state, technical-rather-than-political mandate, post-1980 incorporation." That template is what makes "internet governance" a meaningful DM-Day class for cross-era prediction (the question is whether LM-Dawn produces a class with the same template under different substrate conditions). Keeping the class card preserves that prediction-substrate.
+
+**Flagged open question.** Whether the three instance cards should share a `class_parent_id` field (back-reference) for query convenience, or rely on the class card's `notable_instances` list to be the sole linkage. v0.1 uses the latter to keep the schema lean; a back-reference is added in v0.2 only if queries demand it.
+
+---
+
+## §6 — Open questions
+
+Open questions are issues v0.1 cannot pin from research alone. Each has a `severity` (blocking ↦ Phase 1 cannot start until resolved; deferred ↦ v0.2 or v0.3 can wait) and a `kind` (research-silent ↦ research underdetermines; implementation ↦ design choice; calibration ↦ empirical tuning).
+
+### §6.1 (blocking, research-silent) Minimum lineage-break threshold
+
+Wave 1 `machine-substitution-lineage` proposes ≥2 `typology_break_pattern` values OR `output_category_replacement` alone as the break threshold. The brief explicitly flags this as needing empirical calibration. §5-R2 (Fed) depends on this pinning: at ≥2-pattern threshold, Fed-Fiat-1971 → Fed-QE-2008 breaks (three cards); at ≥3-pattern threshold, it does not (two cards).
+
+**Recommendation**: pin ≥2 as the v0.1 threshold to match the brief's proposal; revisit empirically after the first 50 cards have been authored.
+
+### §6.2 (blocking, research-silent) Wave 0 firing-predicate variables not formally defined
+
+`divergence_index`, `mutual_intelligibility`, `legibility_overhead`, `coordination_yield_index` are referenced in Wave 0 mechanism predicates but absent from the variable tables. The schema lists them in `CANONICAL_STATE_VARIABLE_NAMES` (§3.49) with `wave_source = "00 firing predicate"` but no normalization range or formal definition.
+
+**Recommendation**: derive definitions from the mechanism-predicate semantics:
+- `divergence_index` ≈ `pluralism_index / argument_of_progress_adoption` (since both are DM diversity proxies; divergence is non-pluralist diversity).
+- `mutual_intelligibility` ≈ inverse of `pluralism_index` divided by some threshold (when pluralism is high but mutual intelligibility low, factional fragmentation peaks).
+- `legibility_overhead` ≈ ratio of bureaucratic cost (Tainter complexity metric) to `legibility_coverage`.
+- `coordination_yield_index` ≈ output-per-unit-coordination-cost.
+
+These are interpretations the supervisor should adjudicate; v0.1 keeps them as named slots pending decision.
+
+### §6.3 (deferred, research-silent) DM "four-current taxonomy"
+
+Wave 0 references but does not enumerate the four DM-Day post-modernity currents. Schema cannot pin values.
+
+**Recommendation**: defer to Wave 7 or a Rao-canon spot-pull. Schema leaves the slot for an enum field but does not enumerate.
+
+### §6.4 (deferred, implementation) DeLanda three-flows ontological priority
+
+§4-T10: the `material → biotic → linguistic` directional dependency is not enforced by the flat graph. Validation rule sketched (a `linguistic`-flow Throughput must originate from a Machine with `substrate ⊇ {cognitive, semiotic}`) but not enforced in v0.1.
+
+**Recommendation**: enforce as a simulator-time validation rule in v0.2; v0.1 stores the annotation and trusts the analyst.
+
+### §6.5 (deferred, research-silent) `mutualistic_coupling` cross-era kind
+
+Wave 1 cross-era-coupling-typology flags `mutualistic_coupling` (both sides reinforce) as a candidate kind but defers to Wave 7 because no strong historical example was surfaced.
+
+**Recommendation**: defer to v0.2. Re-evaluate after the atlas expansion.
+
+### §6.6 (implementation) `gravitational_type` recomputation algorithm
+
+PageRank-style declared but not specified. Implementation-layer concern.
+
+**Recommendation**: graph engine selects (NetworkX `pagerank` per `MVP_PLAN.md §3` tech stack). Recompute on every structural edit; cache result on the card; invalidate on `add_machine`/`delete_machine`/`add_path`/`delete_path`/`reroute_path` EditOps.
+
+### §6.7 (deferred, calibration) LM calibration scoring rubric
+
+§4-T27: Wave 7 Tetlock suppresses calibration in `complex`/`chaotic` regimes; LM is chaotic-leaning. CalibrationRecord is stored for LM cards but how to score is unresolved.
+
+**Recommendation**: write LM CalibrationRecord entries; tag them with `regime_tag = chaotic`; score them with a separate `LM-narrative-calibration` rubric (binary pass/fail on whether the predicted typology *class* actually appeared, ignoring quantitative miss). Defer formal rubric to Wave 7 or Phase 5.
+
+### §6.8 (deferred, calibration) Pre-modern indicator vocabulary extension
+
+§4-T26: Hidalgo 5-value `pre_1962_proxy` enum may need extension for West's pre-modern scaling.
+
+**Recommendation**: pin the Hidalgo 5 values now; extend if-and-only-if West's worked examples surface a gap.
+
+### §6.9 (implementation) `tool_set_evolution_of` kind vs. `tool_set_generations` sub-field
+
+The schema admits both representations (§4-T23). The per-case choice depends on whether the analyst judges the change to be a within-institution tool-set update (single card, `tool_set_generations` sub-field) or a cross-card lineage break (two cards, `tool_set_evolution_of` coupling).
+
+**Recommendation**: the default is the sub-field (single card) unless the discrimination rule fires ≥2 typology break patterns. Document this as a per-case decision; track decisions to revisit if the pattern emerges.
+
+### §6.10 (deferred, implementation) `stories_so_far` (Massey) — schema class or render template?
+
+§4-T22: Wave 1 Massey's `stories_so_far: list[StoryEntry]` per Place — is StoryEntry a schema class with typed fields or a render template that outputs free text?
+
+**Recommendation**: v0.1 stores `stories_so_far` as `list[str]` (free-text entries, one per step). v0.2 may promote to a typed StoryEntry class once the simulator's output requirements stabilize.
+
+### §6.11 (deferred, calibration) AIME mode mappings — all [EXTRAP]
+
+§4-T28-ish: all 15 Latour AIME mode-to-state-variable mappings come from secondary sources (Wave 1 latour notes). Mark `[EXTRAP from secondary sources]` in schema docstrings.
+
+**Recommendation**: schema retains the mappings as `[EXTRAP]`; do not block on direct text access; revisit if a future research wave reads AIME directly.
+
+### §6.12 (deferred, research-silent) OpenAI coupling-typology shift threshold
+
+§5-R4 open question: at what point does additive coupling typology expansion tip into displacement (forcing a lineage break)? No research source pins the boundary.
+
+**Recommendation**: keep v0.1's single-card decision for OpenAI; track other cards with similar additive expansion (Anthropic structure, Google DeepMind structure) and revisit empirically.
+
+### §6.13 (deferred, implementation) `crypto_continuation` detection cost
+
+Wave 1 lineage brief flags name/shell-based tests fail; must probe primary coupling typology directly. Computationally expensive at scale.
+
+**Recommendation**: v0.1 supports the flag; detection is an off-line analyst review for now; automated detection deferred to v0.2.
+
+### §6.14 (deferred, research-silent) Stiegler LM lineage propagation [EXTRAP]
+
+LM-era machines may lack institutional shell entirely; lineage propagates through inscribed technical memory (epi-phylogenesis). If re-internalization mechanism breaks (proletarianization), lineage terminates.
+
+**Recommendation**: schema marks LM lineage chains `[EXTRAP]`. No further structural change.
+
+### §6.15 (deferred, implementation) Per-era `temporal_scale_factor`
+
+Wave 3 cyclical-dynamics flags pace acceleration / longue-durée compression: requires per-era `temporal_scale_factor`. Values deferred.
+
+**Recommendation**: schema accepts the field as `0..1` optional on Machine (added if a worked example needs it). v0.1 leaves unimplemented.
+
+### §6.16 (deferred, implementation) Heavy/light asymmetric semantics for cross-era couplings
+
+Does a `heavy_or_light = heavy_light_asymmetric` machine's coupling carry the same asymmetry, or is the asymmetry purely a within-card concept?
+
+**Recommendation**: v0.1 keeps the asymmetry within-card; couplings inherit a single severity scalar. Revisit if cross-era prediction needs require it.
+
+### §6.17 (deferred, implementation) Class-vs-instance lifecycle promotion threshold
+
+When does an instance get promoted from `InstanceRef` to its own card? Wave 9 atlas defers Stablecoin instances (Tether/Circle) to v2; ICANN/IETF/W3C are promoted (§5-R5).
+
+**Recommendation**: promote to own card when ≥2 of: (a) instance has distinct motor/wallerstein/scope from class; (b) instance has its own snapshot trajectory of ≥2 phases; (c) instance is referenced as `target_id` by ≥2 cross-era couplings on other cards. v0.1 documents the rule; per-instance application is an analyst decision.
+
+### §6.18 (deferred, implementation) `class_parent_id` back-reference
+
+§5-R5: should instance cards carry a back-reference to their class card? v0.1 uses `notable_instances` on the class card only.
+
+**Recommendation**: revisit in v0.2 if query patterns demand the back-reference.
+
+### §6.19 (deferred, research-silent) ABM-side-car aggregate-stats injection
+
+Wave 2 framework-native-generators + Wave 8 mesa imply that LM `self_organized_criticality_proximity` requires an ABM side-car producing aggregate statistics injected as exogenous input to the main graph. Schema accepts ABM as a `dynamics_model` value but does not specify the injection interface.
+
+**Recommendation**: leave to Phase 4/5 architecture. Schema only declares ABM is a permitted dynamics model.
+
+### §6.20 (deferred, calibration) The 50-name `CANONICAL_STATE_VARIABLE_NAMES` registry
+
+Wave 9 atlas surfaces additional state variables in `w0` blocks beyond the 21 Wave 0 canonical ones (atlas mentions: `cadastral`, `legibility`, `fiat_cred`, etc. — some are abbreviated/aliased names). The schema's 50-name registry §3.49 includes the formal Wave 0 names plus those introduced by other waves. The alias-handling and migration story for atlas-author shorthand is not specified.
+
+**Recommendation**: atlas stubs that use abbreviated names must be normalized to the canonical names during ingest. The schema rejects writes with non-canonical names (Wave 8 hard constraint).
+
+---
+
+(End of schema_v0.1_draft.md. Step 5 reconciliation against the prescribed spec follows in `delta_report.md`.)
