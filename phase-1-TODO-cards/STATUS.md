@@ -44,14 +44,14 @@
 - [x] PROGRESS.md `batch-2 complete` row appended (cumulative 125/360)
 - [x] **27 deferred hand-curated MM cards** rolled into Batch 3 plan + meta-supervisor prompt for future sessions (see `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md`)
 
-### Batch 3 — Final fill (~210 cards)
+### Batch 3 — Final fill (~92 cards target; meta-supervisor wrapper sessions)
 
-- [ ] Batch 3 plan written (`outputs/batch-3-plan.md`)
-- [ ] Hand-curated MM-Dawn cards (~60)
+- [x] Batch 3 plan written (`outputs/batch-3-plan.md`) — 27 MM hand-curated + 40 LM-Dawn-extrap + 20 instance + 5 Place = 92 cards
+- [ ] Hand-curated MM cards (27 deferred from Batch 2): **8/27 done in session 3.a** (suez-canal-1869, panama-canal-1914, trans-siberian-railway-1916, us-railway-land-grants-1862, us-postal-service-1775, royal-mail-1660, sewers-bazalgette-london-1859, municipal-public-health-act-1848)
 - [ ] LM-Dawn cards beyond Wave-6 stubs (~40, all `[EXTRAP]`)
-- [ ] Instance cards from `seeds/instances.txt` (~20)
-- [ ] Place cards for canonical instances (Amsterdam, Antwerp, London, NYC, digital-network — Massey-style)
-- [ ] **Batch 3 gate** (5-point + whole-corpus audits below)
+- [ ] Instance cards (~20)
+- [ ] Place cards for canonical instances (Antwerp, London-1900, NYC-2000, Silicon-Valley-1990, digital-network-place-2020 — Massey-style)
+- [ ] **Batch 3 close gate** (5-point + whole-corpus audits below)
 
 ### Phase-1-close whole-corpus audits
 
@@ -85,6 +85,13 @@ Aggregate v0.2 candidates surfaced during Phase 1 here. Per `brief.md` §7: a si
 ## Notes
 
 (Append observations, blockers, decisions here as they arise. Per `brief.md` §9, user check-ins reserved for: schema-bump escalation, Batch 1 gate FAIL, Phase-1-close.)
+
+### Batch 3.a session (2026-05-25)
+
+- **8/8 cards landed** in meta-supervisor session 3.a: 8 MM-infrastructure hand-curated (suez-canal-1869, panama-canal-1914, trans-siberian-railway-1916, us-railway-land-grants-1862, us-postal-service-1775, royal-mail-1660, sewers-bazalgette-london-1859, municipal-public-health-act-1848). All Pydantic round-trip PASS at sub-subagent time.
+- **Lightweight gate PASS**: cumulative 133/360 cards pass `validate_card_collection`. 1 §12.1.6 hard error caught + swept: suez-canal-1869 had `bretton-woods-system-1944` (MM) in `cross_era_couplings` — downgraded to intra-era `coupling:suez-canal-enables-bretton-woods-trade` (kind: `enables`).
+- **v0.2 surfaces (Batch-3.a increment)**: (a) `wastewater`/`sewage` not in Smil Commodity enum (sewers-bazalgette confirmed Batch-1 pattern at greater scale); (b) US Railway Land Grants `machine_lifespan ≥25` floor again surfaces — grant-issuance period was 10 years (1862-1872); worked around with description note; (c) labor/land-acres throughput commodity-gap continues to surface.
+- **Cumulative on main after session 3.a**: 133/360 cards. Remaining to Batch 3 target: ~84 cards across subsequent sessions 3.b–3.q.
 
 ### Batch 1 close (2026-05-25)
 
