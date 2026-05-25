@@ -12,7 +12,7 @@
 2. **No time or budget cap.** The original "built in one day" envelope was an artifact of an underspecified MVP. Scope is allowed to expand to fit the right design.
 3. The system is **"Thinking with Machine Primitives"** — the civilizational analogue of DeepSeek's *Thinking with Visual Primitives*. The Machine Card (a *class* of civilizational machine, with phase-snapshot trajectories) is the minimal unit of thought; the LLM cites and composes cards inline while it reasons. A new `<|trace|>` primitive carries cross-phase / cross-era transition reasoning.
 4. The deliverable is a **retrieval-augmented reasoning stack** over hand-curated Machine Cards, augmented with **multi-view embeddings** (semantic + state + graph) and an **autoresearch-style optimization loop** for the reasoning system prompt. A trained dynamics model (ROLAND-style snapshot GNN over the populated graph) is no longer a separate "next session" — it's the natural extension once the prediction signal is strong enough.
-5. Stack: **DuckDB + VSS** (storage + three HNSW indices over multi-view embeddings), **gemma3-embedding** (semantic), deterministic derivation for **state_emb** (~50d), **node2vec** for **graph_emb** (~64d), **Gemma 3 4B** (local reasoning), **Claude Sonnet** (bulk card generation), **Claude Opus** (autoresearch judge).
+5. Stack: **DuckDB + VSS** (storage + three HNSW indices over multi-view embeddings), **embeddinggemma-300M** (semantic), deterministic derivation for **state_emb** (~50d), **node2vec** for **graph_emb** (~64d), **Gemma 3 4B** (local reasoning), **Claude Sonnet** (bulk card generation), **Claude Opus** (autoresearch judge).
 6. Data target: **200–500 Machine Cards** (revised from 360), **classes-first** (joint-stock company as the class; VOC / BlackRock as `notable_instances`), with **phase-indexed snapshot trajectories** within cards and **lineage links** (`identity_lineage_id` + `succession_type`) between cards when typology breaks. ~80 of the cards come from `research/09-atlas/dm-mm-industrial-stubs/findings.md` (Wave 6, in flight); the remainder are hand-curated.
 7. **⚠️ Phase 0 is BLOCKED on Wave 6 research.** Specifically: `cross-era-coupling-typology`, `machine-substitution-lineage`, `framework-native-generators`, `dm-mm-industrial-stubs` (incl. its schema-stress report §3.1 / §3.2). Wave 7 (cross-era-validation-scorecard, phase-overlap-mechanics, mesa-boundary-renegotiation) extends Phase 5 and gates a SYNTHESIS v2. See `research/PROGRESS.md` for live status and §2 "Phase −1" below.
 
@@ -38,7 +38,7 @@ Mapping back to the source paper: their `<|box|>` localizes objects in pixel spa
 
 | Visual paper element | Prime Radiant element |
 |---|---|
-| ViT extracts spatial features | Frozen `gemma3-embedding` extracts card semantics (`semantic_emb`) |
+| ViT extracts spatial features | Frozen `embeddinggemma-300M` extracts card semantics (`semantic_emb`) |
 | Spatial coords normalized 0–999 | (era, phase, year, place, motor) coordinates + `state_emb` (~50d typed vector) + `graph_emb` (~64d topological) |
 | Cold-start tasks: counting, spatial reasoning, maze nav | Cold-start tasks (per RESEARCH_AUDIT_BRIEF.md §6.4): (a) generate-stubs for cross-era emergences (primary); (b) score plausibility of candidate cards (primary eval); (c) era/phase classification; (d) transition-timing prediction |
 | Post-training: SFT → RL → RFT → distillation | Same pipeline once enough cold-start traces exist. The autoresearch loop in Phase 4 is our closest pre-RL approximation (prompt-variant search against an Opus judge). |
@@ -96,7 +96,7 @@ Research runs in waves dispatched by a supervisor agent (`research/PROGRESS.md` 
 
 **Wait-window prep (Phase 0-independent, do now):**
 - Bring up DuckDB+VSS skeleton (Phase 2) with placeholder 3-embedding-column schema; confirm HNSW on synthetic 50d / 64d / 768d vectors works.
-- Validate llama.cpp + gemma3-embedding end-to-end on dummy text → 768d round-trip through DuckDB.
+- Validate llama.cpp + embeddinggemma-300M end-to-end on dummy text → 768d round-trip through DuckDB.
 - Validate Gemma 3 4B via llama.cpp on a no-context primitive-grammar prompt.
 - Stub `seeds/mm_dawn_day.txt`, `seeds/lm_dawn.txt`, `seeds/instances.txt` with hand-curated concepts per the Phase 1 list.
 - Read `RESEARCH_AUDIT_BRIEF.md` §6 (clarification axes) cover-to-cover to internalize classes-first / snapshot-vs-lineage / cross-era-coupling typology.
@@ -152,7 +152,7 @@ class MachineCard(BaseModel):
     #                  parasitic_extraction | substrate_provision}
 
     # === Multi-embedding columns (computed in Phase 2, not authored) ===
-    semantic_emb: Optional[List[float]]                  # 768d, gemma3-embedding(description)
+    semantic_emb: Optional[List[float]]                  # 768d, embeddinggemma-300M(description)
     state_emb: Optional[List[float]]                     # ~50d, normalized state_variables + phase one-hot
     graph_emb: Optional[List[float]]                     # ~64d, node2vec over coupling graph
 
@@ -285,7 +285,7 @@ CREATE INDEX cards_graph_hnsw ON cards USING HNSW (graph_emb);
 
 **Embedding pipelines (order matters — graph_emb depends on populated edges):**
 
-1. **`semantic_emb`** — gemma3-embedding via `llama-cpp-python` over each card's `description`. Local-only. ~300 cards × ~250 tokens → <10 min on Apple Silicon.
+1. **`semantic_emb`** — embeddinggemma-300M via `llama-cpp-python` over each card's `description`. Local-only. ~300 cards × ~250 tokens → <10 min on Apple Silicon.
 2. **`state_emb`** — deterministic: normalize each of the 23 Wave 0 state variables to [0,1] (per-variable ranges from SYNTHESIS §3); concatenate with a 3-element era one-hot + 3-element phase one-hot (+ optional substrate one-hot). Result ~50d. Computed per card from the *latest* snapshot. Per-snapshot state_emb stored inside `snapshots.state`.
 3. **`graph_emb`** — node2vec over the populated coupling graph (use the `node2vec` Python package). ~64d. Recompute after all cards generated and edges resolved.
 
@@ -404,7 +404,7 @@ Failures route to: model upgrade (Gemma 3 4B → 12B), retrieval-mode change (bl
 | Concern | Choice | Why |
 |---|---|---|
 | Storage | DuckDB + VSS | One file; vectors + relational + JSON in one engine. Local-first. |
-| Semantic embeddings | `gemma3-embedding` via llama.cpp | Local, 768-dim, Apple-Silicon-friendly. |
+| Semantic embeddings | `embeddinggemma-300M` via llama.cpp | Local, 768-dim, Apple-Silicon-friendly. |
 | State embeddings | Deterministic normalized + concatenated 23 Wave 0 state vars + era + phase one-hot | ~50d; no model needed; **load-bearing for cross-era prediction**. |
 | Graph embeddings | `node2vec` over populated coupling graph | ~64d; recompute after card-gen + edge resolution. |
 | Bulk card gen | Claude Sonnet via API | High-throughput needed for 200–500 cards × multi-snapshot. |
@@ -482,7 +482,7 @@ prime-radiant/
 **What to do while Wave 6 runs (Phase 0-independent prep):**
 
 1. Bring up DuckDB+VSS skeleton (Phase 2) with placeholder 3-embedding-column schema. Confirm `INSTALL vss; LOAD vss;` + HNSW on synthetic 50d/64d/768d vectors works.
-2. Validate llama.cpp + gemma3-embedding end-to-end on dummy text → 768d round-trip through DuckDB.
+2. Validate llama.cpp + embeddinggemma-300M end-to-end on dummy text → 768d round-trip through DuckDB.
 3. Validate Gemma 3 4B via llama.cpp on a no-context primitive-grammar prompt.
 4. Stub `seeds/mm_dawn_day.txt`, `seeds/lm_dawn.txt`, `seeds/instances.txt` with hand-curated concepts per Phase 1.
 5. Read `RESEARCH_AUDIT_BRIEF.md` §6 (clarification axes) cover-to-cover to internalize classes-first / snapshot-vs-lineage / cross-era-coupling typology.
@@ -500,6 +500,32 @@ prime-radiant/
 - SYNTHESIS v2 rewrite (supervisor task, not yours).
 - Phase 5 smoke-test scorecard absorbs `cross-era-validation-scorecard` items.
 - Phase 4 mesa-boundary clarification absorbed.
+
+---
+
+## 7. Open design questions surfaced by Phase −1 closure (2026-05-25)
+
+Two forward-looking design questions surfaced by Wave 7 cross-era-validation-scorecard + phase-overlap-mechanics; recorded here so they don't get lost between Phase −1 close and the Phase 5 / autoresearch work where they bite.
+
+### 7.1 Reverse `substrate_jump` detection (corporeal+animate target era)
+
+**Surfaced by**: scorecard P3 (rewilding network 2040 hold-out) + phase-overlap-mechanics §7 open questions.
+
+The `framework-native-generators` machine-space-adjacency predicate was designed for the dominant cross-era direction: MM corporeal → DM incorporeal (Standard-Oil → AWS, broadcast → social platform, etc.). The reverse direction — **DM incorporeal knowledge → LM corporeal+animate primary substrate** (conservation-science → rewilding-project-network; cloud compute → permacomputing collectives) — under-performs adjacency: ω(conservation-science, rewilding-network) ≈ 0.35, barely above θ=0.30; ω(hyperscaler-cloud, permacomputing) ≈ 0.15, a peripheral trap.
+
+**Question**: Does the generator policy get a dedicated reverse-substrate-jump pathway (separate adjacency matrix over corporeal+animate `machine_type` targets, scoring shared *substrate*-features rather than coupling-features), or is this absorbed via autoresearch prompt-variant search (a prompt that lifts heretic-finder weight when target `machine_type ∈ {corporeal, corporeal+animate}` and source `machine_type=incorporeal`)?
+
+**Where it bites**: Phase 5 LLM edit agent's per-tick reasoning; Phase 4 autoresearch optimization signal.
+
+### 7.2 Adjacency peripheral-trap composite re-weighting (heretic-fires + low-ω rule)
+
+**Surfaced by**: scorecard H5 (Bitcoin MM→DM hindcast FAIL, BS=0.2025; ω(central-bank-fiat, bitcoin) ≈ 0.15) + P5 (permacomputing same pattern).
+
+The current composite generator policy (`framework-native-generators §4`) uses weights 40% heretic-finder / 25% bug→feature inverter / 35% adjacency for task (a) generate-stubs. When heretic-finder fires AND ω < 0.30 (peripheral trap), adjacency drags the composite confidence down on items that other generators agree are likely. The Wave 7 scorecard recommends a conditional re-weighting: when heretic-finder fires AND ω < 0.30, reduce adjacency weight to ≤15% and lift heretic-finder to ≥50%.
+
+**Question**: Bake the conditional re-weighting into the composite policy now (v0.1.1) and ship Phase 5 with the patched weights, OR leave the v0.1 weights as-is and let the Phase 4 autoresearch loop discover the re-weighting through prompt-variant search? Argument for baking it in: H5 + P5 are concrete failure cases with a known fix; shipping with a known-broken composite wastes autoresearch iterations re-discovering it. Argument against: autoresearch loop is *designed* to discover prompt-level optimizations; pre-empting it removes a known-good calibration signal.
+
+**Where it bites**: Phase 5 first run; Phase 4 autoresearch iteration count to convergence.
 
 ---
 
