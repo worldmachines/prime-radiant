@@ -337,7 +337,7 @@ Notably NOT entities: Agents (derived runtime views per Wave 8 Mesa); Place and 
 | `path_id` | str | — | 0..1 | optional | reference to a `is_path=true` Machine |
 | `strength` | float [0,1] | — | 0..1 | optional | |
 | `severity_scalar` | float [0,1] | — | 0..1 | optional | for high-severity single-node cases |
-| `temporal_window` | tuple[int, int] | — | 0..1 | optional | active range |
+| `temporal_window` | tuple[int, int \| null] | — | 0..1 | optional | active range; null second element = ongoing as of authoring (patched A.3 surface S2) |
 | `confidence` | float [0,1] | — | 0..1 | optional | |
 | `canon_flag` | enum | CanonFlag | 1 | yes | |
 | `causal_kind` | enum | CausalKind | 0..1 | optional | structural/behavioral/associational |
@@ -351,7 +351,7 @@ Notably NOT entities: Agents (derived runtime views per Wave 8 Mesa); Place and 
 | `target_id` | str | — | 1 | yes | DIFFERENT `parent_machine` from source |
 | `kind` | enum | CrossEraCouplingKind | 1 | yes | 10-value enum (§11.19) |
 | `path_type` | enum | PathType | 1 | yes | orthogonal to `kind` |
-| `temporal_window` | tuple[int, int] | — | 1 | yes | year-from / year-to |
+| `temporal_window` | tuple[int, int \| null] | — | 1 | yes | year-from / year-to (null end = ongoing as of authoring; patched A.3 surface S2) |
 | `strength` | float [0,1] | — | 1 | yes | |
 | `severity_scalar` | float [0,1] | — | 0..1 | optional | for non-`black_hole_dependency` gradient |
 | `confidence` | float [0,1] | — | 1 | yes | < 0.5 ⟹ `canon_flag = [EXTRAP]` |
@@ -385,6 +385,7 @@ Notably NOT entities: Agents (derived runtime views per Wave 8 Mesa); Place and 
 | `year` | int | — | 0..1 | optional | |
 | `wiki_path` | str | — | 0..1 | optional | matiswiki path |
 | `notes_path` | str | — | 0..1 | optional | local notes path |
+| `notes` | str | — | 0..1 | optional | inline annotation (per-citation caveat / quality note); patched A.3 surface S3 |
 | `confidence_class` | enum | ConfidenceClass | 0..1 | optional | Wave 0 ordinal |
 | `confidence` | float [0,1] | — | 0..1 | optional | finer-grained |
 
