@@ -1231,6 +1231,16 @@ The class card encodes the general template (purpose, common architectural patte
 
 ## §6 — Open questions
 
+**Resolution status (2026-05-24, after follow-up F1–F4):**
+
+- **CANONICAL SCHEMA REFERENCE has moved**. For current schema state (post-patches), consult `schema_v0.1.md` in this directory. This draft is retained as the build-trace artifact.
+- **§6.2** RESOLVED. Formal definitions for the 4 firing-predicate variables landed in `notes/oq-6-2-firing-predicate-definitions.md`; folded into `schema_v0.1.md` §10.
+- **§6.3** RESOLVED. DM four-current taxonomy enumerated as `late_modernity | postmodernity | metamodernity | divergentism`; new enum `DMFourCurrent` in `schema_v0.1.md` §11.28. Bonus: Wave 0 Q4 also resolved (pathology values calendar-bound to 1950–2150). See `notes/oq-6-3-dm-four-currents.md`.
+- **§6.5** RESOLVED. `mutualistic_coupling` promoted to v0.1 enum (CrossEraCouplingKind now 10 values). See `notes/oq-6-5-mutualistic-coupling.md`.
+- **§6.11** PARTIAL — 5 convergent secondary sources confirm 14 of 15 AIME mode mappings. Correction: REL is first-class (not emergent). New `ModeCode` enum + `mode_set` field on Machine. `purification_error` renamed to `double_click_error`. See `notes/oq-6-11-aime-mode-mappings.md`.
+- **§6.14** RESOLVED at schema-affordance level. Added `LineageSubstrate` enum, `proletarianization_risk` state variable, `proletarianization_terminus` SuccessionType value. See `notes/oq-6-14-stiegler-lm-lineage.md`.
+- Remaining open questions (implementation/calibration): see `implementation_notes.md`.
+
 Open questions are issues v0.1 cannot pin from research alone. Each has a `severity` (blocking ↦ Phase 1 cannot start until resolved; deferred ↦ v0.2 or v0.3 can wait) and a `kind` (research-silent ↦ research underdetermines; implementation ↦ design choice; calibration ↦ empirical tuning).
 
 ### §6.1 (blocking, research-silent) Minimum lineage-break threshold

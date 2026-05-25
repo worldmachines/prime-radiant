@@ -1,6 +1,8 @@
 # Machine Card Authoring Guide
 
-**Audience**: any agent (human or LLM) authoring Machine Cards for Prime Radiant. This is the operational companion to `phase-0-TODO-schema/outputs/schema_v0.1_draft.md`. Read both. The schema spec is the **what**; this guide is the **how**.
+**Audience**: any agent (human or LLM) authoring Machine Cards for Prime Radiant. This is the operational companion to `phase-0-TODO-schema/outputs/schema_v0.1.md` (the canonical schema reference). Read both. The schema spec is the **what**; this guide is the **how**.
+
+**Note on documents**: `schema_v0.1.md` is the **canonical reference** (data-dictionary style). `schema_v0.1_draft.md` is the **build-trace artifact** (decision rationale, cross-brief tensions, reconciliation history) — informative, but NOT the spec going forward. Cite `schema_v0.1.md` when in doubt.
 
 **When this guide is enough**: most card-authoring work. The schema spec is dense; this guide gives you ready-to-act guidance per field and per machine kind, plus a ready-to-use Sonnet system prompt for bulk generation.
 
@@ -44,7 +46,8 @@ These rules apply to every card. If your output violates any of these, the super
 **If ≥2 of these break, OR `output_category_replacement` fires alone, spawn a new card with:**
 - `successor_of = [<predecessor card id>]`
 - `identity_lineage_id = <shared UUID across the lineage cluster>`
-- `succession_type` from §3.20 (8 values; `evolution` is NOT one of them — gradual change is within-card)
+- `succession_type` from `schema_v0.1.md §11.20` (**9 values** post-oq-6-14 patch; `evolution` is NOT one of them — gradual change is within-card)
+- `lineage_substrate ∈ {institutional, technical_memory, hybrid}` (required when `successor_of` non-empty; per Stiegler oq-6-14 patch). LM cards often `technical_memory` or `hybrid`.
 - `typology_break_pattern: list[str]` from §3.21 (6 patterns; multi-valued because real breaks combine patterns)
 - `succession_date_range: tuple[int, int]` (typology breaks span 5–20 years)
 
@@ -54,9 +57,9 @@ These rules apply to every card. If your output violates any of these, the super
 
 - **Every DM card** MUST declare ≥1 cross-era coupling targeting an MM machine (Wave 9 atlas empirically confirms).
 - **Every LM card** MUST declare ≥3 cross-era couplings targeting active MM/DM machines (`MVP_PLAN.md §5.2`).
-- Each CrossEraCoupling has a typed `kind` from §3.19. **9 values:**
+- Each CrossEraCoupling has a typed `kind` from `schema_v0.1.md §11.19`. **10 values** (post-oq-6-5 patch):
   - `zombie_dependency` — newer needs older, older can't reproduce conditions
-  - `adapted_inheritance` — older reterritorializes to serve new era's logic
+  - `adapted_inheritance` — older reterritorializes to serve new era's logic (asymmetric)
   - `hostile_inheritance` — older actively blocks/taxes newer
   - `parasitic_extraction` — newer extracts older's value flows without sustaining
   - `substrate_provision` — older's outputs are foundational substrate
@@ -64,6 +67,7 @@ These rules apply to every card. If your output violates any of these, the super
   - `black_hole_dependency` — single-node existential dependency (ASML→TSMC)
   - `withholds_from` — directed denial via export controls (ASML→SMIC)
   - `tool_set_evolution_of` — same institutional identity, fundamentally different tool set (use carefully; see §B.5 below)
+  - `mutualistic_coupling` — both sides materially reinforce (arXiv↔peer-review, Linux↔IBM, IPCC↔nation-states). **Symmetric**, unlike adapted_inheritance.
 - **Every CrossEraCoupling MUST set `path_type` AND `kind`** — orthogonal axes (medium vs. era-phase relation).
 - For `path_type = technological` cross-era couplings, Castells's rule: `programmer_machine_id = null` for `substrate_provision`; `programmer_machine_id ≠ null` for `parasitic_extraction` (newer's engineers deliberately route through older).
 
@@ -108,9 +112,11 @@ Three options, in order of preference:
 
 **Never hallucinate.** A field absence is information. An invented field is noise that pollutes the cross-era prediction signal.
 
-### B.8 — The 50-name canonical state-variable registry is closed
+### B.8 — The 51-name canonical state-variable registry is closed
 
-When authoring a state variable, the `name` MUST be drawn from `schema_v0.1_draft.md §3.49`. Atlas-style shorthand (e.g., `cadastral`, `legibility`, `fiat_cred`) is rewritten at load time per the alias map in `implementation_notes.md §6.20` — but author against the canonical names in new cards to avoid alias drift.
+When authoring a state variable, the `name` MUST be drawn from `schema_v0.1.md §10` (51 names post-oq-6-2 patch; firing-predicate variables now formalized: `divergence_index`, `mutual_intelligibility`, `legibility_overhead`, `coordination_yield_index`). Note: `purification_error` was renamed to `double_click_error` (oq-6-11 patch); `proletarianization_risk` was added (oq-6-14 patch).
+
+Atlas-style shorthand (e.g., `cadastral`, `legibility`, `fiat_cred`) is rewritten at load time per the alias map in `schema_v0.1.md §10` — but author against the canonical names in new cards to avoid alias drift.
 
 ### B.9 — `motor`, `regime`, `pace_layer` are required
 
@@ -131,6 +137,39 @@ Required on every Machine. Default fills:
 ### B.10 — `gravitational_type` is DERIVED — don't set it
 
 Don't author `gravitational_type` directly. The graph engine recomputes it (PageRank-style over `gravitational_weight` — see `implementation_notes.md §6.6`) on every structural edit. Set `gravitational_weight: float ∈ [0.0, 1.0]` honestly on Paths; let the engine derive node types.
+
+### B.11 — `mode_set` (Latour AIME modes — oq-6-11 patch)
+
+Optional but recommended for any machine that clearly instantiates multiple Latour AIME modes. ModeCode enum has 15 values across three families:
+
+- **First-class** (suitable as `actant_type` refinements): `TEC | POL | LAW | ORG | ATT | REL`. A Court is `[LAW, POL]`; the Vatican is `[REL, POL, ORG, ATT]`; OpenAI is `[TEC, ORG, ATT]`.
+- **Emergent** (instantiated as state variables on the machine, not separate Machines): `FIC | MOR | MET | HAB | REF`.
+- **Meta-modes** (detector flags only): `REP | NET | PRE | DC`.
+
+When in doubt: list the most-relevant 2–3 first-class modes. Don't list all 15.
+
+### B.12 — `dm_current` on DM-Day cards (oq-6-3 patch)
+
+For any DM-Day card visible in the 1950–2150 window, set `dm_current ∈ {late_modernity, postmodernity, metamodernity, divergentism}`:
+
+| value | pathology |
+|---|---|
+| `late_modernity` | energetic_zombie (massive energy, little evolutionary intelligence) |
+| `postmodernity` | intelligent_ghost (capacity intact, life withdrawn) |
+| `metamodernity` | ennervated_necromancy (synthesis-attempt; oscillation) |
+| `divergentism` | positive case; no pathology |
+
+The first three should typically agree with `artifact_type_in_2026` if that field is set on the same card; the alignment is by Rao's diagnostic. `divergentism` is the positive DM-Day stance — use sparingly and only for clear examples.
+
+### B.13 — `lineage_substrate` (oq-6-14 patch — required on lineage successors)
+
+When `successor_of` is non-empty, set `lineage_substrate`:
+
+- `institutional` — continuous charter/custody chain (e.g., JSC lineage through legal-personhood continuity).
+- `technical_memory` — inscribed technical supports carry the lineage (Stiegler tertiary retention). Examples: open-source codebases, libraries of scientific papers, training datasets. **Susceptible to `proletarianization_terminus`**: if no living competence re-internalizes the inscribed knowledge, the lineage terminates while the artifact persists.
+- `hybrid` — both substrates carry the lineage (most modern institutions).
+
+LM-Dawn cards often `technical_memory` or `hybrid`. Set `proletarianization_risk: float [0,1]` on the card to flag re-internalization-loop fragility.
 
 ---
 
@@ -232,10 +271,12 @@ substrate: [corporeal, animate, social]
 plasticity: plastic
 has_interiority: true
 actant_type: organization
+mode_set: [TEC, ATT, MOR]  # oq-6-11 patch: AIME modes the machine instantiates
 machine_lifespan: 300  # [CANON-trend; EXTRAP-LM-value]
 canon_flag: [EXTRAP]
 t_active_start: 2020
 t_active_end: null
+proletarianization_risk: 0.20  # oq-6-14 patch: low — rewilding requires living competence (gardeners, naturalists)
 state_variables:
   - {name: rewilding_fraction, value: 0.30, canon_flag: [CANON-def; EXTRAP-metric], ...}
   - {name: capture_resistance_index, value: 0.55, canon_flag: [CANON], ...}
@@ -253,6 +294,8 @@ cross_era_couplings:  # LM cards REQUIRE ≥3 cross-era couplings
     target_id: machine:property-law-mm-1648
     path_type: semiotic
     ...
+  # mutualistic_coupling (oq-6-5 patch) — symmetric reinforcement is valid for LM→DM couplings
+  # where the LM machine and DM partner both gain (e.g., rewilding↔citizen-science-platforms)
 ```
 
 **Common LM pitfalls:**
@@ -534,7 +577,8 @@ Ready-to-paste system prompt for the Phase 1 Sonnet bulk-generation pass. Use th
 
 ```text
 You are a card-authoring agent for the Prime Radiant civilizational-machinery simulator. You author Machine Cards
-against the schema at <PATH>/phase-0-TODO-schema/outputs/schema_v0.1_draft.md.
+against the schema at <PATH>/phase-0-TODO-schema/outputs/schema_v0.1.md (CANONICAL reference; data-dictionary
+style). The companion build-trace doc `schema_v0.1_draft.md` is informative only — cite schema_v0.1.md as law.
 
 # Project context
 Prime Radiant models three world-machine eras (MM ~1200–2150 in Dusk; DM ~1650–2400 in Day; LM ~2000–2300 in
@@ -558,19 +602,25 @@ Author Machine Cards for: <SEED CONCEPT LIST>. Each card class-first (classes by
 4. CROSS-ERA COUPLINGS:
    - DM cards: ≥1 to MM machine.
    - LM cards: ≥3 to MM/DM machines.
-   - Use kinds from §3.19 (9 values: zombie_dependency, adapted_inheritance, hostile_inheritance,
+   - Use kinds from schema §11.19 (10 values: zombie_dependency, adapted_inheritance, hostile_inheritance,
      parasitic_extraction, substrate_provision, sublimation_coupling, black_hole_dependency, withholds_from,
-     tool_set_evolution_of).
+     tool_set_evolution_of, mutualistic_coupling). mutualistic_coupling is symmetric (both reinforce);
+     adapted_inheritance is asymmetric (older serves newer).
    - Set path_type AND kind (orthogonal axes).
 5. PHASE-SNAPSHOTS: 2–4 per card typical. Each is a `(era, phase, year_range)` slice with state_variables,
    regime, and (optional) Brander/Dator/Tetlock fields.
 6. LINEAGE: spawn a new card iff ≥2 typology_break_pattern values fire OR output_category_replacement alone fires.
    List form on successor_of / preceded_by (DAG, not tree). Same identity_lineage_id across cluster.
+   succession_type (9 values; `evolution` excluded; `proletarianization_terminus` is the Stiegler-specific case).
+   lineage_substrate ∈ {institutional, technical_memory, hybrid} REQUIRED when successor_of non-empty.
 7. PROVENANCE: every state_variable, coupling, snapshot must have canon_flag ∈ {[CANON], [EXTRAP], hybrid},
    confidence ∈ [0,1], sources ≥1, wave_source.
 8. STUB-VALIDITY: minimum 5 fields. Don't over-author at stub status.
 9. HONESTY: when a field can't be filled honestly, use null / [STUB] / [EXTRAP] with a reason in description.
    NEVER hallucinate.
+10. PATCHED FIELDS (added 2026-05-24): mode_set (list[ModeCode]) — AIME modes the machine instantiates;
+    proletarianization_risk (float [0,1]) — LM-relevant; double_click_error (bool) — formerly purification_error;
+    dm_current (DMFourCurrent enum) — DM-Day post-modernity current. See schema §3 and §11.
 
 # Output format
 For each card, emit a JSON object matching the schema. Per-batch: emit 5–10 cards. Use the primitive grammar
@@ -635,6 +685,14 @@ Run through this for every card. The list is short on purpose — these are the 
 | P18 | Skipping `wave_source` | Required on every state_var and EditOp (Wave 8 hard constraint). |
 | P19 | Forgetting `path_type` on CrossEraCoupling | Required AND orthogonal to `kind`. |
 | P20 | Using `path.coupling_kind` (old name) instead of `path.path_mediation_kind` | Renamed in §4-T6 to avoid collision. |
+| P21 | Using old field name `purification_error` | Renamed to `double_click_error` per oq-6-11 patch. Broader definition: any cross-modal "transparent transfer" claim, not just nature-access. |
+| P22 | Missing `lineage_substrate` on a card with non-empty `successor_of` | Required per oq-6-14 patch. Pick `institutional` (charter/custody chain continuous), `technical_memory` (Stiegler tertiary retention — inscribed technical supports), or `hybrid`. LM lineages often `technical_memory`. |
+| P23 | Treating cross-era cooperation as `adapted_inheritance` when both sides reinforce | If symmetric (both sides materially gain), use `mutualistic_coupling` (oq-6-5 patch). `adapted_inheritance` is asymmetric (older serves newer). |
+| P24 | Mapping Latour REL ([REL]igion mode) as emergent → `purification_index` + `fiat_progress_credibility` | REL is first-class per oq-6-11 patch. Add `REL` to `mode_set` instead. Do NOT auto-derive `purification_index` from REL anymore. |
+| P25 | Missing `mode_set` on a multi-mode machine | A Court instantiates `[LAW, POL]`; OpenAI instantiates `[TEC, ORG, ATT]`; a Cathedral instantiates `[REL, POL, ATT]`. List all applicable modes. |
+| P26 | Forgetting `dm_current` on DM-Day cards in the 1950–2150 window | DM-Day cards visible from 1950–2150 (i.e., most current DM cards) should set `dm_current ∈ {late_modernity, postmodernity, metamodernity, divergentism}` per oq-6-3 patch. The first three correspond to MM-Dusk-as-seen-from-DM pathologies in `artifact_type_in_2026`. |
+| P27 | Setting `proletarianization_risk` on a non-LM card | Field is LM-relevant per oq-6-14 patch. MM/DM cards generally leave it null. High value (>0.5) signals re-internalization-loop failure (the artifact persists but no living competence reproduces it). |
+| P28 | Using SuccessionType `proletarianization_terminus` for ordinary obsolescence | Reserved for the Stiegler-specific case: lineage terminates while artifact persists, because no living competence re-internalizes (LM-distinctive). Use `vestigial` for plain Dusk persistence; `proletarianization_terminus` only when the mechanism is inscribed-technical-memory failing to re-enter living practice. |
 
 ---
 

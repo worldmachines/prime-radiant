@@ -337,17 +337,17 @@ The schema's job in v0.1 is to be expressive enough for the 3 worked examples an
 
 ## Status of research-tagged §6 items
 
-Tracked under `phase-0-TODO-schema/outputs/notes/oq-*.md`:
+Tracked under `phase-0-TODO-schema/outputs/notes/oq-*.md`. **All 5 RESOLVED 2026-05-24 and FOLDED INTO `schema_v0.1.md`**:
 
-- §6.2 (Wave 0 firing-predicate variable definitions) — dispatched 2026-05-24.
-- §6.3 (DM four-current taxonomy) — dispatched 2026-05-24.
-- §6.5 (mutualistic_coupling historical examples) — dispatched 2026-05-24.
-- §6.11 (AIME mode mappings) — dispatched 2026-05-24.
-- §6.14 (Stiegler LM lineage propagation) — dispatched 2026-05-24.
+- §6.2 (Wave 0 firing-predicate variable definitions) — RESOLVED. Folded into `schema_v0.1.md §10`.
+- §6.3 (DM four-current taxonomy) — RESOLVED. New `DMFourCurrent` enum (`schema_v0.1.md §11.28`); new `dm_current` Machine field. Bonus: Wave 0 Q4 (MM-Dusk pathologies) calendar-bound 1950–2150.
+- §6.5 (mutualistic_coupling) — RESOLVED. Added as 10th `CrossEraCouplingKind` value (`schema_v0.1.md §11.19`).
+- §6.11 (AIME mode mappings) — PARTIAL. New `ModeCode` enum (`schema_v0.1.md §11.11`); new `mode_set: list[ModeCode]` Machine field; `purification_error` renamed to `double_click_error`. REL severed from emergent mappings (now first-class).
+- §6.14 (Stiegler LM lineage) — RESOLVED at schema-affordance level. New `LineageSubstrate` enum (`schema_v0.1.md §11.22`); `lineage_substrate` field on Machine; `proletarianization_risk` state variable; `proletarianization_terminus` SuccessionType value (9th).
 - §6.12 (OpenAI coupling-typology shift threshold) — empirical; track over Phase 1.
 - All others (implementation/calibration) — covered above.
 
-Resolutions, when available, will fold into `schema_v0.1_draft.md` §3 (vocabularies) or §6 (open questions removed). The supervisor performs the fold during A.2 review.
+**Canonical schema location**: `schema_v0.1.md`. The `schema_v0.1_draft.md` retains §6 open-question text for build-trace context but its §6 header now points readers to `schema_v0.1.md` as canonical.
 
 ---
 
