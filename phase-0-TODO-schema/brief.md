@@ -59,7 +59,7 @@ Do these in sequence. Phase 0 closes — and this directory becomes `phase-0-DON
 
 ### Monitoring
 
-Watch `~/.supacode/repos/prime-radiant/agent/schema-synthesis/STATUS.md` via the `Monitor` tool (persistent=true). The agent checks off each of its 5 internal steps (1–5) as it lands. Step 5 (delta report) is the terminal step for that agent.
+Watch `~/.supacode/repos/prime-radiant/agent/schema-synthesis/phase-0-TODO-schema/outputs/STATUS.md` via the `Monitor` tool (persistent=true). The agent checks off each of its 5 internal steps (1–5) as it lands. Step 5 (delta report) is the terminal step for that agent. All agent artifacts (STATUS.md, notes/, deliverables) live under `phase-0-TODO-schema/outputs/` — never at worktree root.
 
 ### Review checklist when the agent reports done
 
