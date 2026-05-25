@@ -1,3 +1,33 @@
+# Research Plan — mesa-abm (Wave 5 + Wave 7 extension)
+
+---
+
+# Wave 7 Plan — mesa-boundary-renegotiation (appended 2026-05-25)
+
+## (a) Initial inclination: **Option A — LLM-edit-agent owns ALL structural edits**
+
+**Argument 1 — Pearl rung discipline is non-negotiable.** Mesa ABM produces observational emergence: stochastic timing distributions over adoption fractions, heretic densities, niche breakthrough windows. This is Rung 1 (association). Structural edits — `add_machine`, `add_coupling` — are causal interventions: they modify DAG topology and require Rung-2 do-calculus review to preserve downstream identifiability. Allowing Mesa to emit structural edits collapses the Rung boundary without a clean do-calculus gate, because Mesa does not know the full causal graph it would modify.
+
+**Argument 2 — Framework-native-generators already own stub generation at Brander Stage 5.** Wave 6 framework-native-generators §4 explicitly places the three generators (heretic-finder, bug→feature, adjacency) as "subroutines within Stage 5's LLM edit agent operation." Giving Mesa structural edit capability creates a second, overlapping pipeline risking: (a) duplicate proposals for the same niche machine; (b) conflicting structural edits; (c) validation ambiguity.
+
+**Argument 3 — Schema compliance requires LLM-level semantic understanding.** A valid stub card under schema.py §12.1 must satisfy LifecycleStatus=`stub`, ≥1 state_variable from the canonical registry, ≥1 source, parent_machine, phase_in_parent, and — for cross-era cards — CrossEraCoupling with kind from the 6-element enum. These are semantically loaded fields. Mesa operates on numerical thresholds (niche_adoption_fraction > 0.65), not semantic schema categories. Threshold-crossing cannot reliably produce a schema-compliant stub without LLM semantic processing.
+
+**Conclusion**: Option A. Mesa generates the WHEN (timing distribution); Stage 5 LLM generates the WHAT (stub card). Distinct Pearl rungs; clean boundary.
+
+## (b) Sub-subagent delegations (2)
+
+1. **LLM+ABM structural-edit handoff patterns (2024–2025)**: AgentSociety 2502.08691; Project Sid 2411.00114; IJCAI-25 AgentScen — specifically on structural-edit responsibility split. → `notes/llm-abm-handoff-2025.md`
+
+2. **Pearl structural-edit identifiability**: Pearl *Causality* 2009 ch. 3 + Pearl 2018 interviews — when does adding edges at simulation time preserve vs. invalidate downstream identifiability? → `notes/pearl-structural-edit-identifiability.md`
+
+## (c) On-disk sources read directly (all done before this plan)
+
+WHAT_THIS_IS.md, RESEARCH_AUDIT_BRIEF.md, MVP_PLAN.md, mesa-abm/findings.md (Wave 5), brief_v2.md, pearl-causal-dag/findings.md, framework-native-generators/findings.md, cross-era-coupling-typology/findings.md, machine-substitution-lineage/findings.md, brander-deep-future/findings.md, geels-multi-level-perspective/findings.md (§1–3), schema.py (enums + §12 validators), opus-card-quality-judge.md.
+
+Short web fetch: Mesa 3.x DataCollector API confirmation.
+
+---
+
 # Research Plan — mesa-abm (Wave 5)
 
 **Date**: 2026-05-23  
