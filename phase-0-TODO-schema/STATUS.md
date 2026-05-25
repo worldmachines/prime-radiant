@@ -6,7 +6,7 @@
 
 ## Sub-phase checkboxes
 
-- [ ] A.1 schema-synthesis agent dispatched (worktree + tab confirmed live)
+- [x] A.1 schema-synthesis agent dispatched (worktree + tab confirmed live) — 2026-05-24T19:25Z, tab `25774162-ED36-4006-B628-C9BA2E252B6E`, PID 43098
 - [ ] A.1 agent completed (all 5 internal steps checked in agent STATUS.md)
 - [ ] A.1 deliverables copied to `outputs/` (schema_v0.1_draft.md, delta_report.md)
 - [ ] A.1 §3.5 validation gate applied — PASS

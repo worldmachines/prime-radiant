@@ -76,4 +76,4 @@ The research/ tree is run by a supervisor agent (`research/SUPERVISOR_PROMPT.md`
 - `research/README.md` — world-machines lens, folder map.
 - `research/PROGRESS.md` — live status of dispatched research agents (the user's primary visibility).
 - `research/SUPERVISOR_PROMPT.md` — the supervisor's operating manual; treat as authoritative for research dispatch mechanics.
-- `chat_transcript.md` — source of the Machine-Card / primitive-grammar ontology (~75% of the way down).
+- `archive/chat_transcript.md` — early exploratory ontology source for Machine Cards. **Archived as superseded** — current ontology lives in Wave 6 findings (`research/01-ontology/*`, `research/02-causal-substrate/*`, `research/09-atlas/dm-mm-industrial-stubs/findings.md`). Do not seed new schema or agent design from this file.

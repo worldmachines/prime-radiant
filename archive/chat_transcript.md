@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-05-24** — this is an early exploratory ChatGPT transcript that seeded the original Machine-Card ontology. It is **archived as superseded by Wave 6 findings** (`research/01-ontology/*`, `research/02-causal-substrate/*`, `research/09-atlas/dm-mm-industrial-stubs/findings.md`). Do not seed any new schema design, prompt design, or ontology design from this file. Kept here only for historical context.
+
 ChatGPT
 
 

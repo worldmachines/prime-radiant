@@ -35,9 +35,10 @@ Read for grounding. These files inform *what the schema is for*; they do **not**
 - `RESEARCH_AUDIT_BRIEF.md` — live spec; §§2–4, 6 are load-bearing
 - `MVP_PLAN.md` — read **TL;DR**, **§1 (core insight)**, **§3 (tech stack)**, **§4 (deferred)**, **§5 (risks)**. **Skip §2 MVP Phase 0** — it contains the prescribed schema sketch you must not inherit in Steps 2–4.
 - `CLAUDE.md` — project conventions (no `.py` in research folders; sub-subagent discipline; etc.)
-- `chat_transcript.md` — read the **Machine-Card / visual-primitives section** (~75% through the file); this is the original ontology source
 
 Take notes in `notes/01-context-<source>.md` per file.
+
+**Where the schema comes from — strict**: every entity, field, enum, and constraint in Machine Card v0.1 must be derived from the research you read in Step 2 (every `findings.md` under `research/00-*` through `research/09-*`). Step 1's files only establish project goals and spec scope; they are **not** schema-shape inputs. Do **not** seed schema design from any early exploratory document. In particular: `chat_transcript.md` has been **archived as superseded** (`archive/chat_transcript.md`) — its early Machine-Card ontology has been replaced by the Wave 6 findings. Do not look for it or read it.
 
 ---
 
