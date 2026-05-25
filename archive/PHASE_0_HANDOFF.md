@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-05-24** — this handoff doc is replaced by `phase-0-TODO-schema/brief.md` (independent-synthesis approach) and `phase-1-TODO-cards/prep.md` (Part A stack-validation tasks extracted). Kept here for historical reference.
+
 # Phase 0 handoff — pin the Machine Card schema
 
 **Audience**: the agent picking up Prime Radiant after the research phase closes (Waves 6 + 7 merged).
