@@ -47,7 +47,7 @@
 ### Batch 3 — Final fill (~92 cards target; meta-supervisor wrapper sessions)
 
 - [x] Batch 3 plan written (`outputs/batch-3-plan.md`) — 27 MM hand-curated + 40 LM-Dawn-extrap + 20 instance + 5 Place = 92 cards
-- [ ] Hand-curated MM cards (27 deferred from Batch 2): **8/27 done in session 3.a** (suez-canal-1869, panama-canal-1914, trans-siberian-railway-1916, us-railway-land-grants-1862, us-postal-service-1775, royal-mail-1660, sewers-bazalgette-london-1859, municipal-public-health-act-1848)
+- [ ] Hand-curated MM cards (27 deferred from Batch 2): **18/27 done in sessions 3.a + 3.b** — 3.a (8): suez-canal-1869, panama-canal-1914, trans-siberian-railway-1916, us-railway-land-grants-1862, us-postal-service-1775, royal-mail-1660, sewers-bazalgette-london-1859, municipal-public-health-act-1848. 3.b (10): vaccination-compulsory-1853 (closes MM-infra block), scientific-method-baconian-1620, royal-society-1660, french-academy-of-sciences-1666, newtonian-mechanics-1687, linnaean-taxonomy-1735, periodic-table-mendeleev-1869, statistical-public-health-farr-1840, linnean-society-1788, royal-geographic-society-1830. Remaining 9: smithsonian-institution-1846 (sci/know) + 8 social/movement/religion (items 43-50: quaker-society-1648, methodism-wesleyan-1738, owenite-cooperatives-1825, socialist-international-second-1889, pan-american-union-1890, inquisition-spanish-1478, income-tax-16th-amendment-1913, underwood-tariff-1913).
 - [ ] LM-Dawn cards beyond Wave-6 stubs (~40, all `[EXTRAP]`)
 - [ ] Instance cards (~20)
 - [ ] Place cards for canonical instances (Antwerp, London-1900, NYC-2000, Silicon-Valley-1990, digital-network-place-2020 — Massey-style)
@@ -85,6 +85,13 @@ Aggregate v0.2 candidates surfaced during Phase 1 here. Per `brief.md` §7: a si
 ## Notes
 
 (Append observations, blockers, decisions here as they arise. Per `brief.md` §9, user check-ins reserved for: schema-bump escalation, Batch 1 gate FAIL, Phase-1-close.)
+
+### Batch 3.b session (2026-05-25)
+
+- **10/10 cards landed** in meta-supervisor session 3.b: vaccination-compulsory-1853 (closes MM-infra block) + 9 scientific/knowledge MM cards (scientific-method-baconian-1620, royal-society-1660, french-academy-of-sciences-1666, newtonian-mechanics-1687, linnaean-taxonomy-1735, periodic-table-mendeleev-1869, statistical-public-health-farr-1840, linnean-society-1788, royal-geographic-society-1830). All Pydantic round-trip PASS at sub-subagent time.
+- **Lightweight gate PASS**: cumulative 143/360 cards pass `validate_card_collection`. **3 §12.1.6 hard errors caught + swept** (incidence 3/10 = 30%, up from 3.a 12.5%): (a) newtonian-mechanics-1687 had `national-electrical-grid-insull-1882` (MM, substrate_provision) in `cross_era_couplings` — downgraded to `coupling:newtonian-mechanics-substrate-national-electrical-grid` kind=`provides_engineering_paradigm_for`; (b) newtonian-mechanics-1687 had `post-humboldtian-research-university-1810` (MM, adapted_inheritance) — downgraded to `coupling:newtonian-mechanics-paradigm-curriculum-research-university` kind=`paradigm_curriculum_for`; (c) linnean-society-1788 had `post-humboldtian-research-university-1810` (MM, zombie_dependency) — deleted (intra-era relation already captured as `coupling:linnean-society-substrate-for-post-humboldtian-university`). Pattern: foundational-paradigm/institution cards inappropriately reach for `cross_era` because of temporal-asymmetry framing ("paradigm OUTLIVES institution") — both source + target remain MM, §12.1.6 fires.
+- **v0.2 surfaces (Batch-3.b increment, all batched-absorption)**: (a) `Commodity` enum continues to miss vital-statistics/death-certificates (farr-1840), maps/photographs/expedition-funding (RGS-1830), botanical specimens (linnean-1788), elements-classified (mendeleev-1869), papers-published × multiple sci/know institutions — extends Batch-1+2+3.a pattern at ~10 more cards; (b) `polity_scope` cannot be set on Machine root (only on LandscapePressure) — RGS-1830 surfaced this; agent worked around via description; (c) `notes` field on StateVariable/Coupling/Throughput rejected by `extra=forbid` — newtonian-1687 surfaced this, absorbed into description.
+- **Cumulative on main after session 3.b**: 143/360 cards. Remaining to Batch 3 target (~217): ~74 cards across subsequent sessions 3.c–3.q.
 
 ### Batch 3.a session (2026-05-25)
 
