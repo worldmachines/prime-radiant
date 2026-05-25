@@ -1,0 +1,890 @@
+# Machine Card — Amsterdam as Global-City Hub (1650)
+# Authored: 2026-05-25
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Place-Machine (is_place=true); MM-Day apex; Dutch Golden Age commercial hub.
+# Anchors machine:central-bank-wisselbank-merchant-1609 and machine:joint-stock-company-mercantile-1602.
+# Braudel succession: Venice 1500 → Antwerp 1585 → Amsterdam 1650 → London 1750.
+
+id: place:amsterdam-1650
+name: Amsterdam as Global-City Hub (1650)
+
+description: >-
+  Class card for Amsterdam as the apex global-city Place of the Dutch Golden Age
+  (~1585–1750), modeled at the 1650 operational configuration. Amsterdam was the
+  dominant northern-European commercial entrepôt and the canonical MM-Day successor
+  to Venice 1500 and Antwerp 1585 in Braudel's world-economy hub succession. Its
+  institutional machinery — the Amsterdam Wisselbank (1609), the Amsterdam Bourse
+  (1602, world's first stock exchange), the VOC Heeren XVII headquarters (1602+),
+  the WIC (1621+), the Staten-Generaal delegation, and the Calvinist merchant-republic
+  government — organized the global circuits of Baltic grain, Indian Ocean spices,
+  Atlantic cloth and fish, Iberian silver, and Caribbean sugar into a coherent
+  extraction-clearing-redistribution complex. De Vries and van der Woude
+  (The First Modern Economy, 1997) document Amsterdam's population of ~200,000 by
+  1650, making it the largest city in northern Europe; Israel (Dutch Primacy in World
+  Trade, 1989) quantifies the Dutch Republic's domination of global carrying trade
+  at ~50% of total European shipping tonnage in this period. The card is a
+  Place-Machine: identity constituted by flows that touch it (Massey, For Space) —
+  Baltic grain, Iberian silver, VOC spice redistribution, Bourse-capital flows.
+  Substrate: [corporeal, social, semiotic] — the city's physical form (canal
+  infrastructure, warehouses, harbor) + Dutch merchant-political society + the
+  semiotic apparatus of bills of exchange, Bourse price-lists (the Amsterdam
+  Courant), Wisselbank bank-money, and VOC share certificates. Plasticity: rigid
+  — the regent-merchant oligarchy constitution was stable from the 1588 Union of
+  Utrecht through 1747; the Calvinist commercial-republic form resisted internal
+  restructuring. The decline is externally driven: Glorious Revolution 1688 carries
+  Amsterdam financial circuits toward London; Treaty of Utrecht 1713 confirms
+  relative decline. Artifact type in 2026: historical — the Dutch Republic dissolved
+  1795 under French occupation; no successor-institution carries the same OPP.
+  Note: offshore-colonial expulsion dynamics (VOC/WIC coercive periphery extraction,
+  slave trade) are encoded in flows_out and couplings, not in expulsion_index_city
+  (which measures internal-city dynamics per Sassen).
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "synthesized-mm-amsterdam-place"
+canon_flag: "[CANON-framing; EXTRAP-2026-metric]"
+schema_version: v0.1
+
+sources:
+  - author: "Braudel"
+    work: "Civilization and Capitalism, Vol. III: The Perspective of the World"
+    year: 1979
+    confidence_class: High
+  - author: "de Vries & van der Woude"
+    work: "The First Modern Economy: Success, Failure, and Perseverance of the Dutch Economy, 1500-1815"
+    year: 1997
+    confidence_class: High
+  - author: "Israel"
+    work: "Dutch Primacy in World Trade 1585-1740"
+    year: 1989
+    confidence_class: High
+  - author: "Schama"
+    work: "The Embarrassment of Riches: An Interpretation of Dutch Culture in the Golden Age"
+    year: 1987
+    confidence_class: High
+  - author: "Lesger"
+    work: "The Rise of the Amsterdam Market and Information Exchange"
+    year: 2006
+    confidence_class: Medium-High
+  - author: "Massey"
+    work: "For Space"
+    year: 2005
+    confidence_class: High
+  - author: "Sassen"
+    work: "The Global City (applied retrospectively to pre-modern hubs)"
+    year: 1991
+    confidence_class: Medium
+  - author: "West"
+    work: "Scale: The Universal Laws of Growth, Innovation, Sustainability, and the Pace of Life"
+    year: 2017
+    confidence_class: Medium
+
+# --- discriminators ---
+is_place: true
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: corporeal
+substrate: [corporeal, social, semiotic]  # canal city + merchant-political society + bills-of-exchange / Bourse apparatus
+plasticity: rigid              # regent-oligarchy constitution stable 1588-1747; Calvinist commercial republic resists restructuring
+has_interiority: true          # monitored own state via VOC shareholder reports, Wisselbank ledgers, Bourse price lists, burgher census
+actant_type: place
+mode_set: [POL, ORG, TEC, LAW]  # AIME: POL (regent-merchant sovereignty), ORG (VOC/WIC/Wisselbank as organizational complex), TEC (Bourse + bills-of-exchange as financial technology), LAW (Roman-Dutch jurisprudence + Bourse rules + VOC charter law)
+gravitational_weight: 0.88     # high gravitational weight; Braudel-hub designation; dominant bright-node in MM Atlantic-commercial graph
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: day            # Amsterdam 1650 is MM-Day apex; integrative secular cycle
+world_machine_phase: day
+pace_layer: commerce            # Brand: commerce layer; Amsterdam is canonical pre-modern commerce-layer global city
+regime: complicated             # MM-Day default; Amsterdam institutions are complicated (expert-tractable, known-causal)
+machine_lifespan: 165           # operational apex ~1585-1750; 165-year dominant-hub window
+motor: pull                     # MM canonical pull-toward-trade-treasury; Amsterdam pulled silver, grain, spice toward itself via institutional advantage
+heavy_or_light: heavy           # canal infrastructure, warehouses, harbor works, fluit fleet — not platform-asymmetric
+
+# --- stress / pressure / pathway ---
+landscape_pressure:
+  - name: "English Navigation Acts (1651, 1660) — direct mercantilist assault on Dutch carrying trade"
+    target_regimes: ["dutch-carrying-trade-monopoly", "dutch-entrepot-function"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "wave3-braudel"
+  - name: "Anglo-Dutch Wars (First 1652-54; Second 1665-67; Third 1672-74) — military pressure on Dutch trade dominance"
+    target_regimes: ["dutch-carrying-trade-monopoly", "voc-monopoly-trade"]
+    intensity: 0.82
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "wave3-braudel"
+  - name: "French invasion and Rampjaar 1672 (Year of Disaster) — Louis XIV's assault destabilizes Dutch polity"
+    target_regimes: ["dutch-republic-governance", "regent-merchant-oligarchy"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave3-braudel"
+  - name: "Glorious Revolution 1688 — William III as English king begins finance transfer to London"
+    target_regimes: ["amsterdam-financial-primacy", "wisselbank-clearing-OPP"]
+    intensity: 0.70
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: "wave3-braudel"
+
+pressure_response: reform         # Dutch Republic responded with partial reform (William III stadtholderate restoration 1672) but not restructuring
+transition_pathway: transformation  # slow transformation; decline lasted ~80-100 years after peak
+geels_level: regime               # Amsterdam is a regime-level machine; not niche or landscape-level
+
+# --- cyclical / structural ---
+tep_paradigm_primary: pre_tep_atlantic     # 1585-1750 Atlantic mercantile commercial paradigm; Amsterdam is the archetype
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+secular_cycle_phase: integrative           # Amsterdam 1650 still integrative (Turchin); disintegrative begins post-1672/1688
+wallerstein_position_geographic: core      # Amsterdam 1585-1750 canonical Wallerstein core (Braudel explicitly)
+wallerstein_position_functional: core      # command-function: organized Atlantic + Indian Ocean + Baltic circuits
+artifact_type_in_2026: historical          # Dutch Republic dissolved 1795; no successor-institution; purely historical
+
+# --- temporal ---
+t_emerge: 1585         # fall of Antwerp; Amsterdam absorbs Antwerp's flight capital + merchant networks
+t_active_start: 1602   # VOC + Bourse founding marks the full operational form; Wisselbank 1609 follows
+t_active_end: 1750     # London supersession threshold; Treaty of Utrecht 1713 confirms relative decline; operational form effectively ended ~1750
+
+# --- Place-extra fields (§7) ---
+flows_in:
+  - path:baltic-grain-southbound-1650         # [STUB-target] Baltic grain trade (moedernegotie / mother trade); Amsterdam as Baltic entrepôt
+  - path:german-silver-northward-1650          # [STUB-target] Iberian/German silver flowing into Amsterdam via trade and Wisselbank
+  - path:atlantic-fish-and-cloth-1650          # [STUB-target] North Sea herring fishery + cloth from Leiden feeding Amsterdam warehouses
+  - path:silk-spice-route-eastward-1500        # [STUB-target] Indian Ocean spice circuit routed through VOC Amsterdam HQ
+
+flows_out:
+  - path:voc-spice-redistribution-1650         # [STUB-target] VOC spice redistribution from Amsterdam to European markets
+  - path:dutch-republic-investment-capital-outward  # [STUB-target] Amsterdam capital exports to English funds + European sovereigns post-1688
+  - path:dutch-shipping-fleet-circuit-1650     # [STUB-target] Dutch fluit-fleet carrying trade circuit (Baltic, Atlantic, Indian Ocean)
+
+local_time_rate: 1.5   # [EXTRAP] Amsterdam 1650 ran faster than Venice 1500 (~1.4): the Bourse enabled daily price discovery and settlement; bills of exchange cleared multilateral debts; the Amsterdam Courant (1618+) provided the first continuous commodity-price list; Wisselbank ledger transfer eliminated physical coin transport lag; 1.5 is consistent with Braudel's description of Amsterdam as the fastest-information-processing commercial node in 17C Europe
+
+place_subtype: global_city   # Sassen-functional global-city analog for 1650; Amsterdam commanded global financial and commercial flows
+spatial_extent: city_state   # Amsterdam as capital of Dutch Republic city-state form; like Venice exemplar workaround
+
+lat: 52.3676
+lon: 4.9041
+
+scaling_state:
+  scaling_era: MM
+  pre_1962_proxy: braudel_hub    # Braudel explicitly maps Amsterdam as the 17C Atlantic hub; canonical pre-1962 ECI proxy
+  beta_socioeconomic: 1.16       # [EXTRAP] Ortman et al. (2015) pre-modern city super-linear β ~1.16-1.17 for socioeconomic output; applied to Amsterdam by analogy
+  beta_innovation: 1.27          # [EXTRAP] West/Ortman pre-modern innovation super-linear β; Amsterdam Bourse + bills-of-exchange financial innovation supports above-average innovation density
+  eci: 1.5                       # [EXTRAP] pre-1962 analog; Amsterdam 1650 product/service basket (spice, grain, herring, cloth, banking instruments, ship-building, insurance) was the highest-complexity pre-modern ensemble; Hidalgo framework applied retrospectively
+  capability_bundle:
+    - "bills-of-exchange-clearing"
+    - "joint-stock-share-trading"
+    - "commodity-price-publication"
+    - "fluit-ship-construction"
+    - "marine-insurance"
+    - "commodity-futures-trading"
+    - "colonial-trade-monopoly-administration"
+    - "Baltic-grain-entrepot"
+  product_diversity: 18          # [EXTRAP] estimated distinct export commodity categories (Braudel + Israel commodity lists; higher than Venice 1500 due to Baltic + Atlantic addition)
+  canon_flag: "[EXTRAP]"         # ScalingState entirely [EXTRAP] — Hidalgo/West frameworks are 20th-21st C; retroactive application
+
+power_geometry_position:         # Massey (For Space) power-geometry: who defines flows vs. who is defined by them
+  mobility_score: 0.90           # [EXTRAP-Massey-applied] Amsterdam 1650 had the highest outbound mobility: Dutch ships covered Baltic, Atlantic, Indian Ocean; VOC/WIC factors worldwide
+  connectivity_score: 0.95       # [EXTRAP-Massey-applied] Amsterdam was the highest-connectivity node in the Atlantic-Baltic commercial graph 1600-1700 (Israel, Dutch Primacy)
+  agency_over_flows: 0.92        # [EXTRAP-Massey-applied] Amsterdam set the terms of spice, grain, and silver flows; Wisselbank bankgeld as the unit of account; VOC price-fixing of spice at Batavia; higher than Venice 1500 agency (0.85) due to more active financial instruments
+
+gawc_tier: "Alpha+"              # [EXTRAP] GaWC is a 21st-century framework; Amsterdam 1650 is functionally analogous to an Alpha+ global city: dominance of command functions (Bourse, Wisselbank, VOC), network centrality (hub of three trade circuits simultaneously), financial-services leadership globally; Alpha+ marks its dominance among 17C hubs
+
+# Sassen global-city sub-fields (applied retrospectively; most [EXTRAP] or null for pre-modern context)
+command_function_density: 0.85   # [EXTRAP] very high: VOC Heeren XVII + WIC + Wisselbank + Bourse + Staten-Generaal delegation + regent government — 5+ command-function nodes concentrated in one city
+network_centrality: 0.93         # [EXTRAP] Amsterdam was the dominant node in the Atlantic + Baltic + Indian Ocean commercial network 1600-1700 (Israel)
+business_services_share: 0.40    # [EXTRAP] rough estimate: banking, insurance, brokerage, Bourse trading, legal as fraction of economic activity; higher than Venice due to Bourse + insurance market
+financial_services_share: 0.28   # [EXTRAP] Wisselbank clearing + Bourse equities + VOC bonds + marine insurance + bills-of-exchange market; the deepest financial market in the pre-modern world
+labour_polarization_index: 0.50  # [EXTRAP] Amsterdam exhibited polarization: regent-merchant elite vs. artisan, sailor, and laborer classes; significant stratification but Calvinist-egalitarian ethos moderated extreme polarization vs. Venice
+aps_export_orientation: 0.80     # [EXTRAP] Amsterdam exported banking and commercial services (Wisselbank model, Bourse instruments, insurance) globally; the highest pre-modern APS export orientation
+expulsion_index_city: 0.10       # [EXTRAP] low internal expulsion: distributed Calvinist merchant-elite power; no slave underclass within city walls; Portuguese Sephardic Jews had full commercial rights (though not citizenship); offshore-colonial expulsion dynamics (VOC coercion, WIC slave trade) are NOT counted in this city-internal index
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.82  # strongly territorialized: canal ring (Grachtengordel) as physical substrate of Amsterdam sovereignty; VOC/WIC network extended territorial reach globally; Bourse + Wisselbank anchored to specific geographic addresses
+delanda_coding: 0.80              # high coding: Bourse trading rules, Wisselbank charter, VOC Heeren XVII procedures, Roman-Dutch commercial law were strongly coded; regent-oligarchy constitution locked
+black_box_depth: 3                # Heeren XVII layer above Wisselbank/Bourse layer above factor/merchant layer above laborer/sailor; shareholders see dividends, merchants see prices, laborers see tasks
+purification_index: 0.52          # moderate: Amsterdam maintained boundary between sovereign republican function and commercial function; not fully purified (regent class was simultaneously commercial and political — insider trading on Bourse was endemic per de Vries)
+opp_strength: 0.88                # near-singular OPP 1602-1688: to settle multilateral European trade debts, routing through Amsterdam Wisselbank + Bourse was near-obligatory; declines post-1688
+
+# --- inputs / outputs ---
+inputs:
+  - name: "Baltic grain (rye, wheat) — the moedernegotie / mother trade"
+    flow_type: matter
+    delanda_flow: material
+    commodity: grain
+    quantity: 200000
+    unit: tonnes/yr (approximate; de Vries & van der Woude estimate ~200,000t/yr Baltic grain trade through Amsterdam 1650)
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+
+  - name: "Iberian silver (New World silver via Spain/Portugal; specie for VOC Asia trade)"
+    flow_type: capital
+    delanda_flow: material
+    commodity: silver
+    quantity: 50
+    unit: tonnes/yr (approximate mid-17C estimate)
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. III: The Perspective of the World"
+        year: 1979
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+
+  - name: "Dutch herring (North Sea) and salted fish — key Atlantic trade good"
+    flow_type: matter
+    delanda_flow: material
+    commodity: food_kcal
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+  - name: "Merchant capital (passive shareholder subscriptions; Bourse equity investment)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+  - name: "Antwerp flight capital and merchant expertise (absorbed 1585-1620)"
+    flow_type: capital
+    commodity: capital_florin
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. III: The Perspective of the World"
+        year: 1979
+
+  - name: "Commercial and financial intelligence (Bourse price lists; diplomatic-merchant correspondence)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Lesger"
+        work: "The Rise of the Amsterdam Market and Information Exchange"
+        year: 2006
+
+outputs:
+  - name: "VOC spice redistribution to European markets (pepper, cloves, nutmeg, cinnamon)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: spice
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+  - name: "Amsterdam Bourse services (equity trading, commodity futures, state-bond market)"
+    flow_type: capital
+    commodity: capital_florin
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+      - author: "Lesger"
+        work: "The Rise of the Amsterdam Market and Information Exchange"
+        year: 2006
+
+  - name: "Wisselbank clearing services (intermerchant ledger transfer; bankgeld as unit of account)"
+    flow_type: capital
+    commodity: capital_florin
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+  - name: "Dutch carrying-trade shipping services (fluit-fleet; ~50% European shipping tonnage)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null
+    quantity: 6000
+    unit: "ships/yr (approximate; de Vries: 6,000+ vessels in Dutch merchant fleet ca. 1650)"
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+
+  - name: "Commercial-republic institutional template (Bourse rules, marine insurance forms, Wisselbank clearing model)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Kindleberger"
+        work: "A Financial History of Western Europe"
+        year: 1984
+
+target: "Atlantic-Baltic commercial hub: extraction, clearing, and redistribution of global commodity and capital flows via institutional advantage + Bourse + Wisselbank OPP"
+
+# --- containment ---
+contained_machine_ids:
+  - machine:central-bank-wisselbank-merchant-1609   # Wisselbank: on disk; Amsterdam's chartered monetary-clearing institution
+  - machine:joint-stock-company-mercantile-1602      # VOC: on disk; headquartered in Amsterdam (Heeren XVII); WIC (1621) is a [STUB-target] variant
+  - machine:amsterdam-bourse-1602                    # [STUB-target] Amsterdam Bourse; world's first stock exchange (1602)
+
+# --- state variables ---
+state_variables:
+  - name: legibility_coverage
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+    wave_source: "wave0-mm"
+    # note: Amsterdam had exceptional legibility for MM-Day: VOC Heeren XVII kept exhaustive ledgers; Wisselbank registers; Bourse price lists (Amsterdam Courant); Dutch census and tax registers; among the most legible polities in 17C Europe
+
+  - name: gravitational_weight
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. III: The Perspective of the World"
+        year: 1979
+      - author: "Bryant"
+        work: "Onto-Cartography"
+        year: 2014
+    wave_source: "wave1-bryant"
+
+  - name: opp_strength
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. III: The Perspective of the World"
+        year: 1979
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+    wave_source: "wave1-latour"
+    # note: Amsterdam was near-obligatory passage point for multilateral European trade settlement 1602-1688; Wisselbank bankgeld as unit of account; Bourse as only equity market; eroded post-Glorious Revolution 1688
+
+  - name: fiat_progress_credibility
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. III"
+        year: 1979
+    wave_source: "wave0-mm"
+    # note: Amsterdam 1650 had strong internal Progress narrative — Dutch Golden Age, Protestant-commercial virtue, global expansion; high for MM-Day
+
+  - name: narrative_coherence
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Schama"
+        work: "The Embarrassment of Riches"
+        year: 1987
+    wave_source: "wave0-mm"
+    # note: Calvinist merchant-republic myth highly coherent; Schama documents the cultural self-confidence of Dutch Golden Age; comparable to Venice's il mito
+
+  - name: delanda_territorialization
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: network_centrality
+    value: 0.93
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.72
+    sources:
+      - author: "Sassen"
+        work: "The Global City"
+        year: 1991
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+    wave_source: "wave5-sassen"
+
+  - name: coordination_yield_index
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+    wave_source: "wave0-mm"
+    # note: Amsterdam's multilateral clearing via Wisselbank + Bourse represented the highest coordination yield of any pre-modern commercial city; bills-of-exchange cleared debts across currencies and jurisdictions simultaneously
+
+  - name: expulsion_index
+    value: 0.12
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Sassen"
+        work: "The Global City"
+        year: 1991
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+    wave_source: "wave5-sassen"
+
+  - name: excess_complexity_index
+    value: 30
+    canon_flag: "[CANON]"
+    confidence: 0.55
+    sources:
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. III"
+        year: 1979
+    wave_source: "wave0-mm"
+    # note: Amsterdam 1650 showed moderate excess complexity — trade-circuit interdependencies multiplied through VOC + WIC + Baltic grain + Atlantic fishery simultaneously; below Venice's late-period complexity but higher than early Antwerp
+
+# --- phase snapshots ---
+phase_snapshots:
+  - id: snapshot-mm-day-early-1585-1650
+    era: MM
+    phase: day
+    year_range: [1585, 1650]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "de Vries & van der Woude"
+            work: "The First Modern Economy"
+            year: 1997
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.75
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Israel"
+            work: "Dutch Primacy in World Trade 1585-1740"
+            year: 1989
+        wave_source: "wave1-latour"
+      - name: gravitational_weight
+        value: 0.75
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Braudel"
+            work: "Civilization and Capitalism Vol. III"
+            year: 1979
+        wave_source: "wave1-bryant"
+      - name: fiat_progress_credibility
+        value: 0.45
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Schama"
+            work: "The Embarrassment of Riches"
+            year: 1987
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Antwerp-flight capital absorption and Bourse establishment"
+        flow_type: capital
+        commodity: capital_florin
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Israel"
+            work: "Dutch Primacy in World Trade 1585-1740"
+            year: 1989
+      - name: "VOC founding capital (1602 flotation)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 6.4
+        unit: million florins
+        year: 1602
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "de Vries & van der Woude"
+            work: "The First Modern Economy"
+            year: 1997
+    coupling_strengths:
+      coupling:amsterdam-contains-wisselbank: 0.95
+      coupling:amsterdam-contains-voc: 0.92
+    class_agency_delta:
+      Regent-Merchants-Populace: -0.55    # regent-merchant oligarchy power over craftsmen, sailors, laborers
+      Regent-Merchants-Calvinist-Church: -0.15  # merchant interests moderately dominate over clerical influence
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+    wave_source: "synthesized-mm-amsterdam-place"
+
+  - id: snapshot-mm-day-late-1650-1750
+    era: MM
+    phase: day
+    year_range: [1650, 1750]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.80
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "de Vries & van der Woude"
+            work: "The First Modern Economy"
+            year: 1997
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Israel"
+            work: "Dutch Primacy in World Trade 1585-1740"
+            year: 1989
+        wave_source: "wave1-latour"
+        # note: eroding post-Glorious Revolution 1688 as Amsterdam finance migrates toward London
+      - name: gravitational_weight
+        value: 0.72
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Braudel"
+            work: "Civilization and Capitalism Vol. III"
+            year: 1979
+        wave_source: "wave1-bryant"
+      - name: fiat_progress_credibility
+        value: 0.60
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.72
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Schama"
+            work: "The Embarrassment of Riches"
+            year: 1987
+        wave_source: "wave0-mm"
+      - name: excess_complexity_index
+        value: 50
+        canon_flag: "[CANON]"
+        confidence: 0.55
+        sources:
+          - author: "Braudel"
+            work: "Civilization and Capitalism Vol. III"
+            year: 1979
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Baltic grain (moedernegotie peak; ~200,000t/yr)"
+        flow_type: matter
+        commodity: grain
+        quantity: 200000
+        unit: tonnes/yr
+        year: 1700
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "de Vries & van der Woude"
+            work: "The First Modern Economy"
+            year: 1997
+      - name: "Dutch merchant fleet (peak ~6,000 ships)"
+        flow_type: matter
+        commodity: null
+        quantity: 6000
+        unit: ships/yr
+        year: 1670
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "de Vries & van der Woude"
+            work: "The First Modern Economy"
+            year: 1997
+      - name: "Silver throughput for VOC Asian trade"
+        flow_type: capital
+        commodity: silver
+        quantity: 50
+        unit: tonnes/yr
+        year: 1680
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Israel"
+            work: "Dutch Primacy in World Trade 1585-1740"
+            year: 1989
+    coupling_strengths:
+      coupling:amsterdam-contains-wisselbank: 0.88
+      coupling:amsterdam-contains-voc: 0.80
+    class_agency_delta:
+      Regent-Merchants-Populace: -0.55
+      Regent-Merchants-Calvinist-Church: -0.18
+      Stadtholder-Regents: -0.25   # William III / Orange restoration 1672 shifts some power from regents to Stadtholder
+    pace_layer_mismatch_stress: true   # post-1672/1688: commerce-layer Amsterdam no longer aligned with shifting governance-layer (English mercantilist challenge; French military pressure)
+    regime_fragility_counter: 2
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Israel"
+        work: "Dutch Primacy in World Trade 1585-1740"
+        year: 1989
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. III"
+        year: 1979
+    wave_source: "synthesized-mm-amsterdam-place"
+
+# --- intra-era couplings (MM ↔ MM) ---
+couplings:
+  - id: coupling:amsterdam-contains-wisselbank
+    target_id: machine:central-bank-wisselbank-merchant-1609
+    kind: contains
+    strength: 0.95
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    causal_kind: structural
+    temporal_window: [1609, 1820]
+    wave_source: "synthesized-mm-amsterdam-place"
+
+  - id: coupling:amsterdam-contains-voc
+    target_id: machine:joint-stock-company-mercantile-1602
+    kind: contains
+    strength: 0.92
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1602, 1799]
+    wave_source: "synthesized-mm-amsterdam-place"
+
+  - id: coupling:amsterdam-anchors-baltic-grain-trade
+    target_id: machine:baltic-grain-entrepot-1650    # [STUB-target]
+    kind: anchors
+    strength: 0.88
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1580, 1750]
+    wave_source: "wave3-braudel"
+
+  - id: coupling:amsterdam-instruments-dutch-republic
+    target_id: machine:dutch-republic-1581            # [STUB-target] Dutch Republic (Staten-Generaal) card not yet authored
+    kind: instruments
+    strength: 0.82
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [1581, 1795]
+    wave_source: "wave3-braudel"
+
+  - id: coupling:amsterdam-succeeds-antwerp-hub
+    target_id: machine:antwerp-commercial-hub-1500    # [STUB-target] Antwerp pre-1585 card
+    kind: succeeds
+    strength: 0.78
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1585, 1620]
+    wave_source: "wave3-braudel"
+
+# --- cross-era couplings (MM → DM forward) ---
+cross_era_couplings:
+  - id: cross-era:amsterdam-substrate-for-london-1750
+    target_id: machine:london-global-city-1750        # [STUB-target] London as next-generation global city (DM machine); parent_machine: DM
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [1688, 1800]
+    strength: 0.72
+    confidence: 0.72
+    canon_flag: "[CANON]"
+    observable_signal: >-
+      Amsterdam's financial instruments — Bourse equity-trading rules, marine insurance forms,
+      Wisselbank clearing model, government-bond market techniques — migrated to London via
+      Dutch capital exports (post-1688 Glorious Revolution), William III's court financiers,
+      and the 1694 Bank of England founding (modeled on Wisselbank); Amsterdam provided the
+      institutional substrate the City of London built upon without Amsterdam adapting itself.
+    causal_kind: structural
+    programmer_machine_id: null
+    wave_source: "wave1-cross-era-coupling-typology"
+
+  - id: cross-era:amsterdam-adapted-inheritance-new-york-2026
+    target_id: machine:new-york-global-city-2026      # [STUB-target] New York as functional successor DM/LM global city; parent_machine: DM
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [1900, null]
+    strength: 0.52
+    confidence: 0.55
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    observable_signal: >-
+      The Amsterdam 1650 global-city functional form — command-function density,
+      Bourse-style equity markets, clearing-bank monetary authority, colonial HQ concentration —
+      is reterritorialized in New York's Wall Street + Federal Reserve + NYSE complex;
+      the older Amsterdam logic serves the newer DM-Day financial-center form; asymmetric
+      (Amsterdam does not gain from this inheritance; the OPP structure transformed).
+    causal_kind: structural
+    wave_source: "wave1-cross-era-coupling-typology"
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: null
+    name: "Amsterdam, Dutch Republic (ca. 1585-1750)"
+    t_active_start: 1585
+    t_active_end: 1795
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      The class card IS the instance in this case; Amsterdam is both the class
+      (Atlantic-era commercial-republic global city) and the singular canonical instance.
+      Other cities in this class (Hamburg, Antwerp before fall, Genoa ca. 1620-1640) are
+      separate cards if promoted.
+
+# --- organizational history ---
+organizational_history:
+  - form_id: form-1585-antwerp-absorption
+    legal_form: "Emerging commercial entrepôt under Dutch Republic; absorbing Antwerp flight capital"
+    year_start: 1585
+    year_end: 1602
+    notes: "Antwerp falls to Spanish Duke of Parma 1585; Protestant merchants, capital, and expertise flood Amsterdam. Amsterdam assumes Antwerp's role as northern European commercial center."
+  - form_id: form-1602-bourse-voc-formation
+    legal_form: "Full commercial-republic global city; Bourse + VOC + Wisselbank operational complex"
+    year_start: 1602
+    year_end: 1688
+    notes: "1602 Bourse + VOC; 1609 Wisselbank; 1621 WIC; 1623 Heeren XVII structure consolidated; Amsterdam as apex command-function hub."
+  - form_id: form-1688-declining-primacy
+    legal_form: "Post-Glorious Revolution commercial hub; financial primacy migrating to London"
+    year_start: 1688
+    year_end: 1750
+    notes: "William III as English king carries Dutch financiers and instruments to London; Amsterdam retains significant activity but loses singular global primacy; Treaty of Utrecht 1713 confirms."
+
+# --- tool-set generations ---
+tool_set_generations:
+  - generation_id: tools-mm-1585-1650-rise
+    year_range: [1585, 1650]
+    tools:
+      - "Amsterdam Bourse (1602 — world's first stock exchange; equity + commodity + futures)"
+      - "Amsterdam Wisselbank (1609 — chartered deposit-clearing exchange bank; bankgeld)"
+      - "VOC Heeren XVII governance (1602 — chartered monopoly administration)"
+      - "WIC (1621 — West Indies Company; Atlantic circuit)"
+      - "Dutch fluit (fluyt) ship design (1595 — low-cost bulk carrier enabling Baltic dominance)"
+      - "Amsterdam Courant price list (1618+ — first continuous commodity-price publication)"
+      - "Marine insurance market (Amsterdam Bourse–based; formalized ca. 1600)"
+      - "Dutch bill-of-exchange clearing network (multilateral debt settlement)"
+    era: MM
+    notes: "The full institutional complex that defines Amsterdam's global-city function; no equivalent tool set existed before 1600 for an Atlantic commercial hub."
+  - generation_id: tools-mm-1650-1750-apex-and-decline
+    year_range: [1650, 1750]
+    tools:
+      - "Dutch-Republic government bond market (Bourse-traded; lowest yields in Europe)"
+      - "Amsterdam stock-lending market (proto-repo; securities lending for Wisselbank)"
+      - "Heeren XVII Batavia supply-chain management (VOC Asian logistics)"
+      - "Dutch syndicated lending to European sovereigns (capital export)"
+      - "Beemster polder water-management engineering (Zuiderzee reclamation)"
+      - "Statenbijbel standardized Dutch language (1637 — cultural-legibility tool)"
+    era: MM
+    notes: "The apex and early-decline tool set; financial sophistication peaks but Dutch fleet and trade-circuit dominance begins eroding under English Navigation Acts and Anglo-Dutch wars."

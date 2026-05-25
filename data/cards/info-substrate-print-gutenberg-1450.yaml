@@ -1,0 +1,787 @@
+# Machine Card — InfoSubstrate Print (Gutenberg 1450)
+# Authored: 2026-05-25
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Role: Batch 1 chain anchor for the InfoSubstrate lineage cluster.
+#       Full chain: InfoSubstrate-Scribal-pre-1450 (Batch 2) →
+#       InfoSubstrate-Print-Gutenberg-1450 (THIS CARD) →
+#       InfoSubstrate-NewspaperBroadcast-1830 → InfoSubstrate-SocialPlatform-1995 →
+#       InfoSubstrate-GenAI-EXTRAP.
+#       successor_of is EMPTY because the Scribal predecessor card is not yet on disk.
+#       preceded_by lists the three downstream successors.
+#       identity_lineage_id shared across all 5 cards.
+
+id: machine:info-substrate-print-gutenberg-1450
+name: "InfoSubstrate Print (Gutenberg 1450)"
+
+description: >-
+  Class card for the Gutenberg-era print substrate (~1450–1830): the dominant
+  civilizational means of producing and distributing public information via
+  movable-type press, commercial booksellers, and state-regulated printing
+  industries. Johannes Gutenberg's screw-press with cast metal type (Mainz,
+  ~1450) industrialized text reproduction: by 1500 roughly 30,000 incunabula
+  editions had been printed across Europe (~20 million volumes, Eisenstein).
+  Aldus Manutius (Venice, 1494–1515) standardized the octavo format and
+  scholarly italic editions; the Frankfurt Book Fair (~1480–) became the
+  continental trade hub. Luther's 95 Theses (1517) spread across Europe in
+  weeks — print demonstrated its political force through the Reformation and
+  Wars of Religion. The Enlightenment book trade (Defoe, Richardson, the
+  Encyclopédie 1751–1772 in ~25,000 sets) confirmed the substrate's capacity
+  for mass knowledge commodification.
+  Substrate is [corporeal, semiotic, cognitive]: the press-and-type
+  infrastructure is corporeal; the printed page is semiotic; the reading-
+  and-interpretation capacity of the literate public is cognitive. pace_layer
+  is culture: print reshaped doctrine, natural philosophy, and vernacular
+  literacy faster than governance or commerce could absorb — the Index Librorum
+  Prohibitorum (1559) and state censorship apparatuses confirm that governance
+  was a downstream reaction, not the organizing layer.
+  machine_type = corporeal because the press, type, paper, ink, and bound book
+  are all physical artifacts, even though the payload is semiotic. heavy_or_light
+  = heavy: the press infrastructure (capital-intensive foundry, paper mill,
+  distribution warehouses) is heavy; the pamphlet itself is light — the
+  asymmetry is noted in HeavyOrLight enum as heavy, consistent with how the
+  JSC Mercantile is classified despite some light outputs.
+  Plasticity = rigid for 1450–1800: typesetting workflow stable from Gutenberg
+  through stereotyping; reset toward plastic post-1800 with high-speed steam
+  presses and iron hand-presses (those form part of the substrate-break into
+  InfoSubstrate-NewspaperBroadcast-1830).
+  Typology break at ~1830: rotary press + steam paper-making + telegraph
+  distribution + advertising-funded penny press fires input_set_replacement
+  (subscription → advertising revenue) + output_category_replacement (books →
+  real-time news agenda) + coupling_typology_shift (state censorship → market
+  advertising) — spawning InfoSubstrate-NewspaperBroadcast-1830.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "wave6-substitution-lineage"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Eisenstein"
+    work: "The Printing Press as an Agent of Change"
+    year: 1979
+    confidence_class: High
+  - author: "McLuhan"
+    work: "The Gutenberg Galaxy"
+    year: 1962
+    confidence_class: High
+  - author: "Darnton"
+    work: "The Business of Enlightenment"
+    year: 1979
+    confidence_class: High
+  - author: "Pettegree"
+    work: "The Book in the Renaissance"
+    year: 2010
+    confidence_class: High
+  - author: "Wave 6 Substitution Lineage"
+    work: "machine-substitution-lineage/findings.md §Chain-5"
+    year: 2026
+    notes_path: "research/01-ontology/machine-substitution-lineage/findings.md"
+
+# --- discriminators ---
+is_place: false
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: corporeal
+substrate: [corporeal, semiotic, cognitive]
+# corporeal = press + type + paper + bound book (physical infrastructure)
+# semiotic  = printed text as sign-carrying artifact
+# cognitive = reading and interpretation by the literate public
+plasticity: rigid           # 1450-1800 typesetting workflow stable; see description for 1800+ caveat
+has_interiority: false      # the press itself does not monitor its state; publishing firms do, but the
+                             # machine-class is the press-infrastructure system, not the individual firm
+actant_type: artifact       # the print machine is first and foremost a technical artifact class; the
+                             # publishing industry is an ORG coupling, not the machine itself
+mode_set: [TEC, ATT, POL]
+# TEC: the press as machine-technique (Latour TEC mode, the central articulation)
+# ATT: the pamphlet and book as vehicles of attachment, belief-change, confessional mobilization
+# POL: state censorship apparatuses, Index Librorum Prohibitorum — polity-machine coupling is load-bearing
+gravitational_weight: 0.82  # high bright-node: print substrate underpins Reformation, Enlightenment, nation-state legibility
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: dawn       # 1450-1700 is the substrate-forming period (dominant); MM-Day in Snapshot 2
+world_machine_phase: dawn
+pace_layer: culture         # print reshaped doctrine and natural philosophy faster than governance; see description
+regime: complicated         # MM default; press mechanics + censorship apparatus are expert-tractable
+machine_lifespan: 380       # ~1450-1830; ~380 years to typology break
+motor: pull                 # MM canonical motor; telos = Progress through enlightened literacy
+
+heavy_or_light: heavy       # press + foundry + paper mill + distribution are heavy capital; see description
+
+# --- stress / pressure / pathway ---
+landscape_pressure:
+  - name: "Reformation and confessional wars accelerate pamphlet production and censorship response"
+    target_regimes: ["print-commerce", "ecclesiastical-manuscript"]
+    intensity: 0.88
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: "wave6-substitution-lineage"
+  - name: "Enlightenment book trade + vernacular literacy creates demand pressure on press infrastructure"
+    target_regimes: ["print-commerce", "academic-print"]
+    intensity: 0.75
+    pace_layer: culture
+    polity_scope: national
+    wave_source: "wave6-substitution-lineage"
+  - name: "State censorship (Index 1559; Licensing Acts; lèse-majesté) as persistent governance-layer counter-pressure"
+    target_regimes: ["print-commerce"]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave6-substitution-lineage"
+
+pressure_response: absorb
+transition_pathway: technological_substitution  # Geels: press substrate is eventually substituted by rotary+steam
+geels_level: regime
+
+# --- cyclical / structural position ---
+tep_paradigm_primary: pre_tep_printing          # entire card era IS the pre-industrial printing paradigm
+tep_paradigm_contested: false
+secular_cycle_phase: integrative                # European integrative cycle ~1450-1750; disrupted post-1789
+wallerstein_position_geographic: core           # print diffuses from core European centres (Mainz, Venice, Paris, London)
+wallerstein_position_functional: core           # core civilizational-knowledge function
+artifact_type_in_2026: historical               # Gutenberg-print form is historical; lineage continues via Newspaper→Social
+
+# --- temporal ---
+t_emerge: 1440                                  # Gutenberg proof-of-concept in Mainz ~1440-1450
+t_active_start: 1450                            # conventional date of Gutenberg Bible (~1455); typeset production starts
+t_active_end: 1830                              # typology break threshold: penny press + rotary press + telegraph
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.62  # moderately territorialized via state printing privileges, guild control;
+                                   # less rigid than chartered JSC because Protestant print escaped censorship
+delanda_coding: 0.75              # rigid coding: typesetting-proof-press workflow prescribed output format
+black_box_depth: 2                # readers see only the text; printers see only the manuscript-to-type translation
+purification_index: 0.35          # low: print blurs sacred/secular, Latin/vernacular, clergy/laity boundaries constantly
+opp_strength: 0.78                # strong OPP: all textual knowledge must pass through the press-and-bookseller circuit
+
+# --- lineage fields ---
+# CHAIN ANCHOR: successor_of is empty because InfoSubstrate-Scribal-pre-1450 is not yet on disk (Batch 2).
+# preceded_by lists the three downstream successors per the chain assignment in dispatch prompt.
+successor_of: []
+preceded_by:
+  - machine:info-substrate-newspaper-broadcast-1830   # downstream typology-break successor
+  - machine:info-substrate-social-platform-1995       # further downstream
+  - machine:info-substrate-genai-EXTRAP               # chain terminus [EXTRAP]
+identity_lineage_id: "info-substrate-lineage-cluster-pre1450"   # shared across all 5 cards
+# succession_type, typology_break_pattern, succession_date_range, lineage_substrate
+# NOT set on this anchor card (required only when successor_of is non-empty per §12.1.11)
+
+# --- inputs ---
+inputs:
+  - name: "Press infrastructure and metal type (foundry capital)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: steel
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+      - author: "Pettegree"
+        work: "The Book in the Renaissance"
+        year: 2010
+
+  - name: "Manuscript and author copy (semiotic input — the text to be reproduced)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+
+  - name: "Commercial bookseller capital and distribution network"
+    flow_type: capital
+    commodity: silver
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Darnton"
+        work: "The Business of Enlightenment"
+        year: 1979
+      - author: "Pettegree"
+        work: "The Book in the Renaissance"
+        year: 2010
+
+  - name: "Literate reading public (cognitive absorptive capacity)"
+    flow_type: information
+    delanda_flow: biotic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+
+# --- outputs ---
+outputs:
+  - name: "Mass standardized texts (books, pamphlets, broadsheets)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+
+  - name: "Knowledge commodification (print-as-trade-good)"
+    flow_type: capital
+    commodity: silver
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Darnton"
+        work: "The Business of Enlightenment"
+        year: 1979
+
+  - name: "Standardized vernacular literacy and shared textual reference frame"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+      - author: "McLuhan"
+        work: "The Gutenberg Galaxy"
+        year: 1962
+
+target: "Mass reproduction and distribution of standardized texts; democratization of textual knowledge access"
+
+# --- state variables (card-level; dominant-phase values ca. 1600-1700) ---
+state_variables:
+  - name: print_titles_per_capita
+    value: 0.12
+    normalization_range: [0.0, 1.0]
+    unit: "normalized index (0=zero; 1=saturation)"
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+        notes: "~30,000 incunabula editions by 1500; growth through 17C; normalized against modern saturation level"
+    wave_source: "wave6-substitution-lineage"
+
+  - name: legibility_coverage
+    value: 0.18
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+    wave_source: "wave0-mm"
+
+  - name: narrative_coherence
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Rao"
+        work: "MM canon (00-world-machines-eras brief findings)"
+        year: 2026
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.30
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Rao"
+        work: "MM canon"
+        year: 2026
+    wave_source: "wave0-mm"
+
+  - name: opp_strength
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Latour"
+        work: "Science in Action"
+        year: 1987
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+    wave_source: "wave1-latour"
+
+  - name: delanda_territorialization
+    value: 0.62
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: pace_layer_mismatch_stress
+    value: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Brand"
+        work: "The Clock of the Long Now"
+        year: 1999
+        notes: "Mismatch stress begins post-1789 as print destabilizes governance faster than institutions adapt"
+    wave_source: "wave0-mm"
+
+  - name: gravitational_weight
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Bryant"
+        work: "Onto-Cartography"
+        year: 2014
+    wave_source: "wave1-bryant"
+
+# --- phase snapshots ---
+phase_snapshots:
+  - id: snapshot-mm-dawn-1450-1700
+    era: MM
+    phase: dawn
+    year_range: [1450, 1700]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: print_titles_per_capita
+        value: 0.06
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Eisenstein"
+            work: "The Printing Press as an Agent of Change"
+            year: 1979
+            notes: "~30,000 incunabula editions pre-1500; slow growth phase; estimate low"
+        wave_source: "wave6-substitution-lineage"
+      - name: legibility_coverage
+        value: 0.08
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Eisenstein"
+            work: "The Printing Press as an Agent of Change"
+            year: 1979
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.60
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.20
+        canon_flag: "[CANON]"
+        confidence: 0.60
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Latour"
+            work: "Science in Action"
+            year: 1987
+        wave_source: "wave1-latour"
+      - name: delanda_coding
+        value: 0.80
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "DeLanda"
+            work: "Assemblage Theory"
+            year: 2016
+        wave_source: "wave1-delanda"
+      - name: pace_layer_mismatch_stress
+        value: false
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Brand"
+            work: "The Clock of the Long Now"
+            year: 1999
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Incunabula production volume (pre-1500 dawn peak)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 30000
+        unit: edition-titles (cumulative by 1500)
+        year: 1500
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Eisenstein"
+            work: "The Printing Press as an Agent of Change"
+            year: 1979
+    coupling_strengths:
+      coupling:print-instruments-state-censorship: 0.70
+      coupling:print-anchored-by-frankfurt-book-fair: 0.80
+    class_agency_delta:
+      Clergy-Laity: -0.40        # print disrupts clerical control over text access (Luther 1517)
+      Oligarchy-CommonReaders: 0.25  # educated merchants and townspeople gain textual access
+      Monarch-ClergyOligarchy: 0.10  # state printing privileges realign sovereign-clergy power balance
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+      - author: "Pettegree"
+        work: "The Book in the Renaissance"
+        year: 2010
+    wave_source: "wave6-substitution-lineage"
+
+  - id: snapshot-mm-day-1700-1830
+    era: MM
+    phase: day
+    year_range: [1700, 1830]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: print_titles_per_capita
+        value: 0.25
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Darnton"
+            work: "The Business of Enlightenment"
+            year: 1979
+            notes: "Encyclopédie 1751-72 ~25,000 sets; rising commercial novel; estimate mid-range"
+        wave_source: "wave6-substitution-lineage"
+      - name: legibility_coverage
+        value: 0.30
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Eisenstein"
+            work: "The Printing Press as an Agent of Change"
+            year: 1979
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.65
+        canon_flag: "[CANON-framing; EXTRAP-threshold]"
+        confidence: 0.62
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+          - author: "Eisenstein"
+            work: "The Printing Press as an Agent of Change"
+            year: 1979
+            notes: "Narrative coherence begins contesting post-1789 as revolutionary pamphlets proliferate"
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.52
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.70
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Latour"
+            work: "Science in Action"
+            year: 1987
+        wave_source: "wave1-latour"
+      - name: delanda_coding
+        value: 0.68
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "DeLanda"
+            work: "Assemblage Theory"
+            year: 2016
+        wave_source: "wave1-delanda"
+      - name: excess_complexity_index
+        value: 40
+        canon_flag: "[CANON]"
+        confidence: 0.55
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: pace_layer_mismatch_stress
+        value: true
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Brand"
+            work: "The Clock of the Long Now"
+            year: 1999
+            notes: "Post-1789: revolutionary print outpaces governance-layer absorption; mismatch stress confirmed"
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Encyclopédie print run (1751-1772 canonical benchmark)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 25000
+        unit: sets
+        year: 1772
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Darnton"
+            work: "The Business of Enlightenment"
+            year: 1979
+    coupling_strengths:
+      coupling:print-instruments-state-censorship: 0.55   # weakening as press liberalizes
+      coupling:print-anchored-by-frankfurt-book-fair: 0.72
+    class_agency_delta:
+      Clergy-Laity: -0.60        # print fully undermines clerical knowledge monopoly by Enlightenment
+      Oligarchy-CommonReaders: 0.45  # lending libraries extend print access further down
+      Monarch-ClergyOligarchy: 0.20  # Enlightened despots use print to bypass clergy; further shift
+    pace_layer_mismatch_stress: true    # revolutionary print outpaces governance; confirmed post-1789
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Darnton"
+        work: "The Business of Enlightenment"
+        year: 1979
+      - author: "Eisenstein"
+        work: "The Printing Press as an Agent of Change"
+        year: 1979
+    wave_source: "wave6-substitution-lineage"
+
+# --- intra-era couplings (MM ↔ MM) ---
+couplings:
+  - id: coupling:print-instruments-state-censorship
+    target_id: machine:state-censorship-apparatus-1559   # [STUB-target] Index Librorum Prohibitorum + licensing acts card not yet authored
+    kind: instruments                                     # print is instrumentalized BY censorship (censorship defines the OPP)
+    strength: 0.68
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1559, 1830]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:print-anchored-by-frankfurt-book-fair
+    target_id: machine:frankfurt-book-fair-1480           # [STUB-target] Frankfurt book fair card not yet authored
+    kind: anchored_by
+    strength: 0.80
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1480, 1830]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:print-depends-on-paper-mill
+    target_id: machine:paper-mill-infrastructure-mm       # [STUB-target] paper mill / rag paper industrial infrastructure
+    kind: depends_on
+    strength: 0.85
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [1450, 1830]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:print-precedes-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830
+    kind: precedes
+    strength: 0.92
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1800, 1840]
+    wave_source: "wave6-substitution-lineage"
+
+# --- cross-era couplings (MM → DM / LM) ---
+cross_era_couplings:
+  # Note (2026-05-25 supervisor fix): an earlier draft included a substrate_provision
+  # entry targeting machine:info-substrate-newspaper-broadcast-1830 here, but both
+  # cards are parent_machine=MM — that is an intra-era relation (§12.1.6 rejects
+  # same-era cross-era couplings). The corresponding MM→MM `precedes` relation
+  # lives in `couplings` above (`coupling:print-precedes-newspaper-broadcast`).
+  # Cross-era couplings below target DM/LM machines only.
+
+  - id: cross-era:print-sublimated-by-social-platform-1995
+    target_id: machine:info-substrate-social-platform-1995
+    # parent_machine of target: DM — satisfies cross-era rule
+    kind: sublimation_coupling
+    path_type: semiotic
+    temporal_window: [1995, null]
+    strength: 0.78
+    confidence: 0.80
+    canon_flag: "[CANON]"
+    observable_signal: >-
+      Social-platform feed logic renders the Gutenberg-print OPP (mass standardized texts
+      as the canonical form of public information) phenomenologically irrelevant for most
+      daily information consumption; the book persists as artifact but no longer organizes
+      the public-information agenda — passive obsolescence of the print machine's core function.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: "wave1-cross-era-coupling-typology"
+
+  - id: cross-era:print-sublimated-by-genai-EXTRAP
+    target_id: machine:info-substrate-genai-EXTRAP
+    # parent_machine of target: LM (EXTRAP) — satisfies cross-era rule
+    # confidence < 0.5 ⟹ canon_flag = [EXTRAP] per §12.1.7
+    kind: sublimation_coupling
+    path_type: technological
+    temporal_window: [2022, null]
+    strength: 0.30
+    confidence: 0.35
+    canon_flag: "[EXTRAP]"
+    observable_signal: >-
+      [EXTRAP] GenAI synthesis (generated information, not curation/distribution) further
+      sublimes the print OPP: if information can be generated on demand, the canonical
+      print-era function (mass reproduction of authoritative textual artifacts) becomes
+      doubly irrelevant. As of 2026 this sublimation is nascent and contested.
+    causal_kind: associational
+    wave_source: "wave6-substitution-lineage"
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: machine:gutenberg-bible-press-1455
+    name: "Gutenberg Bible (Mainz press, ~1455)"
+    t_active_start: 1450
+    t_active_end: 1468
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Founding instance: 42-line Bible, ~180 copies. First demonstration of movable-type
+      press at production scale. Establishes cast-metal type + screw-press + oil-based ink
+      as the canonical input set.
+
+  - instance_id: machine:aldus-manutius-press-1494
+    name: "Aldus Manutius (Aldine Press, Venice 1494–1515)"
+    t_active_start: 1494
+    t_active_end: 1515
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: >-
+      Standardized octavo format, italic type, and scholarly Greek/Latin editions.
+      Frankfurt Book Fair distribution. Key role in bridging scholarly manuscript
+      tradition to the commercial print market.
+
+  - instance_id: machine:encyclopedie-press-1751
+    name: "Encyclopédie (Diderot & d'Alembert, 1751–1772)"
+    t_active_start: 1751
+    t_active_end: 1772
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: >-
+      ~25,000 sets printed. Canonical MM-Day print output: knowledge commodification,
+      Enlightenment political program encoded in textual form, commercial subscription
+      model (not aristocratic patronage). Darnton (1979) is the primary source.
+
+# --- organizational history ---
+organizational_history:
+  - form_id: form-1450-guild-controlled-printing
+    legal_form: "Craft-guild printing privilege under ecclesiastical and royal license (1450–1640)"
+    year_start: 1450
+    year_end: 1640
+    notes: >-
+      Printers require royal or municipal privilege; ecclesiastical approval for
+      religious texts. Guild structure controls type-founder access. Index Librorum
+      Prohibitorum (1559) is the canonical state-censorship instrument.
+
+  - form_id: form-1640-commercial-bookseller-trade
+    legal_form: "Commercial bookseller trade with emerging copyright law (Statute of Anne 1710)"
+    year_start: 1640
+    year_end: 1830
+    notes: >-
+      Aristocratic-patronage model gives way to commercial subscription and bookseller
+      networks. Statute of Anne 1710 (first copyright law) encodes commercial-market
+      logic. Frankfurt Book Fair circuits mature. Lending libraries extend reach.
+
+# --- tool-set generations ---
+tool_set_generations:
+  - generation_id: tools-mm-dawn-1450-1700
+    year_range: [1450, 1700]
+    era: MM
+    tools:
+      - "screw press (Gutenberg-type)"
+      - "cast metal movable type (Latin/Greek/vernacular fonts)"
+      - "oil-based printing ink"
+      - "rag-paper substrate"
+      - "woodcut and engraved illustration blocks"
+      - "royal/ecclesiastical printing privilege system"
+      - "Frankfurt Book Fair distribution circuit (~1480)"
+      - "octavo format standardization (Aldus, 1494)"
+
+  - generation_id: tools-mm-day-1700-1830
+    year_range: [1700, 1830]
+    era: MM
+    tools:
+      - "iron hand-press (Stanhope, 1800 — still within rigid-era; precursor to steam)"
+      - "stereotyping (1800s — plaster/metal plate reproduction)"
+      - "commercial subscription and bookseller-network distribution"
+      - "lending libraries (Mudie's et al., early 19C)"
+      - "Statute of Anne copyright law (1710 template)"
+      - "commercial novel and periodical press (Defoe, Richardson, Addison/Steele)"
+    notes: >-
+      Iron press and stereotyping are within-tool-set evolution — they do NOT flip the
+      substrate or input-set enough to trigger the discrimination rule. The typology break
+      fires at ~1830 with ROTARY press + steam paper-making + telegraph + advertising,
+      which together fire input_set_replacement + output_category_replacement +
+      coupling_typology_shift. Remains within the Print card per §B.2.

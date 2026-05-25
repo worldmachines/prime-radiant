@@ -1,0 +1,739 @@
+# Machine Card — Military Standing Army (Louis XIV form, 1660)
+# Authored: 2026-05-25
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Role: Batch 1 chain anchor for the Military lineage cluster.
+#       Military-Mercantile-1300 (deferred Batch 2) → THIS CARD → Military-Conscript-Levée-1793 → Military-Drone-and-Cyber-2000
+#       successor_of is empty on this anchor; Mercantile-1300 will set successor_of back to this id in Batch 2.
+#       Identity lineage shared across all 4 cards: identity_lineage_id = "military-lineage-cluster-1300"
+
+id: machine:military-standing-louis-xiv-1660
+name: "Military Standing Army (Louis XIV form, 1660)"
+
+description: >-
+  Class card for the European standing army in its Westphalian-sovereign apex form (~1650–1793):
+  permanent, state-funded, uniformed, drilled, paid from royal treasury (not the captain's personal
+  purse), with a hierarchical officer corps drawn from the noblesse d'épée commissioned by the Crown.
+  Crystallized by Louis XIV's reforms executed by Le Tellier and Louvois (~1660–1680): peak strength
+  ~400,000 during the War of the Spanish Succession (1701–1714). The Peace of Westphalia (1648) encoded
+  the sovereign state's monopoly on organized violence as international law; Louis XIV's army gave that
+  legal encoding its operational form. Frederick the Great (1740–1786) systematized drill, marching
+  cadence, and linear infantry tactics; the Prussian model was exported across Europe as the paradigm
+  case of MM-Day military organization.
+
+  The typology break from Military-Mercantile-1300: coupling shift (captain-brand loyalty → state
+  commission) + substrate addition (semiotic: uniform as identity, royal commission as credential).
+  Ends with the Levée en masse (1793), which mass-conscripted citizen-soldiers, breaking the noble
+  officer + paid-soldier substrate and firing input_set_replacement + output_category_replacement →
+  successor card military-conscript-levee-1793.
+
+  Identity thread of the chain: "State-organized coercive capacity as primary output."
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "wave6-substitution-lineage"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Lynn"
+    work: "Giant of the Grand Siècle: The French Army, 1610–1715"
+    year: 1997
+    confidence_class: High
+  - author: "Parker"
+    work: "The Military Revolution: Military Innovation and the Rise of the West"
+    year: 1996
+    confidence_class: High
+  - author: "Howard"
+    work: "War in European History"
+    year: 1976
+    confidence_class: High
+  - author: "Scott"
+    work: "Seeing Like a State"
+    year: 1998
+    confidence_class: High
+    notes: "Legibility/cadastral values for standing army census and regimental lists"
+  - author: "Wave 6 Research"
+    work: "machine-substitution-lineage findings.md §Chain-4"
+    year: 2026
+    notes_path: "research/01-ontology/machine-substitution-lineage/findings.md"
+
+# --- discriminators ---
+is_place: false
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: corporeal
+substrate: [corporeal, social, semiotic]  # troops + officer corps + uniform/commission as identity
+plasticity: rigid                          # chartered officer corps; restructuring requires royal decree
+has_interiority: true                      # chain-of-command monitoring; regimental rolls; muster reviews
+actant_type: organization
+mode_set: [POL, ORG, LAW]                 # AIME: sovereign-political monopoly on violence, organizational form, Westphalian legal regime
+gravitational_weight: 0.82                # high bright-node; constitutive to sovereign state
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: day                      # MM-Day apex; standing army is the paradigm MM-Day military form
+world_machine_phase: day
+pace_layer: governance
+regime: complicated                        # MM canonical; hierarchical chain-of-command, known-causal tactics
+machine_lifespan: 400                      # MM governance-layer institution lifespan; military as apparatus of state
+motor: pull                                # MM canonical motor; telos = territorial defense + power projection + deterrence
+heavy_or_light: heavy                      # mass capital: troops, fortifications, logistics chains, cannon
+
+# --- stress / pressure / pathway ---
+landscape_pressure:
+  - name: "Westphalian state-consolidation and great-power balance-of-power competition"
+    target_regimes: ["mercantile-captain-loyalty", "city-state-condottieri"]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "wave6-substitution-lineage"
+  - name: "Revolutionary mass-mobilization (French Revolution 1789–1793 — Levée en masse pressure)"
+    target_regimes: ["noble-officer-corps", "paid-professional-soldier"]
+    intensity: 0.90
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave6-substitution-lineage"
+
+pressure_response: restructure
+transition_pathway: reconfiguration
+geels_level: regime
+
+# --- cyclical / structural position ---
+tep_paradigm_primary: pre_tep_commercial    # pre-industrial; agrarian-mercantilist paradigm
+tep_paradigm_contested: false
+secular_cycle_phase: integrative            # Louis XIV apex coincides with European integrative phase ~1650–1740
+wallerstein_position_geographic: core       # France, Prussia as core European states
+wallerstein_position_functional: core       # governance-layer coercive function is core
+artifact_type_in_2026: historical           # Standing-army form is historical; lineage continues in Conscript → Drone/Cyber
+
+# --- temporal ---
+t_emerge: 1648                              # Peace of Westphalia encodes the legal substrate
+t_active_start: 1660                        # Louis XIV reforms begin; Le Tellier/Louvois systematize
+t_active_end: 1793                          # Levée en masse (typology break threshold)
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.85            # strongly territorialized: state border = army's operational domain
+delanda_coding: 0.88                        # rigid coding: royal commission, rank hierarchy, uniform prescribes identity
+black_box_depth: 3                          # crown sees strategic output; minister sees corps; captain sees company
+purification_index: 0.72                    # high: uniform/commission purifies soldier identity from civilian status
+opp_strength: 0.90                          # near-singular OPP: territorial defense routes exclusively through this machine
+
+# --- lineage fields ---
+# CHAIN ANCHOR: successor_of is empty (Mercantile-1300 not yet on disk; Batch 2 will reconcile).
+# preceded_by lists downstream cards (anchor pattern per JSC exemplar).
+successor_of: []
+preceded_by:
+  - machine:military-conscript-levee-1793        # next in chain (Batch 1)
+  - machine:military-drone-and-cyber-2000         # further-downstream (Batch 2)
+identity_lineage_id: "military-lineage-cluster-1300"   # shared across all 4 chain cards
+# succession_type, typology_break_pattern, succession_date_range, lineage_substrate
+# NOT set here (required only when successor_of is non-empty per §12.1.11)
+
+# --- inputs ---
+inputs:
+  - name: "State treasury (permanent royal funding — wartime and peacetime)"
+    flow_type: capital
+    commodity: silver
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Lynn"
+        work: "Giant of the Grand Siècle: The French Army, 1610–1715"
+        year: 1997
+        notes: "Louis XIV military expenditure ~40–60% of royal revenue at peak (War of Spanish Succession)"
+
+  - name: "Noble officer corps (noblesse d'épée commissioned by Crown)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Lynn"
+        work: "Giant of the Grand Siècle: The French Army, 1610–1715"
+        year: 1997
+      - author: "Parker"
+        work: "The Military Revolution"
+        year: 1996
+
+  - name: "Conscripted and paid soldiers (permanent regiments)"
+    flow_type: matter
+    delanda_flow: biotic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Lynn"
+        work: "Giant of the Grand Siècle: The French Army, 1610–1715"
+        year: 1997
+        notes: "Peak ~400,000 troops (War of Spanish Succession 1701–1714)"
+
+  - name: "Semiotic legitimacy: royal commission, uniform, regimental identity"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Parker"
+        work: "The Military Revolution"
+        year: 1996
+      - author: "Howard"
+        work: "War in European History"
+        year: 1976
+
+# --- outputs ---
+outputs:
+  - name: "Territorial defense and border control (standing capacity)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Howard"
+        work: "War in European History"
+        year: 1976
+
+  - name: "Power projection and deterrence (credible threat of offensive war)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Parker"
+        work: "The Military Revolution"
+        year: 1996
+
+  - name: "Bureaucratic-military technique (drill, rank hierarchy, regimental system, Vauban fortification)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Lynn"
+        work: "Giant of the Grand Siècle: The French Army, 1610–1715"
+        year: 1997
+      - author: "Parker"
+        work: "The Military Revolution"
+        year: 1996
+        notes: "Prussian drill model (post-1740) exported across Europe as the paradigm"
+
+  - name: "Coercive infrastructure: fortifications (Vauban system), garrison towns, logistical depots"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Parker"
+        work: "The Military Revolution"
+        year: 1996
+
+target: "Sovereign territorial monopoly on violence — permanent coercive capacity for defense, deterrence, and power projection"
+
+# --- state variables (card-level; dominant-phase values ca. 1700–1750) ---
+state_variables:
+  - name: legibility_coverage
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Scott"
+        work: "Seeing Like a State"
+        year: 1998
+    wave_source: "wave0-mm"
+
+  - name: cadastral_coverage
+    value: 0.40
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Scott"
+        work: "Seeing Like a State"
+        year: 1998
+    wave_source: "wave0-mm"
+
+  - name: narrative_coherence
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Rao"
+        work: "MM/DM/LM canon (00-world-machines-eras brief findings)"
+        year: 2026
+        notes: "High pre-1789; state-military-honor narrative is stable MM-Day telos"
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Rao"
+        work: "MM canon"
+        year: 2026
+    wave_source: "wave0-mm"
+
+  - name: opp_strength
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Howard"
+        work: "War in European History"
+        year: 1976
+    wave_source: "wave1-latour"
+
+  - name: delanda_territorialization
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: gravitational_weight
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Bryant"
+        work: "Onto-Cartography"
+        year: 2014
+    wave_source: "wave1-bryant"
+
+# --- phase snapshots (2 snapshots: MM-Day-early and MM-Day-late) ---
+phase_snapshots:
+  - id: snapshot-mm-day-early-1660-1715
+    era: MM
+    phase: day
+    year_range: [1660, 1715]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.35
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Scott"
+            work: "Seeing Like a State"
+            year: 1998
+        wave_source: "wave0-mm"
+      - name: cadastral_coverage
+        value: 0.28
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Scott"
+            work: "Seeing Like a State"
+            year: 1998
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.70
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.95
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Howard"
+            work: "War in European History"
+            year: 1976
+        wave_source: "wave1-latour"
+      - name: delanda_coding
+        value: 0.90
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "DeLanda"
+            work: "Assemblage Theory"
+            year: 2016
+        wave_source: "wave1-delanda"
+    throughputs:
+      - name: "French royal military expenditure (Louis XIV War of Spanish Succession peak)"
+        flow_type: capital
+        commodity: silver
+        quantity: null
+        unit: null
+        year: 1705
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Lynn"
+            work: "Giant of the Grand Siècle: The French Army, 1610–1715"
+            year: 1997
+            notes: "[STUB] Precise silver-equivalent figures carry wide error bars; ~40–60% royal revenue"
+    coupling_strengths:
+      coupling:mil-standing-constitutive-sovereign-state: 0.95
+      coupling:mil-standing-instrumented-by-westphalian-sovereignty: 0.90
+    class_agency_delta:
+      Monarch-Nobility: 0.25          # Louis XIV strengthens Crown vs. independent noble captains
+      Nobility-Commoners: -0.70       # large asymmetry; officer corps over common soldiers
+      Technocracy-Nobility: 0.10      # Le Tellier/Louvois ministerial technocracy begins to rival noblesse d'épée
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Lynn"
+        work: "Giant of the Grand Siècle: The French Army, 1610–1715"
+        year: 1997
+      - author: "Parker"
+        work: "The Military Revolution"
+        year: 1996
+    wave_source: "wave6-substitution-lineage"
+
+  - id: snapshot-mm-day-late-1715-1793
+    era: MM
+    phase: day
+    year_range: [1715, 1793]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Scott"
+            work: "Seeing Like a State"
+            year: 1998
+        wave_source: "wave0-mm"
+      - name: cadastral_coverage
+        value: 0.50
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Scott"
+            work: "Seeing Like a State"
+            year: 1998
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.65
+        canon_flag: "[CANON-framing; EXTRAP-threshold]"
+        confidence: 0.65
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+            notes: "Declining pre-1789 as Enlightenment critique of noble privilege mounts; exact trajectory [EXTRAP]"
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.58
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.80
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Howard"
+            work: "War in European History"
+            year: 1976
+        wave_source: "wave1-latour"
+      - name: delanda_coding
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "DeLanda"
+            work: "Assemblage Theory"
+            year: 2016
+        wave_source: "wave1-delanda"
+      - name: excess_complexity_index
+        value: 65
+        canon_flag: "[CANON-framing; EXTRAP-threshold]"
+        confidence: 0.60
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+            notes: "Ancien régime military bureaucracy is high-complexity by MM-Day standards; exact index [EXTRAP]"
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Prussian drill system export (Frederician model to European armies)"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1760
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Parker"
+            work: "The Military Revolution"
+            year: 1996
+    coupling_strengths:
+      coupling:mil-standing-constitutive-sovereign-state: 0.88
+      coupling:mil-standing-instrumented-by-westphalian-sovereignty: 0.85
+    class_agency_delta:
+      Monarch-Nobility: 0.15          # modest further Crown consolidation via Frederician professionalization
+      Nobility-Commoners: -0.60       # persists; Prussian/Austrian model maintains noble-officer privilege
+      Technocracy-Nobility: 0.20      # ministerial war-ministers growing in authority over regimental colonels
+    pace_layer_mismatch_stress: true  # ancien régime army stresses governance (aristocratic privilege ↔ Enlightenment critique)
+    regime_fragility_counter: 2
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Parker"
+        work: "The Military Revolution"
+        year: 1996
+      - author: "Howard"
+        work: "War in European History"
+        year: 1976
+    wave_source: "wave6-substitution-lineage"
+
+# --- intra-era couplings (MM ↔ MM) ---
+couplings:
+  - id: coupling:mil-standing-constitutive-sovereign-state
+    target_id: machine:westphalian-sovereign-state-1648  # [STUB-target] sovereign state card not yet authored
+    kind: constitutive_of
+    strength: 0.93
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1660, 1793]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:mil-standing-instrumented-by-westphalian-sovereignty
+    target_id: machine:westphalian-sovereignty-1648      # [STUB-target]
+    kind: instrumented_by
+    strength: 0.90
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1648, 1793]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:mil-standing-depends-on-state-treasury
+    target_id: machine:royal-fiscal-apparatus-mm         # [STUB-target]
+    kind: depends_on
+    strength: 0.88
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1660, 1793]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:mil-standing-precedes-conscript-levee
+    target_id: machine:military-conscript-levee-1793
+    kind: precedes
+    strength: 0.95
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    causal_kind: structural
+    temporal_window: [1780, 1793]
+    wave_source: "wave6-substitution-lineage"
+
+  # Downgraded from a cross_era_coupling (2026-05-25 supervisor §12.1.6 fix):
+  # both Military-Standing-Louis-XIV-1660 and Military-Conscript-Levée-1793 are
+  # parent_machine=MM (within the Military lineage chain).
+  - id: coupling:mil-standing-substrate-for-conscript
+    target_id: machine:military-conscript-levee-1793   # ON DISK — Batch 1 Group B
+    kind: substrate_provision
+    strength: 0.70
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1793, 1945]
+    wave_source: "wave6-substitution-lineage"
+
+# --- cross-era couplings (MM → DM) ---
+cross_era_couplings:
+  # NOTE (2026-05-25 supervisor §12.1.6 fix): an earlier draft placed a
+  # `substrate_provision` cross_era_coupling here targeting machine:military-conscript-levee-1793.
+  # Both cards are parent_machine=MM (within the Military lineage chain) — that is an
+  # intra-era relation; §12.1.6 rejects same-era cross-era couplings. The intra-era
+  # substrate-provision relation now lives as a Coupling in the `couplings:` block above.
+
+  - id: cross-era:mil-standing-tool-set-evolution-drone-cyber
+    target_id: machine:military-drone-and-cyber-2000     # [STUB-target] end of chain (Batch 2)
+    kind: tool_set_evolution_of
+    path_type: semiotic
+    temporal_window: [2000, null]
+    strength: 0.55
+    confidence: 0.65
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    observable_signal: >-
+      The Drone-and-Cyber form shares the military-lineage identity (state-organized coercive
+      capacity as primary output) while deploying radically different tools; the semiotic
+      substrate — chain of command, rules of engagement, international humanitarian law —
+      traces directly from the Westphalian standing-army encoding. tool_set_evolution_of is
+      valid because both cards share identity_lineage_id = military-lineage-cluster-1300.
+    programmer_machine_id: null
+    causal_kind: structural
+    wave_source: "wave6-substitution-lineage"
+
+  - id: cross-era:mil-standing-zombie-in-dm-day
+    target_id: machine:nato-standing-forces-dm           # [STUB-target] NATO/DM-era standing forces card
+    kind: zombie_dependency
+    path_type: corporeal
+    temporal_window: [1949, null]
+    strength: 0.60
+    confidence: 0.62
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    observable_signal: >-
+      DM-Day NATO standing forces retain the Louis-XIV-era operational grammar (regimental
+      structure, officer commission, state-monopoly-on-violence enforcement) as legacy
+      substrate; the standing army form cannot reproduce the conditions of Westphalian
+      inter-state war that originally required it — it persists as organizational inertia
+      alongside PMC/drone/cyber alternatives that lack the Westphalian OPP.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: "wave6-substitution-lineage"
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: machine:armee-du-roi-france-1660
+    name: "Armée du Roi (French Royal Army under Louis XIV)"
+    t_active_start: 1660
+    t_active_end: 1792
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: >-
+      Canonical instance; Le Tellier/Louvois reforms 1661–1683 created permanent regiments,
+      uniform dress, centralized pay from Crown (not captain's purse), hierarchical rank system.
+      Peak ~400,000 (War of Spanish Succession). Vauban fortification system. Dissolved 1792–1794
+      via revolutionary restructuring → Levée en masse 1793.
+
+  - instance_id: machine:prussian-army-frederician-1740
+    name: "Prussian Army (Frederician system, 1740–1786)"
+    t_active_start: 1740
+    t_active_end: 1806
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: >-
+      Frederick the Great's systematization: drill cadence, linear infantry tactics, strict
+      discipline, canton conscription system. Prussian model exported across Europe as the
+      paradigm standing army. Shattered at Jena-Auerstedt 1806 (Napoleonic Wars) — forces
+      successor reforms (Scharnhorst/Gneisenau) toward the Conscript form.
+
+  - instance_id: machine:habsburg-imperial-army-1683
+    name: "Habsburg Imperial Army (post-Vienna 1683)"
+    t_active_start: 1683
+    t_active_end: 1805
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: >-
+      Major standing army of the Central European balance-of-power system. Montecuccoli reforms
+      post-1660 parallel Louis XIV's. Multi-ethnic regimental structure with distinct officer
+      corps hierarchy. Defeated repeatedly by Napoleonic armies → drove Austrian adoption of
+      conscript elements after 1805.
+
+# --- organizational history ---
+organizational_history:
+  - form_id: form-1660-le-tellier-louvois-reforms
+    legal_form: "Permanent royal army under Crown payroll and commission (Le Tellier/Louvois system)"
+    year_start: 1661
+    year_end: 1715
+    notes: >-
+      Key innovations: captains paid by Crown not by self; permanent regimental numbers;
+      uniform dress code; centralized muster reviews; Vauban siege-engineering corps.
+      Noble officer corps retained; non-nobles barred from high command (Ségur ordinance 1781).
+
+  - form_id: form-1740-frederician-system
+    legal_form: "Frederician drill-and-tactics system (Prussian model, generalized)"
+    year_start: 1740
+    year_end: 1793
+    notes: >-
+      Systematized linear infantry tactics, cadenced march, iron ramrod drill. Exported to
+      Austrian, Swedish, Russian, and eventually British and American armies. Remains within
+      Standing-Army card per discrimination rule §B.2 — substrate unchanged; no cognitive input added.
+
+# --- tool-set generations ---
+tool_set_generations:
+  - generation_id: tools-mm-standing-1660-1715
+    year_range: [1660, 1715]
+    era: MM
+    tools:
+      - "Crown commission (state-issued officer patent, not captain's self-funding)"
+      - "Permanent regimental numbers and colors (identity infrastructure)"
+      - "Centralized Crown payroll (removes captain-entrepreneur model)"
+      - "Uniform dress (semiotic: soldier identity distinct from civilian)"
+      - "Vauban fortification system (geometric bastion trace italienne)"
+      - "Le Tellier/Louvois inspectorate and muster review system"
+      - "Flintlock musket + socket bayonet (replaces pike)"
+
+  - generation_id: tools-mm-standing-1715-1793
+    year_range: [1715, 1793]
+    era: MM
+    tools:
+      - "Frederician linear drill (cadenced march, volley fire, iron ramrod)"
+      - "Hussar and light infantry doctrine (Jäger, Freikorps)"
+      - "Canton conscription system (Prussia — geographic levy, not full citizen draft)"
+      - "War college / officer education (Prussian Kriegsschule proto-form)"
+      - "Magazine-based logistics (Vauban depots, rationalized supply)"
+      - "Ségur ordinance (1781 France: noble-only high command — formalized and then brittled the substrate)"
+    notes: >-
+      Frederician systematization deepens but does NOT add cognitive substrate (mass military
+      education, citizen-soldier ideology) — that fires in the Conscript-Levée break (1793).
+      Remains within the Standing-Army card per §B.2 discrimination rule.

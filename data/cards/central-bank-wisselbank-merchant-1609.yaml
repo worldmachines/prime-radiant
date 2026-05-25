@@ -1,0 +1,746 @@
+# Machine Card — Central Bank / Monetary Authority (Merchant form, 1609)
+# Authored: 2026-05-25
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Role: Chain anchor for the CentralBank lineage cluster (§Chain-3, Wave-6 substitution-lineage).
+#       This card is NOT a successor_of any earlier card; BoE-Gold-1844 and Fiat-Post-Nixon-1971
+#       will set successor_of back to this id and share
+#       identity_lineage_id = "central-bank-lineage-cluster-1609".
+# Identity thread: Government delegation of monetary sovereignty + lender-of-last-resort function.
+# Seed: research/01-ontology/machine-substitution-lineage/findings.md §Chain-3 lines 136-168.
+
+id: machine:central-bank-wisselbank-merchant-1609
+name: "Central Bank / Monetary Authority (Merchant form, 1609)"
+
+description: >-
+  Class card for the founding generation of state-chartered monetary-authority institutions
+  (~1609–1844): exchange banks operating under municipal or sovereign charter, accepting
+  commodity-backed merchant deposits, providing payment clearing across a fragmented
+  coinage landscape, and stabilizing exchange rates. The Amsterdam Wisselbank (Amsterdamsche
+  Wisselbank, founded 1609 by the City of Amsterdam) is the prototype; precursors include
+  the Venetian Banco di Rialto (1587) and Banco Giro (1619). The machine's operational
+  grammar: the city or sovereign grants a monopoly charter; merchants deposit foreign coin
+  at a standardized "bank money" (bankgeld) rate crediting deposits at fixed agio; the bank
+  clears intermerchant payments via ledger transfer, eliminating physical coin transport;
+  exchange rate stability follows from the deposit-reserve rule. Key distinctions from its
+  successor: the Wisselbank-class does NOT issue banknotes (note monopoly is the
+  typology-break that defines BoE-Gold-1844 form); it is NOT a lender of last resort
+  (Bagehot's principle arrives only in 1873); and its coupling is primarily to the merchant
+  class rather than to the state as borrower. Substrate is [corporeal, social]: vaults,
+  bullion, ledger registers, and the legal fiction of the charter body; the semiotic
+  substrate (fiat note issuance as a distinct monetary instrument) does not appear until
+  the Gold-1844 generation. Lineage break at ~1844 triggers when the Bank of England gains
+  note monopoly (output_category_replacement: clearing-only → clearing + note issuance)
+  and simultaneously deepens its constitutive coupling to sovereign state debt
+  (coupling_typology_shift: merchant-primary → government-primary).
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "wave6-substitution-lineage"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Quinn & Roberds"
+    work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+    year: 2014
+    confidence_class: High
+  - author: "de Vries & van der Woude"
+    work: "The First Modern Economy"
+    year: 1997
+    confidence_class: High
+  - author: "van Dillen"
+    work: "History of the Principal Public Banks"
+    year: 1934
+    confidence_class: Medium-High
+  - author: "Kindleberger"
+    work: "A Financial History of Western Europe"
+    year: 1984
+    confidence_class: High
+  - author: "Braudel"
+    work: "Civilization and Capitalism Vol. II: The Wheels of Commerce"
+    year: 1979
+    confidence_class: High
+
+# --- discriminators ---
+is_place: false
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: corporeal
+substrate: [corporeal, social]   # bullion vaults + ledger registers + chartered body; NO semiotic note-issuance yet
+plasticity: rigid                # charter-locked; rule-set change requires sovereign or municipal re-grant
+has_interiority: true            # monitors own deposit-reserve ratio and ledger balances continuously
+actant_type: organization
+mode_set: [ORG, POL, LAW]        # AIME: monetary-clearing organization, city-sovereign political charter, legal-personhood
+gravitational_weight: 0.72       # high bright-node candidate in MM commerce/finance graph
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: dawn            # MM-Dawn 1609 emergence; the dominant phase spans dawn→day until ~1844 break
+world_machine_phase: dawn
+pace_layer: commerce             # Brand-layer: clearing and exchange stabilization serves merchant-class commerce
+regime: complicated              # MM default; deposit banking is expert-tractable, causal mechanics knowable
+machine_lifespan: 235            # ~235 years: Wisselbank 1609 to typology-break threshold 1844
+motor: pull                      # MM canonical motor; telos = exchange-rate stability + merchant liquidity
+heavy_or_light: heavy            # vault capital + bullion reserves; not platform-asymmetric
+
+# --- stress / pressure / pathway ---
+landscape_pressure:
+  - name: "Fragmented European coinage and bill-of-exchange chaos requiring clearing infrastructure"
+    target_regimes: ["bimetallic-coin-circulation", "bill-of-exchange-networks"]
+    intensity: 0.85
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: "wave6-substitution-lineage"
+  - name: "State fiscal demand for government-debt monetization (proto-BoE dynamic)"
+    target_regimes: ["clearing-only-banking", "merchant-deposit-banking"]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave6-substitution-lineage"
+
+pressure_response: restructure
+transition_pathway: reconfiguration   # Geels: input-output reconfiguration; note monopoly addition fires the break
+geels_level: regime
+
+# --- cyclical / structural position ---
+tep_paradigm_primary: pre_tep_commercial    # 1609-~1770: pre-TEP commercial/financial paradigm
+tep_paradigm_contested: false
+secular_cycle_phase: integrative            # Wisselbank peak coincides with Dutch Golden Age integrative phase ~1609-1700
+wallerstein_position_geographic: core       # Amsterdam is core; Wisselbank serves core merchants
+wallerstein_position_functional: core       # monetary-clearing OPP: a core coordination function
+artifact_type_in_2026: historical           # Merchant form is historical; lineage continues into BoE-Gold and Fiat
+
+# --- temporal ---
+t_emerge: 1587                             # Venetian Banco di Rialto 1587 — earliest direct precursor
+t_active_start: 1609                       # Amsterdam Wisselbank founded; prototype of the class
+t_active_end: 1844                         # Bank Charter Act 1844 (note monopoly) = typology-break threshold
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.78           # strongly territorialized via charter to Amsterdam/city geography
+delanda_coding: 0.85                       # rigid: charter prescribes exact deposit-rate, agio, and redemption rules
+black_box_depth: 2                         # merchants see only their bank-money balance; vault reserve is opaque
+purification_index: 0.50                   # moderate; charter creates commercial/sovereign boundary but leaks via VOC loans
+opp_strength: 0.80                         # near-singular OPP: Amsterdam trade must settle through Wisselbank bankgeld
+
+# --- lineage fields ---
+# This card is the CHAIN ANCHOR. successor_of is empty.
+# BoE-Gold-1844 and Fiat-Post-Nixon-1971 will set successor_of back to this id
+# and reference identity_lineage_id: central-bank-lineage-cluster-1609.
+successor_of: []
+preceded_by:
+  - machine:central-bank-boe-gold-1844        # downstream typology-break successor (note monopoly)
+  - machine:central-bank-fiat-post-nixon-1971  # further-downstream successor (Nixon Shock / fiat)
+identity_lineage_id: "central-bank-lineage-cluster-1609"   # LOAD-BEARING: downstream cards reference this
+# succession_type, typology_break_pattern, succession_date_range, lineage_substrate
+# are NOT set on this card (required only when successor_of is non-empty per §12.1.11)
+
+# --- inputs ---
+inputs:
+  - name: "Merchant foreign-coin deposits (commodity-backed; silver and gold specie)"
+    flow_type: capital
+    delanda_flow: material
+    commodity: silver
+    quantity: null          # [STUB] Wisselbank balance-sheet scale not pinned to annual flow tonnes; see notes
+    unit: null
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Quinn & Roberds"
+        work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+        year: 2014
+      - author: "van Dillen"
+        work: "History of the Principal Public Banks"
+        year: 1934
+        notes: "[STUB] Wisselbank deposit stock estimated ~10–16M guilders by 1650 mid-period; precise annual inflow not reconstructed"
+
+  - name: "Municipal/sovereign charter legitimacy (City of Amsterdam monopoly grant)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Quinn & Roberds"
+        work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+        year: 2014
+
+  - name: "Exchange commission revenue (agio — premium of bank money over coin)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null          # [STUB] agio rate ranged 1–6% depending on period; total revenue not reconstructed
+    unit: null
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+        notes: "[STUB] agio rates documented; total commission revenue as annual flow not available"
+
+  - name: "Bill-of-exchange and merchant trade-paper expertise"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. II: The Wheels of Commerce"
+        year: 1979
+
+# --- outputs ---
+outputs:
+  - name: "Payment clearing via ledger transfer (intermerchant settlement in bank money)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null     # [STUB] clearing volume not reconstructed as annual flow
+    unit: null
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Quinn & Roberds"
+        work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+        year: 2014
+
+  - name: "Deposit safety (secure custody of merchant specie)"
+    flow_type: information
+    delanda_flow: material
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "van Dillen"
+        work: "History of the Principal Public Banks"
+        year: 1934
+
+  - name: "Exchange rate stability (bankgeld as stable monetary unit of account)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Quinn & Roberds"
+        work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+        year: 2014
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+  - name: "Clearing-bank institutional template (deposit-receipt + ledger-transfer model)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Kindleberger"
+        work: "A Financial History of Western Europe"
+        year: 1984
+
+target: "Merchant-class liquidity + exchange rate stability via chartered deposit-clearing monopoly"
+
+# --- state variables (card-level; dominant-phase values ca. 1650-1750) ---
+state_variables:
+  - name: legibility_coverage
+    value: 0.30
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Quinn & Roberds"
+        work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+        year: 2014
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.25
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Rao"
+        work: "MM/DM/LM canon (00-world-machines-eras brief findings)"
+        year: 2026
+    wave_source: "wave0-mm"
+
+  - name: narrative_coherence
+    value: 0.70
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Rao"
+        work: "MM canon"
+        year: 2026
+    wave_source: "wave0-mm"
+
+  - name: opp_strength
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Latour"
+        work: "Science in Action"
+        year: 1987
+      - author: "Quinn & Roberds"
+        work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+        year: 2014
+    wave_source: "wave1-latour"
+
+  - name: delanda_territorialization
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: gravitational_weight
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Bryant"
+        work: "Onto-Cartography"
+        year: 2014
+    wave_source: "wave1-bryant"
+
+  - name: coordination_yield_index
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Quinn & Roberds"
+        work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+        year: 2014
+    wave_source: "wave0-mm"
+
+# --- phase snapshots (2 snapshots: MM-Dawn and MM-Day) ---
+phase_snapshots:
+  - id: snapshot-mm-dawn-1609-1700
+    era: MM
+    phase: dawn
+    year_range: [1609, 1700]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.20
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Quinn & Roberds"
+            work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+            year: 2014
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.15
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.88
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Quinn & Roberds"
+            work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+            year: 2014
+        wave_source: "wave1-latour"
+      - name: delanda_coding
+        value: 0.88
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "DeLanda"
+            work: "Assemblage Theory"
+            year: 2016
+        wave_source: "wave1-delanda"
+      - name: coordination_yield_index
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Quinn & Roberds"
+            work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+            year: 2014
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Wisselbank deposit stock (dawn-period; silver and gold specie)"
+        flow_type: capital
+        commodity: silver
+        quantity: null
+        unit: null
+        year: 1650
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "van Dillen"
+            work: "History of the Principal Public Banks"
+            year: 1934
+            notes: "[STUB] deposit stock ca. 10M guilders by 1650 but annual inflow figure not reconstructed"
+    coupling_strengths:
+      coupling:wisselbank-instruments-amsterdam-city: 0.95
+      coupling:wisselbank-clears-merchant-commerce: 0.90
+    class_agency_delta:
+      Monarch-Oligarchy: 0.05      # Amsterdam merchant oligarchy empowered vs. Stadtholders via Wisselbank control
+      Oligarchy-Workers: -0.40     # merchant depositors vs. artisan/laborer class (no access to bank money)
+      Oligarchy-Technocracy: -0.10 # early ledger-keepers subordinate to merchant directors
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Quinn & Roberds"
+        work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+        year: 2014
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+    wave_source: "wave6-substitution-lineage"
+
+  - id: snapshot-mm-day-1700-1844
+    era: MM
+    phase: day
+    year_range: [1700, 1844]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.50
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Quinn & Roberds"
+            work: "The Bank of Amsterdam Through the Lens of Monetary Competition"
+            year: 2014
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.40
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.72
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.70
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Latour"
+            work: "Science in Action"
+            year: 1987
+        wave_source: "wave1-latour"
+      - name: delanda_coding
+        value: 0.75
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "DeLanda"
+            work: "Assemblage Theory"
+            year: 2016
+        wave_source: "wave1-delanda"
+      - name: coordination_yield_index
+        value: 0.70
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Kindleberger"
+            work: "A Financial History of Western Europe"
+            year: 1984
+        wave_source: "wave0-mm"
+      - name: excess_complexity_index
+        value: 45
+        canon_flag: "[CANON]"
+        confidence: 0.55
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Wisselbank + BoE deposit flows (combined MM-Day clearing banks estimate)"
+        flow_type: capital
+        commodity: gold
+        quantity: null
+        unit: null
+        year: 1750
+        is_flow: false
+        canon_flag: "[CANON-framing; EXTRAP-threshold]"
+        confidence: 0.55
+        sources:
+          - author: "Kindleberger"
+            work: "A Financial History of Western Europe"
+            year: 1984
+            notes: "[STUB] order-of-magnitude for combined 18C clearing-bank flows not precisely reconstructed"
+    coupling_strengths:
+      coupling:wisselbank-instruments-amsterdam-city: 0.82
+      coupling:wisselbank-clears-merchant-commerce: 0.72
+    class_agency_delta:
+      Monarch-Oligarchy: 0.15      # merchant/financial oligarchy consolidates vs. monarchs (Glorious Revolution + Louis XIV fiscal crisis)
+      Oligarchy-Workers: -0.45
+      Oligarchy-Technocracy: -0.05 # proto-central-bank technocrats begin to coalesce (BoE Court of Directors)
+    pace_layer_mismatch_stress: true   # commerce-layer bank begins stressing governance-layer as state borrowing grows
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Kindleberger"
+        work: "A Financial History of Western Europe"
+        year: 1984
+      - author: "Braudel"
+        work: "Civilization and Capitalism Vol. II: The Wheels of Commerce"
+        year: 1979
+    wave_source: "wave6-substitution-lineage"
+
+# --- intra-era couplings (MM ↔ MM) ---
+couplings:
+  - id: coupling:wisselbank-instruments-amsterdam-city
+    target_id: machine:amsterdam-city-state-1609     # [STUB-target] Amsterdam municipal government card not yet authored
+    kind: instruments
+    strength: 0.92
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1609, 1820]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:wisselbank-clears-merchant-commerce
+    target_id: machine:joint-stock-company-mercantile-1602   # VOC/EIC-class JSC uses Wisselbank for settlement
+    kind: clears_for
+    strength: 0.85
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1609, 1799]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:wisselbank-dependent-on-bullion-supply
+    target_id: machine:iberian-silver-trade-1550      # [STUB-target] Iberian silver mining/trade circuit card
+    kind: depends_on
+    strength: 0.72
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1609, 1750]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:wisselbank-precedes-boe-gold
+    target_id: machine:central-bank-boe-gold-1844
+    kind: precedes
+    strength: 0.90
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1810, 1844]
+    wave_source: "wave6-substitution-lineage"
+
+  # Downgraded from a cross_era_coupling (2026-05-25 supervisor §12.1.6 fix):
+  # both Wisselbank-1609 and BoE-Gold-1844 are parent_machine=MM (within the
+  # CentralBank lineage chain), so this is an intra-era relation.
+  - id: coupling:wisselbank-adapted-to-boe-gold
+    target_id: machine:central-bank-boe-gold-1844   # ON DISK — Batch 1 Group B
+    kind: adapted_inheritance
+    strength: 0.80
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1844, 1971]
+    wave_source: "wave1-cross-era-coupling-typology"
+
+# --- cross-era couplings (MM → DM / LM forward anticipations) ---
+# MM cards have no hard cross-era floor; authoring 3 forward links to DM/LM
+# cards that depend on Wisselbank institutional patterns per authoring-guide §B.3.
+
+cross_era_couplings:
+  - id: cross-era:wisselbank-substrate-for-fiat-1971
+    target_id: machine:central-bank-fiat-post-nixon-1971   # [STUB-target] DM-Day card — same lineage cluster, different parent_machine
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [1971, null]
+    strength: 0.70
+    confidence: 0.72
+    canon_flag: "[CANON]"
+    observable_signal: >-
+      The Wisselbank charter-deposit-clearing template — state delegation of monetary
+      sovereignty to a specialized institution with reserve-management mandate — persists
+      as the unmodified institutional scaffold under every fiat central bank; the 1609
+      model's operational grammar (chartered monopoly, reserve accounting, clearing OPP)
+      is reproduced even after the commodity anchor drops in 1971.
+    causal_kind: structural
+    programmer_machine_id: null   # substrate_provision → programmer_machine_id null per §9.2
+    wave_source: "wave1-cross-era-coupling-typology"
+
+  # NOTE (2026-05-25 supervisor §12.1.6 fix): an earlier draft placed an
+  # `adapted_inheritance` cross_era_coupling here targeting machine:central-bank-boe-gold-1844.
+  # Both cards are parent_machine=MM (within the CentralBank lineage chain) — that is an
+  # intra-era relation; §12.1.6 rejects same-era cross-era couplings. The relation has been
+  # downgraded to an intra-era Coupling in the `couplings:` block above
+  # (`coupling:wisselbank-adapted-to-boe-gold`). The same-lineage successor link is also
+  # carried by the `preceded_by` field at the top of the card.
+
+  - id: cross-era:wisselbank-sublimated-by-cbdc-extrap
+    target_id: machine:central-bank-digital-EXTRAP   # [STUB-target] LM-Dawn EXTRAP card (digital CBDC form)
+    kind: sublimation_coupling
+    path_type: technological
+    temporal_window: [2020, null]
+    strength: 0.30
+    confidence: 0.38
+    canon_flag: "[EXTRAP]"
+    observable_signal: >-
+      CBDC architectures (distributed-ledger or central-record programmable money) purport
+      to render the chartered-deposit-bank OPP irrelevant by disintermediating commercial
+      banks and routing monetary services directly to citizens; as of 2026 no major CBDC
+      has displaced the chartered deposit-clearing structure, and the sublimation is far
+      from complete. [EXTRAP — LM-Dawn form speculative]
+    causal_kind: associational
+    programmer_machine_id: null
+    wave_source: "wave1-cross-era-coupling-typology"
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: machine:wisselbank-amsterdam-1609
+    name: "Amsterdam Wisselbank (Amsterdamsche Wisselbank)"
+    t_active_start: 1609
+    t_active_end: 1820
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: >-
+      Founding template instance: municipal charter, commodity-backed bank money,
+      ledger-transfer clearing, no note issuance. Operated without significant crisis
+      through the 17C; suffered Wisselbank credit expansion to VOC 1780–1795 that
+      undermined reserve integrity. Closed 1820 under French/Napoleonic reorganization.
+
+  - instance_id: machine:banco-di-rialto-1587
+    name: "Venetian Banco di Rialto (1587)"
+    t_active_start: 1587
+    t_active_end: 1638
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Earliest direct precursor; Venice-chartered public giro bank. Prototype for the
+      Amsterdam Wisselbank model. Operated as transfer bank only (no note issuance).
+
+  - instance_id: machine:bank-of-england-1694
+    name: "Bank of England (1694–1844, pre-Charter Act)"
+    t_active_start: 1694
+    t_active_end: 1844
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: true
+    notes: >-
+      Bridged Merchant and Gold-Standard types. Founded 1694 as government-debt monetizer
+      (private note issuance from founding); formally crystallized as BoE-Gold form via
+      Bank Charter Act 1844 (note monopoly). The 1694–1844 window belongs on this
+      Merchant-class card; post-1844 is successor card central-bank-boe-gold-1844.
+
+# --- organizational history ---
+organizational_history:
+  - form_id: form-1609-wisselbank-charter
+    legal_form: "Municipal-chartered exchange bank (Wisselbank template; City of Amsterdam)"
+    year_start: 1609
+    year_end: 1820
+    notes: >-
+      Deposits accepted in foreign coin at fixed bankgeld rate; intermerchant ledger
+      transfer only; no note issuance; agio charged on withdrawals. Amsterdam city
+      commissioners governed (annual rotation). Reserve backed by deposited coin
+      (with later VOC credit exception 1780s).
+
+  - form_id: form-1694-boe-private-note
+    legal_form: "Sovereign-chartered private note-issuing bank (Bank of England 1694 template)"
+    year_start: 1694
+    year_end: 1844
+    notes: >-
+      English crown grants BoE charter in exchange for £1.2M loan; BoE issues banknotes
+      from founding but competes with other note issuers. Pre-1844 BoE belongs to this
+      Merchant class card (clearing + deposit grammar dominant; note monopoly comes later).
+
+# --- tool-set generations (within-card tool evolution; no lineage break fired) ---
+tool_set_generations:
+  - generation_id: tools-mm-1609-1700
+    year_range: [1609, 1700]
+    era: MM
+    tools:
+      - "municipal monopoly charter (Amsterdam city ordinance 1609)"
+      - "commodity-backed bankgeld (bank money at fixed specie rate)"
+      - "ledger-transfer settlement (no physical coin movement for intermerchant)"
+      - "agio system (premium of bank money over coin; deposit incentive)"
+      - "double-entry ledger registers (proto-reserve accounting)"
+      - "Commissioner governance (annual rotation, city-appointed)"
+
+  - generation_id: tools-mm-1700-1844
+    year_range: [1700, 1844]
+    era: MM
+    tools:
+      - "Court of Directors governance (Bank of England model)"
+      - "Private banknote issuance (BoE; not yet monopoly)"
+      - "Government-debt discounting (proto-fiscal-agent role)"
+      - "Discount window lending to commercial banks (proto-lender-of-last-resort)"
+      - "Gold-reserve reporting to shareholders"
+      - "Parliamentary oversight of BoE charter renewals"
+    notes: >-
+      Banknote competition and discount-window practices deepen but do NOT yet constitute
+      a monopoly note-issuance + commodity standard lock — that fires the typology break.
+      Remains within the Merchant card per discrimination rule §B.2.

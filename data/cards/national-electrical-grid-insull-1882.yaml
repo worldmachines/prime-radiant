@@ -1,0 +1,660 @@
+# Machine Card — National Electrical Grid (Insull / US Grid, 1882–ongoing)
+# Bucket: MM atlas stub MM-27, Cluster F — MM Logistics/Infrastructure. Standalone.
+# Referenced by AWS (atlas DM-11) as national-electrical-grid-mm[power-dependency].
+# Schema: schema_v0.1.md | Authoring guide: card-authoring-guide.md §B, §C.1, §G P7, P29
+# Authored: 2026-05-25
+
+# ---- 3.1 identity / metadata ----
+id: machine:national-electrical-grid-insull-1882
+name: National Electrical Grid (Insull / US Grid, 1882–ongoing)
+description: >-
+  Class card for the US national electrical grid civilizational machine — the push-utility
+  form pioneered by Thomas Edison (Pearl Street Station, NYC, September 1882) and industrialized
+  by Samuel Insull (Commonwealth Edison, Chicago, 1892–1932) into the template of the investor-owned
+  electric utility: load diversity + bulk power + rate-of-return regulation. The "War of the Currents"
+  resolved in favor of AC transmission (Westinghouse-Tesla, Chicago World's Fair contract 1893),
+  enabling long-distance high-voltage grids to supersede Edison's localized DC networks. Federal
+  Power Act 1920 and state PUC regulation institutionalized the natural-monopoly rate-of-return
+  framework. Insull's holding-company empire collapsed in the Depression; Public Utility Holding
+  Company Act 1935 (PUHCA) broke up the holding-company tier. Rural Electrification Administration
+  1936 extended the grid to farm households (>99% US electrification by 1960). 1965 Northeast
+  Blackout triggered NERC (1968). PURPA 1978 opened to Independent Power Producers. FERC Order 888
+  (1996) + ISO/RTO formation (PJM, MISO, ERCOT, CAISO, NYISO, ISO-NE, 1996–2005) introduced
+  wholesale competition. ERCOT February 2021 cold snap (~$130B damages, 246 deaths) exposed grid
+  fragility. In 2026 the fossil grid persists with ~4,000 TWh/yr US output as an energetic zombie:
+  enormous energy throughput, evolutionary intelligence withdrawing (renewable transition stalled,
+  grid-failure cascades, NERC reliability warnings). The grid is the MM substrate for the DM
+  cloud-compute cluster (AWS, Microsoft, Google ~100 GW datacenter demand) and for TSMC-class
+  semiconductor fabs (~10% Taiwan grid load). Sources: McDonald (1962); Hughes (1983); Hirsh (1999).
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave9-atlas-mm27-cluster-f-logistics-infrastructure
+canon_flag: '[CANON]'
+schema_version: v0.1
+
+sources:
+  - {author: "McDonald, Forrest", work: "Insull: The Rise and Fall of a Billionaire Utility Tycoon", year: 1962, confidence_class: High, confidence: 0.88}
+  - {author: "Hughes, Thomas P.", work: "Networks of Power: Electrification in Western Society 1880-1930", year: 1983, confidence_class: High, confidence: 0.92}
+  - {author: "Hirsh, Richard F.", work: "Power Loss: The Origins of Deregulation and Restructuring in the American Electric Utility System", year: 1999, confidence_class: High, confidence: 0.88}
+  - {author: "Smil, Vaclav", work: "Energy and Civilization: A History", year: 2017, confidence_class: High, confidence: 0.90}
+  - {author: "MacKay, David J.C.", work: "Sustainable Energy Without the Hot Air", year: 2008, confidence_class: High, confidence: 0.85}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal           # physical: transmission lines, substations, power plants, transformers — dominant corporeal substrate
+substrate:
+  - corporeal                     # wire network, power plants, substations, transformers, turbines
+  - social                        # utility regulation compact: PUC rate-cases, FERC proceedings, ISO/RTO governance bodies
+  - semiotic                      # rate-of-return regulatory framework, tariff schedules, interconnection agreements, NERC standards
+plasticity: rigid                 # rate-of-return regulation locked in 20C structure; only late-20C ISO/RTO model partially loosened
+has_interiority: true             # SCADA real-time monitoring, state-PUC rate-case reporting, ISO energy management systems
+actant_type: organization
+mode_set:
+  - TEC                           # technical: AC transmission, SCADA, load dispatch, HNSW switching
+  - ORG                           # organizational: investor-owned utility, cooperative, ISO/RTO
+  - LAW                           # legal: PUHCA 1935, FPA 1920, PURPA 1978, FERC Order 888; rate-of-return regulation as legal form
+gravitational_weight: 0.93        # near-maximal: the grid is foundational substrate for all MM and DM industrial machines
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day              # MM-Day: 1882–ongoing (renewables/decarbonization transition is MM-Dusk emergence)
+world_machine_phase: day
+pace_layer: infrastructure        # grid operates at infrastructure pace layer (Brand's typology: decades-long commitment cycles)
+regime: complicated               # Cynefin-complicated: NERC reliability engineering, ISO dispatch, rate-of-return rate cases; expert-tractable
+machine_lifespan: 400             # [CANON-trend; EXTRAP-ceiling] — US grid infrastructure designed for 50yr cycles; class extends ~300-400yr
+motor: pull                       # MM canonical: telos = universal electricity access at decreasing cost; Edison/Insull pull toward electrification
+heavy_or_light: heavy             # heavy capital goods: transmission towers, power plants, substations; 50–100yr asset lives
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Renewable energy and storage penetration disrupting rate-of-return regulated dispatch model"
+    target_regimes: ["fossil-baseload-dispatch", "cost-of-service-regulation"]
+    intensity: 0.80
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: wave9-atlas-mm27
+  - name: "Grid reliability failures (ERCOT 2021, 2003 Northeast Blackout) exposing fragility"
+    target_regimes: ["interconnected-grid-reliability", "NERC-standards"]
+    intensity: 0.75
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: wave9-atlas-mm27
+  - name: "Datacenter AI compute demand surge (~100 GW US datacenter load by 2026)"
+    target_regimes: ["peak-demand-management", "grid-capacity-planning"]
+    intensity: 0.85
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-mm27
+
+pressure_response: reform         # grid reforms incrementally (FERC orders, ISO/RTO formation) rather than restructuring wholesale
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep3_steel_electricity   # canonical tep3 machine — steel + electricity paradigm
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: maturity               # grid in maturity/deployment phase by 1960; now late-maturity energetic zombie
+tep_period: deployment
+kondratiev_wave: K3               # electricity-steel Kondratiev wave; spans K3 infrastructure build-out
+kondratiev_phase: K_B             # mature deployment phase
+secular_cycle_phase: disintegrative   # 2026: MM disintegrative phase; grid-reliability stress + renewable transition tension
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+artifact_type_in_2026: energetic_zombie  # fossil grid persists with enormous throughput but evolutionary intelligence withdrawing
+
+# ---- 3.7 temporal ----
+t_emerge: 1879                    # Edison's Menlo Park incandescent lamp demonstrations; grid concept precedes Pearl Street
+t_active_start: 1882              # Edison Pearl Street Station, NYC — first commercial central-station electric power
+t_active_end: null                # grid still active; no end date
+
+# ---- 3.9 lineage (standalone — no lineage chain) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: "Utility capital (investor-owned utility equity, municipal bond issuance)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null                # [STUB] class-level; EEI estimates ~$140B/yr US utility capex 2024
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.88}
+  - name: "Coal (primary generation fuel 1882–2000; declining post-2000)"
+    flow_type: energy
+    commodity: coal
+    quantity: null                # [STUB] class-level; US coal for electricity ~900 million tonnes/yr peak 2007
+    unit: million_tonnes/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.90}
+  - name: "Natural gas (post-1990 growing share; ~40% US electricity generation 2024)"
+    flow_type: energy
+    commodity: gas
+    quantity: null                # [STUB] class-level; ~10 tcf/yr for US power generation 2024
+    unit: tcf/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.88}
+  - name: "FERC/state PUC regulatory framework (rate-of-return authorization)"
+    flow_type: semiotic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.88}
+  - name: "AC long-distance transmission technology (Westinghouse-Tesla)"
+    flow_type: information
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.92}
+
+outputs:
+  - name: "Universal electrification (US >99% household electrification 2026)"
+    flow_type: energy
+    commodity: electricity
+    quantity: 4000.0              # US net electricity generation ~4,000 TWh/yr 2024 (EIA)
+    unit: TWh/yr
+    year: 2024
+    is_flow: false
+    eroi: 8.5                     # [EXTRAP] grid-averaged EROI; coal-heavy grid ~8–10; declining with renewable transition costs
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.90}
+      - {author: "MacKay, David J.C.", work: "Sustainable Energy Without the Hot Air", year: 2008, confidence: 0.85}
+  - name: "Manufacturing enablement (industrial process electricity)"
+    flow_type: energy
+    commodity: electricity
+    quantity: null                # [STUB] ~25% US electricity to industrial sector
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.90}
+  - name: "Information economy substrate (datacenter + telecom + compute power)"
+    flow_type: energy
+    commodity: electricity
+    quantity: null                # [STUB] ~100 GW US datacenter load 2026; ~200 TWh/yr
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "MacKay, David J.C.", work: "Sustainable Energy Without the Hot Air", year: 2008, confidence: 0.82}
+  - name: "CO2 emissions (byproduct; US electricity sector ~1.5 billion tonnes CO2/yr 2024)"
+    flow_type: matter
+    commodity: null               # no Smil enum value for CO2 byproduct; schema-extension candidate
+    quantity: 1500.0              # ~1.5 billion tonnes CO2/yr (US electricity sector 2024, EIA)
+    unit: million_tonnes_CO2/yr
+    year: 2024
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.88}
+  - name: "Grid failure cascades (byproduct risk; ERCOT 2021, NE Blackout 2003)"
+    flow_type: semiotic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.85}
+
+target: >-
+  Universal electricity access at decreasing real cost via natural monopoly rate-of-return
+  regulation; push-utility form toward electrification of all production and consumption
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.90  # deeply territorialized: wire-network geography, franchise areas, state PUC jurisdiction
+delanda_coding: 0.55              # rate-of-return regulation high coding; ISO/RTO deregulation loosened; declining under renewable disruption
+black_box_depth: 5                # shareholders → utility board → CEO → grid operations → SCADA dispatch → physical plant
+purification_index: 0.60          # moderately purified: grid is distinct from producers but entangled with fossil-fuel machines
+double_click_error: false
+opp_strength: 0.90                # near-monopoly OPP: no substitute path for universal electrification at grid scale
+dynamics_model: hybrid
+
+# ---- state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.99
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.92
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.92}
+    wave_source: wave9-atlas-mm27
+  - name: fiat_progress_credibility
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.85}
+    wave_source: wave9-atlas-mm27
+  - name: mm_byproduct_load
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.88}
+    wave_source: wave9-atlas-mm27
+  - name: zombie_persistence_index
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.85}
+    wave_source: wave9-atlas-mm27
+  - name: narrative_coherence
+    value: 0.25
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.82}
+    wave_source: wave9-atlas-mm27
+  - name: opp_strength
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.90}
+    wave_source: wave1-latour
+  - name: gravitational_weight
+    value: 0.93
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.90}
+    wave_source: wave1-bryant
+  - name: delanda_territorialization
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.88}
+    wave_source: wave1-delanda
+  - name: delanda_coding
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.85}
+    wave_source: wave1-delanda
+  - name: pace_layer_mismatch_stress
+    value: true
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.85}
+    wave_source: wave9-atlas-mm27
+
+# ---- intra-era couplings (MM ↔ MM) ----
+couplings:
+  - id: coupling:grid-enables-ford-motor-system
+    target_id: machine:ford-motor-system-1908        # [CANON] on disk — MM machine
+    kind: enables
+    strength: 0.78
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1913, 1980]                    # Highland Park electrified 1908+; grid enables Fordist flow-production
+    wave_source: wave9-atlas-mm27
+  - id: coupling:grid-enables-bell-system-att
+    target_id: machine:bell-system-att-1876          # [CANON] on disk — MM machine
+    kind: enables
+    strength: 0.75
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1882, null]                    # telephone exchanges depend on electrical power from inception
+    wave_source: wave9-atlas-mm27
+  - id: coupling:grid-parallel-class-gas-pipeline
+    target_id: machine:national-gas-pipeline-network-mm  # [STUB-target] MM machine (MM-28)
+    kind: parallel_class
+    strength: 0.65
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [1930, null]                    # gas pipeline network develops alongside grid; parallel energy infrastructure class
+    wave_source: wave9-atlas-mm27
+  - id: coupling:grid-regulated-by-new-deal-admin
+    target_id: machine:us-new-deal-admin-state-1933  # [CANON] on disk — MM machine
+    kind: regulated_by
+    strength: 0.85
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1933, null]                    # PUHCA 1935, FPA 1920 strengthened, REA 1936 under New Deal apparatus
+    wave_source: wave9-atlas-mm27
+
+# ---- cross-era couplings (MM → DM substrate provision) ----
+cross_era_couplings:
+  - id: cross-era:grid-substrate-provision-aws-cloud
+    target_id: machine:aws-cloud-infrastructure-2006  # [STUB-target] DM machine (atlas DM-11)
+    kind: substrate_provision
+    path_type: energetic
+    temporal_window: [2006, null]
+    strength: 0.92
+    severity_scalar: 0.90
+    confidence: 0.88
+    observable_signal: >-
+      AWS operates ~50–100 GW of US datacenter power demand (2026 estimate); no DM cloud
+      infrastructure can reproduce the MM grid — renewable microgrids remain incomplete substitute
+      at scale. Datacenter operators sign 15–25yr power purchase agreements directly contingent on
+      grid reliability. US grid outages directly interrupt AWS regional availability (ERCOT 2021
+      caused Texas datacenter disruptions). substrate_provision: no substitute path exists at
+      100 GW+ scale; the MM machine cannot reproduce DM-era cloud compute conditions.
+    programmer_machine_id: null   # substrate_provision → null per Castells rule §9.2
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+  - id: cross-era:grid-substrate-provision-tsmc-semiconductor
+    target_id: machine:tsmc-advanced-semiconductor-foundry-1987  # [STUB-target] DM machine
+    kind: substrate_provision
+    path_type: energetic
+    temporal_window: [1987, null]
+    strength: 0.85
+    severity_scalar: 0.88
+    confidence: 0.82
+    observable_signal: >-
+      TSMC fabs consume ~10% of Taiwan's electricity grid (~20 TWh/yr 2024); advanced nodes
+      (3nm, 2nm) require ultra-stable power (voltage variation <0.1%); TSMC explicitly flags
+      grid reliability as existential operational risk in annual reports. Power interruptions
+      during wafer production cause total fab lot losses. No substitute path for grid-quality
+      power at fab-process scale; renewable microgrids cannot yet guarantee the stability
+      specifications required for EUV lithography.
+    programmer_machine_id: null
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+  - id: cross-era:grid-zombie-dependency-dm-datacenter-capex
+    target_id: machine:dm-hyperscale-datacenter-class  # [STUB-target] DM machine
+    kind: zombie_dependency
+    path_type: energetic
+    temporal_window: [2010, null]
+    strength: 0.75
+    severity_scalar: 0.70
+    confidence: 0.65
+    observable_signal: >-
+      DM hyperscale datacenter operators (AWS, Azure, GCP, Meta) have committed $500B+ in
+      US datacenter capex 2024–2027 contingent on fossil-grid reliability; the MM grid cannot
+      reproduce the conditions (renewable energy, decarbonized substrate) that DM climate
+      commitments require, creating a zombie-dependency: DM platforms need the older MM fossil
+      grid to operate at scale even as they publicly commit to renewable transition. The older
+      machine cannot reproduce the clean-energy conditions the newer machine projects it needs.
+    programmer_machine_id: null
+    canon_flag: '[EXTRAP]'        # confidence 0.65 → [EXTRAP] per §12.1.7
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- phase snapshots (3 per authoring constraint) ----
+phase_snapshots:
+  - id: snapshot-mm-day-early-1882-1935
+    era: MM
+    phase: day
+    year_range: [1882, 1935]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.15, canon_flag: '[CANON]', confidence: 0.80, sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}], wave_source: wave9-atlas-mm27}
+      - {name: fiat_progress_credibility, value: 0.85, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}], wave_source: wave9-atlas-mm27}
+      - {name: narrative_coherence, value: 0.80, canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "McDonald, Forrest", work: "Insull", year: 1962}], wave_source: wave9-atlas-mm27}
+      - {name: opp_strength, value: 0.95, canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}], wave_source: wave1-latour}
+      - {name: mm_byproduct_load, value: 0.20, canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017}], wave_source: wave9-atlas-mm27}
+      - {name: delanda_coding, value: 0.80, canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}], wave_source: wave1-delanda}
+    throughputs:
+      - name: "Early central-station electricity generation (Edison DC, then AC transition)"
+        flow_type: energy
+        commodity: electricity
+        quantity: null            # [STUB] small scale; Pearl Street 1882 served ~500 customers at ~30kW
+        unit: kWh/yr
+        year: 1900
+        canon_flag: '[CANON]'
+        confidence: 0.70
+        sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}]
+    coupling_strengths:
+      coupling:grid-regulated-by-new-deal-admin: 0.50     # pre-New Deal: state PUC only; FPA 1920 early federal layer
+    class_agency_delta:
+      Insull-PublicUtility: 0.90    # Insull-Edison utility empire forming; strong private-actor agency
+      PublicControl-Private: -0.70  # minimal public control; PUHCA not yet; holding-company abuse
+      RuralHousehold-Grid: -0.90    # rural households without electricity; REA not yet
+    pace_layer_mismatch_stress: false   # MM-Day early: grid commerce and governance in alignment (utility franchise model stable)
+    regime_fragility_counter: 0
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.92}
+      - {author: "McDonald, Forrest", work: "Insull", year: 1962, confidence: 0.85}
+    wave_source: wave9-atlas-mm27
+
+  - id: snapshot-mm-day-mid-1935-1992
+    era: MM
+    phase: day
+    year_range: [1935, 1992]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.80, canon_flag: '[CANON]', confidence: 0.85, sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}], wave_source: wave9-atlas-mm27}
+      - {name: fiat_progress_credibility, value: 0.80, canon_flag: '[CANON]', confidence: 0.80, sources: [{author: "Hirsh, Richard F.", work: "Power Loss", year: 1999}], wave_source: wave9-atlas-mm27}
+      - {name: narrative_coherence, value: 0.70, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Hirsh, Richard F.", work: "Power Loss", year: 1999}], wave_source: wave9-atlas-mm27}
+      - {name: opp_strength, value: 0.90, canon_flag: '[CANON]', confidence: 0.85, sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}], wave_source: wave1-latour}
+      - {name: mm_byproduct_load, value: 0.55, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017}], wave_source: wave9-atlas-mm27}
+      - {name: delanda_coding, value: 0.70, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Hirsh, Richard F.", work: "Power Loss", year: 1999}], wave_source: wave1-delanda}
+      - {name: gravitational_weight, value: 0.90, canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}], wave_source: wave1-bryant}
+    throughputs:
+      - name: "Post-WWII grid build-out electricity output"
+        flow_type: energy
+        commodity: electricity
+        quantity: 1000.0          # US net generation ~1,000 TWh/yr 1960 (EIA historical)
+        unit: TWh/yr
+        year: 1960
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources: [{author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017}]
+    coupling_strengths:
+      coupling:grid-regulated-by-new-deal-admin: 0.92    # PUHCA 1935 peak enforcement; FPC/FERC
+      coupling:grid-enables-ford-motor-system: 0.88       # industrial electrification peak
+    class_agency_delta:
+      RuralHousehold-Grid: 0.80     # REA 1936 → ~100% rural electrification by 1960; enormous agency gain
+      IOUs-PublicPower: 0.40        # investor-owned utilities dominant; municipal and cooperative secondary
+      NERC-Reliability: 0.60        # NERC formed 1968 post-1965 blackout; reliability governance emerges
+    pace_layer_mismatch_stress: false   # MM-Day mid: rate-of-return regulation stable; grid commerce and governance aligned
+    regime_fragility_counter: 1         # 1965 Northeast Blackout as single fragility event
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983, confidence: 0.92}
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.88}
+    wave_source: wave9-atlas-mm27
+
+  - id: snapshot-mm-day-late-1992-2026
+    era: MM
+    phase: day
+    year_range: [1992, 2026]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.99, canon_flag: '[CANON]', confidence: 0.92, sources: [{author: "Hirsh, Richard F.", work: "Power Loss", year: 1999}], wave_source: wave9-atlas-mm27}
+      - {name: fiat_progress_credibility, value: 0.25, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Hirsh, Richard F.", work: "Power Loss", year: 1999}], wave_source: wave9-atlas-mm27}
+      - {name: narrative_coherence, value: 0.20, canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "Hirsh, Richard F.", work: "Power Loss", year: 1999}], wave_source: wave9-atlas-mm27}
+      - {name: opp_strength, value: 0.85, canon_flag: '[CANON]', confidence: 0.80, sources: [{author: "Hughes, Thomas P.", work: "Networks of Power", year: 1983}], wave_source: wave1-latour}
+      - {name: mm_byproduct_load, value: 0.85, canon_flag: '[CANON]', confidence: 0.88, sources: [{author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017}], wave_source: wave9-atlas-mm27}
+      - {name: zombie_persistence_index, value: 0.75, canon_flag: '[CANON]', confidence: 0.80, sources: [{author: "Hirsh, Richard F.", work: "Power Loss", year: 1999}], wave_source: wave0}
+      - {name: delanda_coding, value: 0.45, canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "Hirsh, Richard F.", work: "Power Loss", year: 1999}], wave_source: wave1-delanda}
+      - {name: gravitational_weight, value: 0.93, canon_flag: '[CANON]', confidence: 0.85, sources: [{author: "MacKay, David J.C.", work: "Sustainable Energy Without the Hot Air", year: 2008}], wave_source: wave1-bryant}
+    throughputs:
+      - name: "US grid output — mature fossil-plus-renewable mix 2024"
+        flow_type: energy
+        commodity: electricity
+        quantity: 4000.0          # US net generation ~4,000 TWh/yr 2024 (EIA)
+        unit: TWh/yr
+        year: 2024
+        eroi: 8.5                 # [EXTRAP] grid-averaged EROI estimate
+        canon_flag: '[CANON]'
+        confidence: 0.90
+        sources: [{author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017}]
+    coupling_strengths:
+      coupling:grid-regulated-by-new-deal-admin: 0.75    # FERC Order 888; ISO/RTO formation; deregulation partially loosened New Deal apparatus
+      coupling:grid-enables-bell-system-att: 0.85         # internet + telecom infrastructure entirely grid-dependent
+    class_agency_delta:
+      Renewables-FossilGrid: 0.40    # wind + solar penetration growing; renewable operators gaining vs. legacy IOUs
+      ISO-IOU: 0.55                  # ISO/RTO operators gain dispatch authority over previously vertically integrated utilities
+      Datacenter-Grid: -0.50         # datacenter operators dependent; AI compute surge straining grid capacity
+      ERCOT-Reliability: -0.85       # 2021 cold snap: catastrophic failure; 246 deaths; $130B damages
+    pace_layer_mismatch_stress: true   # renewable transition at commerce pace; infrastructure pace far slower; mismatch stress high
+    regime_fragility_counter: 3        # 2003 NE Blackout; 2011 SW outage; 2021 ERCOT cold snap
+    archetype_distribution:
+      continuation: 0.35
+      collapse: 0.15
+      disciplined: 0.30
+      transformation: 0.20
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Hirsh, Richard F.", work: "Power Loss", year: 1999, confidence: 0.88}
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.90}
+      - {author: "MacKay, David J.C.", work: "Sustainable Energy Without the Hot Air", year: 2008, confidence: 0.85}
+    wave_source: wave9-atlas-mm27
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-1882-edison-dc-central-station
+    legal_form: "Edison Illuminating Company (1880) + Pearl Street Station model — local DC franchise utility, city-licensed"
+    year_start: 1882
+    year_end: 1896               # DC eclipsed by AC post-Niagara 1896
+    notes: "Edison's DC model: short-range, local franchise; Insull recognized the limits and embraced Westinghouse AC 1893 after Chicago World's Fair."
+  - form_id: org-form-1907-insull-commonwealth-edison
+    legal_form: "Commonwealth Edison (1907) — investor-owned utility; state PUC rate-of-return regulation; holding-company expansion"
+    year_start: 1907
+    year_end: 1932               # Insull holding-company collapse 1932
+    notes: "Insull's contribution: load diversity (mixing residential + industrial customers), bulk power, rate-of-return regulation template. Became national prototype."
+  - form_id: org-form-1935-puhca-regulated-utility
+    legal_form: "Post-PUHCA investor-owned utility (1935) — SEC/FPC regulated; holding-company tier broken up; state PUC primary regulator"
+    year_start: 1935
+    year_end: 1992               # FERC Order 888 marks transition
+    notes: "PUHCA 1935: SEC oversight; FPC (later FERC) interstate regulation; REA 1936 cooperatives. Rate-of-return regulation peak era."
+  - form_id: org-form-1996-iso-rto-wholesale
+    legal_form: "ISO/RTO wholesale market operator (1996–) — FERC Order 888/889/2000; open-access transmission; competitive wholesale generation"
+    year_start: 1996
+    year_end: null
+    notes: "ISO/RTO formation: PJM (1927/1997 restructured), MISO (2001), ERCOT (1970/1999 restructured), CAISO (1998), NYISO (1999), ISO-NE (1997). Patchwork deregulation."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-1882-1935-dc-to-ac-buildout
+    year_range: [1882, 1935]
+    tools:
+      - pearl_street_dc_dynamo_1882
+      - westinghouse_ac_transformer_1886
+      - niagara_falls_ac_transmission_1896
+      - state_puc_rate_of_return_regulation
+      - insull_load_diversity_pricing
+    era: MM
+    notes: "War of the Currents resolved; AC transmission wins; Insull rate-of-return + load-diversity prototype established; PUHCA 1935 closes era."
+  - generation_id: tools-1935-1992-regulated-utility-buildout
+    year_range: [1935, 1992]
+    tools:
+      - rea_cooperative_rural_electrification
+      - nerc_reliability_standards_1968
+      - eia_load_dispatch_control_centers
+      - purpa_1978_independent_power_producers
+      - nuclear_baseload_generation
+    era: MM
+    notes: "Rate-of-return peak; REA cooperative model; 1965 Northeast Blackout → NERC; PURPA 1978 opens to IPPs; nuclear generation build-out."
+  - generation_id: tools-1992-2026-iso-rto-deregulation
+    year_range: [1992, 2026]
+    tools:
+      - ferc_order_888_open_access_transmission
+      - iso_rto_wholesale_energy_markets
+      - scada_energy_management_systems
+      - renewable_portfolio_standards
+      - battery_storage_grid_scale
+    era: MM
+    notes: "FERC Order 888 (1996); ISO/RTO formation; wholesale electricity markets; renewable penetration (solar + wind ~14% US 2024); battery storage emerging."
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Edison Illuminating Company / Pearl Street Station (1882)"
+    t_active_start: 1882
+    t_active_end: 1890            # superseded by AC systems post-1890
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: "First commercial central-station electric power plant, NYC. DC system serving ~500 customers within 1-mile radius. Prototype of the central-station utility concept."
+  - instance_id: null
+    name: "Commonwealth Edison (Insull's Chicago utility, 1907)"
+    t_active_start: 1907
+    t_active_end: null            # still extant as ComEd / Exelon subsidiary
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: energetic_zombie
+    notes: "Insull's prototype of the modern investor-owned utility: load diversity, bulk power, rate-of-return regulation. PUHCA 1935 forced holding-company break-up. Now Exelon subsidiary."
+  - instance_id: null
+    name: "Tennessee Valley Authority / TVA (1933)"
+    t_active_start: 1933
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: energetic_zombie
+    notes: "New Deal public utility; federally owned; serves 10M customers in 7-state region. Demonstrates public-power alternative to IOU model. ~15 GW capacity (coal + nuclear + hydro)."
+  - instance_id: null
+    name: "Rural Electric Cooperatives / REA (1936)"
+    t_active_start: 1936
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: "Rural Electrification Administration (1936) → ~100% US household electrification by 1960. ~900 rural electric cooperatives still serve 42M Americans (2026). Live cooperative form."
+  - instance_id: null
+    name: "ERCOT (Texas Independent System Operator)"
+    t_active_start: 1970
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: null
+    artifact_type_in_2026: energetic_zombie
+    notes: "Texas ISO; standalone grid not interconnected with Eastern/Western interconnection. February 2021 cold snap: 246 deaths, ~$130B damages, 4.5M homes without power for days. Canonical energetic zombie failure mode."
+  - instance_id: null
+    name: "CAISO (California Independent System Operator)"
+    t_active_start: 1998
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: null
+    artifact_type_in_2026: live
+    notes: "California ISO; highest renewable penetration of any large US grid (~50% renewable 2024); duck curve management; leading ISO/RTO deregulation model."

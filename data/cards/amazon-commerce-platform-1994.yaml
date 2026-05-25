@@ -1,0 +1,857 @@
+# Machine Card — Amazon Commerce Platform (1994)
+# DM-01, Cluster H — DM Platforms. Standalone class card; NOT in a lineage chain (Batch 1).
+# Sears→Amazon lineage deferred to Batch 2 (awaits Sears card on disk).
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §B.3 (DM cross-era), §B.9 (motor=flywheel), §B.12 (dm_current)
+#
+# P29 NOTE: cross_era_couplings use CrossEraCouplingKind (10 values) only.
+# 'substitution' is a SuccessionType (§11.20) — NOT used here.
+# Amazon→Sears cross-era passive-obsolescence would be sublimation_coupling if included;
+# deferred to Batch 2 per instructions.
+#
+# SCHEMA GAP (v0.1): no top-level field for emergence_subtype or explicit GMV / SKU count
+# throughput fields — recorded in description and state_variables where closest canonical
+# name available.
+
+# ---- 3.1 identity / metadata ----
+id: machine:amazon-commerce-platform-1994
+name: Amazon Commerce Platform (1994)
+description: >
+  Class card for Amazon.com Inc. as a commerce-platform machine — the canonical DM-Day
+  flywheel instance that displaced catalog retail (Sears, Sears Roebuck mail-order legacy)
+  via continuous selection-expansion and price-compression, not by formal succession.
+  Founded July 1994 in Bellevue WA as Cadabra by Jeff Bezos; renamed to Amazon.com and
+  launched as books-only retailer July 1995; IPO May 1997 (~$0.075/share split-adjusted).
+  The machine's operational grammar is the Bezos flywheel (more selection → more customers
+  → more 3P sellers → lower costs → lower prices → more selection). By 2026 the platform
+  hosts 350M+ SKUs, >200M Prime members globally, ~60% of GMV from 3P sellers,
+  ~$50B+/yr advertising revenue, and owns the dominant US robotics-warehouse network via
+  Amazon Robotics (Kiva acquisition 2012). AWS (DM-11) is an owned-by subsidiary machine
+  with its own card — not conflated here. Machine_type: incorporeal (marketplace + Prime
+  data substrate is the load-bearing operational grammar; warehouses are substrate, not
+  the machine itself). Heavy_or_light: heavy_light_asymmetric (fulfillment + AWS infra
+  are heavy; marketplace platform layer is light and highly replicable). Motor: flywheel
+  (two-sided marketplace with self-amplifying selection↔price↔seller↔customer loop).
+  DM-Day late_modernity current: Amazon in 2026 exhibits energetic-zombie pathology —
+  massive capital intensity (capex $60B+/yr), declining genuine product innovation,
+  rent-extraction dominance on 3P-seller economics (commission rates ~15-45%),
+  antitrust exposure (FTC v. Amazon 2023, EU DMA 2024). Artifact_type_in_2026: live.
+  Standalone card (Batch 1); Sears→Amazon crypto_continuation/substitution lineage
+  deferred to Batch 2 once machine:sears-roebuck-mail-order-mm is on disk.
+  [STUB] Amazon Air + Freight last-mile coverage metrics not independently verified.
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+sources:
+  - author: "Stone, Brad"
+    work: "The Everything Store: Jeff Bezos and the Age of Amazon"
+    year: 2013
+    confidence_class: High
+    confidence: 0.90
+  - author: "Stone, Brad"
+    work: "Amazon Unbound"
+    year: 2021
+    confidence_class: High
+    confidence: 0.88
+  - author: "Khan, Lina M."
+    work: "Amazon's Antitrust Paradox"
+    year: 2017
+    confidence_class: High
+    confidence: 0.85
+  - author: "Galloway, Scott"
+    work: "The Four: The Hidden DNA of Amazon, Apple, Facebook and Google"
+    year: 2017
+    confidence_class: Medium
+    confidence: 0.75
+  - author: "Bezos, Jeff"
+    work: "1997 Letter to Shareholders"
+    year: 1997
+    confidence_class: High
+    confidence: 0.92
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md"
+    year: 2026
+    notes_path: research/09-atlas/dm-mm-industrial-stubs/findings.md
+    confidence_class: High
+    confidence: 0.82
+confidence: 0.86
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal
+  - cognitive
+  - semiotic
+  - social
+plasticity: plastic
+has_interiority: true     # "two pizza teams" + working-backwards memos + 6-pager interior monitoring
+actant_type: organization
+mode_set:
+  - TEC     # technological infrastructure (AWS, Alexa, Kiva robotics, recommendation engine)
+  - ORG     # organizational form (LP/OLP, two-pizza team principle, S-team, annual OP2 cycles)
+  - ATT     # attention machine (Prime ecosystem, Alexa ambient computing, Amazon advertising)
+  - LAW     # antitrust target + FTC/DOJ/EU DMA battles constitute constitutive legal mode
+gravitational_weight: 0.91
+# gravitational_type DERIVED — do NOT set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: commerce
+regime: complex
+machine_lifespan: 50      # [EXTRAP] DM-platform typological half-life; Pydantic v0.1 lower bound=25
+motor: flywheel           # confirmed Motor enum value (§11 schema.py line 147); Bezos flywheel canonical
+motor_secondary: push     # underlying DM push dynamic feeds flywheel acceleration
+heavy_or_light: heavy_light_asymmetric  # fulfillment centers + AWS infra = heavy; marketplace layer = light
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: antitrust_regulatory_pressure_us_eu
+    target_regimes: [commerce-platform, digital-markets-act, ftc-antitrust]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas
+  - name: ai_commerce_disruption_llm_search
+    target_regimes: [product-search, advertising-attribution, discovery]
+    intensity: 0.60
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: logistics_cost_inflation_last_mile
+    target_regimes: [fulfillment-network, same-day-delivery, labor-costs]
+    intensity: 0.50
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: wave-9-atlas
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+wallerstein_position_trajectory: []
+dm_current: late_modernity    # energetic_zombie: massive capital/compute, rent-extraction dominance, declining innovation
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 1994               # Cadabra Inc. founded July 1994 Bellevue WA
+t_active_start: 1995         # Amazon.com launched July 1995 (books-only)
+t_active_end: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: third_party_seller_inventory_and_fees
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null             # [STUB] 3P-seller commission revenue class-aggregate
+    unit: usd/yr
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Stone, Brad"
+        work: "Amazon Unbound"
+        year: 2021
+        confidence: 0.88
+
+  - name: prime_subscription_fees
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null             # [STUB] ~$40B/yr 2024 approx
+    unit: usd/yr
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Stone, Brad"
+        work: "Amazon Unbound"
+        year: 2021
+        confidence: 0.85
+
+  - name: advertising_data_and_revenue
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Khan, Lina M."
+        work: "Amazon's Antitrust Paradox"
+        year: 2017
+        confidence: 0.85
+
+  - name: electricity_for_fulfillment_and_datacenters
+    flow_type: energy
+    commodity: electricity
+    quantity: null             # [STUB] substantial; AWS + fulfillment center aggregate
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9-atlas energy-floor estimate"
+        year: 2026
+        confidence: 0.65
+
+  - name: consumer_behavioral_data_flow
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:amazon-commerce-platform-1994
+    directionality: unidirectional
+    materiality: digital
+    volume: null               # [STUB] billions of purchase/browse events/year
+    latency: 0.1
+    temporal_signature: "real-time"
+    origin_node: null          # distributed consumer population
+    destination_node: machine:amazon-commerce-platform-1994
+    control_actor: machine:amazon-commerce-platform-1994
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Galloway, Scott"
+        work: "The Four"
+        year: 2017
+        confidence: 0.80
+
+outputs:
+  - name: marketplace_sku_access_and_prime_delivery
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:amazon-commerce-platform-1994
+    directionality: unidirectional
+    materiality: hybrid
+    volume: null               # [STUB] 350M+ SKUs accessible; class-aggregate
+    temporal_signature: "same-day-to-two-day"
+    origin_node: machine:amazon-commerce-platform-1994
+    destination_node: null     # distributed consumer population
+    control_actor: machine:amazon-commerce-platform-1994
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Stone, Brad"
+        work: "The Everything Store"
+        year: 2013
+        confidence: 0.90
+
+  - name: advertising_inventory_and_behavioral_prediction
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:amazon-commerce-platform-1994
+    directionality: unidirectional
+    materiality: digital
+    volume: null               # [STUB] ~$50B+/yr advertising revenue 2024
+    latency: 86400.0           # batch auction clearing; daily auction cycles
+    temporal_signature: "batch"
+    origin_node: machine:amazon-commerce-platform-1994
+    destination_node: null     # advertiser machines
+    control_actor: machine:amazon-commerce-platform-1994
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Khan, Lina M."
+        work: "Amazon's Antitrust Paradox"
+        year: 2017
+        confidence: 0.85
+
+  - name: robotics_warehouse_logistics_network
+    flow_type: matter
+    commodity: null            # [STUB] physical goods throughput; no single Smil commodity captures this
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Stone, Brad"
+        work: "Amazon Unbound"
+        year: 2021
+        confidence: 0.85
+
+  - name: rent_extraction_from_3p_sellers
+    flow_type: capital
+    commodity: capital_florin
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Khan, Lina M."
+        work: "Amazon's Antitrust Paradox"
+        year: 2017
+        confidence: 0.88
+
+target: "maximum selection + lowest price + fastest delivery + Prime lock-in flywheel → capture dominant US/EU ecommerce GMV share + advertising duopoly"
+
+# ---- couplings (intra-DM-era) ----
+couplings:
+  - id: coupling:amazon-owns-aws-cloud
+    target_id: machine:aws-cloud-infrastructure-2006     # [STUB-target] DM-11; to be authored Group C
+    kind: owns
+    strength: 0.92
+    temporal_window: [2006, null]
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:amazon-rival-walmart-logistics
+    target_id: machine:walmart-logistics-complex-1962    # [STUB-target] Batch 2
+    kind: rival_of
+    strength: 0.75
+    temporal_window: [2000, null]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:amazon-parallel-class-meta
+    target_id: machine:meta-social-media-platform-2004   # [STUB-target] Group C parallel
+    kind: parallel_class
+    strength: 0.55
+    temporal_window: [2004, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    causal_kind: associational
+    wave_source: wave-9-atlas
+
+  - id: coupling:amazon-adapted-instance-of-jsc-platform
+    target_id: machine:joint-stock-company-platform-1980  # ON DISK
+    kind: instance_of
+    strength: 0.90
+    temporal_window: [1994, null]
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+# ---- cross-era couplings (DM → MM; ≥1 required per §12.2.1; this card has 4) ----
+# P29 CRITICAL: all kind values are CrossEraCouplingKind (10 values). Verified below.
+cross_era_couplings:
+  # 1. zombie_dependency on container-shipping (MM)
+  #    Amazon's 3P-seller marketplace depends structurally on the MM container-shipping
+  #    infrastructure for global goods flow. [STUB-target — Group E Batch 1; not on disk]
+  - id: cross_era:amazon-zombie-container-shipping
+    target_id: machine:container-shipping-sealand-1956   # [STUB-target] MM machine; Group E
+    kind: zombie_dependency
+    path_type: corporeal
+    temporal_window: [1995, null]
+    strength: 0.88
+    confidence: 0.85
+    observable_signal: >
+      Amazon's 3P-seller model depends on container-shipping MM infrastructure for
+      cross-Pacific goods flow; >60% of SKUs are sourced from China via container-ship.
+      Container-shipping cannot reproduce conditions of its own 1956 founding yet continues
+      to supply the corporeal substrate for global e-commerce fulfillment.
+      Amazon's same/next-day delivery is downstream of this MM infrastructure.
+    programmer_machine_id: null    # zombie_dependency: null per Castells rule
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. zombie_dependency on US New Deal administrative state (MM; ON DISK)
+  #    Amazon is antitrust target of FTC/DOJ (New-Deal-derivative agencies).
+  #    Amazon also depends on SEC disclosure + NLRB labor framework.
+  - id: cross_era:amazon-zombie-new-deal-admin
+    target_id: machine:us-new-deal-admin-state-1933      # ON DISK; parent_machine: MM
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [1997, null]                        # from IPO (SEC registration)
+    strength: 0.80
+    confidence: 0.85
+    observable_signal: >
+      Amazon depends on SEC disclosure regime (IPO 1997, ongoing 10-K filings),
+      FTC/DOJ antitrust framework (FTC v. Amazon filed 2023), NLRB labor-relations
+      machinery (Amazon warehouse organizing attempts 2021-present), and
+      state consumer-protection law. New-Deal administrative infrastructure cannot
+      reproduce conditions of its own 1933 founding yet continues to supply
+      the semiotic-legal substrate Amazon operates within and battles against.
+    programmer_machine_id: null    # zombie_dependency: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. adapted_inheritance from JSC-Platform-1980 (DM, ON DISK — INTRA-ERA)
+  #    NOTE: JSC-Platform-1980 has parent_machine: DM, same as Amazon.
+  #    This is NOT a valid cross-era coupling (both DM). Removed; captured as intra-era
+  #    coupling:amazon-adapted-instance-of-jsc-platform above.
+  #    Replacing with substrate_provision from national electrical grid (MM).
+  #    Amazon datacenters + fulfillment centers are grid-dependent.
+  - id: cross_era:amazon-substrate-provision-electrical-grid
+    target_id: machine:national-electrical-grid-insull-1882   # ON DISK — Batch 1 Group C (id-drift fix 2026-05-25)
+    kind: substrate_provision
+    path_type: energetic
+    temporal_window: [1994, null]
+    strength: 0.90
+    confidence: 0.88
+    observable_signal: >
+      Amazon's fulfillment center network + AWS datacenters consume substantial
+      grid electricity (IEA: US datacenters ~4% of US electricity 2024; Amazon is
+      a major share). No energetic substitute at Amazon's operational scale;
+      MM grid disruption halts fulfillment and AWS operations within hours.
+      No backflow: Amazon does not sustain grid conditions.
+    programmer_machine_id: null    # substrate_provision: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 4. hostile_inheritance from US New Deal admin state (MM) — ANTITRUST ARM specifically
+  #    Dual coupling: zombie_dependency for the legal-substrate function;
+  #    hostile_inheritance for the active antitrust-enforcement function that taxes Amazon.
+  #    Different coupling kind captures different causal pathway.
+  - id: cross_era:amazon-hostile-new-deal-antitrust
+    target_id: machine:us-new-deal-admin-state-1933      # ON DISK; parent_machine: MM
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2019, null]                        # FTC ramp-up under Khan era
+    strength: 0.65
+    confidence: 0.75
+    observable_signal: >
+      FTC v. Amazon (2023): FTC filed antitrust suit alleging Amazon's buy-box
+      manipulation, Prime cancellation dark-patterns, and 3P-seller fee structures
+      constitute monopoly maintenance. EU DMA (2024) designates Amazon as gatekeeper.
+      MM antitrust-enforcement machinery (rooted in Sherman Act 1890 + FTC Act 1914,
+      New-Deal-strengthened) actively taxes Amazon's platform-lock-in strategy.
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# Amazon is STANDALONE in Batch 1. Sears→Amazon lineage deferred to Batch 2.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required when successor_of is empty (§12.1.11)
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: pluralism_index
+    value: 0.25              # very low — 35% US ecommerce share; near-monopoly concentration
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-01 w0"
+        year: 2026
+        confidence: 0.80
+    wave_source: wave-9-atlas
+
+  - name: push_fragmentation_count
+    value: 3                 # 1P → 3P → ads: three distinct revenue/product layers
+    normalization_range: [1, 100000]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-01 w0 fragmentation"
+        year: 2026
+        confidence: 0.80
+    wave_source: wave-9-atlas
+
+  - name: zombie_persistence_index
+    value: 0.15              # LOW per atlas seed; Amazon itself is highly plastic
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.72
+    wave_source: wave-0
+
+  - name: plasticity_demand
+    value: 0.85              # HIGH per atlas seed; books → general retail → AWS → ads → groceries → media
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Stone, Brad"
+        work: "Amazon Unbound"
+        year: 2021
+        confidence: 0.85
+    wave_source: wave-9-atlas
+
+  - name: real_virtuality_saturation
+    value: 0.78              # very high; Amazon is a paradigm Castells real-virtuality commerce space
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Castells, Manuel"
+        work: "The Rise of the Network Society (2nd ed.)"
+        year: 2010
+        confidence: 0.78
+    wave_source: wave-6-castells
+
+  - name: opp_strength
+    value: 0.88              # very high; Amazon is near-mandatory OPP for US online retail
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Khan, Lina M."
+        work: "Amazon's Antitrust Paradox"
+        year: 2017
+        confidence: 0.85
+    wave_source: wave-1-latour
+
+  - name: black_box_depth
+    value: 9                 # very high; buy-box algorithm + ad-auction opaque; Pasquale-style
+    normalization_range: [0, 20]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Khan, Lina M."
+        work: "Amazon's Antitrust Paradox"
+        year: 2017
+        confidence: 0.82
+    wave_source: wave-1-latour
+
+  - name: gravitational_weight
+    value: 0.91              # dominant gravitational node; 2025 graph
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 gravitational ranking 2025"
+        year: 2026
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+  - name: pace_layer_mismatch_stress
+    value: true              # Amazon pace >> antitrust/regulatory pace; classic DM-Day mismatch
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Khan, Lina M."
+        work: "Amazon's Antitrust Paradox"
+        year: 2017
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+# ---- phase snapshots (3 snapshots) ----
+phase_snapshots:
+  - id: snapshot:amazon-1994-2000-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [1994, 2000]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 1               # books-only; 1P; single product layer
+        canon_flag: "[CANON]"
+        confidence: 0.88
+        sources:
+          - author: "Stone, Brad"
+            work: "The Everything Store"
+            year: 2013
+            confidence: 0.90
+        wave_source: wave-9-atlas
+      - name: gravitational_weight
+        value: 0.12            # books-niche; low gravitational mass
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Bezos, Jeff"
+            work: "1997 Letter to Shareholders"
+            year: 1997
+            confidence: 0.88
+        wave_source: wave-9-atlas
+      - name: plasticity_demand
+        value: 0.60            # beginning diversification (books → music → electronics 1999-2000)
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Stone, Brad"
+            work: "The Everything Store"
+            year: 2013
+            confidence: 0.88
+        wave_source: wave-9-atlas
+      - name: real_virtuality_saturation
+        value: 0.22            # early; Amazon.com is novel internet-commerce experiment
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Castells, Manuel"
+            work: "The Rise of the Network Society"
+            year: 1996
+            confidence: 0.75
+        wave_source: wave-6-castells
+    class_agency_delta:
+      consumer_over_brick_and_mortar_retailer: 0.15    # small early shift; consumers gain selection
+      amazon_over_publisher_1p: 0.20                   # 1P book buying power; Amazon vs. publishers
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Stone, Brad"
+        work: "The Everything Store"
+        year: 2013
+        confidence: 0.88
+    wave_source: wave-9-atlas
+
+  - id: snapshot:amazon-2000-2015-dm-day-early
+    era: DM
+    phase: day
+    year_range: [2000, 2015]
+    year_uncertainty: 2
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 2               # 1P + 3P marketplace; FBA launch 2006 enables 3P-seller dominance
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Stone, Brad"
+            work: "Amazon Unbound"
+            year: 2021
+            confidence: 0.88
+        wave_source: wave-9-atlas
+      - name: gravitational_weight
+        value: 0.55            # post-dot-com survivor; Prime 2005 + AWS 2006 + Kindle 2007
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Stone, Brad"
+            work: "Amazon Unbound"
+            year: 2021
+            confidence: 0.85
+        wave_source: wave-9-atlas
+      - name: plasticity_demand
+        value: 0.78            # books → general retail → cloud → devices → streaming
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Stone, Brad"
+            work: "Amazon Unbound"
+            year: 2021
+            confidence: 0.85
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.68            # rising OPP; still competing with eBay + brick-and-mortar
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Khan, Lina M."
+            work: "Amazon's Antitrust Paradox"
+            year: 2017
+            confidence: 0.80
+        wave_source: wave-1-latour
+      - name: real_virtuality_saturation
+        value: 0.52            # above DM-Day fire threshold; Prime + AWS consolidating
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Castells, Manuel"
+            work: "The Rise of the Network Society (2nd ed.)"
+            year: 2010
+            confidence: 0.78
+        wave_source: wave-6-castells
+    class_agency_delta:
+      third_party_seller_over_1p_amazon: 0.35         # 3P GMV share rising from 0→40% 2000-2015
+      consumer_over_traditional_retailer: 0.50         # significant shift; category dominance
+      amazon_over_3p_seller_data_asymmetry: 0.45      # Amazon extracts behavioral data from 3P sellers
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Stone, Brad"
+        work: "Amazon Unbound"
+        year: 2021
+        confidence: 0.88
+    wave_source: wave-9-atlas
+
+  - id: snapshot:amazon-2015-2026-dm-day-late
+    era: DM
+    phase: day
+    year_range: [2015, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 3               # 1P + 3P + ads: three layers all reinforcing the flywheel
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Khan, Lina M."
+            work: "Amazon's Antitrust Paradox"
+            year: 2017
+            confidence: 0.88
+        wave_source: wave-9-atlas
+      - name: gravitational_weight
+        value: 0.91            # dominant; 35% US ecommerce + #1 US digital advertising (rising)
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2025"
+            year: 2026
+            confidence: 0.82
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.88            # near-mandatory OPP; FBA + buy-box + advertising feedback loop
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Khan, Lina M."
+            work: "Amazon's Antitrust Paradox"
+            year: 2017
+            confidence: 0.85
+        wave_source: wave-1-latour
+      - name: zombie_persistence_index
+        value: 0.15            # LOW; Amazon is highly plastic, not zombie
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Rao, Venkatesh"
+            work: "World Machines essay series"
+            year: 2024
+            confidence: 0.72
+        wave_source: wave-0
+      - name: black_box_depth
+        value: 9               # very high; buy-box + ad-auction algorithms opaque
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Khan, Lina M."
+            work: "Amazon's Antitrust Paradox"
+            year: 2017
+            confidence: 0.82
+        wave_source: wave-1-latour
+      - name: real_virtuality_saturation
+        value: 0.78
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Castells, Manuel"
+            work: "The Rise of the Network Society (2nd ed.)"
+            year: 2010
+            confidence: 0.78
+        wave_source: wave-6-castells
+    class_agency_delta:
+      amazon_over_3p_seller_rent_extraction: 0.70     # 3P sellers have no exit; fee rates 15-45%
+      antitrust_regulator_over_amazon: 0.30           # FTC/EU DMA gaining leverage 2023-2026
+      ad_buyer_over_consumer_attention: 0.55          # advertising-mediated discovery dominates
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 3
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.08
+      disciplined: 0.25
+      transformation: 0.12
+    signposts:
+      - "ftc_v_amazon_injunctive_relief_granted"
+      - "eu_dma_gatekeeper_obligations_enforced"
+      - "prime_membership_saturation_us_market"
+      - "llm_search_displaces_amazon_product_discovery"
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-7 Brander 2025 horizon"
+        year: 2026
+        confidence: 0.78
+    wave_source: wave-7-brander
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: amazon-org-cadabra-startup
+    legal_form: "Private corporation (Cadabra Inc., Bellevue WA)"
+    year_start: 1994
+    year_end: 1995
+    notes: "Founded July 1994 by Jeff Bezos as Cadabra Inc. Renamed Amazon.com Inc. before public launch."
+  - form_id: amazon-org-public-c-corp
+    legal_form: "C-corporation (NASDAQ: AMZN)"
+    year_start: 1997
+    year_end: null
+    notes: "IPO May 1997; dual-class structure eventually phased; shareholder-primacy era."
+
+# ---- per-Machine indices ----
+delanda_territorialization: 0.88    # very high; Prime lock-in + FBA stickiness + buy-box dependency
+delanda_coding: 0.72                # strong coding (LP/OLP, 6-pagers, working-backwards); modular enough to scale
+black_box_depth: 9
+purification_index: 0.62            # moderate-high; Amazon presents as customer-obsessed while encoding rent-extraction
+double_click_error: true            # claims transparent price comparison while buy-box algorithm is opaque
+opp_strength: 0.88
+proletarianization_risk: null       # LM-relevant field; null for DM card
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- notable instances (4) ----
+notable_instances:
+  - instance_id: machine:amazon-books-1995
+    name: Amazon.com (books-only, 1995)
+    t_active_start: 1995
+    t_active_end: 1998             # diversification begins 1998-2000
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: "Founding instance; books-only online retailer launched July 1995. Established Amazon.com domain and flywheel seed."
+  - instance_id: machine:aws-cloud-infrastructure-2006
+    name: Amazon Web Services (AWS)
+    t_active_start: 2006
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: flywheel
+    artifact_type_in_2026: live
+    promotion_candidate: true      # AWS already a promotion candidate per DM-11 slot
+    notes: "Separate DM-11 card candidate. Cloud infrastructure platform; 2024 revenue ~$100B/yr; 31% AWS market share."
+  - instance_id: machine:amazon-whole-foods-2017
+    name: Whole Foods Market (Amazon-acquired)
+    t_active_start: 2017
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Acquired August 2017 ($13.7B); Amazon's primary brick-and-mortar foothold; Prime grocery integration."
+  - instance_id: machine:amazon-ads-platform-2014
+    name: Amazon Advertising Platform
+    t_active_start: 2014
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: flywheel
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Advertising business emerged 2014; ~$50B+/yr revenue 2024; behavioral-data advantage from purchase history."
+  - instance_id: machine:amazon-mgm-2022
+    name: MGM Studios (Amazon-acquired)
+    t_active_start: 2022
+    t_active_end: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Acquired March 2022 ($8.5B). Prime Video content library expansion; Amazon Studios content flywheel."
+
+# ---- schema version ----
+schema_version: v0.1
