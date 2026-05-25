@@ -1,0 +1,749 @@
+# Machine Card — Joint-Stock Company (Mercantile form, 1602)
+# Authored: 2026-05-24
+# Schema: phase-0-TODO-schema/outputs/schema_v0.1.md (v0.1)
+# Role: Chain anchor for the JSC lineage cluster (Mercantile-1602 → Industrial-1850 → Platform-1980).
+#       This card is NOT a successor_of any earlier card; Industrial-1850 and Platform-1980 will set
+#       successor_of back to this id and share identity_lineage_id = "jsc-lineage-cluster-1602".
+# Phase-0 close-gate worked example per MVP_PLAN §2 / authoring guide §D.1.
+
+id: machine:joint-stock-company-mercantile-1602
+name: "Joint-Stock Company (Mercantile form, 1602)"
+
+description: >-
+  Class card for the founding generation of joint-stock companies (~1600–1850): chartered
+  monopoly trading corporations issuing transferable equity shares against state-granted
+  long-distance trade monopolies. The VOC (1602, Amsterdam) and EIC (1600, London) are the
+  canonical instances. The machine's operational grammar: sovereign charter assigns a
+  geographic monopoly; passive shareholders supply permanent capital in exchange for
+  transferable shares and annual dividends; a board of directors deploys armed merchantmen
+  and factor-and-supercargo networks to extract spice, silver, and exotic-commodity rents
+  from the periphery. Key innovations — permanent capital lock-in, transferable bearer
+  shares, separation of ownership from operation, limited liability for passive holders —
+  become the foundational legal template for all successor JSC forms. Substrate is
+  [corporeal, social]: ships, forts, factors and the legal-person fiction encoded in a
+  sovereign charter; the cognitive substrate (managerial science, double-entry-as-control)
+  does not appear until the Industrial-1850 generation. Lineage break at ~1850 triggers
+  when the output category shifts from trade-monopoly rents to manufactured goods + wage
+  labour and the substrate adds {cognitive} — firing substrate_addition +
+  output_category_replacement + coupling_typology_shift.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "wave9-atlas-mm-jsc-lineage"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Robins"
+    work: "The Corporation That Changed the World"
+    year: 2006
+    confidence_class: High
+  - author: "de Vries & van der Woude"
+    work: "The First Modern Economy"
+    year: 1997
+    confidence_class: High
+  - author: "Braudel"
+    work: "Civilization and Capitalism Vol. II: The Wheels of Commerce"
+    year: 1979
+    confidence_class: High
+  - author: "Gaastra"
+    work: "The Dutch East India Company: Expansion and Decline"
+    year: 2003
+    confidence_class: Medium-High
+  - author: "Atlas Wave 9"
+    work: "09-atlas-dm-mm-industrial-stubs findings"
+    year: 2026
+    notes_path: "phase-0-TODO-schema/outputs/notes/09-atlas-dm-mm-industrial-stubs.md"
+
+# --- discriminators ---
+is_place: false
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: corporeal
+substrate: [corporeal, social]        # ships + forts + legal-person charter; NO cognitive substrate yet
+plasticity: rigid                     # charter-locked; restructuring requires sovereign re-grant
+has_interiority: true                 # boards monitor own state via factor-reports and audited ledgers
+actant_type: organization
+mode_set: [ORG, POL, LAW]            # AIME: organizational form, sovereign-political charter basis, legal-personhood
+gravitational_weight: 0.78           # high bright-node candidate in MM economic graph
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: day                 # spans dawn (1602-~1700) but dominant phase across 1602-1850 is day
+world_machine_phase: day
+pace_layer: commerce
+regime: complicated                  # MM default; chartered monopoly trade is expert-tractable, known-causal
+machine_lifespan: 250                # ~248 years: VOC 1602 to typology-break threshold 1850
+motor: pull                          # MM canonical motor; telos = sovereign treasury + shareholder rent
+heavy_or_light: heavy                # ship-and-fort capital investment; not platform-asymmetric
+
+# --- stress / pressure / pathway ---
+landscape_pressure:
+  - name: "Atlantic-Indian Ocean integration and competing European trading powers"
+    target_regimes: ["mercantile-monopoly", "chartered-sovereignty"]
+    intensity: 0.82
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: "wave3-braudel"
+  - name: "Industrial energy-regime transition (coal / steam displacing sail and factor-networks)"
+    target_regimes: ["factor-based-trade", "sail-freight-circuit"]
+    intensity: 0.80
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: "wave3-perez"
+
+pressure_response: restructure
+transition_pathway: reconfiguration   # Geels: input-output reconfiguration without full substrate flip
+geels_level: regime
+
+# --- cyclical / structural position ---
+tep_paradigm_primary: pre_tep_atlantic        # 1602-~1770: Atlantic-mercantile commercial paradigm
+tep_paradigm_secondary: tep1_industrial       # 1770-1850: EIC overlaps into early industrial paradigm
+tep_paradigm_contested: false
+secular_cycle_phase: integrative              # JSC peak coincides with European integrative phase ~1650-1750
+wallerstein_position_geographic: core         # HQ in core (Amsterdam, London); extracts from periphery
+wallerstein_position_functional: core         # core economic-coordination function
+artifact_type_in_2026: historical             # Mercantile form is historical; lineage continues
+
+# --- temporal ---
+t_emerge: 1600                               # EIC chartered 1600 (proof-of-concept year)
+t_active_start: 1602                         # VOC formation; permanent capital + transferable shares as template
+t_active_end: 1850                           # typology break threshold (EIC persists to 1858; VOC dissolved 1799)
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.73             # strongly territorialized via charter + monopoly geography
+delanda_coding: 0.82                         # rigid coding: charter prescribes the operational rule-set
+black_box_depth: 2                           # shareholders see only dividends; factors see only local trade
+purification_index: 0.45                     # moderate; charter purifies sovereign/commercial boundary imperfectly
+opp_strength: 0.85                           # near-singular OPP: India/Spice trade routes through the chartered monopolist
+
+# --- lineage fields ---
+# This card is the CHAIN ANCHOR. successor_of is empty.
+# Industrial-1850 and Platform-1980 will set successor_of back to this id
+# and reference identity_lineage_id: jsc-lineage-cluster-1602.
+successor_of: []
+preceded_by:
+  - machine:joint-stock-company-industrial-1850   # downstream typology-break successor
+  - machine:joint-stock-company-platform-1980     # further-downstream end of chain
+identity_lineage_id: "jsc-lineage-cluster-1602"   # LOAD-BEARING: cards 3 & 4 reference this
+# succession_type, typology_break_pattern, succession_date_range, lineage_substrate
+# are NOT set on this card (required only when successor_of is non-empty per §12.1.11)
+
+# --- inputs ---
+inputs:
+  - name: "Iberian and German silver (monetary capital)"
+    flow_type: capital
+    delanda_flow: material
+    commodity: silver
+    quantity: 50
+    unit: tonnes/yr
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Braudel"
+        work: "Wheels of Commerce"
+        year: 1979
+      - author: "Gaastra"
+        work: "The Dutch East India Company: Expansion and Decline"
+        year: 2003
+        notes: "[STUB] 50t/yr is mid-17C steady-state estimate; VOC silver-flow figures carry wide error bars"
+
+  - name: "Sovereign-charter legitimacy (state-granted monopoly right)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Robins"
+        work: "The Corporation That Changed the World"
+        year: 2006
+
+  - name: "Maritime and navigation expertise"
+    flow_type: information
+    delanda_flow: material
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+  - name: "Passive-shareholder capital (transferable-share subscriptions)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 6.4
+    unit: million florins (VOC founding equity, 1602)
+    year: 1602
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+# --- outputs ---
+outputs:
+  - name: "Monopoly trade-rent revenue (dividends to shareholders)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 20
+    unit: tonnes/yr silver-equivalent
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Braudel"
+        work: "Wheels of Commerce"
+        year: 1979
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+        notes: "[STUB] VOC dividend yield ~18% averaged across 17C is canon; flow-rate conversion has wide error bars"
+
+  - name: "Spices and exotic commodities (pepper, cloves, nutmeg, silk)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: spice
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+  - name: "Bureaucratic-corporate technique (permanent capital, transferable shares, limited liability for passive holders, separation of ownership from operation)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Robins"
+        work: "The Corporation That Changed the World"
+        year: 2006
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+
+  - name: "Coercive periphery-extraction infrastructure (forts, factories, garrisons, armed merchantmen)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Robins"
+        work: "The Corporation That Changed the World"
+        year: 2006
+
+target: "Sovereign-rent maximization via chartered monopoly extraction from long-distance trade circuits"
+
+# --- state variables (card-level; dominant-phase values ca. 1700-1750) ---
+state_variables:
+  - name: legibility_coverage
+    value: 0.25
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Scott"
+        work: "Seeing Like a State"
+        year: 1998
+    wave_source: "wave0-mm"
+
+  - name: cadastral_coverage
+    value: 0.20
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Scott"
+        work: "Seeing Like a State"
+        year: 1998
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Rao"
+        work: "MM/DM/LM canon (00-world-machines-eras brief findings)"
+        year: 2026
+    wave_source: "wave0-mm"
+
+  - name: narrative_coherence
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Rao"
+        work: "MM canon"
+        year: 2026
+    wave_source: "wave0-mm"
+
+  - name: opp_strength
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Latour"
+        work: "Science in Action"
+        year: 1987
+      - author: "Callon"
+        work: "Some Elements of a Sociology of Translation"
+        year: 1986
+    wave_source: "wave1-latour"
+
+  - name: delanda_territorialization
+    value: 0.73
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: gravitational_weight
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Bryant"
+        work: "Onto-Cartography"
+        year: 2014
+    wave_source: "wave1-bryant"
+
+# --- phase snapshots (2 snapshots: dawn and day) ---
+phase_snapshots:
+  - id: snapshot-mm-dawn-1602-1700
+    era: MM
+    phase: dawn
+    year_range: [1602, 1700]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.15
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Scott"
+            work: "Seeing Like a State"
+            year: 1998
+        wave_source: "wave0-mm"
+      - name: cadastral_coverage
+        value: 0.10
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Scott"
+            work: "Seeing Like a State"
+            year: 1998
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.20
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.90
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Latour"
+            work: "Science in Action"
+            year: 1987
+        wave_source: "wave1-latour"
+      - name: delanda_coding
+        value: 0.85
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "DeLanda"
+            work: "Assemblage Theory"
+            year: 2016
+        wave_source: "wave1-delanda"
+    throughputs:
+      - name: "silver inflow (VOC dawn-period)"
+        flow_type: capital
+        commodity: silver
+        quantity: 30
+        unit: tonnes/yr
+        year: 1650
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Gaastra"
+            work: "The Dutch East India Company: Expansion and Decline"
+            year: 2003
+            notes: "[STUB] 1650 silver-flow figure; wide error bars"
+    coupling_strengths:
+      coupling:jsc-merc-instruments-dutch-state: 0.95
+      coupling:jsc-merc-anchored-by-amsterdam-bourse: 0.90
+    class_agency_delta:
+      Monarch-Oligarchy: 0.10       # JSC emergence shifts power slightly toward chartered Oligarchy
+      Oligarchy-Workers: -0.65      # large asymmetry; shareholders/directors over crews and factors
+      Oligarchy-Technocracy: -0.20  # board authority over nascent factor-technocracy
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Robins"
+        work: "The Corporation That Changed the World"
+        year: 2006
+      - author: "de Vries & van der Woude"
+        work: "The First Modern Economy"
+        year: 1997
+    wave_source: "wave0-mm"
+
+  - id: snapshot-mm-day-1700-1850
+    era: MM
+    phase: day
+    year_range: [1700, 1850]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.45
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Scott"
+            work: "Seeing Like a State"
+            year: 1998
+        wave_source: "wave0-mm"
+      - name: cadastral_coverage
+        value: 0.40
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Scott"
+            work: "Seeing Like a State"
+            year: 1998
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.70
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.72
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Latour"
+            work: "Science in Action"
+            year: 1987
+        wave_source: "wave1-latour"
+      - name: delanda_coding
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "DeLanda"
+            work: "Assemblage Theory"
+            year: 2016
+        wave_source: "wave1-delanda"
+      - name: excess_complexity_index
+        value: 50
+        canon_flag: "[CANON]"
+        confidence: 0.60
+        sources:
+          - author: "Rao"
+            work: "MM canon"
+            year: 2026
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "monopoly trade-rent revenue (mid-18C combined EIC+VOC estimate)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 30
+        unit: tonnes/yr silver-equivalent
+        year: 1750
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.58
+        sources:
+          - author: "Braudel"
+            work: "Wheels of Commerce"
+            year: 1979
+            notes: "[STUB] mid-18C combined EIC+VOC order-of-magnitude only"
+    coupling_strengths:
+      coupling:jsc-merc-instruments-dutch-state: 0.82
+      coupling:jsc-merc-anchored-by-amsterdam-bourse: 0.78
+    class_agency_delta:
+      Monarch-Oligarchy: 0.20       # chartered oligarchy strengthens vs. monarch (Glorious Revolution effects)
+      Oligarchy-Workers: -0.55
+      Oligarchy-Technocracy: -0.05  # managerial-technocrat class begins coalescence inside the firm
+    pace_layer_mismatch_stress: true    # commerce-layer JSC stresses governance-layer (EIC quasi-sovereignty Bengal post-1757)
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Robins"
+        work: "The Corporation That Changed the World"
+        year: 2006
+      - author: "Braudel"
+        work: "Wheels of Commerce"
+        year: 1979
+    wave_source: "wave0-mm"
+
+# --- intra-era couplings (MM ↔ MM) ---
+couplings:
+  - id: coupling:jsc-merc-instruments-dutch-state
+    target_id: machine:dutch-state-1581           # [STUB-target] Dutch Republic 1581 card not yet authored
+    kind: instruments
+    strength: 0.92
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1602, 1799]
+    wave_source: "wave9-atlas"
+
+  - id: coupling:jsc-merc-anchored-by-amsterdam-bourse
+    target_id: machine:amsterdam-bourse-1602       # [STUB-target] Amsterdam Bourse 1602 card not yet authored
+    kind: anchored_by
+    strength: 0.90
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1602, 1850]
+    wave_source: "wave9-atlas"
+
+  - id: coupling:jsc-merc-depends-on-cadastral
+    target_id: machine:cadastral-system-1086       # [STUB-target]
+    kind: depends_on
+    strength: 0.55
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    causal_kind: structural
+    temporal_window: [1602, 1850]
+    wave_source: "wave9-atlas"
+
+  - id: coupling:jsc-merc-instrument-of-mercantilist-policy
+    target_id: machine:mercantilist-trade-policy-1664  # [STUB-target]
+    kind: instrument_of
+    strength: 0.80
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1664, 1815]
+    wave_source: "wave9-atlas"
+
+  - id: coupling:jsc-merc-precedes-industrial
+    target_id: machine:joint-stock-company-industrial-1850
+    kind: precedes
+    strength: 0.95
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1820, 1860]
+    wave_source: "wave9-atlas"
+
+# --- cross-era couplings (MM → DM / LM) ---
+# Rule §12.1.6: every target_id MUST have a different parent_machine than MM.
+# All three targets below are DM or LM — verified before inclusion.
+
+cross_era_couplings:
+  - id: cross-era:jsc-merc-substrate-for-platform-1980
+    target_id: machine:joint-stock-company-platform-1980
+    # parent_machine of target: DM — satisfies rule §12.1.6
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [1980, null]
+    strength: 0.72
+    confidence: 0.76
+    canon_flag: "[CANON]"
+    observable_signal: >-
+      The legal-personhood + transferable-equity + limited-liability template originating
+      in the 1602 VOC charter is the unmodified legal-form substrate underneath every
+      DM-Day platform corporation; the Mercantile JSC does not adapt to serve the platform
+      era — it simply persists as the legal scaffold through the lineage chain.
+    causal_kind: structural
+    programmer_machine_id: null    # substrate_provision → programmer_machine_id MUST be null per §9.2
+    wave_source: "wave1-cross-era-coupling-typology"
+
+  - id: cross-era:jsc-merc-adapted-to-platform-corp-2000
+    target_id: machine:platform-corporation-2000
+    # parent_machine of target: DM — satisfies rule §12.1.6
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [1990, null]
+    strength: 0.62
+    confidence: 0.62
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    observable_signal: >-
+      The Mercantile-JSC charter-grant logic (sovereign authorizes privileged extraction
+      monopoly) is reterritorialized by DM platform corporations as terms-of-service /
+      app-store gatekeeper logic; delanda_coding delta from charter-to-ToS exceeds 0.30
+      but the sovereign-authorization OPP structure persists in transformed form —
+      asymmetric (older logic serves newer machine; no required backflow).
+    causal_kind: structural
+    wave_source: "wave1-cross-era-coupling-typology"
+
+  - id: cross-era:jsc-merc-sublimated-by-dao-2016
+    target_id: machine:dao-decentralized-autonomous-org-2016
+    # parent_machine of target: LM (DAOs as LM-Dawn form) — satisfies rule §12.1.6
+    # confidence < 0.5 ⟹ canon_flag = [EXTRAP] per §12.1.7
+    kind: sublimation_coupling
+    path_type: technological
+    temporal_window: [2016, null]
+    strength: 0.25
+    confidence: 0.42
+    canon_flag: "[EXTRAP]"
+    observable_signal: >-
+      DAOs purport to render the chartered-JSC OPP irrelevant by routing equity and
+      governance through on-chain consensus rather than sovereign charter; as of 2026
+      the sublimation is far from complete, the legal-personhood question is unresolved,
+      and the DAO form depends on DM-era legal systems for off-chain enforcement.
+    causal_kind: associational
+    programmer_machine_id: machine:ethereum-protocol-2015
+    wave_source: "wave1-cross-era-coupling-typology"
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: machine:voc-1602
+    name: "Dutch East India Company (VOC, Verenigde Oostindische Compagnie)"
+    t_active_start: 1602
+    t_active_end: 1799
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: true
+    notes: >-
+      Founding template instance: permanent capital, transferable shares,
+      passive-shareholder limited liability, sovereign-delegated war-and-treaty powers.
+      Kept exhaustive ledgers (proto-legibility). Dissolved 1799 under Batavian Republic.
+
+  - instance_id: machine:eic-1600
+    name: "British East India Company (EIC)"
+    t_active_start: 1600
+    t_active_end: 1858
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: true
+    notes: >-
+      Bridged Mercantile and Industrial paradigms; de facto sovereign in Bengal 1757–1858.
+      Dissolved post-1857 Mutiny via Government of India Act 1858 — territorial-administrative
+      residue absorbed by British Crown (hostile_inheritance pattern).
+
+  - instance_id: machine:hudsons-bay-company-1670
+    name: "Hudson's Bay Company"
+    t_active_start: 1670
+    t_active_end: null              # still legally exists, but as a retailer (lineage break via adaptation)
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical   # in its Mercantile form; modern retailer form is a separate card
+    notes: >-
+      Long zombie/adaptation tail; the modern Hudson's Bay Company is no longer a
+      Mercantile-form JSC — it would warrant its own card via adaptation succession_type.
+
+# --- organizational history ---
+organizational_history:
+  - form_id: form-1602-voc-permanent-capital
+    legal_form: "Permanent-capital JSC under sovereign monopoly charter (VOC template)"
+    year_start: 1602
+    year_end: 1799
+    notes: >-
+      Capital locked for ~10-year cycles; transferable bearer shares; no shareholder
+      right to demand return of capital. Board of Heeren XVII governs.
+
+  - form_id: form-1773-regulating-act-eic
+    legal_form: "Regulated EIC under parliamentary supervision (Regulating Act 1773; India Act 1784)"
+    year_start: 1773
+    year_end: 1858
+    notes: >-
+      EIC retains corporate form but loses monopoly and gains Crown oversight.
+      Partial state-absorption — precursor to the Industrial-JSC typology break.
+
+# --- tool-set generations (within-card tool evolution; no lineage break fired) ---
+tool_set_generations:
+  - generation_id: tools-mm-1602-1700
+    year_range: [1602, 1700]
+    era: MM
+    tools:
+      - "sovereign monopoly charter (letters patent)"
+      - "transferable bearer shares (VOC template)"
+      - "double-entry bookkeeping (ledgers)"
+      - "factor-and-supercargo system"
+      - "armed fluit and Indiaman merchantmen"
+      - "VOC Heeren XVII board governance"
+
+  - generation_id: tools-mm-1700-1850
+    year_range: [1700, 1850]
+    era: MM
+    tools:
+      - "Court-of-Directors governance (EIC)"
+      - "annual dividend reporting to shareholders"
+      - "audited consolidated accounts"
+      - "Madras / Bombay / Bengal Presidencies (bureaucratic sub-units)"
+      - "Indian sepoy armies (EIC-specific coercive substrate)"
+      - "Parliamentary select-committee oversight (post-1773)"
+    notes: >-
+      Bureaucratization deepens but does NOT flip the substrate to {cognitive} —
+      managerial science as a distinct input does not crystallize until ~1850.
+      Remains within the Mercantile card per discrimination rule §B.2.
