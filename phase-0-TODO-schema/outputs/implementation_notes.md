@@ -351,4 +351,100 @@ Tracked under `phase-0-TODO-schema/outputs/notes/oq-*.md`. **All 5 RESOLVED 2026
 
 ---
 
+## v0.2 schema-stress observations (from sample-card authoring 2026-05-24)
+
+8 Opus + 8 Sonnet sample cards were authored against `schema_v0.1.md` across MM/DM/LM. The exercise validated the schema (all cards round-trip; patches absorbed cleanly) and surfaced 7 v0.2 candidate items. None block Phase 1 — but each should be considered when the schema-translation agent A.3 freezes the Pydantic shape, and revisited after the first 50–100 Phase 1 cards.
+
+### V2.1 — `machine_lifespan` semantics are ambiguous
+
+**Observation** (MM-Opus Cadastral, DM-Opus AWS/JSC-Platform).
+- Cadastral system at 940 years elapsed-and-ongoing exceeds the MM `[100, 100_000]` Wave 0 bracket.
+- DM platforms (Apple, AWS, etc.) have ~50-year typological half-lives, violating the `[100, 100_000]` floor.
+- The schema doesn't distinguish between (a) class typological lifetime, (b) elapsed-time-of-the-card, (c) mean-instance-lifetime.
+
+**v0.2 candidate.** Split into two fields:
+- `class_lifespan_estimate: int` — typological lifetime expectation, era-conditional bounds (MM ~800, DM ~100, LM ~300).
+- `elapsed_years: int` — derived from `t_active_start` / `t_active_end` (or current year if ongoing); no bounds.
+- Relax the `[100, 100_000]` Wave 0 bound to `[25, 100_000]` on `class_lifespan_estimate` to admit DM platforms.
+
+### V2.2 — `Commodity` enum lacks digital/compute and ecological values
+
+**Observation** (DM-Opus AWS, LM-Opus Rewilding).
+- AWS throughputs (silicon wafers, GPUs, server hardware, rare-earth) had no clean Smil-enum mapping — used `copper` as proxy.
+- Rewilding throughputs (fauna, biome categories, ecological function) had no good match — used `timber` as proxy.
+- Both flagged `[STUB] approximate` in the authored cards.
+
+**v0.2 candidate.** Extend `Commodity` enum (§11.50) with two new families:
+- Compute/digital: `silicon_wafer | gpu | server_hardware | rare_earth | optical_fiber | rare_gas`
+- Ecological: `fauna_unit | biome_hectare | ecological_function_unit | carbon_sequestration_tonne`
+
+Alternative: relax `commodity: enum` to `commodity: enum_or_str` with a controlled-but-extensible vocabulary (escape hatch when an unenumerated value appears with `wave_source` annotation).
+
+### V2.3 — `mode_set` lacks LM-native and monetary AIME codes
+
+**Observation** (LM-Opus Rewilding/Gen-AI-Coord, MM-Opus Nation-State).
+- Rewilding wants "ecological-care-as-practice" mode — closest fits `MOR` and `REL` are forced.
+- Gen-AI-Coord wants "agent-mediated-deliberation" mode — closest fits `REF` and `NET` are forced.
+- Nation-State wants a "monetary issuance" mode — none of the AIME 15 modes cleanly captures it; the monetary function leaks into outputs only.
+
+**v0.2 candidate.** Either:
+- Extend `ModeCode` enum (§11.11) with LM-distinctive and monetary modes: `LIV` (liveness practice), `ECO` (ecological care), `DEL` (deliberation), `MON` (monetary).
+- OR document that LM-distinctive modes route through `mode_set: [TEC, ATT, MOR]` with `[EXTRAP]` flag and a description note.
+
+Either path is admissible; the former is more honest, the latter conserves the AIME canon.
+
+### V2.4 — `phase_in_parent` is single enum but long-lived cards span phases
+
+**Observation** (MM-Opus Westphalian, MM-Opus Cadastral).
+- Both cards span dawn → day → dusk. Forced "dominant phase" choice is arbitrary for very-long-lived cards.
+- The `phase_snapshots` field captures the trajectory but the card-level `phase_in_parent` doesn't.
+
+**v0.2 candidate.** Make `phase_in_parent` derived from snapshots:
+- Compute as the phase of the most recent snapshot OR
+- Add `phase_trajectory: list[Phase]` as an optional sibling field, and document `phase_in_parent` as "dominant or current phase."
+- Either approach should be documented in §B.9 of the card-authoring guide.
+
+### V2.5 — `EmergenceSubtype` enum (§11.43) exists but no Machine field references it
+
+**Observation** (DM-Opus Wikipedia, DM-Sonnet Wikipedia).
+- Wikipedia's `crowdsourced` emergence subtype landed in `description` only, because the schema defines the enum but has no Machine field carrying it.
+- Linux/Torvalds `meritocratic_hierarchy` would have the same problem.
+
+**v0.2 candidate.** Add `emergence_subtype: Optional[EmergenceSubtype]` to Machine (§3.3 or §3.4 Bryant/era block). Required only when `motor = emergence`.
+
+### V2.6 — `identity_lineage_id` UUID coordination
+
+**Observation** (MM-Opus JSC-Mercantile, DM-Opus JSC-Platform, MM-Sonnet JSC, DM-Sonnet JSC).
+- All four cards in the JSC lineage cluster used readable placeholder strings (`jsc-lineage-cluster-1602`, `jsc-lineage-cluster-7a3c`) rather than true UUIDs.
+- Cross-card UUID coordination requires a coordinator pass; agents authored independently can't reliably pick the same UUID.
+
+**v0.2 candidate.** Either:
+- Accept readable placeholders (e.g., `jsc-lineage-cluster-1602`) as the standard form; rename the field constraint from `str (UUID)` to `str (lineage-cluster-id, readable)`.
+- OR add a Phase 1 post-processing pass that re-assigns true UUIDs across the lineage cluster after all cards in a chain are authored.
+
+The readable form is more legible to humans and adequate for v0.1; the UUID form is more robust for distributed authoring. v0.1 admits both via the `str` type.
+
+### V2.7 — `successor_of` semantics: class-typology-break vs. instance-lineage
+
+**Observation** (DM-Opus AWS, DM-Sonnet AWS, DM-Opus Wikipedia).
+- Wikipedia and AWS are instance-as-own-card. Their relationship to their class card is via `class_parent_id` (V2-candidate addition).
+- Their relationship to a *predecessor instance* (e.g., AWS-2006 successor of some earlier hosting platform; Wikipedia successor of Nupedia) is currently NOT modeled — `successor_of` is defined for class-typology-break only.
+
+**v0.2 candidate.** Add `instance_predecessor_of: Optional[list[str]]` to Machine for instance-card-to-instance-card lineage that doesn't trigger a class-level typology break. Distinguish from `successor_of` (class-level).
+
+---
+
+## v0.2 deferred-from-§3 items (additionally)
+
+Beyond the 7 above, the following from §3 of `delta_report.md` and §6 of `schema_v0.1_draft.md` are also v0.2 candidates:
+- §3-T7 — `AdaptationEvent` as separate entity (currently captured via snapshot transitions).
+- §3-T15 — `canon_flag_per_field: Dict` view (currently inline per-field).
+- §6.5 follow-on — Whether `mutualistic_coupling` also fits intra-era contexts (Sonnet DM agent used it intra-DM for Wikipedia↔Alphabet; the schema admits it as an open-vocab `CouplingKindIntra` value but documentation is sparse).
+- §6.18 — `class_parent_id` back-reference on instance cards (also tracked above in V2.7).
+- §6.20 — Atlas alias map (currently in `schema_v0.1.md §10`; consider promoting to a separate YAML loaded at ingest).
+
+**Aggregate v0.2 patch surface**: 9 items (7 above + 2 deferred-from-delta). All non-blocking for Phase 1.
+
+---
+
 (End of `implementation_notes.md`.)
