@@ -11,8 +11,8 @@
 - [x] A.1 deliverables in `outputs/` (`schema_v0.1.md` canonical reference, `schema_v0.1_draft.md` build trace, `delta_report.md`, `implementation_notes.md`, 32 per-source notes + 5 oq-* resolution notes)
 - [x] A.1 §3.5 validation gate applied — PASS (user review 2026-05-24; 5 reconciliations accepted, all 5 oq-* patches absorbed into clean schema, card-authoring guide updated, 16 sample cards validate schema across MM/DM/LM)
 - [x] A.2 user-reviewed (5 reconciliations + deviations + impl-language choice) — 2026-05-24 (Pydantic v2 implied; RDF/JSON-LD/OWL not chosen for v0.1; revisit if cross-system interop needs it)
-- [ ] A.3 validation agent brief drafted by supervisor
-- [ ] A.3 validation agent dispatched
+- [x] A.3 validation agent brief drafted by supervisor — 2026-05-25 (`phase-0-TODO-schema/prompts/validation-agent.md`, ~363 lines; committed to main as `c6cc3bf`)
+- [x] A.3 validation agent dispatched — 2026-05-25T06:27Z on branch `agent/schema-validation`, tab `659D9022-ED2E-4E17-B754-0EA54CEB394E`, PID 36565. Set β + LM (6 cards: Venice + JSC×3 + Wikipedia + Rewilding); cards authored by Sonnet sub-subagents (Phase 1 rehearsal); Pydantic v2 translation; spec iteration via `outputs/spec-iteration-notes.md`. Polling: `~/.supacode/repos/prime-radiant/agent/schema-validation/phase-0-TODO-schema/outputs/STATUS.md`.
 - [ ] A.3 worked-example cards round-trip cleanly
 - [ ] A.3 implementation file committed under `prime_radiant/`
 - [ ] Phase 0 close: PROGRESS.md row appended + directory renamed `phase-0-DONE-schema/`
