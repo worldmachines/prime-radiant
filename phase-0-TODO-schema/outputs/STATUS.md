@@ -10,7 +10,7 @@
 - [x] Step 2: all research 00-09 read (notes in phase-0-TODO-schema/outputs/notes/)
 - [x] Step 3: schema_v0.1_draft.md sections 1-4 drafted
 - [x] Step 4: 5 reconciliations resolved (section 5 of schema_v0.1_draft.md)
-- [ ] Step 5: delta_report.md produced
+- [x] Step 5: delta_report.md produced
 
 ## Log
 
@@ -21,3 +21,4 @@
 - 2026-05-24 — Step 3 complete. schema_v0.1_draft.md §§1–4 written (modeling stance, per-entity tables, 50-name canonical state-variable registry, 30 cross-brief tensions reconciled).
 - 2026-05-24 — Step 4 complete. §§5–6 appended (5 named reconciliations resolved from research; 20 open questions catalogued).
 - 2026-05-24 — User authorized review of MVP_PLAN §2 (previously forbidden) for improvement ideas, with explicit guardrail: don't change just because a different approach exists. Will execute during Step 5.
+- 2026-05-24 — Step 5 complete. delta_report.md produced: 43 convergences (validation signals), 18 deviations (hold-the-line or escalate), 15 catches (incorporate or flag). All 5 internal steps checked. Awaiting supervisor §3.5 gate + A.2 user review.
