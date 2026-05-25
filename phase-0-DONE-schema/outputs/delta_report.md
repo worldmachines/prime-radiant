@@ -4,8 +4,8 @@
 **Date**: 2026-05-24
 **Sources reconciled against** (all read for the first time *after* §§1–6 of `schema_v0.1_draft.md` were committed):
 - `MVP_PLAN.md` §2 Phase 0 (Pydantic-style schema sketch).
-- `phase-0-TODO-schema/brief.md` Appendix A (prior prescribed mandatory fields + atlas top-5 fixes).
-- `phase-0-TODO-schema/brief.md` Appendix B (prior reconciliation leans).
+- `phase-0-DONE-schema/brief.md` Appendix A (prior prescribed mandatory fields + atlas top-5 fixes).
+- `phase-0-DONE-schema/brief.md` Appendix B (prior reconciliation leans).
 - `research/SYNTHESIS.md` §2 (Wave 0–5 consolidated schema baseline).
 
 **User guardrail (recorded 2026-05-24 during Step 3)**: "I still regard your schema as probably better since it read all the research, so don't change just because you read that new source." Applied throughout: every deviation has an evidentiary rationale, not "the other source said so."
@@ -394,7 +394,7 @@ These are gaps in my synthesis — fields or considerations the prescribed spec 
 
 ### §3-T12 — Implementation-language decision deferred
 
-**Source.** `phase-0-TODO-schema/brief.md` §5: user defers implementation language (Pydantic vs RDF + JSON-LD + OWL) to A.2.
+**Source.** `phase-0-DONE-schema/brief.md` §5: user defers implementation language (Pydantic vs RDF + JSON-LD + OWL) to A.2.
 
 **My draft.** §0 preamble: "A downstream agent translates to Pydantic v2 (or OWL/RDF + JSON-LD). The design is OWL-style — entities + properties + relations + cardinalities + closed vocabularies — so it lifts cleanly to either implementation."
 
@@ -402,7 +402,7 @@ These are gaps in my synthesis — fields or considerations the prescribed spec 
 
 ### §3-T13 — Validation gate: §3.5 from SUPERVISOR_PROMPT.md
 
-**Source.** `phase-0-TODO-schema/brief.md` §4: "Apply the standard §3.5 validation gate (per `research/SUPERVISOR_PROMPT.md`)."
+**Source.** `phase-0-DONE-schema/brief.md` §4: "Apply the standard §3.5 validation gate (per `research/SUPERVISOR_PROMPT.md`)."
 
 **My draft.** Not applicable to me — the validation gate is supervisor-side, not schema-synthesis-side.
 
@@ -526,7 +526,7 @@ When the user reviews this draft + delta report, the explicit decision items in 
 3. **D5 (causal_kind on coupling)** + **D6 (dynamics_model on Machine)** — include in v0.1 or defer to v0.2?
 4. **T1–T6, T10, T11, T14 (their catches)** — confirm incorporations (recommended for all).
 5. **Stylistic choices**: D3 (tep_paradigm form), D16 (class_card bool vs enum), T8 (MachineState vs Snapshot naming), T15 (canon_flag per-field representation).
-6. **Implementation language** (deferred per `phase-0-TODO-schema/brief.md §5`): Pydantic vs RDF + JSON-LD + OWL.
+6. **Implementation language** (deferred per `phase-0-DONE-schema/brief.md §5`): Pydantic vs RDF + JSON-LD + OWL.
 7. **Worked-example set** for A.3: Set α (Venice + JSC-Industrial + AWS) or Set β (Venice + JSC 3-card lineage + Wikipedia).
 
 ---

@@ -13,7 +13,7 @@
 
 ## 2. User-owned scope (DO NOT do)
 
-The **autoresearch judge rubric design is user-owned** and explicitly out of supervisor scope (per `MVP_PLAN.md` Phase 4 + the boundary in `phase-0-TODO-schema/brief.md` §7). Do not draft prompts or pseudocode for the rubric.
+The **autoresearch judge rubric design is user-owned** and explicitly out of supervisor scope (per `MVP_PLAN.md` Phase 4 + the boundary in `phase-0-DONE-schema/brief.md` §7). Do not draft prompts or pseudocode for the rubric.
 
 ## 3. Three interaction modes
 

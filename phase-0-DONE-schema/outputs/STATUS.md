@@ -7,7 +7,7 @@
 ## Step checkboxes
 
 - [x] Step 1: project context read
-- [x] Step 2: all research 00-09 read (notes in phase-0-TODO-schema/outputs/notes/)
+- [x] Step 2: all research 00-09 read (notes in phase-0-DONE-schema/outputs/notes/)
 - [x] Step 3: schema_v0.1_draft.md sections 1-4 drafted
 - [x] Step 4: 5 reconciliations resolved (section 5 of schema_v0.1_draft.md)
 - [x] Step 5: delta_report.md produced

@@ -77,7 +77,7 @@ Note: Latour's chapter sequence groups some of these differently; this is the *t
 
 ## Recommended schema patch
 
-Apply the following deltas to `phase-0-TODO-schema/outputs/schema_v0.1_draft.md` and to `01-ontology-latour.md`:
+Apply the following deltas to `phase-0-DONE-schema/outputs/schema_v0.1_draft.md` and to `01-ontology-latour.md`:
 
 1. **Promote confidence flags** on these mappings from `[EXTRAP]` to `[CONFIRMED-secondary]` (canonical-consensus from 5 sources, primary text not directly read):
    - TEC, POL, LAW, ORG, ATT as first-class Machine `actant_type` / `substrate` refinements.

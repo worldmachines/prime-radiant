@@ -52,14 +52,14 @@ Do these in sequence. Phase 0 closes — and this directory becomes `phase-0-DON
 1. Invoke `supacode-cli` skill via the Skill tool (source of truth for worktree/tab/surface commands).
 2. Create worktree: `supacode repo worktree-new --branch agent/schema-synthesis --base main`
 3. **Verify worktree extant** (`ls ~/.supacode/repos/prime-radiant/agent/schema-synthesis/` returns non-empty) before launching the tab — this is the bug the prior supervisor hit.
-4. Launch interactive claude: `supacode tab new -i 'claude --dangerously-skip-permissions "Read phase-0-TODO-schema/prompts/schema-synthesis-agent.md and execute it phase by phase. Status checkboxes in STATUS.md."'`
+4. Launch interactive claude: `supacode tab new -i 'claude --dangerously-skip-permissions "Read phase-0-DONE-schema/prompts/schema-synthesis-agent.md and execute it phase by phase. Status checkboxes in STATUS.md."'`
 5. Verify the claude process is alive: `ps aux | grep "claude --dangerously-skip-permissions"`. If the tab came back without a claude process, close it and re-create.
 6. Append a `dispatched` row to `research/PROGRESS.md`.
 7. Mark `STATUS.md` checkbox `A.1 dispatched`.
 
 ### Monitoring
 
-Watch `~/.supacode/repos/prime-radiant/agent/schema-synthesis/phase-0-TODO-schema/outputs/STATUS.md` via the `Monitor` tool (persistent=true). The agent checks off each of its 5 internal steps (1–5) as it lands. Step 5 (delta report) is the terminal step for that agent. All agent artifacts (STATUS.md, notes/, deliverables) live under `phase-0-TODO-schema/outputs/` — never at worktree root.
+Watch `~/.supacode/repos/prime-radiant/agent/schema-synthesis/phase-0-DONE-schema/outputs/STATUS.md` via the `Monitor` tool (persistent=true). The agent checks off each of its 5 internal steps (1–5) as it lands. Step 5 (delta report) is the terminal step for that agent. All agent artifacts (STATUS.md, notes/, deliverables) live under `phase-0-DONE-schema/outputs/` — never at worktree root.
 
 ### Review checklist when the agent reports done
 

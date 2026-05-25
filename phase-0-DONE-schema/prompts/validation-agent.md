@@ -10,7 +10,7 @@
 
 ## Mission
 
-You are the **A.3 validation agent**. A.1 (independent schema synthesis) and A.2 (user review) are closed. The canonical Machine Card schema spec is `phase-0-TODO-schema/outputs/schema_v0.1.md` (~1000-line data-dictionary reference). Implementation language has been pinned to **Pydantic v2** (per A.2 resolution, 2026-05-24).
+You are the **A.3 validation agent**. A.1 (independent schema synthesis) and A.2 (user review) are closed. The canonical Machine Card schema spec is `phase-0-DONE-schema/outputs/schema_v0.1.md` (~1000-line data-dictionary reference). Implementation language has been pinned to **Pydantic v2** (per A.2 resolution, 2026-05-24).
 
 Your three deliverables:
 
@@ -40,8 +40,8 @@ If any of these doesn't round-trip cleanly, that's exactly the gap v0.1 needed t
 
 ## Step 1 — Read for grounding (in this order)
 
-1. **`phase-0-TODO-schema/outputs/schema_v0.1.md`** — CANONICAL. The law. Read end-to-end before touching Pydantic. Especially §10 (state-var registry + alias map), §11 (enum registry), §12 (validation rules).
-2. **`phase-0-TODO-schema/outputs/implementation_notes.md`** — A.1's design-tagged items + cross-cutting conventions (IC.1–IC.6) + T1–T11 their-catch incorporations + 7 v0.2 candidates (V2.1–V2.7). **Do NOT pre-absorb v0.2** — flag and defer.
+1. **`phase-0-DONE-schema/outputs/schema_v0.1.md`** — CANONICAL. The law. Read end-to-end before touching Pydantic. Especially §10 (state-var registry + alias map), §11 (enum registry), §12 (validation rules).
+2. **`phase-0-DONE-schema/outputs/implementation_notes.md`** — A.1's design-tagged items + cross-cutting conventions (IC.1–IC.6) + T1–T11 their-catch incorporations + 7 v0.2 candidates (V2.1–V2.7). **Do NOT pre-absorb v0.2** — flag and defer.
 3. **`phase-1-TODO-cards/prompts/card-authoring-guide.md`** — operational companion (~720 lines, 29-pitfall reference). §B (cross-cutting authoring rules) and the P29 pitfall callout (§B.3) are load-bearing.
 4. **`phase-1-TODO-cards/sample-cards/opus/{MM,DM,LM}/*.yaml`** — content-fidelity references for the 4 cards with prior sample versions (JSC-Mercantile, JSC-Platform, Wikipedia, Rewilding). These were authored against the markdown spec, **not against Pydantic** — they are reference, not ground truth. Your Pydantic may be stricter than the YAML they assumed.
 5. **`phase-1-TODO-cards/sample-cards/sonnet/{MM,DM,LM}/*.yaml`** — optional second-pass reference.
@@ -54,7 +54,7 @@ If any of these doesn't round-trip cleanly, that's exactly the gap v0.1 needed t
 - Any `research/<NN>-*/findings.md` — A.1 already synthesized these into the schema; you are not re-doing A.1.
 - `archive/chat_transcript.md` — archived as superseded.
 
-Take notes in `phase-0-TODO-schema/outputs/notes/A3-<source>.md` per file (one per source; sub-subagent delegation per §Sub-subagent discipline below).
+Take notes in `phase-0-DONE-schema/outputs/notes/A3-<source>.md` per file (one per source; sub-subagent delegation per §Sub-subagent discipline below).
 
 ---
 
@@ -177,7 +177,7 @@ Agent(
 The sub-subagent prompt MUST be self-contained (the sub-subagent has no view into this session). Structure each prompt as:
 
 1. **Project frame** — one paragraph from `phase-1-TODO-cards/prompts/card-authoring-guide.md §A` ("Prime Radiant is a civilizational-machinery simulator for cross-era prediction. ...").
-2. **Schema reference** — direct the sub-subagent to read `phase-0-TODO-schema/outputs/schema_v0.1.md` (canonical reference) end-to-end.
+2. **Schema reference** — direct the sub-subagent to read `phase-0-DONE-schema/outputs/schema_v0.1.md` (canonical reference) end-to-end.
 3. **Authoring guide reference** — direct to read `phase-1-TODO-cards/prompts/card-authoring-guide.md §B` (cross-cutting rules) + the relevant kind section (§C MM / §D DM / §E LM) if those exist. Especially §B.3 (cross-era couplings) and §B.4 (per-attribute provenance).
 4. **The specific card spec** — the row from §4.1 below (id, era/phase, what this card tests, reference sample path if one exists).
 5. **Output target** — write the YAML to `data/cards/<id>.yaml` exactly. No other file writes.
@@ -249,7 +249,7 @@ If any of these fails, diagnose:
   - (a) **Re-delegate to Sonnet** with a fix-prompt that includes the original prompt + the Pydantic error + "fix and re-write the YAML." Preserves the "Sonnet authored" property (rehearses Phase 1's likely error-recovery flow).
   - (b) **Hand-edit the YAML** yourself. Faster but loses the Sonnet-fidelity test. Use only for trivial fixes (typos, single-field omissions).
   - Default to (a) for any non-trivial fix. Re-delegations are bounded — if a card needs >2 re-delegations to round-trip, the schema is likely the problem, not the card; switch to schema iteration.
-- **Schema error** (the spec is wrong or the Pydantic translation diverges from the markdown) → log in `phase-0-TODO-schema/outputs/spec-iteration-notes.md` with: section/field of `schema_v0.1.md` involved, what you tried, what you propose changing, and whether the change is a **v0.1 fix** (needed for round-trip; supervisor will merge into `schema_v0.1.md` after review) or a **v0.2 candidate** (defer per §IC.6 of implementation_notes.md).
+- **Schema error** (the spec is wrong or the Pydantic translation diverges from the markdown) → log in `phase-0-DONE-schema/outputs/spec-iteration-notes.md` with: section/field of `schema_v0.1.md` involved, what you tried, what you propose changing, and whether the change is a **v0.1 fix** (needed for round-trip; supervisor will merge into `schema_v0.1.md` after review) or a **v0.2 candidate** (defer per §IC.6 of implementation_notes.md).
 
 Spec iteration during A.3 is expected and fine — that's the point. But **you do NOT edit `schema_v0.1.md` directly**; the supervisor merges spec edits.
 
@@ -307,8 +307,8 @@ Files to commit:
 - `data/cards/bioregional-rewilding-2020.yaml`
 - `tests/test_schema_invariants.py`
 - `tests/test_roundtrip.py`
-- `phase-0-TODO-schema/outputs/spec-iteration-notes.md` (if any spec gaps surfaced)
-- `phase-0-TODO-schema/outputs/STATUS.md` (append A.3 section per §Status reporting below; do not overwrite A.1's section)
+- `phase-0-DONE-schema/outputs/spec-iteration-notes.md` (if any spec gaps surfaced)
+- `phase-0-DONE-schema/outputs/STATUS.md` (append A.3 section per §Status reporting below; do not overwrite A.1's section)
 - `pyproject.toml` + `uv.lock` (if you added pytest / pyyaml / deepdiff)
 
 **Do NOT push to `main`.** The supervisor reviews, applies the §3.5 gate, surfaces to user, then merges.
@@ -317,7 +317,7 @@ Files to commit:
 
 ## Status reporting
 
-`phase-0-TODO-schema/outputs/STATUS.md` already exists from A.1. **APPEND** your section below the existing A.1 entries; do NOT overwrite. Use this checklist:
+`phase-0-DONE-schema/outputs/STATUS.md` already exists from A.1. **APPEND** your section below the existing A.1 entries; do NOT overwrite. Use this checklist:
 
 ```
 ## A.3 sub-phase checkboxes (validation agent — 2026-05-24)
@@ -353,7 +353,7 @@ Mark each `[x]` as you complete. The supervisor watches via Monitor.
 ## Sub-subagent discipline (per CLAUDE.md)
 
 - Delegate any single read plausibly >2000 words (long sample-card files, multi-source surveys, etc.) to a sub-subagent via the Agent tool. Unlimited budget.
-- Each sub-subagent writes its notes to a file under `phase-0-TODO-schema/outputs/notes/` and returns a short summary.
+- Each sub-subagent writes its notes to a file under `phase-0-DONE-schema/outputs/notes/` and returns a short summary.
 - Compose final deliverables by re-reading `notes/`, not from context memory.
 
 ---

@@ -18,7 +18,7 @@ A subsequent agent (separate dispatch) will validate the schema against hand-aut
 
 ## Why independent synthesis
 
-The prior supervisor + a planning agent already produced a schema spec, now preserved as **Appendix A + Appendix B of `../brief.md`** (the Phase 0 supervisor brief at `phase-0-TODO-schema/brief.md`). The user wants the research-to-schema pipeline exercised *as originally designed* — research first, then derive schema — rather than transcribed from prior work.
+The prior supervisor + a planning agent already produced a schema spec, now preserved as **Appendix A + Appendix B of `../brief.md`** (the Phase 0 supervisor brief at `phase-0-DONE-schema/brief.md`). The user wants the research-to-schema pipeline exercised *as originally designed* — research first, then derive schema — rather than transcribed from prior work.
 
 Your independent synthesis serves as a check on that prior work:
 - If your synthesis converges with the prescribed spec, that's strong validation.
@@ -36,7 +36,7 @@ Read for grounding. These files inform *what the schema is for*; they do **not**
 - `MVP_PLAN.md` — read **TL;DR**, **§1 (core insight)**, **§3 (tech stack)**, **§4 (deferred)**, **§5 (risks)**. **Skip §2 MVP Phase 0** — it contains the prescribed schema sketch you must not inherit in Steps 2–4.
 - `CLAUDE.md` — project conventions (no `.py` in research folders; sub-subagent discipline; etc.)
 
-Take notes in `phase-0-TODO-schema/outputs/notes/01-context-<source>.md` per file.
+Take notes in `phase-0-DONE-schema/outputs/notes/01-context-<source>.md` per file.
 
 **Where the schema comes from — strict**: every entity, field, enum, and constraint in Machine Card v0.1 must be derived from the research you read in Step 2 (every `findings.md` under `research/00-*` through `research/09-*`). Step 1's files only establish project goals and spec scope; they are **not** schema-shape inputs. Do **not** seed schema design from any early exploratory document. In particular: `chat_transcript.md` has been **archived as superseded** (`archive/chat_transcript.md`) — its early Machine-Card ontology has been replaced by the Wave 6 findings. Do not look for it or read it.
 
@@ -44,7 +44,7 @@ Take notes in `phase-0-TODO-schema/outputs/notes/01-context-<source>.md` per fil
 
 ## Step 2 — Read all research 00–09
 
-Read **every** `findings.md` under `research/00-*` through `research/09-*`. Per-source notes in `phase-0-TODO-schema/outputs/notes/<NN>-<topic>-<brief>.md`.
+Read **every** `findings.md` under `research/00-*` through `research/09-*`. Per-source notes in `phase-0-DONE-schema/outputs/notes/<NN>-<topic>-<brief>.md`.
 
 The research is summarized for project relevance, so most briefs you can read directly. **Long reads (full books, papers >2000 words, transcripts, multi-source aggregations) must be delegated to sub-subagents via the Agent tool**, per CLAUDE.md research phase rules. Sub-subagent budget is unlimited. Each sub-subagent writes back to a file in `notes/`; you compose by re-reading those files, not from context memory.
 
@@ -63,7 +63,7 @@ While reading, extract:
 
 **Forbidden in this step** — do not read:
 
-- `../brief.md` Appendix A and Appendix B (prior supervisor's prescribed schema + reconciliation leans — at `phase-0-TODO-schema/brief.md`)
+- `../brief.md` Appendix A and Appendix B (prior supervisor's prescribed schema + reconciliation leans — at `phase-0-DONE-schema/brief.md`)
 - `MVP_PLAN.md` §2 MVP Phase 0 (prescribed schema sketch)
 - `research/SYNTHESIS.md` §2 (Venice-spec schema — biases the synthesis even though it's now superseded)
 
@@ -103,7 +103,7 @@ Each resolution gets: cited evidence, your decision, rationale, and (if the rese
 
 **Only after Step 4 ships to `schema_v0.1_draft.md`**, read:
 
-- `../brief.md` Appendix A (prior prescribed schema) and Appendix B (prior reconciliation leans), at `phase-0-TODO-schema/brief.md`
+- `../brief.md` Appendix A (prior prescribed schema) and Appendix B (prior reconciliation leans), at `phase-0-DONE-schema/brief.md`
 - `MVP_PLAN.md` §2 MVP Phase 0 (prescribed schema sketch)
 - `research/SYNTHESIS.md` §2 (Venice-spec baseline)
 
@@ -118,14 +118,14 @@ Produce `delta_report.md`. Structure:
 
 ## Deliverables
 
-**Write everything under `phase-0-TODO-schema/outputs/`** in your worktree, committed to your branch:
+**Write everything under `phase-0-DONE-schema/outputs/`** in your worktree, committed to your branch:
 
-- `phase-0-TODO-schema/outputs/STATUS.md` — step checkbox file the supervisor monitors
-- `phase-0-TODO-schema/outputs/notes/*.md` — per-source notes from Steps 1 and 2
-- `phase-0-TODO-schema/outputs/schema_v0.1_draft.md` — the spec (Steps 3 and 4)
-- `phase-0-TODO-schema/outputs/delta_report.md` — reconciliation against the prescribed spec (Step 5)
+- `phase-0-DONE-schema/outputs/STATUS.md` — step checkbox file the supervisor monitors
+- `phase-0-DONE-schema/outputs/notes/*.md` — per-source notes from Steps 1 and 2
+- `phase-0-DONE-schema/outputs/schema_v0.1_draft.md` — the spec (Steps 3 and 4)
+- `phase-0-DONE-schema/outputs/delta_report.md` — reconciliation against the prescribed spec (Step 5)
 
-**Do NOT write `STATUS.md`, `notes/`, or any deliverable at the worktree root.** Everything you produce goes inside `phase-0-TODO-schema/outputs/`. This keeps the agent's artifacts co-located with the phase folder on merge.
+**Do NOT write `STATUS.md`, `notes/`, or any deliverable at the worktree root.** Everything you produce goes inside `phase-0-DONE-schema/outputs/`. This keeps the agent's artifacts co-located with the phase folder on merge.
 
 Do **not** create:
 
@@ -156,17 +156,17 @@ Do **not** create:
 
 ## Status reporting
 
-Create `phase-0-TODO-schema/outputs/STATUS.md` at session start with:
+Create `phase-0-DONE-schema/outputs/STATUS.md` at session start with:
 
 ```
 - [ ] Step 1: project context read
-- [ ] Step 2: all research 00-09 read (notes in phase-0-TODO-schema/outputs/notes/)
+- [ ] Step 2: all research 00-09 read (notes in phase-0-DONE-schema/outputs/notes/)
 - [ ] Step 3: schema_v0.1_draft.md sections 1-4 drafted
 - [ ] Step 4: 5 reconciliations resolved (section 5 of schema_v0.1_draft.md)
 - [ ] Step 5: delta_report.md produced
 ```
 
-Mark each checkbox `[x]` as you complete the step. The supervisor watches this file via the Monitor tool. **Do not create a STATUS.md at the worktree root** — only the one inside `phase-0-TODO-schema/outputs/`.
+Mark each checkbox `[x]` as you complete the step. The supervisor watches this file via the Monitor tool. **Do not create a STATUS.md at the worktree root** — only the one inside `phase-0-DONE-schema/outputs/`.
 
 ---
 

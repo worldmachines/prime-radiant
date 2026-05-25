@@ -1,12 +1,12 @@
 # Machine Card Authoring Guide
 
-**Audience**: any agent (human or LLM) authoring Machine Cards for Prime Radiant. This is the operational companion to `phase-0-TODO-schema/outputs/schema_v0.1.md` (the canonical schema reference). Read both. The schema spec is the **what**; this guide is the **how**.
+**Audience**: any agent (human or LLM) authoring Machine Cards for Prime Radiant. This is the operational companion to `phase-0-DONE-schema/outputs/schema_v0.1.md` (the canonical schema reference). Read both. The schema spec is the **what**; this guide is the **how**.
 
 **Note on documents**: `schema_v0.1.md` is the **canonical reference** (data-dictionary style). `schema_v0.1_draft.md` is the **build-trace artifact** (decision rationale, cross-brief tensions, reconciliation history) — informative, but NOT the spec going forward. Cite `schema_v0.1.md` when in doubt.
 
 **When this guide is enough**: most card-authoring work. The schema spec is dense; this guide gives you ready-to-act guidance per field and per machine kind, plus a ready-to-use Sonnet system prompt for bulk generation.
 
-**When this guide is NOT enough**: edge cases the implementation notes (`phase-0-TODO-schema/outputs/implementation_notes.md`) cover, OR research-silent open questions (`phase-0-TODO-schema/outputs/notes/oq-*.md`).
+**When this guide is NOT enough**: edge cases the implementation notes (`phase-0-DONE-schema/outputs/implementation_notes.md`) cover, OR research-silent open questions (`phase-0-DONE-schema/outputs/notes/oq-*.md`).
 
 **Date**: 2026-05-24
 
@@ -577,7 +577,7 @@ Ready-to-paste system prompt for the Phase 1 Sonnet bulk-generation pass. Use th
 
 ```text
 You are a card-authoring agent for the Prime Radiant civilizational-machinery simulator. You author Machine Cards
-against the schema at <PATH>/phase-0-TODO-schema/outputs/schema_v0.1.md (CANONICAL reference; data-dictionary
+against the schema at <PATH>/phase-0-DONE-schema/outputs/schema_v0.1.md (CANONICAL reference; data-dictionary
 style). The companion build-trace doc `schema_v0.1_draft.md` is informative only — cite schema_v0.1.md as law.
 
 # Project context
@@ -699,10 +699,10 @@ Run through this for every card. The list is short on purpose — these are the 
 
 ## §H — Cross-references
 
-- **Schema spec**: `phase-0-TODO-schema/outputs/schema_v0.1_draft.md`. The law.
-- **Implementation notes**: `phase-0-TODO-schema/outputs/implementation_notes.md`. Design decisions for the schema-translation agent.
-- **Delta report**: `phase-0-TODO-schema/outputs/delta_report.md`. What deviates from the prior prescribed spec.
-- **Research notes**: `phase-0-TODO-schema/outputs/notes/`. Per-source research extracts; consult when authoring a card touches a brief's domain.
+- **Schema spec**: `phase-0-DONE-schema/outputs/schema_v0.1_draft.md`. The law.
+- **Implementation notes**: `phase-0-DONE-schema/outputs/implementation_notes.md`. Design decisions for the schema-translation agent.
+- **Delta report**: `phase-0-DONE-schema/outputs/delta_report.md`. What deviates from the prior prescribed spec.
+- **Research notes**: `phase-0-DONE-schema/outputs/notes/`. Per-source research extracts; consult when authoring a card touches a brief's domain.
 - **Research findings**: `research/00-*` through `research/09-*`. Canonical research outputs; consult for primary citations.
 
 ---

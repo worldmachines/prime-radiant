@@ -1,6 +1,6 @@
 """Prime Radiant — Machine Card schema v0.1 (Pydantic v2).
 
-Translation of `phase-0-TODO-schema/outputs/schema_v0.1.md`. Canonical reference
+Translation of `phase-0-DONE-schema/outputs/schema_v0.1.md`. Canonical reference
 is the markdown spec; this file is the runtime enforcement layer. Cross-card
 rules (DAG acyclicity, cross-era target lookup) live in `validators.py`.
 """

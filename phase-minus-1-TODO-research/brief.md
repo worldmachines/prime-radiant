@@ -9,7 +9,7 @@
 
 ## 1. Project orientation
 
-See `phase-0-TODO-schema/brief.md` §1 for the canonical reading list. Same orientation applies here.
+See `phase-0-DONE-schema/brief.md` §1 for the canonical reading list. Same orientation applies here.
 
 ---
 

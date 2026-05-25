@@ -3,7 +3,7 @@
 **Created**: 2026-05-24 (drafted after hands-on review of 16 sample cards across 2 models)
 **Owner**: user (per `MVP_PLAN.md §4` — autoresearch judge rubric is user-owned). This is a v0.1 draft for user review.
 **Calibrated against**: `phase-1-TODO-cards/sample-cards/{opus,sonnet}/{MM,DM,LM}/*.yaml` (16 cards).
-**Schema reference**: `phase-0-TODO-schema/outputs/schema_v0.1.md`.
+**Schema reference**: `phase-0-DONE-schema/outputs/schema_v0.1.md`.
 **Authoring guide reference**: `phase-1-TODO-cards/prompts/card-authoring-guide.md`.
 
 ---
@@ -173,7 +173,7 @@ breaks. Cross-era couplings encode how machines from different eras interact.
 
 ## Authoritative reference documents
 
-- Schema: phase-0-TODO-schema/outputs/schema_v0.1.md (51-name state-variable registry
+- Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (51-name state-variable registry
   in §10; 10-value CrossEraCouplingKind enum in §11.19; 9-value SuccessionType enum
   in §11.20; 15-value ModeCode enum in §11.11; etc.)
 - Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md (29-item pitfalls

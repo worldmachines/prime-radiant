@@ -2,7 +2,7 @@
 
 ## Summary
 
-Wave 0 (`research/00-world-machines-eras/findings.md`) names four state variables inside transition-mechanism firing predicates without giving them rows in its variable tables: `divergence_index` (MM→DM M2), `mutual_intelligibility` (DM→LM M1), `legibility_overhead` and `coordination_yield_index` (MM→DM M1 observable signal pair). Below I derive formal definitions by triangulating (a) the predicate semantics quoted verbatim from `phase-0-TODO-schema/outputs/notes/00-world-machines-eras.md` lines 110–118, (b) the Wave-0 canonical 21 state variables that surround them, (c) Wave 2/3/6 adjacent constructs (Tainter MBOC, Turchin PSI, Castells RVSI/space-of-flows, Pearl/Meadows narrative-coherence chain), and (d) a small amount of external grounding (Gooskens sociolinguistic intelligibility, Tainter overhead-cost). Three variables resolve as **`[CANON-extension]`** composites of already-canonical Wave-0 vars; one (`mutual_intelligibility`) is **`[EXTRAP]`** because Rao explicitly disclaims metric rigor on the DM essay ("intuition pumps, not rigorous theories" — Rao, *The Divergence Machine I*).
+Wave 0 (`research/00-world-machines-eras/findings.md`) names four state variables inside transition-mechanism firing predicates without giving them rows in its variable tables: `divergence_index` (MM→DM M2), `mutual_intelligibility` (DM→LM M1), `legibility_overhead` and `coordination_yield_index` (MM→DM M1 observable signal pair). Below I derive formal definitions by triangulating (a) the predicate semantics quoted verbatim from `phase-0-DONE-schema/outputs/notes/00-world-machines-eras.md` lines 110–118, (b) the Wave-0 canonical 21 state variables that surround them, (c) Wave 2/3/6 adjacent constructs (Tainter MBOC, Turchin PSI, Castells RVSI/space-of-flows, Pearl/Meadows narrative-coherence chain), and (d) a small amount of external grounding (Gooskens sociolinguistic intelligibility, Tainter overhead-cost). Three variables resolve as **`[CANON-extension]`** composites of already-canonical Wave-0 vars; one (`mutual_intelligibility`) is **`[EXTRAP]`** because Rao explicitly disclaims metric rigor on the DM essay ("intuition pumps, not rigorous theories" — Rao, *The Divergence Machine I*).
 
 The proposed pattern is: keep all four in the `CANONICAL_STATE_VARIABLE_NAMES` registry (§3.49); add a `derived_from: list[str]` field per variable; pin their normalization ranges so the firing predicates become machine-executable; tag each with the confidence flag derived below.
 
@@ -25,7 +25,7 @@ The proposed pattern is: keep all four in the `CANONICAL_STATE_VARIABLE_NAMES` r
   - DM-Day projected (~2100): ~0.6+.
 - **Confidence.** `[CANON-extension]` — composition is from named Wave-0 canonical vars; the predicate threshold `> 0.20` is verbatim Wave 0.
 - **Sources cited.**
-  - `phase-0-TODO-schema/outputs/notes/00-world-machines-eras.md` line 111 (M2 predicate verbatim) and lines 49–50 (`pluralism_index`, `argument_of_progress_adoption` canonical definitions).
+  - `phase-0-DONE-schema/outputs/notes/00-world-machines-eras.md` line 111 (M2 predicate verbatim) and lines 49–50 (`pluralism_index`, `argument_of_progress_adoption` canonical definitions).
   - Rao, *The Divergence Machine I*, "variety in a state of expansion and mutual retreat, something like the cosmological red shift playing out in civilizational configuration space" (WebFetch 2026-05-24).
   - Rao, *The Divergence Machine II*, "The Argument of Progress can be defined as a dynamic pluralist discourse reflecting a changing understanding of a rapidly expanding scope of experienced reality" (WebSearch 2026-05-24).
 
@@ -53,8 +53,8 @@ The proposed pattern is: keep all four in the `CANONICAL_STATE_VARIABLE_NAMES` r
   - DM-Day projected (~2100): ~0.15 (full Castells "structural schizophrenia").
 - **Confidence.** `[EXTRAP]` — Rao explicitly disclaims metric rigor for DM variables; the predicate threshold `< 0.30` is verbatim Wave 0 but the operationalization (Gooskens lift + Castells RVSI bridge) is a synthesis-agent extension.
 - **Sources cited.**
-  - `phase-0-TODO-schema/outputs/notes/00-world-machines-eras.md` line 115 (M1 predicate verbatim) and lines 49 (pluralism_index in bits).
-  - `phase-0-TODO-schema/outputs/notes/06-netinfo-castells.md` lines 50 (`RVSI > 0.40` → DM-Day fire), 73 (RVSI composition formula), 122 ("two parallel universes"), 138 ("structural schizophrenia" — RNS p. 459).
+  - `phase-0-DONE-schema/outputs/notes/00-world-machines-eras.md` line 115 (M1 predicate verbatim) and lines 49 (pluralism_index in bits).
+  - `phase-0-DONE-schema/outputs/notes/06-netinfo-castells.md` lines 50 (`RVSI > 0.40` → DM-Day fire), 73 (RVSI composition formula), 122 ("two parallel universes"), 138 ("structural schizophrenia" — RNS p. 459).
   - Gooskens (2013) "Experimental methods for measuring intelligibility of closely related language" — sociolinguistic operationalization; see also Wikipedia "Mutual intelligibility" §Measurement (no canonical numerical threshold; intelligibility is gradual) (WebFetch 2026-05-24).
   - Rao, *The Divergence Machine I*, "Is there plurality in the mechanics? Does it involve people understanding each other less, but getting along better?" — this is the closest Rao-canonical anchor for the construct.
 
@@ -78,10 +78,10 @@ The proposed pattern is: keep all four in the `CANONICAL_STATE_VARIABLE_NAMES` r
   - DM-Day (~2100 projected): falls back as the polity gives up on universal legibility (the push-fragmentation alternative).
 - **Confidence.** `[CANON-extension]` — composition is from already-canonical Wave-0 vars (`legibility_coverage`, `purification_index`) and Wave-3 Tainter `marginal_benefit_of_complexity`; both already in `CANONICAL_STATE_VARIABLE_NAMES`. Pearl already aliases this term (notes line 49) so the schema has internal warrant.
 - **Sources cited.**
-  - `phase-0-TODO-schema/outputs/notes/00-world-machines-eras.md` line 137 (referenced-but-undefined flag).
-  - `phase-0-TODO-schema/outputs/notes/03-cyclical-tainter.md` lines 32–43 (MBOC definitions, EROI/complexity ratio), 91 ("declining marginal return") and 64 ("regulatory complexity overhead" as Dusk-phase signature checklist item 1).
-  - `phase-0-TODO-schema/outputs/notes/01-ontology-latour.md` line 67 (`purification_index × legibility_coverage` coupling).
-  - `phase-0-TODO-schema/outputs/notes/02-causal-pearl.md` line 49 (FSCL ≈ `legibility_overhead` alias).
+  - `phase-0-DONE-schema/outputs/notes/00-world-machines-eras.md` line 137 (referenced-but-undefined flag).
+  - `phase-0-DONE-schema/outputs/notes/03-cyclical-tainter.md` lines 32–43 (MBOC definitions, EROI/complexity ratio), 91 ("declining marginal return") and 64 ("regulatory complexity overhead" as Dusk-phase signature checklist item 1).
+  - `phase-0-DONE-schema/outputs/notes/01-ontology-latour.md` line 67 (`purification_index × legibility_coverage` coupling).
+  - `phase-0-DONE-schema/outputs/notes/02-causal-pearl.md` line 49 (FSCL ≈ `legibility_overhead` alias).
   - Brink Lindsey / Niskanen Center on Tainter, "share of the US workforce accounted for by managers and professionals has risen from around 10 percent in 1900 to roughly 35 percent today" (WebSearch 2026-05-24).
 
 ---
@@ -106,8 +106,8 @@ The proposed pattern is: keep all four in the `CANONICAL_STATE_VARIABLE_NAMES` r
   - DM-Day (~2100): not applicable in same form; DM optimizes for variety not coordinated output. Use `pluralism_index / push_fragmentation_count` as the DM-equivalent yield metric.
 - **Confidence.** `[CANON-extension]` for MM/MM-Dusk regime (composition from canonical vars: `narrative_coherence`, `mm_byproduct_load`, `marginal_benefit_of_complexity`). `[EXTRAP]` for DM-Day cognitive-machine extension where Tainter's framework doesn't apply.
 - **Sources cited.**
-  - `phase-0-TODO-schema/outputs/notes/00-world-machines-eras.md` line 110 (M1 predicate), line 42 (`narrative_coherence` canonical definition).
-  - `phase-0-TODO-schema/outputs/notes/03-cyclical-tainter.md` line 85 ("coordination yield where MBOC proxy needs replacement" — explicit gap statement), lines 34 (MBOC definition + computable proxy).
+  - `phase-0-DONE-schema/outputs/notes/00-world-machines-eras.md` line 110 (M1 predicate), line 42 (`narrative_coherence` canonical definition).
+  - `phase-0-DONE-schema/outputs/notes/03-cyclical-tainter.md` line 85 ("coordination yield where MBOC proxy needs replacement" — explicit gap statement), lines 34 (MBOC definition + computable proxy).
   - Tainter (1988) p. 93 (verbatim quote in Wave-3 notes line 91, "continued investment in complexity … yields a declining marginal return").
   - Coordination-cost literature: Harrington (Penn State, 2023); Leontief × Shannon "Measuring the Complexity of the Economic System" (arXiv 1705.02154); coordination-cost ≈ transaction-cost-of-aligning-activity (WebSearch 2026-05-24).
 
@@ -115,7 +115,7 @@ The proposed pattern is: keep all four in the `CANONICAL_STATE_VARIABLE_NAMES` r
 
 ## Recommended schema patch
 
-Apply to `phase-0-TODO-schema/outputs/schema_v0.1_draft.md` §3.49 (`CANONICAL_STATE_VARIABLE_NAMES` registry) — replace the four placeholder rows (lines 836–839) with the following formally-pinned rows. Add a new optional column `derived_from` and `canon_flag` column (the §3.49 table already implicitly uses provenance; this just adds explicit fields):
+Apply to `phase-0-DONE-schema/outputs/schema_v0.1_draft.md` §3.49 (`CANONICAL_STATE_VARIABLE_NAMES` registry) — replace the four placeholder rows (lines 836–839) with the following formally-pinned rows. Add a new optional column `derived_from` and `canon_flag` column (the §3.49 table already implicitly uses provenance; this just adds explicit fields):
 
 | name | type | range / values | wave_source | derived_from | canon_flag | rationale |
 |---|---|---|---|---|---|---|
@@ -144,15 +144,15 @@ Additional schema notes:
 ## Sources / web fetches
 
 On-disk notes (read directly):
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/notes/00-world-machines-eras.md` (Wave 0 anchor — verbatim firing-predicate quotes)
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/notes/03-cyclical-tainter.md` (MBOC, overhead, EROI)
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/notes/06-netinfo-castells.md` (RVSI, space of flows, structural schizophrenia)
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/notes/03-cyclical-turchin.md` (PSI formula, FSCL alias)
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/notes/01-ontology-latour.md` (purification_index × legibility_coverage coupling)
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/notes/02-causal-pearl.md` (FSCL ≈ legibility_overhead alias)
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/notes/02-causal-framework-native-generators.md` (`divergence_index` per host-machine inventory)
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/notes/07-foresight-dator.md` (M2 archetype-shift cross-reference to `divergence_index > 0.20`)
-- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-TODO-schema/outputs/schema_v0.1_draft.md` (§3.49 registry, §6.2 open question text)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/notes/00-world-machines-eras.md` (Wave 0 anchor — verbatim firing-predicate quotes)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/notes/03-cyclical-tainter.md` (MBOC, overhead, EROI)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/notes/06-netinfo-castells.md` (RVSI, space of flows, structural schizophrenia)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/notes/03-cyclical-turchin.md` (PSI formula, FSCL alias)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/notes/01-ontology-latour.md` (purification_index × legibility_coverage coupling)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/notes/02-causal-pearl.md` (FSCL ≈ legibility_overhead alias)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/notes/02-causal-framework-native-generators.md` (`divergence_index` per host-machine inventory)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/notes/07-foresight-dator.md` (M2 archetype-shift cross-reference to `divergence_index > 0.20`)
+- `/Users/aneeshsathe/.supacode/repos/prime-radiant/agent/schema-synthesis-v2/phase-0-DONE-schema/outputs/schema_v0.1_draft.md` (§3.49 registry, §6.2 open question text)
 
 Web fetches (2026-05-24):
 - `https://contraptions.venkateshrao.com/p/the-divergence-machine` — Rao DM I; "variety in a state of expansion and mutual retreat" quote; explicit disclaimer "intuition pumps, not rigorous theories"

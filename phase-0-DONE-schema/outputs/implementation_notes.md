@@ -337,7 +337,7 @@ The schema's job in v0.1 is to be expressive enough for the 3 worked examples an
 
 ## Status of research-tagged §6 items
 
-Tracked under `phase-0-TODO-schema/outputs/notes/oq-*.md`. **All 5 RESOLVED 2026-05-24 and FOLDED INTO `schema_v0.1.md`**:
+Tracked under `phase-0-DONE-schema/outputs/notes/oq-*.md`. **All 5 RESOLVED 2026-05-24 and FOLDED INTO `schema_v0.1.md`**:
 
 - §6.2 (Wave 0 firing-predicate variable definitions) — RESOLVED. Folded into `schema_v0.1.md §10`.
 - §6.3 (DM four-current taxonomy) — RESOLVED. New `DMFourCurrent` enum (`schema_v0.1.md §11.28`); new `dm_current` Machine field. Bonus: Wave 0 Q4 (MM-Dusk pathologies) calendar-bound 1950–2150.

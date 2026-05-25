@@ -12,7 +12,7 @@ Per the brief §5: A.3 does NOT edit `schema_v0.1.md` directly. Each gap below i
 
 **Surfaced during**: planning Venice card (Step 4.0).
 
-**Origin**: brief `phase-0-TODO-schema/prompts/validation-agent.md` §4.1 row 1 specifies `place_subtype=city_state` for the Venice card. The schema `schema_v0.1.md §11.41` PlaceSubtype enumerates 4 values: `generic | global_city | polity | region`. The token `city_state` lives in `§11.42 SpatialExtent` (5 values: `city | city_state | region | empire | continent`).
+**Origin**: brief `phase-0-DONE-schema/prompts/validation-agent.md` §4.1 row 1 specifies `place_subtype=city_state` for the Venice card. The schema `schema_v0.1.md §11.41` PlaceSubtype enumerates 4 values: `generic | global_city | polity | region`. The token `city_state` lives in `§11.42 SpatialExtent` (5 values: `city | city_state | region | empire | continent`).
 
 **Pydantic v0.1 (this branch)**: PlaceSubtype kept canonical at 4 values. `city_state` only valid on `spatial_extent`.
 
