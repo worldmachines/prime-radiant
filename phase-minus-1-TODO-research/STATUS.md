@@ -9,10 +9,10 @@
 
 ### Wave 7 dispatch (3 parallel briefs)
 
-- [ ] Phase 0 closed (precondition)
-- [ ] `cross-era-validation-scorecard` brief + prompt drafted (committed to `research/07-foresight-methodology/cross-era-validation-scorecard/` + `prompts/`)
-- [ ] `phase-overlap-mechanics` brief + prompt drafted (committed to `research/03-cyclical-dynamics/phase-overlap-mechanics/` + `prompts/`)
-- [ ] `mesa-boundary-renegotiation` brief + prompt drafted (committed to `research/08-agent-based/mesa-abm/` + `prompts/`)
+- [x] Phase 0 closed (precondition) — 2026-05-25T07:19Z
+- [x] `cross-era-validation-scorecard` brief + prompt drafted — 2026-05-25 (committed to `research/07-foresight-methodology/cross-era-validation-scorecard/{brief.md, prompt.md}` + copies in `prompts/`)
+- [x] `phase-overlap-mechanics` brief + prompt drafted — 2026-05-25 (committed to `research/03-cyclical-dynamics/phase-overlap-mechanics/{brief.md, prompt.md}` + copies in `prompts/`)
+- [x] `mesa-boundary-renegotiation` brief + prompt drafted — 2026-05-25 (committed to `research/08-agent-based/mesa-abm/{brief_v2.md, prompt_v2.md}` to preserve Wave 5 frozen findings; copies in `prompts/`)
 - [ ] All 3 agents dispatched in worktrees (claude processes verified live)
 - [ ] All 3 agents PASS §3.5 validation gate
 - [ ] All 3 merged to main
