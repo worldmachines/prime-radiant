@@ -25,7 +25,7 @@
 
 - Waves 0–6 merged (27 `findings.md` files on main). Zero `.py` / `.ts` / `.json` under `research/`.
 - Wave 6 closed audit gaps 1, 2, 6, 7, 8 + the generator-function blocker. Outputs: 6-kind cross-era coupling enum + substrate_jump pathway; 8-type succession enum + 6 typology-break patterns; three operationalized generators (heretic-finder, bug→feature inverter, Hidalgo-lifted machine adjacency); 80-stub atlas (40 MM-industrial + 40 DM) + 22 schema-stress findings.
-- Phase −1 residual work (Wave 7 + SYNTHESIS v2) deferred until Phase 0 completes — see `phase-minus-1-TODO-research/brief.md`.
+- Phase −1 residual work (Wave 7 + SYNTHESIS v2) deferred until Phase 0 completes — see `phase-minus-1-DONE-research/brief.md`.
 
 ---
 
