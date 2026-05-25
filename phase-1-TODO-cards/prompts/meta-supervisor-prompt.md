@@ -147,149 +147,28 @@ Go.
 
 ---
 
-## Wrapper sketch (supacode pattern — NOT `claude --print`)
+## Wrapper (canonical, in repo)
+
+The orchestrator + per-session launcher live at **`scripts/meta-supervisor/`** in the repo. They supersede the bash/python sketches that previously sat here. Files:
+
+- `scripts/meta-supervisor/orchestrator.sh` — sequential loop. Polls git HEAD between sessions, stops at TARGET / MAX_ITER / 3 consecutive timeouts. Knobs are env vars: `PROMPT_FILE`, `REPO`, `COUNT_GLOB` (default `data/cards/*.yaml`), `TARGET` (default 360), `MAX_ITER` (default 80), `SESSION_TIMEOUT` (default 4500 s), `POLL_INTERVAL` (default 60 s), `INTER_SESSION_PAUSE` (default 20 s), `STATE_DIR` (default `/tmp/meta-supervisor`), `CLAUDE_MODEL` (default `claude-opus-4-7`).
+- `scripts/meta-supervisor/launch-session.sh` — runs ONE session inside a supacode tab. Bootstraps claude with a SHORT positional-arg prompt that tells it to read `$PROMPT_FILE` and execute the brief (the first triple-backtick code block in this very file). The short-bootstrap pattern exists because passing the full ~7KB brief as claude's positional arg caused silent exits in this environment.
+- `scripts/meta-supervisor/README.md` — invocation example + prompt-file contract.
 
 **Why supacode-tab not `claude --print`**: `claude --print` is headless mode and bills differently from interactive `claude`. Supacode runs interactive `claude` inside a supacode-managed terminal tab — same billing as a human-driven session. The user's auto-memory documents this preference (`feedback_supacode_interactive_agents.md`).
 
 **Concurrency model**: SEQUENTIAL sessions on main, not parallel worktrees. Reason: cross-card consistency requires that session N+1 see all cards session N committed. Each Opus-supervisor session works directly on the main repo, commits to main, then exits. Next session starts after the prior one commits.
 
-```bash
-#!/bin/bash
-# meta-supervisor.sh — loops sequential Opus-supervisor sessions until target reached.
-#
-# Each iteration:
-#   1. Check current card count + git HEAD
-#   2. Open a supacode tab with interactive `claude` in the main repo
-#   3. Paste the meta-supervisor prompt
-#   4. Wait for the session to commit a new SHA + close its tab (or hit 1hr timeout)
-#   5. Loop until target
+**Phase 1 invocation** (paste verbatim from a Claude Code Bash tool call, or run by hand):
 
-PROMPT_FILE=/Users/aneeshsathe/Code/prime-radiant/phase-1-TODO-cards/prompts/meta-supervisor-prompt.md
-REPO=/Users/aneeshsathe/Code/prime-radiant
-TARGET=360          # Phase 1 target per MVP_PLAN.md §3
-MAX_ITERATIONS=80
-SESSION_TIMEOUT=3600  # 1hr per session
-
-cd "$REPO" || exit 1
-
-for i in $(seq 1 $MAX_ITERATIONS); do
-  count=$(ls data/cards/*.yaml 2>/dev/null | wc -l | tr -d ' ')
-  sha_before=$(git rev-parse HEAD)
-  echo "=== Iteration $i — $count/$TARGET cards ==="
-
-  if [ "$count" -ge "$TARGET" ]; then
-    echo "Target $TARGET reached. Exiting."
-    break
-  fi
-
-  # Launch supacode tab with interactive claude in the main repo cwd.
-  # Per feedback_supacode_direct_command: invoke `supacode tab new -i` directly,
-  # not wrapped in another script.
-  tab_id=$(supacode tab new -i \
-    --cwd "$REPO" \
-    --command "claude --model claude-opus-4-7" \
-    --send-stdin "$(cat "$PROMPT_FILE")" \
-    --return-id)
-
-  echo "Launched session in supacode tab $tab_id. Polling for commit..."
-
-  # Poll filesystem: wait for git HEAD to advance OR for tab to close OR timeout
-  start=$(date +%s)
-  while true; do
-    sha_now=$(git rev-parse HEAD)
-    tab_alive=$(supacode tab status "$tab_id" 2>/dev/null | grep -c alive)
-    elapsed=$(($(date +%s) - start))
-
-    if [ "$sha_now" != "$sha_before" ]; then
-      echo "Iteration $i committed new SHA $sha_now. Cards: $count → $(ls data/cards/*.yaml | wc -l | tr -d ' ')."
-      break
-    fi
-
-    if [ "$tab_alive" = "0" ]; then
-      echo "WARN: tab $tab_id died without committing. Cards unchanged at $count."
-      break
-    fi
-
-    if [ "$elapsed" -ge "$SESSION_TIMEOUT" ]; then
-      echo "WARN: iteration $i hit ${SESSION_TIMEOUT}s timeout. Closing tab."
-      supacode tab close "$tab_id"
-      break
-    fi
-
-    sleep 30
-  done
-
-  sleep 30  # brief pause between sessions
-done
-
-echo "Loop complete. Final count: $(ls data/cards/*.yaml | wc -l | tr -d ' ')/$TARGET."
+```sh
+PROMPT_FILE=/Users/aneeshsathe/Code/prime-radiant/phase-1-TODO-cards/prompts/meta-supervisor-prompt.md \
+REPO=/Users/aneeshsathe/Code/prime-radiant \
+TARGET=360 \
+bash scripts/meta-supervisor/orchestrator.sh
 ```
 
-## Python wrapper (more robust polling)
-
-```python
-#!/usr/bin/env python3
-"""meta-supervisor.py — sequential Opus-supervisor sessions via supacode tabs."""
-import subprocess, time, sys
-from pathlib import Path
-
-REPO = Path("/Users/aneeshsathe/Code/prime-radiant")
-PROMPT = (REPO / "phase-1-TODO-cards/prompts/meta-supervisor-prompt.md").read_text()
-TARGET = 360
-MAX_ITERS = 80
-SESSION_TIMEOUT = 3600  # 1hr per session
-
-def card_count():
-    return len(list((REPO / "data/cards").glob("*.yaml")))
-
-def head_sha():
-    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO).decode().strip()
-
-def tab_alive(tab_id):
-    r = subprocess.run(["supacode", "tab", "status", tab_id],
-                       capture_output=True, text=True)
-    return "alive" in r.stdout
-
-for i in range(1, MAX_ITERS + 1):
-    count = card_count()
-    sha_before = head_sha()
-    print(f"=== Iteration {i} — {count}/{TARGET} cards ===")
-    if count >= TARGET:
-        print("Target reached.")
-        sys.exit(0)
-
-    # Launch supacode tab with interactive Opus claude.
-    # `supacode tab new -i` returns the tab id on stdout per docs.
-    launch = subprocess.run(
-        ["supacode", "tab", "new", "-i",
-         "--cwd", str(REPO),
-         "--command", "claude --model claude-opus-4-7",
-         "--send-stdin", PROMPT,
-         "--return-id"],
-        capture_output=True, text=True,
-    )
-    tab_id = launch.stdout.strip()
-    print(f"Launched session in supacode tab {tab_id}. Polling...")
-
-    # Poll: wait for HEAD to advance OR tab dies OR timeout
-    start = time.time()
-    while True:
-        if head_sha() != sha_before:
-            print(f"Iteration {i} committed. Cards: {count} → {card_count()}")
-            break
-        if not tab_alive(tab_id):
-            print(f"WARN: tab {tab_id} died without committing. Cards unchanged.")
-            break
-        if time.time() - start >= SESSION_TIMEOUT:
-            print(f"WARN: iteration {i} hit {SESSION_TIMEOUT}s timeout. Closing tab.")
-            subprocess.run(["supacode", "tab", "close", tab_id])
-            break
-        time.sleep(30)
-
-    time.sleep(30)
-
-print(f"Loop complete. Final count: {card_count()}/{TARGET}.")
-```
+Run via Claude Code's `Monitor` tool (persistent=true, stdbuf-line-buffered) to stream one notification per significant event (START / iter N START / iter N COMMIT / iter N TIMEOUT / LOOP DONE).
 
 ## Operational notes
 
@@ -316,3 +195,59 @@ print(f"Loop complete. Final count: {card_count()}/{TARGET}.")
   requires non-trivial research the agent can't surface), edit `phase-N-TODO-cards/STATUS.md`
   to mark that card as "deferred" + add to a `deferred-cards.md` file. Next session
   skips it. Human handles deferred cards manually later.
+
+---
+
+## Resume runbook (for the next meta-supervisor picking up an in-flight or paused loop)
+
+You are the meta-supervisor. A previous meta-supervisor session may have run partway. **Filesystem-as-memory**: cards on disk, `research/PROGRESS.md` rows, and (if still alive) running supacode tabs carry the state — there is no conversation handoff. Read this section, run the state-check commands below, decide what to do, act.
+
+### 1. Check current state (always do this first)
+
+```sh
+# absolute count
+ls data/cards/*.yaml 2>/dev/null | wc -l | tr -d ' '          # cards on disk
+git log --oneline -5                                            # recent commits
+tail -3 research/PROGRESS.md                                    # latest rows the supervisor wrote
+# is a supervisor session still running?
+supacode tab list                                               # any extra tabs besides yours?
+ps -ef | grep -v grep | grep -E "claude.*opus-4-7" | head      # claude opus processes
+```
+
+### 2. Decision tree
+
+- **`count >= 360`** → Phase 1 card-gen is complete. Run the full batch-close gate (per the per-session prompt body §"Batch-close detection"), then move to Phase 2 (`phase-2-TODO-duckdb/`). Stop the loop.
+- **A claude-opus-4-7 process is alive AND a non-self supacode tab is alive** → a supervisor session is mid-flight. Do NOT launch another (sequential constraint). Either:
+  - If a Monitor task is still attached (check `/tasks` or recent task notifications), just wait for the next `COMMIT` event.
+  - Otherwise: write `/tmp/meta-supervisor/current-tab.txt` with `TAB_ID=<that-tab-uuid>` + `SHA_BEFORE=<current HEAD>` + `COUNT_BEFORE=<current count>` and start the orchestrator (it will adopt the live tab as iter 1, skip launching a duplicate).
+- **No supervisor running AND `count < 360`** → start a fresh loop. Run the Phase 1 invocation above via Monitor (persistent=true) so each commit / iteration line surfaces as a notification.
+- **3 consecutive iterations with no card growth** → the orchestrator aborts itself. Inspect `research/PROGRESS.md` for `USER ESCALATION` rows + `phase-1-TODO-cards/outputs/v0.2-surfaces.md` for any newly-arrived schema gaps; surface to the user.
+
+### 3. Smoke-test pattern (if anything feels off)
+
+Before kicking off a long loop, validate one launch end-to-end:
+
+```sh
+TAB=$(supacode tab new -i "/Users/aneeshsathe/Code/prime-radiant/scripts/meta-supervisor/launch-session.sh")
+# wait ~10s, then:
+ps -ef | grep -v grep | grep "claude.*opus-4-7"   # confirm a NEW claude process exists
+```
+
+Required env for that one-shot launch: `PROMPT_FILE` + `REPO` (see Wrapper section). If you don't pre-export them, `tab new -i` won't carry them — pass them inside the `-i` string: `tab new -i "PROMPT_FILE=... REPO=... /path/to/launch-session.sh"`.
+
+If no new claude process spawns within 10–15 s, the launcher's bootstrap arg failed. Common cause observed historically: passing the full ~7KB brief as the positional arg → claude exits silently. The canonical launcher avoids this by passing only a SHORT instruction pointing at this `.md` file; do not "improve" it to inline the prompt.
+
+### 4. What an in-progress meta-supervisor (you) does NOT do
+
+- Don't author cards yourself. The per-session supervisor handles authoring; you only orchestrate.
+- Don't modify `prime_radiant/schema.py`, `phase-1-TODO-cards/brief.md`, or `phase-1-TODO-cards/prompts/card-authoring-guide.md` even if a supervisor session asks. Surface gaps via `phase-1-TODO-cards/outputs/v0.2-surfaces.md` + a `USER ESCALATION` row in PROGRESS.md.
+- Don't run parallel supervisor sessions. Cross-card validators in the per-session gate need a coherent disk state.
+- Don't commit `/tmp/meta-supervisor/` — it's ephemeral runtime state; only `scripts/meta-supervisor/*.sh` + `README.md` belong in git.
+
+### 5. Pausing the loop cleanly
+
+If the user asks you to pause (token budget, end of session, etc.):
+1. Let the currently-running iter finish to its commit if possible (check Monitor for the next `COMMIT` event, ETA ~20 min/iter).
+2. `TaskStop <monitor-task-id>` to halt the orchestrator loop.
+3. Leave the latest commit in place. PROGRESS.md will already document it (the per-session supervisor writes the row before exiting).
+4. Note in your final message: current count, last commit SHA, whether a tab/process is still alive. The next meta-supervisor will read this prompt + the state and resume.
