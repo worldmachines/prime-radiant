@@ -41,3 +41,37 @@
 - 2026-05-24 — Follow-up F7 complete. Side-by-side review: cards look correct overall; Sonnet quality sufficient for Phase 1 bulk generation; Opus shows more enum diversity per card but Sonnet shows more conservative enum-family selection (fewer kind/type confusions).
 - 2026-05-24 — Follow-up F8 complete. Pitfall P29 (SuccessionType vs CrossEraCouplingKind confusion) added to card-authoring-guide.md. 7 v0.2 schema-stress observations added to implementation_notes.md as candidates for the A.3 schema-translation agent's freeze pass. Trip declared done; no Opus re-run needed.
 - 2026-05-24 — Follow-up F9 complete. Phase-4 Opus card-quality-judge prompt v0.1 written at `phase-4-TODO-reasoning/prompts/opus-card-quality-judge.md`. Structured rubric: 7 dimensions + weights; 14 hard-fail conditions; 16 soft-warning conditions; calibration anchors from the 16 sample cards (including the Opus Wikipedia HF4 case as the canonical reject anchor); machine-readable JSON output schema; stub-card variant for Phase 4 task (b); integration pseudocode for `judge.py`; 7 user-decision points flagged for A.2-style review. User-owned per MVP_PLAN §4; this is a v0.1 draft for user revision.
+
+---
+
+## A.3 sub-phase checkboxes (validation agent — 2026-05-24 / 2026-05-25)
+
+**Branch**: `agent/schema-validation` (off `main`)
+**Brief**: `../prompts/validation-agent.md`
+
+- [x] Step 1: context read (notes in outputs/notes/A3-*.md — schema_v0.1, implementation_notes, card-authoring-guide via sub-subagent, 4 prior sample cards via sub-subagent)
+- [x] Step 2: uv env verified (pydantic 2.13.4 live; pytest + pyyaml + deepdiff added via `uv add`)
+- [x] Step 3: `prime_radiant/schema.py` drafted; 61 enums + 17 models + 15 hard invariants wired
+- [x] Step 3: `prime_radiant/validators.py` cross-entity pass wired (`validate_card_collection`)
+- [x] Step 3: P29 anti-pitfall messages on both `succession_type` and `CrossEraCoupling.kind` (symmetric `@field_validator(mode="before")`)
+- [x] Step 4: 6 worked-example YAML cards authored by Sonnet sub-subagents under `data/cards/` (delegation log: outputs/notes/A3-step4-delegation.md). Cards: venice-1500-maritime-trade, joint-stock-company-mercantile-1602, joint-stock-company-industrial-1850, joint-stock-company-platform-1980, wikipedia-2001, bioregional-rewilding-2020.
+- [x] Step 5: all 6 cards round-trip cleanly (per-card + cross-card pass; 14/14 tests pass)
+- [x] Step 6: negative test suite passes (18/18 — 17 hard-invariant negatives covering all 15 §12.1 rules + 1 derived-field rejection + P29 symmetric, plus 1 positive alias test)
+- [x] Step 7: commit pushed to branch `agent/schema-validation` (NOT to main)
+
+## A.3 Log
+
+- 2026-05-25 — Step 1 complete. Schema + implementation_notes read end-to-end. Sub-subagents extracted notes on card-authoring-guide and 4 prior sample cards (notes in `outputs/notes/A3-*.md`).
+- 2026-05-25 — Step 2 complete. Pydantic 2.13.4 verified. Added pytest, pyyaml, deepdiff to `pyproject.toml` / `uv.lock`.
+- 2026-05-25 — Step 3 complete. 1180-line `prime_radiant/schema.py` covering 19 entity models + 61 closed enums. 257-line `prime_radiant/validators.py` covering 6 cross-card rules. All 15 §12.1 hard invariants enforced; all 7 §12.2 soft warnings emit via `MachineCardWarning`. Alias map for state-variable names at load-time; P29 anti-pitfall error messages on both `CrossEraCoupling.kind` and `Machine.succession_type`. `gravitational_type` derived-only (rejects author writes). `schema_version="v0.1"` on Machine.
+- 2026-05-25 — Step 4 complete. 6 Sonnet sub-subagents dispatched sequentially with cumulative learnings. All 6 cards written to `data/cards/`. JSC lineage chain (cards 2/3/4) shares `identity_lineage_id="jsc-lineage-cluster-1602"`. Wikipedia P29 violation from the prior Opus sample correctly fixed (uses `sublimation_coupling`, not `substitution`).
+- 2026-05-25 — Step 5 complete. Round-trip surfaced 3 spec gaps + 1 sub-subagent error:
+  - **S1** (planning): brief §4.1 names `place_subtype=city_state` but §11.41 PlaceSubtype lacks it (`city_state` is in §11.42 SpatialExtent). Worked around with `place_subtype=polity` + `spatial_extent=city_state`. v0.1-fix candidate (defer); see `outputs/spec-iteration-notes.md`.
+  - **S2** (round-trip): `temporal_window: tuple[int, int]` in spec §9.1/§9.2 doesn't admit null end-year for ongoing relationships. Relaxed to `tuple[int, Optional[int]]` in Pydantic. **v0.1 fix** — supervisor should update spec.
+  - **S3** (round-trip): `SourceCitation` (§9.4) has `notes_path` but no `notes` (inline string). 4 of 6 cards needed inline citation notes. Added `notes: Optional[str] = None` to model. **v0.1 fix** — supervisor should update spec.
+  - **S4** (round-trip): Wikipedia card used `canon_flag: '[STUB] approximate'` ([STUB] is a LifecycleStatus, not a CanonFlag). Hand-edited the 2 cells (trivial-fix per brief §5b); notes pushed into SourceCitation.notes per S3. Sub-subagent vocabulary confusion; no spec change required. Candidate pitfall entry for Phase 1 authoring guide.
+  - **S5** (round-trip): YAML 1.1 scientific-notation literals (`1.0e9`) parse as string, not float. Hand-edited 3 cells to `1.0e+9` / `1.0e+6` form. Not a spec change; authoring-guide pitfall candidate.
+  - Plus tightening fix on Pydantic: `temporal_rate` bounded to `[0.001, 1e5]` (matching spec §3.3 — was missing in initial translation).
+  - Final result: 14/14 round-trip tests pass (6 load + 6 round-trip + 1 cross-card + 1 chain-coherence).
+- 2026-05-25 — Step 6 complete. 18/18 negative tests pass in `tests/test_schema_invariants.py` (17 invariant rejections covering all 15 §12.1 rules plus rule §12.1.3 gravitational_type-derived-only + 1 positive alias rewrite test).
+- 2026-05-25 — Awaiting supervisor §3.5 gate. Branch ready for merge review. 5 surfaces logged in `outputs/spec-iteration-notes.md` (S2 + S3 recommend v0.1 spec patches; S1 + S4 + S5 are workarounds / pitfall candidates).
