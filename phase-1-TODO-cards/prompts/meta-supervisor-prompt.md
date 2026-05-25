@@ -19,16 +19,27 @@ re-launch you for the next batch of cards.
 
 1. `phase-1-TODO-cards/brief.md` — operating manual (full Phase 1 contract).
 2. `research/PROGRESS.md` — find the most recent row. Determine: which batch is current
-   (batch-1/2/3), cumulative card count on disk (the "/<target>" number), what was last committed.
+   (batch-1/2/3), cumulative card count on disk (the "/<target>" number), what was last
+   committed. Read the **most recent supervisor row in full** — it carries forward flags
+   from the prior session (e.g. dispatch-prompt patches recommended, sub-pattern incidence
+   spikes, plan-section updates the next session must respect).
 3. `phase-1-TODO-cards/STATUS.md` — find which Batch-N checkboxes are unticked. Determine
    which cards remain in the current batch's TODO list.
 4. `phase-1-TODO-cards/outputs/batch-<N>-plan.md` — the canonical seed list for batch N
-   (card ids + atlas/Wave-6 source). Pick the next 5-10 cards not yet on disk.
-5. `prime_radiant/schema.py` (§12.1 invariants ~L1232-1360; CrossEraCouplingKind line 194;
+   (card ids + atlas/Wave-6 source + per-bucket §2.x dispatch guidance). Pick the next
+   5-10 cards not yet on disk. If the next bucket has its own §2.x emphasis block (e.g.
+   §2.5 for LM-Dawn-extrap), fold it into your dispatch prompts verbatim.
+5. `phase-1-TODO-cards/outputs/v0.2-surfaces.md` — read the **last 1–2 session sections at
+   the tail**. New v0.2 surfaces and authoring-guide patch recommendations (e.g. §B.3.1
+   worked-example contrasts) accumulate here. Anything flagged "**Authoring-guide v0.2 —
+   recommend …**" in a recent session is something you should fold into the embedded
+   constraints block of your dispatch prompts THIS session, since the guide itself is
+   immutable (see Hard constraints below).
+6. `prime_radiant/schema.py` (§12.1 invariants ~L1232-1360; CrossEraCouplingKind line 194;
    SuccessionType line 207; P29 validators).
-6. `phase-1-TODO-cards/prompts/card-authoring-guide.md` — the system prompt for sub-subagents
+7. `phase-1-TODO-cards/prompts/card-authoring-guide.md` — the system prompt for sub-subagents
    (pass verbatim citation in each dispatch).
-7. `data/cards/` — list of cards already on disk. Don't redispatch what's there.
+8. `data/cards/` — list of cards already on disk. Don't redispatch what's there.
 
 # Mission for this session
 
@@ -38,7 +49,10 @@ Author the next 5-10 cards from the current batch's plan via Sonnet sub-subagent
 - References 3-5 reading-list items (card-authoring-guide + schema + 1-2 closest exemplars
   on disk + atlas/Wave-6 seed line range).
 - Carries the embedded constraints block (lineage-vs-cross-era §12.1.6 reminder per
-  Batch-1 v0.2-surfaces.md; emergence_subtype workaround; Commodity-null workaround).
+  Batch-1 v0.2-surfaces.md; emergence_subtype workaround; Commodity-null workaround) PLUS
+  any additional patches surfaced in the latest 1–2 sessions of v0.2-surfaces.md (e.g. a
+  recommended §B.3.1 MM→MM sublimation vs MM→DM sublimation worked-example contrast if
+  §12.1.6 incidence spiked in the prior session).
 - Pre-declares canonical sibling ids that may be referenced as STUB-targets.
 - Sets word/line budget 650-900 (or 500-700 for narrow-form cards).
 - Requires round-trip `uv run python -c "import yaml; from prime_radiant.schema import
