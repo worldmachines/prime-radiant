@@ -1,0 +1,993 @@
+# Machine Card — Federal Reserve System (1913)
+# MM-17 atlas stub; Cluster E MM Financial.
+# Standalone class card; pre-1971 Federal Reserve (1913–1971).
+# Cross-era load-bearing: ancestor of machine:central-bank-fiat-post-nixon-1971 (on disk)
+#   and machine:federal-reserve-qe-2008 (Batch 2 DM-20).
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authored: 2026-05-25
+# Sources: Meltzer (2003-2010), Friedman+Schwartz (1963), Greider (1987), Bernanke (2013),
+#          Conti-Brown (2016)
+
+id: machine:federal-reserve-system-1913
+name: "Federal Reserve System (1913)"
+
+description: >-
+  Class card for the US central bank founded by the Federal Reserve Act signed 23 December
+  1913 by Woodrow Wilson — the institutional response to the Panic of 1907 (J.P. Morgan's
+  private bailout), Aldrich-Vreeland Emergency Currency Act 1908, and the National Monetary
+  Commission. The system consists of the Federal Reserve Board (Washington D.C.) and twelve
+  geographically distributed Federal Reserve District Banks (Boston, New York, Philadelphia,
+  Cleveland, Richmond, Atlanta, Chicago, St. Louis, Minneapolis, Kansas City, Dallas,
+  San Francisco). The New York Fed (FRBNY) operates as primary executor: foreign-exchange
+  operations and open-market operations. This card covers the 1913–1971 pre-fiat form
+  (gold-convertible dollar era); the post-1971 fiat form is covered by
+  machine:central-bank-fiat-post-nixon-1971 (on disk).
+  Historical trajectory: WWI war-finance + Liberty Bonds 1917-1918; asset bubble 1925-1929;
+  Great Crash Oct 1929 + Depression onset — Fed criticized for inaction (Friedman-Schwartz
+  monetary-contraction thesis 1963); Banking Acts 1933+1935 (Eccles era); Treasury-Fed
+  Accord 4 March 1951 (independence from Treasury); Bretton Woods 1944 — Fed anchors
+  dollar-gold peg at $35/oz; Nixon Shock 15 Aug 1971 terminates convertibility → typology
+  break; succeeded_by machine:central-bank-fiat-post-nixon-1971. Dual mandate formalized
+  by Humphrey-Hawkins Act 1977 (employment + price stability) — this falls within the
+  successor card's domain but the dual-mandate groundwork was laid in Fed-1913 era.
+  Card is standalone (successor_of empty) because the Fed was modeled on BoE but is a
+  parallel-evolution institution, not a direct charter descendant. The 1913–1971 institutional
+  identity is continuous with the post-1971 form (identity_lineage_id shared with
+  central-bank-lineage-cluster-1609), but the pre-1971 card is authored separately for
+  snapshot clarity. Lineage relation: this card is preceded_by nothing (standalone founding);
+  succeeded_by machine:central-bank-fiat-post-nixon-1971 via coupling:precedes.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "wave9-atlas-mm17"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Meltzer, Allan H."
+    work: "A History of the Federal Reserve (3 vols)"
+    year: 2003
+    confidence_class: High
+    confidence: 0.90
+  - author: "Friedman, Milton and Schwartz, Anna"
+    work: "A Monetary History of the United States 1867-1960"
+    year: 1963
+    confidence_class: High
+    confidence: 0.92
+  - author: "Greider, William"
+    work: "Secrets of the Temple: How the Federal Reserve Runs the Country"
+    year: 1987
+    confidence_class: High
+    confidence: 0.80
+  - author: "Bernanke, Ben"
+    work: "The Federal Reserve and the Financial Crisis"
+    year: 2013
+    confidence_class: High
+    confidence: 0.85
+  - author: "Conti-Brown, Peter"
+    work: "The Power and Independence of the Federal Reserve"
+    year: 2016
+    confidence_class: High
+    confidence: 0.85
+  - author: "Mehrling, Perry"
+    work: "The New Lombard Street: How the Fed Became the Dealer of Last Resort"
+    year: 2010
+    confidence_class: High
+    confidence: 0.82
+
+# --- discriminators ---
+is_place: false
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: corporeal          # 12 district banks + vaults + printing + clearing infrastructure
+substrate:
+  - corporeal                    # 12 district bank buildings + gold vaults + banknote printing plants
+  - social                       # Board of Governors + 12 bank boards + member bank network
+  - semiotic                     # Federal Reserve Notes; reserve requirements as semiotic instruments
+plasticity: rigid                # statutory form locked by Federal Reserve Act; amendments require Congress
+has_interiority: true            # monitors own gold reserve ratio, member-bank reserves, M1 supply, inflation
+actant_type: organization
+mode_set:
+  - ORG                          # organizational form: Board of Governors + 12 District Banks + FOMC
+  - LAW                          # Federal Reserve Act 1913; Banking Acts 1933+1935; Humphrey-Hawkins 1977
+  - POL                          # government's banker; fiscal agent; wartime war-finance coordinator
+gravitational_weight: 0.87       # high gravitational node; anchors US dollar as reserve currency post-1944
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: day             # MM-Day: 1913-1971
+world_machine_phase: day
+pace_layer: governance
+regime: complicated              # MM default; gold-standard + reserve-ratio mechanics expert-tractable
+machine_lifespan: 113            # Federal Reserve Act 1913 → Nixon Shock 1971 = 58 years pre-fiat form;
+                                 # full institutional lifespan 1913-ongoing ~113 years through 2026
+motor: pull                      # MM canonical motor; telos = elastic currency supply + financial stability
+heavy_or_light: heavy            # 12 district banks + gold vault infrastructure; not platform-asymmetric
+
+# --- stress / pressure / pathway ---
+landscape_pressure:
+  - name: "Panic of 1907 legacy: private-financier-bailout vulnerability (J.P. Morgan episode)"
+    target_regimes: ["lender-of-last-resort", "elastic-currency-supply"]
+    intensity: 0.88
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: "wave9-atlas-mm17"
+  - name: "Great Depression 1929-1933: monetary contraction, bank failures, deflationary spiral"
+    target_regimes: ["money-supply-stabilization", "bank-supervision"]
+    intensity: 0.95
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave9-atlas-mm17"
+  - name: "Bretton Woods 1944-1971: Triffin dilemma + dollar overhang corroding gold-dollar peg"
+    target_regimes: ["gold-parity", "dollar-reserve-currency"]
+    intensity: 0.90
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "wave9-atlas-mm17"
+
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime
+
+# --- cyclical / structural position ---
+tep_paradigm_primary: tep3_steel_electricity    # founding era: steel-electricity Kondratiev
+tep_paradigm_secondary: tep4_oil_auto           # Bretton-Woods maturity: oil-auto-mass-production era
+tep_paradigm_contested: true                    # spans tep3 founding + tep4 Bretton-Woods contested
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K3              # steel-electricity wave at founding; spans K3-K4
+kondratiev_phase: K_A            # K_A upswing 1913; K_B decline post-1929 Depression
+secular_cycle_phase: integrative # 1913-1944 integrative then disintegrative WWI/Depression
+wallerstein_position_geographic: core           # Washington + NY Fed = core Wallerstein
+wallerstein_position_functional: core           # post-1944 global reserve currency anchor = functional core
+artifact_type_in_2026: live      # Fed persists (continued as machine:central-bank-fiat-post-nixon-1971)
+
+# --- temporal ---
+t_emerge: 1907                   # Panic of 1907 → Aldrich-Vreeland 1908 → National Monetary Commission
+t_active_start: 1913             # Federal Reserve Act signed 23 December 1913
+t_active_end: null               # institutional continuity; 1971 = typology break not dissolution
+
+# --- lineage: standalone card (no successor_of) ---
+# Fed-1913 was modeled on BoE but is a parallel-evolution institution, not a direct charter
+# descendant. Standalone founding; succeeded (typology break 1971) by fiat form.
+# preceded_by: [] (not set; standalone founding)
+# identity_lineage_id: null (standalone per constraint 2 decision; post-1971 form holds lineage_id)
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.78  # strongly national: statutory Fed + 12 geographic districts
+delanda_coding: 0.75              # Federal Reserve Act locks reserve ratios, district structure
+black_box_depth: 3               # public sees notes; commercial banks see discount window; vault opaque
+purification_index: 0.52         # moderate; gold-dollar parity creates monetary/fiscal boundary
+                                 # but war-finance leaks (WWI Liberty Bonds, WWII peg)
+opp_strength: 0.82               # strong OPP: dollar as global reserve post-1944; no rival path
+dynamics_model: hybrid
+
+# --- inputs ---
+inputs:
+  - name: "Congressional authorization (Federal Reserve Act 1913 + Banking Acts 1933/1935)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Conti-Brown, Peter"
+        work: "The Power and Independence of the Federal Reserve"
+        year: 2016
+
+  - name: "Member bank capital subscriptions (required capital contribution to Federal Reserve Banks)"
+    flow_type: capital
+    commodity: capital_florin     # proxy for dollar reserve capital; no enum for Fed capital
+    quantity: null
+    unit: null
+    year: 1913
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+
+  - name: "Gold reserves (pre-1971 commodity anchor; district bank gold vault holdings)"
+    flow_type: capital
+    commodity: gold
+    quantity: null                 # [STUB] US gold reserves ~$20B (1944 Bretton Woods peak); class-level not pinned
+    unit: null
+    year: 1944
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Friedman, Milton and Schwartz, Anna"
+        work: "A Monetary History of the United States 1867-1960"
+        year: 1963
+
+  - name: "Macroeconomic data (national income, employment, price indices — FOMC decision inputs)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+
+  - name: "Political independence norm (informal Fed independence from Treasury 1913-1951)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Conti-Brown, Peter"
+        work: "The Power and Independence of the Federal Reserve"
+        year: 2016
+
+# --- outputs ---
+outputs:
+  - name: "Dollar supply management (Federal Reserve Notes; elastic currency supply mandate)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null                # banknotes as semiotic instruments; not in Smil commodity enum
+    quantity: null                 # [STUB] M1 supply grew from ~$20B (1913) to ~$250B (1971)
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Friedman, Milton and Schwartz, Anna"
+        work: "A Monetary History of the United States 1867-1960"
+        year: 1963
+
+  - name: "12 District Bank network (geographic distribution of lender-of-last-resort capacity)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+
+  - name: "Financial crisis backstop (lender-of-last-resort function; discount window)"
+    flow_type: capital
+    commodity: capital_florin      # proxy for emergency dollar lending
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Mehrling, Perry"
+        work: "The New Lombard Street: How the Fed Became the Dealer of Last Resort"
+        year: 2010
+
+  - name: "FOMC monetary policy (open-market operations; interest rate signal)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+
+  - name: "Dollar as global reserve currency post-1944 (Bretton Woods dollar-gold peg anchor)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Friedman, Milton and Schwartz, Anna"
+        work: "A Monetary History of the United States 1867-1960"
+        year: 1963
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+
+target: "Elastic currency supply; lender-of-last-resort; financial stability; dual mandate (employment + price stability from 1977)"
+
+# --- card-level state variables (dominant-phase values ca. Bretton Woods apex ~1960) ---
+state_variables:
+  - name: legibility_coverage
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.80                    # HIGH at Bretton-Woods apex 1960; declining Triffin dilemma → 1971 collapse
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Friedman, Milton and Schwartz, Anna"
+        work: "A Monetary History of the United States 1867-1960"
+        year: 1963
+    wave_source: "wave0-mm"
+
+  - name: mm_byproduct_load
+    value: 0.45                    # MEDIUM: Great Depression deflation + WWII wartime inflation as byproducts
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Friedman, Milton and Schwartz, Anna"
+        work: "A Monetary History of the United States 1867-1960"
+        year: 1963
+    wave_source: "wave0-mm"
+
+  - name: narrative_coherence
+    value: 0.72                    # HIGH at Bretton-Woods peak; CONTESTED (independence vs. capture)
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Greider, William"
+        work: "Secrets of the Temple: How the Federal Reserve Runs the Country"
+        year: 1987
+    wave_source: "wave0-mm"
+
+  - name: opp_strength
+    value: 0.82                    # strong: dollar as global reserve post-1944; no rival path under Bretton Woods
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Mehrling, Perry"
+        work: "The New Lombard Street: How the Fed Became the Dealer of Last Resort"
+        year: 2010
+    wave_source: "wave1-latour"
+
+  - name: delanda_territorialization
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Conti-Brown, Peter"
+        work: "The Power and Independence of the Federal Reserve"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Conti-Brown, Peter"
+        work: "The Power and Independence of the Federal Reserve"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: gravitational_weight
+    value: 0.87
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+    wave_source: "wave1-bryant"
+
+  - name: coordination_yield_index
+    value: 0.75                    # HIGH at Bretton-Woods apex; lower pre-1944
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+    wave_source: "wave0-mm"
+
+  - name: excess_complexity_index
+    value: 50                      # moderate: Federal Reserve Act framework tractable; rising post-Banking Acts
+    canon_flag: "[CANON]"
+    confidence: 0.62
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+    wave_source: "wave0-mm"
+
+# --- intra-era couplings (MM ↔ MM) ---
+couplings:
+  - id: coupling:fed-1913-precedes-fiat-successor
+    target_id: machine:central-bank-fiat-post-nixon-1971    # ON DISK; institutional continuity via typology break
+    kind: precedes
+    strength: 0.95
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    causal_kind: structural
+    temporal_window: [1968, 1971]
+    wave_source: "wave9-atlas-mm17"
+
+  - id: coupling:fed-1913-anchors-bretton-woods
+    target_id: machine:bretton-woods-system-1944            # [STUB-target] Batch 2 MM-19
+    kind: anchors
+    strength: 0.90
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1944, 1971]
+    wave_source: "wave9-atlas-mm17"
+
+  - id: coupling:fed-1913-regulates-us-commercial-banking
+    target_id: machine:us-commercial-banking-mm             # [STUB-target]
+    kind: regulates
+    strength: 0.78
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [1913, 1971]
+    wave_source: "wave9-atlas-mm17"
+
+  - id: coupling:fed-1913-regulates-nyse
+    target_id: machine:nyse-market-maker-1792               # [STUB-target] Batch 2 MM-21
+    kind: regulates
+    strength: 0.65
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [1913, 1971]
+    wave_source: "wave9-atlas-mm17"
+
+  - id: coupling:fed-1913-instrument-of-new-deal
+    target_id: machine:us-new-deal-admin-state-1933         # ON DISK; Banking Acts 1933+1935 reshaped Fed
+    kind: instrument_of
+    strength: 0.72
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1933, 1971]
+    wave_source: "wave9-atlas-mm17"
+
+# --- cross-era couplings (MM → DM forward links) ---
+cross_era_couplings:
+  - id: cross-era:fed-1913-substrate-provision-qe-2008
+    target_id: machine:federal-reserve-qe-2008              # [STUB-target] Batch 2 DM-20
+    kind: substrate_provision
+    path_type: semiotic            # Fed's pre-2008 institutional toolset + balance-sheet + legal mandate
+                                   # is the semiotic-legal substrate of QE-era operations
+    temporal_window: [2008, null]
+    strength: 0.88
+    confidence: 0.85
+    canon_flag: "[CANON]"
+    observable_signal: >-
+      The QE-era Federal Reserve (machine:federal-reserve-qe-2008) operates through the
+      institutional apparatus — Federal Reserve Act authority, FOMC structure, district-bank
+      network, primary-dealer system, legal mandate — established by the Fed-1913 card.
+      The pre-2008 toolset (open-market operations, discount window, reserve requirements)
+      IS the substrate on which QE instruments (LSAP, ZIRP, forward guidance) are layered.
+      No QE without the prior Fed-1913 institutional infrastructure.
+    programmer_machine_id: null    # substrate_provision → null per Castells rule
+    causal_kind: structural
+    wave_source: "wave1-cross-era-coupling-typology"
+
+  - id: cross-era:fed-1913-substrate-provision-aws-cloud
+    target_id: machine:aws-cloud-infrastructure-2006        # ON DISK; modern Fed payment-rails depend on cloud infra
+    kind: substrate_provision
+    path_type: technological       # Fedwire + ACH payment rail format-standards → cloud financial services APIs
+    temporal_window: [2006, null]
+    strength: 0.52
+    confidence: 0.55
+    canon_flag: "[EXTRAP]"
+    observable_signal: >-
+      Modern Federal Reserve payment-rail operations (Fedwire Funds, FedACH, FedNow) define
+      ISO-format standards and message conventions that cloud financial-services infrastructure
+      (AWS FinTech APIs, payment processors) routes through. The Fed-1913 institutional
+      architecture establishes dollar-settlement rails on which DM cloud infrastructure
+      depends. Confidence ~0.55 — technological path dependence plausible but not structurally
+      unique (alternative rails exist via SWIFT/CHIPS). [EXTRAP]
+    programmer_machine_id: null    # substrate_provision → null per Castells rule
+    causal_kind: structural
+    wave_source: "wave1-cross-era-coupling-typology"
+
+  - id: cross-era:fed-1913-adapted-inheritance-swift
+    target_id: machine:swift-network-1973                   # [STUB-target] Batch 2 DM-19
+    kind: adapted_inheritance
+    path_type: semiotic            # Fed's correspondent-banking message formats reterritorialized into SWIFT
+    temporal_window: [1973, null]
+    strength: 0.72
+    confidence: 0.78
+    canon_flag: "[CANON]"
+    observable_signal: >-
+      SWIFT (founded 1973) was designed to replace paper-based telex correspondent-banking
+      messaging with standardized electronic messages — the same interbank-message formats
+      and correspondent-banking topology originally established under Federal Reserve Act
+      district-bank clearing. The older Fed clearing template reterritorializes (adapted_inheritance:
+      asymmetric) to serve SWIFT's DM electronic-messaging logic. Fed correspondent-banking
+      OPP becomes the institutional substrate from which SWIFT's message-type taxonomy derives.
+    causal_kind: structural
+    wave_source: "wave1-cross-era-coupling-typology"
+
+# --- phase snapshots (3 snapshots: MM-Day-early, MM-Day-mid, MM-Day-late) ---
+phase_snapshots:
+  - id: snapshot-mm-day-early-1913-1933
+    era: MM
+    phase: day
+    year_range: [1913, 1933]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.70                # MEDIUM-HIGH: new institution; credibility building; WWI disruption
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Friedman, Milton and Schwartz, Anna"
+            work: "A Monetary History of the United States 1867-1960"
+            year: 1963
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.65                # MEDIUM: Fed as elastic-currency solution; contested by gold-standard advocates
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Greider, William"
+            work: "Secrets of the Temple: How the Federal Reserve Runs the Country"
+            year: 1987
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.62                # BUILDING: not yet global reserve currency; US not Bretton-Woods anchor
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave1-latour"
+      - name: mm_byproduct_load
+        value: 0.65                # HIGH: Great Crash 1929 + Great Depression = severe monetary byproduct
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Friedman, Milton and Schwartz, Anna"
+            work: "A Monetary History of the United States 1867-1960"
+            year: 1963
+        wave_source: "wave0-mm"
+      - name: coordination_yield_index
+        value: 0.45                # LOW: Fed failed to coordinate response to 1929 crash (Friedman-Schwartz)
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Friedman, Milton and Schwartz, Anna"
+            work: "A Monetary History of the United States 1867-1960"
+            year: 1963
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Federal Reserve Notes in circulation (1913 founding + WWI Liberty Bond era)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null             # [STUB] circulation ~$3-8B in 1913-1929 period; class-level not pinned
+        unit: null
+        year: 1920
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+      - name: "Gold reserves (district bank vault holdings; pre-1933 gold standard)"
+        flow_type: capital
+        commodity: gold
+        quantity: null
+        unit: null
+        year: 1925
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Friedman, Milton and Schwartz, Anna"
+            work: "A Monetary History of the United States 1867-1960"
+            year: 1963
+    coupling_strengths:
+      coupling:fed-1913-regulates-us-commercial-banking: 0.60    # weak regulation pre-1933 Banking Acts
+      coupling:fed-1913-anchors-bretton-woods: 0.00              # Bretton Woods not yet; zero here
+    class_agency_delta:
+      Finance-Oligarchy: 0.20      # J.P. Morgan era: NY banking oligarchy shapes new institution
+      Technocracy-Democracy: 0.10  # Fed introduces monetary technocracy; nascent
+      Labour-Capital: -0.40        # Great Depression: monetary contraction destroys labour purchasing power
+    pace_layer_mismatch_stress: true    # Great Crash + Depression: severe governance-commerce mismatch
+    regime_fragility_counter: 5
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Friedman, Milton and Schwartz, Anna"
+        work: "A Monetary History of the United States 1867-1960"
+        year: 1963
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+    wave_source: "wave9-atlas-mm17"
+
+  - id: snapshot-mm-day-mid-1933-1951
+    era: MM
+    phase: day
+    year_range: [1933, 1951]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.65                # MEDIUM: post-New Deal reshaping; WWII war-finance; Treasury subordination
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.60                # MEDIUM: New Deal reformulates Fed's mandate; contested (Eccles vs. Treasury)
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Greider, William"
+            work: "Secrets of the Temple: How the Federal Reserve Runs the Country"
+            year: 1987
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.58                # LOWER: Fed subordinated to Treasury 1942-1951 (wartime peg on rates)
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave1-latour"
+      - name: mm_byproduct_load
+        value: 0.48                # MEDIUM: WWII wartime inflation; rate-peg byproduct
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+      - name: coordination_yield_index
+        value: 0.62                # MEDIUM: Bretton Woods 1944 establishes new coordination architecture
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Federal Reserve balance sheet (WWII Treasury peg era)"
+        flow_type: capital
+        commodity: capital_florin  # [STUB] proxy for Treasury securities on Fed balance sheet
+        quantity: null
+        unit: null
+        year: 1945
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+    coupling_strengths:
+      coupling:fed-1913-instrument-of-new-deal: 0.88    # Banking Acts 1933+1935: peak New Deal reshaping
+      coupling:fed-1913-regulates-us-commercial-banking: 0.82    # Glass-Steagall + Banking Act 1935
+    class_agency_delta:
+      Technocracy-Oligarchy: 0.25   # Eccles era: central-bank technocracy gains vs. NY banking oligarchy
+      Monarch-Capital: -0.20        # Treasury subordinates Fed; executive control over monetary policy
+      Labour-Capital: 0.15          # New Deal era moderates capital extraction; Employment Act 1946
+    pace_layer_mismatch_stress: false    # WWII wartime: governance and commerce tightly coupled by necessity
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+    wave_source: "wave9-atlas-mm17"
+
+  - id: snapshot-mm-day-late-1951-1971
+    era: MM
+    phase: day
+    year_range: [1951, 1971]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.72
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.25                # DECLINING: Triffin dilemma 1960; dollar overhang; approaching Nixon Shock
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.55                # CONTESTED: independence vs. capture Burns-era narrative; Triffin undermining
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Greider, William"
+            work: "Secrets of the Temple: How the Federal Reserve Runs the Country"
+            year: 1987
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.72                # STRONG but declining: Bretton-Woods dollar-gold peg under Triffin stress
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Mehrling, Perry"
+            work: "The New Lombard Street: How the Fed Became the Dealer of Last Resort"
+            year: 2010
+        wave_source: "wave1-latour"
+      - name: divergence_index
+        value: 0.58                # RISING: dollar overhang; US gold reserve declining; peg under stress
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+      - name: excess_complexity_index
+        value: 65                  # rising: Bretton-Woods adjustment + capital controls + Great Society fiscal
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+      - name: coordination_yield_index
+        value: 0.68                # MEDIUM: Bretton-Woods functional but strained; G10 Basel coordination
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "US M1 money supply (post-Treasury-Accord era; dollar as reserve currency)"
+        flow_type: capital
+        commodity: null            # [STUB] no Smil enum for M1 money stock
+        quantity: null             # [STUB] US M1 ~$140B (1951) → ~$230B (1971)
+        unit: null
+        year: 1960
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Friedman, Milton and Schwartz, Anna"
+            work: "A Monetary History of the United States 1867-1960"
+            year: 1963
+      - name: "Dollar-gold peg (Bretton Woods $35/oz anchor; global reserve currency)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: gold            # gold as semiotic anchor for dollar
+        quantity: 35.0             # $35 per troy oz; fixed under Bretton Woods
+        unit: "USD per troy oz"
+        year: 1960
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Meltzer, Allan H."
+            work: "A History of the Federal Reserve (3 vols)"
+            year: 2003
+    coupling_strengths:
+      coupling:fed-1913-anchors-bretton-woods: 0.90    # peak Bretton-Woods era: Fed IS the anchor
+      coupling:fed-1913-regulates-us-commercial-banking: 0.78
+    class_agency_delta:
+      Technocracy-Democracy: 0.30   # Treasury-Fed Accord 1951: central-bank technocracy asserts independence
+      Finance-Labour: 0.20          # Great Society vs. Fed independence; Burns-era political subordination
+      Core-Periphery: 0.25          # dollar-reserve hegemony: US extracts seigniorage from global periphery
+    pace_layer_mismatch_stress: true    # Triffin dilemma: governance demands for dollar liquidity vs. gold constraint
+    regime_fragility_counter: 4
+    archetype_distribution:
+      continuation: 0.30
+      collapse: 0.05
+      disciplined: 0.45
+      transformation: 0.20
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Meltzer, Allan H."
+        work: "A History of the Federal Reserve (3 vols)"
+        year: 2003
+      - author: "Greider, William"
+        work: "Secrets of the Temple: How the Federal Reserve Runs the Country"
+        year: 1987
+    wave_source: "wave9-atlas-mm17"
+
+# --- organizational history ---
+organizational_history:
+  - form_id: form-1913-federal-reserve-act
+    legal_form: "Federal Reserve Act 23 December 1913: Board of Governors (Washington) + 12 Federal Reserve Banks"
+    year_start: 1913
+    year_end: null
+    notes: >-
+      12 geographically distributed district banks + Federal Reserve Board. FRBNY designated
+      primary executor (FX + open-market). Federal Reserve Notes (new currency) authorized.
+      Member-bank reserve requirements. Discount window as lender-of-last-resort mechanism.
+
+  - form_id: form-1933-banking-act-eccles
+    legal_form: "Banking Act 1933 (Glass-Steagall) + Banking Act 1935 (Eccles restructuring)"
+    year_start: 1933
+    year_end: null
+    notes: >-
+      Glass-Steagall separated commercial and investment banking. Banking Act 1935 restructured
+      Fed under Marriner Eccles: FOMC centralized policy authority; Board of Governors renamed
+      from Federal Reserve Board. FDIC created. Response to Great Depression bank failures
+      (>9,000 bank failures 1930-1933; Friedman-Schwartz).
+
+  - form_id: form-1951-treasury-fed-accord
+    legal_form: "Treasury-Federal Reserve Accord 4 March 1951"
+    year_start: 1951
+    year_end: null
+    notes: >-
+      Treasury-Fed Accord restored Fed independence from Treasury's wartime interest-rate peg.
+      Fed had pegged Treasury bill rate at 3/8% and long bond at 2.5% to finance WWII debt.
+      Accord terminated peg; established Fed's right to pursue independent monetary policy.
+      Foundation for modern central-bank independence doctrine.
+
+  - form_id: form-1944-bretton-woods-dollar-anchor
+    legal_form: "Bretton Woods Agreement 1944: US dollar pegged to gold at $35/oz; Fed as global anchor"
+    year_start: 1944
+    year_end: 1971
+    notes: >-
+      Federal Reserve becomes de facto global central bank. Dollar-gold convertibility at $35/oz.
+      IMF + World Bank created from Bretton Woods. Triffin dilemma (1960): growing dollar supply
+      required for global liquidity undermines gold-convertibility. Nixon Shock 15 Aug 1971
+      terminates convertibility → typology break to machine:central-bank-fiat-post-nixon-1971.
+
+# --- tool-set generations ---
+tool_set_generations:
+  - generation_id: tools-1913-1933-founding
+    year_range: [1913, 1933]
+    era: MM
+    tools:
+      - "Federal Reserve Note issuance (elastic currency)"
+      - "discount window (lender-of-last-resort; member banks)"
+      - "reserve requirements (member bank)"
+      - "open-market operations (proto-FOMC 1922 Open Market Investment Committee)"
+      - "WWI Liberty Bond financing (1917-1918)"
+    notes: >-
+      Founding tool-set. Asset bubble 1925-1929 and Great Crash 1929 exposed limits:
+      Fed failed to prevent monetary contraction (M2 fell 33% 1929-1933 per Friedman-Schwartz).
+
+  - generation_id: tools-1933-1951-new-deal-eccles
+    year_range: [1933, 1951]
+    era: MM
+    tools:
+      - "FOMC centralized open-market operations (Banking Act 1935)"
+      - "Regulation Q (interest rate ceiling on deposits; Glass-Steagall)"
+      - "reserve requirement adjustment as monetary policy tool"
+      - "WWII Treasury-rate peg (wartime 3/8% bill; 2.5% long bond)"
+      - "Bretton-Woods dollar-gold peg anchor (1944-)"
+    notes: >-
+      New Deal Eccles era reshapes Fed architecture. Bretton Woods 1944 makes Fed global anchor.
+      WWII Treasury subordination ends via 1951 Accord.
+
+  - generation_id: tools-1951-1971-bretton-woods-apex
+    year_range: [1951, 1971]
+    era: MM
+    tools:
+      - "independent open-market operations (post-Accord)"
+      - "federal funds rate as monetary signal (emerging)"
+      - "Regulation Q deposit rate ceiling (financial repression)"
+      - "gold-window operations ($35/oz dollar-gold conversion)"
+      - "swap lines (bilateral gold-pool coordination; Basel BIS)"
+    notes: >-
+      Treasury-Fed Accord era: independent monetary policy. Dollar-gold peg under
+      Triffin stress. Burns Fed 1970-1978 politically subordinated. Nixon Shock 1971 ends
+      gold convertibility; typology break to Fed-Fiat form.
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: instance:federal-reserve-board-washington
+    name: "Federal Reserve Board (Board of Governors, Washington D.C.)"
+    t_active_start: 1913
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      Renamed Board of Governors by Banking Act 1935. 7 governors, 14-year staggered terms.
+      Chair appointed by President. Eccles (1934-1948), Martin (1951-1970), Burns (1970-1978).
+      Policy coordination vs. 12 district banks.
+
+  - instance_id: instance:frbny-new-york-fed
+    name: "Federal Reserve Bank of New York (FRBNY)"
+    t_active_start: 1914
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    promotion_candidate: true      # FRBNY has distinct scope: FX operations + primary dealer desk
+    notes: >-
+      Permanent FOMC member; president serves as FOMC vice-chair. Operates Open Market Desk
+      (open-market operations). FX operations (dollar interventions). Gold vault under Liberty
+      Street (60 tonnes of foreign central bank gold). Primary dealer system. Largest Fed
+      bank by assets.
+
+  - instance_id: instance:fomc
+    name: "Federal Open Market Committee (FOMC)"
+    t_active_start: 1922
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      Formalized by Banking Act 1935. 12 members: 7 Board governors + 5 district-bank
+      presidents (FRBNY permanent; 4 rotate). Sets federal funds rate target. 8 scheduled
+      meetings/year. FOMC minutes published with 3-week lag (post-1993 policy).
+
+  - instance_id: instance:12-district-banks
+    name: "12 Federal Reserve District Banks (Boston through San Francisco)"
+    t_active_start: 1914
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      Boston (1st), New York (2nd), Philadelphia (3rd), Cleveland (4th), Richmond (5th),
+      Atlanta (6th), Chicago (7th), St. Louis (8th), Minneapolis (9th), Kansas City (10th),
+      Dallas (11th), San Francisco (12th). Each has regional president + board of directors.
+      Member banks hold capital subscriptions. Regional economic research + supervision.
+
+schema_version: v0.1

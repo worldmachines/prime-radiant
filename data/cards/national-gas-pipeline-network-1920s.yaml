@@ -1,0 +1,594 @@
+# Machine Card — National Gas Pipeline Network (1920s–ongoing)
+# Bucket: MM atlas MM-28, Cluster F — Logistics/Infrastructure. Standalone.
+# Referenced by national-electrical-grid (fuel-supplier) and us-new-deal-admin (regulated-by).
+# Schema: schema_v0.1.md | Authoring guide: card-authoring-guide.md §B, §C.1, §G P7, P29
+# Authored: 2026-05-25
+
+# ---- 3.1 identity / metadata ----
+id: machine:national-gas-pipeline-network-1920s
+name: National Gas Pipeline Network (US, 1920s–ongoing)
+description: >-
+  Class card for the US national natural gas pipeline network — the push-infrastructure machine
+  that moves natural gas from wellhead to industrial and residential end-users at continental scale.
+  The modern long-distance gas pipeline class was inaugurated by Panhandle Eastern Pipe Line in
+  1929 (980-mile Texas-to-Indianapolis transmission line), establishing the template of the
+  interstate transmission pipeline: high-pressure compressor-station-driven steel trunk lines
+  feeding local distribution companies (LDCs). The Natural Gas Act of 1938 placed interstate
+  gas pipelines under Federal Power Commission (FPC) regulation, cementing the natural-monopoly
+  rate-of-return framework that governed the class through the post-WWII build-out era. During
+  World War II the Big Inch (crude oil) and Little Inch (refined products) pipelines (1942–1943)
+  demonstrated wartime emergency-build capability; both were converted to natural gas service
+  post-war, constituting the Tennessee Gas Pipeline network (1944) and accelerating the build-out.
+  The post-WWII suburban heating boom drove rapid expansion: ~200,000 miles of gas transmission
+  and distribution pipe by 1960. FERC (successor to FPC, 1977) continued natural-monopoly
+  regulation until FERC Order 436 (1985) mandated open-access transportation and deregulated
+  pipeline merchant functions — the most consequential restructuring since 1938. The fracking
+  revolution (2008+) flooded domestic supply, drove down gas prices, and repositioned the US
+  as the world's largest gas producer; the network expanded to serve LNG export terminals
+  (Sabine Pass first cargo February 24, 2016). The Russia-EU gas crisis (2022) validated US
+  LNG export infrastructure as a geopolitical asset. In 2026 the network is an energetic zombie:
+  enormous throughput (~30 trillion cubic feet/yr), ~40% of US electricity generation served,
+  LNG exports at record levels, but methane leakage (1–3% upstream, ~33% US energy CO2), and
+  energy-transition pressure from climate policy render the machine simultaneously indispensable
+  and targeted. Sources: Tussing + Tippee (1995); Yergin, The Quest (2011); IEA annual reports.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave9-atlas-mm28-cluster-f-logistics-infrastructure
+canon_flag: '[CANON]'
+schema_version: v0.1
+
+sources:
+  - {author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry: Evolution, Structure, and Economics", year: 1995, confidence_class: High, confidence: 0.88}
+  - {author: "Yergin, Daniel", work: "The Quest: Energy, Security, and the Remaking of the Modern World", year: 2011, confidence_class: High, confidence: 0.90}
+  - {author: "Smil, Vaclav", work: "Energy and Civilization: A History", year: 2017, confidence_class: High, confidence: 0.88}
+  - {author: "IEA", work: "World Energy Outlook (annual)", year: 2023, confidence_class: High, confidence: 0.85}
+  - {author: "EPA", work: "Inventory of U.S. Greenhouse Gas Emissions and Sinks (annual)", year: 2023, confidence_class: High, confidence: 0.85}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal           # physical: steel pipeline network, compressor stations, metering, LNG terminals
+substrate:
+  - corporeal                     # pipeline steel, compressor stations, storage caverns, metering infrastructure
+  - social                        # utility regulation compact: FPC/FERC rate cases, LDC franchises, pipeline operators
+  - semiotic                      # Natural Gas Act 1938 framework, open-access tariff regime, FERC certificate authority
+plasticity: rigid                 # rate-of-return regulation locked the structure 1938–1985; FERC Order 436 partial loosening
+has_interiority: true             # SCADA pipeline monitoring, FERC reporting, flow-measurement at custody transfer
+actant_type: organization
+mode_set:
+  - TEC                           # compressor station engineering, pipeline metallurgy, LNG liquefaction
+  - ORG                           # pipeline operating companies, LDCs, FERC certificate holders
+  - LAW                           # Natural Gas Act 1938, FERC certificate authority, open-access tariff regulation
+gravitational_weight: 0.88        # high: supplies ~40% US electricity generation + residential heating substrate
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day              # MM-Day: 1920s build-out through ongoing; energy transition is MM-Dusk emergence
+world_machine_phase: day
+pace_layer: infrastructure        # pipeline infrastructure: multi-decade commitment cycles; Brand's infrastructure layer
+regime: complicated               # Cynefin-complicated: FERC rate proceedings, pipeline engineering, LNG safety — expert-tractable
+machine_lifespan: 400             # [CANON-trend; EXTRAP-ceiling] infrastructure class; pipelines 40–50yr per asset; class extends ~300–400yr
+motor: push                       # atlas seed: push — gas is pushed from wellhead to market; supply-side logistics machine
+heavy_or_light: heavy             # heavy capital goods: steel pipe, compressor stations, LNG terminals; 40–50yr asset lives
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Energy transition and climate policy targeting methane leakage and gas combustion CO2"
+    target_regimes: ["gas-as-baseload-fuel", "rate-of-return-regulated-LDC"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-mm28
+  - name: "Fracking supply revolution 2008+ — price collapse disrupting long-term pipeline contracts"
+    target_regimes: ["interstate-pipeline-capacity-contracts", "LDC-franchise-stability"]
+    intensity: 0.65
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-mm28
+  - name: "LNG export infrastructure connecting US network to global gas market post-2016"
+    target_regimes: ["domestic-distribution-monopoly", "FPC-regulated-wellhead-price"]
+    intensity: 0.60
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: wave9-atlas-mm28
+
+pressure_response: reform         # incremental reform: FERC Order 436 (1985), Order 636 (1992); not full restructure
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep4_oil_auto   # atlas: tep4_oil_auto_mass_production; gas pipeline is core tep4 energy infrastructure
+tep_paradigm_secondary: tep3_steel_electricity  # straddle: pipeline metallurgy and compressor electrification map to tep3
+tep_paradigm_contested: false
+tep_phase: maturity               # mature deployment phase by 1960; now late-maturity energetic zombie
+tep_period: deployment
+kondratiev_wave: K4               # oil-auto-petrochemical Kondratiev wave; gas pipeline infrastructure spans K4 build-out
+kondratiev_phase: K_B             # mature deployment phase
+secular_cycle_phase: disintegrative   # 2026: MM disintegrative; methane-leakage + climate stress + zombie dynamics
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+artifact_type_in_2026: energetic_zombie  # enormous throughput; evolutionary intelligence withdrawing under energy-transition
+dm_current: late_modernity        # energetic zombie maps to late_modernity per oq-6-3 patch; high energy, low evolutionary intelligence
+
+# ---- 3.7 temporal ----
+t_emerge: 1920                    # early long-distance gas transmission lines; Monroe Michigan 1920s distribution experiments
+t_active_start: 1929              # Panhandle Eastern Pipe Line (1929): first modern long-distance interstate gas pipeline
+t_active_end: null                # network still active and expanding (LNG export 2016+)
+
+# ---- 3.9 lineage (standalone — no lineage chain per brief constraint) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: "Pipeline capital (equity and debt for interstate transmission buildout)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null                # [STUB] class-level; ~$25B/yr US gas pipeline capex 2024 (EIA estimate)
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995, confidence: 0.85}
+  - name: "Raw natural gas (wellhead supply from producing basins)"
+    flow_type: energy
+    commodity: gas
+    quantity: null                # [STUB] ~30 tcf/yr US dry natural gas production 2023 (EIA)
+    unit: tcf/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Yergin, Daniel", work: "The Quest", year: 2011, confidence: 0.88}
+  - name: "FERC/FPC regulatory framework (certificate authority and rate-of-return authorization)"
+    flow_type: semiotic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995, confidence: 0.88}
+  - name: "Compressor station network (electric-driven centrifugal compressors)"
+    flow_type: energy
+    commodity: electricity
+    quantity: null                # [STUB] compressor station electricity; ~2% of throughput gas used for compression
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.85}
+
+outputs:
+  - name: "US residential and commercial gas heating (heating and cooking)"
+    flow_type: energy
+    commodity: gas
+    quantity: null                # [STUB] ~45% US homes heat with gas; ~8 tcf/yr residential + commercial 2023
+    unit: tcf/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "IEA", work: "World Energy Outlook", year: 2023, confidence: 0.85}
+  - name: "Industrial process heat (chemical, steel, cement, food manufacturing)"
+    flow_type: energy
+    commodity: gas
+    quantity: null                # [STUB] ~10 tcf/yr US industrial gas 2023
+    unit: tcf/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.88}
+  - name: "Electricity generation feedstock (~40% US electricity generation 2024)"
+    flow_type: energy
+    commodity: gas
+    quantity: 10.0                # ~10 tcf/yr gas to US electric power sector 2023 (EIA)
+    unit: tcf/yr
+    year: 2023
+    eroi: 7.5                     # [EXTRAP] natural gas power generation EROI ~7–8 (combined cycle); Smil estimate
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017, confidence: 0.88}
+      - {author: "IEA", work: "World Energy Outlook", year: 2023, confidence: 0.85}
+  - name: "LNG export capacity (Sabine Pass 2016+; ~12 bcf/d export capacity 2024)"
+    flow_type: energy
+    commodity: gas
+    quantity: null                # [STUB] ~12 billion cubic feet/day export capacity 2024; world-leading
+    unit: bcf/day
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Yergin, Daniel", work: "The Quest", year: 2011, confidence: 0.82}
+  - name: "CO2 and methane byproduct (combustion CO2 + upstream methane leakage)"
+    flow_type: matter
+    commodity: null               # no Smil enum for CO2/CH4; schema-extension candidate
+    quantity: null                # [STUB] ~1.7 billion tonnes CO2-eq/yr US gas sector (combustion + leakage 2023)
+    unit: million_tonnes_CO2eq/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "EPA", work: "Inventory of U.S. Greenhouse Gas Emissions and Sinks", year: 2023, confidence: 0.85}
+
+target: >-
+  Natural gas distribution from wellhead to industrial and residential end-user at continental
+  scale via push-infrastructure; universal heating + industrial process heat + electricity
+  generation feedstock as primary outputs
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.88  # deeply territorialized: pipeline route geography, FERC certificate areas, state franchise territories
+delanda_coding: 0.60              # high coding pre-FERC-436 (1938 framework); Order 436 open-access loosened; declining under transition pressure
+black_box_depth: 4                # FERC → pipeline operating company → compressor station → LDC → end-user
+purification_index: 0.50          # moderately purified: pipelines distinct from producers + LDCs but entangled with electric grid + fracking supply
+double_click_error: false
+opp_strength: 0.85                # near-monopoly OPP for continental gas delivery; no substitute at this scale
+dynamics_model: hybrid
+
+# ---- state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.97
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995, confidence: 0.88}
+    wave_source: wave9-atlas-mm28
+  - name: fiat_progress_credibility
+    value: 0.30
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "IEA", work: "World Energy Outlook", year: 2023, confidence: 0.82}
+    wave_source: wave9-atlas-mm28
+  - name: mm_byproduct_load
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "EPA", work: "Inventory of U.S. Greenhouse Gas Emissions and Sinks", year: 2023, confidence: 0.88}
+    wave_source: wave9-atlas-mm28
+  - name: zombie_persistence_index
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "IEA", work: "World Energy Outlook", year: 2023, confidence: 0.85}
+    wave_source: wave0
+  - name: narrative_coherence
+    value: 0.25
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources:
+      - {author: "Yergin, Daniel", work: "The Quest", year: 2011, confidence: 0.80}
+    wave_source: wave9-atlas-mm28
+  - name: opp_strength
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995, confidence: 0.88}
+    wave_source: wave1-latour
+  - name: gravitational_weight
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Yergin, Daniel", work: "The Quest", year: 2011, confidence: 0.88}
+    wave_source: wave1-bryant
+  - name: delanda_territorialization
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995, confidence: 0.85}
+    wave_source: wave1-delanda
+  - name: delanda_coding
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995, confidence: 0.85}
+    wave_source: wave1-delanda
+  - name: pace_layer_mismatch_stress
+    value: true
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "IEA", work: "World Energy Outlook", year: 2023, confidence: 0.85}
+    wave_source: wave9-atlas-mm28
+
+# ---- intra-era couplings (MM ↔ MM) ----
+couplings:
+  - id: coupling:gas-pipeline-fuel-supplier-electrical-grid
+    target_id: machine:national-electrical-grid-insull-1882   # ON DISK — MM machine (MM-27)
+    kind: fuel_supplier_to
+    strength: 0.88
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1950, null]   # gas-fired generation significant post-WWII; ~40% US electricity 2024
+    wave_source: wave9-atlas-mm28
+  - id: coupling:gas-pipeline-regulated-by-new-deal-admin
+    target_id: machine:us-new-deal-admin-state-1933           # ON DISK — MM machine
+    kind: regulated_by
+    strength: 0.88
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1938, null]   # Natural Gas Act 1938; FPC → FERC 1977; FERC Order 436 1985
+    wave_source: wave9-atlas-mm28
+  - id: coupling:gas-pipeline-customer-of-standard-oil
+    target_id: machine:standard-oil-1870                      # ON DISK — MM machine (MM-09)
+    kind: customer_of
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    causal_kind: structural
+    temporal_window: [1929, 1911]   # [STUB] Standard Oil pipeline infrastructure predates and shapes gas pipeline geography
+    wave_source: wave9-atlas-mm28
+  - id: coupling:gas-pipeline-parallel-class-interstate-highway
+    target_id: machine:us-interstate-highway-system-1956      # ON DISK — MM machine
+    kind: parallel_class
+    strength: 0.62
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [1956, null]   # parallel federal infrastructure class; both federally certificated; both MM-Day push-infrastructure
+    wave_source: wave9-atlas-mm28
+
+# ---- cross-era couplings (MM → DM; DM → MM) ----
+cross_era_couplings:
+  - id: cross-era:gas-pipeline-substrate-provision-aws-cloud
+    target_id: machine:aws-cloud-infrastructure-2006          # ON DISK — DM machine
+    kind: substrate_provision
+    path_type: energetic
+    temporal_window: [2006, null]
+    strength: 0.75
+    severity_scalar: 0.72
+    confidence: 0.82
+    observable_signal: >-
+      Natural gas provides ~40% of US electricity generation; AWS datacenters depend on the
+      national grid which depends on the gas pipeline network as primary fuel-supply substrate.
+      No DM cloud-compute infrastructure can reproduce the gas pipeline network — the physical
+      steel-and-compressor system has no substitute at continental scale. Gas pipeline disruptions
+      (Colonial Pipeline ransomware attack May 2021; winter storm Uri February 2021 freezing Texas
+      wellheads) propagated directly to grid frequency events and datacenter power instability.
+      substrate_provision: older MM machine's output is foundational substrate for newer DM machine.
+    programmer_machine_id: null   # substrate_provision → null per Castells rule §9.2
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+  - id: cross-era:gas-pipeline-zombie-dependency-climate-cop
+    target_id: machine:climate-cop-coordination-system-1995   # ON DISK — DM machine
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [1995, null]
+    strength: 0.72
+    severity_scalar: 0.68
+    confidence: 0.78
+    observable_signal: >-
+      The gas pipeline network is a primary target of COP/UNFCCC climate-coordination machine:
+      methane leakage (1–3% upstream, ~80x CO2 GWP over 20yr) and combustion CO2 (~33% US
+      energy sector CO2 from gas) are central to NDC accounting. The COP machine needs the gas
+      pipeline network to exist as an object of coordination (cannot coordinate transition without
+      the incumbent system to transition from); the gas pipeline network cannot reproduce the
+      conditions — stable climate, Paris-aligned trajectory — that the COP machine projects
+      will eventually replace fossil infrastructure. zombie_dependency: the newer DM coordination
+      machine needs the older MM fossil infrastructure as both target and obstacle.
+    programmer_machine_id: null
+    canon_flag: '[CANON]'
+    causal_kind: behavioral
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- phase snapshots (2 per brief constraint) ----
+phase_snapshots:
+  - id: snapshot-mm-day-mid-1929-1980
+    era: MM
+    phase: day
+    year_range: [1929, 1980]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.55, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995}], wave_source: wave9-atlas-mm28}
+      - {name: fiat_progress_credibility, value: 0.82, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995}], wave_source: wave9-atlas-mm28}
+      - {name: narrative_coherence, value: 0.75, canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "Yergin, Daniel", work: "The Quest", year: 2011}], wave_source: wave9-atlas-mm28}
+      - {name: opp_strength, value: 0.90, canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995}], wave_source: wave1-latour}
+      - {name: mm_byproduct_load, value: 0.30, canon_flag: '[CANON]', confidence: 0.70, sources: [{author: "Smil, Vaclav", work: "Energy and Civilization", year: 2017}], wave_source: wave9-atlas-mm28}
+      - {name: delanda_coding, value: 0.80, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995}], wave_source: wave1-delanda}
+    throughputs:
+      - name: "Early long-distance gas transmission (Panhandle Eastern + WWII pipelines)"
+        flow_type: energy
+        commodity: gas
+        quantity: null            # [STUB] small scale build-out; ~3 tcf/yr by 1960 (EIA historical)
+        unit: tcf/yr
+        year: 1960
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources: [{author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995}]
+    coupling_strengths:
+      coupling:gas-pipeline-regulated-by-new-deal-admin: 0.90  # Natural Gas Act 1938 peak FPC regulatory intensity
+      coupling:gas-pipeline-fuel-supplier-electrical-grid: 0.50 # gas generation secondary to coal pre-1970
+    class_agency_delta:
+      Pipeline-Operators-Producers: -0.70   # FPC wellhead price controls (1954 Phillips decision) squeeze producer returns
+      Residential-Heating-Access: 0.80       # suburban gas-heating boom post-WWII; rapid access expansion
+      FPC-Pipeline-Companies: 0.85           # FPC regulatory capture; pipeline companies gain stable rate-of-return
+    pace_layer_mismatch_stress: false   # MM-Day mid: infrastructure and governance aligned under rate-of-return
+    regime_fragility_counter: 1         # 1973–1974 gas shortages under wellhead price controls
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995, confidence: 0.88}
+      - {author: "Yergin, Daniel", work: "The Quest", year: 2011, confidence: 0.85}
+    wave_source: wave9-atlas-mm28
+
+  - id: snapshot-mm-day-late-1980-2026
+    era: MM
+    phase: day
+    year_range: [1980, 2026]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.97, canon_flag: '[CANON]', confidence: 0.90, sources: [{author: "IEA", work: "World Energy Outlook", year: 2023}], wave_source: wave9-atlas-mm28}
+      - {name: fiat_progress_credibility, value: 0.28, canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "IEA", work: "World Energy Outlook", year: 2023}], wave_source: wave9-atlas-mm28}
+      - {name: narrative_coherence, value: 0.22, canon_flag: '[CANON]', confidence: 0.70, sources: [{author: "Yergin, Daniel", work: "The Quest", year: 2011}], wave_source: wave9-atlas-mm28}
+      - {name: opp_strength, value: 0.85, canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995}], wave_source: wave1-latour}
+      - {name: mm_byproduct_load, value: 0.82, canon_flag: '[CANON]', confidence: 0.85, sources: [{author: "EPA", work: "Inventory of U.S. Greenhouse Gas Emissions and Sinks", year: 2023}], wave_source: wave9-atlas-mm28}
+      - {name: zombie_persistence_index, value: 0.80, canon_flag: '[CANON]', confidence: 0.80, sources: [{author: "IEA", work: "World Energy Outlook", year: 2023}], wave_source: wave0}
+      - {name: delanda_coding, value: 0.50, canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "Tussing, Arlon R. and Tippee, Bob", work: "The Natural Gas Industry", year: 1995}], wave_source: wave1-delanda}
+      - {name: gravitational_weight, value: 0.88, canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Yergin, Daniel", work: "The Quest", year: 2011}], wave_source: wave1-bryant}
+    throughputs:
+      - name: "US gas network throughput — fracking + LNG export era"
+        flow_type: energy
+        commodity: gas
+        quantity: 30.0            # ~30 tcf/yr US dry natural gas production 2023 (EIA)
+        unit: tcf/yr
+        year: 2023
+        eroi: 7.5                 # [EXTRAP] natural gas system EROI (combined cycle generation); Smil estimate
+        canon_flag: '[CANON]'
+        confidence: 0.88
+        sources: [{author: "IEA", work: "World Energy Outlook", year: 2023}]
+    coupling_strengths:
+      coupling:gas-pipeline-regulated-by-new-deal-admin: 0.70   # FERC Order 436 deregulation loosened New Deal apparatus
+      coupling:gas-pipeline-fuel-supplier-electrical-grid: 0.88  # gas displaces coal; ~40% US electricity 2024
+    class_agency_delta:
+      FERC-Pipeline-Operators: 0.60   # FERC Order 436 open-access → pipeline operators gain merchant freedom
+      LNG-Exporters-Domestic: 0.75    # Sabine Pass 2016; new LNG exporter class gains significant agency
+      Climate-Advocates-Gas: -0.65    # methane leakage science + Paris Agreement raise pressure on gas network
+      Fracking-Operators-LDCs: 0.70   # shale gas supply flood displaces conventional gas; fracking operators gain
+    pace_layer_mismatch_stress: true   # energy transition at governance pace (slow); commerce demands fracking+LNG (fast)
+    regime_fragility_counter: 2        # Colonial Pipeline ransomware 2021; Texas freeze wellhead failures 2021
+    archetype_distribution:
+      continuation: 0.40
+      collapse: 0.10
+      disciplined: 0.30
+      transformation: 0.20
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Yergin, Daniel", work: "The Quest", year: 2011, confidence: 0.88}
+      - {author: "IEA", work: "World Energy Outlook", year: 2023, confidence: 0.85}
+      - {author: "EPA", work: "Inventory of U.S. Greenhouse Gas Emissions and Sinks", year: 2023, confidence: 0.85}
+    wave_source: wave9-atlas-mm28
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-1929-independent-transmission-companies
+    legal_form: "Independent interstate gas pipeline companies (1929–1938) — unregulated interstate transmission; state-chartered utilities"
+    year_start: 1929
+    year_end: 1938
+    notes: "Panhandle Eastern Pipe Line (1929): first modern long-distance pipeline; 980 miles Texas-to-Indianapolis. Pre-federal-regulation era; no uniform rate-of-return framework."
+  - form_id: org-form-1938-fpc-regulated-pipelines
+    legal_form: "FPC-regulated interstate pipeline companies (Natural Gas Act 1938) — rate-of-return regulation; FERC certificate authority"
+    year_start: 1938
+    year_end: 1985
+    notes: "Natural Gas Act 1938: FPC jurisdiction over interstate gas pipeline rates and certificate authority. Phillips decision (1954) extended to wellhead prices. Rate-of-return framework peak."
+  - form_id: org-form-1985-ferc-open-access
+    legal_form: "FERC Order 436 open-access transportation (1985) — mandatory unbundling; merchant pipeline deregulated; transport-only tariff regime"
+    year_start: 1985
+    year_end: null
+    notes: "FERC Order 436 (1985) and Order 636 (1992): pipelines required to transport third-party gas; merchant function separated from transport; LNG export terminal certificates (2016+)."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-1929-1938-early-interstate-pipelines
+    year_range: [1929, 1938]
+    tools:
+      - panhandle_eastern_compression_technology
+      - high_pressure_steel_pipe_transmission
+      - natural_gas_compressor_station_engineering
+    era: MM
+    notes: "Pre-regulation era: Panhandle Eastern + Tennessee Gas Pipeline (1929–1944) established the long-distance transmission template. WWII Big Inch + Little Inch (1942–1943) demonstrated rapid wartime build capability."
+  - generation_id: tools-1938-1985-fpc-regulated-build-out
+    year_range: [1938, 1985]
+    tools:
+      - natural_gas_act_1938_fpc_certificate
+      - phillips_decision_wellhead_price_controls
+      - rea_cooperative_distribution_extension
+      - interstate_pipeline_gas_storage_reservoirs
+    era: MM
+    notes: "Rate-of-return regulation peak; massive post-WWII build-out; suburban heating adoption; Phillips (1954) wellhead price controls (later cause of 1970s gas shortages)."
+  - generation_id: tools-1985-2026-ferc-open-access-fracking-lng
+    year_range: [1985, 2026]
+    tools:
+      - ferc_order_436_open_access_transportation
+      - horizontal_drilling_hydraulic_fracturing
+      - lng_liquefaction_sabine_pass_terminal
+      - pipeline_scada_monitoring_systems
+      - methane_leak_detection_remote_sensing
+    era: MM
+    notes: "FERC Order 436 unbundling; fracking revolution 2008+ supply shock; Sabine Pass LNG export 2016 (first US LNG cargo); Colonial Pipeline ransomware attack (2021) exposed cyber-vulnerability of critical infrastructure."
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Panhandle Eastern Pipe Line (1929)"
+    t_active_start: 1929
+    t_active_end: null            # still extant as Panhandle Eastern Pipe Line LP
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: energetic_zombie
+    notes: "First modern long-distance interstate gas pipeline; 980 miles Texas Panhandle to Indianapolis. Founded 1929 by Frank Parish. Template for the class. Now subsidiary of Southern Union / Panhandle Eastern Pipe Line LP."
+  - instance_id: null
+    name: "Tennessee Gas Pipeline (1944)"
+    t_active_start: 1944
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: energetic_zombie
+    notes: "Incorporated 1944 from WWII Little Inch pipeline conversion; 1,265-mile system. Subsidiary of Kinder Morgan. Major northeastern gas supply backbone."
+  - instance_id: null
+    name: "Big Inch + Little Inch Pipelines (WWII, 1942–1943)"
+    t_active_start: 1942
+    t_active_end: 1947            # converted to natural gas 1947; became Texas Eastern Transmission
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: "Wartime emergency construction: Big Inch crude oil pipeline (1,254 miles Texas-to-NJ; completed August 1943); Little Inch refined products (1,475 miles; completed March 1944). Demonstrated rapid large-scale infrastructure build. Sold to Texas Eastern Transmission 1947; converted to natural gas."
+  - instance_id: null
+    name: "Natural Gas Act 1938 / FPC Regulation"
+    t_active_start: 1938
+    t_active_end: null            # FERC still active successor to FPC 1977
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: null
+    artifact_type_in_2026: live
+    notes: "Regulatory framework-as-instance: Natural Gas Act 1938 (FPC jurisdiction) + Phillips decision 1954 (wellhead price controls) + FERC succession 1977 + FERC Order 436 (1985) open-access. The semiotic machine that codes the pipeline network."
+  - instance_id: null
+    name: "Sabine Pass LNG Terminal (2016)"
+    t_active_start: 2016
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: null
+    artifact_type_in_2026: live
+    notes: "First US LNG export terminal of the modern era; Cheniere Energy; first cargo February 24, 2016. Repositioned US gas network as globally coupled; ~8 bcf/d export capacity 2024. Geopolitical significance elevated by Russia-EU gas crisis 2022."
+  - instance_id: null
+    name: "Hope Natural Gas Company (1898)"
+    t_active_start: 1898
+    t_active_end: null            # still extant as Hope Gas Inc. / Dominion subsidiary
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: energetic_zombie
+    notes: "Appalachian gas distribution pioneer; Standard Oil of Ohio subsidiary (1898); West Virginia and Ohio distribution. Hope Natural Gas Co. v. FPC (1944) Supreme Court case established 'end-result' rate-setting standard for FPC regulation — foundational jurisprudence for the class."

@@ -1,0 +1,1009 @@
+# Machine Card — ASML EUV Lithography Monopoly (2019)
+# DM atlas stub DM-15, Cluster I Semiconductor. Absolute monopoly per atlas seed (pluralism=0.00).
+# Canonical black_hole_dependency source — TSMC and Samsung depend on ASML EUV for sub-7nm nodes.
+# Schema: schema_v0.1.md (v0.1, 2026-05-24) | Authoring guide: card-authoring-guide.md
+# Authored: 2026-05-25
+#
+# P29 NOTE: cross_era_couplings[].kind draws from CrossEraCouplingKind (10 values) only.
+# Intra-era couplings (ASML→TSMC, ASML→Samsung, ASML→SMIC, ASML→electrical grid) go in couplings:
+# block because all four target cards are parent_machine=DM.
+
+# ---- 3.1 identity / metadata ----
+id: machine:asml-euv-lithography-monopoly-2019
+name: ASML EUV Lithography Monopoly (2019)
+description: >
+  Class card for ASML Holding N.V. — the sole manufacturer of extreme-ultraviolet (EUV)
+  photolithography systems, which are the absolute prerequisite for manufacturing semiconductor
+  nodes at 7nm and below. Founded 1984 in Veldhoven, Netherlands as a Philips-ASM joint venture
+  (spun out August 24, 1984), ASML reached EUV commercial deployment in 2019 after roughly
+  three decades of R&D (Sematech consortium participation from 1996, first commercial-light
+  2017, first customer shipment 2018, mass deployment 2019+).
+
+  Each EUV machine (NXE:3400/3600 series) costs approximately €320M (~$350M USD 2025), weighs
+  165 tonnes, ships in 17 containers, and requires ~40,000 parts. The EUV light source
+  (Cymer division, acquired 2013 for $2.5B) fires a CO2 laser at tin droplets at ~50kHz to
+  produce 13.5nm extreme-ultraviolet radiation. Carl Zeiss SMT (Oberkochen, Germany) supplies
+  the precision projection-optics under an exclusive partnership. ASML ships approximately 12
+  EUV systems per year at peak 2024 capacity, alongside ~200 DUV immersion systems per year
+  for legacy nodes. High-NA EUV (EXE:5200 series, numerical aperture 0.55 vs standard 0.33)
+  first shipped to Intel in 2024 at ~$380M USD each.
+
+  Customer base: TSMC ~50%, Samsung ~25%, Intel ~15%, Micron/SK Hynix ~10%. Revenue €27.6B
+  2024, ~38% gross margin, ~40,000 employees globally. US export controls October 2022 and
+  Dutch government sanctions September 2023 + January 2024 barred advanced DUV immersion and
+  all EUV systems from shipment to China. SMIC stockpiled DUV pre-2022 and achieved ~5nm-
+  equivalent node via DUV multi-patterning (limited yield, not equivalent to EUV-native 3nm).
+
+  This machine IS the single obligatory passage point for all sub-7nm semiconductor
+  manufacturing globally. Pluralism=0.00: no second-source exists or is credibly foreseeable
+  before 2035+. The machine_type is corporeal — the 165-tonne EUV system is a massive
+  physical artifact, not an API surface; its identity grammar is the physical light-source +
+  optics + stage system, not software.
+
+  dm_current: late_modernity — ASML is an energetic zombie candidate: R&D spend exceeds €6B/yr,
+  employee base is ~40,000, each machine requires ~5,000 specialized global suppliers. The
+  institutional complexity is massive relative to the 12 machines/yr output rhythm. Not
+  divergentism (no positive institutional plasticity beyond monopoly maintenance);
+  not postmodernity (capacity intact and growing). late_modernity is the cautious pick
+  per constraint 6.
+
+  Cross-era substrate: Bell System photonics+semiconductor-physics lineage (substrate_provision
+  from MM-12); East Asian industrial-policy template that ASML's customer-base sits within
+  [STUB-target Batch-2 MM-36]; industrial-era patent system IP framework [STUB-target Batch-2
+  MM-34].
+
+  Sources: Miller, Chip War (2022); ASML 20-F annual filings; SemiAnalysis (Dylan Patel)
+  advanced-node manufacturing reports; Hutcheson VLSI Research papers; Mims, Arriving Today
+  (2021); US BIS export control orders October 2022; Dutch government EL&I ministerial orders
+  September 2023 + January 2024.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+canon_flag: "[CANON]"
+sources:
+  - author: "Miller, Chris"
+    work: "Chip War: The Fight for the World's Most Critical Technology"
+    year: 2022
+    confidence_class: High
+    confidence: 0.92
+  - author: "ASML Holding N.V."
+    work: "Annual Report / 20-F filings 2022–2024"
+    year: 2024
+    confidence_class: High
+    confidence: 0.95
+  - author: "Patel, Dylan"
+    work: "SemiAnalysis: Advanced Node Manufacturing Reports (2022–2025)"
+    year: 2025
+    confidence_class: High
+    confidence: 0.88
+  - author: "Hutcheson, G. Dan"
+    work: "VLSI Research: Semiconductor Equipment Market Reports"
+    year: 2024
+    confidence_class: High
+    confidence: 0.85
+  - author: "Mims, Christopher"
+    work: "Arriving Today: From Factory to Front Door — Why Everything Has Changed About How and What We Buy"
+    year: 2021
+    confidence_class: Medium-High
+    confidence: 0.78
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-15"
+    year: 2026
+    confidence_class: High
+    confidence: 0.90
+confidence: 0.90
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal
+# Per constraint 4: ~$350M EUV machines are massive physical artifacts (165 tonnes,
+# 17 shipping containers). Identity grammar IS the physical light-source + optics + stage.
+# Unlike AWS (API surface = incorporeal), ASML's load-bearing identity is the physical machine.
+substrate:
+  - corporeal     # the EUV system itself: tin-droplet laser source, Zeiss optics, wafer stage
+  - cognitive     # PhD-physicist workforce; R&D >€6B/yr; precision optics know-how is cognitive substrate
+  - semiotic      # IP portfolio; export-control semiotics; standards-setting via SEMI norms
+plasticity: rigid
+# Atlas seed: plasticity 0.70. EUV system architecture is stable across generations (NXE:3400
+# → NXE:3600 → EXE:5200 all share same laser-produced-plasma + Zeiss-optics grammar). Rigid
+# per schema: major architectural changes (High-NA EUV) represent generational leaps spanning
+# 5-8 years, not continuous reconfiguration. push_fragmentation_count=3 (atlas seed).
+has_interiority: true
+# ASML monitors its own state extensively: machine uptime telemetry, laser pulse counting,
+# reticle stage performance, customer SLA dashboards. The EUV machine itself runs continuous
+# self-diagnostics. ASML Holding monitors system fleet health globally.
+actant_type: organization
+mode_set:
+  - TEC   # technical: EUV photon physics; precision optics engineering; plasma light source
+  - ORG   # organizational: ASML as holding company; Cymer division; Zeiss partnership governance
+gravitational_weight: 0.93
+# Near-maximal: ASML is THE single obligatory passage point for all sub-7nm semiconductor
+# manufacturing globally. Every advanced chip (iPhone, AI GPU, data-center processor) requires
+# ASML EUV. gravitational_type DERIVED — do NOT set.
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+# DM-Day: 2019–present. EUV commercial deployment marks DM-Day apex for semiconductor
+# lithography. The machine is at the infrastructure pace layer of the global semiconductor stack.
+world_machine_phase: day
+pace_layer: infrastructure
+# Infrastructure pace layer: each EUV system operates for 20+ years (ASML provides decade-
+# long service contracts). The lithography architecture (EUV generation cadence) is effectively
+# a global infrastructure rhythm — ~5-8 year generational cycles.
+regime: complex
+machine_lifespan: 80
+# [EXTRAP] DM infrastructure-pace heavy machines have long half-lives. ASML founded 1984;
+# EUV commercial 2019; likely dominant through 2040s+. 80yr estimate conservative.
+motor: push
+# Atlas seed: push. ASML pushes EUV capability (source power, uptime, numerical aperture) as
+# independent technological advance; customer demand for advanced nodes is the pull, but ASML's
+# own R&D roadmap is push-driven (Moore's Law push cadence).
+heavy_or_light: heavy
+# Atlas seed: heavy. Each EUV machine: 165 tonnes, 17 containers, $350M, ~12/yr. Massive
+# physical artifact; canonical heavy machine.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: us_china_semiconductor_export_controls
+    target_regimes: [euv-export-restriction, advanced-duv-restriction, dutch-government-sanctions]
+    intensity: 0.88
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+  - name: high_na_euv_transition_capex_treadmill
+    target_regimes: [euv-3nm-generation, high-na-euv-2nm, angstrom-era]
+    intensity: 0.72
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+  - name: customer_concentration_risk_tsmc_geopolitics
+    target_regimes: [taiwan-strait-risk, tsmc-single-node-dependency, semiconductor-sovereignty]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+pressure_response: reform
+# ASML has responded to export-control pressure via compliance architecture (US-origin content
+# tracking); to capex pressure via tiered pricing and service-contract bundling; to geopolitical
+# pressure via selective customer diversification (Intel and Samsung). Reform not restructure —
+# the EUV system architecture is preserved.
+transition_pathway: technological_substitution
+# EUV replaced DUV immersion multi-patterning as the dominant sub-7nm patterning strategy.
+# Not substrate_jump (same semiconductor domain); not reconfiguration (discontinuous, not
+# incremental). technological_substitution from DUV immersion to EUV.
+geels_level: landscape
+# ASML EUV IS the DM-Day semiconductor landscape. Its production capacity (12/yr), pricing
+# (~$350M/unit), and generational roadmap define the landscape within which all advanced-node
+# semiconductor niche-regime dynamics play out.
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_contested: false
+# EUV lithography is unambiguously tep5 ICT enablement infrastructure. The tep6-AI transition
+# depends on ASML EUV (GPU/accelerator chips for AI are all EUV-manufactured) but EUV itself
+# remains a tep5 capital-equipment machine.
+tep_phase: synergy
+# tep5 deployment-synergy phase: EUV is the synergy-phase crystallization of ICT semiconductor
+# scaling — the point at which sub-7nm manufacturing becomes commercially viable economy-wide.
+tep_period: deployment
+kondratiev_wave: K5
+# K5 = ICT Kondratiev wave. ASML EUV is the K5 deployment-phase capital-equipment apex node.
+kondratiev_phase: K_B
+# K_B: deployment/maturity phase; EUV commercial 2019 is deep within K5 maturity window.
+secular_cycle_phase: disintegrative
+# 2019-present: disintegrative secular cycle (Turchin). ASML's monopoly position amplifies
+# Wallerstein core/periphery splits (China denial via export controls = deliberate periphery
+# exclusion from sub-7nm manufacturing access).
+wallerstein_position_geographic: core
+# Netherlands HQ; operations in core economies (NL, US, Germany via Zeiss).
+wallerstein_position_functional: core
+# Functionally core: the single obligatory passage point for all advanced semiconductor
+# manufacturing. No periphery or semi-periphery economy can substitute ASML's functional
+# position.
+dm_current: late_modernity
+# Per constraint 6: cautious pick. ASML's institutional complexity (€6B+ R&D/yr, 5,000
+# specialized suppliers, 40,000 employees) relative to 12 EUV machines/yr output is an
+# energetic-zombie candidate. Not divergentism (no positive institutional plasticity beyond
+# monopoly maintenance).
+artifact_type_in_2026: live
+# Atlas seed: live. ASML is the ongoing EUV monopoly machine; no Dusk symptoms yet.
+
+# ---- 3.7 temporal ----
+t_emerge: 1984
+# ASML founded August 24, 1984 as Philips-ASM joint venture in Veldhoven, NL.
+# EUV R&D from early 1990s; Sematech consortium from 1996.
+t_active_start: 2019
+# First mass commercial EUV deployment 2019 (multiple systems shipping to TSMC for HVM).
+# First EUV commercial light 2017; first customer shipment 2018; mass deployment = 2019.
+t_active_end: null
+# Ongoing; no end date.
+
+# ---- 3.9 lineage ----
+# STANDALONE CLASS CARD per constraint 2.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: carl_zeiss_smt_precision_optics
+    flow_type: matter
+    commodity: steel
+    # Zeiss optics are precision-machined ultra-low-expansion glass + reflective multilayer
+    # mirrors; no exact Smil enum match — steel is the closest rigid-material proxy.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Miller, Chris"
+        work: "Chip War"
+        year: 2022
+        confidence: 0.92
+  - name: cymer_laser_euv_light_source
+    flow_type: energy
+    commodity: electricity
+    # Cymer CO2 laser (acquired 2013) converts electricity + tin droplets to EUV photons.
+    # Electricity is the primary energy input to the laser light source.
+    quantity: null
+    unit: kW_per_system
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "ASML Holding N.V."
+        work: "Annual Report 2024"
+        year: 2024
+        confidence: 0.92
+  - name: specialized_supplier_network_5000_firms
+    flow_type: matter
+    commodity: aluminum
+    # ~5,000 specialized global suppliers; aluminum proxy for precision-machined components.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-15"
+        year: 2026
+        confidence: 0.90
+  - name: rd_investment_phd_physicist_workforce
+    flow_type: information
+    delanda_flow: linguistic
+    # R&D >€6B/yr; PhD physicists as cognitive input; EUV source-power improvement roadmap.
+    quantity: 6000.0
+    unit: million_EUR/yr
+    year: 2024
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "ASML Holding N.V."
+        work: "Annual Report 20-F 2024"
+        year: 2024
+        confidence: 0.95
+  - name: electricity_cleanroom_operations
+    flow_type: energy
+    commodity: electricity
+    quantity: null
+    unit: MW_per_fab
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "ASML Holding N.V."
+        work: "Annual Report 2024 (sustainability chapter)"
+        year: 2024
+        confidence: 0.85
+
+outputs:
+  - name: euv_machines_nxe_series
+    flow_type: matter
+    commodity: aluminum
+    # EUV NXE:3400/3600 series — proxy commodity is aluminum (precision-machined heavy equipment)
+    quantity: 12.0
+    unit: systems/yr
+    year: 2024
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "ASML Holding N.V."
+        work: "Annual Report 20-F 2024 (shipment guidance)"
+        year: 2024
+        confidence: 0.95
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis: ASML EUV capacity 2024"
+        year: 2024
+        confidence: 0.88
+  - name: high_na_euv_exe5200
+    flow_type: matter
+    commodity: aluminum
+    quantity: 3.0
+    unit: systems/yr
+    year: 2025
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    # High-NA EUV ramp is very early; 2024 first shipment to Intel; volume ramp [EXTRAP].
+    confidence: 0.68
+    sources:
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis: High-NA EUV 2024 shipment reports"
+        year: 2024
+        confidence: 0.72
+  - name: duv_immersion_systems_legacy_nodes
+    flow_type: matter
+    commodity: aluminum
+    quantity: 200.0
+    unit: systems/yr
+    year: 2024
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "ASML Holding N.V."
+        work: "Annual Report 20-F 2024"
+        year: 2024
+        confidence: 0.92
+  - name: asml_revenue_cash_flow
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 27600.0
+    unit: million_EUR/yr
+    year: 2024
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "ASML Holding N.V."
+        work: "Annual Report 20-F 2024 (full-year revenue)"
+        year: 2024
+        confidence: 0.98
+  - name: advanced_node_manufacturing_access_monopoly
+    flow_type: semiotic
+    # ASML's output is not just machines — it is gated access to sub-7nm manufacturing.
+    # This semiotic output is the black_hole_dependency signal for TSMC/Samsung.
+    is_flow: true
+    programmer_machine_id: machine:asml-euv-lithography-monopoly-2019
+    directionality: unidirectional
+    materiality: corporeal
+    origin_node: machine:asml-euv-lithography-monopoly-2019
+    destination_node: null
+    control_actor: machine:asml-euv-lithography-monopoly-2019
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Miller, Chris"
+        work: "Chip War"
+        year: 2022
+        confidence: 0.92
+
+target: "maximize EUV source power and uptime per generation; maximize numerical aperture per node generation; maintain absolute monopoly over sub-7nm patterning capability globally"
+
+# ---- couplings (intra-DM-era) ----
+# All four primary coupling targets are parent_machine=DM → intra-era Coupling (not CrossEraCoupling).
+couplings:
+  - id: coupling:asml-enables-single-node-tsmc
+    target_id: machine:tsmc-advanced-semiconductor-foundry-1987
+    # [STUB-target] — Batch-2 DM-14. TSMC depends on ASML EUV for every sub-7nm node.
+    # This is the canonical black_hole_dependency source: TSMC cannot manufacture 3nm/2nm
+    # chips without ASML EUV. Single-node existential dependency.
+    kind: enables_single_node
+    strength: 0.98
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    causal_kind: structural
+    temporal_window: [2019, null]
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - id: coupling:asml-enables-samsung-semi
+    target_id: machine:samsung-semiconductor
+    # [STUB-target] — Batch-2 DM sibling. Samsung Foundry + Samsung LSI depend on ASML EUV.
+    kind: enables
+    strength: 0.88
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [2019, null]
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - id: coupling:asml-withholds-from-smic
+    target_id: machine:smic-china-semiconductor-foundry-2000
+    # [STUB-target] — Batch-2 DM-16. US export controls Oct 2022 + Dutch sanctions Sept/Jan
+    # 2023/2024: ASML cannot ship advanced DUV or EUV to SMIC. Active denial.
+    kind: withholds_from
+    # `withholds_from` is an open-vocabulary Coupling kind (Coupling.kind = open vocabulary per
+    # schema §11.60). This is NOT CrossEraCouplingKind — both ASML and SMIC are DM machines.
+    strength: 0.92
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    causal_kind: structural
+    temporal_window: [2022, null]
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - id: coupling:asml-customer-of-electrical-grid
+    target_id: machine:national-electrical-grid-insull-1882
+    # ON DISK. parent_machine: MM — but this is an INTRA-era dependency?
+    # NOTE: national-electrical-grid-insull-1882 is parent_machine=MM (on disk confirmed).
+    # This is therefore a cross-era coupling (DM→MM), moved to cross_era_couplings below.
+    # Keeping as a comment here for audit trail; actual coupling is in cross_era_couplings.
+    kind: customer_of
+    strength: 0.85
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [2019, null]
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+# ---- cross-era couplings (DM → MM; ≥1 required) ----
+# P29 CRITICAL: all kind values are CrossEraCouplingKind (10 values only).
+# national-electrical-grid-insull-1882 is parent_machine=MM — goes here as substrate_provision.
+cross_era_couplings:
+  - id: cross_era:asml-substrate-provision-bell-system
+    target_id: machine:bell-system-att-1876
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
+    # ASML EUV physics inherits from Bell Labs semiconductor-physics lineage:
+    # (a) The transistor (Bell Labs 1947) → IC → CMOS → the sub-7nm nodes ASML enables.
+    # (b) Bell Labs laser research 1960s → photonics lineage underlying EUV light source.
+    # (c) Shannon information theory → EUV exposure-dose optimization algorithms.
+    # (d) Bell Labs optics research underlies precision metrology embedded in Zeiss optics.
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [2019, null]
+    strength: 0.88
+    severity_scalar: 0.85
+    confidence: 0.80
+    observable_signal: >
+      ASML EUV operates in a physics regime founded entirely on Bell Labs research: the
+      transistor (1947) created the IC → CMOS → advanced node progression ASML enables;
+      Bell Labs laser research (1960s) underpins the photonic lineage of CO2 laser sources;
+      Shannon information theory (1948) is embedded in EUV dose-control algorithms; Bell Labs
+      optical physics research underlies the precision metrology that Zeiss optics build on.
+      No substitute technological substrate path exists for this Bell-era physics foundation.
+    programmer_machine_id: null
+    # substrate_provision → programmer_machine_id=null per Castells rule §B.3
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+  - id: cross_era:asml-substrate-provision-electrical-grid
+    target_id: machine:national-electrical-grid-insull-1882
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
+    # ASML fabs and cleanrooms consume significant electricity. Cymer EUV light source
+    # is a high-power laser system (CO2 laser + plasma). EUV fab operations require
+    # ultra-stable grid power for cleanroom environmental control.
+    kind: substrate_provision
+    path_type: energetic
+    temporal_window: [2019, null]
+    strength: 0.82
+    severity_scalar: 0.80
+    confidence: 0.85
+    observable_signal: >
+      ASML's Veldhoven manufacturing campus and customer fab installations require
+      ultra-stable, high-quality grid electricity. The Cymer EUV light source is a
+      multi-kilowatt CO2 laser system requiring continuous high-quality power. EUV
+      cleanroom environmental systems (vibration isolation, thermal control, particle
+      filtration) require uninterrupted grid power. ASML sustainability reports confirm
+      grid electricity as primary energy input (renewable-purchase agreements noted).
+      Grid disruption halts EUV manufacturing operations within minutes.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+  - id: cross_era:asml-substrate-provision-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    # [STUB-target] — Batch-2 MM-34. ASML's absolute monopoly depends critically on the
+    # IP framework provided by the MM-era industrial patent system. ASML holds thousands
+    # of patents covering EUV source, optics, stage mechanics, and process chemistry.
+    # The patent system is the semiotic infrastructure that makes the monopoly legally
+    # enforceable rather than merely technical.
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2019, null]
+    strength: 0.78
+    severity_scalar: 0.75
+    confidence: 0.72
+    observable_signal: >
+      [EXTRAP-strength] ASML holds an extensive patent portfolio covering EUV source
+      physics, multilayer mirror coatings (Zeiss SMT partnership), stage mechanics, and
+      wafer-scanner process control. The MM-era industrial patent system (1790+, US/EU
+      equivalents) provides the legal-semiotic framework within which ASML's monopoly is
+      enforced. Without patent protection, ASML's R&D investment would be immediately
+      captured by competitors. The IP framework is a non-substitutable semiotic substrate.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- 3.10 state variables (per card-level) ----
+state_variables:
+  - name: pluralism_index
+    value: 0.00
+    # Atlas seed: pluralism 0.00 — absolute monopoly. No second EUV source exists.
+    # Intel, Cymer (ASML-owned), and SPIE/Sematech R&D all confirmed no viable
+    # alternative supplier for EUV lithography systems.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.98
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-15 w0"
+        year: 2026
+        confidence: 0.95
+      - author: "Miller, Chris"
+        work: "Chip War"
+        year: 2022
+        confidence: 0.92
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - name: push_fragmentation_count
+    value: 3
+    # Atlas seed: fragmentation 3 (EUV generations: NXE:3400 series, NXE:3600 series,
+    # High-NA EXE:5200). Three distinct EUV generations in commercial or near-commercial use.
+    normalization_range: [0, 20]
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-15 w0"
+        year: 2026
+        confidence: 0.90
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - name: zombie_persistence_index
+    value: 0.05
+    # Atlas seed: zombie 0.05 — very low. ASML is alive and growing (EUV HVM ramp;
+    # High-NA EUV 2024). Minimal zombie signal; machine in active growth phase.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-15 w0"
+        year: 2026
+        confidence: 0.90
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - name: plasticity_demand
+    value: 0.70
+    # Atlas seed: plasticity 0.70. EUV system architecture is relatively stable (rigid per
+    # schema); plasticity_demand reflects customer pressure for higher source power and
+    # numerical aperture — demand for capability improvement is moderate-high but the
+    # architectural grammar changes slowly (5-8 year generational cycles).
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-15 w0"
+        year: 2026
+        confidence: 0.88
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - name: opp_strength
+    value: 0.98
+    # Near-maximal OPP: ASML IS the obligatory passage point for all sub-7nm semiconductor
+    # manufacturing. There is no substitute path. TSMC, Samsung, Intel must pass through
+    # ASML to access advanced node capability.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Miller, Chris"
+        work: "Chip War"
+        year: 2022
+        confidence: 0.92
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis advanced-node manufacturing"
+        year: 2025
+        confidence: 0.88
+    wave_source: wave1-latour
+
+  - name: gravitational_weight
+    value: 0.93
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 gravitational ranking 2026"
+        year: 2026
+        confidence: 0.90
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - name: black_box_depth
+    value: 9
+    # Extremely deep black-boxing: EUV source physics (CO2 laser + tin plasma) is opaque
+    # to customers; Zeiss optics design is proprietary; ASML's firmware + process recipes
+    # are trade secrets. Customers (TSMC, Samsung) receive the system but cannot reproduce
+    # its internals. Deepest black-box in the semiconductor stack.
+    normalization_range: [0, 20]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Miller, Chris"
+        work: "Chip War"
+        year: 2022
+        confidence: 0.88
+    wave_source: wave1-latour
+
+  - name: pace_layer_mismatch_stress
+    value: true
+    # True from 2022: US export-control pace (governance) is running ahead of and against
+    # the infrastructure pace of EUV system delivery. Governance interventions (Oct 2022,
+    # Sept 2023, Jan 2024) disrupted multi-year customer delivery schedules.
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "ASML Holding N.V."
+        work: "Annual Report 20-F 2024 (export control risk disclosure)"
+        year: 2024
+        confidence: 0.92
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+# ---- phase snapshots (2 snapshots per constraint 13) ----
+phase_snapshots:
+  - id: snapshot:asml-euv-2010-2019-dm-day-rd-era
+    era: DM
+    phase: day
+    year_range: [2010, 2019]
+    year_uncertainty: 2
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.05
+        # Pre-commercial EUV: R&D era. NIKON and Canon still competed on DUV immersion;
+        # EUV not yet commercial, so absolute monopoly not yet locked in. Near-zero.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Miller, Chris"
+            work: "Chip War"
+            year: 2022
+            confidence: 0.88
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+      - name: push_fragmentation_count
+        value: 1
+        # Single EUV generation in development (NXE:3100/3300 pre-commercial).
+        normalization_range: [0, 20]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "ASML Holding N.V."
+            work: "Annual Reports 2010–2018"
+            year: 2018
+            confidence: 0.85
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+      - name: plasticity_demand
+        value: 0.85
+        # High plasticity demand in R&D era: source power improvement from ~10W to >250W
+        # was the primary technology challenge (2010-2018). Intense iterative development.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Hutcheson, G. Dan"
+            work: "VLSI Research EUV source power reports"
+            year: 2018
+            confidence: 0.82
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+      - name: zombie_persistence_index
+        value: 0.02
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 zombie diagnostic R&D era"
+            year: 2026
+            confidence: 0.75
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+      - name: gravitational_weight
+        value: 0.65
+        # Pre-commercial: high gravitational weight due to monopoly positioning but
+        # not yet at full commercial scale. EUV's centrality visible to chipmakers
+        # but not yet operationally demonstrated.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking pre-2019"
+            year: 2026
+            confidence: 0.72
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+    class_agency_delta:
+      PhD-Physicists-EUV-R&D: 0.70
+      # R&D era: PhD physicist class has peak agency — the technology roadmap is
+      # driven by source-power breakthroughs and optics development, not marketing.
+      Chipmaker-Process-Engineers: 0.35
+      # Process engineers at TSMC/Samsung collaborating on process integration.
+      Export-Control-Regulators: 0.05
+      # Regulators not yet engaged with EUV specifically in this period.
+    throughputs:
+      - name: "ASML revenue ~€6-9B/yr 2010-2018 (DUV dominant; EUV pre-revenue)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 7500.0
+        unit: million_EUR/yr
+        year: 2015
+        is_flow: false
+        canon_flag: "[EXTRAP]"
+        confidence: 0.70
+        sources:
+          - author: "ASML Holding N.V."
+            work: "Annual Reports 2010–2018"
+            year: 2018
+            confidence: 0.80
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Miller, Chris"
+        work: "Chip War"
+        year: 2022
+        confidence: 0.88
+      - author: "ASML Holding N.V."
+        work: "Annual Reports 2010–2018"
+        year: 2018
+        confidence: 0.85
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+  - id: snapshot:asml-euv-2019-2026-dm-day-commercial
+    era: DM
+    phase: day
+    year_range: [2019, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.00
+        # Absolute monopoly confirmed: commercial EUV deployment; no alternative supplier.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.98
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-15"
+            year: 2026
+            confidence: 0.98
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+      - name: push_fragmentation_count
+        value: 3
+        # Three EUV generations: NXE:3400 series, NXE:3600 series, High-NA EXE:5200 (2024).
+        normalization_range: [0, 20]
+        canon_flag: "[CANON]"
+        confidence: 0.92
+        sources:
+          - author: "ASML Holding N.V."
+            work: "Annual Report 20-F 2024"
+            year: 2024
+            confidence: 0.95
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+      - name: opp_strength
+        value: 0.98
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.95
+        sources:
+          - author: "Miller, Chris"
+            work: "Chip War"
+            year: 2022
+            confidence: 0.92
+        wave_source: wave1-latour
+      - name: gravitational_weight
+        value: 0.93
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2026"
+            year: 2026
+            confidence: 0.90
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+      - name: pace_layer_mismatch_stress
+        value: true
+        canon_flag: "[CANON]"
+        confidence: 0.92
+        sources:
+          - author: "ASML Holding N.V."
+            work: "Annual Report 20-F 2024 (export control risk)"
+            year: 2024
+            confidence: 0.95
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+      - name: zombie_persistence_index
+        value: 0.05
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 zombie diagnostic 2026"
+            year: 2026
+            confidence: 0.88
+        wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+    class_agency_delta:
+      Export-Control-Regulators: 0.82
+      # Export controls Oct 2022 + Dutch sanctions 2023/2024 dramatically elevated
+      # the agency of US BIS and Dutch EL&I regulators over ASML's customer delivery.
+      PhD-Physicists-EUV-R&D: 0.55
+      # Still high agency in High-NA EUV development; but commercial operations dominate.
+      TSMC-Process-Engineers: 0.65
+      # TSMC process engineers are peak-agency co-developers of EUV process integration.
+      SMIC-Engineers: -0.60
+      # SMIC engineers denied access to EUV; forced into DUV multi-patterning workarounds.
+      Chipmaker-CFOs: -0.30
+      # Chipmaker CFOs face $350M/unit capex + service contracts; agency constrained by
+      # ASML's pricing power.
+    throughputs:
+      - name: "ASML revenue €27.6B 2024; ~38% gross margin"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 27600.0
+        unit: million_EUR/yr
+        year: 2024
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.98
+        sources:
+          - author: "ASML Holding N.V."
+            work: "Annual Report 20-F 2024"
+            year: 2024
+            confidence: 0.99
+      - name: "EUV machines shipped ~12/yr at ~€320M each (2024)"
+        flow_type: matter
+        commodity: aluminum
+        quantity: 12.0
+        unit: systems/yr
+        year: 2024
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.92
+        sources:
+          - author: "ASML Holding N.V."
+            work: "Annual Report 20-F 2024 (shipment data)"
+            year: 2024
+            confidence: 0.95
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.08
+      disciplined: 0.25
+      transformation: 0.12
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    signposts:
+      - "china_achieves_indigenous_euv_equivalent_before_2035"
+      - "taiwan_strait_conflict_disrupts_tsmc_euv_operations"
+      - "high_na_euv_ramp_exceeds_5_systems_per_year"
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "ASML Holding N.V."
+        work: "Annual Report 20-F 2024"
+        year: 2024
+        confidence: 0.95
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 Brander 2026 horizon"
+        year: 2026
+        confidence: 0.82
+    wave_source: wave9-atlas-dm15-cluster-i-semiconductor
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-asml-philips-asm-jv-1984
+    legal_form: "Joint venture between ASM International and Philips (Veldhoven, NL, 1984)"
+    year_start: 1984
+    year_end: 1995
+    notes: "Founded August 24, 1984. Philips Advanced Semiconductor Materials lithography business + ASM International. ASML spun out as independent company by mid-1990s."
+  - form_id: org-form-asml-independent-1995
+    legal_form: "ASML Holding N.V. (Euronext Amsterdam: ASML; NASDAQ: ASML)"
+    year_start: 1995
+    year_end: null
+    nesting: "Cymer acquired 2013 ($2.5B); Carl Zeiss SMT — exclusive strategic partnership (minority stake)"
+    notes: "Publicly listed NV holding company. Cymer (EUV light source) 100%-owned subsidiary since 2013. Carl Zeiss SMT strategic partnership for projection optics."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-asml-gen1-duv-immersion-legacy
+    year_range: [1984, 2019]
+    tools:
+      - deep_uv_krf_248nm_lithography
+      - deep_uv_arf_193nm_lithography
+      - duv_immersion_193i_lithography
+      - multi_patterning_double_quadruple
+    era: DM
+    notes: "DUV era: KrF → ArF dry → ArF immersion (193i). Multi-patterning extensions allow down to ~10nm equiv. Still ~200 systems/yr for legacy nodes."
+  - generation_id: tools-asml-gen2-euv-commercial-2019
+    year_range: [2019, 2024]
+    tools:
+      - euv_13p5nm_laser_produced_plasma
+      - cymer_co2_laser_tin_droplet_source
+      - carl_zeiss_smt_reflective_optics
+      - nxe3400_scanner
+      - nxe3600_scanner
+    era: DM
+    notes: "EUV commercial: NXE:3400 + NXE:3600 series. Source power ramped from ~80W to 250W+. Shipped to TSMC/Samsung for 7nm/5nm/3nm HVM."
+  - generation_id: tools-asml-gen3-high-na-euv-2024
+    year_range: [2024, 2026]
+    tools:
+      - high_na_euv_0p55_numerical_aperture
+      - exe5200_scanner
+      - anamorphic_optics
+    era: DM
+    notes: "High-NA EUV (EXE:5200): NA=0.55 vs standard 0.33. First shipment to Intel 2024 (~$380M/unit). Enables <2nm-equivalent patterning. Early ramp; ~2-4 systems shipped 2024."
+
+# ---- per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.92
+# Extreme territorialization: the EUV system's physical complexity (17-container shipment;
+# 165 tonnes; Zeiss optics partnership; Cymer light source integration) creates absolute
+# territorial lock-in. Customers cannot source sub-systems independently.
+delanda_coding: 0.88
+# Very strong coding: EUV process recipes, laser parameters, optics alignment protocols,
+# and export-control compliance procedures constitute a highly formalized coding apparatus.
+black_box_depth: 9
+# Deepest black-box in the semiconductor capital-equipment stack. Customers cannot inspect
+# EUV source physics, Zeiss optics specifications, or firmware control logic.
+purification_index: 0.70
+# ASML presents EUV as a clean technical solution (sub-7nm = Moore's Law continuation)
+# while the export-control semiotics of denying China encode geopolitical purification
+# (West vs. China semiconductor sovereignty).
+double_click_error: false
+# ASML is unusually transparent about the physical complexity of EUV (public technical
+# papers, customer co-development agreements). Less double-click-error than software platforms.
+opp_strength: 0.98
+dynamics_model: scm
+# Structural causal model is appropriate: ASML's supply relationships (TSMC, Samsung, Intel)
+# are highly structured causal chains, not emergent dynamics.
+
+# ---- notable instances (per constraint 14: 4-6 InstanceRef) ----
+notable_instances:
+  - instance_id: null
+    name: "ASML Veldhoven HQ Manufacturing Campus"
+    t_active_start: 1984
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Primary manufacturing campus in Veldhoven, North Brabant, Netherlands. R&D, EUV assembly, and Cymer light-source integration all co-located."
+  - instance_id: null
+    name: "Cymer (EUV Light Source Division)"
+    t_active_start: 1986
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Acquired by ASML 2013 for $2.5B. Designs and manufactures the CO2 laser + tin-droplet plasma EUV light source (13.5nm radiation). Key bottleneck: source power and uptime."
+  - instance_id: null
+    name: "Carl Zeiss SMT (Projection Optics Partner)"
+    t_active_start: 1973
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Carl Zeiss SMT GmbH (Oberkochen, Germany) — exclusive strategic partner for EUV projection optics. Multilayer-mirror reflective optics for 13.5nm wavelength. ASML holds minority stake. Not a subsidiary — independent firm under exclusive supply agreement."
+  - instance_id: null
+    name: "EUV NXE:3400 Series"
+    t_active_start: 2019
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "First commercial HVM EUV scanner. Numerical aperture 0.33; source power >250W. The system that enabled TSMC 7nm/5nm HVM. ~€250-300M per unit at initial commercial pricing."
+  - instance_id: null
+    name: "EUV NXE:3600 Series"
+    t_active_start: 2021
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Next-generation EUV scanner after 3400. Higher throughput, improved source power. Used for TSMC 3nm and Samsung 3GAP nodes. Primary revenue generator 2022-2024."
+  - instance_id: null
+    name: "High-NA EUV EXE:5200 (2024)"
+    t_active_start: 2024
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "High-NA EUV system: NA=0.55 (vs standard 0.33); anamorphic optics; ~$380M USD per unit. First shipment to Intel Hillsboro 2024. Enables <2nm-equivalent patterning. Early ramp as of 2026."
+
+# ---- schema version ----
+schema_version: v0.1

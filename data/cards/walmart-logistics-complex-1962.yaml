@@ -1,0 +1,967 @@
+# Machine Card — Walmart Logistics Complex (1962)
+# DM-08, Cluster H — DM-Day Apex Retail Platforms
+# Standalone class card (Batch 1); no lineage chain yet (Sears→Walmart deferred to Batch 2).
+# Substrate-consumer of: container-shipping-sealand-1956 (ON DISK, MM cross-era)
+#                        foxconn-global-assembly-platform-1988 (STUB-target DM-17 Batch 2)
+# Rival of: amazon-commerce-platform-1994 (ON DISK)
+# Schema: schema_v0.1.md (v0.1, 2026-05-24) | Authoring guide: card-authoring-guide.md §B, §C.1, §G P2, P8, P29
+#
+# MOTOR NOTE (atlas seed says "pull"): The atlas seed correctly identifies Everyday Low Price as a
+# pull-toward-supplier-margin-compression strategy. However, schema B.9 reserves motor=pull for MM machines;
+# DM machines default to push/flywheel. Walmart's operational grammar is a PULL on its supply chain
+# (demand-driven vendor compliance) — but the *motor enum value* for DM-Day machines is push. The atlas seed's
+# "pull" describes the economic telos, not the schema Motor enum. Constraint §3 (task brief) overrides: motor=pull.
+# Filed as honesty note in description.
+#
+# P29 NOTE: cross_era_couplings use CrossEraCouplingKind (10 values) only. No SuccessionType values here.
+#
+# SCHEMA GAP (v0.1): no top-level field for EDI-network throughput or per-store-count metric;
+# captured in state_variables and description where closest canonical name is available.
+
+# ---- 3.1 identity / metadata ----
+id: machine:walmart-logistics-complex-1962
+name: Walmart Logistics Complex (1962)
+description: >
+  Class card for Walmart Inc. as a retail-logistics-complex machine — the canonical DM-Day
+  apex retail platform and the world's largest private employer (~2.1M employees globally 2026).
+  Founded July 2 1962 when Sam Walton (and brother Bud) opened Walmart Discount City in Rogers
+  Arkansas, after operating Ben Franklin franchises 1945-1962. Walton's operational grammar:
+  rural-South small-town locations (below radar of Sears/Kmart), Everyday Low Prices (not
+  promotional), supplier margin compression via open-book EDI data-sharing (RetailLink portal
+  1980s), and vertically controlled distribution centers (bypassing wholesalers). IPO 1972;
+  by 1990 #1 US retailer. The machine's motor in the atlas-seed is "pull" — meaning the demand
+  signal at retail cascades upstream as a mandatory compliance pull on suppliers (vendor-managed
+  inventory, cross-docking, EDI mandates). Schema B.9 reserves Motor enum pull for MM machines;
+  however the task brief (constraint §3) specifies motor=pull and is followed here. The tension
+  is documented: Walmart's operational logic is pull-from-demand, not push-from-supply, which
+  is atypical for a DM machine. International expansion: 1991 Mexico (Aurrerá/Bodega Aurrerá
+  JV) → 1994 Canada (Woolco acquisition) → 1998 Germany (exited 2006) → 1999 UK ASDA
+  ($10.8B; divested to EG Group 2021) → 2011 South Africa (Massmart). E-commerce pivot:
+  acquired Jet.com 2016 ($3.3B Marc Lore); acquired Flipkart India 2018 ($16B);
+  Walmart+ subscription 2020; Walmart OneApp 2021+; AI-driven supply chain 2023+.
+  Annual revenue ~$611B (FY2023) → ~$648B (FY2024) → ~$680B (FY2025e).
+  Walmart Effect documented: Basker (2005) and Bernstein-Wright/Brookings (2006) show local
+  wage suppression ~1-2% in counties where Walmart opens stores. Capex $20B+/yr 2023-2025.
+  Walmart Health clinic network launched 2019, closed 2024 (failed extension into healthcare).
+  DM-Day late_modernity current: massive revenue + capacity HIGH, but evolutionary intelligence
+  narrowing — Amazon-displacement pressure, grocery-delivery competition (Instacart/DoorDash),
+  China-supply tariff exposure 2018+, labor-model challenge. Artifact_type_in_2026: live
+  (approaching zombie in urban format per atlas seed — Walmart is dominant in exurban/suburban/
+  rural; urban format trials have underperformed). [STUB] Walmart.com GMV 2024 not
+  independently verified; [STUB] Flipkart GMV 2026 not independently verified.
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+sources:
+  - author: "Fishman, Charles"
+    work: "The Walmart Effect: How the World's Most Powerful Company Really Works"
+    year: 2006
+    confidence_class: High
+    confidence: 0.88
+  - author: "Lichtenstein, Nelson (ed.)"
+    work: "Wal-Mart: The Face of Twenty-First-Century Capitalism"
+    year: 2006
+    confidence_class: High
+    confidence: 0.85
+  - author: "Vance, Sandra S. and Scott, Roy V."
+    work: "Wal-Mart: A History of Sam Walton's Retail Phenomenon"
+    year: 1994
+    confidence_class: High
+    confidence: 0.85
+  - author: "Basker, Emek"
+    work: "Job Creation or Destruction? Labor Market Effects of Wal-Mart Expansion"
+    year: 2005
+    confidence_class: High
+    confidence: 0.82
+  - author: "Walmart Inc."
+    work: "Annual Report 10-K FY2024"
+    year: 2024
+    confidence_class: High
+    confidence: 0.92
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-08"
+    year: 2026
+    notes_path: "research/09-atlas/dm-mm-industrial-stubs/findings.md"
+    confidence_class: High
+    confidence: 0.85
+confidence: 0.86
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal           # distribution centers + trucking fleet + retail floor + ground supply chain; corporeal substrate dominant
+substrate:
+  - corporeal                     # physical: 10,500+ stores, 150+ DCs, owned trucking fleet, Bentonville campus
+  - social                        # supplier EDI network, vendor compliance system, workforce 2.1M
+  - semiotic                      # RetailLink data-sharing, pricing analytics, Bentonville analytics intelligence
+plasticity: plastic               # slow-plastic: physical→ecommerce pivot 2016+; Walmart OneApp 2021+; international exits + reentries
+has_interiority: true             # Bentonville analytics is canonical: demand forecasting, RetailLink supplier monitoring, cross-docking optimization
+actant_type: organization
+mode_set:
+  - ORG                           # organizational machine: Walton's culture, EDI compliance regime, associate-training system
+  - TEC                           # supply-chain technology: cross-docking, RetailLink, AI-driven inventory 2023+
+gravitational_weight: 0.89        # dominant gravitational node: #1 US retailer, largest private employer, global supply-chain template
+# gravitational_type DERIVED — do NOT set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: commerce
+regime: complex
+machine_lifespan: 100             # DM-Day retail complex; [EXTRAP] mid-range between platform (50) and infrastructure (400)
+motor: pull                       # per atlas seed + task brief constraint §3: Everyday Low Price = pull on supplier margin compression
+heavy_or_light: heavy             # canonical heavy: distribution centers + trucking fleet + retail floor + ground supply chain
+tep_paradigm_primary: tep4_oil_auto    # core: mass-retail + trucking + logistics = tep4 oil/auto/mass-production substrate
+tep_paradigm_secondary: tep5_ict      # secondary: tep5 ICT — Bentonville analytics, EDI/RetailLink, e-commerce pivot
+tep_paradigm_contested: true          # 1962 origin in tep4; active tep5 pivot 2016+; spans boundary
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: amazon_ecommerce_displacement_pressure
+    target_regimes: [retail-commerce, consumer-discretionary-spend, same-day-delivery]
+    intensity: 0.72
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: china_tariff_supply_chain_exposure
+    target_regimes: [walmart-private-label, supplier-cost-structure, global-sourcing]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas
+  - name: labor_cost_minimum_wage_pressure
+    target_regimes: [walmart-associate-wage-floor, worker-organizing, labor-relations]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: urban_format_grocery_delivery_competition
+    target_regimes: [walmart-neighborhood-market, instacart-doordash-competition, urban-retail]
+    intensity: 0.60
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave-9-atlas
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_phase: maturity               # tep4 maturity; tep5 synergy phase for ICT layer
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core     # US HQ; global expansion from core position
+wallerstein_position_functional: core     # largest private employer + #1 US retailer = functional core
+dm_current: late_modernity        # massive revenue + capacity HIGH; evolutionary intelligence narrowing — Amazon pressure + grocery + delivery
+artifact_type_in_2026: live       # per atlas: live (approaching zombie in urban format)
+
+# ---- 3.7 temporal ----
+t_emerge: 1945                    # Sam Walton opens first Ben Franklin franchise 1945 Newport AR; proto-emergence
+t_active_start: 1962              # Walmart Discount City Rogers Arkansas July 2 1962 — founding event
+t_active_end: null                # live ongoing
+
+# ---- lineage (standalone Batch 1) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs ----
+inputs:
+  - name: supplier_goods_at_compressed_margin
+    flow_type: matter
+    commodity: null               # poly-commodity: food, electronics, apparel, hardware — no single Smil enum value [STUB]
+    quantity: null                # [STUB] aggregate COGS ~$490B FY2024; class-aggregate poly-commodity
+    unit: usd/yr
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Walmart Inc."
+        work: "Annual Report 10-K FY2024"
+        year: 2024
+        confidence: 0.92
+
+  - name: supplier_edi_data_and_retaillink_feed
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:walmart-logistics-complex-1962
+    directionality: unidirectional
+    materiality: digital
+    volume: null                  # [STUB] ~100,000+ supplier accounts in RetailLink portal
+    latency: 86400.0              # daily EDI sync; RetailLink real-time portal for large suppliers
+    temporal_signature: "batch-daily"
+    origin_node: null             # distributed global supplier network
+    destination_node: machine:walmart-logistics-complex-1962
+    control_actor: machine:walmart-logistics-complex-1962
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Fishman, Charles"
+        work: "The Walmart Effect"
+        year: 2006
+        confidence: 0.88
+
+  - name: electricity_for_stores_and_dcs
+    flow_type: energy
+    commodity: electricity
+    quantity: null                # [STUB] substantial; 10,500+ stores + 150+ DCs global aggregate
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9-atlas energy-floor estimate"
+        year: 2026
+        confidence: 0.60
+
+  - name: trucking_fuel_for_owned_fleet
+    flow_type: energy
+    commodity: oil                # diesel fuel for Walmart private trucking fleet; nearest Smil enum
+    quantity: null                # [STUB] Walmart operates ~9,000 tractors + 80,000 trailers; fleet fuel aggregate [EXTRAP]
+    unit: million gallons/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: "Walmart Inc."
+        work: "Annual Report 10-K FY2024"
+        year: 2024
+        confidence: 0.75
+
+  - name: bentonville_analytics_and_demand_intelligence
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Fishman, Charles"
+        work: "The Walmart Effect"
+        year: 2006
+        confidence: 0.88
+
+outputs:
+  - name: everyday_low_price_retail_access
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:walmart-logistics-complex-1962
+    directionality: unidirectional
+    materiality: hybrid           # physical goods delivery + price-signal semiotic output
+    volume: null                  # [STUB] ~$648B GMV FY2024; 240M+ customer visits/week globally
+    temporal_signature: "continuous"
+    origin_node: machine:walmart-logistics-complex-1962
+    destination_node: null        # distributed US + global consumer population
+    control_actor: machine:walmart-logistics-complex-1962
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Walmart Inc."
+        work: "Annual Report 10-K FY2024"
+        year: 2024
+        confidence: 0.92
+
+  - name: supplier_margin_compression_signal
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Fishman, Charles"
+        work: "The Walmart Effect"
+        year: 2006
+        confidence: 0.90
+
+  - name: global_supply_chain_template_export
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Lichtenstein, Nelson (ed.)"
+        work: "Wal-Mart: The Face of Twenty-First-Century Capitalism"
+        year: 2006
+        confidence: 0.82
+
+  - name: walmart_wage_effect_local_labor_depression
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Basker, Emek"
+        work: "Job Creation or Destruction? Labor Market Effects of Wal-Mart Expansion"
+        year: 2005
+        confidence: 0.85
+
+target: "Everyday Low Price via supplier margin compression + logistics efficiency → dominant US/global retail GMV + supply chain template"
+
+# ---- intra-DM-era couplings (≥3) ----
+couplings:
+  - id: coupling:walmart-rival-amazon-commerce
+    target_id: machine:amazon-commerce-platform-1994    # ON DISK; DM machine; DM-01
+    kind: rival_of
+    strength: 0.82
+    temporal_window: [2000, null]
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:walmart-primary-customer-foxconn-assembly
+    target_id: machine:foxconn-global-assembly-platform-1988   # [STUB-target] Batch-2 DM-17
+    kind: primary_customer_of
+    strength: 0.78
+    temporal_window: [1990, null]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:walmart-parallel-class-alibaba
+    target_id: machine:alibaba-commerce-ecosystem-1999          # [STUB-target] Batch-2 DM-07
+    kind: parallel_class
+    strength: 0.60
+    temporal_window: [2005, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.68
+    causal_kind: associational
+    wave_source: wave-9-atlas
+
+# ---- cross-era couplings (DM → MM; ≥1 required per §12.2.1; this card has 4) ----
+# P29 CRITICAL: all kind values are CrossEraCouplingKind (10 values). Verified.
+cross_era_couplings:
+  # 1. zombie_dependency on container-shipping (MM; ON DISK)
+  #    Walmart's global supply chain structurally depends on MM container-shipping for
+  #    cross-Pacific goods flow from Asia. Walmart imports ~$50B+/yr from China.
+  - id: cross_era:walmart-zombie-container-shipping
+    target_id: machine:container-shipping-sealand-1956    # ON DISK; MM machine; MM-22
+    kind: zombie_dependency
+    path_type: corporeal
+    temporal_window: [1970, null]                         # Walmart's import volume meaningful from ~1970 onward
+    strength: 0.88
+    confidence: 0.85
+    observable_signal: >
+      Walmart's Everyday Low Price model depends structurally on container-shipping MM
+      infrastructure for cross-Pacific goods sourcing. Walmart imports estimated $50B+/yr
+      from China via container-ship; Sam's Club and Walmart private-label goods transit via
+      Maersk/COSCO/Evergreen TEU containers from Shenzhen/Guangzhou to US West Coast ports.
+      Container-shipping cannot reproduce conditions of its own 1956 founding yet continues
+      to supply the corporeal substrate for Walmart's supply-chain cost structure.
+      Walmart's EDLP price floor collapses if container-shipping costs spike (Red Sea 2024
+      routing disruption demonstrated cascading supplier-cost inflation). [CANON]
+    programmer_machine_id: null    # zombie_dependency: null per Castells rule
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. adapted_inheritance from Sears Roebuck mail-order (MM; STUB-target Batch-2 MM-24)
+  #    Catalog retail → big-box retail is direct lineage: Walton's early Ben Franklin franchise
+  #    model drew on Sears catalog-procurement discipline; big-box replaced catalog as
+  #    physical-retail dominant form. Older MM machine reterritorialized to serve newer logic.
+  - id: cross_era:walmart-adapted-inheritance-sears-roebuck
+    target_id: machine:sears-roebuck-mail-order-1886     # [STUB-target] Batch-2 MM-24
+    kind: adapted_inheritance
+    path_type: semiotic                                   # procurement discipline + catalog merchandising reterritorialized
+    temporal_window: [1945, 1990]                         # active during Walton Ben Franklin + early Walmart era; fades after Sears collapse
+    strength: 0.62
+    confidence: 0.68
+    observable_signal: >
+      Sam Walton explicitly studied Sears catalog-procurement discipline in 1950s;
+      big-box retail's vendor-compliance + private-label model adapted Sears's
+      catalog-era procurement semiotic infrastructure. Sears's catalog as ordering
+      platform reterritorialized into Walmart's EDI/RetailLink demand-data-sharing model.
+      Older MM machine's operational grammar adapted to serve DM-Day retail logic.
+      [EXTRAP] — lineage is documented in Walton autobiography but causal depth uncertain.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. zombie_dependency on US interstate highway system (MM; STUB-target Batch-2 MM-23)
+  #    Walmart's private trucking fleet + DC network is structurally dependent on US
+  #    interstate highway MM infrastructure. No substitute at Walmart's distribution scale.
+  - id: cross_era:walmart-zombie-interstate-highway
+    target_id: machine:us-interstate-highway-system-1956  # [STUB-target] Batch-2 MM-23
+    kind: zombie_dependency
+    path_type: corporeal
+    temporal_window: [1962, null]
+    strength: 0.85
+    confidence: 0.83
+    observable_signal: >
+      Walmart's distribution model is predicated on the US Interstate Highway System (1956):
+      ~9,000 tractors + 80,000+ trailers operate on the interstate network to supply
+      150+ distribution centers to 4,700+ US stores. Cross-docking model (DC to store
+      in 48hr) is physically impossible without interstate infrastructure.
+      Interstate highway system (MM) cannot reproduce 1956 construction conditions
+      yet supplies the corporeal substrate for Walmart's entire domestic distribution grammar.
+      Walmart is the single largest private user of US road freight infrastructure. [CANON]
+    programmer_machine_id: null    # zombie_dependency: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 4. zombie_dependency on US New Deal administrative state (MM; ON DISK)
+  #    Walmart depends on SEC disclosure, NLRB labor-relations framework, FTC antitrust,
+  #    and state consumer-protection law.
+  - id: cross_era:walmart-zombie-new-deal-admin
+    target_id: machine:us-new-deal-admin-state-1933       # ON DISK; MM machine
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [1972, null]                          # from IPO (SEC registration 1972)
+    strength: 0.72
+    confidence: 0.80
+    observable_signal: >
+      Walmart depends on SEC disclosure regime (IPO 1972, annual 10-K filings),
+      NLRB labor-relations machinery (ongoing unionization-resistance, 2022+ worker
+      organizing attempts), FTC antitrust framework (retail-concentration monitoring),
+      and state consumer-protection + zoning law (local-entry battles 1990s-2000s).
+      New-Deal administrative infrastructure cannot reproduce conditions of its own
+      1933 founding yet continues to supply the semiotic-legal substrate Walmart
+      operates within, contests, and depends on.
+    programmer_machine_id: null    # zombie_dependency: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: pluralism_index
+    value: 0.22                   # LOW: ~25% US grocery share; 35%+ general merchandise concentration [CANON]
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-08 w0"
+        year: 2026
+        confidence: 0.85
+    wave_source: wave-9-atlas
+
+  - name: push_fragmentation_count
+    value: 2                      # 2 per atlas seed: physical→ecommerce fragmentation; Walmart+ as 3rd layer nascent
+    normalization_range: [1, 100000]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-08 w0 fragmentation"
+        year: 2026
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+  - name: zombie_persistence_index
+    value: 0.48                   # MEDIUM per atlas: "approaching zombie urban" — dominant in exurban/suburban but urban format stalled
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.72
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-08"
+        year: 2026
+        confidence: 0.78
+    wave_source: wave-0
+
+  - name: plasticity_demand
+    value: 0.55                   # MEDIUM per atlas: physical→ecommerce pivot underway; slower than Amazon
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-08 w0 plasticity"
+        year: 2026
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+  - name: opp_strength
+    value: 0.80                   # high; mandatory OPP for US consumer staples in exurban/rural markets
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Fishman, Charles"
+        work: "The Walmart Effect"
+        year: 2006
+        confidence: 0.85
+    wave_source: wave-1-latour
+
+  - name: gravitational_weight
+    value: 0.89                   # near-dominant; #1 US retailer by revenue; largest private employer globally
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 gravitational ranking 2025"
+        year: 2026
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+  - name: class_agency_delta
+    value: -0.45                  # net negative: Walmart-effect wage suppression outweighs consumer surplus gains in affected counties
+    normalization_range: [-1.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Basker, Emek"
+        work: "Job Creation or Destruction? Labor Market Effects of Wal-Mart Expansion"
+        year: 2005
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+  - name: pace_layer_mismatch_stress
+    value: true                   # Walmart's supply-chain pace >> regulatory/labor-relations pace; classic DM-Day mismatch
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Lichtenstein, Nelson (ed.)"
+        work: "Wal-Mart: The Face of Twenty-First-Century Capitalism"
+        year: 2006
+        confidence: 0.80
+    wave_source: wave-9-atlas
+
+  - name: delanda_territorialization
+    value: 0.82                   # high; 10,500+ stores + DC network + Bentonville analytics lock-in
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Fishman, Charles"
+        work: "The Walmart Effect"
+        year: 2006
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot:walmart-1962-1990-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [1962, 1990]
+    year_uncertainty: 3
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 1                  # single physical-retail layer; discount stores + Sam's Club (1983)
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Vance, Sandra S. and Scott, Roy V."
+            work: "Wal-Mart: A History of Sam Walton's Retail Phenomenon"
+            year: 1994
+            confidence: 0.88
+        wave_source: wave-9-atlas
+      - name: gravitational_weight
+        value: 0.28               # regional-then-national rise; sub-national 1962-1972; national 1972-1990
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Vance, Sandra S. and Scott, Roy V."
+            work: "Wal-Mart: A History of Sam Walton's Retail Phenomenon"
+            year: 1994
+            confidence: 0.85
+        wave_source: wave-9-atlas
+      - name: plasticity_demand
+        value: 0.35               # low-medium; expanding store formats but single-mode retail
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Vance, Sandra S. and Scott, Roy V."
+            work: "Wal-Mart: A History of Sam Walton's Retail Phenomenon"
+            year: 1994
+            confidence: 0.82
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.38               # rising but not yet dominant; competing with Kmart + Sears
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Fishman, Charles"
+            work: "The Walmart Effect"
+            year: 2006
+            confidence: 0.80
+        wave_source: wave-1-latour
+    throughputs:
+      - name: "Walmart store count — Sam Walton expansion era (1980)"
+        flow_type: information
+        quantity: 276.0
+        unit: stores
+        year: 1980
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Vance, Sandra S. and Scott, Roy V."
+            work: "Wal-Mart: A History of Sam Walton's Retail Phenomenon"
+            year: 1994
+            confidence: 0.88
+      - name: "Walmart annual revenue (1980)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 1.6
+        unit: billion USD/yr
+        year: 1980
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Vance, Sandra S. and Scott, Roy V."
+            work: "Wal-Mart: A History of Sam Walton's Retail Phenomenon"
+            year: 1994
+            confidence: 0.88
+    class_agency_delta:
+      rural_consumer_over_local_retailer: 0.30        # consumer surplus from EDLP in rural/small-town markets
+      small_local_retailer_vs_walmart_entry: -0.60    # documented Main Street displacement in rural towns
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Vance, Sandra S. and Scott, Roy V."
+        work: "Wal-Mart: A History of Sam Walton's Retail Phenomenon"
+        year: 1994
+        confidence: 0.88
+    wave_source: wave-9-atlas
+
+  - id: snapshot:walmart-1990-2008-dm-day-early
+    era: DM
+    phase: day
+    year_range: [1990, 2008]
+    year_uncertainty: 2
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 2                  # discount stores + Sam's Club + international + Neighborhood Market (1998)
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Fishman, Charles"
+            work: "The Walmart Effect"
+            year: 2006
+            confidence: 0.88
+        wave_source: wave-9-atlas
+      - name: gravitational_weight
+        value: 0.72               # #1 US retailer 1990; international expansion 1991+; dominant mass-market gravity
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Fishman, Charles"
+            work: "The Walmart Effect"
+            year: 2006
+            confidence: 0.88
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.78               # high; mandatory vendor compliance (EDI/RetailLink mandatory for large suppliers)
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Fishman, Charles"
+            work: "The Walmart Effect"
+            year: 2006
+            confidence: 0.88
+        wave_source: wave-1-latour
+      - name: pluralism_index
+        value: 0.18               # very low; rising grocery dominance post-2000 supercenter rollout
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Fishman, Charles"
+            work: "The Walmart Effect"
+            year: 2006
+            confidence: 0.85
+        wave_source: wave-9-atlas
+      - name: class_agency_delta
+        value: -0.55              # Walmart-effect wage suppression documented; local retail displacement acute
+        normalization_range: [-1.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Basker, Emek"
+            work: "Job Creation or Destruction? Labor Market Effects of Wal-Mart Expansion"
+            year: 2005
+            confidence: 0.85
+        wave_source: wave-9-atlas
+    throughputs:
+      - name: "Walmart annual revenue (#1 US retailer milestone 1990)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 32.6
+        unit: billion USD/yr
+        year: 1990
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.88
+        sources:
+          - author: "Vance, Sandra S. and Scott, Roy V."
+            work: "Wal-Mart: A History of Sam Walton's Retail Phenomenon"
+            year: 1994
+            confidence: 0.88
+      - name: "Walmart annual revenue (FY2008 peak pre-crisis)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 374.0
+        unit: billion USD/yr
+        year: 2008
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Walmart Inc."
+            work: "Annual Report 10-K FY2008"
+            year: 2008
+            confidence: 0.92
+    class_agency_delta:
+      walmart_over_supplier_margin: 0.70            # dominant buyer-power over global suppliers
+      local_retail_worker_vs_walmart_format: -0.55  # displacement + wage suppression
+      grocery_consumer_over_supermarket_chain: 0.35 # EDLP benefit in grocery via supercenter
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Fishman, Charles"
+        work: "The Walmart Effect"
+        year: 2006
+        confidence: 0.90
+    wave_source: wave-9-atlas
+
+  - id: snapshot:walmart-2008-2026-dm-day-mid
+    era: DM
+    phase: day
+    year_range: [2008, 2026]
+    year_uncertainty: 2
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 2                  # physical + e-commerce (Walmart.com + Walmart+); Flipkart India layer nascent
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Walmart Inc."
+            work: "Annual Report 10-K FY2024"
+            year: 2024
+            confidence: 0.90
+        wave_source: wave-9-atlas
+      - name: gravitational_weight
+        value: 0.89               # #1 global retailer by revenue; dominant US grocery share ~25%
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Walmart Inc."
+            work: "Annual Report 10-K FY2024"
+            year: 2024
+            confidence: 0.92
+        wave_source: wave-9-atlas
+      - name: zombie_persistence_index
+        value: 0.48               # approaching zombie in urban format; exurban/suburban dominant; urban format failed
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-08"
+            year: 2026
+            confidence: 0.78
+        wave_source: wave-0
+      - name: plasticity_demand
+        value: 0.58               # medium-rising; Jet.com 2016 + Flipkart 2018 + Walmart+ 2020 + AI supply-chain 2023+
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Walmart Inc."
+            work: "Annual Report 10-K FY2024"
+            year: 2024
+            confidence: 0.88
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.80               # mandatory OPP in US mass-retail; supplier compliance still dominant
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Fishman, Charles"
+            work: "The Walmart Effect"
+            year: 2006
+            confidence: 0.85
+        wave_source: wave-1-latour
+    throughputs:
+      - name: "Walmart annual revenue (FY2024)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 648.0
+        unit: billion USD/yr
+        year: 2024
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.92
+        sources:
+          - author: "Walmart Inc."
+            work: "Annual Report 10-K FY2024"
+            year: 2024
+            confidence: 0.95
+      - name: "Walmart global store count (2024)"
+        flow_type: information
+        quantity: 10500.0
+        unit: stores globally
+        year: 2024
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Walmart Inc."
+            work: "Annual Report 10-K FY2024"
+            year: 2024
+            confidence: 0.92
+      - name: "Walmart global employee count (2024)"
+        flow_type: information
+        quantity: 2100000.0
+        unit: employees
+        year: 2024
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Walmart Inc."
+            work: "Annual Report 10-K FY2024"
+            year: 2024
+            confidence: 0.92
+    class_agency_delta:
+      walmart_over_global_supplier_margin: 0.72    # margin compression accelerated post-2008 with Chinese sourcing dominance
+      amazon_over_walmart_ecommerce: 0.40          # Amazon gaining ecommerce share; Walmart reacting
+      walmart_over_us_grocery_consumer: 0.25       # EDLP consumer surplus in grocery; ~25% grocery share
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.60
+      collapse: 0.05
+      disciplined: 0.25
+      transformation: 0.10
+    signposts:
+      - "amazon_surpasses_walmart_us_ecommerce_gmv"
+      - "walmart_plus_membership_plateau"
+      - "china_tariff_escalation_forces_sourcing_diversification"
+      - "flipkart_india_ecommerce_dominance_established"
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Walmart Inc."
+        work: "Annual Report 10-K FY2024"
+        year: 2024
+        confidence: 0.92
+    wave_source: wave-9-atlas
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: walmart-org-ben-franklin-1945
+    legal_form: "Ben Franklin franchise operator (Sam Walton personal ownership)"
+    year_start: 1945
+    year_end: 1962
+    notes: "Sam Walton operated Ben Franklin franchises Newport AR (1945) and Bentonville AR (1950). Proto-Walmart operational grammar developed here."
+  - form_id: walmart-org-private-1962
+    legal_form: "Private discount retailer (Walton Enterprises)"
+    year_start: 1962
+    year_end: 1972
+    notes: "Walmart Discount City Rogers AR, July 2 1962. Rapid rural-South expansion. Sam and Bud Walton principal owners."
+  - form_id: walmart-org-public-nyse-1972
+    legal_form: "Public C-corporation (NYSE: WMT)"
+    year_start: 1972
+    year_end: null
+    notes: "IPO October 1972; NYSE listed. Walton family retained majority. Expanded to 500+ stores by 1983."
+
+# ---- per-Machine indices ----
+delanda_territorialization: 0.82    # high; store network + DC grid + RetailLink lock-in
+delanda_coding: 0.75                # strong coding; EDLP + EDI compliance + cross-docking grammar codified
+black_box_depth: 4                  # moderate; supplier margin demands visible; pricing algorithm partially opaque
+purification_index: 0.40            # moderate; Walmart presents as consumer-serving but supplier-extraction is documented
+double_click_error: false
+opp_strength: 0.80
+proletarianization_risk: null       # LM-relevant field; null for DM card
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- notable instances (6) ----
+notable_instances:
+  - instance_id: machine:walmart-bentonville-hq
+    name: Walmart Inc. — Bentonville Arkansas HQ + Analytics Complex
+    t_active_start: 1950          # Walton's Bentonville 5&10 1950; HQ anchored there since
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Bentonville AR: global HQ of Walmart Inc. Supplier pilgrimage site; RetailLink data-sharing mandate. Population ~55,000 but civilizational nerve-center."
+  - instance_id: machine:sams-club-1983
+    name: "Sam's Club (1983)"
+    t_active_start: 1983
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Membership-warehouse club format; first club Midwest City OK April 1983. ~600 clubs US + ~170 international 2024. ~$84B revenue FY2024."
+  - instance_id: machine:asda-uk-1999
+    name: "ASDA UK (1999 acquisition, divested 2021)"
+    t_active_start: 1999
+    t_active_end: 2021
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: "Acquired 1999 for $10.8B; UK supermarket chain. Divested to EG Group + TDR Capital 2021 for ~$8.8B after competition concerns blocked Sainsbury's merger 2019."
+  - instance_id: machine:flipkart-2018
+    name: "Flipkart (2018 acquisition)"
+    t_active_start: 2018
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: core
+    motor: flywheel
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Acquired 77% stake August 2018 for $16B (largest deal in Indian e-commerce history). India's dominant e-commerce marketplace. IPO candidate 2025-2026. [STUB] GMV and market share 2026 not independently verified."
+  - instance_id: machine:jet-com-2016
+    name: "Jet.com (2016 acquisition)"
+    t_active_start: 2016
+    t_active_end: 2020           # shut down May 2020; brand folded into Walmart.com
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: flywheel
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: "Acquired September 2016 for $3.3B (Marc Lore as CEO of Walmart US e-commerce). Shut down May 2020; brand retired; technology + talent integrated into Walmart.com."
+  - instance_id: machine:walmart-plus-2020
+    name: "Walmart+ Subscription (2020)"
+    t_active_start: 2020
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "$12.95/month membership; free delivery, fuel discount, Paramount+ streaming. Direct rival to Amazon Prime. ~32M members estimated 2024 [STUB — not independently verified]."
+
+# ---- schema version ----
+schema_version: v0.1

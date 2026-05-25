@@ -1,0 +1,1209 @@
+# Machine Card — Visa / Mastercard Payment Rails (Class, 1958)
+# DM atlas DM-18, Cluster I — DM Financial Infrastructure.
+# Class card aggregating Visa + Mastercard + American Express duopoly+.
+# Stub-targets: machine:eu-gdpr-regulatory-apparatus-2018 (Batch-2 DM-33),
+#               machine:central-bank-digital-EXTRAP [STUB-target, future].
+# Intra-era peers on disk: machine:swift-network-1973, machine:stablecoin-issuer-class,
+#                          machine:amazon-commerce-platform-1994.
+# Cross-era targets on disk: machine:bretton-woods-system-1944 (MM),
+#                             machine:federal-reserve-system-1913 (MM),
+#                             machine:us-new-deal-admin-state-1933 (MM).
+# Schema: schema_v0.1.md (v0.1, 2026-05-24) | Authoring guide: card-authoring-guide.md
+# Authored: 2026-05-25
+#
+# P29 NOTE: cross_era_couplings[].kind draws exclusively from CrossEraCouplingKind
+# (10 values). SuccessionType values MUST NOT appear on CrossEraCoupling.kind.
+
+# ---- 3.1 identity / metadata ----
+id: machine:visa-mastercard-payment-rails
+name: Visa / Mastercard Payment Rails (Card-Network Class, 1958)
+description: >
+  Class card for the four-party open-loop card-payment network typology — Visa
+  (founded as BankAmericard 1958; renamed Visa 1976; IPO March 2008), Mastercard
+  (founded as Master Charge / Interbank 1966; renamed Mastercard 1979; IPO May 2006),
+  and by extension American Express (founded 1850 express-delivery; financial card 1958;
+  closed-loop variant) and Discover (Sears 1985; spun off 2007). DM-18 financial
+  infrastructure class card.
+
+  The machine's identity grammar is the four-party interchange-fee model: (1) cardholder
+  → (2) issuing bank → (3) Visa/Mastercard network → (4) acquiring bank → (5) merchant.
+  Merchants pay ~2-3% per transaction (merchant discount rate); ~70% flows to issuing bank
+  as interchange, ~25% to acquiring bank, ~5% to the network. The interchange-fee model
+  has been structurally locked since the BankAmericard "drop" of unsolicited paper cards
+  in Fresno CA (September 1958). Visa and Mastercard are incorporeal machines: they set
+  the rules, run the authorization/settlement messaging rails (VisaNet, BankNet), and
+  collect network fees — they do NOT issue cards, extend credit, or hold deposits.
+
+  Two core sub-phases: DM-Dawn 1958–1990 (BankAmericard 1958 paper-drop in Fresno;
+  Diners Club 1950 T&E card; Amex financial card 1958; Master Charge 1966;
+  Dee Hock cooperative Visa 1976; mag-stripe standardization 1970; global expansion
+  through SEPA-precursor licensing; Visa + Mastercard mutual licensing coexistence
+  established); DM-Day 1990–2026 (mass-internet-commerce accelerates card adoption;
+  chip-and-PIN EMV migration 2004–2015; mobile payments Apple Pay 2014 + Google Pay
+  2015 + Samsung Pay 2015 via HCE tokenization; interchange-fee wars — EU MIF
+  Regulation Apr 2015 capped at 0.3% credit / 0.2% debit; US Durbin Amendment 2010
+  debit-fee cap; Visa IPO 2008 + Mastercard IPO 2006 decoupled networks from bank
+  ownership; Open Banking PSD2 UK 2018 / EU PSD3 in-flight 2025 puts rails under
+  regulatory stress; $30T+ global card volume 2024).
+
+  dm_current: late_modernity — energetic-zombie pathology: $30T+/yr global card volume
+  continues with massive institutional inertia and rising transaction count, but
+  evolutionary intelligence is narrowing. The interchange-fee model is legally contested
+  (DOJ antitrust suit 2024; EU Regulation; Australian RBA caps) while the machine
+  generates ~$25B+ combined annual revenue (Visa FY2024 ~$36B; Mastercard FY2024 ~$25B)
+  with declining competitive responsiveness to Open Banking and stablecoin threats.
+
+  Sources: Hock, One from Many (2005); Stearns, Electronic Value Exchange (2011);
+  Wolters, Capturing the Audience (2005); Visa 10-K 2024; Mastercard 10-K 2024;
+  ECB SEPA reports; EU MIF Regulation 2015/751; Durbin Amendment (Dodd-Frank §1075, 2010).
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave9-atlas-dm18-cluster-i-financial
+canon_flag: "[CANON]"
+sources:
+  - author: "Hock, Dee"
+    work: "One from Many: VISA and the Rise of Chaordic Organization"
+    year: 2005
+    confidence_class: High
+    confidence: 0.90
+  - author: "Stearns, David L."
+    work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+    year: 2011
+    confidence_class: High
+    confidence: 0.90
+  - author: "Wolters, Timothy"
+    work: "Capturing the Audience: Regulation and the Development of Consumer Credit Cards"
+    year: 2005
+    confidence_class: High
+    confidence: 0.82
+  - author: "Visa Inc."
+    work: "Annual Report (Form 10-K) Fiscal Year 2024"
+    year: 2024
+    confidence_class: High
+    confidence: 0.92
+  - author: "Mastercard Incorporated"
+    work: "Annual Report (Form 10-K) 2024"
+    year: 2024
+    confidence_class: High
+    confidence: 0.92
+  - author: "European Commission"
+    work: "Regulation (EU) 2015/751 on interchange fees for card-based payment transactions"
+    year: 2015
+    confidence_class: High
+    confidence: 0.88
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+    year: 2026
+    confidence_class: High
+    confidence: 0.85
+confidence: 0.88
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+# Visa + Mastercard are incorporeal: they own the rule-book (Operating Regulations),
+# the authorization/settlement messaging rails (VisaNet / Banknet), and the BIN
+# (Bank Identification Number) namespace. They do not issue cards, extend credit,
+# or hold deposits. The machine_type is incorporeal even though individual banks
+# issue plastic cards, because the card-network's identity grammar is the
+# interchange-fee rule-set + BIN routing layer, not the physical plastic.
+substrate:
+  - incorporeal   # interchange-fee rule-set, BIN namespace, VisaNet/Banknet protocol
+  - semiotic      # PAN (Primary Account Number), EMV chip grammar, tokenization standard
+  - social        # four-party principal relationships (issuer/acquirer/merchant/cardholder)
+plasticity: rigid
+# The four-party interchange-fee model is structurally locked since 1958. The 2-3%
+# merchant discount rate has been challenged (EU 2015, Durbin 2010, DOJ 2024) but
+# never fundamentally restructured. Even post-regulation interchange remains
+# positive and carved out in ways that preserve the four-party topology.
+# EMV migration and mobile tokenization are tool-level changes, not topology changes.
+has_interiority: true
+# Visa + Mastercard monitor own transaction volumes, authorization rates, fraud rates,
+# interchange yields, merchant acceptance rates, cross-border volume mix, and
+# competitive share (vs. each other, Amex, UnionPay). Both publish quarterly
+# earnings guidance with network metrics.
+actant_type: organization
+# Visa Inc. (NYSE: V) and Mastercard Inc. (NYSE: MA) are publicly traded Delaware
+# corporations since 2008 and 2006 respectively. Originally bank-owned cooperatives;
+# IPO decoupled them from direct bank governance.
+mode_set:
+  - TEC   # authorization/settlement messaging rail; EMV/NFC/tokenization technical standards
+  - ORG   # cooperative-then-corporate organizational form; four-party principal structure
+  - LAW   # interchange-fee regulation enforcement; PCI-DSS compliance; DOJ antitrust OPP
+gravitational_weight: 0.88
+# Very high: Visa + Mastercard together process ~$14T/yr (Visa ~$12T, MC ~$9T) — roughly
+# 80% of non-China global card volume. Every merchant acceptance terminal, every
+# e-commerce checkout, every contactless payment in the DM-Day world passes through
+# one of these two networks (or Amex, which is the closed-loop alternative at ~8%).
+# gravitational_type DERIVED — do NOT set.
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+# Card-payment infrastructure pace layer: the interchange-fee topology has lasted
+# 65+ years without structural replacement. Even Durbin + EU MIF Regulation only
+# capped fees within the four-party model; they didn't replace it. Slower than
+# commerce; faster than governance. EMV and tokenization are infrastructure-layer
+# upgrades, not paradigm shifts.
+regime: complex
+machine_lifespan: 150
+# [EXTRAP] Analogous financial-rails machines (correspondent banking, SWIFT) exhibit
+# 100–150-year machine lifespans. Card networks founded 1958 are 65+ years old in
+# 2026 with no structural alternative at scale. 150yr estimate = 1958–2108.
+motor: push
+# DM default: card networks push interchange-fee model and operating-regulation
+# compliance on issuers/acquirers/merchants. NOT flywheel: the network effects are
+# present but the machine's identity is a rule-setting cooperative, not a two-sided
+# algorithmic platform (that's the JSC-Platform typology).
+heavy_or_light: light
+# Light: Visa + Mastercard own no physical payment infrastructure — no ATM machines,
+# no POS terminals, no bank branches. They own the rule-book and the messaging rails.
+# Physical card-terminal infrastructure is owned by acquirers (Fiserv, Worldline, etc.).
+dm_current: late_modernity
+# Energetic-zombie pathology: $30T+ global volume continues with massive inertia, but
+# evolutionary intelligence declining — regulatory siege (DOJ suit 2024, EU MIF 2015,
+# Durbin 2010), stablecoin bypass threat, Open Banking PSD2/PSD3, and rising
+# non-card-rail competitors (faster payments, CBDC pilots). NOT postmodernity
+# (revenue and volume both growing); NOT divergentism (clear pathology visible).
+artifact_type_in_2026: live
+# Visa + Mastercard are live and growing in 2026: record transaction volumes,
+# expanding cross-border travel recovery post-COVID, strong B2B payment penetration.
+# The dm_current late_modernity is pathology within a live machine.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: open_banking_psd2_psd3_account_to_account_threat
+    target_regimes: [card-interchange-fee-model, issuer-bank-interchange-dependency]
+    intensity: 0.62
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+  - name: stablecoin_on_chain_payment_bypass
+    target_regimes: [card-rails-merchant-acceptance, cross-border-remittance-rails]
+    intensity: 0.55
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+  - name: doj_antitrust_debit_routing_2024
+    target_regimes: [visa-debit-exclusivity, mastercard-debit-exclusivity]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+  - name: eu_mif_regulation_interchange_cap_2015
+    target_regimes: [european-interchange-revenue, card-scheme-fee-yield]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+  - name: unionpay_chinese_card_rail_competition
+    target_regimes: [visa-mastercard-international-card-acceptance, cross-border-asia-corridors]
+    intensity: 0.45
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+pressure_response: reform
+# Card networks have responded to regulatory pressure with reform (not restructure):
+# EMV migration, tokenization rollout, interchange-fee discounts in regulated markets,
+# merchant surcharging allowances. The four-party topology itself has not been reformed.
+transition_pathway: de_alignment_re_alignment
+# EMV chip-and-PIN migration 2004–2015: mag-stripe de-aligns; chip-and-PIN re-aligns.
+# Tokenization 2014+: PAN-based authorization de-aligns; token-based re-aligns.
+# The BIN routing layer and interchange-fee logic remain continuous.
+geels_level: landscape
+# Card networks operate at the landscape level for DM financial machines: their
+# interchange-fee rules define the landscape within which all DM-Day retail-payment
+# machines operate (POS terminals, e-commerce, mobile wallets).
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+# Founded 1958; card-payment infrastructure IS a tep5 ICT machine. The mag-stripe,
+# EMV chip, NFC contactless, and tokenization layers are all ICT-paradigm components.
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: maturity
+# tep5 maturity: card networks are the mature infrastructure node of the ICT paradigm's
+# retail-payment sub-domain. No irruption dynamics — Visa + Mastercard have been
+# dominant for 40+ years.
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+# K5 deployment/maturity phase; card networks ARE the K5 retail-payment infrastructure.
+secular_cycle_phase: disintegrative
+# 1958-present: card networks were built in an integrative secular cycle (post-WWII);
+# their current DOJ antitrust siege, EU regulatory fragmentation, and BRICS-alternative
+# building (UnionPay, CIPS, stablecoins) are characteristic of the disintegrative phase.
+wallerstein_position_geographic: core
+# Visa HQ San Francisco CA; Mastercard HQ Purchase NY; Amex HQ New York NY.
+# All three parent networks are US-headquartered = geographic core.
+wallerstein_position_functional: core
+# Functionally core: Visa + Mastercard together control ~80% of non-China global
+# card volume. No semi-peripheral or peripheral payment system can replace them
+# for general-purpose cross-border card acceptance.
+
+# ---- 3.7 temporal ----
+t_emerge: 1950
+# 1950: Diners Club first T&E charge card (Frank McNamara). Pre-Visa/Mastercard but
+# the first modern card-payment instance. BankAmericard founding 1958 is t_active_start.
+t_active_start: 1958
+# September 1958: Bank of America mails 60,000 unsolicited BankAmericard paper cards
+# to Fresno CA residents — the "drop." This establishes the four-party model.
+t_active_end: null
+# Ongoing as of 2026.
+
+# ---- 3.9 lineage ----
+# STANDALONE CLASS CARD per constraint 2 in brief.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: "Issuing bank partnership fees and card issuance activity"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Visa Inc."
+        work: "Annual Report (Form 10-K) Fiscal Year 2024"
+        year: 2024
+        confidence: 0.92
+
+  - name: "Merchant acceptance network (global POS terminal + e-commerce integration)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Stearns, David L."
+        work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+        year: 2011
+        confidence: 0.90
+
+  - name: "Operating regulation compliance inputs (issuer + acquirer adherence)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Hock, Dee"
+        work: "One from Many: VISA and the Rise of Chaordic Organization"
+        year: 2005
+        confidence: 0.88
+
+  - name: "Cardholder transaction flow (authorization requests from issuers)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 30000.0
+    unit: billion_USD/yr
+    year: 2024
+    is_flow: true
+    programmer_machine_id: machine:visa-mastercard-payment-rails
+    directionality: bidirectional
+    materiality: digital
+    volume: 300000000000.0
+    latency: 0.003
+    temporal_signature: "real-time"
+    origin_node: null
+    destination_node: machine:visa-mastercard-payment-rails
+    control_actor: machine:visa-mastercard-payment-rails
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Visa Inc."
+        work: "Annual Report (Form 10-K) Fiscal Year 2024"
+        year: 2024
+        confidence: 0.90
+
+outputs:
+  - name: "Authorization and settlement messages (~300B transactions/yr 2024 Visa+MC combined)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:visa-mastercard-payment-rails
+    directionality: bidirectional
+    materiality: digital
+    volume: 300000000000.0
+    latency: 0.003
+    temporal_signature: "real-time"
+    origin_node: machine:visa-mastercard-payment-rails
+    destination_node: null
+    control_actor: machine:visa-mastercard-payment-rails
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Visa Inc."
+        work: "Annual Report (Form 10-K) Fiscal Year 2024"
+        year: 2024
+        confidence: 0.90
+
+  - name: "Card-payment transaction volume (~$30T+ global card volume 2024)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 30000.0
+    unit: billion_USD/yr
+    year: 2024
+    is_flow: true
+    programmer_machine_id: machine:visa-mastercard-payment-rails
+    directionality: bidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Visa Inc."
+        work: "Annual Report (Form 10-K) Fiscal Year 2024"
+        year: 2024
+        confidence: 0.90
+      - author: "Mastercard Incorporated"
+        work: "Annual Report (Form 10-K) 2024"
+        year: 2024
+        confidence: 0.88
+
+  - name: "Interchange-fee yield to issuing banks (~2-3% merchant discount rate; ~70% to issuers)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Stearns, David L."
+        work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+        year: 2011
+        confidence: 0.90
+
+  - name: "BIN (Bank Identification Number) namespace and operating-regulations standard"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Stearns, David L."
+        work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+        year: 2011
+        confidence: 0.92
+
+  - name: "EMV / NFC / tokenization security standard (PCI-DSS; Apple Pay / Google Pay token flow)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+        year: 2026
+        confidence: 0.82
+
+target: >
+  Maximize global card-payment transaction volume; maintain interchange-fee rule-set
+  as the OPP for retail consumer payments; grow network acceptance (merchants) and
+  issuance (cardholders) to sustain network-effects moat; defend four-party topology
+  against regulatory and alternative-rail threats.
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.45
+# MEDIUM: card networks deliberately designed as global rule-setters without territorial
+# ownership of physical infrastructure. However, US-jurisdiction HQ + DOJ enforcement
+# leverage + dollar-denominated settlement creates de-facto US-territorial chokepoint.
+# Iran + Russia exclusion capability (via correspondent bank pressure, not SWIFT) shows
+# territorial chokepoint is real.
+delanda_coding: 0.88
+# VERY HIGH: Visa Operating Regulations (1,000+ pages) and Mastercard Rules are among
+# the most precisely specified commercial rule-sets globally. EMV chip specification,
+# PAN structure, BIN allocation, PCI-DSS compliance requirements, interchange-fee
+# schedule — all formally specified. High coding = high rigidity. Reinforces plasticity: rigid.
+black_box_depth: 4
+# Four layers below end-consumer: (1) card-issuing bank, (2) card-network routing
+# (VisaNet/Banknet), (3) acquiring bank, (4) merchant processor (Fiserv, Worldline).
+# Consumers cannot inspect interchange-fee routing, risk-scoring, or authorization logic.
+purification_index: 0.55
+# MEDIUM: card networks present as neutral payment utilities; in practice they are
+# US-domiciled machines with geopolitical chokepoint capacity (Russia/Iran exclusions
+# via correspondent-bank pressure). The technical/political purification boundary
+# is permeable under sanction pressure, though less weaponized than SWIFT.
+double_click_error: true
+# Card networks are regularly presented as neutral "payment infrastructure"; in practice
+# they are commercially governed toll-roads with pricing opacity (interchange schedules
+# are not publicly available to merchants) and geopolitical leverage capacity.
+opp_strength: 0.82
+# HIGH: no comparable global consumer card-payment alternative exists outside China
+# (where UnionPay dominates). Stablecoins and ACH/A2A reach ~10-15% of card volume
+# in specific corridors but cannot replace general-purpose card acceptance at scale.
+dynamics_model: hybrid
+
+# ---- card-level state variables ----
+state_variables:
+  - name: pluralism_index
+    value: 0.10
+    normalization_range: [0.0, 1.0]
+    # Atlas seed: pluralism 0.10 (near-duopoly; DOJ antitrust suit 2024).
+    # Visa + Mastercard ~80% non-China card volume; Amex ~8%; Discover ~5%;
+    # UnionPay ~95% China domestic + growing international but not global substitute.
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+        year: 2026
+        confidence: 0.85
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - name: push_fragmentation_count
+    value: 2
+    normalization_range: [0, 20]
+    # Atlas seed: fragmentation 2. Two primary fragmentation vectors: (1) BRICS/
+    # UnionPay international expansion bypassing Visa/MC in non-China corridors;
+    # (2) Open Banking A2A payments (PSD2/PSD3) creating card-bypass rails in EU.
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+        year: 2026
+        confidence: 0.82
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - name: zombie_persistence_index
+    value: 0.15
+    normalization_range: [0.0, 1.0]
+    # LOW-MEDIUM and slowly rising: card networks are live and growing in volume,
+    # but their evolutionary intelligence is narrowing (DOJ 2024, EU MIF 2015,
+    # Durbin 2010 all constrain pricing innovation without forcing structural change).
+    # Stablecoin + Open Banking threats are real but not yet scaling substitutes.
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+        year: 2026
+        confidence: 0.80
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - name: plasticity_demand
+    value: 0.50
+    normalization_range: [0.0, 1.0]
+    # MEDIUM: EMV migration + tokenization show capacity for infrastructure-layer
+    # adaptation, but the interchange-fee topology has been structurally rigid since
+    # 1958. Regulatory pressure (DOJ 2024, EU 2015) is generating plasticity demand
+    # without achieving structural plasticity.
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Stearns, David L."
+        work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+        year: 2011
+        confidence: 0.85
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - name: capture_resistance_index
+    value: 0.30
+    normalization_range: [0.0, 1.0]
+    # LOW-MEDIUM: Visa + Mastercard are formally independent corporations but
+    # US-headquartered and subject to OFAC/DOJ pressure analogous to SWIFT's
+    # exposure. Practical capture via secondary-sanctions threat is demonstrated
+    # (Russia Mir card network cut off after 2022 under US secondary-sanctions
+    # threat even without formal OFAC order). DOJ antitrust suit 2024 is direct
+    # state capture attempt on debit-routing exclusivity.
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Farrell, Henry and Newman, Abraham"
+        work: "Underground Empire: How America Weaponized the World Economy"
+        year: 2023
+        confidence: 0.85
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - name: opp_strength
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Stearns, David L."
+        work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+        year: 2011
+        confidence: 0.88
+    wave_source: wave1-latour
+
+  - name: gravitational_weight
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+        year: 2026
+        confidence: 0.82
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - name: coordination_yield_index
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    # HIGH: card networks coordinate $30T/yr across 160+ countries with real-time
+    # authorization at <100ms latency. Coordination yield is very high operationally;
+    # declining politically (regulatory fragmentation in EU + US + Australia
+    # reduces coordination efficiency via divergent interchange caps).
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Visa Inc."
+        work: "Annual Report (Form 10-K) Fiscal Year 2024"
+        year: 2024
+        confidence: 0.88
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+# ---- intra-era couplings (DM ↔ DM) ----
+couplings:
+  - id: coupling:visa-mc-parallel-class-swift
+    target_id: machine:swift-network-1973
+    # ON DISK — parent_machine: DM — intra-era ✓
+    # SWIFT handles wholesale interbank / cross-border wire messaging;
+    # Visa/Mastercard handles retail card-network messaging. Parallel-class: both are
+    # DM-Day payment-messaging machines serving different tiers of the payment hierarchy.
+    # The two systems are complementary infrastructure: a cross-border card purchase
+    # triggers a Visa/MC authorization message AND an eventual SWIFT settlement.
+    kind: parallel_class
+    strength: 0.65
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1973, null]
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - id: coupling:visa-mc-regulated-by-eu-gdpr
+    target_id: machine:eu-gdpr-regulatory-apparatus-2018
+    # [STUB-target] Batch-2 DM-33 — parent_machine: DM — intra-era ✓
+    # EU GDPR 2018 + Payment Services Directive PSD2 (2018) + Regulation 2015/751
+    # (MIF) together constrain Visa/MC data-use, interchange-fee yield, and
+    # market-access conditions in the EU. The GDPR apparatus is the DM regulatory
+    # OPP machine that has most constrained card-network pricing power.
+    kind: regulated_by
+    strength: 0.72
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [2018, null]
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - id: coupling:visa-mc-customer-amazon
+    target_id: machine:amazon-commerce-platform-1994
+    # ON DISK — parent_machine: DM — intra-era ✓
+    # Amazon is Visa + Mastercard's primary e-commerce customer: Amazon Checkout
+    # routes ~$500B+/yr in GMV through Visa/MC card rails. Amazon's 2021 dispute
+    # (threatened UK Visa ban) demonstrates the mutual dependency: Amazon needs
+    # card-rail ubiquity; Visa/MC need Amazon volume. The customer coupling is
+    # asymmetrically dependent (Visa/MC's revenue depends critically on Amazon-scale merchants).
+    kind: customer
+    strength: 0.80
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1994, null]
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - id: coupling:visa-mc-parallel-class-stablecoin
+    target_id: machine:stablecoin-issuer-class
+    # ON DISK — parent_machine: DM — intra-era ✓
+    # Stablecoin issuers (Tether, Circle) are DM-Day parallel-class machines offering
+    # competing dollar-denominated payment rails. Stablecoins bypass the Visa/MC
+    # interchange-fee model for on-chain transfers; they compete in cross-border
+    # remittance corridors and emerging-market payments where card-acceptance is low.
+    # Not yet a substitute at global POS scale, but growing competitive pressure.
+    kind: parallel_class
+    strength: 0.42
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [2017, null]
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+# ---- cross-era couplings (DM ← MM; ≥1 required; this card has 3) ----
+# P29 CRITICAL: all kind values below are CrossEraCouplingKind (10 values), NOT SuccessionType.
+cross_era_couplings:
+  - id: cross-era:visa-mc-zombie-dependency-bretton-woods
+    target_id: machine:bretton-woods-system-1944
+    # ON DISK — parent_machine: MM ≠ DM ✓ (VERIFIED cross-era)
+    # The Bretton Woods dollar-rail architecture established the dollar as global
+    # reserve currency and created the correspondent-banking topology that Visa/MC
+    # card authorization and settlement route through. BankAmericard was founded
+    # (1958) explicitly as a dollar-denominated credit instrument within the BW
+    # international monetary architecture. Every cross-border Visa/MC transaction
+    # ultimately settles in USD through correspondent-banking infrastructure that
+    # BW institutionalized. BW cannot reproduce its founding gold-dollar conditions
+    # (Nixon Shock 1971 terminated the gold peg) yet continues to supply the
+    # dollar-rail substrate that makes Visa/MC's global settlement function.
+    kind: zombie_dependency
+    path_type: semiotic
+    # Semiotic: the BW dollar-rail architecture (dollar-as-settlement-vehicle,
+    # correspondent-banking norms, IMF-supervised exchange-rate stability) is the
+    # semiotic substrate Visa/MC authorization messages route through. Every Visa
+    # "approved" message implicitly depends on the dollar-denominated settlement
+    # chain that BW institutionalized.
+    temporal_window: [1958, null]
+    strength: 0.80
+    severity_scalar: 0.75
+    confidence: 0.82
+    observable_signal: >
+      BankAmericard founded September 1958 — four years after Bretton Woods dollar-
+      standard consolidated (1944–1954). Every cross-border Visa/MC transaction
+      settles in USD: acquiring-bank funds flow in dollars; currency conversion is
+      charged at Visa/MC FX markup; settlement through Fedwire/CHIPS (dollar-rail).
+      The BW cooperative, though gold-peg was ended 1971, continues to supply the
+      dollar-denomination norm and correspondent-bank topology that Visa/MC operate
+      over. Zombie: BW cannot reproduce its 1944 gold-anchored founding conditions
+      but continues to function as the semiotic substrate of Visa/MC's settlement grammar.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+  - id: cross-era:visa-mc-zombie-dependency-federal-reserve-1913
+    target_id: machine:federal-reserve-system-1913
+    # ON DISK — parent_machine: MM ≠ DM ✓ (VERIFIED cross-era)
+    # The Fed-1913 is the payment-system regulator and dollar-clearing infrastructure
+    # provider for Visa/MC settlement. Fedwire Funds Service (the Fed's real-time
+    # gross settlement system) processes the interbank settlement of card-payment
+    # transactions: acquiring banks receive settlement funds via Fedwire. The Fed's
+    # Regulation E (electronic fund transfer), Regulation Z (credit cards), and
+    # Durbin Amendment enforcement (Dodd-Frank §1075, 2010 — Fed implements debit-fee
+    # cap) are the direct regulatory levers over card-network interchange. The Fed-1913
+    # cannot reproduce its founding gold-standard conditions yet continues to supply
+    # the dollar-clearing OPP and regulatory framework that Visa/MC operate within.
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [1958, null]
+    strength: 0.78
+    severity_scalar: 0.72
+    confidence: 0.82
+    observable_signal: >
+      Fedwire Funds Service processes interbank settlement for Visa/MC card transactions:
+      acquiring banks receive net settlement credits via Fedwire at end-of-day (or real-time
+      for large merchants). The Fed's Regulation E and Z govern electronic payment obligations.
+      Durbin Amendment (Dodd-Frank §1075, 2010): implemented by Fed; caps debit interchange
+      at $0.21+0.05% for large issuers. Fed OFAC secondary-sanctions leverage: in 2022, Visa +
+      Mastercard cut Russia's Mir card network under US secondary-sanctions threat (not formal
+      OFAC order) — same Fed-1913 zombie infrastructure that gives SWIFT exclusion its teeth.
+      Zombie: Fed-1913 cannot reproduce gold-standard founding; continues to supply dollar-clearing
+      OPP and regulatory framework for all card-network operations.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+  - id: cross-era:visa-mc-zombie-dependency-us-new-deal-admin-state
+    target_id: machine:us-new-deal-admin-state-1933
+    # ON DISK — parent_machine: MM ≠ DM ✓ (VERIFIED cross-era)
+    # The New Deal administrative state provides the regulatory apparatus within which
+    # Visa/MC operate: the FTC (1914; New Deal-empowered) enforces consumer-protection
+    # requirements on card billing; the FDIC (1933) backstops issuing banks' card
+    # portfolios; the CFPB (2010 Dodd-Frank — New Deal administrative-state lineage)
+    # regulates credit-card practices (CARD Act 2009 — rate-change notice requirements,
+    # over-limit fee caps). The New Deal admin state cannot reproduce its founding
+    # Depression-era emergency conditions yet continues to supply the consumer-protection
+    # and bank-backstop regulatory framework that gives Visa/MC card-issuing banks
+    # the institutional legitimacy to issue consumer credit at scale.
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [1958, null]
+    strength: 0.70
+    severity_scalar: 0.65
+    confidence: 0.78
+    observable_signal: >
+      FDIC (1933) backstops issuing banks' card portfolios: consumer willingness to
+      hold and use credit cards depends on confidence that issuing bank deposits are
+      insured. FTC enforcement (deceptive billing, misleading rewards) constrains
+      card-network operating regulation. CFPB / CARD Act 2009: mandates 21-day payment
+      deadlines, limits over-limit fees, requires rate-change notices — all implemented
+      through New Deal admin-state institutional machinery. The administrative apparatus
+      (IEEPA / Treasury OFAC) also supplies the secondary-sanctions threat that cut
+      Russia's Mir card access to Visa/MC rails in 2022. Zombie: New Deal cannot
+      reproduce Depression-era founding; continues to supply bank-backstop and consumer-
+      protection framework that enables card-credit at $30T+ scale.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- phase snapshots (2 snapshots) ----
+phase_snapshots:
+  - id: snapshot:visa-mc-1958-1990-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [1958, 1990]
+    year_uncertainty: 3
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.55
+        # DM-Dawn: higher pluralism. BankAmericard, Diners Club, Amex, Master Charge
+        # all competing; BankAmericard franchise model licensing to other banks
+        # (1966+) gradually consolidates; Visa cooperative formed 1976.
+        # mag-stripe standardization 1970 raises compatibility but not yet duopoly.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Stearns, David L."
+            work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+            year: 2011
+            confidence: 0.80
+        wave_source: wave9-atlas-dm18-cluster-i-financial
+      - name: capture_resistance_index
+        value: 0.65
+        # MEDIUM-HIGH in DM-Dawn: bank-cooperative governance (Visa) and no major
+        # regulatory assault yet. No antitrust suits; no interchange cap regulation.
+        # Consumer protection minimal; card associations effectively self-governed.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Hock, Dee"
+            work: "One from Many: VISA and the Rise of Chaordic Organization"
+            year: 2005
+            confidence: 0.80
+        wave_source: wave9-atlas-dm18-cluster-i-financial
+      - name: opp_strength
+        value: 0.55
+        # MEDIUM: card networks growing but not yet the dominant retail-payment
+        # standard. Cash and check dominate in most DM-Dawn markets through 1980.
+        # OPP consolidating through mag-stripe standardization + merchant acceptance.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Stearns, David L."
+            work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+            year: 2011
+            confidence: 0.78
+        wave_source: wave1-latour
+      - name: gravitational_weight
+        value: 0.45
+        # MEDIUM-LOW: important but not yet gravitationally dominant; cash/check
+        # still primary in most consumer transactions through 1980s.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave9-atlas-dm18-cluster-i-financial
+    class_agency_delta:
+      Cardholders-US: 0.30
+      # Credit at point-of-sale for the first time; consumer credit access
+      # democratized beyond department-store charge accounts.
+      Issuing-Banks: 0.45
+      # New high-margin consumer credit product; interchange income establishes
+      # sustainable bank-card business model by mid-1970s.
+      Cash-and-Check-Operators: -0.40
+      # Merchants paying interchange reduce cash-transaction margin advantage;
+      # check-float value erodes as card authorization speeds up.
+      Independent-Merchants: -0.25
+      # Merchants who don't accept cards lose customer segment; merchants who do
+      # accept absorb 2-3% merchant discount rate as cost of participation.
+    throughputs:
+      - name: "Card transactions (DM-Dawn — US domestic 1970s peak)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 50.0
+        unit: billion_USD/yr
+        year: 1980
+        is_flow: false
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "Stearns, David L."
+            work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+            year: 2011
+            confidence: 0.65
+    pace_layer_mismatch_stress: false
+    # DM-Dawn: card networks governed as bank cooperatives; no geopolitical
+    # weaponization; no major regulatory assault; no interchange-cap regulation.
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Stearns, David L."
+        work: "Electronic Value Exchange: Origins of the VISA Electronic Payment System"
+        year: 2011
+        confidence: 0.82
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+  - id: snapshot:visa-mc-1990-2026-dm-day
+    era: DM
+    phase: day
+    year_range: [1990, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.10
+        # Near-duopoly: Visa + MC ~80% non-China global card volume.
+        # Amex ~8%; Discover ~5%; UnionPay dominant in China only.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.88
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+            year: 2026
+            confidence: 0.88
+        wave_source: wave9-atlas-dm18-cluster-i-financial
+      - name: capture_resistance_index
+        value: 0.30
+        # LOW-MEDIUM: DOJ antitrust 2024; EU MIF Regulation 2015; Durbin 2010;
+        # Australian RBA interchange caps; Mir card cut 2022 under US secondary-
+        # sanctions pressure (no formal OFAC order needed — US secondary threat
+        # alone was sufficient). Capture resistance collapsed from DM-Dawn level.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Farrell, Henry and Newman, Abraham"
+            work: "Underground Empire: How America Weaponized the World Economy"
+            year: 2023
+            confidence: 0.88
+        wave_source: wave9-atlas-dm18-cluster-i-financial
+      - name: opp_strength
+        value: 0.82
+        # VERY HIGH at DM-Day peak: no viable global consumer-payment alternative
+        # for card-accepting merchants. Stablecoins + A2A growing but not substituting.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Visa Inc."
+            work: "Annual Report (Form 10-K) Fiscal Year 2024"
+            year: 2024
+            confidence: 0.90
+        wave_source: wave1-latour
+      - name: zombie_persistence_index
+        value: 0.15
+        # MEDIUM-LOW but rising: regulatory siege (DOJ 2024, EU MIF, Durbin) is
+        # narrowing evolutionary intelligence without replacing the machine.
+        # Stablecoin + A2A threats growing but pre-substitution as of 2026.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+            year: 2026
+            confidence: 0.82
+        wave_source: wave9-atlas-dm18-cluster-i-financial
+      - name: gravitational_weight
+        value: 0.88
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-18"
+            year: 2026
+            confidence: 0.85
+        wave_source: wave9-atlas-dm18-cluster-i-financial
+      - name: pace_layer_mismatch_stress
+        value: true
+        # TRUE by 2015+: geopolitical sanctions decisions (governance pace) being
+        # applied to card-network infrastructure-pace architecture. Durbin Amendment
+        # (2010) applied governance-pace debit-cap to infrastructure-pace debit rails.
+        # EU MIF Regulation (2015) applied governance-pace interchange cap.
+        # DOJ antitrust (2024) attacks infrastructure-pace debit-routing exclusivity.
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "European Commission"
+            work: "Regulation (EU) 2015/751 on interchange fees for card-based payment transactions"
+            year: 2015
+            confidence: 0.88
+        wave_source: wave9-atlas-dm18-cluster-i-financial
+    class_agency_delta:
+      Merchants-Large: 0.30
+      # Large merchants (Amazon, Walmart) gain power through volume-leverage:
+      # threatened Visa ban (Amazon UK 2021), negotiated custom interchange rates.
+      # EU MIF Regulation gives EU merchants ~0.3% cap on credit interchange.
+      Cardholders-Global: 0.20
+      # Rewards credit cards (airline miles, cashback — funded by interchange)
+      # transfer value from merchants to cardholders in DM-Day. CARD Act 2009
+      # limits fee abuse. Net positive for cardholders.
+      Issuing-Banks: -0.15
+      # EU MIF cap + Durbin Amendment reduce interchange yield; bank-card revenue
+      # growth relies increasingly on fee income and revolving-credit spread.
+      Independent-Small-Merchants: -0.35
+      # Small merchants lack leverage to negotiate interchange rates; absorb 2-3%
+      # on every transaction without Amazon-style volume discount.
+    throughputs:
+      - name: "Global card-payment volume (DM-Day 2024)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 30000.0
+        unit: billion_USD/yr
+        year: 2024
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.88
+        sources:
+          - author: "Visa Inc."
+            work: "Annual Report (Form 10-K) Fiscal Year 2024"
+            year: 2024
+            confidence: 0.90
+          - author: "Mastercard Incorporated"
+            work: "Annual Report (Form 10-K) 2024"
+            year: 2024
+            confidence: 0.88
+      - name: "Combined Visa + Mastercard annual net revenue (FY2024)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 61.0
+        unit: billion_USD/yr
+        year: 2024
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Visa Inc."
+            work: "Annual Report (Form 10-K) Fiscal Year 2024"
+            year: 2024
+            confidence: 0.92
+    archetype_distribution:
+      continuation: 0.50
+      collapse: 0.08
+      disciplined: 0.28
+      transformation: 0.14
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    signposts:
+      - "DOJ_debit_ruling_forces_structural_interchange_cap"
+      - "EU_PSD3_A2A_reaches_15pct_of_EU_card_volume"
+      - "stablecoin_merchant_acceptance_exceeds_5pct_global_POS"
+    canon_flag: "[CANON]"
+    confidence: 0.84
+    sources:
+      - author: "Visa Inc."
+        work: "Annual Report (Form 10-K) Fiscal Year 2024"
+        year: 2024
+        confidence: 0.90
+      - author: "Mastercard Incorporated"
+        work: "Annual Report (Form 10-K) 2024"
+        year: 2024
+        confidence: 0.88
+    wave_source: wave9-atlas-dm18-cluster-i-financial
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-bankamerica-card-1958-cooperative
+    legal_form: "Proprietary bank card program (Bank of America; paper card)"
+    year_start: 1958
+    year_end: 1966
+    notes: >
+      Bank of America launches BankAmericard September 1958 via Fresno CA unsolicited
+      "drop" of 60,000 paper cards. First general-purpose revolving-credit card at scale.
+      Proprietary program; Bank of America extends credit and handles all operations.
+      Franchise model from 1966: licenses BankAmericard program to partner banks
+      (first: Crocker National Bank, California) enabling multi-issuer network.
+
+  - form_id: org-form-visa-cooperative-1976
+    legal_form: "Dee Hock cooperative (National BankAmericard Inc. → Visa International, 1976)"
+    year_start: 1976
+    year_end: 2008
+    notes: >
+      Dee Hock founds National BankAmericard Inc. 1970 as member-bank cooperative;
+      renamed Visa International 1976. Cooperative structure: member banks own
+      shares proportional to transaction volume; one-member-one-vote on governance.
+      Simultaneously Visa USA (domestic) and Visa International (global) — maintained
+      separate boards until unified structure 2007. Cooperative governance resolved
+      collective-action problem of multi-issuer network (Hock, One from Many, 2005).
+
+  - form_id: org-form-visa-mastercard-public-corporations-2006-2008
+    legal_form: "Delaware C-corporations; NYSE-listed: Mastercard IPO May 2006 (MA), Visa IPO March 2008 (V)"
+    year_start: 2006
+    year_end: null
+    notes: >
+      Mastercard IPO May 2006: world's second-largest card network goes public.
+      Visa IPO March 2008: largest US IPO at time (~$17.9B); decoupled network from
+      bank-ownership governance. Both corporations: network-as-infrastructure model
+      (no card issuance, no credit risk). Post-IPO: public-market shareholder primacy
+      replaces bank-cooperative member primacy; board composition shifts accordingly.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-visa-mc-gen1-paper-magstripe-1958-1990
+    year_range: [1958, 1990]
+    tools:
+      - paper_card_with_embossed_pan
+      - carbon_copy_imprinter_knucklebuster
+      - telephone_voice_authorization_1960s
+      - magnetic_stripe_iso_7813_1970
+      - electronic_data_capture_terminal_1979
+      - banknet_messaging_mastercard_1966
+      - visanet_authorization_1973
+    era: DM
+    notes: >
+      Paper card era through mag-stripe standardization. Voice authorization via
+      telephone 1960s; electronic authorization terminal (Zetec ZON terminal) 1979.
+      Mag-stripe ISO 7813 standard 1970 established interoperability between networks.
+      VisaNet launched 1973 for electronic authorization; BASE I (Authorization)
+      and BASE II (Clearing/Settlement) Visa systems established through 1970s.
+
+  - generation_id: tools-visa-mc-gen2-chip-internet-1990-2014
+    year_range: [1990, 2014]
+    tools:
+      - emv_chip_card_standard_1994
+      - chip_and_pin_authentication
+      - 3d_secure_internet_auth_1999
+      - pci_dss_security_standard_2004
+      - contactless_paypass_paywave_2002
+      - iso_8583_authorization_message_standard
+    era: DM
+    notes: >
+      EMV (Europay Mastercard Visa) chip standard 1994; widespread deployment EU
+      2004–2010; US migration 2015 (liability shift). 3D Secure (Verified by Visa /
+      Mastercard SecureCode) 1999: internet-commerce authentication layer. PCI-DSS
+      Payment Card Industry Data Security Standard 2004: merchant security compliance
+      framework. Contactless: Mastercard PayPass 2002; Visa payWave 2004.
+
+  - generation_id: tools-visa-mc-gen3-tokenization-mobile-2014-2026
+    year_range: [2014, 2026]
+    tools:
+      - emv_payment_tokenization_spec_2014
+      - apple_pay_nfc_token_2014
+      - google_pay_hce_token_2015
+      - samsung_pay_mst_nfc_2015
+      - visa_direct_real_time_push_2014
+      - mastercard_send_real_time_2016
+      - open_banking_psd2_api_2018
+      - click_to_pay_2020
+    era: DM
+    notes: >
+      EMV Payment Tokenization Specification 2014: replaces PAN with a token for
+      each device; Apple Pay/Google Pay/Samsung Pay all use this token layer.
+      Visa Direct + Mastercard Send: real-time push payment capabilities (B2B,
+      P2P, insurance claims, gig-economy disbursement). Click to Pay (2020): W3C
+      Web Payment Request API integration — browsers natively support card checkout.
+      Open Banking PSD2 API layer creates account-to-account alternatives that
+      route around Visa/MC interchange; card networks respond with value-added
+      services (fraud analytics, data insights).
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Visa Inc. (NYSE: V)"
+    t_active_start: 1958
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Founded as BankAmericard September 1958 by Bank of America (Fresno CA "drop").
+      Renamed Visa International 1976 under Dee Hock cooperative structure.
+      Visa IPO March 2008: ~$17.9B, largest US IPO at the time. FY2024 net revenue
+      ~$36B; ~230B transactions processed on VisaNet; operates in 200+ countries.
+      ~80M merchant acceptance locations globally.
+
+  - instance_id: null
+    name: "Mastercard Inc. (NYSE: MA)"
+    t_active_start: 1966
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Founded as Master Charge 1966 (Interbank Card Association). Renamed Mastercard
+      1979. Mastercard IPO May 2006: NYSE: MA. FY2024 net revenue ~$25B; ~165B
+      transactions via Banknet. Operates in 210+ countries. Dual-brand competition
+      with Visa: Mastercard has slightly higher cross-border transaction focus
+      (higher share of international corridors vs. Visa's US domestic dominance).
+
+  - instance_id: null
+    name: "American Express (NYSE: AXP)"
+    t_active_start: 1958
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Founded 1850 (Wells, Fargo & Company's express-delivery rival). Financial
+      card 1958: American Express Green Card launched October 1958 (same year as
+      BankAmericard). Closed-loop variant: Amex is both network AND issuer AND
+      acquirer — no interchange to issuing banks. Higher average spend per card;
+      premium merchant discount rate (~2.7-3.0%). ~142M cards-in-force 2024.
+      ~$1.7T billed business 2024. Promotion_candidate: false — Amex closed-loop
+      is a variant pattern, not a distinct class-card typology.
+
+  - instance_id: null
+    name: "Discover Financial Services (NYSE: DFS → acquired by Capital One 2024)"
+    t_active_start: 1985
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Launched 1985 by Sears (Coldwell Banker + Dean Witter + Sears financial
+      services bundle); spun off as Discover Financial Services 2007; NYSE: DFS.
+      US-domestic closed-loop network (~5% US card volume); pioneered cashback
+      rewards (original 1% cashback 1985). Globally limited: ~50 countries via
+      UnionPay + JCB reciprocal acceptance. Capital One acquisition announced 2024;
+      pending regulatory approval as of May 2026 — potential DM duopoly challenge
+      if approved (Capital One gains own network rails).
+
+  - instance_id: null
+    name: "UnionPay (China UnionPay / CUP, 2002)"
+    t_active_start: 2002
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: semi_periphery
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      China UnionPay (CUP) founded March 2002 by People's Bank of China. ~95% of
+      China domestic card volume (~$30T+ China domestic 2024). Growing international
+      acceptance (180+ countries by 2026) but primarily tourist-corridor use outside
+      China. Dual-currency cards (UnionPay + Visa/MC) used by Chinese travelers.
+      State-owned interbank network; direct PBoC oversight. ISO 20022 aligned.
+      NOT a functional substitute for Visa/MC at non-China global POS acceptance.
+
+  - instance_id: null
+    name: "CIPS (China Interbank Payment System, 2015) — [STUB-target; see also swift-network-1973]"
+    t_active_start: 2015
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: semi_periphery
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      PBoC CIPS 2015 is the wholesale interbank analogue — NOT a retail card
+      network. Listed here for disambiguation: CIPS competes with SWIFT at the
+      wholesale B2B payment-messaging layer; UnionPay competes with Visa/MC at
+      the retail card-network layer. Both are Chinese state-directed alternatives
+      to US-dominated DM-Day payment infrastructure. [STUB-target; separate card
+      machine:cips-chinese-payment-system-2015 warranted if batch authorizes.]
+
+# ---- schema version ----
+schema_version: v0.1

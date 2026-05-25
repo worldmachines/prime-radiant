@@ -28,15 +28,21 @@
     - [x] No systematic gap surfaced ≥2 times without workaround (11 v0.2 candidates logged in `outputs/v0.2-surfaces.md`; all have honest-card workarounds; **0 operationally-blocking gaps**; no escalation to user)
 - [x] PROGRESS.md `batch-1 complete` row appended
 
-### Batch 2 — Bulk middle (~120 cards)
+### Batch 2 — Bulk middle (~120 cards target; closed at 89/116 = 77%)
 
-- [ ] Batch 2 plan written (`outputs/batch-2-plan.md`)
-- [ ] Remaining MM atlas stubs dispatched + landed (~32 cards)
-- [ ] Remaining DM atlas stubs dispatched + landed (~32 cards)
-- [ ] 6 more lineage-chain cards landed (complete the 5 canonical chains)
-- [ ] ~50 hand-curated MM-Day / MM-Dawn cards landed
-- [ ] **Batch 2 gate** (5-point; scaled to 120 cards: 10-card manual spot-check, 5-card Opus judge spot-check)
-- [ ] PROGRESS.md `batch-2 complete` row appended
+- [x] Batch 2 plan written (`outputs/batch-2-plan.md`)
+- [x] Remaining MM atlas stubs dispatched + landed (29/29: MM-02/03/05/06/07/08/11/13/15/17–21/23/24/26/28–30/32/33/35–40; MM-16 deduped vs BoE-Gold-1844; MM-25 deduped vs Conscript-Levée-1793)
+- [x] Remaining DM atlas stubs dispatched + landed (29/29: DM-02/03/05–08/10/12–23/25/26/27/29/30/31/32–35/36/37/38/39/40)
+- [x] 6 more lineage-chain cards landed (CentralBank Fiat-1971 + Military Mercantile-1300 + Drone-Cyber-2000 + InfoSubstrate Scribal-pre-1450 + SocialPlatform-1995 + University Bologna-1088)
+- [x] ~50 hand-curated MM-Day / MM-Dawn cards landed (**partial: 23 of 50** — Westphalian, Mercantilist, HRE-Habsburg, Dutch-Republic, Spanish-Empire, Tordesillas, Roman-Catholic-Tridentine, Lutheran, French-Revolutionary, Napoleonic-Code, Calvinist-Geneva, Congress-of-Vienna, Royal-Navy, US-Constitutional, Cadastral-Norman, Manorial-Carolingian, Hanseatic, Medieval-Guilds, Italian-Medici, Bills-of-Exchange, DEB, Amsterdam-Bourse, Three-Field-Crop-Rotation; **27 deferred to Batch 3** per user direction — token-budget concern, deferred-list documented in `outputs/batch-2-plan.md` §1.4 items 22-50)
+- [x] **Batch 2 lightweight gate** (per user direction: skip Opus judge + structured 10-card manual to save tokens):
+    - [x] 125/125 Pydantic round-trip on cumulative `data/cards/`
+    - [x] Cross-card validators PASS (zero §12.1.6 hard errors after sweep; 10 same-era cross_era_couplings caught + downgraded to intra-era couplings by batch-script `/tmp/sweep_12_1_6.py`)
+    - [x] Brief grep sanity (motor/parent_machine/lineage fields verified on representative subset)
+    - [ ] Opus-judge spot-check SKIPPED per user direction
+    - [ ] Structured 10-card manual SKIPPED per user direction
+- [x] PROGRESS.md `batch-2 complete` row appended (cumulative 125/360)
+- [x] **27 deferred hand-curated MM cards** rolled into Batch 3 plan + meta-supervisor prompt for future sessions (see `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md`)
 
 ### Batch 3 — Final fill (~210 cards)
 

@@ -1,0 +1,880 @@
+# Machine Card — US Interstate-Era Trucking (1935–ongoing)
+# Bucket: MM atlas MM-26, Cluster F Logistics. Standalone.
+# Closely coupled to Ford Motor + US Interstate Highway System + Walmart Logistics (on disk).
+# Schema: schema_v0.1.md | Authoring guide: card-authoring-guide.md §B, §C.1, §C.4, §C.5, §C.6, §G
+# Authored: 2026-05-25
+
+# ---- 3.1 identity / metadata ----
+id: machine:us-interstate-era-trucking-1935
+name: US Interstate-Era Trucking (1935–ongoing)
+description: >-
+  Class card for the US long-haul and regional trucking industry — the corporeal freight-delivery
+  machine that carries approximately 70% of domestic freight volume and ~80% of freight value as of
+  2024 (ATA Annual Report). The founding moment is the Motor Carrier Act of 1935 (signed by
+  President Franklin Roosevelt), which authorized the Interstate Commerce Commission (ICC) to
+  regulate interstate trucking: minimum-rate floors, market-entry certificates, route restrictions.
+  The 1935 Act created a cartelized operating environment that protected Teamsters union wage
+  floors and incumbent carriers from competition for 45 years. The machine's telos (tep4 pull):
+  point-to-point freight delivery at any point in the continental US highway network, enabling
+  just-in-time supply chains and retail logistics at national scale. Primary substrate dependency:
+  the Interstate Highway System (MM-23, on disk), which from 1956 onward provided the 48,000-mile
+  limited-access network the industry runs on. Second major inflection: the Motor Carrier Act of
+  1980 (Carter administration / Alfred Kahn deregulation campaign), which abolished ICC rate
+  floors and market-entry certificates. Deregulation halved trucking rates in real terms
+  (1980–1990) and triggered rapid Teamster membership collapse: from ~1.6M members at peak
+  (mid-1970s) to ~500k by 2000. Owner-operator class formation post-1980 is the signature
+  class_agency_delta: individual drivers became de facto independent contractors running
+  sub-economic leased equipment. The Walmart logistics explosion of the 1990s (hub-spoke
+  distribution center model) and Amazon Prime logistics of the 2000s-2010s cemented trucking
+  as the primary last-mile infrastructure for DM-era retail. MM-Dusk signals: 2021+ driver
+  shortage (ATA estimates 60,000–80,000 driver gap), Yellow Freight bankruptcy 2023 (4th-largest
+  US LTL carrier, founded 1924), autonomous-truck pilots (Aurora, Embark, TuSimple, Plus, Kodiak,
+  2018–2024), Tesla Semi production launch December 2022 (Pepsi first delivery fleet). The machine
+  is energetic_zombie per atlas: massive energy throughput (diesel fuel as primary input) persists
+  at continental scale while evolutionary intelligence (driver labor conditions, rate structures,
+  emissions) is structurally degraded and the autonomous-transition pathway is contested.
+  Sources: Belman + Belzer, Trucking in the Age of Information (2005); Levinson, The Box (2006)
+  on intermodal coupling; ATA annual reports; Viscusi + Vernon + Harrington, Economics of
+  Regulation and Antitrust 4th ed; FreightWaves coverage 2020–2024.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave9-atlas-mm26-cluster-f-logistics
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.85
+
+sources:
+  - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence_class: High, confidence: 0.88}
+  - {author: "Levinson, Marc", work: "The Box: How the Shipping Container Made the World Smaller and the World Economy Bigger", year: 2006, confidence_class: High, confidence: 0.88}
+  - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence_class: High, confidence: 0.85}
+  - {author: "Viscusi, W. Kip and Vernon, John M. and Harrington, Joseph E.", work: "Economics of Regulation and Antitrust (4th ed)", year: 2005, confidence_class: High, confidence: 0.85}
+  - {author: "FreightWaves", work: "FreightWaves industry coverage 2020–2024 (driver shortage, Yellow Freight, autonomous trucks)", year: 2024, confidence_class: High, confidence: 0.80}
+  - {author: "Atlas (Prime Radiant)", work: "research/09-atlas/dm-mm-industrial-stubs/findings.md MM-26", year: 2026, notes_path: "research/09-atlas/dm-mm-industrial-stubs/findings.md", confidence_class: High, confidence: 0.85}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal             # diesel tractor-trailers, refrigerated reefer units, LTL terminals, distribution centers — corporeal dominant
+substrate:
+  - corporeal                       # physical: diesel tractors, 53-ft trailers, refrigerated reefer units, LTL break-bulk terminals
+  - social                          # Teamsters union, owner-operators, ATA carrier associations, ICC/DOT regulatory apparatus
+  - semiotic                        # bill-of-lading standardization, ICC tariff tables, EDI load-tender protocols, load-board platforms (DAT, Truckstop.com)
+plasticity: rigid                   # 4-wheel tractor-trailer + diesel topology stable since 1935; 53-ft standard locked; chassis/kingpin interface frozen
+has_interiority: true               # carriers monitor own state: fleet tracking, ELD (electronic logging devices mandatory 2017), fuel-economy dashboards, load-board pricing
+actant_type: organization           # trucking industry as organizational actor: ATA + carriers + Teamsters + owner-operators as distributed authority
+mode_set:
+  - ORG                             # organizational: ATA, IBT Teamsters, ICC/DOT, carrier corporations, owner-operator associations
+  - TEC                             # technical: diesel drivetrain, refrigeration, GPS/ELD, autonomous-truck R&D
+  - LAW                             # legal: Motor Carrier Act 1935, Motor Carrier Act 1980, Hours of Service rules, ELD mandate 2017
+gravitational_weight: 0.85          # high — last-mile substrate for all US retail and industrial logistics; removal would collapse DM-era supply chains within weeks
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                # MM-Day apex 1935–2020; MM-Dusk onset after (driver shortage, Yellow bankruptcy, autonomous pilots)
+world_machine_phase: day
+pace_layer: infrastructure          # Brand's typology: trucking is infrastructure pace layer — backbone of supply chain, slower than commerce cycle
+regime: complicated                 # Cynefin-complicated: knowable causal chains; expert-tractable logistics engineering and rate regulation
+machine_lifespan: 200               # MM infrastructure lifespan; machine active 1935+; will persist structurally through autonomous-truck transition
+motor: pull                         # MM pull motor per seed (telos: JIT delivery to every point; pull from retail demand; complements push of highway substrate)
+heavy_or_light: heavy               # heavy capital: class-8 tractors ($150k–$200k), 53-ft trailers ($60k–$80k), refrigeration units ($30k–$50k), terminal real estate
+tep_paradigm_primary: tep4_oil_auto # paradigmatic tep4 machine: diesel + auto + mass production; trucking IS the oil-auto paradigm applied to freight
+tep_paradigm_secondary: tep5_ict   # secondary: tep5 ICT — ELD, GPS tracking, load-board platforms, autonomous-truck R&D pipeline
+tep_paradigm_contested: true        # tep4→tep5 boundary visible in autonomous-truck + EV transition; Atlas MM-26 seed (tep4)
+tep_phase: maturity                 # tep4 maturity phase; truck-freight dominant since 1980 deregulation
+tep_period: deployment
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Driver shortage 2021+ (~60,000–80,000 driver gap per ATA)"
+    target_regimes: ["carrier-labor-model", "owner-operator-lease-structure"]
+    intensity: 0.72
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-mm26
+  - name: "Autonomous-truck pilot programs threatening driver-class labor formation (Aurora, Embark, TuSimple, Kodiak 2018–2024)"
+    target_regimes: ["driver-labor-class", "owner-operator-viability"]
+    intensity: 0.55
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-mm26
+  - name: "Emissions pressure — diesel trucking ~7% of US GHG; EPA Phase 3 NOx standards 2024"
+    target_regimes: ["diesel-drivetrain", "owner-operator-fleet-economics"]
+    intensity: 0.60
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-mm26
+  - name: "Yellow Freight bankruptcy 2023 — LTL sector consolidation pressure"
+    target_regimes: ["LTL-carrier-market-structure", "unionized-carrier-viability"]
+    intensity: 0.65
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-mm26
+
+pressure_response: absorb           # industry absorbs driver shortage via pay increases, automation R&D; structural reform not yet achieved
+transition_pathway: reconfiguration
+geels_level: regime                 # trucking is regime-level: it shapes but does not constitute the landscape (highway system is landscape)
+
+# ---- 3.6 cyclical / structural position ----
+kondratiev_wave: K4                 # oil-auto Kondratiev wave origin; spans into K5
+kondratiev_phase: K_B               # deployment maturity / declining phase
+secular_cycle_phase: disintegrative # post-1980 deregulation began disintegrative arc; Teamster decline; Yellow bankruptcy 2023 confirms
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+artifact_type_in_2026: energetic_zombie  # per atlas MM-26 seed: high energy throughput (diesel at continental scale) + evolutionary intelligence insufficient (driver conditions degraded; autonomous transition contested); zombie MEDIUM
+dm_current: null                    # MM card; dm_current not applicable
+
+# ---- 3.7 temporal ----
+t_emerge: 1930                      # Federal Motor Carrier Act regulatory precursor discussions begin; ICC jurisdiction expansion debates
+t_active_start: 1935                # Motor Carrier Act of 1935 — ICC regulation of interstate trucking
+t_active_end: null                  # ongoing; will not be decommissioned even through autonomous transition
+
+# ---- 3.9 lineage (standalone — no lineage chain per constraint) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs (≥1 each; seed: highway network, diesel fuel, ICC framework, Teamsters, trailer capital) ----
+inputs:
+  - name: "US Interstate Highway System access — corporeal substrate dependency"
+    flow_type: matter
+    commodity: null                 # highway network as matter substrate; not in Smil enum; flagged schema-extension candidate
+    quantity: null                  # class-level; 48,000 miles of interstate access as enabling substrate
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.92
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.88}
+      - {author: "Levinson, Marc", work: "The Box", year: 2006, confidence: 0.85}
+
+  - name: "Diesel fuel — primary energy input for class-8 tractors"
+    flow_type: energy
+    commodity: oil                  # diesel = oil-derived; nearest Smil enum value
+    quantity: 54000.0               # ~54B gallons diesel/yr consumed by US trucking 2024 (ATA); ~18% of US diesel demand
+    unit: million gallons/yr
+    year: 2024
+    eroi: 10.0                      # refined diesel EROI ~10:1 (Smil 2017 range); [EXTRAP-threshold]
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.80
+    sources:
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.85}
+      - {author: "Smil, Vaclav", work: "Energy and Civilization: A History", year: 2017, confidence: 0.85}
+
+  - name: "ICC / DOT regulatory framework — market-entry + rate governance"
+    flow_type: semiotic             # statutory authority as semiotic input enabling market structure
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Viscusi, W. Kip and Vernon, John M. and Harrington, Joseph E.", work: "Economics of Regulation and Antitrust (4th ed)", year: 2005, confidence: 0.88}
+
+  - name: "Teamsters union labor — IBT driver workforce (peak 1.6M members mid-1970s)"
+    flow_type: information          # labor = coordination/information in Bryant ontology; Teamsters as organizational labor input
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.88}
+
+  - name: "Trailer fleet capital — 53-ft dry van, reefer, flatbed, tanker"
+    flow_type: capital
+    commodity: capital_florin       # financial capital invested in trailer fleet
+    quantity: null                  # class-level; US trailer fleet ~7M units 2024; not separately financialized at class level
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.80}
+
+# ---- outputs ----
+outputs:
+  - name: "JIT freight delivery infrastructure — point-to-point national coverage"
+    flow_type: information          # freight delivery as coordination/logistics output enabling downstream supply chains
+    delanda_flow: material
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.88}
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.85}
+
+  - name: "Retail supply chain substrate — Walmart, Amazon, grocery distribution (70% US freight volume)"
+    flow_type: matter
+    commodity: null                 # poly-commodity; retail goods in aggregate; not in Smil enum
+    quantity: null                  # ~70% of US domestic freight volume by mode; value metric not a Smil quantity
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.88}
+
+  - name: "Refrigerated food logistics (reefer) — cold-chain national coverage"
+    flow_type: matter
+    commodity: food_kcal            # refrigerated transport as food-delivery output; food_kcal as Smil proxy
+    quantity: null                  # class-level; US reefer fleet ~400k units 2024; food tonnage not separately tracked
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.82}
+
+  - name: "Motor Carrier Act 1980 deregulation precedent (semiotic byproduct)"
+    flow_type: semiotic             # deregulation as semiotic output: template for airline deregulation (1978), railroad Staggers Act (1980)
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Viscusi, W. Kip and Vernon, John M. and Harrington, Joseph E.", work: "Economics of Regulation and Antitrust (4th ed)", year: 2005, confidence: 0.85}
+
+  - name: "CO2 emissions — diesel trucking byproduct (~7% US GHG)"
+    flow_type: matter
+    commodity: null                 # CO2 not in Smil ~30-value enum; flagged schema-extension candidate (commodity: co2_transport_emissions)
+    quantity: 450.0                 # ~450M tonnes CO2/yr from US trucking 2024 (EPA); ~7% of total US GHG [CANON]
+    unit: million tonnes CO2/yr
+    year: 2024
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.85}
+
+target: >-
+  Point-to-point freight delivery at any node in continental US highway network;
+  JIT supply-chain last-mile for retail and industrial logistics;
+  70% US freight volume + 80% freight value as of 2024 (ATA)
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.55    # moderate: trucking routes are network-dependent not geographically fixed; routing is flexible within the highway topology
+delanda_coding: 0.65                # moderate-high: Hours of Service rules, weight limits, ELD mandate, carrier operating authority; declines post-1980 deregulation
+black_box_depth: 3                  # shipper → carrier/3PL → driver → consignee; relatively transparent vs. maritime
+purification_index: 0.30            # low: trucking openly entangled with oil industry, Teamsters politics, retail logistics, highway subsidy
+double_click_error: false
+opp_strength: 0.82                  # high: no substitute for last-mile parcel + LTL delivery at US continental scale; rail cannot substitute for last-mile
+dynamics_model: hybrid
+
+# ---- state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    unit: fraction of US freight trackable via ELD/GPS (2024 post-ELD mandate)
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.85}
+    wave_source: wave9-atlas-mm26
+
+  - name: fiat_progress_credibility
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    unit: composite credibility of trucking-as-progress narrative (2026 declining from 1965 peak)
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.78}
+      - {author: "FreightWaves", work: "FreightWaves industry coverage 2020–2024", year: 2024, confidence: 0.72}
+    wave_source: wave9-atlas-mm26
+
+  - name: mm_byproduct_load
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    unit: composite byproduct index (CO2 emissions + driver-health externalities + highway wear)
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.82}
+    wave_source: wave9-atlas-mm26
+
+  - name: zombie_persistence_index
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    unit: fraction (driver-shortage severity + deferred-labor conditions + Yellow-Freight bankruptcy signal)
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "FreightWaves", work: "FreightWaves industry coverage 2020–2024", year: 2024, confidence: 0.78}
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.75}
+    wave_source: wave9-atlas-mm26
+
+  - name: class_agency_delta
+    value: "[STUB] per-snapshot dict — see phase_snapshots below for Teamster vs. owner-operator vs. shipper trajectory"
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.80}
+    wave_source: wave9-atlas-mm26
+
+  - name: opp_strength
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.82}
+    wave_source: wave1-latour
+
+  - name: gravitational_weight
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Atlas (Prime Radiant)", work: "research/09-atlas/dm-mm-industrial-stubs/findings.md MM-26", year: 2026, confidence: 0.82}
+    wave_source: wave1-bryant
+
+  - name: delanda_territorialization
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.78}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Viscusi, W. Kip and Vernon, John M. and Harrington, Joseph E.", work: "Economics of Regulation and Antitrust (4th ed)", year: 2005, confidence: 0.80}
+    wave_source: wave1-delanda
+
+# ---- intra-era couplings (MM ↔ MM; ≥3 required) ----
+couplings:
+  - id: coupling:trucking-depends-on-interstate-highway
+    target_id: machine:us-interstate-highway-system-1956   # ON DISK — MM-23; primary substrate dependency
+    kind: depends_on
+    strength: 0.95
+    temporal_window: [1956, null]
+    canon_flag: '[CANON]'
+    confidence: 0.92
+    causal_kind: structural
+    wave_source: wave9-atlas-mm26
+
+  - id: coupling:trucking-complements-container-shipping
+    target_id: machine:container-shipping-sealand-1956     # ON DISK — MM-22; intermodal drayage
+    kind: complements
+    strength: 0.82
+    temporal_window: [1956, null]
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    causal_kind: structural
+    wave_source: wave9-atlas-mm26
+
+  - id: coupling:trucking-customer-of-standard-oil
+    target_id: machine:standard-oil-1870                   # ON DISK — diesel fuel supply chain
+    kind: customer_of
+    strength: 0.88
+    temporal_window: [1935, null]
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    causal_kind: structural
+    wave_source: wave9-atlas-mm26
+
+  - id: coupling:trucking-regulated-by-new-deal-admin-state
+    target_id: machine:us-new-deal-admin-state-1933        # ON DISK — ICC = New-Deal-derivative administrative apparatus
+    kind: regulated_by
+    strength: 0.88
+    temporal_window: [1935, 1995]                          # ICC abolished 1995 (ICC Termination Act); successor: FMCSA under DOT
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    causal_kind: structural
+    wave_source: wave9-atlas-mm26
+
+# ---- cross-era couplings (MM → DM; substrate provision to DM-era logistics) ----
+cross_era_couplings:
+  - id: cross-era:trucking-substrate-provision-walmart
+    target_id: machine:walmart-logistics-complex-1962      # ON DISK — DM machine; Walmart DM-era
+    kind: substrate_provision
+    path_type: corporeal                                   # Walmart's hub-spoke DC model runs entirely on trucking's corporeal substrate
+    temporal_window: [1970, null]                          # Walmart DC model maturing from early-1970s
+    strength: 0.90
+    severity_scalar: 0.88
+    confidence: 0.88
+    observable_signal: >-
+      Walmart's everyday-low-price distribution model (hub-spoke regional DCs → store
+      replenishment) is structurally constituted by the trucking industry: Walmart owns
+      one of the largest private truck fleets in the US (~9,000 tractors, ~80,000 trailers
+      as of 2024) and relies on third-party carriers for surge capacity. The hub-spoke
+      DC model pioneered by Walton at Bentonville in the 1970s–1990s directly required
+      the post-1980 deregulated trucking market (lower rates, flexible routing) as enabling
+      substrate. No substitute path at Walmart's replenishment density and frequency.
+    programmer_machine_id: null    # substrate_provision: null per Castells rule
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+  - id: cross-era:trucking-substrate-provision-amazon
+    target_id: machine:amazon-commerce-platform-1994       # ON DISK — DM machine; Amazon Prime same-day last-mile
+    kind: substrate_provision
+    path_type: corporeal                                   # Amazon Prime last-mile delivery is trucking industry substrate
+    temporal_window: [2005, null]                          # Amazon Prime launch 2005; last-mile trucking dependency from this point
+    strength: 0.88
+    severity_scalar: 0.85
+    confidence: 0.85
+    observable_signal: >-
+      Amazon Prime same-day and next-day delivery depends structurally on the trucking
+      industry: Amazon Logistics (in-house carrier, ~100k drivers by 2024), UPS, FedEx,
+      and USPS last-mile contractors all operate as trucking-class machines on the same
+      highway substrate. Amazon's fulfillment network (400+ DCs) runs entirely on
+      truck freight for inbound replenishment from container ports and outbound last-mile.
+      The trucking machine provides foundational corporeal substrate; Amazon extracts
+      DM-era value from it via platform logistics routing without funding driver labor
+      conditions or infrastructure maintenance.
+    programmer_machine_id: null    # substrate_provision: null
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+  - id: cross-era:trucking-substrate-provision-uber-freight
+    target_id: machine:uber-rideshare-gig-platform-2009   # ON DISK — DM machine; Uber Freight subsidiary
+    kind: substrate_provision
+    path_type: corporeal                                   # Uber Freight (2017+) is a digital load-board operating on trucking's corporeal substrate
+    temporal_window: [2017, null]                          # Uber Freight launch 2017
+    strength: 0.55
+    severity_scalar: 0.45
+    confidence: 0.65
+    observable_signal: >-
+      Uber Freight (launched May 2017) is a spot-market load-board platform that routes
+      freight brokerage transactions on top of the existing trucking carrier substrate.
+      Uber the platform provides no trucks; it extracts brokerage margin from the
+      corporeal machine. Weak coupling compared to Walmart/Amazon: Uber Freight's
+      market share of US truck brokerage ~1–2% as of 2024; the MM trucking substrate
+      exists independently of Uber Freight.
+    programmer_machine_id: null    # substrate_provision: null
+    canon_flag: '[EXTRAP]'         # confidence 0.65 < 0.70; conservative; Uber Freight trajectory uncertain
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- phase snapshots (3 required per constraint: MM-Day-mid, MM-Day-late, MM-Dusk) ----
+phase_snapshots:
+  - id: snapshot:trucking-mm-day-mid-1935-1980
+    era: MM
+    phase: day
+    year_range: [1935, 1980]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.55
+        unit: fraction of interstate freight tracked by ICC-required manifest filing
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Viscusi, W. Kip and Vernon, John M. and Harrington, Joseph E.", work: "Economics of Regulation and Antitrust (4th ed)", year: 2005, confidence: 0.82}
+        wave_source: wave9-atlas-mm26
+      - name: fiat_progress_credibility
+        value: 0.85
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.82}
+        wave_source: wave9-atlas-mm26
+      - name: mm_byproduct_load
+        value: 0.35
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.75}
+        wave_source: wave9-atlas-mm26
+      - name: zombie_persistence_index
+        value: 0.05
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.78}
+        wave_source: wave9-atlas-mm26
+      - name: opp_strength
+        value: 0.70
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Viscusi, W. Kip and Vernon, John M. and Harrington, Joseph E.", work: "Economics of Regulation and Antitrust (4th ed)", year: 2005, confidence: 0.78}
+        wave_source: wave1-latour
+    throughputs:
+      - name: "US truck freight volume — ICC-era cartelized market (1965)"
+        flow_type: matter
+        commodity: null             # poly-commodity freight; not in Smil enum
+        quantity: null              # [STUB] class-level aggregate not independently verified per this period
+        unit: billion ton-miles/yr
+        year: 1965
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.55
+        sources:
+          - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.72}
+    class_agency_delta:
+      Teamsters-vs-Carrier-Management: 0.75          # Teamsters peak power 1950s–1970s; IBT 1.6M members; Hoffa-era negotiating leverage
+      Trucking-Industry-vs-Rail-Industry: 0.60       # trucking displacing rail freight (post-WWII); tonnage shift from rail to truck 1945–1980
+      ICC-Regulators-vs-New-Entrants: 0.80           # ICC cartel tightly controlled: market-entry certificates required; rates floor enforced; incumbents protected
+      Shippers-vs-ICC-Rate-Floors: -0.50             # shippers paid above-market rates due to cartel; no competitive alternatives authorized
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.85}
+      - {author: "Viscusi, W. Kip and Vernon, John M. and Harrington, Joseph E.", work: "Economics of Regulation and Antitrust (4th ed)", year: 2005, confidence: 0.82}
+    wave_source: wave9-atlas-mm26
+
+  - id: snapshot:trucking-mm-day-late-1980-2020
+    era: MM
+    phase: day
+    year_range: [1980, 2020]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.80
+        unit: fraction of freight trackable via carrier reporting + early GPS/EDI systems
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.82}
+        wave_source: wave9-atlas-mm26
+      - name: fiat_progress_credibility
+        value: 0.60
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.80}
+        wave_source: wave9-atlas-mm26
+      - name: mm_byproduct_load
+        value: 0.60
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.78}
+        wave_source: wave9-atlas-mm26
+      - name: zombie_persistence_index
+        value: 0.30
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.75}
+        wave_source: wave9-atlas-mm26
+      - name: opp_strength
+        value: 0.82
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.82}
+        wave_source: wave1-latour
+    throughputs:
+      - name: "US truck freight volume — deregulated market (2000)"
+        flow_type: matter
+        commodity: null
+        quantity: 1600.0            # ~1.6T ton-miles/yr US trucking 2000 (ATA); [CANON]
+        unit: billion ton-miles/yr
+        year: 2000
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.82}
+      - name: "Diesel fuel consumption — mature deregulated fleet (2000)"
+        flow_type: energy
+        commodity: oil
+        quantity: 35000.0           # ~35B gallons diesel/yr US trucking 2000 estimate; [EXTRAP]
+        unit: million gallons/yr
+        year: 2000
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.60
+        sources:
+          - {author: "Smil, Vaclav", work: "Energy and Civilization: A History", year: 2017, confidence: 0.70}
+    class_agency_delta:
+      Teamsters-vs-Owner-Operators: -0.55            # post-1980 deregulation collapses Teamster wage floors; owner-operator class forms but sub-economically
+      Owner-Operators-vs-Carrier-Capital: -0.45      # owner-operators structurally weak: lease terms loaded toward carriers; equipment debt servicing
+      Walmart-as-Shipper-vs-Carriers: 0.70           # Walmart's monopsony buying power post-deregulation forces carrier rate compression
+      Mass-Trucker-Class-vs-Shipper-Class: -0.40     # deregulation + Walmart + Amazon shift power to shippers; driver conditions deteriorate
+    pace_layer_mismatch_stress: true                 # deregulated rate competition + declining wages + increasing highway maintenance costs = mismatch
+    regime_fragility_counter: 2
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.88}
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.82}
+    wave_source: wave9-atlas-mm26
+
+  - id: snapshot:trucking-mm-dusk-2020-2026
+    era: MM
+    phase: dusk
+    year_range: [2020, 2026]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.90
+        unit: fraction trackable via ELD mandate 2017 + GPS/TMS platforms
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.85}
+        wave_source: wave9-atlas-mm26
+      - name: fiat_progress_credibility
+        value: 0.35
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - {author: "FreightWaves", work: "FreightWaves industry coverage 2020–2024", year: 2024, confidence: 0.75}
+          - {author: "Belman, Dale and Belzer, Michael H.", work: "Trucking in the Age of Information", year: 2005, confidence: 0.72}
+        wave_source: wave9-atlas-mm26
+      - name: mm_byproduct_load
+        value: 0.78
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.82}
+        wave_source: wave9-atlas-mm26
+      - name: zombie_persistence_index
+        value: 0.55
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "FreightWaves", work: "FreightWaves industry coverage 2020–2024", year: 2024, confidence: 0.80}
+        wave_source: wave9-atlas-mm26
+      - name: opp_strength
+        value: 0.82
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.85}
+        wave_source: wave1-latour
+      - name: gravitational_weight
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Atlas (Prime Radiant)", work: "research/09-atlas/dm-mm-industrial-stubs/findings.md MM-26", year: 2026, confidence: 0.82}
+        wave_source: wave1-bryant
+    throughputs:
+      - name: "US truck freight volume 2024"
+        flow_type: matter
+        commodity: null
+        quantity: 2000.0            # ~2.0T ton-miles/yr US trucking 2024 (ATA); [CANON]
+        unit: billion ton-miles/yr
+        year: 2024
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.88}
+      - name: "Diesel fuel consumption 2024"
+        flow_type: energy
+        commodity: oil
+        quantity: 54000.0           # ~54B gallons diesel/yr US trucking 2024 (ATA)
+        unit: million gallons/yr
+        year: 2024
+        eroi: 10.0                  # [EXTRAP-threshold]
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.80
+        sources:
+          - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.85}
+          - {author: "Smil, Vaclav", work: "Energy and Civilization: A History", year: 2017, confidence: 0.82}
+    class_agency_delta:
+      Teamsters-vs-Owner-Operators: -0.65            # Teamsters ~500k members 2024 (from 1.6M peak); Yellow Freight 2023 bankruptcy removes largest Teamster carrier
+      Owner-Operators-vs-Platform-Brokers: -0.55     # Uber Freight, Echo, Convoy extract brokerage margin; owner-operators face spot-rate volatility
+      Autonomous-Truck-Capital-vs-Driver-Class: 0.40 # Aurora/TuSimple/Kodiak autonomous pilots threaten driver-class long-run viability; capital gaining
+      Shippers-vs-Carriers-2021-Rate-Spike: -0.30   # COVID disruption reversed briefly in 2021–2022 rate spike; shippers lost leverage; reverted by 2023
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 4
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.08
+      disciplined: 0.25
+      transformation: 0.12
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "American Trucking Associations", work: "ATA American Trucking Trends (annual report)", year: 2024, confidence: 0.88}
+      - {author: "FreightWaves", work: "FreightWaves industry coverage 2020–2024", year: 2024, confidence: 0.80}
+    wave_source: wave9-atlas-mm26
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-1935-icc-regulation
+    legal_form: "Motor Carrier Act 1935 — ICC regulation: minimum rates, market-entry certificates, route restrictions"
+    year_start: 1935
+    year_end: 1980
+    notes: >-
+      Signed by FDR August 9 1935. Extended ICC authority from railroads to interstate motor carriers.
+      Required 'certificate of public convenience and necessity' for market entry (cartel entry control).
+      Set minimum-rate floors via ICC tariff bureaus. Protected Teamsters wage floors by limiting
+      price competition. Created 45-year cartelized operating environment. Teamsters IBT peaked at
+      ~1.6M members mid-1970s under this regime. James Hoffa (IBT president 1957–1971) indicted 1964;
+      disappeared July 30 1975. Regulatory model challenged by Alfred Kahn (CAB deregulation 1978)
+      and Carter administration economists from late-1970s.
+  - form_id: org-form-1980-deregulation
+    legal_form: "Motor Carrier Act 1980 — deregulation: ICC rate floors + entry controls abolished"
+    year_start: 1980
+    year_end: 1995
+    notes: >-
+      Signed by Carter July 1 1980. Abolished ICC minimum-rate tariff bureaus. Loosened market-entry
+      certificate requirements. Real trucking rates fell 25–50% in real terms 1980–1990 (Viscusi et al).
+      Teamster membership collapsed: ~500k by 2000 from 1.6M peak. Owner-operator class formation
+      accelerated: ~350k independent owner-operators 2024 (ATA). ICC Termination Act 1995 abolished
+      ICC entirely; successor authority to FMCSA (Federal Motor Carrier Safety Administration) under DOT.
+  - form_id: org-form-2017-eld-mandate
+    legal_form: "ELD Mandate (FMCSA 2017) — Electronic Logging Device required on all interstate carriers"
+    year_start: 2017
+    year_end: null
+    notes: >-
+      FMCSA Final Rule effective December 2017. Replaced paper logs with tamper-resistant electronic
+      devices. Hours of Service (HoS) compliance enforcement tightened: 11-hour drive limit per day,
+      14-hour on-duty window. Owner-operator impact: ELD exposed HoS violations common under paper
+      logs; effective capacity tightened ~5–8% (ATA estimate). Contributed to 2021 driver-shortage
+      severity. Tesla Semi production launch December 2022 (Pepsi 21 trucks; initial 500-mile range).
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-1935-1956-pre-interstate
+    year_range: [1935, 1956]
+    tools:
+      - icc_tariff_bureau_rate_filing
+      - certificate_of_public_convenience_and_necessity
+      - gas_engine_tractor_pre_diesel
+      - paper_bill_of_lading
+      - teamsters_master_freight_agreement
+    era: MM
+    notes: "ICC-cartel era before interstate highway; two-lane US highway system; gas tractor; Teamsters contract coverage."
+  - generation_id: tools-1956-1980-interstate-diesel
+    year_range: [1956, 1980]
+    tools:
+      - diesel_class8_tractor_cummins_caterpillar
+      - 48ft_trailer_standardized
+      - interstate_highway_limited_access_lanes
+      - icc_tariff_bureau_rate_setting
+      - teamsters_national_master_freight_agreement_1964
+    era: MM
+    notes: "Interstate highway + diesel tractor combination creates continental-scale freight network. Teamsters NMFA 1964 sets national wage floor."
+  - generation_id: tools-1980-2020-deregulated-digital
+    year_range: [1980, 2020]
+    tools:
+      - 53ft_trailer_standard_post_deregulation
+      - edi_214_load_tender_protocol
+      - gps_fleet_tracking
+      - load_board_dat_truckstop
+      - owner_operator_lease_independent_contractor_model
+      - refrigerated_reefer_unit_thermo_king
+    era: MM
+    notes: "Deregulation + digital load-boards + owner-operator lease model. 53-ft standard (allowed 1982 STAA). GPS tracking from mid-1990s."
+  - generation_id: tools-2020-2026-eld-autonomous-ev
+    year_range: [2020, 2026]
+    tools:
+      - electronic_logging_device_eld_fmcsa_2017
+      - autonomous_truck_lidar_stack_aurora_embark
+      - tesla_semi_bev_class8
+      - uber_freight_spot_load_platform
+      - tms_transportation_management_system
+    era: MM
+    notes: "ELD mandate (2017); Tesla Semi launch Dec 2022; Aurora commercial launch Texas 2024; Uber Freight spot brokerage."
+
+# ---- notable instances (4-6 per constraint) ----
+notable_instances:
+  - instance_id: null
+    name: "Yellow Freight System (1924–2023)"
+    t_active_start: 1924
+    t_active_end: 2023
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Founded 1924 Clarksville TN. At peak: 4th-largest US LTL carrier; ~30k Teamster employees.
+      Filed Chapter 11 bankruptcy August 6 2023 — largest US trucking bankruptcy in history.
+      Bankruptcy attributed to: Teamsters pension obligations, pandemic disruption, management-union
+      strife over YRC-Yellow merger, competition from non-union carriers (Old Dominion, XPO).
+      Yellow's fleet (~14k trucks; ~42k trailers) auctioned 2023–2024. Signal for MM-Dusk zombie status.
+
+  - instance_id: null
+    name: "ABF Freight System (ArcBest, 1923–ongoing)"
+    t_active_start: 1923
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: energetic_zombie
+    notes: >-
+      Fort Smith AR LTL carrier; unionized Teamsters carrier surviving post-Yellow; ArcBest parent.
+      ~10k Teamster employees 2024. Energetic zombie: maintains Teamster labor contract + pension
+      obligations under competitive pressure from non-union carriers. Smaller than Yellow at bankruptcy.
+
+  - instance_id: null
+    name: "J.B. Hunt Transport Services (1961–ongoing)"
+    t_active_start: 1961
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Lowell AR; one of largest US truckload carriers ~2024; pioneered intermodal (JBHT-BNSF
+      Intermodal Partnership 1989 — truck trailer on flatcar, then container drayage). Market cap
+      ~$18B 2024. Non-union. Intermodal revenue ~40% of total. Live: successfully adapting to
+      intermodal + digital load-board era.
+
+  - instance_id: null
+    name: "International Brotherhood of Teamsters (IBT, 1903–ongoing)"
+    t_active_start: 1903
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: intelligent_ghost
+    notes: >-
+      Founded 1903. Peak ~1.6M members mid-1970s. James Hoffa IBT president 1957–1971; indicted
+      1964 (jury tampering/fraud); imprisoned 1967; pardoned 1971; disappeared July 30 1975.
+      Deregulation 1980 collapsed Teamster trucking membership. ~500k members 2024 total (including
+      UPS; IBT-UPS contract 2023 largest private-sector collective bargaining agreement US).
+      intelligent_ghost: institutional capacity intact (UPS contract victory 2023) but trucking-
+      sector power withdrawn; Yellow Freight bankruptcy 2023 removes largest Teamster carrier.
+
+  - instance_id: null
+    name: "Schneider National (1935–ongoing)"
+    t_active_start: 1935
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Green Bay WI; founded same year as Motor Carrier Act 1935 (Al Schneider). One of three
+      largest US truckload carriers; IPO NYSE 2017 (SNDR). Non-union. Intermodal + truckload.
+      ~50k trailers, ~12k tractors 2024. Live: digitally adapting.
+
+  - instance_id: null
+    name: "Tesla Semi (2022–ongoing)"
+    t_active_start: 2022
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: null
+    artifact_type_in_2026: live
+    notes: >-
+      First production delivery December 1 2022 to PepsiCo (21 trucks; Sacramento→Modesto
+      500-mile route). Class-8 BEV (Battery Electric Vehicle) tractor. Megawatt Charging
+      System (MCS) required; ~70 kWh/100mi. 300–500 mile range. Autonomous hardware capable
+      (Full Self-Driving stack). As of 2024: ~50 trucks delivered; production ramp slow.
+      Represents DM-LM boundary probe for MM trucking machine; transition instrument not yet
+      proven at class-8 scale.
