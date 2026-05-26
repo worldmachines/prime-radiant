@@ -1,0 +1,1566 @@
+# =====================================================================
+# Machine Card: Gramsci Gap-Bridging Collective (class) — LM-Dawn
+# id: machine:gramsci-gap-bridging-collective-class
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Status: proposed
+# Authored: 2026-05-26 — Phase 1 Batch 3.g (cumulative 182→192/360)
+# Bucket: LM-Dawn extrap / §1.2(d) Wave-0 LM mechanism enumeration #34
+# Concept: Wave-0 transition-mechanism class — Gramsci interregnum
+#   framing ("the old world is dying, the new world struggles to be born;
+#   now is the time of monsters") enacted as an LM-Dawn collective form.
+#   Distinct from proletarianization-reversal-class (craft-recovery from
+#   DM extraction) and argument-of-progress-collective-class (community-
+#   level deliberative-progress contestation). THIS machine specifically
+#   inhabits the DM-Dusk / LM-Dawn GAP as productive transition-substrate.
+#   The defining quality: conscious bridging discipline — the collective
+#   knows it operates in the interregnum, and its labor IS the bridging.
+# Hard invariants:
+#   motor=null (§12.1.2 HF1); parent_machine=LM; regime=chaotic;
+#   confidence 0.30–0.45; canon_flag=[EXTRAP]; class_card=true;
+#   lineage_substrate=hybrid; ≥3 cross_era_couplings (§12.2.2); 6 authored.
+# v0.2 workarounds applied:
+#   - substrate: [social, semiotic, cognitive] + [STUB-substrate-enum-gap]
+#     (institutional substrate not in SubstrateType enum)
+#   - InstanceRef.instance_id (not id); canon_flag in InstanceRef.notes
+#   - PolityScope.planetary (not global)
+#   - pace_layer scalar (governance primary)
+#   - Commodity null + [STUB] for: members-mobilized, communities-bridged,
+#     transition-events-organized, real-utopia-experiments,
+#     platform-coops-launched, transition-publications
+#   - EmergenceSubtype: not used (subtype interregnum_bridging in description)
+#   - MachineSnapshot.id required — set on all snapshots
+# Round-trip tested: uv run python -c "import yaml; from prime_radiant.schema
+#   import Machine; m = Machine(**yaml.safe_load(open(
+#   'data/cards/gramsci-gap-bridging-collective-class.yaml'))); print('OK', m.id)"
+# =====================================================================
+
+# ---- §3.1 Required identity / metadata ----
+id: machine:gramsci-gap-bridging-collective-class
+name: "Gramsci Gap-Bridging Collective (LM-Dawn class)"
+description: >
+  Class card for LM-Dawn collectives whose central purpose is to
+  consciously inhabit the Gramscian interregnum — the gap between the
+  dying DM-Dusk world and the struggling LM-Dawn world — as a
+  productive transition-substrate. The defining quality is BRIDGING
+  DISCIPLINE: these collectives know they operate in the interregnum
+  (Gramsci, Prison Notebooks 1929-35: "the old world is dying, the new
+  world struggles to be born; now is the time of monsters"), and their
+  primary labor is holding the gap open long enough for LM-form
+  coordination practices to consolidate, without being captured by either
+  DM-Dusk lock-in (e.g., platform-dependence, venture-capital absorption)
+  or LM-Dawn romanticism (e.g., disconnected-utopianism, prefigurative-
+  community insularity).
+
+  Theoretical anchors: Gramsci interregnum (Prison Notebooks, 1929-35);
+  Erik Olin Wright "Real Utopias" (2010) — "interstitial and symbiotic
+  transformation" as viable transition strategy; Bernard Stiegler
+  "Pharmacology of the Anthropocene" (2018) — pharmakon framing of DM
+  platform affordances (both poison and remedy); Geoff Mulgan "Another
+  World is Possible" (2022) — social innovation ecosystems as transition-
+  substrate; Kate Raworth Doughnut Economics (2017) — city-level
+  interregnum bridging; Wave-0 LM substitute for MM Fiat Progress (Rao
+  DM II); Wave-0 transition_pathway = de_alignment_re_alignment.
+
+  Named instances [EXTRAP]: Stiegler's Plaine Commune Internation
+  Institute (2010s; explicit DM→LM bridge institute; pharmakon practice);
+  Trebor Scholz's Platform Cooperativism Consortium (PCC, 2014+; ~150
+  affiliated coops; platform substrate used for cooperative ends);
+  Dark Mountain Project (2009+; Paul Kingsnorth; literary-cultural bridge
+  for ecological-civilizational transition; Uncivilisation manifestos);
+  Real Utopias Project (Erik Olin Wright, ~2010s; "real utopias" framework
+  for transition: interstitial + symbiotic + ruptural strategies); US
+  Solidarity Economy Network + Brazil Solidarity Economy Network (~20K
+  member-orgs cumulative; cooperative + commons + mutual-aid weave);
+  Doughnut Economics Action Lab (Kate Raworth, 2018+; Amsterdam + Brussels
+  + ~60 city pilots; Doughnut as interregnum bridging tool); Transition
+  Initiative (post-Rob Hopkins; Totnes 2006 → ~1500 communities by 2020;
+  energy descent + transition culture practice); Hivos Knowledge Programme
+  (~200 grantees on transition work; Global South bridge); P2P Foundation
+  (Michel Bauwens; ~25K member network; commons transition framework).
+
+  Structural features: (1) explicit interregnum awareness — the collective
+  names the gap and organizes its practice around navigating it; (2)
+  dual-capture resistance — both DM-capture and LM-utopianism are
+  named failure modes; (3) platform substrate use without platform
+  capture — uses DM affordances (internet, open-source, social platforms)
+  as bridging infrastructure while preventing full absorption by DM logic;
+  (4) real-utopia discipline — Wright's criterion: "real utopias" must be
+  viable (non-suicidal under current conditions), achievable (path exists
+  from here), and desirable (constitutes good society if achieved);
+  (5) pace_layer spans governance + culture; governance primary because
+  bridging requires political/institutional negotiation, not just prefigurative
+  practice; (6) lineage_substrate=hybrid: both institutional (cooperative
+  lineage, social movement archive) and technical_memory (Stiegler: the
+  platform affordances and DM tools that bridge collectives re-purpose).
+
+  Distinct from sibling LM class cards:
+  proletarianization-reversal-class (inverts craft-stripping; inward-
+  focused; this card is gap-facing, transition-bridging); argument-of-
+  progress-collective-class (holds plural progress arguments; this card
+  specifically inhabits the GAP as productive substrate); degrowth-
+  municipalism-class (municipal governance form; this card is network-
+  and-institute form, not municipally-anchored). The Gramsci-gap-bridging
+  class is the most explicitly transition-conscious: it holds the
+  interregnum as its operating condition, not as a failure state to exit.
+
+  All quantitative values [EXTRAP]; framing [CANON] per Wave-0 LM
+  mechanism enumeration #34 + Gramsci Prison Notebooks interregnum.
+  confidence band 0.30-0.45 per embedded constraints (LM-Dawn; [EXTRAP]
+  throughout). Interregnum_bridging subtype carried in this description.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+canon_flag: "[EXTRAP]"
+confidence: 0.35
+sources:
+  - author: Gramsci, Antonio
+    work: "Prison Notebooks (1929-35)"
+    year: 1971
+    confidence_class: High
+    confidence: 0.90
+    notes: >
+      Primary anchor. Interregnum framing: 'The old world is dying, the
+      new world struggles to be born; now is the time of monsters.'
+      Q13 §23; Q7 §16. Translated Hoare & Smith (1971). [CANON] for
+      conceptual framing; [EXTRAP] for LM-machine instantiation.
+  - author: Wright, Erik Olin
+    work: "Envisioning Real Utopias"
+    year: 2010
+    confidence_class: High
+    confidence: 0.85
+    notes: >
+      Real Utopias framework: interstitial, symbiotic, and ruptural
+      transformation strategies. Empirical anchor for named instances
+      (Real Utopias Project series: associational democracy, gender
+      equality, recasting egalitarianism, etc.). Wright's criteria for
+      viable transition institutions inform card's structural features.
+  - author: Stiegler, Bernard
+    work: "Automatic Society vol. 1 — The Future of Work"
+    year: 2016
+    confidence_class: High
+    confidence: 0.85
+    notes_path: "phase-0-DONE-schema/outputs/notes/oq-6-14.md"
+    notes: >
+      Pharmacology framing: DM platforms as pharmakon (poison + remedy).
+      Plaine Commune Internation Institute as named instance. lineage_
+      substrate=hybrid rationale. proletarianization_risk on bridge
+      collectives that use platform affordances.
+  - author: Stiegler, Bernard
+    work: "Pharmacology of the Anthropocene"
+    year: 2018
+    confidence_class: High
+    confidence: 0.82
+    notes: >
+      Pharmakon practice as bridge discipline: using DM tools without
+      being captured by DM logic. Organological milieu concept.
+  - author: Raworth, Kate
+    work: "Doughnut Economics: Seven Ways to Think Like a 21st-Century Economist"
+    year: 2017
+    confidence_class: High
+    confidence: 0.80
+    notes: >
+      DEAL as interregnum bridging instrument; Amsterdam + ~60 city
+      pilots as named instances. Doughnut as transition-substrate metric.
+  - author: Mulgan, Geoff
+    work: "Another World is Possible: How to Reignite Social and Political Imagination"
+    year: 2022
+    confidence_class: High
+    confidence: 0.78
+    notes: >
+      Social innovation ecosystems as transition-substrate; named
+      instances include solidarity economy networks and transition
+      initiatives. Mulgan's gap-bridging typology informs structural
+      features.
+  - author: Scholz, Trebor
+    work: "Platform Cooperativism: Challenging the Corporate Sharing Economy"
+    year: 2016
+    confidence_class: High
+    confidence: 0.82
+    notes: >
+      Platform Cooperativism Consortium (PCC) as canonical named
+      instance. Uses DM platform substrate for cooperative ends:
+      the defining example of bridging discipline.
+  - author: Hopkins, Rob
+    work: "The Transition Handbook: From Oil Dependency to Local Resilience"
+    year: 2008
+    confidence_class: Medium-High
+    confidence: 0.75
+    notes: >
+      Transition Initiative as named instance. Energy descent and
+      transition culture practice; Totnes 2006 origin → ~1500 communities.
+  - author: Rao
+    work: "World Machines — civilizational-era framing (LM mechanism enumeration)"
+    year: 2024
+    confidence_class: High
+    notes_path: "research/00-world-machines-eras/findings.md"
+    notes: >
+      Wave-0 LM substitute for MM Fiat Progress. transition_pathway =
+      de_alignment_re_alignment. Mechanism enumeration #34.
+
+# ---- §3.2 Discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal
+  # Gap-bridging is a coordination-logic machine; the bridging discipline
+  # (interregnum-awareness, dual-capture resistance, real-utopia viability
+  # testing) is incorporeal. Individual instances have corporeal moments
+  # (workshops, institutes, community gatherings) but the class-level
+  # machine is the reproducible bridging-practice coordination form.
+substrate:
+  # v0.2 workaround: 'institutional' substrate not in SubstrateType enum.
+  # Using [social, semiotic, cognitive] as closest available; this is the
+  # [STUB-substrate-enum-gap] gap noted in embedded constraints.
+  - social      # movement networks, cooperative relationships, interregnum
+                # solidarity structures; gap-bridging requires trust-formation
+                # across DM/LM practitioners
+  - semiotic    # transition frameworks (Doughnut, Real Utopias, Transition
+                # Initiative protocol), manifesto documents (Dark Mountain
+                # Uncivilisation), platform-coop charters, solidarity-economy
+                # compacts; the semiotic substrate IS the bridging scaffold
+  - cognitive   # interregnum-awareness competence, dual-capture-resistance
+                # protocols, Wright's real-utopia viability criteria as
+                # cognitive toolset; pharmakon literacy (Stiegler)
+plasticity: plastic
+  # LM-Dawn governance form: gap-bridging collectives resist rigid
+  # codification — rigidity is the failure mode (either DM-lock-in or
+  # LM-utopianism). Plasticity is constitutive.
+has_interiority: true
+  # LM-distinctive: these collectives explicitly diagnose their own
+  # capture status; PCC audits platform-coop capture risk; DEAL monitors
+  # capture by growth-economy metrics; Transition Initiative tracks
+  # regrounding in ecological practice vs. platform-optimization drift.
+actant_type: organization
+mode_set: [POL, ORG, ATT, MOR]
+  # POL: gap-bridging is first-class political-mode machinery — it
+  #      navigates the power gap between dying DM institutions and
+  #      nascent LM forms; requires political translation work
+  # ORG: organizational form — institutes, consortia, networks,
+  #      transition-town councils; structured collective practice
+  # ATT: attachment/care mode — Gramsci's interregnum is navigated
+  #      through solidarity, mutual care, and sustained commitment
+  #      under "monstrous" conditions
+  # MOR: moral mode — the mandate is explicitly ethical: resist both
+  #      DM-capture and LM-utopianism; hold the gap as productive;
+  #      Wright's "real utopia" criteria are moral criteria
+gravitational_weight: 0.22
+  # LM-Dawn weak-but-growing signal; 2026: niche but more consolidated
+  # than pure-prefigurative LM forms because bridging collectives operate
+  # partly INSIDE DM institutional structures; slightly higher weight
+  # than argument-of-progress-collective (0.18) but below degrowth-
+  # municipalism (0.28) which holds state authority.
+
+# ---- §3.4 Era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: governance
+  # Primary: governance (political/institutional negotiation; the
+  # interregnum is a governance-layer phenomenon — dying DM governance
+  # vs. nascent LM forms). Culture is the secondary framing (transition
+  # culture, Dark Mountain literary practice) — captured in
+  # landscape_pressure.pace_layer.
+  # v0.2 gap: pace_layer is single-value; multi-layer machines need
+  # schema extension.
+regime: chaotic
+  # LM canonical (Wave-0). Chaotic: gap-bridging collectives operate in
+  # a Cynefin-chaotic landscape — neither the DM nor the LM coordination
+  # grammar is stable; the bridging discipline is probe-sense-respond.
+machine_lifespan: 300
+  # Wave-0 LM trend; [CANON-trend; EXTRAP-LM-value]
+motor: null
+  # HARD INVARIANT §12.1.2 — LM machines MUST have motor=null (Wave 0 Q2).
+  # No telos of Progress drives these collectives; the Gramsci interregnum
+  # IS the condition (not a transition-to-telos); motor=null encodes this.
+heavy_or_light: light
+  # Class-level: the coordination form (bridging discipline, interregnum-
+  # awareness protocol, real-utopia viability testing) is light. Individual
+  # institutes (Plaine Commune) have heavy infrastructure moments; the class
+  # is defined by the light semiotic-coordination substrate.
+
+# ---- §3.5 Stress / pressure / pathway ----
+landscape_pressure:
+  - name: dm_platform_capture_of_transition_narrative
+    target_regimes: [platform-coop-governance, solidarity-economy-coordination,
+                     transition-initiative-organizing]
+    intensity: 0.80
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+    # DM platforms (LinkedIn, Zoom, Meta Groups, Slack) capture the
+    # coordination substrate of gap-bridging collectives; venture capital
+    # absorbs platform-coop experiments into growth-logic; the
+    # interregnum-bridging form is the primary target of DM-capture
+    # because it is actively working to hold the gap open.
+  - name: lm_utopianism_drift_and_prefigurative_insularity
+    target_regimes: [transition-initiative-isolation, real-utopia-experiment-insularity]
+    intensity: 0.55
+    pace_layer: culture
+    polity_scope: local
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+    # The failure mode FROM the LM side: gap-bridging collectives that
+    # abandon the DM-interface and retreat into prefigurative communities
+    # lose the bridging function; become LM-utopian islands with no
+    # transition pathway to broader population.
+  - name: interregnum_monster_pressure
+    target_regimes: [fascist-adjacent-movements, techno-authoritarian-capture,
+                     nationalist-transition-narrative-capture]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+    # Gramsci's "monsters": when the old world dies faster than the new
+    # world can consolidate, authoritarian/fascist/techno-authoritarian
+    # forces rush to fill the gap. Gap-bridging collectives face this
+    # structural pressure from DM-Dusk political formations attempting
+    # to capture the transition narrative.
+pressure_response: reorganize
+  # Gap-bridging collectives reorganize when captured; the bridging
+  # discipline includes recognizing capture and re-forking away from it.
+transition_pathway: de_alignment_re_alignment
+  # Wave-0 canonical pathway for gap-bridging class (embedded constraints).
+  # de_alignment_re_alignment: existing DM alignments (platform dependence,
+  # growth-logic procurement, incumbent institution partnership) are
+  # progressively de-aligned; LM-form alignments (cooperative governance,
+  # commons substrate, sufficiency logic) progressively re-aligned.
+geels_level: niche
+  # LM-Dawn niche: gap-bridging collectives operate at niche level inside
+  # the DM governance and commerce regimes they are simultaneously using
+  # and de-aligning from.
+
+# ---- §3.6 Cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+  # ICT (internet, open-source, digital coordination) is the bridge
+  # substrate these collectives use; Platform Cooperativism explicitly
+  # uses tep5 platforms for cooperative ends.
+tep_paradigm_secondary: tep6_ai_biotech
+  # [EXTRAP] AI-assisted commons-transition tools, regenerative-economy
+  # AI, biotech commons — emerging post-2024 bridging substrate.
+tep_paradigm_contested: true
+  # Contested: gap-bridging collectives are explicitly organized to contest
+  # which TEP alignment serves transition; PCC contests platform-TEP
+  # capture; Transition Initiative contests fossil-TEP dependence.
+tep_phase: irruption
+  # 2006-2026: irruption of gap-bridging forms; not yet consolidated.
+tep_period: installation
+  # Infrastructure for gap-bridging coordination not yet at deployment scale.
+kondratiev_wave: K6
+  # [EXTRAP]
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+  # Turchin: gap-bridging collectives are the canonical disintegrative-
+  # window response — they emerge precisely when the secular cycle is
+  # in disintegration and neither old nor new coordination forms are stable.
+wallerstein_position_geographic: core
+  # Dominant instances in OECD core: UK (Transition Initiative origin),
+  # Netherlands (DEAL), France (Plaine Commune), Italy, US (PCC, Solidarity
+  # Economy Network), Brazil (solidarity economy). Class centroid = core;
+  # Global South instances (Hivos, Brazil) noted in instances.
+wallerstein_position_functional: semi_periphery
+  # Functional: gap-bridging collectives operate in the semi-periphery of
+  # institutional power; not commanding DM-core capital flows but not
+  # peripheral; transitional actor with growing institutional presence.
+dm_current: null
+  # LM card — not applicable (§B.12).
+artifact_type_in_2026: live
+  # PCC, DEAL, Transition Initiative, Platform Cooperativism, P2P
+  # Foundation, Solidarity Economy networks all active 2026.
+
+# ---- §3.7 Temporal ----
+t_emerge: 2006
+  # Transition Initiative Totnes 2006 is the earliest instance of the
+  # explicit interregnum-bridging coordination form at community scale;
+  # preceding forms (Mondragon cooperatives, solidarity economy movements)
+  # are lineage ancestors but not yet operating the bridging discipline
+  # with Gramsci-interregnum-awareness as explicit organizing principle.
+t_active_start: 2009
+  # Dark Mountain Project founding (2009) + Stiegler's early Plaine Commune
+  # work; PCC proto-formation 2012-2014. 2009 is the class-level
+  # activation as an explicitly interregnum-conscious coordination form
+  # with named manifesto practice (Dark Mountain Uncivilisation 2009).
+t_active_end: null
+  # Ongoing.
+
+# ---- §3.8 Inputs / outputs ----
+# [STUB] commodity on all inputs and outputs: members-mobilized,
+# communities-bridged, transition-events-organized, real-utopia-
+# experiments-launched, platform-coops-launched, transition-publications
+# are all outside the Smil ~30-value enum. commodity: null throughout.
+inputs:
+  - name: interregnum_consciousness_and_transition_framework_literacy
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    quantity: null
+    unit: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: Gramsci, Antonio
+        work: "Prison Notebooks (1929-35)"
+        year: 1971
+        confidence_class: High
+        confidence: 0.90
+      - author: Wright, Erik Olin
+        work: "Envisioning Real Utopias"
+        year: 2010
+        confidence_class: High
+        confidence: 0.85
+
+  - name: dm_platform_substrate_and_digital_infrastructure
+    # The bridging collective uses DM platform affordances (Zoom for
+    # coordination, open-source tools, internet routing) as bridging
+    # infrastructure. This IS the pharmakon input: the DM tool as both
+    # poison (capture risk) and remedy (coordination substrate).
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    quantity: null
+    unit: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism"
+        year: 2016
+        confidence_class: High
+        confidence: 0.82
+      - author: Stiegler, Bernard
+        work: "Pharmacology of the Anthropocene"
+        year: 2018
+        confidence_class: High
+        confidence: 0.80
+
+  - name: movement_participant_and_practitioner_labor
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    quantity: null
+    unit: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: Hopkins, Rob
+        work: "The Transition Handbook"
+        year: 2008
+        confidence_class: Medium-High
+        confidence: 0.75
+      - author: Mulgan, Geoff
+        work: "Another World is Possible"
+        year: 2022
+        confidence_class: High
+        confidence: 0.78
+
+  - name: solidarity_economy_and_cooperative_capital
+    # [STUB] commodity: cooperative-capital flows not in Smil enum.
+    # This is the cooperative reinvestment and mutual-finance substrate
+    # that keeps gap-bridging collectives solvent without DM-VC dependency.
+    flow_type: capital
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism"
+        year: 2016
+        confidence_class: High
+        confidence: 0.80
+      - author: Mulgan, Geoff
+        work: "Another World is Possible"
+        year: 2022
+        confidence_class: High
+        confidence: 0.75
+
+outputs:
+  - name: transition_bridging_infrastructure_and_protocols
+    # [STUB] commodity: transition-protocols not in Smil enum. The primary
+    # output is the bridging scaffold — real-utopia experiments, transition
+    # frameworks, platform-coop governance templates, solidarity-economy
+    # compacts — that other LM collectives can use to route from DM to LM.
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.58
+    sources:
+      - author: Wright, Erik Olin
+        work: "Envisioning Real Utopias"
+        year: 2010
+        confidence_class: High
+        confidence: 0.85
+      - author: Hopkins, Rob
+        work: "The Transition Handbook"
+        year: 2008
+        confidence_class: Medium-High
+        confidence: 0.75
+
+  - name: capture_resistance_governance_models
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    canon_flag: "[CANON-def; EXTRAP-metric]"
+    confidence: 0.55
+    sources:
+      - author: Rao
+        work: "Engineering Liveness — capture_resistance_index [CANON]"
+        year: 2026
+        confidence_class: High
+        notes_path: "research/00-world-machines-eras/findings.md"
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism"
+        year: 2016
+        confidence_class: High
+        confidence: 0.82
+
+  - name: real_utopia_experiment_outputs_and_documentation
+    # [STUB] commodity: real-utopia-experiments not in Smil enum. Wright's
+    # "real utopias" are documented institutional experiments that prove
+    # viable transition-path existence; this output feeds LM Dawn's
+    # evidence base.
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    quantity: null
+    unit: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.52
+    sources:
+      - author: Wright, Erik Olin
+        work: "Envisioning Real Utopias"
+        year: 2010
+        confidence_class: High
+        confidence: 0.85
+      - author: Mulgan, Geoff
+        work: "Another World is Possible"
+        year: 2022
+        confidence_class: High
+        confidence: 0.75
+
+  - name: platform_cooperative_and_solidarity_economy_institutions
+    # [STUB] commodity: platform-coops-launched not in Smil enum.
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    quantity: null
+    unit: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism"
+        year: 2016
+        confidence_class: High
+        confidence: 0.82
+      - author: Wright, Erik Olin
+        work: "Envisioning Real Utopias"
+        year: 2010
+        confidence_class: High
+        confidence: 0.80
+
+target: >
+  Hold the Gramscian interregnum as productive transition-substrate:
+  keep DM platform affordances open long enough for LM-form coordination
+  to consolidate, while preventing DM-capture (platform-lock-in, venture-
+  capital absorption) and LM-utopianism (prefigurative insularity, gap
+  abandonment). Primary output metric: real-utopia experiments that are
+  viable (non-suicidal under DM conditions), achievable (transition path
+  from DM to LM exists), and desirable (constitute good LM society if
+  achieved). The bridging labor IS the machine; there is no telos beyond
+  the interregnum itself.
+
+# ---- Intra-LM couplings (§12.1.6) ----
+couplings:
+  # 1. mutualistic_coupling ↔ proletarianization-reversal-class (LM sibling)
+  #    Both work on DM→LM transition substrate; proletarianization-reversal
+  #    recovers craft competence; gap-bridging provides the institutional
+  #    scaffold for that recovery to consolidate into durable LM forms.
+  #    Both materially reinforce: mutualistic, symmetric.
+  - id: coupling:gramsci-gap-bridging-to-proletarianization-reversal
+    target_id: machine:proletarianization-reversal-class
+    kind: mutualistic_coupling
+    strength: 0.62
+    confidence: 0.42
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # 2. mutualistic_coupling ↔ degrowth-municipalism-class (LM sibling)
+  #    Degrowth municipalism provides the governance-scale anchor for
+  #    gap-bridging experiments; gap-bridging provides the interstitial
+  #    transition networks that municipalism needs to remain connected
+  #    to civil-society base. Both reinforce.
+  - id: coupling:gramsci-gap-bridging-to-degrowth-municipalism
+    target_id: machine:degrowth-municipalism-class
+    kind: mutualistic_coupling
+    strength: 0.58
+    confidence: 0.40
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # 3. mutualistic_coupling ↔ argument-of-progress-collective-class (LM sibling)
+  #    Deliberation feeds bridging: argument-of-progress collectives produce
+  #    contested progress propositions that gap-bridging collectives use to
+  #    hold the interregnum open against single-narrative capture. Gap-
+  #    bridging provides institutional context for deliberation to operate.
+  - id: coupling:gramsci-gap-bridging-to-argument-of-progress-collective
+    target_id: machine:argument-of-progress-collective-class
+    kind: mutualistic_coupling
+    strength: 0.55
+    confidence: 0.40
+    canon_flag: "[EXTRAP]"
+    causal_kind: behavioral
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # 4. mutualistic_coupling ↔ community-land-trust-class (LM sibling)
+  #    Community land trusts are real-utopia institutional anchors; gap-
+  #    bridging collectives use CLTs as the territorial substrate for
+  #    transition experiments. CLTs gain from gap-bridging network visibility.
+  - id: coupling:gramsci-gap-bridging-to-community-land-trust
+    target_id: machine:community-land-trust-class
+    kind: mutualistic_coupling
+    strength: 0.50
+    confidence: 0.38
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+# ---- Cross-era couplings (LM REQUIRES ≥3; this card has 6) ----
+# P29 CHECK: every kind below is CrossEraCouplingKind (§11.19, 10 values).
+# P13 CHECK: confidence < 0.5 ⟹ canon_flag=[EXTRAP] — honored throughout.
+# Cross-era ONLY because source.parent_machine=LM ≠ target.parent_machine.
+cross_era_couplings:
+
+  # 1. adapted_inheritance ← MM: owenite-cooperatives-1825
+  #    MM cooperative-movement proto-form; Gramsci-gap-bridging inherits
+  #    the real-utopia experiment template — Owen's New Lanark and New
+  #    Harmony are the paradigmatic real-utopia attempts from which
+  #    Wright's framework descends. The MM form reterritorializes
+  #    asymmetrically to serve LM bridging logic.
+  - id: cross_era:gramsci-gap-bridging-adapted-inheritance-owenite-coops
+    target_id: machine:owenite-cooperatives-1825
+    kind: adapted_inheritance
+    path_type: semiotic
+      # The cooperative-experiment model (collective ownership, community
+      # governance, deliberate institution-building as social proof) is
+      # reterritorialized in LM gap-bridging: PCC uses cooperative
+      # structure; Wright's real-utopias framework is Owen's project
+      # raised to theoretical level; Solidarity Economy Networks are
+      # the Owen commune at network scale. Asymmetric: older MM form
+      # serves newer LM logic without the older benefiting from adoption.
+    temporal_window: [2006, null]
+    strength: 0.60
+    confidence: 0.40
+    observable_signal: >
+      Erik Olin Wright's "Real Utopias" project directly cites Owen's
+      New Harmony as the proto-form; Platform Cooperativism Consortium
+      traces its cooperative-governance template to 19th-century
+      cooperative movement (Rochdale Pioneers, Owenite collectives).
+      Solidarity Economy Networks carry the cooperative-economy lineage
+      from Owenite form through Mondragon to current transition-bridge
+      instances. The MM cooperative-experiment template (prove LM-form
+      viability under current conditions) is the core bridging logic.
+      adapted_inheritance: MM cooperative form reterritorializes to
+      serve LM bridging; asymmetric. [EXTRAP]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # 2. parasitic_extraction ← DM: meta-social-media-platform-2004
+  #    DM platform extracts Gramsci-gap-bridging visibility, organizing
+  #    labor, and network coordination for engagement without funding or
+  #    sustaining the bridging function; parasitic on LM bridge collectives'
+  #    coordination commons.
+  - id: cross_era:gramsci-gap-bridging-parasitic-extraction-meta-platform
+    target_id: machine:meta-social-media-platform-2004
+    kind: parasitic_extraction
+    path_type: technological
+      # Meta/Facebook/Instagram algorithmic feed extracts the organizing
+      # work of gap-bridging collectives (Transition Initiative event
+      # pages, Platform Cooperativism conference content, DEAL city
+      # pilot announcements) as engagement fodder without sustaining
+      # the bridging infrastructure. The DM platform extracts value
+      # from LM coordination without reciprocating. Technological path:
+      # the platform infrastructure is the extraction mechanism.
+    temporal_window: [2009, null]
+    strength: 0.68
+    severity_scalar: 0.62
+    confidence: 0.42
+    observable_signal: >
+      Transition Initiative's ~1500-community network organizes primarily
+      via Facebook Groups; Meta extracts this organizing infrastructure
+      as DAU/engagement without contributing to energy descent or
+      community resilience. PCC's platform-coop events generate
+      engagement on LinkedIn/Twitter without those platforms sustaining
+      cooperative infrastructure. The DM platform machine extracts
+      LM bridging value — parasitic_extraction confirmed. [EXTRAP]
+    programmer_machine_id: machine:meta-social-media-platform-2004
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # 3. adapted_inheritance ← MM: socialist-international-second-1889
+  #    MM transition-movement archive; Real Utopias project and Solidarity
+  #    Economy Networks inherit the organizational framework for
+  #    international-scale transition-movement coordination from the
+  #    Second International lineage (without inheriting its MM-pull telos).
+  - id: cross_era:gramsci-gap-bridging-adapted-inheritance-second-international
+    target_id: machine:socialist-international-second-1889
+    kind: adapted_inheritance
+    path_type: semiotic
+      # The Second International's model of networked national
+      # transition-movement coordination (cross-border solidarity,
+      # shared theoretical framework, annual congresses, local
+      # organizational autonomy) reterritorializes in LM gap-bridging:
+      # Fearless Cities network, Transition International, P2P Foundation
+      # global network all reproduce the polycentric-network coordination
+      # form without the MM socialist-pull telos. Asymmetric: older MM
+      # coordination form serves newer LM bridging logic.
+    temporal_window: [2006, null]
+    strength: 0.50
+    confidence: 0.35
+    observable_signal: >
+      P2P Foundation's global-network model (~25K members) structurally
+      parallels the Second International's national-section organization;
+      Transition Network International reproduces the annual-congress
+      + local-autonomy model. Wright's Real Utopias series explicitly
+      draws on Second International democratic socialist intellectual
+      tradition (Bernstein, Kautsky debates on reform vs. revolution
+      → Wright's interstitial/symbiotic/ruptural framework). The MM
+      movement archive reterritorializes to serve LM bridging. [EXTRAP]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # 4. mutualistic_coupling ↔ DM: linux-open-source-ecosystem-1991
+  #    DM substrate the LM bridging form uses for its own coordination;
+  #    open-source model is both the infrastructure (Linux servers, open
+  #    code) and the institutional template (commons governance, peer
+  #    production) for gap-bridging collectives. Both sides reinforce.
+  - id: cross_era:gramsci-gap-bridging-mutualistic-linux-open-source
+    target_id: machine:linux-open-source-ecosystem-1991
+    kind: mutualistic_coupling
+    path_type: technological
+      # Gap-bridging collectives run on open-source infrastructure
+      # (Decidim for PCC; Loomio for Transition Network; open-source
+      # accounting for Solidarity Economy; P2P Foundation runs on
+      # open-source CMS). The open-source commons-governance model
+      # (peer production, copyleft licensing, collective stewardship)
+      # is the institutional template that Platform Cooperativism
+      # extends into economic domains. Both sides materially reinforce:
+      # LM bridging adds governance-model innovation to open-source
+      # ecosystem; open-source provides infrastructure substrate. Symmetric.
+    temporal_window: [2006, null]
+    strength: 0.55
+    confidence: 0.45
+    observable_signal: >
+      Platform Cooperativism Consortium's governance model extends
+      open-source peer-production to economic platform ownership;
+      Transition Network uses open-source tool stack (Drupal, Decidim);
+      DEAL city portraits are built on open-source data infrastructure.
+      Linux/OSS model provided the proof-of-concept for commons
+      governance that gap-bridging collectives scale to economic/social
+      domains. Both sides gain: LM bridging extends OSS governance
+      model; OSS gains from governance-innovation that legitimizes
+      commons models for non-technical domains. mutualistic, symmetric.
+      [EXTRAP]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # 5. adapted_inheritance ← MM: methodism-wesleyan-1738
+  #    MM transition-religious movement archetype; Gramsci-gap-bridging is
+  #    structurally similar to the Wesleyan circuit-rider movement form:
+  #    decentralized, network-based, operating in the interregnum between
+  #    established Anglican church (dying) and emerging nonconformist forms
+  #    (nascent); Transition Initiative's community-by-community model
+  #    inherits this circuit-rider organizational logic.
+  - id: cross_era:gramsci-gap-bridging-adapted-inheritance-methodism-wesleyan
+    target_id: machine:methodism-wesleyan-1738
+    kind: adapted_inheritance
+    path_type: semiotic
+      # Wesleyan Methodism's circuit-rider model (John Wesley's traveling
+      # preachers, lay-led class meetings, decentralized network without
+      # fixed parish centers) reterritorializes in LM gap-bridging:
+      # Transition Initiative's trained community-transition facilitators
+      # moving between communities; DEAL's city-pilots model of trained
+      # coaches deploying the Doughnut framework; P2P Foundation's
+      # networked-researcher model. Asymmetric: older MM form serves
+      # newer LM logic; Methodist church does not gain from this adoption.
+    temporal_window: [2006, null]
+    strength: 0.40
+    confidence: 0.32
+    observable_signal: >
+      Rob Hopkins's Transition Initiative explicitly models its
+      community-transition-trainer program on decentralized movement-
+      building precedents; the circuit-rider structure (trained facilitator
+      moves from community to community, establishes local group, moves
+      on) is the organizational template for Transition Trainer network.
+      DEAL's coach-deployment model for city Doughnut pilots reproduces
+      this decentralized activation logic. The Methodist precedent for
+      operating in a religious interregnum (between Anglican establishment
+      and emerging nonconformity) maps onto the Gramsci-gap structure.
+      [EXTRAP; confidence 0.32 — speculative historical homology]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # 6. hostile_inheritance ← DM: openai-foundation-model-lab-2015
+  #    DM AI labs as bridging-OPP-capture risk: OpenAI/DeepMind narrative
+  #    that "AI will solve the transition" displaces the gap-bridging
+  #    collective's own transition-agency; techno-solutionism absorbs
+  #    transition-movement discourse without sustaining bridging labor.
+  - id: cross_era:gramsci-gap-bridging-hostile-inheritance-openai-lab
+    target_id: machine:openai-foundation-model-lab-2015
+    kind: hostile_inheritance
+    path_type: semiotic
+      # OpenAI's narrative (GPT-4/AGI will automate the transition to
+      # post-scarcity society) actively blocks gap-bridging collective
+      # agency: it proposes a techno-solutionist OPP that renders the
+      # slow, relational, institution-building work of gap-bridging
+      # collectives unnecessary. Transition Initiative members face
+      # "why bother with community energy descent when AI will solve
+      # energy" counter-narrative; PCC faces "decentralized AI will
+      # make platform cooperativism obsolete" hostile framing. Semiotic
+      # path: the hostile mechanism is narrative/discursive, not yet
+      # infrastructural (though may become so).
+    temporal_window: [2022, null]
+    strength: 0.58
+    severity_scalar: 0.52
+    confidence: 0.38
+    observable_signal: >
+      Post-GPT-4 (2023) transition-movement forums show significant
+      capture of activist time and attention by AI-solutionism discourse:
+      "AI will optimize the energy transition," "foundation models will
+      make commons governance computational." Dark Mountain Project
+      issued specific responses to AI-solutionism framing (Uncivilisation
+      papers 2023+). The DM AI lab machine actively taxes gap-bridging
+      by displacing transition-agency narrative with techno-optimism.
+      hostile_inheritance: OpenAI/DM lab OPP blocks LM bridging OPP.
+      [EXTRAP; post-2022 signal; confidence 0.38 < 0.5 ⟹ [EXTRAP]]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+# ---- §3.9 Lineage ----
+# Standalone class card: no lineage chain.
+# lineage_substrate=hybrid per embedded constraints (Stiegler oq-6-14):
+# institutional: cooperative movement lineage, social movement archive,
+#   foundation charters (Transition Network registered charity; DEAL
+#   registered NGO; PCC consortium structure); custody chain continuous.
+# technical_memory: Stiegler tertiary retention — the transition
+#   framework documents (Transition Handbook, Doughnut Economics, Real
+#   Utopias texts, P2P Foundation archives) as inscribed technical
+#   supports. Proletarianization risk if no living facilitator community
+#   re-internalizes the bridging protocols.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+lineage_substrate: hybrid
+
+# ---- §3.10 State variables ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.55
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-def; EXTRAP-2026-metric]"
+    confidence: 0.48
+    sources:
+      - author: Rao
+        work: "Engineering Liveness — capture_resistance_index [CANON]"
+        year: 2026
+        confidence_class: High
+        notes_path: "research/00-world-machines-eras/findings.md"
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism"
+        year: 2016
+        confidence_class: High
+        confidence: 0.80
+    wave_source: wave-0
+    # MODERATE (~0.55): gap-bridging collectives are actively targeted
+    # by DM-capture (VC absorption of platform-coop experiments; Meta
+    # visibility-extraction of Transition Initiative organizing). Less
+    # capture-resistant than pure open-source commons (0.75) because
+    # gap-bridging requires DM-interface use. Higher than degrowth-
+    # municipalism (0.58 declining) because gap-bridging collectives
+    # are more structurally distributed and harder to attack legally.
+
+  - name: liveness_temporal_coupling
+    value: 0.65
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: Stiegler, Bernard
+        work: "Automatic Society vol. 1"
+        year: 2016
+        confidence_class: High
+        confidence: 0.85
+      - author: Wave-0
+        work: "liveness_temporal_coupling definition"
+        year: 2026
+        confidence_class: Medium
+    wave_source: wave-0
+    # MODERATE-HIGH (~0.65): gap-bridging requires living presence
+    # (transition-culture practice, community energy descent work,
+    # platform-coop governance meetings) but less corporeally-coupled
+    # than proletarianization-reversal (0.78) because bridging also
+    # uses digital/remote coordination. The interregnum is navigated
+    # through a mix of living practice and digital mediation.
+
+  - name: coordination_yield_index
+    value: 0.52
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: Wright, Erik Olin
+        work: "Envisioning Real Utopias"
+        year: 2010
+        confidence_class: High
+        confidence: 0.82
+      - author: Wave-0
+        work: "coordination_yield_index definition (firing-predicate)"
+        year: 2026
+        confidence_class: Medium-High
+    wave_source: wave-0
+    # MODERATE (~0.52): gap-bridging coordination is constrained by
+    # DM platform capture risk and LM-utopianism drift; coordination
+    # yield is limited because bridging requires simultaneously using
+    # and resisting DM coordination infrastructure.
+
+  - name: fiat_progress_credibility
+    value: 0.05
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-def; EXTRAP-metric]"
+    confidence: 0.55
+    sources:
+      - author: Rao
+        work: "The Divergence Machine II — fiat_progress_credibility decay"
+        year: 2026
+        confidence_class: High
+        notes_path: "research/00-world-machines-eras/findings.md"
+      - author: Gramsci, Antonio
+        work: "Prison Notebooks (1929-35)"
+        year: 1971
+        confidence_class: High
+        confidence: 0.88
+    wave_source: wave-0
+    # VERY LOW (~0.05): fiat_progress_credibility IS the Gramscian
+    # diagnostic — the interregnum is defined by fiat progress credibility
+    # collapsing. Gap-bridging collectives exist BECAUSE fiat progress
+    # credibility has collapsed; they hold this value very low (nearly
+    # zero) as an axiom of their operating condition. This is the
+    # [CANON] decline-tracker that Gramsci-bridging machines actively
+    # work against restoring (they do not re-credentialize Fiat Progress;
+    # they navigate the gap its collapse created).
+
+  - name: argument_of_progress_adoption
+    value: 0.55
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-def; EXTRAP-metric]"
+    confidence: 0.42
+    sources:
+      - author: Rao
+        work: "The Divergence Machine II — argument_of_progress_adoption"
+        year: 2026
+        confidence_class: High
+        confidence: 0.85
+      - author: Wright, Erik Olin
+        work: "Envisioning Real Utopias"
+        year: 2010
+        confidence_class: High
+        confidence: 0.82
+    wave_source: wave-0
+    # MODERATE-HIGH (~0.55): gap-bridging collectives embody argument-
+    # of-progress adoption — they hold locally-contested progress
+    # propositions (real-utopia viability criteria, Doughnut sufficiency
+    # metrics, energy-descent timelines) rather than Fiat Progress.
+    # This is the LM state variable that replaces fiat_progress_credibility
+    # in the bridging form.
+
+  - name: proletarianization_risk
+    value: 0.45
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.42
+    sources:
+      - author: Stiegler, Bernard
+        work: "Pharmacology of the Anthropocene"
+        year: 2018
+        confidence_class: High
+        confidence: 0.80
+      - author: Wave-6
+        work: "oq-6-14 proletarianization_risk — lineage_substrate patch"
+        year: 2026
+        confidence_class: High
+        notes_path: "phase-0-DONE-schema/outputs/notes/oq-6-14.md"
+    wave_source: wave-0
+    # MODERATE (~0.45): gap-bridging collectives use DM platform tools
+    # (Zoom, digital platforms) for their coordination, creating
+    # proletarianization risk through platform-dependence. Bridging
+    # discipline (pharmakon literacy) partially mitigates this but
+    # cannot eliminate it; the risk is structurally inherent to the
+    # bridging function. Higher than proletarianization-reversal-class
+    # (0.20) because this class deliberately uses DM tools; lower than
+    # degrowth-municipalism (0.42 → rising) because gap-bridging
+    # collectives are less dependent on electoral cycles.
+
+  - name: divergence_index
+    value: 0.75
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: Wave-0
+        work: "divergence_index definition (firing-predicate)"
+        year: 2026
+        confidence_class: Medium
+      - author: Mulgan, Geoff
+        work: "Another World is Possible"
+        year: 2022
+        confidence_class: High
+        confidence: 0.72
+    wave_source: wave-0
+    # HIGH (~0.75): no central bridging authority; each gap-bridging
+    # collective invents its interregnum-navigation locally; PCC ≠
+    # Transition Initiative ≠ DEAL ≠ Dark Mountain ≠ P2P Foundation.
+    # Divergence is healthy and constitutive — the interregnum is
+    # navigated through plural local experiments, not a central playbook.
+
+  - name: machine_lifespan
+    value: 300
+    unit: years
+    canon_flag: "[CANON-trend; EXTRAP-LM-value]"
+    confidence: 0.38
+    sources:
+      - author: Wave-0
+        work: "machine_lifespan LM trend"
+        year: 2026
+        confidence_class: Medium-High
+    wave_source: wave-0
+
+  - name: gravitational_weight
+    value: 0.22
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: phase-1-hand-author
+        work: "LM-Dawn weak-signal gravitational assessment 2026 — batch 3.g"
+        year: 2026
+        confidence_class: Low
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+phase_snapshots:
+  # Snapshot 1: LM-Dawn-proto 2006-2015 (Transition Initiative + PCC formation)
+  - id: snap:gramsci-gap-bridging-2006-2015-lm-proto
+    era: LM
+    phase: dawn
+    year_range: [2006, 2015]
+    year_uncertainty: 25
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.68
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.45
+        sources:
+          - author: Hopkins, Rob
+            work: "The Transition Handbook"
+            year: 2008
+            confidence_class: Medium-High
+            confidence: 0.75
+        wave_source: wave-0
+        # HIGH during proto-formation: DM-capture not yet fully mobilized
+        # against transition experiments; Transition Initiative pre-VC
+        # absorption; PCC not yet launched; Dark Mountain operating in
+        # cultural margins away from platform-capture.
+      - name: fiat_progress_credibility
+        value: 0.12
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.50
+        sources:
+          - author: Gramsci, Antonio
+            work: "Prison Notebooks"
+            year: 1971
+            confidence_class: High
+            confidence: 0.85
+        wave_source: wave-0
+        # VERY LOW but still slightly higher than 2026 value: 2008
+        # financial crisis accelerated fiat progress collapse but not
+        # yet at the 2024-era terminal value.
+      - name: liveness_temporal_coupling
+        value: 0.72
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - author: Wave-0
+            work: "liveness_temporal_coupling definition"
+            year: 2026
+            confidence_class: Medium
+        wave_source: wave-0
+        # HIGH during proto-formation: Transition Initiative was highly
+        # locally-anchored (physical community meetings, energy descent
+        # planning sessions, reskilling workshops); less digital mediation.
+      - name: proletarianization_risk
+        value: 0.30
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: Stiegler, Bernard
+            work: "Automatic Society vol. 1"
+            year: 2016
+            confidence_class: High
+            confidence: 0.80
+        wave_source: wave-0
+        # LOWER during proto-formation: less platform-dependence; Transition
+        # Initiative used physical newsletters and local meetings rather
+        # than Meta/Zoom; proletarianization risk lower before 2012-2015
+        # social media absorption of community organizing.
+      - name: coordination_yield_index
+        value: 0.65
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - author: Wright, Erik Olin
+            work: "Envisioning Real Utopias"
+            year: 2010
+            confidence_class: High
+            confidence: 0.80
+        wave_source: wave-0
+    class_agency_delta:
+      Transition-Practitioner-Facilitator: 0.82
+        # Very high agency: proto-formation phase; founding teams with
+        # high commitment; Rob Hopkins + Stiegler + Wright as high-
+        # agency knowledge workers actively building bridging forms.
+      DM-Platform-Capture-Pressure: 0.12
+        # Very low: DM capture not yet mobilized against gap-bridging;
+        # Facebook community pages were tools, not capture mechanisms yet.
+      LM-Utopian-Drift-Risk: 0.28
+        # Moderate: Transition Initiative faced prefigurative-insularity
+        # risk in proto-formation; some communities drifted to self-
+        # sufficient isolation without bridging function.
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 1
+    canon_flag: "[EXTRAP]"
+    confidence: 0.42
+    sources:
+      - author: Hopkins, Rob
+        work: "The Transition Handbook"
+        year: 2008
+        confidence_class: Medium-High
+      - author: Wave-0
+        work: "lm-mechanism-enumeration-34"
+        year: 2026
+        confidence_class: High
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+  # Snapshot 2: LM-Dawn-scaling 2015-2026 (DEAL + PCC consolidation + capture test)
+  - id: snap:gramsci-gap-bridging-2015-2026-lm-scaling
+    era: LM
+    phase: dawn
+    year_range: [2015, 2026]
+    year_uncertainty: 15
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.48
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - author: Scholz, Trebor
+            work: "Platform Cooperativism"
+            year: 2016
+            confidence_class: High
+            confidence: 0.80
+        wave_source: wave-0
+        # DECLINING: DM-capture fully mobilized (Zoom dependence for
+        # PCC; Meta-platform absorption of Transition Initiative events;
+        # VC interest in platform-coop adjacent startups). Capture
+        # resistance under sustained attack; still positive but declining.
+      - name: fiat_progress_credibility
+        value: 0.04
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: Rao
+            work: "The Divergence Machine II"
+            year: 2026
+            confidence_class: High
+        wave_source: wave-0
+        # TERMINAL-LEVEL: 2020-2026 fiat progress credibility near zero;
+        # COVID, climate events, AI disruption all accelerate the
+        # interregnum. Gap-bridging collectives see their operating
+        # condition become more acute.
+      - name: liveness_temporal_coupling
+        value: 0.58
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: Wave-0
+            work: "liveness_temporal_coupling definition"
+            year: 2026
+            confidence_class: Medium
+        wave_source: wave-0
+        # DECLINING: increased digital mediation post-COVID; Zoom-based
+        # coordination reduces living temporal coupling; proletarianization
+        # risk of digital-only coordination for bridging practices.
+      - name: proletarianization_risk
+        value: 0.52
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - author: Stiegler, Bernard
+            work: "Pharmacology of the Anthropocene"
+            year: 2018
+            confidence_class: High
+            confidence: 0.78
+        wave_source: wave-0
+        # RISING: post-2020 digital-only organizing; COVID accelerated
+        # platform-dependence; AI-tool adoption beginning to abstract
+        # bridging-practitioner competence (ChatGPT used to draft
+        # transition strategy documents without building living
+        # strategic-facilitation competence). Proletarianization risk
+        # rising above 0.50 threshold.
+      - name: coordination_yield_index
+        value: 0.45
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: Mulgan, Geoff
+            work: "Another World is Possible"
+            year: 2022
+            confidence_class: High
+            confidence: 0.72
+        wave_source: wave-0
+    class_agency_delta:
+      Transition-Practitioner-Facilitator: 0.60
+        # DECLINING: scaling difficulty; harder to maintain bridging-
+        # discipline quality at 1500+ Transition communities; DEAL
+        # coaches stretched thin across 60+ cities.
+      DM-Platform-Capture-Pressure: 0.55
+        # RISING: Meta/Zoom dependence normalized; VC interest in
+        # platform-coop adjacent firms rising; AI-solutionism narrative
+        # crowding out transition-movement agency discourse.
+      LM-Utopian-Drift-Risk: 0.38
+        # STABLE: some communities maintained LM-utopianism drift;
+        # Dark Mountain facing insularity-vs-bridging tension internally.
+      Real-Utopia-Evidence-Accumulation: 0.72
+        # POSITIVE: growing portfolio of documented real-utopia
+        # experiments (PCC cooperatives, DEAL city portraits, Transition
+        # Initiative community case studies) that constitute evidence
+        # base for bridging path viability.
+    archetype_distribution:
+      transformation: 0.45
+      continuation: 0.30
+      disciplined: 0.18
+      collapse: 0.07
+      # sum: 0.45 + 0.30 + 0.18 + 0.07 = 1.00 ✓
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 3
+    canon_flag: "[EXTRAP]"
+    confidence: 0.38
+    sources:
+      - author: Raworth, Kate
+        work: "Doughnut Economics"
+        year: 2017
+        confidence_class: High
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism"
+        year: 2016
+        confidence_class: High
+    wave_source: wave-0-lm-mechanism-enumeration-34-gramsci-interregnum
+
+# ---- §3.11 Per-machine indices ----
+delanda_territorialization: 0.25
+  # LOW: gap-bridging collectives are deliberately un-territorialized;
+  # Transition Initiative has no geographic headquarters; PCC is a
+  # network-of-networks; DEAL is a London-headquartered institute with
+  # global city-pilot reach. Slightly higher than argument-of-progress
+  # collective (0.20) because bridging requires some institutional anchoring.
+delanda_coding: 0.38
+  # MODERATE-LOW: some coding (Transition Initiative 12-step process;
+  # Wright's real-utopia viability criteria; DEAL Doughnut portrait
+  # methodology) but deliberately plastic; rigid codification is a
+  # capture signal. The coding is the bridging protocol, not the telos.
+black_box_depth: 2
+  # SHALLOW-MODERATE: bridging requires some black-box management
+  # (navigating DM institutional relationships, maintaining platform
+  # infrastructure) without full transparency; less black-box than
+  # DM institutions but more than pure-LM open-source commons.
+purification_index: 0.15
+  # VERY LOW: gap-bridging collectives explicitly mix economy/culture/
+  # ecology/technology; the Gramscian interregnum is a thoroughly
+  # mixed-mode condition; purification (separating nature from society,
+  # economy from ecology) is diagnosed as a DM pathology that the
+  # bridging form resists.
+double_click_error: false
+  # Gap-bridging practitioners explicitly resist "transitions are
+  # technically transparent" framing; bridging discipline requires
+  # acknowledging that DM→LM transition is irreducibly political,
+  # relational, and competence-demanding. double_click_error = false
+  # means the machine correctly diagnoses the complexity it navigates.
+opp_strength: 0.48
+  # MODERATE: the OPP ("hold the interregnum as productive gap; prevent
+  # DM-capture AND LM-utopianism") is real and increasingly relevant
+  # as fiat progress credibility collapses. More compelling than
+  # argument-of-progress-collective (0.35) because gap-bridging has
+  # more institutional presence; less than degrowth-municipalism (0.42)
+  # which holds state authority.
+proletarianization_risk: 0.45
+  # MODERATE — see state_variables above. The pharmakon condition:
+  # using DM tools without being captured requires living competence
+  # that is constantly at risk of platform-mediated deskilling.
+
+# ---- §3.12 Containment / dynamics ----
+place_id: null
+dynamics_model: abm
+  # Agent-based: heterogeneous practitioners (bridging facilitators,
+  # cooperative entrepreneurs, transition-town organizers, DM platform
+  # actors, LM-utopian communities) interact in contested interregnum
+  # landscape; no global telos; local bridging experiments interact.
+
+# ---- §3.13 Notable instances (class_card=true) ----
+notable_instances:
+  - instance_id: machine:plaine-commune-internation-institute-2010s
+    name: "Stiegler's Plaine Commune Internation Institute (2010s)"
+    t_active_start: 2013
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: >
+      [EXTRAP] Explicit DM→LM bridge institute founded by Bernard
+      Stiegler in Plaine Commune (Seine-Saint-Denis, Paris suburbs).
+      Pharmakon practice as founding principle: use DM tools (digital
+      fabrication, AI) for LM-form ends. promotion_candidate=true:
+      distinct institutional trajectory warrants own card if/when
+      Phase 1 depth audit conducted.
+
+  - instance_id: machine:platform-cooperativism-consortium-2014
+    name: "Platform Cooperativism Consortium (Trebor Scholz, 2014+)"
+    t_active_start: 2014
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: >
+      [EXTRAP] ~150 affiliated cooperatives globally; annual conference;
+      canonical example of bridging discipline — uses DM platform
+      substrate (internet, digital marketplace infrastructure) for
+      cooperative ends without DM-capture. promotion_candidate=true:
+      distinct trajectory (PCC institutional form) warrants own card.
+
+  - instance_id: machine:dark-mountain-project-2009
+    name: "Dark Mountain Project (Paul Kingsnorth, 2009+)"
+    t_active_start: 2009
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      [EXTRAP] Literary-cultural bridge for ecological-civilizational
+      transition. Uncivilisation manifestos (2009+) as interregnum-
+      consciousness documents. Dark Mountain holds the interregnum as
+      literary and philosophical operating condition; does not seek to
+      resolve the gap but to inhabit it with honesty.
+
+  - instance_id: machine:real-utopias-project-wright-2010s
+    name: "Real Utopias Project (Erik Olin Wright, ~2010s)"
+    t_active_start: 2004
+    t_active_end: 2019
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      [EXTRAP] Wright's multi-volume project documenting viable
+      institutional alternatives (associational democracy, unconditional
+      basic income, recasting egalitarianism, gender equality). Provides
+      the theoretical framework for distinguishing real-utopia viability
+      from LM-utopianism. Wright d. 2019; project lives in intellectual
+      legacy; ongoing institutional presence through Verso Books series.
+
+  - instance_id: machine:doughnut-economics-action-lab-2018
+    name: "Doughnut Economics Action Lab (Kate Raworth, 2018+)"
+    t_active_start: 2018
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: >
+      [EXTRAP] ~60 city pilots (Amsterdam, Brussels, Copenhagen,
+      Portland, Nanaimo) applying Doughnut framework as interregnum
+      bridging tool. Amsterdam formally adopted 2020. DEAL provides
+      the bridging protocol (Doughnut portrait methodology) that city
+      governments can use to route from DM-growth to LM-sufficiency
+      logic without suicidal rupture. promotion_candidate=true.
+
+  - instance_id: machine:transition-initiative-network-2006
+    name: "Transition Initiative Network (Rob Hopkins, Totnes 2006+)"
+    t_active_start: 2006
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      [EXTRAP] Totnes 2006 → ~1500 communities by 2020. Energy descent
+      + transition culture as interregnum-bridging practice. Circuit-
+      rider model: Transition Trainers deploy framework community by
+      community. Facing proletarianization risk post-2015 via Facebook-
+      Group dependence for community coordination.
+
+  - instance_id: machine:solidarity-economy-networks-us-brazil
+    name: "US + Brazil Solidarity Economy Networks (~20K member-orgs)"
+    t_active_start: 2001
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      [EXTRAP] US Solidarity Economy Network (USEN; 2001+) + Brazil
+      Solidarity Economy Network (SENAES; 2003+) + Global Solidarity
+      Economy Network. Cumulative ~20K member-orgs: cooperatives,
+      mutual aid networks, commons institutions. Brazil instances are
+      semi_periphery geographic origin; US instances core.
+
+  - instance_id: machine:p2p-foundation-bauwens-2005
+    name: "P2P Foundation (Michel Bauwens, 2005+)"
+    t_active_start: 2005
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      [EXTRAP] ~25K member network; commons transition framework;
+      P2P/commons-based peer production as DM→LM bridging substrate.
+      Bauwens's Partner State framework as interregnum-bridging
+      institutional model. P2P Foundation provides the theoretical
+      and documentation infrastructure for commons-transition bridging.
+
+# ---- Tool-set generations ----
+tool_set_generations:
+  - generation_id: tools:gramsci-gap-bridging-2006-2019-analog-digital
+    year_range: [2006, 2019]
+    tools:
+      - "Transition Initiative 12-step process manual (energy descent action plan)"
+      - "Open Space Technology and World Cafe facilitation methods"
+      - "Appreciative Inquiry facilitation protocols"
+      - "Scenarios planning + futures literacy facilitation (IFTF, Reos Partners)"
+      - "Decidim (Barcelona-origin open-source participatory platform)"
+      - "Loomio (cooperative decision-making platform)"
+      - "P2P Foundation wiki and Commons Transition Plan documentation"
+      - "Open Source Ecology GVCS (Global Village Construction Set)"
+      - "DEAL Doughnut City portrait methodology (pre-2020)"
+    era: LM
+    notes: >
+      First-generation tool set: mix of physical facilitation methods
+      and early open-source digital platforms. Heavy reliance on
+      community facilitation practice as living competence. Decidim
+      (Barcelona Digital City) and Loomio (NZ cooperative) are the
+      canonical capture-resistant digital coordination substrates.
+
+  - generation_id: tools:gramsci-gap-bridging-2019-plus-digital-ai-transition
+    year_range: [2019, 2040]
+    tools:
+      - "DEAL Doughnut City portrait v2.0 (open-source data methodology)"
+      - "PCC cooperative governance templates (platform-coop legal frameworks)"
+      - "Commons transition policy toolkit (P2P Foundation 2023+)"
+      - "AI-assisted transition mapping tools (dual-edged per Stiegler pharmakon)"
+      - "Federated social media (Mastodon, Matrix) as capture-resistant organizing"
+      - "Open-source cooperative accounting (CoopCycle, Qonto coop variants)"
+      - "Transition Streets neighborhood-scale energy descent protocol"
+    era: LM
+    notes: >
+      [EXTRAP] 2019+ generation: COVID drove acceleration of digital
+      coordination; dual-edged per Stiegler pharmakon (Zoom as bridging
+      tool + proletarianization risk). Fediverse (Mastodon) emerging as
+      capture-resistant alternative to Meta-platform organizing. AI tools
+      are the pharmakon stress-test: gap-bridging collectives that use
+      AI without pharmakon literacy risk proletarianizing their own
+      strategic-facilitation competence.
+
+# ---- Organizational history ----
+organizational_history:
+  - form_id: org:gramsci-gap-bridging-network-of-institutes-2006
+    legal_form: "Distributed network of registered charities, NGOs, and informal collectives"
+    year_start: 2006
+    year_end: null
+    nesting: >
+      Transition Network Ltd (UK registered charity); Doughnut Economics
+      Action Lab (DEAL; UK CIC); Platform Cooperativism Consortium
+      (affiliated with New School, NYC; informal consortium structure);
+      P2P Foundation (Dutch stichting); Dark Mountain Project (UK
+      unincorporated association). No single legal architecture; each
+      instance is independently constituted. This structural distribution
+      is a deliberate capture-resistance design: no single legal entity
+      can be captured by DM interests because the class has no legal center.
+    notes: >
+      [EXTRAP] Network-of-institutes form inherits from Second International
+      model (national sections + shared theoretical framework + annual
+      congress + local autonomy) reterritorialized for LM-Dawn bridge
+      context. The distributed legal structure (multiple national legal
+      forms, no central command) is the institutional embodiment of
+      dual-capture resistance.
+
+# ---- Schema lineage metadata ----
+schema_version: "v0.1"
+# semantic_emb: null   # computed Phase 2
+# state_emb: null      # computed Phase 2
+# graph_emb: null      # computed Phase 2

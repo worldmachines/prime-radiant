@@ -1,0 +1,1332 @@
+# =====================================================================
+# Machine Card: Liveness Fluctuation Tolerance (class)
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Status: proposed
+# Authored: 2026-05-26 — Phase 1, Batch 3.g, #31
+# Bucket: LM-Dawn extrap / §1.2(d) Wave-0 LM mechanism enumeration #31
+#
+# Concept: Wave-0 LM signature variable. Rao's framing: LM coordination
+#   forms must tolerate fluctuations rather than smooth them away (in contrast
+#   to MM's risk-elimination Progress and DM's smooth-engagement optimization).
+#   The machine class encodes the coordination pattern that maintains operation
+#   through perturbations — not by absorbing them (DM dampening) or suppressing
+#   them (MM rigidity), but by elastically reconfiguring around them at the
+#   criticality edge.
+#
+# Schema gap workarounds (v0.2 batch 3.d-3.f patches):
+#   [STATE-VAR-GAP] `liveness_fluctuation_tolerance` is NOT in the 51-name
+#     canonical registry. Closest registered names used: coordination_yield_index,
+#     capture_resistance_index, self_organized_criticality_proximity,
+#     divergence_index, liveness_temporal_coupling. Fluctuation tolerance
+#     semantics encoded in description + state_variable notes.
+#     Schema-extension proposal: add `liveness_fluctuation_tolerance` to
+#     CANONICAL_STATE_VARIABLE_NAMES (registry slot gap).
+#   [STUB] commodity=null on all throughputs: fluctuation-events, elastic-
+#     reconfiguration-events, perturbation-absorption are not in Smil ~30-value
+#     Commodity enum. Schema-extension proposal needed.
+#   [STUB-substrate-enum-gap] `institutional` missing from SubstrateType;
+#     workaround: [social, semiotic, cognitive] + note in description.
+#   motor=null HARD INVARIANT (§12.1.2).
+#   `pace_layer` scalar — primary=governance; secondary expressed in description.
+#   `emergence_subtype` enum has only {crowdsourced, meritocratic_hierarchy};
+#     `fluctuation_tolerance_pattern` encoded in description only.
+#
+# Tests: motor=null HARD; ≥3 cross_era_couplings (5 authored);
+#   parent_machine=LM; class_card=true; confidence=0.32–0.45;
+#   canon_flag=[EXTRAP]; regime=chaotic; lineage_substrate=hybrid;
+#   ≥3 intra-LM couplings.
+# =====================================================================
+
+# ---- §3.1 Required identity / metadata ----
+id: machine:liveness-fluctuation-tolerance-class
+name: "Liveness Fluctuation Tolerance (LM-Dawn class)"
+description: >
+  Class card for the LM-Dawn coordination pattern in which a sociotechnical
+  system maintains operation through perturbations by ELASTICALLY RECONFIGURING
+  around them at the criticality edge — not by absorbing (DM dampening) or
+  suppressing (MM rigidity) the fluctuation.
+
+  THE WAVE-0 SIGNATURE VARIABLE `liveness_fluctuation_tolerance`:
+  This card encodes the coordination class for Rao's Wave-0 LM mechanism of
+  fluctuation tolerance. The variable name `liveness_fluctuation_tolerance`
+  is NOT in the 51-name canonical registry (schema gap; proposal pending);
+  the card therefore represents its semantics through registered proxies:
+  `coordination_yield_index` (maintained output through perturbation),
+  `self_organized_criticality_proximity` (criticality-edge maintenance is
+  the mechanism), `capture_resistance_index` (fluctuation tolerance requires
+  that no single node can capture the rebalancing), `divergence_index` (elastic
+  reconfiguration requires divergent path availability), and `liveness_temporal_coupling`
+  (the system must be temporally live to respond to perturbations in real time
+  rather than storing and smoothing them after the fact).
+
+  THREE-ERA CONTRAST:
+  (1) MM RIGIDITY — the Modernity Machine suppresses fluctuations via hierarchy.
+  The Bismarckian welfare apparatus (1883) exemplifies the MM pattern: social
+  insurance absorbs economic fluctuations (unemployment, illness) by converting
+  them into predictable administrative processes. The welfare state is an
+  explicit anti-fluctuation machine — it smooths perturbations at the cost of
+  rigidity in eligibility rules, contribution formulas, and bureaucratic
+  processing pipelines. Fluctuation tolerance is ZERO: the institution refuses
+  to elastically reconfigure; it either absorbs the shock within its envelope
+  or fails. (Bismarck quote: "The social insurance program is a conservative
+  necessity — buy workers off from revolution by giving them a material interest
+  in the existing order.")
+  (2) DM DAMPENING — the Divergence Machine optimizes engagement by smoothing
+  fluctuations into behavioral signals. Meta's social media engagement algorithms
+  convert user-behavior fluctuations (viral moments, attention spikes) into
+  predictable ad-auction dynamics. The fluctuation IS the raw material; the
+  DM dampens it into stable monetizable signal. This is the inverse of MM
+  rigidity (DM welcomes fluctuations as inputs) but still NOT LM tolerance
+  (DM extracts from and normalizes the fluctuation rather than reconfiguring
+  around it). Programmer_machine_id is non-null: a Layer-3 engineering team
+  routes the fluctuation through the extraction apparatus.
+  (3) LM ELASTIC RECONFIGURATION — LM coordination maintains function through
+  perturbations by reorganizing its topology. Antifragility (Taleb 2012): the
+  system GAINS from disorder. Black-start protocols in microgrid islanding:
+  the grid doesn't suppress the outage fluctuation (MM rigidity) and doesn't
+  extract from it (DM dampening) — it REORGANIZES around it, islanding the
+  affected segment, rebuilding local generation, then reconnecting. Wikipedia
+  vandalism cascades: the community doesn't suppress edits (it can't — open
+  editing is the machine) and doesn't dampen into algorithmic filtering; it
+  elastically reconfigures via watchlists, talk-page dispute processes, and
+  revision rollback chains that persist the fluctuation-response capability
+  across contributor exodus events.
+
+  KEY STRUCTURAL INVARIANT distinguishing LM fluctuation tolerance from MM
+  rigidity and DM dampening:
+  - programmer_machine_id: null (Castells) — no Layer-3 team routes
+    the fluctuation-response; the response IS self-organized.
+  - The reconfiguration cost is proportional to the perturbation scale
+    (elastic, not brittle).
+  - Fluctuation tolerance REQUIRES distributed topology; any single-point
+    bottleneck converts LM elastic response into MM/DM centralized absorption.
+
+  Named instances [EXTRAP]:
+  (1) Antifragile financial cooperatives (Taleb-inspired; credit unions,
+  mutual insurance coops that increase reserve when individual members face
+  volatility — the collective absorbs shocks by expanding coverage rather
+  than reducing it). Observable signal: coop reserve ratio rises during member
+  distress events rather than triggering reserve draw-down; member retention
+  through economic shocks ≥ conventional banks.
+  (2) Distributed-power-grid black-start protocols (microgrid islanding
+  + reconnection — NREL Distributed Systems Integration research; Puerto Rico
+  post-Maria 2017 as field case; Hawaiian Electric microgrid islanding 2022).
+  Fluctuation tolerance: grid doesn't prevent hurricane-caused outages; it
+  reconfigs from centralized grid to distributed island-mode, rebuilds,
+  reconnects without requiring MM-style "full grid restoration before service."
+  (3) Wikipedia rollback-and-resume after vandalism cascades. Observable:
+  vandalism attack during high-traffic events (breaking news) triggers
+  watchlist-cascade response (SOC-form); articles roll back within minutes;
+  the MACHINE reconfigures (elevated patrol density) to absorb the attack
+  wave without editorial lock-down (MM rigidity) or algorithmic content
+  filtering (DM dampening). The contributor-exodus risk is the key fluctuation:
+  if maintainers exit, does the rollback-capability survive? Answer: partially —
+  tooling (Huggle, STiki) encodes institutional memory of patrol protocols,
+  enabling new contributors to re-internalize.
+  (4) Decentralized open-source project recovery from contributor exodus
+  (Linux kernel sub-maintainer succession; Node.js fork-and-remerge after
+  Joyent/io.js split 2014–2015 — 14 months of divergence, then remerge under
+  Node.js Foundation; demonstrates LM fork-as-fluctuation-tolerance, not
+  fracture).
+  (5) Indigenous fire-management systems — controlled burns as fluctuation-
+  tolerance practice (Pyne, *Fire in America*, 1982; Australian Aboriginal
+  mosaic burning — Gammage, *The Biggest Estate on Earth*, 2011). The controlled
+  burn IS the fluctuation; it prevents catastrophic wildfire (the uncontrolled
+  fluctuation) by maintaining the landscape at the criticality edge. Named as
+  pre-modern LM analog: fluctuation tolerance encoded in millennia of practice
+  rather than protocol specification.
+
+  Theoretical anchors:
+  - Taleb, Nassim Nicholas. *Antifragile: Things That Gain from Disorder.* 2012.
+    Formal antifragility definition: response function is convex in volatility
+    (gains from disorder > losses from disorder). The LM fluctuation-tolerance
+    class is the COORDINATION FORM of antifragility — not a property of a
+    single institution but of a network's topology in response to perturbations.
+  - Holling, C.S. "Resilience and Stability of Ecological Systems." *Annual
+    Review of Ecology and Systematics.* 1973. Adaptive cycle (r → K → Ω → α
+    → r): reorganization (Ω → α → r) is the fluctuation-tolerance phase; the
+    ecosystem USES the release event (fluctuation) to reorganize rather than
+    suppress it. Holling distinguishes resilience (absorption capacity) from
+    stability (return to equilibrium) — the LM fluctuation-tolerance class is
+    Holling-resilience, not Holling-stability.
+  - Beggs & Plenz (2003) neural criticality — fluctuation tolerance as the
+    DUAL OF SOC: SOC produces power-law cascade distributions; fluctuation
+    tolerance is what enables those cascades without system collapse. The
+    branching ratio σ ≈ 1 is simultaneously the SOC condition and the
+    fluctuation-tolerance condition (near-critical propagation without collapse).
+  - Rao, Venkatesh. Wave-0 LM mechanism enumeration — `liveness_fluctuation_
+    tolerance` as Wave-0 LM signature (sibling to `liveness_temporal_coupling`,
+    `self_organized_criticality_proximity`).
+
+  [STUB-substrate-enum-gap] `institutional` substrate missing from SubstrateType
+  enum. The institutional coordination layer (NREL grid protocols, Wikipedia
+  governance bodies, open-source foundations) is represented via `social` +
+  `semiotic` + `cognitive` triple. Schema-extension proposal pending.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+canon_flag: "[EXTRAP]"
+confidence: 0.35
+  # 0.35: Wave-0 LM mechanism; Taleb antifragility and Holling adaptive-cycle
+  # are [CANON-framing]; LM coordination-form instantiation is [EXTRAP].
+  # Named instances are partially observable (Wikipedia, Linux, microgrid cases
+  # are [CANON] DM/transitional); LM-form as consciously designed coordination
+  # invariant is [EXTRAP].
+sources:
+  - author: "Taleb, Nassim Nicholas"
+    work: "Antifragile: Things That Gain from Disorder"
+    year: 2012
+    confidence_class: High
+    confidence: 0.90
+    notes: >
+      Formal antifragility definition: convex response function in volatility.
+      The LM fluctuation-tolerance class is the COORDINATION FORM of
+      antifragility. Taleb's stress-testing and via negativa as design
+      principles encode the LM pattern: remove fragility sources (single
+      points of failure, MM-style buffering) rather than add hedging (DM
+      dampening). Specific: financial coops with community-risk-pooling as
+      antifragile financial instances; barbell strategy as fluctuation-tolerance
+      architectural principle.
+  - author: "Holling, C.S."
+    work: "Resilience and Stability of Ecological Systems"
+    year: 1973
+    confidence_class: High
+    confidence: 0.88
+    notes: >
+      Adaptive cycle r→K→Ω→α→r. Holling resilience (ability to absorb
+      perturbations and reorganize) vs. Holling stability (return to prior
+      equilibrium). The LM fluctuation-tolerance class IS Holling resilience
+      at the sociotechnical-coordination level: the system uses the release
+      event (Ω) and reorganization (α) to reconfigure, not to restore prior state.
+      Biological ecosystems as Wave-0 canonical analog for LM coordination.
+  - author: "Beggs, John M.; Plenz, Dietmar"
+    work: "Neuronal Avalanches in Neocortical Circuits"
+    year: 2003
+    confidence_class: High
+    confidence: 0.88
+    notes: >
+      Neural criticality σ≈1 as dual condition: SOC produces cascade distributions;
+      fluctuation tolerance is what enables cascades without collapse. Branching
+      ratio maintenance IS the fluctuation-tolerance mechanism in biological
+      neural systems. LM sociotechnical analog: maintain σ≈1 in coordination
+      cascade propagation.
+  - author: "Rao, Venkatesh"
+    work: "World Machines — Wave-0 LM mechanism enumeration (liveness_fluctuation_tolerance)"
+    year: 2026
+    confidence_class: High
+    confidence: 0.85
+    notes_path: "research/00-world-machines-eras/findings.md"
+    notes: >
+      Wave-0 LM signature: `liveness_fluctuation_tolerance` as sibling mechanism
+      to `liveness_temporal_coupling` and `self_organized_criticality_proximity`.
+      LM regime = chaotic-leaning; fluctuation tolerance required for robustness
+      across multiple futures (not optimization toward a single future).
+      Motor=null per Wave-0 Q2. Antifragility (Taleb) as Wave-0 named LM
+      design principle.
+  - author: "Pyne, Stephen J."
+    work: "Fire in America: A Cultural History of Wildland and Rural Fire"
+    year: 1982
+    confidence_class: Medium-High
+    confidence: 0.72
+    notes: >
+      Indigenous controlled-burn fire management as millennia-old fluctuation-
+      tolerance practice: the scheduled burn IS the fluctuation that prevents
+      catastrophic wildfire. Pre-modern LM analog for fluctuation tolerance
+      encoded in cultural practice rather than protocol specification.
+  - author: "Gammage, Bill"
+    work: "The Biggest Estate on Earth: How Aborigines Made Australia"
+    year: 2011
+    confidence_class: Medium-High
+    confidence: 0.75
+    notes: >
+      Australian Aboriginal mosaic burning across continental scale: landscape
+      management via controlled fluctuation (burns) to prevent uncontrolled
+      fluctuation (catastrophic wildfire). Demonstrated multi-generational
+      fluctuation-tolerance coordination without central protocol documentation.
+
+# ---- §3.2 Discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal
+  # Fluctuation-tolerance coordination is an incorporeal pattern — the elastic
+  # reconfiguration mechanism lives in the interaction rules (black-start
+  # protocols, rollback-norms, fork-remerge conventions, burn schedules), not
+  # in physical infrastructure. Individual instances (microgrids, open-source
+  # codebases, fire-management territories) may be corporeal; the CLASS is
+  # incorporeal.
+substrate: [social, cognitive, semiotic]
+  # social: distributed participation networks that execute the reconfiguration
+  #         (grid operators, Wikipedia patrollers, open-source maintainers,
+  #         fire-management practitioners)
+  # cognitive: distributed situational awareness required to detect perturbation
+  #            and orchestrate elastic response without central command
+  # semiotic: the normative codes and protocols that specify reconfiguration
+  #           rules (black-start procedure manuals, Wikipedia rollback norms,
+  #           fork governance charters, burn schedule knowledge)
+  # [STUB-substrate-enum-gap] Substrate.institutional missing from SubstrateType
+  #   enum; the institutional coordination layer (NREL grid protocols,
+  #   open-source foundations, fire-management agencies) is not representable.
+  #   Workaround: social.
+plasticity: plastic
+  # Elastic reconfiguration IS the machine's defining operation; rigidity
+  # destroys the fluctuation-tolerance condition (a rigid system cannot
+  # reconfigure around a perturbation — it either absorbs within its buffer
+  # envelope or breaks).
+has_interiority: true
+  # LM-distinctive: fluctuation-tolerance machines monitor their own
+  # perturbation-exposure state. Grid operators monitor real-time frequency
+  # deviation; Wikipedia admin dashboards track vandalism cascade rates;
+  # open-source maintainers track contributor activity health metrics;
+  # fire managers track fuel moisture and burn windows.
+actant_type: organization
+  # Network-of-coordination-organizations that instantiate the fluctuation-
+  # tolerance pattern; no single organization IS the machine — it emerges
+  # across the network of coordinating actors.
+mode_set: [TEC, ORG, HAB]
+  # TEC: technical protocols (black-start procedure, git revert, burn schedule
+  #      specification) encode the reconfiguration rules
+  # ORG: organizational governance (open-source foundations, grid operators,
+  #      Wikipedia admin community, indigenous fire-council structures)
+  #      maintains the reconfiguration-capability topology
+  # HAB: HAB meta-mode — fluctuation tolerance is fundamentally a HABIT of
+  #      reconfiguration; the capability exists because the community has
+  #      internalized the elastic-response pattern as habitual practice.
+  #      This is the Holling adaptive-cycle at the cultural level: the
+  #      community carries the Ω→α→r reconfiguration pattern as embodied habit,
+  #      not written protocol alone.
+gravitational_weight: 0.20
+  # LM-Dawn moderate-low: fluctuation-tolerance as consciously designed
+  # coordination form is nascent in 2026; partially visible in DM instances
+  # (microgrid protocols, Wikipedia rollback culture) but not yet
+  # institutionalized as an LM-class coordination machine [EXTRAP].
+
+# ---- §3.4 Era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: governance
+  # Primary: governance — the fluctuation-tolerance coordination pattern
+  # is fundamentally about governance at scale: who decides to island the
+  # grid segment, who initiates the rollback, when to schedule the burn.
+  # The technical protocols are semiotic substrates; the governance layer
+  # is load-bearing. Secondary (in description): nature (fire-management;
+  # ecological adaptive cycle) and infrastructure (grid black-start).
+regime: chaotic
+  # LM canonical (Wave 0). Fluctuation tolerance operates AT the criticality
+  # boundary — the Cynefin chaotic domain framing is appropriate because the
+  # perturbation landscape is unpredictable in timing, scale, and form.
+  # The machine cannot know in advance which fluctuation it will face; it
+  # must be able to respond to any fluctuation at any scale. This is the
+  # definition of the chaotic regime.
+machine_lifespan: 300
+  # Wave-0 LM trend [CANON-trend; EXTRAP-LM-value]
+motor: null
+  # HARD INVARIANT §12.1.2 — LM machines MUST have motor=null (Wave 0 Q2).
+  # Fluctuation tolerance is not telos-driven (MM pull) or pressure-driven
+  # (DM push); it is constituted by continuous elastic self-organization in
+  # response to perturbation. motor=null is appropriate.
+heavy_or_light: light
+  # The fluctuation-tolerance PATTERN is light; it operates at the
+  # coordination-rule level. Individual instances (physical microgrids,
+  # Wikipedia database) are heavy; the class is light.
+
+# ---- §3.5 Stress / pressure / pathway ----
+landscape_pressure:
+  # Optimization pressure: MM-Dusk and DM-Day institutions prefer smooth,
+  # predictable operations and treat fluctuations as problems to be buffered
+  # away. Procurement, regulatory approval, and liability regimes all
+  # incentivize buffering over elastic reconfiguration — the LM fluctuation-
+  # tolerance coordination pattern faces constant institutional pressure to
+  # convert its elastic response into an MM-style buffering apparatus.
+  - name: optimization_smoothing_pressure
+    target_regimes: [distributed-coordination, open-source-governance, microgrid-operations]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # Centralization pressure: any large perturbation event (major grid outage,
+  # significant vandalism campaign, major contributor exodus) triggers calls
+  # for centralized control as the "obvious" response. The LM machine must
+  # resist this conversion of elastic reconfiguration into MM-style command
+  # authority. FEMA vs. local mutual aid: 2017 Puerto Rico Maria case shows
+  # the centralization-pressure clearly — federal response attempted to re-
+  # centralize grid restoration; community microgrids (LM form) reconfigurations
+  # were faster.
+  - name: centralization_crisis_response_pressure
+    target_regimes: [mutual-aid-networks, distributed-power-grids, open-source-communities]
+    intensity: 0.65
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # Risk-elimination regulation: financial and grid regulators require
+  # certified buffering mechanisms (insurance, reserve requirements, grid
+  # reliability standards NERC/FERC) that are explicitly ANTI-fluctuation-
+  # tolerance in design. Regulatory compliance pressure converts LM elastic
+  # reconfiguration capacity into MM/DM buffering apparatus.
+  - name: risk_elimination_regulatory_pressure
+    target_regimes: [antifragile-financial-coops, distributed-energy-resources]
+    intensity: 0.58
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+pressure_response: reorganize
+  # LM fluctuation-tolerance machines respond to pressure by reorganizing
+  # topology — forking, federating, or redesigning coordination protocols —
+  # rather than absorbing pressure by expanding buffering capacity.
+transition_pathway: reconfiguration
+  # Structural reconfiguration of coordination topology is both the machine's
+  # RESPONSE MECHANISM (to perturbations) and its EVOLUTIONARY PATHWAY.
+geels_level: niche
+  # LM-Dawn niche: fluctuation-tolerance as explicitly designed coordination
+  # invariant is nascent in 2026; partially visible in DM/transitional
+  # instances but not yet recognized as an LM machine class at regime level.
+
+# ---- §3.6 Cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+  # ICT infrastructure is the substrate on which most 2026 observable instances
+  # (Wikipedia rollback, open-source fork-remerge, distributed grid protocols)
+  # operate. The LM machine inherits the ICT substrate.
+tep_paradigm_secondary: tep4_oil_auto
+  # Grid black-start protocols (microgrid islanding) are the tep4 era
+  # infrastructure analog; distributed energy resources building on the
+  # 20th-century centralized grid as the fluctuation-tolerance substrate.
+tep_paradigm_contested: false
+  # Fluctuation tolerance is not contested as a coordination paradigm;
+  # the question is whether it can be institutionalized at scale (LM-form)
+  # vs. remaining a local/niche practice.
+tep_phase: irruption
+  # 2020s irruption phase: distributed energy resources (NREL DER integration),
+  # open-source fork-remerge culture, community mutual aid networks — all
+  # exhibiting LM fluctuation-tolerance patterns in nascent form.
+tep_period: installation
+kondratiev_wave: K6
+  # [EXTRAP]
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+  # Disintegrative window (Turchin): institutional decay of MM/DM buffering
+  # apparatus creates space for LM elastic-reconfiguration forms.
+wallerstein_position_geographic: periphery
+  # Geographic periphery: fluctuation-tolerance coordination machines are
+  # disproportionately peripheral — fire-management practices (Indigenous,
+  # Global South), mutual aid networks (Latin America, Global South community
+  # coops), distributed grid deployments (Puerto Rico post-Maria, rural Pacific
+  # Islands microgrid islanding) — the core is buffered; the periphery tolerates.
+wallerstein_position_functional: periphery
+  # Functional periphery: not yet core institutional infrastructure; operates
+  # at the edge of formal institutional legitimacy in 2026.
+dm_current: null
+  # LM card — not applicable (§B.12).
+artifact_type_in_2026: live
+  # Active in 2026: grid black-start protocols, Wikipedia rollback culture,
+  # open-source fork-remerge conventions, Indigenous fire-management revival
+  # (Cultural burn programs in Australia since 2019), antifragile coop
+  # structures — all partially-LM instances of fluctuation tolerance.
+
+# ---- §3.7 Temporal ----
+t_emerge: 1973
+  # Holling (1973) — conceptual foundation for adaptive cycle / resilience.
+  # Taleb (2012) — formal antifragility. Indigenous fire-management:
+  # continuous millennia-long practice, operationally precedes all theory.
+  # Grid black-start protocols: NERC grid codes formalized post-1965
+  # Northeast blackout.
+t_active_start: 2020
+  # 2020 as estimated LM-form fluctuation tolerance becoming recognizable as
+  # explicit coordination design: NREL DER integration research; post-Maria
+  # Puerto Rico distributed grid rebuilding (2017-2020); cultural burn revival
+  # (Australian Cultural burns programs, 2019+); Covid-triggered mutual aid
+  # networks (2020) as large-scale fluctuation-tolerance instantiation.
+t_active_end: null
+
+# ---- §3.8 Inputs / outputs ----
+inputs:
+  # Perturbation events: the raw material of fluctuation-tolerance coordination —
+  # the grid outages, vandalism cascades, contributor exoduses, wildfire threats
+  # that the machine is designed to respond to. No Smil commodity equivalent.
+  - name: perturbation_events
+    flow_type: information
+    delanda_flow: biotic
+      # biotic: perturbations are analogous to ecological disturbance events —
+      # the machine is constitutively embedded in a living disturbance regime.
+    commodity: null
+      # [STUB] perturbation-events: no Smil commodity. Schema-extension proposal:
+      # cascade_event_count or disturbance_intensity commodity needed.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-def; EXTRAP-quantity]"
+    confidence: 0.52
+    sources:
+      - author: "Holling, C.S."
+        work: "Resilience and Stability of Ecological Systems"
+        year: 1973
+        confidence_class: High
+        confidence: 0.88
+
+  # Distributed reconfiguration capacity: the aggregate organizational capability
+  # to execute elastic response — trained operators, contributor community health,
+  # maintainer capacity, fire-practitioner knowledge. Not a Smil commodity.
+  - name: distributed_reconfiguration_capacity
+    flow_type: information
+    delanda_flow: biotic
+    commodity: null
+      # [STUB] reconfiguration-capacity: no Smil commodity.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-def; EXTRAP-quantity]"
+    confidence: 0.48
+    sources:
+      - author: "Taleb, Nassim Nicholas"
+        work: "Antifragile: Things That Gain from Disorder"
+        year: 2012
+        confidence_class: High
+        confidence: 0.90
+
+  # Open coordination substrate: internet infrastructure (TCP/IP, git,
+  # MediaWiki, SCADA grid-monitoring) providing the material substrate for
+  # distributed reconfiguration signaling. is_flow=true.
+  - name: open_coordination_substrate
+    flow_type: information
+    delanda_flow: material
+    is_flow: true
+    programmer_machine_id: null
+      # Fluctuation-tolerance coordination is self-organized — no Layer-3
+      # programmer_machine_id; this is the defining Castells "Real Autonomy"
+      # signature.
+    directionality: bidirectional
+    materiality: digital
+    temporal_signature: "burst-on-perturbation"
+      # Fluctuation-tolerance reconfiguration is bursty: calm periods
+      # punctuated by cascade events when perturbations occur.
+    is_blocked: false
+    canon_flag: "[CANON-def; EXTRAP-volume]"
+    confidence: 0.58
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines — Wave-0 LM mechanism enumeration"
+        year: 2026
+        confidence_class: High
+        confidence: 0.85
+
+outputs:
+  # Maintained coordination throughput during perturbation: the key output
+  # that distinguishes fluctuation-tolerance from brittle buffering —
+  # the system continues to produce coordination yield THROUGH the perturbation
+  # rather than suspending function during the disturbance.
+  - name: maintained_coordination_yield
+    flow_type: information
+    delanda_flow: biotic
+    commodity: null
+      # [STUB] maintained-coordination-events: no Smil commodity.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: "Holling, C.S."
+        work: "Resilience and Stability of Ecological Systems"
+        year: 1973
+        confidence_class: High
+        confidence: 0.88
+
+  # Reconfigured topology: the elastic reconfiguration IS an output —
+  # a new coordination topology that operates post-perturbation, adapted
+  # to the changed landscape. This is Holling's α phase output.
+  - name: elastic_topology_reconfiguration
+    flow_type: information
+    delanda_flow: biotic
+    commodity: null
+      # [STUB] topology-reconfiguration-events: no Smil commodity.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.45
+    sources:
+      - author: "Taleb, Nassim Nicholas"
+        work: "Antifragile: Things That Gain from Disorder"
+        year: 2012
+        confidence_class: High
+        confidence: 0.90
+      - author: "Holling, C.S."
+        work: "Resilience and Stability of Ecological Systems"
+        year: 1973
+        confidence_class: High
+        confidence: 0.88
+
+target: >
+  Maintain coordination yield through perturbations of unpredictable scale and
+  timing by elastically reconfiguring around them — not by buffering them
+  (MM-style), dampening them (DM-style), or suppressing them. The machine
+  reaches its target state when: (1) coordination output is maintained during
+  perturbation events without central command authority; (2) the reconfiguration
+  topology is more capable after the perturbation than before it (Holling
+  adaptive cycle — the Ω→α→r loop produces a more resilient r phase);
+  (3) programmer_machine_id remains null throughout (Castells — no Layer-3
+  routing of the reconfiguration response). Not a telos of Progress;
+  constituted by the continuous cultivation of elastic reconfiguration capacity.
+
+# ---- §3.9 Lineage ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+lineage_substrate: hybrid
+  # hybrid: both technical_memory (Holling 1973 adaptive-cycle theory,
+  #   Taleb 2012 antifragility, NREL DER grid protocols, Wikipedia rollback
+  #   norms — inscribed in scientific literature, grid codes, and community
+  #   documentation) and social-institutional memory (Indigenous fire-
+  #   management practitioners, grid operators, open-source maintainer
+  #   communities carry living competence to execute elastic reconfiguration).
+  # lineage_substrate is set explicitly per §B.13 spirit even without
+  # a formal lineage cluster.
+
+# ---- §3.10 State variables ----
+state_variables:
+  # PRIMARY PROXY for liveness_fluctuation_tolerance: coordination_yield_index.
+  # The fluctuation-tolerance machine's defining metric IS the coordination
+  # yield sustained through perturbation. The canonical `liveness_fluctuation_
+  # tolerance` name is not in the 51-name registry; `coordination_yield_index`
+  # is the closest registered proxy. Value 0.62 [EXTRAP]: operational instances
+  # (Wikipedia rollback during breaking-news events, Linux fork-remerge) show
+  # maintained coordination yield through perturbation; LM-form
+  # (consciously designed fluctuation tolerance) would require 0.70+.
+  - name: coordination_yield_index
+    value: 0.62
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[CANON-def; EXTRAP-LM-value]"
+    confidence: 0.45
+    sources:
+      - author: "Holling, C.S."
+        work: "Resilience and Stability of Ecological Systems"
+        year: 1973
+        confidence_class: High
+        confidence: 0.88
+      - author: "Taleb, Nassim Nicholas"
+        work: "Antifragile: Things That Gain from Disorder"
+        year: 2012
+        confidence_class: High
+        confidence: 0.88
+    wave_source: wave-0
+
+  # self_organized_criticality_proximity: the criticality-edge maintenance
+  # condition IS the fluctuation-tolerance mechanism. The system must be at
+  # σ≈1 (Beggs-Plenz) to absorb and propagate perturbations without cascading
+  # to collapse. Fluctuation tolerance and SOC proximity are co-constitutive:
+  # without SOC proximity, the system is either too rigid (σ<1) or too chaotic
+  # (σ>1) to elastically reconfigure.
+  - name: self_organized_criticality_proximity
+    value: 0.38
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-framing; EXTRAP-LM-value]"
+    confidence: 0.40
+    sources:
+      - author: "Beggs, John M.; Plenz, Dietmar"
+        work: "Neuronal Avalanches in Neocortical Circuits"
+        year: 2003
+        confidence_class: High
+        confidence: 0.88
+      - author: "Rao, Venkatesh"
+        work: "World Machines — Wave-0 (liveness_fluctuation_tolerance sibling SOC)"
+        year: 2026
+        confidence_class: High
+        confidence: 0.85
+    wave_source: wave-0
+
+  # capture_resistance_index: fluctuation tolerance requires that the
+  # reconfiguration response cannot be captured. If a single node (FEMA,
+  # corporate maintainer, regulatory body) can veto or route the elastic
+  # response, the LM fluctuation-tolerance condition is destroyed — the
+  # response becomes MM buffering (centralized) or DM dampening (extractive).
+  - name: capture_resistance_index
+    value: 0.52
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.42
+    sources:
+      - author: "Taleb, Nassim Nicholas"
+        work: "Antifragile: Things That Gain from Disorder"
+        year: 2012
+        confidence_class: High
+        confidence: 0.88
+    wave_source: wave-0
+
+  # divergence_index: elastic reconfiguration requires divergent path
+  # availability — the system must have multiple reconfiguration routes
+  # available. Monoculture topology destroys fluctuation tolerance: if there
+  # is only one reconfiguration path, that path becomes a single point of
+  # failure. HIGH divergence_index is a structural precondition for LM
+  # fluctuation tolerance.
+  - name: divergence_index
+    value: 0.72
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: "Holling, C.S."
+        work: "Resilience and Stability of Ecological Systems"
+        year: 1973
+        confidence_class: High
+        confidence: 0.85
+    wave_source: wave-0
+
+  # liveness_temporal_coupling: fluctuation tolerance requires temporal
+  # liveness — the system must be able to respond to perturbations in real
+  # time. Stored-artifact reconfiguration (post-hoc disaster recovery,
+  # asynchronous rollback audit) is NOT LM-form fluctuation tolerance; it is
+  # MM/DM deferred repair. LM elastic reconfiguration IS a live event:
+  # the grid reconfigs in milliseconds; Wikipedia rollback happens within
+  # minutes; Indigenous fire-managers respond to weather windows within hours.
+  - name: liveness_temporal_coupling
+    value: 0.72
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.42
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "Engineering Liveness — Wave-0"
+        year: 2026
+        confidence_class: High
+        confidence: 0.85
+    wave_source: wave-0
+
+  # proletarianization_risk: MODERATE-HIGH (0.55). Fluctuation-tolerance
+  # knowledge is inscribed (Holling, Taleb, grid codes, burn schedule texts)
+  # BUT the living competence to execute elastic reconfiguration is thin and
+  # concentrated. Grid black-start operator knowledge is partly tacit and
+  # declines with consolidation; Indigenous fire-management practitioner
+  # communities face extinction pressure; open-source maintainer communities
+  # face burn-out and succession crises. If no living engineering/practitioner
+  # community re-internalizes the inscribed knowledge, the artifact persists
+  # (grid codes, rollback tools, burn-schedule literature) while the living
+  # elastic-reconfiguration capability is lost.
+  - name: proletarianization_risk
+    value: 0.55
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.42
+    sources:
+      - author: "Stiegler, Bernard"
+        work: "Automatic Society vol.1 (oq-6-14)"
+        year: 2016
+        confidence_class: Medium
+        confidence: 0.65
+    wave_source: wave-0
+
+  - name: machine_lifespan
+    value: 300
+    unit: years
+    canon_flag: "[CANON-trend; EXTRAP-LM-value]"
+    confidence: 0.40
+    sources:
+      - author: "Wave-0"
+        work: "machine_lifespan LM trend (research/00-world-machines-eras/findings.md)"
+        year: 2026
+        confidence_class: Medium-High
+    wave_source: wave-0
+
+# ---- §3.11 Per-machine indices ----
+delanda_territorialization: 0.15
+  # LOW: fluctuation-tolerance coordination is constitutively distributed —
+  # elastic reconfiguration crosses institutional and geographic boundaries.
+  # Reterritorialization destroys the fluctuation-tolerance topology.
+delanda_coding: 0.32
+  # LOW-MODERATE: some coding (black-start procedure specs, Wikipedia rollback
+  # norms, fork-governance charters, burn-schedule knowledge) shapes the
+  # reconfiguration response, but the coding must remain open enough to allow
+  # novel reconfiguration routes for novel perturbations.
+black_box_depth: 2
+  # LOW: grid black-start protocols are public NERC standards; Wikipedia
+  # rollback tools are open-source; open-source fork-remerge processes are
+  # publicly documented. Opacity destroys fluctuation tolerance (can't
+  # reconfigure around what you can't see).
+purification_index: 0.10
+  # VERY LOW: fluctuation tolerance is irreducibly relational (perturbation ↔
+  # topology ↔ community ↔ response). The purification move ("if we could
+  # just run automated rollback") destroys the elastic capacity because it
+  # converts the live reconfiguration response into a stored-artifact process.
+double_click_error: false
+  # Fluctuation-tolerance dynamics cannot be transparently transferred —
+  # the reconfiguration mechanism is irreducibly context-specific; attempts
+  # at "copy-paste fluctuation tolerance" (replicating Wikipedia's rollback
+  # structure without the community) fail because the social substrate IS
+  # the machine.
+opp_strength: 0.28
+  # MODERATE-LOW: LM fluctuation-tolerance OPP ("coordination at scale requires
+  # maintained elastic reconfiguration capacity across perturbation regimes")
+  # is real but not yet indispensable in 2026. LM-Dawn weak OPP; will strengthen
+  # as climate-driven perturbation cascades make the MM/DM buffering apparatus
+  # increasingly inadequate.
+proletarianization_risk: 0.55
+  # See state_variables above; MODERATE-HIGH per oq-6-14 patch.
+
+# ---- §3.12 Containment / dynamics ----
+place_id: null
+dynamics_model: sd
+  # system-dynamics: fluctuation-tolerance dynamics are feedback-loop phenomena;
+  # reinforcing feedback (perturbation triggers reconfiguration → reconfiguration
+  # builds capacity → capacity enables faster response to next perturbation)
+  # balanced by balancing feedback (reconfiguration-capacity depletion — burn-
+  # out, proletarianization, resource exhaustion post-major-perturbation).
+
+# ---- Intra-LM couplings (sibling LM cards in couplings block, NOT cross_era) ----
+couplings:
+  # SOC-flow and fluctuation-tolerance are duals (per brief): SOC produces the
+  # cascade dynamics; fluctuation tolerance is what enables those cascades without
+  # system collapse. They co-constitute each other: without SOC proximity, the
+  # system cannot elastically reconfigure; without fluctuation tolerance, SOC
+  # cascades produce collapse rather than coordination.
+  - id: coupling:fluctuation-tolerance-to-soc-flow
+    target_id: machine:self-organized-criticality-flow-class
+    kind: mutualistic_coupling
+    strength: 0.68
+    confidence: 0.42
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # Liveness temporal coupling is the temporal precondition for fluctuation
+  # tolerance: live temporal coupling enables real-time reconfiguration response;
+  # without temporal liveness, reconfiguration is deferred post-hoc repair
+  # (MM/DM form), not LM elastic response.
+  - id: coupling:fluctuation-tolerance-to-liveness-temporal-coupling
+    target_id: machine:liveness-temporal-coupling-collective-class
+    kind: mutualistic_coupling
+    strength: 0.60
+    confidence: 0.40
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # Bioregional permaculture encodes a pre-technological fluctuation-tolerance
+  # practice: permaculture design principles (edge effects, diversity, multiple
+  # redundant yields) are structurally equivalent to LM fluctuation-tolerance
+  # topology design. The bioregional machine provides the living-system
+  # analog that grounds the sociotechnical LM class.
+  - id: coupling:fluctuation-tolerance-to-bioregional-permaculture
+    target_id: machine:bioregional-permaculture-collective-class
+    kind: mutualistic_coupling
+    strength: 0.52
+    confidence: 0.38
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+# ---- Cross-era couplings (≥3 required; this card has 5) ----
+# LM HARD RULE §12.2.2: ≥3 required. This card has 5.
+# §12.1.6 check: ALL targets below have parent_machine != LM (DM or MM) — correctly
+#   placed in cross_era_couplings, NOT in couplings.
+# P29 CHECK: every kind below is CrossEraCouplingKind (§11.19, 10 values).
+# P13 CHECK: confidence < 0.5 ⟹ canon_flag=[EXTRAP] on every coupling.
+cross_era_couplings:
+
+  # 1. mutualistic_coupling ↔ machine:linux-open-source-ecosystem-1991 (DM, ON DISK)
+  #    Linux kernel community absorbs contributor-exodus fluctuations via the
+  #    fork-remerge mechanism (io.js split 2014–2015: 14 months divergence,
+  #    then remerge under Node.js Foundation; demonstrates DM-era partial
+  #    fluctuation-tolerance in open-source). The LM fluctuation-tolerance
+  #    class inherits and extends the Linux coordination template;
+  #    Linux gains theoretical grounding for its observed elastic-reconfiguration
+  #    dynamics. Mutualistic: both reinforce.
+  - id: cross_era:fluctuation-tolerance-mutualistic-linux-open-source
+    target_id: machine:linux-open-source-ecosystem-1991
+    kind: mutualistic_coupling
+    path_type: technological
+      # Technological path: git branching protocol, patch-review workflow,
+      # fork-remerge governance — the technical mechanisms within which
+      # contributor-exodus fluctuations are absorbed and reconfigured.
+    temporal_window: [2005, null]
+    strength: 0.58
+    confidence: 0.42
+    observable_signal: >
+      io.js/Node.js split (2014–2015): 14-month fork period following Joyent
+      governance conflict; remerged under Node.js Foundation (September 2015)
+      without loss of core codebase capability. Demonstrates fluctuation-
+      tolerance: the community tolerated a major governance perturbation by
+      forking (elastic reconfiguration) and remerging (topology restoration).
+      Linux kernel sub-maintainer succession events: when key maintainers
+      exit, subsystem communities reconverge on successors without central
+      assignment — elastic topology reconfiguration. Mutualistic: Linux
+      provides the empirical template; LM theory provides the explanatory frame.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # 2. adapted_inheritance ← machine:national-electrical-grid-insull-1882 (MM, ON DISK)
+  #    The national electrical grid's black-start protocols (developed post-
+  #    1965 Northeast blackout) are the MM-era fluctuation-tolerance template
+  #    that the LM class inherits. The MM grid is NOT a fluctuation-tolerant
+  #    machine (it is a buffering machine — massive reserve capacity absorbs
+  #    demand fluctuations), but its black-start protocols (a RESPONSE to
+  #    MM-style brittleness exposed by the 1965/2003 cascades) ARE a primitive
+  #    fluctuation-tolerance mechanism encoded at the infrastructure edge.
+  #    Asymmetric: MM grid's black-start lesson serves LM design.
+  - id: cross_era:fluctuation-tolerance-adapted-inheritance-electrical-grid
+    target_id: machine:national-electrical-grid-insull-1882
+    kind: adapted_inheritance
+    path_type: technological
+      # Technological path: the physical grid topology and black-start
+      # procedure specifications (NERC reliability standards) are the
+      # technical substrate carrying the fluctuation-tolerance lessons.
+    temporal_window: [2017, null]
+      # 2017: Puerto Rico post-Maria distributed microgrid rebuilding
+      # as the canonical LM-form grid fluctuation-tolerance instantiation.
+    strength: 0.48
+    confidence: 0.40
+    observable_signal: >
+      Puerto Rico post-Maria (2017–2020): centralized PREPA grid restoration
+      (MM buffering approach) failed for months; community microgrids (LM
+      elastic reconfiguration) restored power in weeks. NREL Distributed
+      Systems Integration research: microgrid islanding and reconnection
+      (black-start protocols) as the technical template for LM-form grid
+      fluctuation tolerance. The MM grid's brittleness CREATED the adaptive
+      pressure for LM microgrid islanding; the older machine's lesson
+      reterritorializes to serve LM grid design. adapted_inheritance:
+      MM grid serves LM needs without LM depending on MM for survival.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # 3. sublimation_coupling → machine:bismarckian-welfare-apparatus-1883 (MM, ON DISK)
+  #    The Bismarckian welfare state is the canonical MM anti-fluctuation machine:
+  #    social insurance explicitly ELIMINATES economic fluctuations (unemployment,
+  #    illness) by converting them into predictable administrative processes.
+  #    The LM fluctuation-tolerance class renders the Bismarckian OPP ("welfare
+  #    requires eliminating fluctuation risk, not tolerating it") passively
+  #    irrelevant by demonstrating that coordination can be maintained THROUGH
+  #    fluctuations rather than by suppressing them. Classic sublimation: the
+  #    LM machine does not dismantle the welfare state; it operates outside
+  #    the frame where risk-elimination is the only available response.
+  - id: cross_era:fluctuation-tolerance-sublimation-bismarckian-welfare
+    target_id: machine:bismarckian-welfare-apparatus-1883
+    kind: sublimation_coupling
+    path_type: semiotic
+      # Semiotic path: the OPP being sublimated is "legitimate coordination
+      # requires risk elimination via administrative buffering" — a semiotic
+      # claim about what welfare and coordination governance require.
+    temporal_window: [2020, null]
+    strength: 0.30
+    confidence: 0.32
+    observable_signal: >
+      The Bismarckian welfare apparatus (1883) operationalized risk elimination:
+      compulsory insurance pools converted the fluctuations of illness and
+      unemployment into predictable administrative cash-flows. The LM
+      fluctuation-tolerance machine renders this OPP passively irrelevant by
+      demonstrating (via community mutual aid networks, antifragile coops,
+      Indigenous fire management) that coordination and welfare can be achieved
+      by tolerating and reconfiguring around fluctuations rather than
+      administratively smoothing them. Sublimation is passive: the LM machine
+      does not attack the welfare state; it demonstrates an alternative OPP
+      that makes the risk-elimination frame increasingly obsolete as climate-
+      driven perturbations exceed MM buffering capacity. [EXTRAP] — weak
+      coupling; the Bismarckian machine is a distant institutional analog.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # 4. parasitic_extraction ← machine:meta-social-media-platform-2004 (DM, ON DISK)
+  #    Meta's engagement-optimization algorithms convert user-behavior fluctuations
+  #    (viral moments, attention spikes, controversy cascades) into predictable
+  #    ad-auction revenue via behavioral dampening. The DM machine extracts value
+  #    from the fluctuation event (it NEEDS the fluctuation as raw material) while
+  #    dampening it into a smooth behavioral-prediction signal. This is the DM
+  #    ANTITHESIS of LM fluctuation tolerance: DM extracts; LM elastically
+  #    reconfigures. The LM fluctuation-tolerance machine extracts the community-
+  #    reconfiguration dynamics that Meta's platform parasitically routes
+  #    through its engagement apparatus. parasitic_extraction from the LM
+  #    perspective: DM Meta extracts the LM's social reconfiguration capacity
+  #    (viral community mobilization, crisis-response coordination) without
+  #    sustaining it.
+  - id: cross_era:fluctuation-tolerance-parasitic-meta-social-media
+    target_id: machine:meta-social-media-platform-2004
+    kind: parasitic_extraction
+    path_type: semiotic
+      # Semiotic path: Meta's newsfeed algorithm routes community crisis-
+      # mobilization signals (the fluctuation events that LM machines would
+      # use for elastic reconfiguration) through behavioral-prediction and
+      # ad-targeting infrastructure. The semiotic normative content of
+      # "community responds to crisis" is extracted and converted to
+      # engagement signal.
+    temporal_window: [2010, null]
+    strength: 0.45
+    confidence: 0.38
+    observable_signal: >
+      Meta's algorithmic amplification of crisis/controversy content during
+      natural disasters and political crises: the platform extracts behavioral
+      engagement value from community fluctuation-response events (disaster
+      mutual aid coordination, political crisis mobilization) while dampening
+      those same events into predicted ad-targeting signals. The community
+      fluctuation-response capacity (LM form) is captured and converted to
+      DM-form behavioral extraction. Observable signal: Facebook crisis groups
+      during disasters show high engagement metrics but low coordination yield
+      relative to direct community mutual-aid networks operating outside
+      algorithmic amplification. DM parasitically extracts from LM's
+      fluctuation-response social substrate without sustaining it.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # 5. sublimation_coupling → machine:roman-catholic-church-tridentine-1545 (MM, ON DISK)
+  #    The Tridentine Catholic Church is the canonical MM doctrinal-rigidity
+  #    machine: the Council of Trent (1545) codified doctrinal uniformity
+  #    as the anti-fluctuation response to Protestant Reformation perturbations.
+  #    MM hierarchical rigidity in response to doctrinal fluctuations is
+  #    precisely the ANTI-PATTERN that the LM fluctuation-tolerance class
+  #    renders passively irrelevant. Sublimation: the LM machine demonstrates
+  #    (via decentralized open-source project governance, Indigenous fire
+  #    management, distributed grid protocols) that coordination can absorb
+  #    doctrinal/procedural fluctuations without requiring hierarchical
+  #    suppression. The Tridentine OPP ("legitimate authority requires
+  #    suppressing heterodoxy before it cascades into schism") is rendered
+  #    irrelevant by systems that maintain coherent function through
+  #    heterodox fluctuation rather than suppressing it.
+  - id: cross_era:fluctuation-tolerance-sublimation-tridentine-church
+    target_id: machine:roman-catholic-church-tridentine-1545
+    kind: sublimation_coupling
+    path_type: semiotic
+      # Semiotic path: the OPP being sublimated is "legitimate coordination
+      # requires hierarchical suppression of doctrinal/procedural fluctuation"
+      # — a semiotic claim about authority and deviation tolerance.
+    temporal_window: [2020, null]
+    strength: 0.25
+    confidence: 0.30
+    observable_signal: >
+      Tridentine Council (1545–1563) encoded MM-rigidity response to Protestant
+      Reformation: hierarchical doctrinal uniformity as the anti-fluctuation
+      mechanism. The Index Librorum Prohibitorum, Inquisition, and counter-
+      Reformation missions are institutional expressions of fluctuation-
+      suppression-by-hierarchy. The LM fluctuation-tolerance machine renders
+      this OPP passively irrelevant by demonstrating (via Linux fork-remerge,
+      Wikipedia content-dispute resolution, Indigenous burn-schedule
+      heterogeneity) that coordination coherence can be maintained through
+      procedural/doctrinal heterodoxy rather than requiring suppression.
+      Weak coupling (0.25): the Tridentine institutional form is a distant
+      historical analog; the OPP sublimation is conceptual rather than
+      operationally direct. [EXTRAP] — historical analog, not causal chain.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+# ---- Phase snapshots ----
+phase_snapshots:
+  # Snapshot 1: Pre-LM fluctuation-tolerance precursors (1973–2020)
+  # Holling (1973) adaptive cycle theory; Taleb (2012) antifragility;
+  # Indigenous fire management (continuous); grid black-start protocols
+  # (post-1965 Northeast blackout NERC standards). DM partial-instances:
+  # Linux fork-remerge, Wikipedia rollback culture.
+  - id: snap:fluctuation-tolerance-1973-2020-precursors
+    era: LM
+    phase: dawn
+    year_range: [1973, 2020]
+    year_uncertainty: 25
+    regime: chaotic
+    state_variables:
+      - name: coordination_yield_index
+        value: 0.48
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources:
+          - author: "Holling, C.S."
+            work: "Resilience and Stability of Ecological Systems"
+            year: 1973
+            confidence_class: High
+        wave_source: wave-0
+      - name: self_organized_criticality_proximity
+        value: 0.22
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: "Beggs, John M.; Plenz, Dietmar"
+            work: "Neuronal Avalanches in Neocortical Circuits"
+            year: 2003
+            confidence_class: High
+        wave_source: wave-0
+      - name: capture_resistance_index
+        value: 0.60
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources:
+          - author: "Taleb, Nassim Nicholas"
+            work: "Antifragile"
+            year: 2012
+            confidence_class: High
+        wave_source: wave-0
+      - name: proletarianization_risk
+        value: 0.48
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: "Stiegler, Bernard"
+            work: "Automatic Society vol.1"
+            year: 2016
+            confidence_class: Medium
+        wave_source: wave-0
+    class_agency_delta:
+      Indigenous-fire-practitioners: 0.40
+        # Pre-2019: Indigenous fire-management knowledge suppressed by
+        # colonial fire-suppression policy; living competence under threat.
+      Grid-black-start-operators: 0.65
+        # NERC grid reliability operators; post-1965 Northeast blackout
+        # protocols institutionalized.
+      Open-source-maintainers: 0.72
+        # Linux/Wikipedia maintainer communities; fluctuation-tolerance
+        # via fork-remerge and rollback culture operational.
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 1
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: "Holling, C.S."
+        work: "Resilience and Stability of Ecological Systems"
+        year: 1973
+        confidence_class: High
+      - author: "Taleb, Nassim Nicholas"
+        work: "Antifragile"
+        year: 2012
+        confidence_class: High
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+  # Snapshot 2: LM-Dawn inception — fluctuation tolerance as explicit coordination
+  # design (2020–2026). Post-Maria Puerto Rico microgrid rebuild; Covid mutual
+  # aid networks; Australian Cultural Burns revival (2019+); Node.js Foundation
+  # as governance template for fork-remerge resilience.
+  - id: snap:fluctuation-tolerance-2020-2026-lm-dawn-inception
+    era: LM
+    phase: dawn
+    year_range: [2020, 2026]
+    year_uncertainty: 10
+    regime: chaotic
+    state_variables:
+      - name: coordination_yield_index
+        value: 0.62
+        canon_flag: "[CANON-def; EXTRAP-LM-value]"
+        confidence: 0.45
+        sources:
+          - author: "Holling, C.S."
+            work: "Resilience and Stability of Ecological Systems"
+            year: 1973
+            confidence_class: High
+          - author: "Rao, Venkatesh"
+            work: "Wave-0 LM mechanism enumeration"
+            year: 2026
+            confidence_class: High
+        wave_source: wave-0
+      - name: self_organized_criticality_proximity
+        value: 0.38
+        unit: fraction
+        canon_flag: "[CANON-framing; EXTRAP-LM-value]"
+        confidence: 0.40
+        sources:
+          - author: "Beggs, John M.; Plenz, Dietmar"
+            work: "Neuronal Avalanches in Neocortical Circuits"
+            year: 2003
+            confidence_class: High
+        wave_source: wave-0
+      - name: capture_resistance_index
+        value: 0.52
+        unit: fraction
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - author: "Taleb, Nassim Nicholas"
+            work: "Antifragile"
+            year: 2012
+            confidence_class: High
+        wave_source: wave-0
+      - name: liveness_temporal_coupling
+        value: 0.72
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources:
+          - author: "Rao, Venkatesh"
+            work: "Engineering Liveness — Wave-0"
+            year: 2026
+            confidence_class: High
+        wave_source: wave-0
+      - name: proletarianization_risk
+        value: 0.55
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources:
+          - author: "Stiegler, Bernard"
+            work: "Automatic Society vol.1"
+            year: 2016
+            confidence_class: Medium
+        wave_source: wave-0
+    class_agency_delta:
+      Indigenous-fire-practitioners: 0.65
+        # Rising: Australian Cultural Burns revival (2019+); Indigenous
+        # fire-management practitioners gaining institutional recognition.
+      Grid-distributed-energy-operators: 0.58
+        # NREL DER integration research; Puerto Rico post-Maria microgrid
+        # community rebuilders. New actor class: community microgrid operators.
+      Open-source-maintainer-community: 0.75
+        # Linux + Wikipedia + Node.js Foundation; fluctuation-tolerance
+        # becoming more consciously managed as governance design.
+      Mutual-aid-network-coordinators: 0.68
+        # Covid-triggered (2020) mutual aid networks; large-scale fluctuation-
+        # tolerance instantiation across 1000s of community networks.
+      MM-DM-regulatory-bodies: 0.80
+        # NERC, FERC, regulatory agencies — high agency in imposing risk-
+        # elimination standards that constrain LM fluctuation-tolerance design.
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    archetype_distribution:
+      transformation: 0.52
+      continuation: 0.28
+      disciplined: 0.12
+      collapse: 0.08
+    canon_flag: "[EXTRAP]"
+    confidence: 0.38
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines — Wave-0 findings"
+        year: 2026
+        confidence_class: High
+      - author: "Taleb, Nassim Nicholas"
+        work: "Antifragile"
+        year: 2012
+        confidence_class: High
+    wave_source: wave-0-lm-mechanism-enumeration-fluctuation-tolerance-31
+
+# ---- Notable instances (class_card=true) ----
+notable_instances:
+  - instance_id: machine:puerto-rico-distributed-grid-2017
+    name: "Puerto Rico Distributed Microgrid Rebuild (post-Maria 2017)"
+    t_active_start: 2017
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: >
+      Post-Maria Puerto Rico distributed microgrid community rebuild (2017–2020):
+      MM PREPA centralized restoration failed for months; community microgrids
+      (Casa Pueblo solar microgrid, Adjuntas; WhyHunger solar installations)
+      restored power in weeks. Canonical LM-form grid fluctuation-tolerance
+      instance. promotion_candidate=true: distinct enough from the class
+      (geographic specificity, documented timeline) to warrant own card.
+      [CANON for specific events; EXTRAP for LM-form characterization]
+
+  - instance_id: machine:australian-cultural-burns-2019
+    name: "Australian Cultural Burns Revival (2019+)"
+    t_active_start: 2019
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Australian Indigenous cultural burn revival; collaboration between
+      Aboriginal fire practitioners (e.g., Victor Steffensen, Firesticks
+      Alliance) and land managers. Controlled burns as fluctuation-tolerance
+      practice: scheduled perturbation prevents catastrophic uncontrolled
+      fluctuation. [CANON-documented; EXTRAP-LM-form characterization].
+      Not promoted: covered at class level by fluctuation-tolerance pattern.
+
+  - instance_id: machine:nodejs-foundation-fork-remerge-2015
+    name: "Node.js Foundation Fork-Remerge (io.js 2014–2015)"
+    t_active_start: 2014
+    t_active_end: 2015
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: >
+      io.js fork from Node.js (January 2014) due to Joyent governance conflict;
+      remerge under Node.js Foundation (September 2015). 14-month fluctuation-
+      tolerance event: community tolerated major governance perturbation by
+      forking (elastic reconfiguration) and remerging without codebase loss.
+      Canonical DM-transitional fluctuation-tolerance instance.
+      [CANON for documented events; EXTRAP for LM-form characterization]
+
+  - instance_id: machine:antifragile-credit-union-model
+    name: "Antifragile Credit Union / Mutual Insurance Cooperative (Taleb-inspired)"
+    t_active_start: 2012
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Credit unions and mutual insurance coops that implement Taleb's
+      antifragility principles: reserve expansion during member distress
+      events (convex response in volatility); barbell risk strategy;
+      community-risk-pooling as fluctuation tolerance. Observable signal:
+      coop reserve ratio rises during member economic shocks (vs. conventional
+      bank reserve draw-down). [EXTRAP — LM-form characterization; partial
+      CANON for documented coop reserve practices].
+
+# ---- Tool-set generations ----
+tool_set_generations:
+  - generation_id: tools:fluctuation-tolerance-2001-2026-partial-lm-stack
+    year_range: [2001, 2026]
+    tools:
+      - "Git branching / fork-remerge (Linux, Node.js elastic reconfiguration)"
+      - "Wikipedia rollback tools (Huggle, STiki, Twinkle — vandalism cascade response)"
+      - "NERC grid black-start protocols (post-1965 Northeast blackout standards)"
+      - "NREL Distributed Energy Resource integration research tools"
+      - "Holling adaptive cycle framework (ecological resilience assessment)"
+      - "Taleb antifragility design principles (barbell strategy, via negativa)"
+      - "Firesticks Alliance / Victor Steffensen cultural burn programs (Australia)"
+    era: LM
+    notes: >
+      First-generation 2001-2026 tool set: mostly DM-platform and MM-grid tools
+      that produce fluctuation-tolerance dynamics as emergent properties or
+      partial design goals. Explicit LM-form fluctuation tolerance (consciously
+      designed as coordination invariant) is nascent: cultural burns revival,
+      community microgrid islanding, and open-source governance templates
+      (Node.js Foundation) are the leading instances.
+
+  - generation_id: tools:fluctuation-tolerance-2026-2040-lm-explicit-stack
+    year_range: [2026, 2040]
+    tools:
+      - "Distributed autonomous grid protocols with islanding + reconnection as first-class primitives [EXTRAP]"
+      - "Antifragile governance charters (open-source project succession protocols) [EXTRAP]"
+      - "Real-time reconfiguration monitoring (topology health metrics for distributed coordination) [EXTRAP]"
+      - "Community risk-pooling platforms with Taleb barbell architecture [EXTRAP]"
+      - "Indigenous fire-management knowledge codification + distribution platforms [EXTRAP]"
+      - "Mutual aid coordination tools with built-in perturbation-response protocols [EXTRAP]"
+    era: LM
+    notes: >
+      [EXTRAP] 2026-2040 speculative LM tool generation. Key innovation:
+      making fluctuation-tolerance a first-class design invariant rather than
+      an emergent property of DM-era coordination tools. Explicit reconfiguration-
+      topology monitoring and indigenous-knowledge codification are the leading
+      edges.
+
+# ---- Schema version ----
+schema_version: "v0.1"
+# semantic_emb: null   # computed Phase 2
+# state_emb: null      # computed Phase 2
+# graph_emb: null      # computed Phase 2
