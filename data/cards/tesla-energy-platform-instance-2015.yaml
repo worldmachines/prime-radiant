@@ -1,0 +1,926 @@
+# Machine Card — Tesla Energy (Instance, 2015)
+# Instance card: machine:tesla-energy-platform-instance-2015
+# CLASS PARENT: machine:national-electrical-grid-insull-1882 (MM class; cross-era instance)
+# Cross-class-era pattern: DM-era algorithmic platform energy company instanced under MM grid class.
+# Tesla Energy (Powerwall + Powerpack + Megapack + Autobidder) is a DM-Day flywheel platform
+# operating on top of the MM grid substrate; it does NOT transform/replace the grid — it
+# reterritorializes the grid's edge via software-defined battery dispatch.
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §C.1 DM machine (flywheel), §B.3 cross-era couplings
+#
+# CONSTRAINT COMPLIANCE LOG
+# C1 — DM→DM couplings (foxconn, aws, ipcc, microsoft-azure, etc.) → intra-era Coupling.
+#       MM targets (national-electrical-grid, national-gas-pipeline, industrial-era-patent-system)
+#       → cross_era_couplings. LM targets (p2p-energy-grid, bioregional-rewilding) → cross_era_couplings.
+# C2 — class_card: false; class_parent_id: machine:national-electrical-grid-insull-1882
+# C3 — Substrate enum gap: 'institutional' NOT in enum; use [corporeal, semiotic, cognitive] + [STUB]
+# C4 — motor: flywheel (more deployments → more grid-edge data → better dispatch → cheaper batteries → more deployments)
+# C5 — Commodity: electricity (for kWh dispatched); other metrics → commodity: null + [STUB]
+# C6 — PolityScope.planetary (NOT 'global'); EmergenceSubtype narrow — subtype in description
+# C7 — No notes/wave_source on submodels; absorbed into description or YAML comments
+# C8 — class_parent_id enforced per §12.1.12: class_card=false ⟹ class_parent_id required
+# C9 — v0.2 gap: no 'institutional' SubstrateType; flagged in description
+# C10 — confidence range 0.65-0.80 (company-disclosed figures generally solid; LM projections speculative)
+
+# ---- 3.1 identity / metadata ----
+id: machine:tesla-energy-platform-instance-2015
+name: "Tesla Energy (Powerwall / Powerpack / Megapack / Autobidder, 2015–)"
+description: >-
+  Tesla Energy is the DM-Day algorithmic platform energy instance of the civilizational
+  electrical grid machine — a software-defined battery dispatch platform layered on the MM
+  grid substrate (class parent: machine:national-electrical-grid-insull-1882). Launched
+  April 30 2015 at a Hawthorne CA event by Elon Musk, the product line comprised the
+  Powerwall (residential 7 kWh; later 10 kWh, then 13.5 kWh as Powerwall 2 2016) and
+  Powerpack (commercial 100 kWh modular blocks). Megapack (3 MWh utility-scale stationary
+  storage) launched July 2019 as the primary utility and grid-operator product.
+  Autobidder software platform (2020+) provides algorithmic real-time dispatch of
+  Tesla-installed battery assets into wholesale electricity markets (frequency response,
+  energy arbitrage, capacity) — the key DM-Day flywheel differentiator that transforms
+  Tesla Energy from a hardware company into a software-defined grid services platform.
+  Cumulative deployed: ~80 GWh by end-2024 (company-disclosed; cumulative; spans
+  Powerwall + Powerpack + Megapack). Notable anchor: Hornsdale Power Reserve, South
+  Australia — 100 MW / 129 MWh, commissioned December 2017; first grid-scale battery
+  to dispatch frequency-response under contract (Neoen + Tesla; FCAS market); earned
+  ~A$150M in savings in first year vs. prior gas peaker. SolarCity acquisition September
+  2016 ($2.6B; contested shareholder transaction; added residential solar + Solar Roof
+  to the platform thesis). Revenue: ~$6B FY2023 (Tesla Energy Generation and Storage
+  segment; primarily Megapack + Powerwall sales). Gross margin ~24% (FY2024, the first
+  profitable quarter for the segment).
+  DM platform flywheel logic: more Megapack/Powerwall deployments → more real-time
+  grid-edge telemetry → better Autobidder dispatch optimization → higher returns per
+  deployed GWh → competitive battery cost advantage (via scale and supply-chain
+  integration with Gigafactory Nevada) → price advantage → more deployments.
+  SUBSTRATE ENUM GAP (v0.2 candidate): SubstrateType 'institutional' not in schema v0.1
+  enum. Tesla Energy depends on utility-contracting + FERC/AEMO/grid-operator regulatory
+  relationships as institutional substrate. Flagged [STUB-substrate-enum-gap];
+  using [corporeal, semiotic, cognitive] per C5 constraint.
+  MOTOR: flywheel (DM canonical for two-sided/scale platforms with data-loop advantage).
+  CROSS-ERA PATTERN: DM instance card of MM class parent per §12.1.12; cross-era instance
+  does NOT require era-match between class card (MM) and instance (DM).
+  dm_current: divergentism — Tesla Energy is the leading positive-case DM-Day energy
+  platform: it achieves genuine structural innovation (software-defined dispatch,
+  V2G roadmap, prosumer grid-edge) rather than energetic zombie or intelligent ghost
+  pathologies of the legacy MM grid it reterritorializes.
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:national-electrical-grid-insull-1882
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Musk, Elon"
+    work: "Tesla Energy launch event, Hawthorne CA (April 30 2015 presentation)"
+    year: 2015
+    confidence_class: High
+    confidence: 0.90
+  - author: "Tesla Inc."
+    work: "Annual Report 2023 (Form 10-K)"
+    year: 2023
+    confidence_class: High
+    confidence: 0.92
+  - author: "Tesla Inc."
+    work: "Annual Report 2024 (Form 10-K)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.92
+  - author: "AEMO"
+    work: "Hornsdale Power Reserve Year 1 Technical and Market Impact Study"
+    year: 2018
+    confidence_class: High
+    confidence: 0.88
+  - author: "Wood Mackenzie / BloombergNEF"
+    work: "Global Energy Storage Monitor 2024"
+    year: 2024
+    confidence_class: Medium-High
+    confidence: 0.78
+  - author: "Smil, Vaclav"
+    work: "Energy and Civilization: A History"
+    year: 2017
+    confidence_class: High
+    confidence: 0.85
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-energy"
+    year: 2026
+    confidence_class: Medium-High
+    confidence: 0.75
+confidence: 0.78
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal    # dominant substrate: software-defined dispatch platform; hardware is substrate not core ontology
+substrate:
+  - corporeal                # battery packs, inverters, Gigafactory supply chain, installation infrastructure
+  - semiotic                 # Autobidder dispatch contracts; FERC/AEMO market-rule interface; utility interconnection agreements
+  - cognitive                # dispatch optimization algorithms; battery SoC telemetry; grid-frequency response logic
+  # [STUB-substrate-enum-gap]: 'institutional' not in SubstrateType enum v0.1; Tesla Energy's
+  # regulatory-contract layer (utility PPAs, FERC capacity market bids, AEMO FCAS contracts)
+  # is a fourth substrate that lacks an enum value; v0.2 schema extension candidate
+plasticity: plastic          # Powerwall gen1→gen2→gen3 rapid iteration; Megapack scale-up; Autobidder continuous algo updates
+has_interiority: true        # Autobidder real-time fleet telemetry; SoC monitoring; market-dispatch decision engine
+actant_type: organization
+mode_set:
+  - TEC    # algorithmic-dispatch engine; battery chemistry; Gigafactory supply chain
+  - ORG    # corporate subsidiary + product line of Tesla Inc; C-corp Delaware
+  - ATT    # prosumer energy identity; grid-participant affect; "own your energy" platform narrative
+gravitational_weight: 0.65   # growing fast but not yet grid-scale dominant; ~80 GWh deployed vs. US grid ~100 GW+ demand
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure   # primary: energy infrastructure; secondary: commerce (via Autobidder market dispatch)
+regime: complex
+machine_lifespan: 50         # [EXTRAP] DM platform typological half-life; energy platform transitions ~50yr
+motor: flywheel              # deployments → telemetry → dispatch optimization → cost advantage → deployments
+motor_secondary: push        # early: Musk-driven push for stationary storage; DM small-force character
+heavy_or_light: heavy_light_asymmetric  # heavy: battery hardware; light: Autobidder software dispatch
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: chinese_battery_cost_compression_catl_byd_2022_plus
+    target_regimes: [battery-cost, market-share, supply-chain]
+    intensity: 0.82
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: ira_inflation_reduction_act_battery_storage_incentives_2022
+    target_regimes: [grid-scale-storage, utility-contracting, cost-of-capital]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: elon_musk_political_toxicity_2025_brand_risk
+    target_regimes: [brand-trust, enterprise-sales, utility-contracting]
+    intensity: 0.70
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: v2g_regulatory_lag_ferc_utility_interconnection_barriers
+    target_regimes: [v2g-deployment, prosumer-grid-participation, regulatory-approval]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: grid_frequency_regulation_market_design_evolution
+    target_regimes: [ancillary-services, FCAS, frequency-response-contracting]
+    intensity: 0.60
+    pace_layer: infrastructure
+    polity_scope: trans_national
+    wave_source: wave-9-atlas
+
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: niche           # Tesla Energy is niche→regime transition; not yet regime-level incumbent
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep6_ai_biotech    # TEP6: AI-driven energy optimization; battery chemistry as biotech analog
+tep_paradigm_secondary: tep5_ict         # ICT substrate: Autobidder = software platform on cloud compute
+tep_paradigm_contested: true             # contested: some analysts classify as tep5 ICT deployment; some as tep6 irruption
+tep_phase: irruption         # 2015-2026 window is irruption phase for grid-scale battery storage
+tep_period: installation     # installation phase: infrastructure being built; not yet mature deployment
+kondratiev_wave: K6          # K6: AI + clean energy + biotech wave (nascent)
+kondratiev_phase: K_A        # K_A: installation/irruption upswing
+secular_cycle_phase: disintegrative    # 2026: DM disintegrative phase; grid transition uncertainty
+wallerstein_position_geographic: core
+wallerstein_position_functional: core   # core functional: Tesla Energy defines the algorithmic-dispatch ontology for grid storage
+dm_current: divergentism     # positive case: genuine structural innovation in software-defined dispatch; not zombie/ghost
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2012               # SolarCity + Tesla internal energy storage R&D begins; Powerwall concept developed
+t_active_start: 2015         # April 30 2015: Tesla Energy launch event; Powerwall + Powerpack public announcement
+t_active_end: null           # ongoing
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: lithium_ion_battery_cells_gigafactory_supply
+    flow_type: matter
+    commodity: null           # [STUB] lithium-ion battery cells not in Smil commodity enum; schema-extension candidate
+    quantity: null            # [STUB] ~50 GWh/yr Gigafactory Nevada capacity 2024; not mappable to Smil enum
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Tesla Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.90
+
+  - name: datacenter_electricity_for_autobidder_compute
+    flow_type: energy
+    commodity: electricity
+    quantity: null            # [STUB] Autobidder compute load; estimated single-digit MW; no public disclosure
+    unit: MW
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-energy"
+        year: 2026
+        confidence: 0.60
+
+  - name: customer_capital_powerwall_megapack_sales_revenue
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 6000000000      # ~$6B Tesla Energy Generation and Storage segment FY2023 (Tesla 10-K)
+    unit: usd/yr
+    year: 2023
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Tesla Inc."
+        work: "Annual Report 2023 (Form 10-K)"
+        year: 2023
+        confidence: 0.93
+
+  - name: grid_electricity_for_battery_charging_operations
+    flow_type: energy
+    commodity: electricity
+    quantity: null            # [STUB] fleet-level charging load; proportional to deployed GWh; no consolidated disclosure
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Wood Mackenzie / BloombergNEF"
+        work: "Global Energy Storage Monitor 2024"
+        year: 2024
+        confidence: 0.65
+
+  - name: utility_ppa_and_fcas_contract_revenue_streams
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null            # [STUB] Autobidder market-dispatch revenue included in Energy segment; not separately disclosed
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "AEMO"
+        work: "Hornsdale Power Reserve Year 1 Technical and Market Impact Study"
+        year: 2018
+        confidence: 0.85
+
+outputs:
+  - name: grid_scale_battery_storage_deployed_gwh
+    flow_type: energy
+    commodity: electricity
+    quantity: 80.0            # ~80 GWh cumulative deployed by end-2024 (Tesla company disclosure; cumulative fleet)
+    unit: GWh_cumulative
+    year: 2024
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Tesla Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.90
+
+  - name: autobidder_dispatch_events_grid_services
+    flow_type: information
+    commodity: null           # [STUB] dispatch-events not in Smil commodity enum
+    quantity: null            # [STUB] Autobidder dispatches frequency-response, energy-arbitrage, capacity per Hornsdale model
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:tesla-energy-platform-instance-2015
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "AEMO"
+        work: "Hornsdale Power Reserve Year 1 Technical and Market Impact Study"
+        year: 2018
+        confidence: 0.88
+
+  - name: prosumer_grid_edge_identity_powerwall
+    flow_type: semiotic
+    commodity: null           # [STUB] prosumer-identity not a Smil commodity
+    quantity: null            # [STUB] ~700,000 Powerwall units estimated deployed US/Australia/EU by 2024 [EXTRAP]
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Wood Mackenzie / BloombergNEF"
+        work: "Global Energy Storage Monitor 2024"
+        year: 2024
+        confidence: 0.70
+
+  - name: co2_avoided_tonnes_via_peak_shaving
+    flow_type: matter
+    commodity: null           # [STUB] CO2-avoided not in Smil enum; no 'co2' value present in schema v0.1
+    quantity: null            # [STUB] CO2 avoided via peaker displacement; Hornsdale ~year-1: ~8,500 tonnes avoided
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "AEMO"
+        work: "Hornsdale Power Reserve Year 1 Technical and Market Impact Study"
+        year: 2018
+        confidence: 0.78
+
+target: >-
+  Deploy algorithmic battery dispatch (Autobidder) + hardware (Megapack/Powerwall) flywheel
+  to reterritorialize MM grid edge as software-defined prosumer + utility energy platform;
+  capture grid-services revenue (FCAS, energy-arbitrage, capacity) via real-time dispatch
+  of owned/contracted battery fleet
+
+# ---- couplings (intra-DM; C1: only DM→DM here) ----
+couplings:
+  - id: coupling:tesla-energy-instance-of-grid-class
+    target_id: machine:national-electrical-grid-insull-1882
+    kind: instance_of
+    strength: 0.85
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # NOTE: national-electrical-grid-insull-1882 is the class_parent_id (MM);
+    # the 'instance_of' coupling here is a Coupling (intra-mechanical relationship),
+    # distinct from the CrossEraCoupling below which captures the era-spanning
+    # substrate provision. This is appropriate because the class-parent relationship
+    # is structural/definitional while cross_era_couplings capture the causal dynamics.
+
+  - id: coupling:tesla-energy-depends-on-ipcc-climate-science
+    target_id: machine:ipcc-climate-science-machine-1988
+    kind: depends_on
+    strength: 0.68
+    temporal_window: [2015, null]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # IPCC climate consensus is DM-era → intra-era Coupling per C1
+
+  - id: coupling:tesla-energy-depends-on-foxconn-supply-chain
+    target_id: machine:foxconn-global-assembly-platform-1988
+    kind: depends_on
+    strength: 0.65
+    temporal_window: [2015, null]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # Foxconn/supply-chain is DM → intra-era Coupling
+
+  - id: coupling:tesla-energy-autobidder-runs-on-cloud
+    target_id: machine:aws-cloud-infrastructure-2006
+    kind: depends_on
+    strength: 0.70
+    temporal_window: [2020, null]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # AWS is DM → intra-era Coupling; Autobidder dispatch runs on cloud compute
+
+  - id: coupling:tesla-energy-climate-cop-policy-tailwind
+    target_id: machine:climate-cop-coordination-system-1995
+    kind: depends_on
+    strength: 0.60
+    temporal_window: [2015, null]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # COP climate coordination is DM → intra-era Coupling (policy tailwind for storage deployment)
+
+# ---- cross-era couplings (DM → MM and DM → LM; C1 verified) ----
+# All target_ids below have parent_machine ≠ DM (MM or LM). Verified against C2 canonical list.
+cross_era_couplings:
+  # 1. zombie_dependency → MM national-electrical-grid-insull-1882 (CLASS PARENT)
+  #    Tesla Energy is the class instance but depends existentially on the MM grid substrate
+  #    for every Megapack/Powerwall deployment: charging, grid interconnection, frequency
+  #    response contracts, and Autobidder dispatch all require the MM wire-network to exist.
+  #    The MM grid cannot reproduce the software-defined dispatch conditions Tesla Energy
+  #    is premised on; the grid persists as zombie infrastructure on which the DM platform
+  #    depends while also transforming.
+  - id: cross_era:tesla-energy-zombie-dependency-mm-grid
+    target_id: machine:national-electrical-grid-insull-1882
+    kind: zombie_dependency
+    path_type: energetic
+    temporal_window: [2015, null]
+    strength: 0.90
+    severity_scalar: 0.88
+    confidence: 0.88
+    observable_signal: >-
+      Tesla Megapack deployments require grid interconnection agreements, ISO/RTO market
+      participation rules, and physical AC transmission to charge and discharge. Hornsdale
+      Power Reserve (2017) operates inside AEMO's frequency-control ancillary services
+      (FCAS) market — an MM-grid-era regulatory institution. No Tesla Energy product
+      can operate off-grid at commercial scale; the MM grid's wire-network and rate-of-return
+      regulatory framework are existential substrate. The MM grid cannot reproduce the
+      conditions (software-defined dispatch, real-time telemetry, algorithmic market
+      participation) that Tesla Energy's flywheel depends on; the older machine is
+      zombie infrastructure sustaining the newer machine's scale.
+    programmer_machine_id: null    # zombie_dependency → null per Castells rule
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. adapted_inheritance → MM industrial-era-patent-system-1790
+  #    Tesla Energy's Powerwall/Megapack patent portfolio (100+ patents on battery
+  #    management, thermal management, grid-interface electronics) leverages the MM
+  #    patent system; the older MM institution reterritorializes to serve DM platform logic
+  #    asymmetrically (Tesla extracts patent protection / licensing + litigation moat;
+  #    the MM patent system does not gain DM-era logic from Tesla's participation).
+  - id: cross_era:tesla-energy-adapted-inheritance-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2015, null]
+    strength: 0.60
+    severity_scalar: 0.55
+    confidence: 0.72
+    observable_signal: >-
+      Tesla Energy holds 100+ patents on Powerwall battery management systems, thermal
+      management, pack design, grid-interface electronics, and Autobidder dispatch methods.
+      The MM patent institution (19C industrial-era patent statute framework, now embodied
+      in USPTO/EPO) reterritorializes to serve Tesla's DM platform IP-moat strategy.
+      Tesla's 2014 open-patent pledge (on EV patents) notably excluded Energy storage
+      patents, confirming intentional moat maintenance. The MM patent system does not
+      acquire DM-era logic from Tesla's use; asymmetric adapted_inheritance.
+    programmer_machine_id: machine:tesla-energy-platform-instance-2015    # adapted_inheritance with semiotic path → deliberate routing
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. mutualistic_coupling → LM p2p-energy-grid-class (prosumer microgrid)
+  #    Tesla Energy's Powerwall + V2G roadmap + Virtual Power Plant programs materially
+  #    reinforce the LM p2p prosumer grid vision AND the LM p2p grid's deployment gains
+  #    from Tesla's hardware/software platform (symmetric reinforcement). Tesla's VPP
+  #    programs (South Australia VPP 2018+; California VPP pilots 2022+) demonstrate
+  #    prosumer grid participation at scale — materially advancing the LM infrastructure.
+  #    mutualistic_coupling (not adapted_inheritance) because both sides reinforce:
+  #    Tesla gains real-world VPP data and demonstration-effect; LM p2p-grid gains
+  #    mass-produced hardware enabling its architecture.
+  - id: cross_era:tesla-energy-mutualistic-p2p-energy-grid
+    target_id: machine:p2p-energy-grid-class
+    kind: mutualistic_coupling
+    path_type: technological
+    temporal_window: [2018, null]    # 2018: South Australia VPP pilot begins
+    strength: 0.65
+    severity_scalar: 0.60
+    confidence: 0.68
+    observable_signal: >-
+      Tesla's Virtual Power Plant programs (South Australia VPP 2018+: 50,000 Powerwall
+      homes enrolled; California VPP pilot 2022+: Powerwall fleet dispatched into CAISO
+      grid during drought/heatwave events) provide the LM p2p prosumer grid architecture
+      with mass-produced hardware, dispatch software (Autobidder), and demonstrated
+      revenue models for grid-edge prosumer participation. Tesla Energy gains real-world
+      VPP optimization data and serves as the transitional bridge between MM centralized
+      grid and LM distributed p2p grid. Both sides reinforce: symmetric mutualistic
+      coupling per oq-6-5 patch (both gain materially; not merely one serving the other).
+    programmer_machine_id: machine:tesla-energy-platform-instance-2015    # deliberate VPP route through LM architecture
+    canon_flag: "[EXTRAP]"    # confidence 0.68; LM target inherently [EXTRAP]
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 4. parasitic_extraction → MM national-gas-pipeline-network-1920s
+  #    Tesla Energy's Megapack deployments (frequency response, peak shaving) directly
+  #    displace gas peaker plants and reduce natural-gas pipeline utilization revenue
+  #    without sustaining the MM gas infrastructure that historically provided the same
+  #    grid-balancing function. Tesla Energy extracts value (peaker-displacement margins)
+  #    from the same grid-services market the MM gas pipeline + peaker infrastructure
+  #    built without contributing to its maintenance. Deliberate routing by Tesla engineers
+  #    targeting FCAS/peaking contracts → programmer_machine_id ≠ null.
+  - id: cross_era:tesla-energy-parasitic-extraction-gas-pipeline
+    target_id: machine:national-gas-pipeline-network-1920s
+    kind: parasitic_extraction
+    path_type: energetic
+    temporal_window: [2017, null]    # 2017: Hornsdale demonstrates peaker displacement commercially
+    strength: 0.62
+    severity_scalar: 0.58
+    confidence: 0.72
+    observable_signal: >-
+      Hornsdale Power Reserve (2017) demonstrated that a Tesla Megapack installation
+      could perform FCAS frequency-response 140x faster than gas peakers and at lower
+      cost (~A$150M savings year 1). This displaced natural gas peaker revenue in the
+      AEMO market. Tesla Energy targets FCAS, energy-arbitrage, and capacity market
+      contracts historically held by gas peakers — extracting value from the MM gas
+      infrastructure's market niche without sustaining natural gas pipeline maintenance,
+      gas extraction supply chains, or the regulatory frameworks that enabled the gas
+      peaker model. programmer_machine_id ≠ null: Tesla engineers deliberately target
+      FCAS contracts where gas peakers are price-setting marginal units.
+    programmer_machine_id: machine:tesla-energy-platform-instance-2015
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# Tesla Energy is an instance card; not a successor in a lineage cluster.
+# It is a DM-Day emergence; no predecessor machine in the same lineage.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: divergence_index
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.70
+    wave_source: wave-0
+    # HIGH: Tesla Energy is a positive DM-Day divergentism case; genuine structural
+    # innovation in software-defined dispatch + prosumer grid architecture
+
+  - name: opp_strength
+    value: 0.68
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-1 OPP derivation — Tesla Energy"
+        year: 2026
+        confidence: 0.73
+    wave_source: wave-1-latour
+    # Moderate: Tesla Autobidder + Hornsdale precedent establishes the OPP for
+    # grid-scale battery dispatch; growing but not yet dominant vs. gas peakers globally
+
+  - name: plasticity_demand
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Tesla Inc."
+        work: "Annual Report 2023 (Form 10-K)"
+        year: 2023
+        confidence: 0.88
+    wave_source: wave-0
+    # HIGH: Powerwall gen1→2→3; Powerpack→Megapack upgrade; SolarCity acquisition;
+    # Autobidder V2G roadmap; multiple product-line generations in 9 years
+
+  - name: gravitational_weight
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Wood Mackenzie / BloombergNEF"
+        work: "Global Energy Storage Monitor 2024"
+        year: 2024
+        confidence: 0.75
+    wave_source: wave-9-atlas
+    # GROWING: ~80 GWh cumulative; growing market share but not yet grid-dominant
+
+  - name: fiat_progress_credibility
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Tesla Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.80
+    wave_source: wave-0
+    # MODERATE: Hornsdale + IRA tailwinds provide credibility; Musk brand risk 2025 is counterpressure
+
+  - name: heretic_density
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-energy"
+        year: 2026
+        confidence: 0.68
+    wave_source: wave-0
+    # MODERATE: Tesla Energy remains heretical vs. utility incumbent model; but as it
+    # scales and partners with IOUs/ISOs it normalizes; declining from peak heretic density
+
+  - name: capture_resistance_index
+    value: 0.28
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Tesla Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-0
+    # LOW: for-profit corporate; single-founder control risk; brand toxicity creates
+    # capture exposure via Musk political alignment; utility-partnership revenue dependency
+
+  - name: push_fragmentation_count
+    value: 4
+    normalization_range: [1, 100]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Tesla Inc."
+        work: "Annual Report 2023 (Form 10-K)"
+        year: 2023
+        confidence: 0.88
+    wave_source: wave-9-atlas
+    # 4 product lines: Powerwall (residential) + Powerpack (commercial legacy) +
+    # Megapack (utility-scale) + Autobidder (software dispatch platform)
+
+# ---- phase snapshots (3 snapshots; instance arc) ----
+phase_snapshots:
+  - id: snapshot:tesla-energy-2015-2017-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [2015, 2017]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.80
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Musk, Elon"
+            work: "Tesla Energy launch event, Hawthorne CA (April 30 2015)"
+            year: 2015
+            confidence: 0.85
+        wave_source: wave-0
+        # VERY HIGH dawn: "This is not a utilitarian thing, it's beautiful" — launch
+        # as heretical consumer-product for energy; vs. utility incumbent model
+      - name: gravitational_weight
+        value: 0.20
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-energy"
+            year: 2026
+            confidence: 0.70
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.30
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation — Tesla Energy"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-1-latour
+        # LOW dawn: OPP forming; Powerwall sold out quickly but niche; no grid-scale proof yet
+    class_agency_delta:
+      Musk-founder: 0.95          # founder push; personal capital; vision-driven deployment
+      Residential-prosumer: 0.55  # dawn: early adopter framing; solar + battery narrative
+      Utility-incumbent: -0.15    # negligible disruption yet
+    pace_layer_mismatch_stress: false   # below governance radar; residential product
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Musk, Elon"
+        work: "Tesla Energy launch event, Hawthorne CA (April 30 2015)"
+        year: 2015
+        confidence: 0.88
+    wave_source: wave-9-atlas
+
+  - id: snapshot:tesla-energy-2017-2020-dm-day-early
+    era: DM
+    phase: day
+    year_range: [2017, 2020]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.60
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "AEMO"
+            work: "Hornsdale Power Reserve Year 1 Technical and Market Impact Study"
+            year: 2018
+            confidence: 0.88
+        wave_source: wave-0
+        # HIGH: Hornsdale 2017 is the heretic proof-of-concept: 140x faster than gas peaker
+      - name: opp_strength
+        value: 0.52
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "AEMO"
+            work: "Hornsdale Power Reserve Year 1 Technical and Market Impact Study"
+            year: 2018
+            confidence: 0.88
+        wave_source: wave-1-latour
+        # GROWING: Hornsdale establishes OPP for grid-scale battery in FCAS market
+      - name: gravitational_weight
+        value: 0.42
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Wood Mackenzie / BloombergNEF"
+            work: "Global Energy Storage Monitor 2024"
+            year: 2024
+            confidence: 0.75
+        wave_source: wave-9-atlas
+      - name: fiat_progress_credibility
+        value: 0.62
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "AEMO"
+            work: "Hornsdale Power Reserve Year 1 Technical and Market Impact Study"
+            year: 2018
+            confidence: 0.85
+        wave_source: wave-0
+    class_agency_delta:
+      Utility-grid-operator: 0.45       # ISOs/utilities begin to take Tesla Energy seriously post-Hornsdale
+      Residential-prosumer: 0.60        # Powerwall 2 (13.5 kWh 2016); solar + storage bundled; agency increasing
+      Incumbent-gas-peaker: -0.35       # first meaningful displacement signal from Hornsdale FCAS
+    pace_layer_mismatch_stress: true    # SolarCity acquisition controversy; regulatory lag on V2G; FERC proceeding needed
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "AEMO"
+        work: "Hornsdale Power Reserve Year 1 Technical and Market Impact Study"
+        year: 2018
+        confidence: 0.90
+      - author: "Tesla Inc."
+        work: "Annual Report 2023 (Form 10-K)"
+        year: 2023
+        confidence: 0.88
+    wave_source: wave-9-atlas
+
+  - id: snapshot:tesla-energy-2020-2026-dm-day-late
+    era: DM
+    phase: day
+    year_range: [2020, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.48
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-energy"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave-0
+        # MODERATE: Megapack now mainstream utility product; Tesla Energy normalizing
+        # but Autobidder software-dispatch still ahead of incumbent grid operators
+      - name: opp_strength
+        value: 0.68
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Wood Mackenzie / BloombergNEF"
+            work: "Global Energy Storage Monitor 2024"
+            year: 2024
+            confidence: 0.78
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.65
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Tesla Inc."
+            work: "Annual Report 2024 (Form 10-K)"
+            year: 2024
+            confidence: 0.90
+        wave_source: wave-9-atlas
+      - name: plasticity_demand
+        value: 0.82
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Tesla Inc."
+            work: "Annual Report 2024 (Form 10-K)"
+            year: 2024
+            confidence: 0.88
+        wave_source: wave-0
+      - name: divergence_index
+        value: 0.78
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Rao, Venkatesh"
+            work: "World Machines essay series"
+            year: 2024
+            confidence: 0.65
+        wave_source: wave-0
+      - name: capture_resistance_index
+        value: 0.28
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-energy"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave-0
+    class_agency_delta:
+      Autobidder-grid-operator: 0.75    # software-defined dispatch now live; IOUs licensing Autobidder
+      CATL-BYD-competitor: 0.55         # Chinese competitors eroding Tesla Energy hardware margins
+      Musk-brand-risk: -0.35            # political toxicity creates institutional sales headwind 2025+
+    pace_layer_mismatch_stress: true    # IRA incentives (commerce) vs. grid interconnection queue lag (infrastructure pace)
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.05
+      disciplined: 0.30
+      transformation: 0.20
+    signposts:
+      - "megapack_annual_gwh_deployment_exceeds_annual_us_gas_peaker_additions"
+      - "autobidder_licensed_to_third_party_utilities_as_standalone_saas"
+      - "v2g_ferc_interconnection_rule_change_enabling_bidirectional_ev_dispatch"
+      - "catl_byd_market_share_exceeds_tesla_energy_in_utility_scale_segment"
+      - "musk_departure_or_structural_separation_of_energy_from_auto_division"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Tesla Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.92
+      - author: "Wood Mackenzie / BloombergNEF"
+        work: "Global Energy Storage Monitor 2024"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-9-atlas
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tesla-energy-gen-1-powerwall-powerpack-2015-2019
+    year_range: [2015, 2019]
+    tools:
+      - powerwall_gen1_7kwh_residential_2015
+      - powerwall_gen2_13_5kwh_residential_2016
+      - powerpack_100kwh_commercial_2015
+      - solarcity_acquisition_solar_roof_2016
+      - tesla_gateway_home_energy_management_2016
+    era: DM
+    notes: "Hardware-first era. Residential Powerwall + commercial Powerpack. SolarCity acquisition 2016. No utility-scale product yet."
+
+  - generation_id: tesla-energy-gen-2-megapack-autobidder-2019-2026
+    year_range: [2019, 2026]
+    tools:
+      - megapack_3mwh_utility_scale_2019
+      - autobidder_realtime_dispatch_platform_2020
+      - virtual_power_plant_south_australia_2018
+      - virtual_power_plant_california_2022
+      - powerwall_3_gen_2024
+      - solar_roof_v3_2019
+    era: DM
+    notes: "Utility-scale + software pivot. Megapack 2019. Autobidder 2020. VPP programs. Powerwall 3 (2024). Software-defined dispatch as strategic moat."
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: tesla-energy-launch-2015
+    legal_form: "Tesla Motors Inc. product division (Energy Products announced April 30 2015; no separate legal entity)"
+    year_start: 2015
+    year_end: 2017
+    notes: "Tesla Energy launched as product line within Tesla Motors. SolarCity acquisition closed November 2016 ($2.6B; controversial related-party transaction — Musk was chairman of SolarCity + CEO of Tesla)."
+
+  - form_id: tesla-energy-post-solarcity-2017
+    legal_form: "Tesla Inc. Energy Generation and Storage segment (Tesla renamed from Tesla Motors Inc., February 2017; Energy segment formalized in 10-K reporting)"
+    year_start: 2017
+    year_end: null
+    notes: "Tesla Energy segment includes Megapack, Powerwall, Powerpack, Solar Roof, Solar Panels, Autobidder. FY2023 revenue ~$6B; first profitable quarter FY2024 Q1 (~24% gross margin Megapack-driven)."
+
+# ---- per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.55   # MODERATE: growing but grid-interconnection dependencies limit full reterritorialization
+delanda_coding: 0.68               # MODERATE-HIGH: Autobidder dispatch rules + SoC management + interconnection protocols strongly coded
+black_box_depth: 6                 # Musk→Tesla Energy VP→Grid engineering→Autobidder→battery management→physical pack
+purification_index: 0.38           # LOW: Tesla Energy claims to be clean-energy platform while dependent on fossil-grid substrate
+double_click_error: false          # no systematic transparent-transfer claims
+opp_strength: 0.68
+proletarianization_risk: null      # field LM-relevant per oq-6-14 patch; null for DM card
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- schema version ----
+schema_version: v0.1

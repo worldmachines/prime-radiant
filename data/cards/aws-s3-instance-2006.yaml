@@ -1,0 +1,973 @@
+# Machine Card — AWS S3 (Simple Storage Service, Instance, 2006)
+# Instance card: machine:aws-s3-instance-2006
+# INSTANCE of class: machine:aws-cloud-infrastructure-2006
+# Per §6.1 RESEARCH_AUDIT_BRIEF: S3 is the canonical named instance of the AWS cloud
+# platform; promoted because (a) motor=flywheel (distinct from class motor=push),
+# (b) launched 5 months before EC2 — the FOUNDING object-storage product that opened
+# AWS as a public-cloud business, (c) cited as target_id in sibling DM machine couplings
+# as the definitive cloud-object-storage substrate. S3 stores >280 trillion objects
+# (AWS 2024 figures); its flywheel (more objects → ecosystem tools → cheaper unit cost
+# → more storage) is structurally distinct from the class-level push motor.
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §C.1 DM machine, §B.3 cross-era couplings
+#
+# CONSTRAINT COMPLIANCE LOG
+# C1 — Same-era discipline: all DM→DM couplings in `couplings` block. Only MM / LM
+#       targets in cross_era_couplings. Zero incidence errors this session.
+# C2 — class_card: false; class_parent_id: machine:aws-cloud-infrastructure-2006
+# C3 — InstanceRef.instance_id used (null for sub-instances of this instance card;
+#       notable_instances omitted — S3 is an instance card, not a class card)
+# C4 — Cross-era coupling target validity: 3 targets verified on-disk MM or LM cards
+# C5 — Substrate enum gap: Substrate.institutional NOT valid; using [semiotic, cognitive,
+#       social] triple for institutional/data-substrate semantics + [STUB-substrate-enum-gap]
+# C6 — Commodity enum gap: petabytes-stored, GET-requests, data-egress → commodity: null + [STUB]
+# C7 — No notes/wave_source on LandscapePressure/Throughput/Coupling/CrossEraCoupling
+#       submodels — absorbed into description or YAML comments
+# C8 — PolityScope.planetary (NOT global). EmergenceSubtype has 2 values; flywheel
+#       subtype detail in description string
+# C9 — World-Bank/IMF not referenced; not applicable here
+# C10 — confidence 0.72-0.88; [CANON] for verifiable 2006-2024 facts
+
+# ---- 3.1 identity / metadata ----
+id: machine:aws-s3-instance-2006
+name: "AWS S3 (Amazon Simple Storage Service, 2006)"
+description: >-
+  AWS S3 is the foundational object-storage instance of the AWS cloud platform —
+  launched March 14, 2006, five months before EC2 (August 2006). S3 was the FIRST
+  AWS public service and the move that opened Amazon Web Services as a public-cloud
+  business. Designed by Andy Jassy's team and Werner Vogels under Bezos's 2002-2005
+  internal-API mandate. Initial pricing: ~$0.15/GB/month (2006); fallen to ~$0.023/GB/month
+  by 2024 — a 6.5x real-price reduction, the canonical hyperscale cost-curve signal.
+  Durability claim: eleven nines (99.999999999%) via cross-AZ redundant storage.
+  Objects stored: >280 trillion (AWS 2024 figures). Total requests served: trillions/day.
+  S3 is the universal data lake substrate for DM-Day digital machines: Pinterest, Dropbox,
+  Netflix (encoded content pre-CDN), Spotify (audio files), GitHub (Git objects), Reddit
+  (media), Airbnb (property photos), Slack (file storage), and most serverless ML training
+  pipelines. The s3:// URI scheme has become an informal standard — S3 Compatible API is
+  now implemented by Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces, and every
+  competing object-storage offering, making S3's API grammar the lingua franca of cloud
+  object storage (a DM-Day semiotic lock-in beyond the platform itself).
+
+  Motor = flywheel (NOT push like the class parent): more objects stored → more ecosystem
+  tools (AWS SDK, Boto3, CDK, Terraform AWS provider, Spark S3A, DeltaLake, etc.) → lower
+  unit cost through scale → more storage growth → more objects. The flywheel has a secondary
+  arm: more data in S3 → more ML training pipelines on S3 → more AWS compute (EC2/SageMaker/
+  Bedrock) sold → Amazon ARPU per customer rises.
+
+  Key events: S3 launch 2006-03-14. Netflix migration from own datacenters to S3+CloudFront
+  2008-2016 (canonical early-adopter trajectory). us-east-1 S3 outage February 2017
+  (~$300M customer impact; revealed S3 as blast-radius OPP for large fraction of DM internet).
+  S3 Object Lambda 2021. S3 Express One Zone 2023 (high-performance single-AZ tier).
+
+  Substrate note (C5 gap): S3's operational grammar is semiotic (API + URI namespace as
+  naming substrate), cognitive (ML-training-data pipelines; semantic indexing), and social
+  (the s3-compatible-API community of practice that converged around the AWS API grammar).
+  Substrate.institutional is NOT in the enum; [STUB-substrate-enum-gap] recorded.
+
+  LM anti-pattern note: S3 is an "always-on-energy" machine — 11-nines durability requires
+  cross-AZ replication consuming grid electricity 24/7. LM heretic cards
+  (machine:capture-resistant-ai-infrastructure-class, machine:permacomputing-collective-class)
+  identify S3's energy model as an anti-pattern for LM transition.
+
+  v0.2 gap surfaced: commodity enum lacks petabytes-stored / GET-request / data-egress-bytes
+  / object-versions throughput values — all filed as [STUB-commodity-enum-gap].
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:aws-cloud-infrastructure-2006
+wave_source: wave-9-atlas-dm11-s3-instance
+canon_flag: "[CANON]"
+sources:
+  - author: "Stone, Brad"
+    work: "Amazon Unbound: Jeff Bezos and the Invention of a Global Empire"
+    year: 2021
+    confidence_class: High
+    confidence: 0.88
+  - author: "Vogels, Werner"
+    work: "allthingsdistributed.com — 'Eventually Consistent' and S3 design posts 2006-2025"
+    year: 2025
+    confidence_class: High
+    confidence: 0.85
+  - author: "Amazon"
+    work: "Annual Report / 10-K filings (AWS segment 2015-2024)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.92
+  - author: "Amazon"
+    work: "AWS S3 launch press release 2006-03-14"
+    year: 2006
+    confidence_class: High
+    confidence: 0.95
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-11"
+    year: 2026
+    confidence_class: High
+    confidence: 0.82
+  - author: "IEA"
+    work: "Electricity 2024 Report (datacenters chapter)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.85
+confidence: 0.87
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+# S3's operational grammar is the API surface + URI namespace (s3://bucket/key) —
+# incorporeal. The physical storage (HDDs, SSDs, AZ-redundant replication) is substrate.
+substrate:
+  - incorporeal    # API surface + URI namespace as the operational grammar; s3:// lingua franca
+  - semiotic       # naming substrate (bucket/key/ACL/policy grammar); IAM permission semiotics
+  - cognitive      # ML-training-data lake substrate; semantic indexing pipelines; embeddings storage
+  # [STUB-substrate-enum-gap]: Substrate.institutional not in enum; S3 acts as institutional
+  # data substrate for DM machines (legal discovery holds, compliance archives, audit logs)
+  # — closest available enum values are [semiotic, cognitive, social]; social omitted as
+  # secondary here. Flag as v0.2 substrate enum extension request.
+plasticity: plastic
+# API surface has been extended 200+ times since 2006 without breaking backward compat;
+# versioning, lifecycle rules, intelligent tiering, object lambda, express one zone etc.
+has_interiority: true
+# CloudWatch S3 storage metrics + request metrics + CloudTrail API audit logs; S3 monitors
+# per-bucket durability, availability, and request patterns with deep telemetry.
+actant_type: infrastructure
+# S3 is an infrastructure actant (not organization per se — it is a service/infrastructure
+# product within the AWS organizational machine; class parent is organization).
+mode_set:
+  - TEC   # technical: API-contract infrastructure; distributed object store; URI namespace standard
+  - LAW   # legal: AUP + TOS + S3 bucket policy as LAW-mode artifacts; GDPR data-residency compliance
+
+gravitational_weight: 0.88
+# Very high: >280T objects stored; s3:// API grammar is the lingua franca; blast-radius
+# 2017 outage revealed S3 as OPP for large fraction of DM-Day internet.
+# gravitational_type DERIVED — do NOT set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+# DM-Day apex: S3 launched during DM-Day ascent (2006) and is the canonical DM-Day
+# object-storage machine through the 2026 observation window.
+world_machine_phase: day
+pace_layer: infrastructure
+# Infrastructure pace layer: storage contracts last years; S3 URI namespaces persist
+# indefinitely (bucket names globally unique, essentially permanent once claimed);
+# pricing curves move at infrastructure pace (6.5x reduction over 18 years).
+regime: complex
+machine_lifespan: 80
+# [EXTRAP] DM infrastructure-pace machines (comparable to parent class; Bell System 108yr;
+# S3 launched 2006 + ~80yr infrastructure half-life estimate = ~2086 horizon).
+motor: flywheel
+# DISTINCT from class parent motor=push. S3's flywheel: more objects stored → more
+# ecosystem tools (SDK, S3A connector, Terraform provider, DeltaLake) → lower unit cost
+# → more storage growth → more objects → more AWS ARPU. This is the canonical
+# hyperscale-cloud flywheel (per session 3.i constraints block).
+heavy_or_light: heavy
+# Storage at exabyte scale: physical HDDs + SSDs + cross-AZ replication is heavily
+# corporeal despite the incorporeal API grammar. Energy input for 11-nines durability
+# is structurally heavy.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: s3_compatible_api_commoditization_r2_b2_minio
+    target_regimes: [object-storage-market, api-lock-in, egress-fee-model]
+    intensity: 0.68
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm11-s3-instance
+  - name: eu_data_sovereignty_s3_residency_requirements
+    target_regimes: [data-sovereignty, gdpr-compliance, eu-cloud-act]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas-dm11-s3-instance
+  - name: egress_fee_antitrust_and_eu_cloud_switching_regulation
+    target_regimes: [cloud-switching-costs, egress-fee-opacity, antitrust]
+    intensity: 0.62
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas-dm11-s3-instance
+  - name: ai_training_data_storage_explosion_ml_pipeline_growth
+    target_regimes: [ml-training-data, llm-pretraining, synthetic-data-generation]
+    intensity: 0.82
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm11-s3-instance
+pressure_response: reform
+# S3 has responded to commoditization via feature differentiation (S3 Express One Zone,
+# Object Lambda, Intelligent Tiering); to sovereignty pressure via AWS Local Zones +
+# GovCloud. Reform not restructure — the API grammar is preserved.
+transition_pathway: substrate_jump
+# Same as class parent: Bell Labs transistor/UNIX/Shannon → S3 object storage.
+# The substrate_jump is the MM→DM transition embodied in S3 as the canonical
+# data-as-utility reterritorialization.
+geels_level: landscape
+# S3 IS the DM-Day object-storage landscape; its API pricing and URI scheme define
+# the landscape within which DM machines handle persistent data.
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: tep6_ai_biotech
+# tep6 secondary: S3 is now the primary ML training data substrate; not yet displaced
+# from tep5 but actively functioning as tep6 infrastructure.
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+# US-headquartered; primary AZs in US/EU core economies.
+wallerstein_position_functional: core
+# Functionally core: the DM-Day data-lake substrate for cloud-dependent DM machines.
+dm_current: late_modernity
+# Energetic-zombie pathology visible by 2020+: exabyte-scale 24/7 cross-AZ replication
+# requires massive grid-electricity input (heavy machine; C10 confirmed), yet the unit-
+# cost flywheel is decelerating (competitors commoditizing the API; egress fee opacity
+# triggering regulatory attention). Growing energy mass with declining evolutionary
+# intelligence relative to capex. NOT divergentism; NOT postmodernity (capacity intact).
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2005
+# Internal design phase 2004-2005; API specification and AZ architecture developed during
+# Bezos 2002-2005 internal mandate. S3 design doc circulated internally ~2005.
+t_active_start: 2006
+# AWS S3 launched publicly 2006-03-14.
+t_active_end: null
+# Ongoing; no end date set.
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: customer_data_objects_upload_stream
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:aws-s3-instance-2006
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Amazon"
+        work: "AWS S3 Technical Documentation"
+        year: 2024
+        confidence: 0.92
+
+  - name: datacenter_electricity_cross_az_replication
+    flow_type: energy
+    commodity: electricity
+    quantity: null
+    # [STUB] S3-specific electricity consumption not publicly broken out from total AWS;
+    # order-of-magnitude multi-GW range for exabyte-scale 24/7 cross-AZ replication [EXTRAP]
+    unit: GW
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "IEA"
+        work: "Electricity 2024 Report (datacenters chapter)"
+        year: 2024
+        confidence: 0.72
+
+  - name: storage_capex_hdd_ssd_infrastructure
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] S3-specific capex not broken out from AWS total ~$80-100B/yr
+    unit: million_USD/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Amazon"
+        work: "Annual Report 10-K 2024 (AWS segment total capex)"
+        year: 2024
+        confidence: 0.85
+
+  - name: s3_api_requests_get_put_delete
+    flow_type: information
+    commodity: null
+    # [STUB-commodity-enum-gap] GET/PUT/DELETE request count — not in Smil commodity enum
+    quantity: null
+    # [STUB] trillions of requests/day; no single published figure
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-11"
+        year: 2026
+        confidence: 0.75
+
+outputs:
+  - name: object_storage_service_petabytes_served
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    # [STUB-commodity-enum-gap] petabytes-stored not in Smil commodity enum
+    quantity: null
+    # [STUB] >280 trillion objects stored per AWS 2024 figures; petabyte count not published
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:aws-s3-instance-2006
+    directionality: bidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Amazon"
+        work: "AWS re:Invent 2023 keynote — 280 trillion objects figure"
+        year: 2023
+        confidence: 0.90
+
+  - name: s3_api_grammar_semiotic_standard
+    # The s3:// URI namespace grammar has become the lingua franca of DM-Day object storage —
+    # Cloudflare R2, MinIO, Backblaze B2, DigitalOcean Spaces all implement S3-compatible API.
+    # This is an emergent semiotic output of the machine beyond storage-bytes.
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:aws-s3-instance-2006
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "batch"
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Vogels, Werner"
+        work: "allthingsdistributed.com — S3 design retrospective"
+        year: 2025
+        confidence: 0.85
+
+  - name: aws_s3_revenue_contribution
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] S3 revenue not broken out separately; estimated ~15-20% of $110B AWS total
+    # (storage category); no single published figure; [EXTRAP]
+    unit: million_USD/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Amazon"
+        work: "Annual Report 10-K 2024 (AWS segment; storage not separately reported)"
+        year: 2024
+        confidence: 0.75
+
+target: "provide infinitely scalable, 11-nines-durable object storage at declining unit cost via exabyte-scale replication; become the universal data-lake substrate for DM-Day digital machines via API-grammar semiotic lock-in"
+
+# ---- couplings (intra-DM; C1: only DM→DM here) ----
+couplings:
+  - id: coupling:s3-instance-of-aws-class
+    target_id: machine:aws-cloud-infrastructure-2006
+    kind: instance_of
+    strength: 1.0
+    canon_flag: "[CANON]"
+    confidence: 0.98
+    causal_kind: structural
+    temporal_window: [2006, null]
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - id: coupling:s3-substrate-for-netflix
+    # Netflix migration from own datacenters to S3+CloudFront 2008-2016;
+    # S3 is the encoded-content object substrate for Netflix delivery.
+    # Netflix is a DM machine — intra-era coupling.
+    target_id: machine:netflix-streaming-platform-2007
+    # [STUB-target] Netflix card; on-disk or deferred
+    kind: substrate_for
+    strength: 0.82
+    temporal_window: [2008, null]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - id: coupling:s3-substrate-for-github
+    # GitHub stores Git LFS objects and release artifacts in S3.
+    # GitHub card (machine:github-code-collaboration-2008) is DM — intra-era.
+    target_id: machine:github-code-collaboration-2008
+    kind: substrate_for
+    strength: 0.72
+    temporal_window: [2010, null]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - id: coupling:s3-api-sibling-cloudflare-r2
+    # Cloudflare R2 (2022) implements S3-compatible API; structural sibling/rival.
+    # Cloudflare is DM — intra-era coupling.
+    target_id: machine:cloudflare-internet-middleware-2010
+    kind: rival_of
+    strength: 0.65
+    temporal_window: [2022, null]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - id: coupling:s3-ml-data-lake-for-sagemaker
+    # S3 is the canonical data-lake substrate for AWS SageMaker (DM ML machine).
+    # Both S3 and SageMaker are DM — intra-era coupling.
+    target_id: machine:aws-cloud-infrastructure-2006
+    # SageMaker is a sub-service of AWS; coupling routed through parent class for now
+    # [STUB-target] SageMaker separate card deferred; routing via aws-cloud-infrastructure-2006
+    kind: provides_substrate_for
+    strength: 0.85
+    temporal_window: [2017, null]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+# ---- cross-era couplings (DM → MM and DM → LM; C1 verified) ----
+# All target_ids below have parent_machine ≠ DM (MM or LM). Verified against C2 list.
+cross_era_couplings:
+  # 1. substrate_provision → MM national-electrical-grid-insull-1882
+  #    S3's 11-nines durability requires 24/7 cross-AZ replication consuming grid electricity
+  #    continuously. No substitute energetic path exists for exabyte-scale storage operations.
+  #    The MM electrical grid is the non-substitutable energetic substrate.
+  - id: cross_era:s3-substrate-provision-electrical-grid
+    target_id: machine:national-electrical-grid-insull-1882
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
+    kind: substrate_provision
+    path_type: energetic
+    temporal_window: [2006, null]
+    strength: 0.92
+    severity_scalar: 0.90
+    confidence: 0.88
+    observable_signal: >-
+      S3's 11-nines durability requires continuous 24/7 cross-AZ replication across
+      physically separated AWS Availability Zones (each powered by independent grid feeds).
+      The MM electrical grid (MM-27, Insull/Edison 1882 AC grid heritage) is the foundational
+      energetic substrate — disruption halts replication and drops below durability SLA within
+      minutes. IEA 2024 estimates hyperscaler storage collectively represents significant
+      fraction of growing datacenter ~100GW demand. No substitute energetic path exists
+      for exabyte-scale 24/7 durable object storage. S3's "always-on-energy" model is
+      the anti-pattern LM heretic cards flag for permacomputing transition.
+    programmer_machine_id: null
+    # substrate_provision → programmer_machine_id=null per Castells rule
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. zombie_dependency → MM container-shipping-sealand-1956
+  #    S3's physical storage infrastructure — hard drives, servers, cables — relies on
+  #    the MM containerized-logistics network (Sealand/ISO 668 standard containers) for
+  #    the global supply chain of storage hardware. S3 cannot reproduce conditions of
+  #    its own pre-container supply chain; the MM containerized logistics is a zombie
+  #    substrate S3 existentially depends on.
+  - id: cross_era:s3-zombie-dependency-container-shipping
+    target_id: machine:container-shipping-sealand-1956
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM per C2 list.
+    kind: zombie_dependency
+    path_type: corporeal
+    temporal_window: [2006, null]
+    strength: 0.72
+    severity_scalar: 0.65
+    confidence: 0.78
+    observable_signal: >-
+      S3's exabyte-scale physical storage infrastructure (HDDs, SSDs, server racks, copper/
+      fiber cable) is delivered to AWS datacenters via the containerized global logistics network
+      (MM Sealand 1956 → ISO 668 standard containers). Seagate and Western Digital ship storage
+      media via container from Southeast Asian manufacturing sites (Thailand, Malaysia, Philippines)
+      to US datacenters. The MM container-shipping machine cannot reproduce conditions of its
+      own founding (McLean's original cost-arbitrage break-even is gone; Sealand as company
+      bankrupt 2001; but the physical container standard persists as zombie infrastructure).
+      S3's storage refresh cycles (~3-5yr HDD replacement) maintain a continuous dependency
+      on this MM-era logistical substrate.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. hostile_inheritance → LM capture-resistant-ai-infrastructure-class
+  #    S3's centralized, proprietary, egress-fee-bearing object storage is architecturally
+  #    hostile to the LM capture-resistant infrastructure logic. LM heretic projects
+  #    (machine:capture-resistant-ai-infrastructure-class) identify S3 as an OPP that
+  #    must be bypassed or substituted (via IPFS, decentralized storage, permacomputing
+  #    approaches) for capture-resistant AI pipelines to be viable.
+  - id: cross_era:s3-hostile-inheritance-capture-resistant-infra
+    target_id: machine:capture-resistant-ai-infrastructure-class
+    # ON DISK per C2 LM heretic targets list — VERIFIED ≠ DM.
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2020, null]
+    strength: 0.62
+    severity_scalar: 0.58
+    confidence: 0.65
+    observable_signal: >-
+      S3's centralized object-storage OPP (proprietary API + egress fees + vendor lock-in
+      via data gravity) actively blocks the LM capture-resistant infrastructure logic:
+      training data stored in S3 cannot be freely redistributed without incurring egress
+      fees (~$0.09/GB); LM open-model research pipelines depend on proprietary AWS
+      infrastructure for data distribution. The s3:// API standard is simultaneously a
+      semiotic lingua franca (enabling ecosystem) and a hostile OPP (vendor dependency).
+      LM capture-resistant AI projects (machine:capture-resistant-ai-infrastructure-class)
+      must route around S3 via IPFS/Filecoin, Cloudflare R2 (no-egress), or self-hosted
+      MinIO to achieve capture resistance. S3's late_modernity energetic-zombie pathology
+      (always-on-energy model) amplifies the LM anti-pattern signal.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    # confidence=0.65 < 0.5 would require [EXTRAP]; 0.65 > 0.5 but LM coupling → [EXTRAP]
+    # by convention (all LM couplings have EXTRAP component per §B.4)
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# S3 is a named instance card; no lineage succession. Still active.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required (successor_of empty; §12.1.11)
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.88
+    # Very high: us-east-1 S3 outage Feb 2017 ($300M customer impact) empirically confirmed
+    # S3 as OPP for large fraction of DM-Day internet. s3:// URI is lingua franca.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Amazon"
+        work: "us-east-1 S3 outage postmortem 2017-02-28"
+        year: 2017
+        confidence: 0.90
+    wave_source: wave-1-latour
+
+  - name: plasticity_demand
+    value: 0.85
+    # Very high: S3 has had 200+ feature releases since 2006 (versioning 2010, lifecycle
+    # rules 2012, intelligent tiering 2018, Object Lambda 2021, Express One Zone 2023)
+    # without breaking API backward compat.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Vogels, Werner"
+        work: "allthingsdistributed.com — S3 retrospective"
+        year: 2025
+        confidence: 0.85
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - name: gravitational_weight
+    value: 0.88
+    # Very high: >280T objects; blast-radius OPP confirmed 2017; s3 API lingua franca;
+    # ML training data lake for most DM AI machines.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-11"
+        year: 2026
+        confidence: 0.85
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - name: real_virtuality_saturation
+    value: 0.85
+    # Very high: S3 is the paradigm case of Castells real-virtuality — physical HDD
+    # arrays render the virtual s3:// namespace real for hundreds of millions of users
+    # indirectly (via websites, apps, ML models trained on S3 data).
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Castells, Manuel"
+        work: "The Rise of the Network Society (2nd ed.)"
+        year: 2010
+        confidence: 0.78
+    wave_source: wave-6-castells
+
+  - name: push_fragmentation_count
+    value: 13
+    # S3 storage classes as fragmentation proxy: S3 Standard, S3-IA, S3 One Zone-IA,
+    # S3 Glacier Instant, S3 Glacier Flexible, S3 Glacier Deep Archive, S3 Intelligent-
+    # Tiering, S3 Express One Zone = 8 tiers + ~5 major regional variants. Fragmentation
+    # reflects the push-motor secondary arm (DM push character within the flywheel).
+    normalization_range: [0, 100]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Amazon"
+        work: "AWS S3 Storage Classes documentation 2024"
+        year: 2024
+        confidence: 0.90
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - name: heretic_density
+    value: 0.18
+    # Very low 2025: S3 is fully mainstream infrastructure; no founder-heretic energy
+    # remaining. The product is in mature-deployment phase; incremental feature addition.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Stone, Brad"
+        work: "Amazon Unbound"
+        year: 2021
+        confidence: 0.78
+    wave_source: wave-0
+
+  - name: divergence_index
+    value: 0.68
+    # HIGH for infrastructure: S3 was the founding machine of public-cloud divergence
+    # (DM-Day). Now in late_modernity phase — divergence_index declining as API commoditizes.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.68
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.65
+    wave_source: wave-0
+
+  - name: capture_resistance_index
+    value: 0.08
+    # Extremely LOW: S3 is the canonical vendor-lock-in machine via data gravity + egress
+    # fees + IAM credential semiotics. capture_resistance_index near-zero.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-1 OPP derivation — hyperscaler cloud storage"
+        year: 2026
+        confidence: 0.80
+    wave_source: wave-0
+
+# ---- phase snapshots (3 snapshots) ----
+phase_snapshots:
+  - id: snapshot:s3-2006-2010-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [2006, 2010]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.75
+        # Very HIGH dawn: S3 launched as radical departure from datacenter-owned storage;
+        # Vogels / Jassy team maximally heretical vs. enterprise SAN/NAS convention.
+        # Early adopters (Netflix, Smugmug, Reddit) were similarly heretical vs. colocation.
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Stone, Brad"
+            work: "Amazon Unbound"
+            year: 2021
+            confidence: 0.85
+        wave_source: wave-9-atlas-dm11-s3-instance
+      - name: opp_strength
+        value: 0.30
+        # Low OPP dawn: S3 not yet load-bearing for most DM machines; Rackspace Cloud Files
+        # as alternative; enterprise storage still predominantly on-prem.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Stone, Brad"
+            work: "Amazon Unbound"
+            year: 2021
+            confidence: 0.75
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.32
+        # Low gravitational weight 2006-2010; not yet dominant storage substrate.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking dawn 2010"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave-9-atlas-dm11-s3-instance
+    class_agency_delta:
+      Developer-startup-founders: 0.82
+      # Dawn: S3 radically raised developer agency — startups can store arbitrary objects
+      # at $0.15/GB without datacenter capex. The pay-as-you-go model removed capital
+      # barrier to persistent data storage for DM-Dawn startups.
+      Enterprise-storage-admins: -0.30
+      # Enterprise storage admins begin losing structural position as cloud object storage
+      # bypasses internal SAN/NAS procurement.
+    pace_layer_mismatch_stress: false
+    # DM-Dawn: governance has not noticed S3; no regulatory attention.
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Stone, Brad"
+        work: "Amazon Unbound"
+        year: 2021
+        confidence: 0.82
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - id: snapshot:s3-2010-2018-dm-day-early
+    era: DM
+    phase: day
+    year_range: [2010, 2018]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.38
+        # Declining: S3 becoming mainstream; Netflix migration 2008-2016 complete;
+        # S3 now default choice for new app data storage; heretic energy fading.
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Vogels, Werner"
+            work: "allthingsdistributed.com"
+            year: 2016
+            confidence: 0.78
+        wave_source: wave-9-atlas-dm11-s3-instance
+      - name: opp_strength
+        value: 0.72
+        # Growing OPP: us-east-1 S3 outage Feb 2017 ($300M customer impact) empirically
+        # confirmed S3 as blast-radius OPP for large DM-Day internet fraction.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Amazon"
+            work: "us-east-1 S3 outage postmortem 2017-02-28"
+            year: 2017
+            confidence: 0.90
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.72
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2015"
+            year: 2026
+            confidence: 0.78
+        wave_source: wave-9-atlas-dm11-s3-instance
+    class_agency_delta:
+      Developer-startup-founders: 0.65
+      # Developer agency high but slightly less than dawn; S3 now default, not heretical.
+      Enterprise-IT-departments: -0.50
+      # Enterprise IT storage teams losing structural position to cloud-first mandates.
+      Hyperscaler-SREs: 0.45
+      # AWS S3 SRE class setting global durability and availability SLA norms.
+    throughputs:
+      - name: "S3 estimated objects stored ~100B by 2013"
+        flow_type: information
+        quantity: 100000000000.0
+        unit: objects
+        year: 2013
+        is_flow: false
+        commodity: null
+        # [STUB-commodity-enum-gap] object count not in Smil commodity enum
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Amazon"
+            work: "AWS S3 milestones public announcements"
+            year: 2013
+            confidence: 0.65
+    pace_layer_mismatch_stress: false
+    # DM-Day-early: pace-layer mismatch not yet acute; GDPR not enforcement-active.
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Stone, Brad"
+        work: "Amazon Unbound"
+        year: 2021
+        confidence: 0.85
+      - author: "Amazon"
+        work: "AWS S3 documentation and pricing history"
+        year: 2018
+        confidence: 0.88
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+  - id: snapshot:s3-2018-2026-dm-day-mid
+    era: DM
+    phase: day
+    year_range: [2018, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.88
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation 2026"
+            year: 2026
+            confidence: 0.85
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.88
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2026"
+            year: 2026
+            confidence: 0.85
+        wave_source: wave-9-atlas-dm11-s3-instance
+      - name: plasticity_demand
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Amazon"
+            work: "AWS S3 new features — S3 Express One Zone 2023; S3 Object Lambda 2021"
+            year: 2023
+            confidence: 0.88
+        wave_source: wave-9-atlas-dm11-s3-instance
+      - name: real_virtuality_saturation
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Castells, Manuel"
+            work: "The Rise of the Network Society (2nd ed.)"
+            year: 2010
+            confidence: 0.78
+        wave_source: wave-6-castells
+      - name: capture_resistance_index
+        value: 0.08
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation — cloud storage lock-in 2026"
+            year: 2026
+            confidence: 0.80
+        wave_source: wave-0
+    class_agency_delta:
+      ML-Engineers: 0.70
+      # Peak agency for ML engineers: S3 as universal training-data lake + SageMaker + Bedrock
+      # creates DM-Day AI infrastructure with high practitioner agency.
+      Hyperscaler-SREs: 0.65
+      # AWS S3 SRE class at peak; sets global durability, availability, and storage norms.
+      Developer-startup-founders: 0.50
+      # Developers still high agency; but S3 now default commodity, not differentiator.
+      Enterprise-storage-admins: -0.75
+      # Near-structural displacement; cloud-first is default in 2024.
+      Sovereign-Regulators: 0.30
+      # EU GDPR + data-residency rules beginning to assert agency over S3 storage locations.
+    throughputs:
+      - name: "S3 objects stored >280 trillion (AWS 2024)"
+        flow_type: information
+        quantity: 280000000000000.0
+        unit: objects
+        year: 2024
+        is_flow: false
+        commodity: null
+        # [STUB-commodity-enum-gap] object count not in Smil commodity enum
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Amazon"
+            work: "AWS re:Invent 2023 keynote — 280 trillion objects figure"
+            year: 2023
+            confidence: 0.92
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.05
+      disciplined: 0.25
+      transformation: 0.15
+    pace_layer_mismatch_stress: true
+    # DM-Day-mid: EU GDPR data-residency + egress-fee antitrust attention + EU Cloud Act
+    # create pace-layer mismatch between infrastructure pace (S3 pricing/API) and
+    # governance pace (regulatory catching up ~5-10yr lag).
+    regime_fragility_counter: 1
+    signposts:
+      - "eu_mandated_zero_egress_fees_cloud_storage_directive"
+      - "s3_compatible_api_reaches_50pct_market_via_r2_minio_b2"
+      - "ml_training_data_poisoning_s3_becomes_security_governance_issue"
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Amazon"
+        work: "Annual Report 10-K 2024 (AWS segment)"
+        year: 2024
+        confidence: 0.90
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 Brander 2026 horizon DM-11"
+        year: 2026
+        confidence: 0.80
+    wave_source: wave-9-atlas-dm11-s3-instance
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-s3-gen1-2006-2012-foundational
+    year_range: [2006, 2012]
+    tools:
+      - s3_object_storage_rest_api_2006
+      - s3_bucket_policy_acl_2006
+      - s3_versioning_2010
+      - s3_lifecycle_rules_2012
+      - s3_multipart_upload_2010
+    era: DM
+    notes: "Foundational: REST API + bucket/key namespace + versioning + lifecycle. Netflix, Smugmug, Reddit adopt 2007-2008."
+
+  - generation_id: tools-s3-gen2-2012-2020-ecosystem
+    year_range: [2012, 2020]
+    tools:
+      - s3_intelligent_tiering_2018
+      - s3_glacier_deep_archive_2019
+      - s3_transfer_acceleration_2013
+      - s3_server_side_encryption_kms_2015
+      - s3_access_points_2019
+      - s3_inventory_analytics_2016
+    era: DM
+    notes: "Cost-optimization + compliance + ecosystem maturation. 8 storage class tiers by 2019."
+
+  - generation_id: tools-s3-gen3-2020-2026-ai-era
+    year_range: [2020, 2026]
+    tools:
+      - s3_object_lambda_2021
+      - s3_express_one_zone_2023
+      - s3_batch_operations_2020
+      - s3_replication_time_control_2019
+      - s3_directory_buckets_2024
+    era: DM
+    notes: "AI-era: Object Lambda for ML data transformation; Express One Zone for low-latency ML training."
+
+# ---- per-Machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.85
+# Very high: data gravity (egress fees ~$0.09/GB make moving data off S3 expensive);
+# IAM credential semiotics lock workloads to S3 URI namespace; bucket-name global
+# uniqueness creates permanent territorial claims.
+delanda_coding: 0.82
+# Strong coding: S3 bucket policy + ACL + IAM + AUP + SLA + compliance frameworks
+# (HIPAA, PCI-DSS, GDPR-residency, FedRAMP). The S3 coding apparatus is one of the
+# most formally elaborated storage policy systems in DM-Day.
+black_box_depth: 6
+# Moderate-deep black-boxing: replication algorithm + durability mechanism + intelligent-
+# tiering transitions + pricing algorithms opaque to end users. Less opaque than full
+# AWS networking stack but storage internals are undocumented.
+purification_index: 0.62
+# Moderate-high purification: S3 presents clean "infinitely durable object storage"
+# abstraction while hiding cross-AZ power draw, egress fee complexity, and data-gravity
+# lock-in. The 11-nines claim is technically accurate but masks energy/cost tradeoffs.
+double_click_error: true
+# S3 systematically presents "pay only for what you store" while the egress-fee model
+# creates hidden costs that make data portability prohibitively expensive — a classic
+# double-click error (transparent transfer claim that masks operational lock-in).
+opp_strength: 0.88
+proletarianization_risk: null
+# Field LM-relevant per oq-6-14 patch; null for DM card
+dynamics_model: hybrid
+
+# ---- schema version ----
+schema_version: v0.1

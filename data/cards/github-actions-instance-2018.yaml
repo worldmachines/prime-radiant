@@ -1,0 +1,770 @@
+# Machine Card — GitHub Actions (Instance, 2018)
+# Instance card: machine:github-actions-instance-2018
+# INSTANCE of class: machine:github-code-collaboration-2008
+# Per §B.1 promotion criteria: GitHub Actions has distinct motor (flywheel vs. class push),
+# distinct scope (CI/CD-workflow-as-code platform vs. code-hosting), distinct snapshot trajectory
+# (beta 2018 → GA 2019 → dominant OSS-CI default 2021 → LLM workflow substrate 2023+), and is
+# referenced as target_id by CI/CD-adjacent ecosystem cards. Promoted to own card.
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §C.1 DM machine, §B.3 cross-era couplings
+#
+# CONSTRAINT COMPLIANCE LOG
+# C1 — DM→DM same-era discipline: all DM→DM couplings (github-code-collaboration, azure, aws,
+#       linux, stack-overflow) are intra-era Couplings. Only MM and LM targets in cross_era_couplings.
+# C2 — Pre-declared canonical sibling IDs used; no variants invented.
+# C3 — class_parent_id: machine:github-code-collaboration-2008; InstanceRef uses instance_id.
+# C4 — instance card; 1-3 cross-era couplings typical; all targets resolve to on-disk cards.
+# C5 — Substrate gap: no Substrate.institutional enum; using [social, semiotic, cognitive]
+#       triple with [STUB-substrate-enum-gap] noted in description.
+# C6 — workflow-runs / compute-minutes not in Smil commodity enum; commodity: null + [STUB].
+# C7 — No notes/wave_source on Throughput/Coupling/StateVariable/InstanceRef submodels;
+#       absorbed into description or YAML comments.
+# C8 — PolityScope.planetary (not global); EmergenceSubtype: ci-cd-marketplace type in description.
+# C10 — Budget: 500-700 lines; instance narrow form; [STUB] over hallucination.
+
+# ---- 3.1 identity / metadata ----
+id: machine:github-actions-instance-2018
+name: "GitHub Actions (CI/CD Workflow-as-Code Platform, 2018)"
+description: >-
+  GitHub Actions is the instance-level CI/CD and workflow-automation platform embedded within
+  GitHub, launched in beta at GitHub Universe in October 2018 and reaching general availability
+  in November 2019 — roughly 16 months after Microsoft's $7.5B acquisition of GitHub (June 2018).
+  The core innovation is workflow-as-code: CI/CD pipelines defined as YAML files in
+  .github/workflows/, version-controlled alongside source code, and triggered by GitHub events
+  (push, pull_request, schedule, workflow_dispatch, etc.). This made CI/CD configuration a
+  first-class artifact of the repository rather than a separate external service, collapsing
+  the Jenkins/Travis CI/CircleCI configuration divide. By 2021 GitHub Actions was the default
+  CI/CD substrate for the majority of new public OSS repositories on GitHub; by 2023 it
+  processed 10M+ workflow runs per month and hosted a Marketplace of 20,000+ community-authored
+  Actions (reusable workflow steps). The platform exhibits a strong two-sided flywheel: more
+  CI/CD usage drives more shared workflow Actions → better Marketplace → more developer
+  adoption → more enterprise subscription revenue → more investment in hosted runner
+  infrastructure → more usage. Microsoft Azure provides the cloud compute substrate
+  (hosted runners run on Azure VMs; GitHub-hosted runner fleet is Azure-backed). Self-hosted
+  runners allow enterprise teams to route workflows to on-premises or other clouds.
+  Free tier for public OSS repositories ($0, unlimited minutes for public) was
+  load-bearing for OSS adoption; private repository pricing is tiered by compute minutes/month.
+  GitHub Actions became the obligatory passage point for LLM-workflow automation post-2023:
+  Copilot Workspace (2024) orchestrates Actions; automated code-review and security-scan
+  workflows became standard AI-developer pipeline components. The Actions Marketplace is
+  the DM infrastructure for distributing modular workflow logic across the OSS economy.
+  SUBSTRATE GAP [STUB-substrate-enum-gap]: the platform operates on a developer-platform
+  substrate that combines social (developer community norms), semiotic (YAML workflow-as-code
+  grammar, Actions API), and cognitive (CI/CD mental model, shift-left testing culture)
+  dimensions — Substrate.institutional is NOT in the v0.1 enum. Using [social, semiotic,
+  cognitive] triple as the closest valid encoding.
+  MOTOR: flywheel — two-sided platform: OSS developers drive free-tier adoption →
+  shared Marketplace Actions → enterprise discovery → enterprise subscription revenue →
+  better hosted runner infrastructure → faster feedback loops → more adoption. Distinct
+  from parent class motor=push.
+  dm_current: late_modernity — massive CI/CD infrastructure gravity (~10M+ runs/month,
+  20K+ Marketplace Actions, default OSS pipeline tool) WITH evolutionary intelligence
+  increasingly channeled toward Microsoft/Azure lock-in rather than independent platform
+  evolution. Capture resistance dropped sharply post-2018 Microsoft acquisition.
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:github-code-collaboration-2008
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+confidence: 0.82
+sources:
+  - author: "GitHub"
+    work: "GitHub Octoverse Annual Reports 2019-2024"
+    year: 2024
+    confidence_class: High
+    confidence: 0.85
+  - author: "Microsoft"
+    work: "Microsoft 10-K Annual Report (GitHub/Developer Cloud segment)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.88
+  - author: "Forsgren, Nicole and Humble, Jez and Kim, Gene"
+    work: "Accelerate: The Science of Lean Software and DevOps"
+    year: 2018
+    confidence_class: High
+    confidence: 0.82
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-25 GitHub Actions note"
+    year: 2026
+    confidence_class: High
+    confidence: 0.80
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal    # digital-platform: YAML workflow grammar + Actions API + runner fleet
+  - cognitive      # shift-left CI/CD mental model; workflow-as-code paradigm
+  - semiotic       # YAML-as-workflow grammar; Actions Marketplace semantic layer; GitHub Events vocabulary
+  - social         # developer community norms around PR-gated CI; OSS contribution culture
+  # [STUB-substrate-enum-gap]: Substrate.institutional not in enum; social+semiotic+cognitive
+  # triple is the closest valid encoding for the developer-platform-substrate dimension.
+plasticity: plastic   # beta→GA 2018-19; Reusable Workflows 2022; Larger Runners 2023; Copilot+Actions 2024
+has_interiority: true # workflow run logs, metrics, billing dashboards, Copilot Workspace integration
+actant_type: organization
+mode_set:
+  - TEC   # workflow-as-code technical machinery; runner fleet; Actions API
+  - ORG   # Microsoft/GitHub Inc. organizational form; enterprise billing apparatus
+gravitational_weight: 0.75
+# gravitational_type DERIVED — do not set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure   # CI/CD is developer infrastructure; pace_layer=infrastructure (not commerce)
+regime: complex
+machine_lifespan: 40    # [EXTRAP] DM platform instance half-life; shorter than class card
+motor: flywheel         # two-sided: OSS adoption → Marketplace Actions growth → enterprise discovery → revenue → better runners → more adoption
+motor_secondary: push   # DM small-scale-force character beneath the flywheel
+heavy_or_light: light   # light: cloud-hosted runners on Azure; workflow logic is YAML + compute minutes
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: gitlab_ci_cd_feature_parity_competition
+    target_regimes: [ci-cd-platform, developer-tooling]
+    intensity: 0.50
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: llm_workflow_automation_disrupting_manual_yaml_authoring
+    target_regimes: [ci-cd-configuration, devops-tooling]
+    intensity: 0.62
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: eu_supply_chain_software_security_regulation_eu_cyber_resilience_act
+    target_regimes: [oss-supply-chain, workflow-security, sbom-compliance]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas
+  - name: azure_lock_in_runner_substrate_dependency
+    target_regimes: [cloud-infrastructure, vendor-lock-in, enterprise-ci-cd]
+    intensity: 0.68
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+dm_current: late_modernity   # energetic_zombie tendency: massive workflow infrastructure gravity
+                               # WITH evolutionary intelligence channeled toward Microsoft/Azure
+                               # lock-in rather than independent platform evolution; capture
+                               # resistance LOW post-2018 Microsoft acquisition
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2018               # GitHub Universe beta announcement October 2018
+t_active_start: 2019         # GA November 2019
+t_active_end: null           # ongoing
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: developer_workflow_yaml_definitions_and_commits
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "GitHub"
+        work: "GitHub Octoverse Annual Reports 2019-2024"
+        year: 2024
+        confidence: 0.88
+
+  - name: azure_cloud_compute_runner_minutes
+    flow_type: energy
+    commodity: electricity    # runner fleet is electricity-consuming Azure VMs
+    quantity: null            # [STUB] GitHub Actions runner fleet electricity; not reported separately from Azure
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Microsoft"
+        work: "Microsoft Sustainability Report 2024"
+        year: 2024
+        confidence: 0.60
+
+  - name: enterprise_subscription_revenue
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null            # [STUB] GitHub Actions revenue not reported separately from GitHub segment
+    unit: usd/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Microsoft"
+        work: "Microsoft 10-K Annual Report (GitHub/Developer Cloud segment)"
+        year: 2024
+        confidence: 0.70
+
+  - name: community_authored_marketplace_actions
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "GitHub"
+        work: "GitHub Octoverse Annual Reports 2019-2024"
+        year: 2024
+        confidence: 0.85
+
+  - name: workflow_run_volume_compute_minutes_consumed
+    flow_type: information
+    commodity: null           # [STUB] workflow-runs and compute-minutes not in Smil commodity enum
+    quantity: null            # [STUB] ~10M+ workflow runs/month (2023); no canonical commodity enum match
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "GitHub"
+        work: "GitHub Octoverse Annual Reports 2019-2024"
+        year: 2024
+        confidence: 0.80
+
+outputs:
+  - name: ci_cd_pipeline_execution_and_test_feedback
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:github-actions-instance-2018
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "near-real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Forsgren, Nicole and Humble, Jez and Kim, Gene"
+        work: "Accelerate: The Science of Lean Software and DevOps"
+        year: 2018
+        confidence: 0.88
+
+  - name: marketplace_actions_reusable_workflow_catalog
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:github-actions-instance-2018
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "GitHub"
+        work: "GitHub Octoverse Annual Reports 2019-2024"
+        year: 2024
+        confidence: 0.85
+
+  - name: automated_security_scan_and_sbom_artifact
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:github-actions-instance-2018
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "GitHub"
+        work: "GitHub Octoverse Annual Reports 2019-2024"
+        year: 2024
+        confidence: 0.82
+
+  - name: enterprise_devops_infrastructure_rents
+    flow_type: capital
+    commodity: capital_florin
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Microsoft"
+        work: "Microsoft 10-K Annual Report (GitHub/Developer Cloud segment)"
+        year: 2024
+        confidence: 0.70
+
+target: >-
+  Establish workflow-as-code CI/CD as the default norm for software development;
+  create a two-sided Marketplace flywheel (OSS adoption → Marketplace Actions growth →
+  enterprise discovery → subscription revenue); position GitHub Actions as the
+  obligatory CI/CD passage point for LLM-driven developer workflows post-2023.
+
+# ---- couplings (intra-DM; C1: only DM→DM here) ----
+couplings:
+  - id: coupling:github-actions-instance-of-github-class
+    target_id: machine:github-code-collaboration-2008
+    kind: instance_of
+    strength: 1.0
+    canon_flag: "[CANON]"
+    confidence: 0.98
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:github-actions-hosted-on-azure
+    target_id: machine:microsoft-azure-cloud-2010
+    kind: nests_in
+    strength: 0.92
+    temporal_window: [2018, null]
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:github-actions-depends-on-linux-oss
+    target_id: machine:linux-open-source-ecosystem-1991
+    kind: depends_on
+    strength: 0.88
+    temporal_window: [2018, null]
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:github-actions-early-runner-aws
+    target_id: machine:aws-cloud-infrastructure-2006
+    kind: nests_in
+    strength: 0.45
+    temporal_window: [2018, 2021]   # pre-Azure runner consolidation; early beta used AWS infrastructure
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:github-actions-workflow-knowledge-stackoverflow
+    target_id: machine:stack-overflow-developer-knowledge-2008
+    kind: depends_on
+    strength: 0.65
+    temporal_window: [2019, null]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: associational
+    wave_source: wave-9-atlas
+
+# ---- cross-era couplings (DM → MM and DM → LM; C1 verified; C4: 1-3 typical for DM instance) ----
+# P29 CHECK: all kinds below are CrossEraCouplingKind (§11.19, 10 values).
+# P29 CHECK: target_ids verified — all have parent_machine ≠ DM.
+cross_era_couplings:
+  # 1. zombie_dependency → MM industrial-era-patent-system-1790
+  #    GitHub Actions' YAML-workflow-as-code format generates patent assertions
+  #    from CI/CD tooling vendors; the MM patent system is the underlying legal
+  #    infrastructure that enables/constrains the Actions Marketplace IP ecosystem.
+  #    More directly: Actions runner infrastructure depends on the MM electrical
+  #    grid for datacenter power (same path as github-code-collaboration-2008
+  #    bell-system coupling but shorter dependency chain for Actions specifically).
+  #    Using industrial-patent-system as the MM substrate coupling to avoid
+  #    duplicating the bell-system coupling already on the class card.
+  - id: cross_era:github-actions-zombie-dependency-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [2019, null]
+    strength: 0.58
+    confidence: 0.62
+    observable_signal: >-
+      GitHub Actions' Marketplace ecosystem operates under the MM industrial patent
+      regime: CI/CD tooling vendors (Docker, HashiCorp, JFrog, etc.) assert IP claims
+      over workflow integration patterns; GitHub's own runner infrastructure operates
+      under patent license agreements with VM/container technology holders. The MM
+      patent system (1790+ lineage) cannot reproduce the conditions of its founding
+      (promoting disclosure of inventions in exchange for limited monopoly) — it
+      has mutated into a rent-extraction apparatus — yet DM developer platforms
+      existentially depend on it for resolving IP disputes in the Actions Marketplace.
+      [CANON-framing; EXTRAP-strength]
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. substrate_provision → MM post-humboldtian-research-university-1810
+  #    GitHub Actions operationalizes CI/CD norms (automated testing, peer-review
+  #    via PR gates, reproducible build environments) that are epistemic descendants
+  #    of Humboldtian research-university reproducibility and peer-review culture.
+  #    The shift-left testing paradigm (Accelerate/DORA metrics) inherits the
+  #    Humboldtian norm of reproducible scientific experiment (automated test suite
+  #    as experiment; CI pass as reproducibility certificate). MM university substrate
+  #    provisions the epistemic infrastructure for the CI/CD quality norm.
+  - id: cross_era:github-actions-substrate-provision-humboldtian-university
+    target_id: machine:post-humboldtian-research-university-1810
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2019, null]
+    strength: 0.55
+    confidence: 0.65
+    observable_signal: >-
+      GitHub Actions' CI/CD norm (automated test suite as merge gate; reproducible
+      build environment as quality certificate; peer-review via required PR checks)
+      operationalizes the Humboldtian university's epistemic substrate: reproducibility
+      of experimental results, peer-review before publication, meritocratic evaluation
+      of contributions. The DORA metrics (Forsgren/Humble/Kim, Accelerate 2018) that
+      underpin GitHub Actions' value proposition are descended from the scientific-
+      management tradition (Taylorism) itself derived from Humboldtian research norms.
+      The MM university substrate provisions the epistemic legitimacy structure that
+      makes "CI green = mergeable" a credible quality signal across the OSS economy.
+      [CANON-framing; EXTRAP-strength]
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. adapted_inheritance → LM open-source-ecosystem-class
+  #    GitHub Actions' free-tier-for-public-repos policy reterritorializes the
+  #    LM open-source-as-commons norm for Microsoft's DM platform logic.
+  #    The LM open-source ecosystem (capture-resistant, commons-oriented) is
+  #    asymmetrically adapted: GitHub Actions extracts OSS contributor labor
+  #    (free CI compute for public repos) while routing enterprise monetization
+  #    through Microsoft Azure. The LM commons norm serves the DM flywheel
+  #    asymmetrically.
+  - id: cross_era:github-actions-adapted-inheritance-oss-commons
+    target_id: machine:open-source-ecosystem-class
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2019, null]
+    strength: 0.60
+    confidence: 0.65
+    observable_signal: >-
+      GitHub Actions' $0 free tier for public OSS repositories (unlimited minutes
+      for public repos) reterritorializes the LM open-source-as-commons norm into
+      a DM flywheel: free compute for OSS contributors drives Marketplace Actions
+      growth, which drives enterprise discovery and subscription conversion. The
+      LM commons norm (OSS as public good; contributor-labor as gift economy) is
+      asymmetrically adapted to serve Microsoft's DM platform logic. The LM
+      open-source ecosystem does not receive reciprocal governance influence or
+      revenue share from this adaptation. GitHub Actions is the largest single
+      provider of free CI compute to the OSS commons — yet this generosity is
+      instrumentally structured to build the enterprise flywheel.
+      [CANON-framing; EXTRAP-strength]
+    programmer_machine_id: machine:github-actions-instance-2018
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# GitHub Actions is an instance card with no successor lineage; it is still active.
+# Not a formal lineage successor to any prior machine (emergent DM instance of github class).
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required (successor_of empty; §12.1.11)
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.22           # LOW: Microsoft-owned; Azure runner dependency; enterprise lock-in design; OSS free tier is instrumental not structural
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-25 w0"
+        year: 2026
+        confidence: 0.78
+    wave_source: wave-0
+
+  - name: plasticity_demand
+    value: 0.82           # HIGH: beta→GA 2018-19; Reusable Workflows 2022; Larger Runners 2023; Copilot Workspace 2024; continuous feature velocity
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "GitHub"
+        work: "GitHub Octoverse Annual Reports 2019-2024"
+        year: 2024
+        confidence: 0.82
+    wave_source: wave-0
+
+  - name: opp_strength
+    value: 0.80           # HIGH: workflow-as-code OPP fully captured for OSS CI/CD; switching cost = re-authoring all .github/workflows/ YAML
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-1 OPP derivation — GitHub Actions"
+        year: 2026
+        confidence: 0.78
+    wave_source: wave-1-latour
+
+  - name: gravitational_weight
+    value: 0.75           # strong instance gravity; below parent class; OSS-CI default but GitLab CI / CircleCI viable alternatives exist
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 gravitational ranking"
+        year: 2026
+        confidence: 0.78
+    wave_source: wave-9-atlas
+
+  - name: real_virtuality_saturation
+    value: 0.78           # high: workflow-as-code paradigm saturates OSS developer mental model; CI green = reality for merge decisions
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Castells, Manuel"
+        work: "The Rise of the Network Society (2nd ed.)"
+        year: 2010
+        confidence: 0.70
+    wave_source: wave-6-castells
+
+  - name: divergence_index
+    value: 0.62           # MODERATE: Actions drove DM-Day divergence in CI/CD norms 2019-2022; LLM integration 2023+ is a new divergence spike
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.65
+    wave_source: wave-0
+
+  - name: heretic_density
+    value: 0.28           # low-moderate: heretic energy from OSS community (forks to self-hosted runners; Forgejo/Gitea alternatives) but not dominant
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 heretic diagnostic"
+        year: 2026
+        confidence: 0.62
+    wave_source: wave-0
+
+# ---- phase snapshots (2 snapshots: beta/GA dawn, day post-2021) ----
+phase_snapshots:
+  - id: snapshot:github-actions-2018-2021-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [2018, 2021]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.55       # moderate dawn: pre-dominant; OSS community still evaluating Travis CI / CircleCI alternatives
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "GitHub"
+            work: "GitHub Octoverse Annual Reports 2019-2024"
+            year: 2024
+            confidence: 0.75
+        wave_source: wave-0
+      - name: opp_strength
+        value: 0.40       # low dawn: OSS CI/CD OPP still contested by Travis CI (dominant 2012-2018), CircleCI, Jenkins
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Forsgren, Nicole and Humble, Jez and Kim, Gene"
+            work: "Accelerate: The Science of Lean Software and DevOps"
+            year: 2018
+            confidence: 0.75
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.38       # low dawn: GA 2019; Travis CI collapse 2020 (pricing change); CircleCI still viable
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "GitHub"
+            work: "GitHub Octoverse Annual Reports 2019-2024"
+            year: 2024
+            confidence: 0.72
+        wave_source: wave-9-atlas
+      - name: heretic_density
+        value: 0.62       # HIGH dawn: Actions as DM-heretic vs. Jenkins/TravisCI/CircleCI incumbent; GitHub-native CI vs. external services
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "GitHub"
+            work: "GitHub Octoverse Annual Reports 2019-2024"
+            year: 2024
+            confidence: 0.72
+        wave_source: wave-0
+    class_agency_delta:
+      OSS_developer_class: 0.35       # dawn: moderate agency gain; free CI removes cost barrier for small projects
+      enterprise_devops_class: 0.20   # low dawn: enterprise still on Jenkins/TeamCity/CircleCI Enterprise
+      Travis_CI_CircleCI_class: -0.25 # heretic displacement beginning
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "GitHub"
+        work: "GitHub Octoverse Annual Reports 2019-2024"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-9-atlas
+
+  - id: snapshot:github-actions-2021-2026-dm-day
+    era: DM
+    phase: day
+    year_range: [2021, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.22       # LOW day: Azure runner lock-in; enterprise subscription dependency; OSS free tier is Microsoft subsidy
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-25 w0"
+            year: 2026
+            confidence: 0.80
+        wave_source: wave-0
+      - name: opp_strength
+        value: 0.80       # HIGH day: workflow-as-code OPP captured; .github/workflows/ is the default CI artifact
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "GitHub"
+            work: "GitHub Octoverse Annual Reports 2019-2024"
+            year: 2024
+            confidence: 0.85
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.75       # strong day: 10M+ runs/month (2023); 20K+ Marketplace Actions; Travis CI collapse complete (2020)
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "GitHub"
+            work: "GitHub Octoverse Annual Reports 2019-2024"
+            year: 2024
+            confidence: 0.82
+        wave_source: wave-9-atlas
+      - name: plasticity_demand
+        value: 0.82       # HIGH: Reusable Workflows 2022; Larger Runners 2023; Copilot Workspace 2024; continuous feature velocity
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "GitHub"
+            work: "GitHub Octoverse Annual Reports 2019-2024"
+            year: 2024
+            confidence: 0.80
+        wave_source: wave-0
+      - name: divergence_index
+        value: 0.65       # MODERATE-HIGH day: LLM workflow automation (Copilot Workspace 2024) is new divergence spike
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Rao, Venkatesh"
+            work: "World Machines essay series"
+            year: 2024
+            confidence: 0.62
+        wave_source: wave-0
+    class_agency_delta:
+      OSS_developer_class: 0.55       # strong day: free CI for public repos standard; contribution friction removed
+      enterprise_devops_class: 0.65   # strong day: GitHub Enterprise + Actions bundled; Copilot+Actions 2024
+      AI_coding_tool_class: 0.40      # new: LLM workflow automation (Copilot Workspace) routes through Actions
+      Travis_CI_CircleCI_class: -0.55 # significant displacement; Travis CI pricing collapse 2020; CircleCI market share declined
+    pace_layer_mismatch_stress: true  # EU Cyber Resilience Act (supply chain) vs. current CI/CD security norms
+    regime_fragility_counter: 1
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.05
+      disciplined: 0.25
+      transformation: 0.15
+    signposts:
+      - "copilot_workspace_ga_automated_workflow_authoring_displaces_yaml_hand_authoring"
+      - "eu_cyber_resilience_act_sbom_requirement_mandates_actions_supply_chain_audit"
+      - "forgejo_gitea_self_hosted_oss_ci_reaches_10pct_public_oss_market_share"
+      - "azure_runner_pricing_increase_triggers_oss_migration_to_self_hosted"
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "GitHub"
+        work: "GitHub Octoverse Annual Reports 2019-2024"
+        year: 2024
+        confidence: 0.85
+      - author: "Microsoft"
+        work: "Microsoft 10-K Annual Report (GitHub/Developer Cloud segment)"
+        year: 2024
+        confidence: 0.88
+    wave_source: wave-9-atlas
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: github-actions-gen-1-beta-ga-2018-2021
+    year_range: [2018, 2021]
+    tools:
+      - workflow_yaml_github_events_trigger_2018
+      - github_hosted_runners_ubuntu_macos_windows
+      - actions_marketplace_v1
+      - docker_container_actions
+      - free_tier_public_repos_unlimited_minutes
+    era: DM
+    notes: "Beta Oct 2018 → GA Nov 2019. YAML-in-.github/workflows/. Marketplace launch. Travis CI displacement begins."
+
+  - generation_id: github-actions-gen-2-scale-reusable-2021-2024
+    year_range: [2021, 2024]
+    tools:
+      - reusable_workflows_2022
+      - larger_runners_gpu_arm_2023
+      - required_workflows_enterprise_2023
+      - actions_security_hardening_oidc_2022
+      - github_actions_importer_2023
+    era: DM
+    notes: "Scale era. Reusable Workflows 2022 (module system). Larger Runners for ML workloads 2023. OIDC for cloud federation."
+
+  - generation_id: github-actions-gen-3-ai-integration-2024
+    year_range: [2024, 2026]
+    tools:
+      - copilot_workspace_actions_orchestration_2024
+      - github_models_gateway_actions_integration_2024
+      - ai_powered_security_scanning_actions
+    era: DM
+    notes: "AI integration era. Copilot Workspace uses Actions as execution substrate. GitHub Models routes through Actions."
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: github-actions-org-beta-2018
+    legal_form: "GitHub Inc. product (beta; pre-GA; Microsoft subsidiary since June 2018)"
+    year_start: 2018
+    year_end: 2019
+    notes: "Launched at GitHub Universe Oct 2018. Microsoft-owned at launch."
+  - form_id: github-actions-org-ga-2019
+    legal_form: "GitHub Inc. generally available product (Microsoft subsidiary)"
+    year_start: 2019
+    year_end: null
+    notes: "GA November 2019. Enterprise billing via GitHub Enterprise Cloud/Server. Azure runner fleet substrate."
+
+# ---- per-Machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.72   # strong: .github/workflows/ YAML lock-in; switching cost = repo-wide migration
+delanda_coding: 0.78               # strong: YAML grammar + Actions API + runner contract are coded constraints
+black_box_depth: 4                 # moderate: YAML is visible; runner fleet internals opaque; Copilot Workspace black-box
+purification_index: 0.35          # moderate-low: claims neutral CI infrastructure while operationalizing Azure lock-in
+double_click_error: false
+opp_strength: 0.80
+proletarianization_risk: null     # field LM-relevant per oq-6-14 patch; null for DM card
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- schema version ----
+schema_version: v0.1
