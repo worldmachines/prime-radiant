@@ -275,24 +275,47 @@ If the user asks you to pause (token budget, end of session, etc.):
 
 ### 6. Latest pause-point state (OVERWRITE on every pause; do not append)
 
-**Pause timestamp**: 2026-05-26T04:13Z (after iter 3 / Batch 3.f commit)
-**Cumulative**: 182/360 (51%) on main at `f9fa847` ("Phase 1 batch 3.f: 10 cards merged")
-**Phase 1 §1.2 LM-Dawn extrap progress**: 30/40 done (10 cards left in that bucket ≈ 1 more session before §1.2 closes)
-**Remaining Batch 3 buckets after §1.2**: §1.3 instances (20 cards) → §1.4 Places (5 cards) → Batch 3 close at ~217/360.
-**Live processes at pause**: none. Orchestrator stopped (was task `byelro36h` in prior Monitor); all per-iter supacode tabs auto-closed; no `claude.*opus-4-7` process running. `/tmp/meta-supervisor/current-tab.txt` deleted.
-**Reason for pause**: user-signaled (token budget).
+**Pause timestamp**: 2026-05-26T08:54Z (after iter 3 / Batch 3.i commit; loop stopped within the 20 s INTER_SESSION_PAUSE before iter 4 spawned)
+**Cumulative**: 212/360 (59%) on main at `5354728` ("Phase 1 batch 3.i: 10 cards merged"); HEAD = `5354728`
+**This-session iter history**:
+  - iter 1 → Batch 3.g (10 LM cards) — **§1.2 LM-Dawn extrap CLOSED (40/40 ✓)** at 192/360 → `09d3adc`
+  - iter 2 → Batch 3.h (10 instance cards: 8 MM + 2 DM) — **§1.3 instance bucket opened at 10/20** → 202/360 at `da282c3`
+  - iter 3 → Batch 3.i (10 instance cards: 6 DM + 4 LM, incl. tesla DM-instance with MM class_parent) — **§1.3 instance bucket CLOSED (20/20 ✓)** at 212/360 → `5354728`
+**Remaining Batch 3 work**: only §1.4 Places left (5 cards: `antwerp-1500-1568`, `london-1900`, `new-york-city-2000`, `silicon-valley-1990`, `digital-network-place-2020`). **A single session is expected to close Batch 3 at 217/360**, after which the per-session supervisor must ALSO run the full Batch-3 close gate per brief §4 / batch-3-plan §6 (5-point + whole-corpus audits).
+**Live processes at pause**: none. Orchestrator stopped via `TaskStop boch7eh30` within the 20 s INTER_SESSION_PAUSE window after iter 3 COMMIT. `supacode tab list` shows only the parent meta-supervisor tab. No `claude.*opus-4-7` process running. `/tmp/meta-supervisor/current-tab.txt` already absent (orchestrator does not re-create on clean stop).
+**Reason for pause**: user-signaled (token budget; instruction was "do one more iteration then stop").
 
-**Latest patch recommendations from `phase-1-TODO-cards/outputs/v0.2-surfaces.md` tail (sessions 3.d–3.f)** — the next session MUST fold these into the embedded constraints block of every dispatch prompt, since the authoring-guide is immutable (see Hard constraints):
+**Latest patch recommendations from `phase-1-TODO-cards/outputs/v0.2-surfaces.md` tail (sessions 3.g–3.i)** — the next session MUST fold these into the embedded constraints block of every dispatch prompt, since the authoring-guide is immutable (see Hard constraints):
 
-- **`Substrate.animate` is the canonical living-organism substrate value. `Substrate.biotic` is NOT a valid enum value** — use `delanda_flow.biotic` for biological flows. Surfaced consistently on 6 cards in 3.f via dispatch-prompt confusion (Batch-3.e v0.2 note about `delanda_flow=genetic→biotic` was misread by 3.f sub-subagents as applying to SubstrateType). Round-trip repair worked but added non-trivial cost — fold into dispatch prompts to eliminate.
-- **`InstanceRef.instance_id` is the canonical field name (NOT `id`)**. Sub-subagents repeatedly mistake this across 3.e + 3.f. Reinforce in dispatch prompts.
-- **`PolityScope.planetary` is canonical (NOT `global`)**. Surfaced once in 3.f.
-- **`pace_layer` is a scalar enum, not a list.** Multi-pace-layer LM cards (cumulative ≥15 across 3.d/e/f) pick the primary and express secondary via `landscape_pressure.pace_layer` entries or description prose. v0.2 candidate (load-bearing at LM scale): add `pace_layers: list[PaceLayer]` field.
-- **`Substrate.institutional` is missing from the enum.** Cumulative ≥15 cards (3.e + 3.f) use `[social, semiotic, cognitive]` triple-substrate as workaround + `[STUB-substrate-enum-gap]` note. v0.2 candidate.
-- **`notes` field on `LandscapePressure`/`Throughput`/`Coupling`/`StateVariable` rejected by `extra=forbid`.** Cumulative ≥25 cards across 3.b/d/e/f. Workaround: absorb into Machine root `description` or YAML comments. v0.2 candidate.
-- **`EmergenceSubtype` enum has only 2 values** (`crowdsourced`, `meritocratic_hierarchy`); LM-distinctive subtypes (`self_organized_criticality`, `sortition_assembly`, `wiki_procedure`, `consensus_mapping`, `federated_live_collective`) all rendered into the `description` string. v0.2 candidate.
-- **`Commodity` enum gap continues at scale** (~150 cumulative throughput names across all Batch-3 sessions). `commodity: null` + `[STUB]` annotation is the established workaround.
+Carry-forward from prior pause (all STILL load-bearing):
+- **`Substrate.animate` is canonical for living-organism (NOT `Substrate.biotic`)** — `biotic` is a `delanda_flow` value only. Confirmed working at scale in 3.g (used correctly first-pass on new-nature-density-class).
+- **`InstanceRef.instance_id` is the canonical field name (NOT `id`)** — confirmed working at scale in 3.g/h/i (all 30 cards correct first-pass).
+- **`PolityScope.planetary` (NOT `global`)**.
+- **`pace_layer` is a scalar enum, not a list** — multi-pace-layer LM cards (cumulative ≥25 across 3.d/e/f/g) pick primary + express secondary via `landscape_pressure.pace_layer` entries or description.
+- **`Substrate.institutional` is missing from the enum** — cumulative ≥45 cards across 3.e/f/g/h/i use `[social, semiotic, cognitive]` triple-substrate workaround + `[STUB-substrate-enum-gap]` note.
+- **`notes` field on `LandscapePressure`/`Throughput`/`Coupling`/`StateVariable`/`InstanceRef` rejected by `extra=forbid`** — also `wave_source` on `Throughput` rejected (confirmed explicitly on knepp in 3.i). Cumulative ≥55 cards. Absorb into Machine root `description` or YAML comments.
+- **`EmergenceSubtype` enum has only 2 values** (`crowdsourced`, `meritocratic_hierarchy`); LM-distinctive + instance-distinctive subtypes (cumulative ≥25 cards across all batches) all rendered into `description` string.
+- **`Commodity` enum gap continues at scale** — cumulative ~270 throughput names across all Batch-3 sessions use `commodity: null` + `[STUB]`.
 
-**Structural §12.1.6 status**: 3 consecutive LM-only sessions (3.d/e/f) at 0% incidence. LM→MM/DM is by definition cross-era, so the same-era misclassification pitfall structurally cannot arise on LM-source cards. The §B.3.1 worked-example contrast in dispatch prompts (added before 3.d) remains tight but is NOT load-bearing while authoring LM. **Expect §12.1.6 to remain 0% through §1.2 completion. Re-arm vigilance when §1.3 instances or §1.4 Places open** — those may include MM/DM instances and the same-era pitfall can return.
+NEW from 3.g/h/i (fold into 3.j dispatch prompts):
+- **`liveness_fluctuation_tolerance` MISSING from canonical 51-name state-variable registry** (Wave-0 names it as a key LM signature variable but it's not in `CANONICAL_STATE_VARIABLE_NAMES`). 3 cumulative cards (3.g liveness-fluctuation-tolerance-class + 3.i low-tech-magazine + 3.i mutual-aid-disaster-relief). Workaround: use registered proxies (`coordination_yield_index` primary + `self_organized_criticality_proximity` / `capture_resistance_index` / `liveness_temporal_coupling` supporting) + describe semantics in prose. v0.2 candidate: extend registry to 52 names.
+- **Pre-declared canonical sibling ids in every dispatch prompt's C2 block proved CRITICAL** for zero id-drift in mixed-era sessions 3.h/3.i. For 3.j Place cards, pre-declare ALL 5 Place card ids in every dispatch + the on-disk cross-era target ids each Place naturally references (london-1900 → MM Royal-Navy + JSC + BoE-Gold + british-empire-state; NYC-2000 → DM wall-street + media-substrate + amazon-commerce-platform; SV-1990 → DM joint-stock-company-platform + national-electrical-grid + venture-capital cluster; digital-network-place-2020 → LM mutual-aid + retrieval-knowledge-commons cluster).
+- **`successor_of` is for TEMPORAL-LINEAGE predecessors only (older Machine cards in the chain), NOT for class-membership encoding** — use `class_parent_id` for class-membership. Class-as-lineage-root mistake caught at gate in 3.i on mutual-aid-disaster-relief-instance-2017 (class t_active_start=2020 > instance t_active_start=2017 = §12.1.13 hard-fail). Dispatch-prompt clarification needed.
+- **Cross-class-era instances are admissible** (tesla-energy-platform-instance-2015 = DM instance with MM class_parent national-electrical-grid-insull-1882). Schema §12.1.12 does NOT require era-match between instance + class. The instance↔class relation is encoded via `cross_era_couplings` with kind=`adapted_inheritance` when source ≠ class-parent era. Document in 3.j dispatch prompts only if any Place card requires it (unlikely for Places).
+- **Framing-distinct duplicates admissible** (linux-as-lm-heretic-instance-1991 + linux-open-source-ecosystem-1991 share historical anchor under distinct era-framings + distinct ids). Schema permits multiple Machine cards per historical phenomenon when load-bearing for cross-era retrieval.
+- **Multi-coupling on same target_id admissible** when distinct `kind` values capture distinct mechanisms (facebook-2004 has two cross_era_couplings to info-substrate-newspaper-broadcast-1830, one `sublimation_coupling` + one `parasitic_extraction`).
+
+**Place-card-specific invariants for 3.j (STRICTER than instance cards)** — surface in 3.j dispatch prompts even though documented in authoring-guide:
+- `is_place: true`, non-empty `flows_in` + `flows_out` (§12.1.9 Massey identity-by-touch — load-bearing HARD-FAIL).
+- `local_time_rate` set in `[0.1, 10.0]`; `place_subtype` set.
+- Path-extra fields MUST be null (§12.1.12-ext).
+- **Exemplar references**: `data/cards/venice-1500-maritime-trade.yaml` (Phase-0 Place worked example) + `data/cards/amsterdam-1650.yaml` (Batch-1 Place card).
+- Place cards typically span multiple eras (e.g. london-1900 is MM-Day apex of Royal-Navy + JSC + BoE; NYC-2000 is DM apex of Wall-Street + media-substrate) → cross-era couplings naturally heavy. For digital-network-place-2020 use Massey-style non-bounded Place semantics + Castells space-of-flows framing.
+
+**Structural §12.1.6 status**: 5 consecutive sessions at 0% incidence (3.d/e/f LM-only structurally trivial + 3.h/i MIXED-ERA non-trivial). The pre-declared-sibling-id + explicit-era-reminder + cross-class-era-explicit-encoding defenses held cleanly across 6 DM + 4 LM + 1 cross-class-era instance in 3.i (the hardest mixed distribution yet). **For 3.j Place cards, KEEP these defenses active** — Places span eras and naturally generate many cross-era couplings, so the same-era pitfall remains live.
+
+**Batch-3 close gate (mandatory in session 3.j after Place cards land)**: after the 5 Place cards land and cumulative hits 217/360, the per-session supervisor MUST run the full 5-point batch gate (NOT just the lightweight per-session gate) per the per-session prompt body §"Batch-close detection" + brief §4 + batch-3-plan §6. This includes: full Pydantic + cross-card validators on all 217 cards, 5-10 card manual spot-check, Opus-judge spot-check (handing off to `phase-4-TODO-reasoning/prompts/opus-card-quality-judge.md`), v0.2 systematic-gap escalation check, "batch-3 complete" row in PROGRESS.md.
+
+**Plan-vs-target gap to surface to user after Batch 3 closes**: brief §4 Batch 3 states "~210 cards" (intent: bring cumulative to ~360 i.e. Phase-1 close at end of Batch 3). The actual `phase-1-TODO-cards/outputs/batch-3-plan.md` is 92 cards (27 MM + 40 LM + 20 instances + 5 Place → cumulative 217 not 360). After 3.j closes Batch 3 at 217/360, there is a **143-card gap** with no composed plan. The next supervisor session must append a `USER ESCALATION` row in `research/PROGRESS.md` flagging this and asking the user whether to (a) compose a Batch 4 plan from `seeds/mm_dawn_day.txt` + `seeds/lm_dawn.txt` + `seeds/instances.txt` remainder, (b) declare Phase 1 substantially complete at 217 and move to Phase 2 (`phase-2-TODO-duckdb/`), or (c) extend Batch 3 with the 143-card balance under a single batch-close umbrella. DO NOT compose a Batch 4 plan unilaterally — this is a scope decision for the user.
 
 **Smoke-test before relaunching**: per §3, confirm `/tmp/meta-supervisor/current-tab.txt` is absent OR live, then run the Phase 1 invocation via Monitor (persistent=true).
