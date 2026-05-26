@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 1 — Machine Cards · Prime Radiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__sep">/</span>
+        <span class="masthead__phase">Phase 1 — Machine Cards</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../phase-0/index.html">Phase 0</a>
+        <a href="cards/index.html">Browse cards</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding-top:1.5rem;padding-bottom:0.5rem;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Phase 1</span>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Phase 1 — Machine Cards</h1>
+        <p class="section__lede">Claude Sonnet authors ~360 Machine Cards from the pinned schema. Each card is a YAML-serialized class description of a civilizational machine: its era, pace layer, state variables, couplings, lineage, and phase snapshots. Phase 1 is the corpus that feeds all downstream retrieval and reasoning.</p>
+
+        <dl class="hero__stats">
+          <div class="hero__stat">
+            <dt>Cards on disk</dt>
+            <dd>182</dd>
+          </div>
+          <div class="hero__stat">
+            <dt>Target floor</dt>
+            <dd>200</dd>
+          </div>
+          <div class="hero__stat">
+            <dt>Full target</dt>
+            <dd>~360</dd>
+          </div>
+          <div class="hero__stat">
+            <dt>Pydantic round-trip</dt>
+            <dd>182 / 182</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Batch progress</h2>
+
+        <div style="margin-bottom:2rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem;">
+            <span style="font-family:var(--font-sans);font-size:0.875rem;font-weight:500;color:var(--ink);">Overall — 182 of ~360 cards</span>
+            <span style="font-family:var(--font-mono);font-size:0.8125rem;color:var(--ink-muted);">51%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar__fill" style="width:51%;"></div>
+          </div>
+        </div>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Batch</th>
+              <th>Target</th>
+              <th>Landed</th>
+              <th>Gate</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Phase 0 worked examples</td>
+              <td>6</td>
+              <td>6</td>
+              <td>5-point PASS</td>
+              <td><span class="badge badge--done">done</span></td>
+            </tr>
+            <tr>
+              <td>Batch 1 — Pilot (lineage chains + atlas stubs + LM Wave-6 + Place/Path)</td>
+              <td>30</td>
+              <td>30</td>
+              <td>5-point PASS incl. Opus judge</td>
+              <td><span class="badge badge--done">done</span></td>
+            </tr>
+            <tr>
+              <td>Batch 2 — Bulk middle (MM/DM atlas + lineage + MM hand-curated partial)</td>
+              <td>~120</td>
+              <td>89</td>
+              <td>lightweight gate (Opus skipped)</td>
+              <td><span class="badge badge--done">done</span></td>
+            </tr>
+            <tr>
+              <td>Batch 3.a–3.c — 27 deferred MM hand-curated</td>
+              <td>27</td>
+              <td>27</td>
+              <td>in-batch gate</td>
+              <td><span class="badge badge--done">done</span></td>
+            </tr>
+            <tr>
+              <td>Batch 3.d–3.f — LM Dawn extrap (first 30 of 40)</td>
+              <td>40</td>
+              <td>30</td>
+              <td>in-batch gate</td>
+              <td><span class="badge badge--progress">in progress</span></td>
+            </tr>
+            <tr>
+              <td>Batch 3.g–3.h — LM Dawn extrap (remaining 10)</td>
+              <td>10</td>
+              <td>0</td>
+              <td>pending</td>
+              <td><span class="badge badge--pending">pending</span></td>
+            </tr>
+            <tr>
+              <td>Instance cards (~20)</td>
+              <td>20</td>
+              <td>0</td>
+              <td>pending</td>
+              <td><span class="badge badge--pending">pending</span></td>
+            </tr>
+            <tr>
+              <td>Place cards (Antwerp, London-1900, NYC-2000, Silicon-Valley, digital-network)</td>
+              <td>5</td>
+              <td>0</td>
+              <td>pending</td>
+              <td><span class="badge badge--pending">pending</span></td>
+            </tr>
+            <tr>
+              <td>Phase-1 close gate (lineage audit + cross-era audit + 10-card manual)</td>
+              <td>—</td>
+              <td>—</td>
+              <td>5-point PASS required</td>
+              <td><span class="badge badge--pending">pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Dispatch plan -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Authoring method</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.25rem;font-size:0.9375rem;">Cards are authored by Claude Sonnet sub-subagents via the <code>Agent</code> tool. The meta-supervisor dispatches batches of 8–10 cards per session. Each card is grounded in research wave notes (Wave 0–9), validated against the Pydantic schema, and audited by the cross-card validator before landing on <code>main</code>.</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem;margin-bottom:1.5rem;">
+          <div style="padding:1rem;background:var(--surface-alt);border:1px solid var(--rule);border-radius:var(--radius);">
+            <div style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:0.5rem;">Sources per card</div>
+            <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:600;color:var(--ink);">24–47</div>
+            <div style="font-size:0.875rem;color:var(--ink-muted);margin-top:0.25rem;">SourceCitation entries</div>
+          </div>
+          <div style="padding:1rem;background:var(--surface-alt);border:1px solid var(--rule);border-radius:var(--radius);">
+            <div style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:0.5rem;">Validator</div>
+            <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:600;color:var(--ink);">0 hard errors</div>
+            <div style="font-size:0.875rem;color:var(--ink-muted);margin-top:0.25rem;">on cumulative corpus</div>
+          </div>
+          <div style="padding:1rem;background:var(--surface-alt);border:1px solid var(--rule);border-radius:var(--radius);">
+            <div style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:0.5rem;">Opus judge score</div>
+            <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:600;color:var(--ink);">7/7 dims</div>
+            <div style="font-size:0.875rem;color:var(--ink-muted);margin-top:0.25rem;">Batch 1 spot-check (3 cards)</div>
+          </div>
+          <div style="padding:1rem;background:var(--surface-alt);border:1px solid var(--rule);border-radius:var(--radius);">
+            <div style="font-family:var(--font-sans);font-size:0.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:0.5rem;">Phase 1 closes when</div>
+            <div style="font-family:var(--font-serif);font-size:1.125rem;font-weight:600;color:var(--ink);">&ge;200 cards</div>
+            <div style="font-size:0.875rem;color:var(--ink-muted);margin-top:0.25rem;">+ all audits PASS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:0;padding-bottom:2.5rem;">
+      <div class="container">
+        <div style="padding:2rem;background:var(--surface-alt);border:1px solid var(--rule);border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+          <div>
+            <div style="font-family:var(--font-serif);font-size:1.25rem;font-weight:600;color:var(--ink);margin-bottom:0.375rem;">182 cards indexed and rendered</div>
+            <div style="font-size:0.9375rem;color:var(--ink-muted);">Browse by era, search by name, follow inter-card links.</div>
+          </div>
+          <a href="cards/index.html" class="btn btn--primary" style="white-space:nowrap;">Browse all cards &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">Prime Radiant &mdash; research corpus, 2026</span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../index.html">Home</a>
+        <a href="../phase-0/index.html">Phase 0</a>
+        <a href="cards/index.html">Cards</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Era, Phase &amp; Pace — Schema v0.1 · Prime Radiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__sep">/</span>
+        <span class="masthead__phase">Schema v0.1 — Era &amp; Phase</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html">Phase 0</a>
+        <a href="index.html">Schema</a>
+        <a href="ontology.html">Ontology</a>
+        <a href="couplings.html">Couplings</a>
+        <a href="pressures.html">Pressures</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding-top:1.5rem;padding-bottom:0.5rem;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="../index.html">Phase 0</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="index.html">Schema v0.1</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Era, Phase &amp; Pace</span>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Era, Phase &amp; Pace Layer</h1>
+        <p class="section__lede">Every Machine Card lives inside a world-machine era (MM / DM / LM), at a specific phase within that era, and within a pace layer that determines how slowly or quickly it can change. These fields are the primary axes for graph retrieval and narrative generation.</p>
+      </div>
+    </section>
+
+    <!-- Era frame -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Era frame fields</h2>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type / Enum</th>
+              <th>Required</th>
+              <th>Wave source</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">parent_machine</td>
+              <td><code>MM | DM | LM</code></td>
+              <td>yes</td>
+              <td class="wave-src">00-world-machines</td>
+              <td>The world-machine era this card belongs to. A single card cannot straddle eras — cross-era relationships use <code>cross_era_couplings</code>.</td>
+            </tr>
+            <tr>
+              <td class="field-name">phase_in_parent</td>
+              <td><code>dawn | day | dusk | gramsci_gap | periphery_irruption</code></td>
+              <td>yes</td>
+              <td class="wave-src">00-world-machines</td>
+              <td>The machine's operative phase. Most cards are day or dusk. <code>gramsci_gap</code> = interregnum. <code>periphery_irruption</code> = rising semi-periphery challenge.</td>
+            </tr>
+            <tr>
+              <td class="field-name">regime</td>
+              <td><code>clear | complicated | complex | chaotic</code></td>
+              <td>yes (per snapshot)</td>
+              <td class="wave-src">00-world-machines + cynefin</td>
+              <td>Cynefin 4-value. Appears both as a top-level Machine field (default regime) and on each MachineSnapshot (per-snapshot may differ). Chaotic regime suppresses Brier calibration.</td>
+            </tr>
+            <tr>
+              <td class="field-name">machine_lifespan</td>
+              <td><code>int (years) [100, 100_000]</code></td>
+              <td>yes</td>
+              <td class="wave-src">00-world-machines</td>
+              <td>Expected or observed total lifespan of the machine class. Used with <code>pace_layer</code> to compute mismatch stress.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:2rem;margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Current world-machine phases (2026)</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem;">
+          <div style="padding:1rem;background:var(--surface-alt);border-radius:var(--radius);border:1px solid var(--rule);">
+            <span class="era-badge era-badge--mm" style="margin-bottom:0.5rem;display:inline-block;">MM</span>
+            <div style="font-family:var(--font-serif);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:0.25rem;">Modernity Machine</div>
+            <div style="font-size:0.875rem;color:var(--ink-muted);">~1200–2150 &mdash; currently <strong>Dusk</strong></div>
+          </div>
+          <div style="padding:1rem;background:var(--surface-alt);border-radius:var(--radius);border:1px solid var(--rule);">
+            <span class="era-badge era-badge--dm" style="margin-bottom:0.5rem;display:inline-block;">DM</span>
+            <div style="font-family:var(--font-serif);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:0.25rem;">Divergence Machine</div>
+            <div style="font-size:0.875rem;color:var(--ink-muted);">~1650–2400 &mdash; currently <strong>Day</strong></div>
+          </div>
+          <div style="padding:1rem;background:var(--surface-alt);border-radius:var(--radius);border:1px solid var(--rule);">
+            <span class="era-badge era-badge--lm" style="margin-bottom:0.5rem;display:inline-block;">LM</span>
+            <div style="font-family:var(--font-serif);font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:0.25rem;">Liveness Machine</div>
+            <div style="font-size:0.875rem;color:var(--ink-muted);">~2000–2300 &mdash; currently <strong>Dawn</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pace layer -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Pace Layer &amp; Motor</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">Stewart Brand's pace-layer model (nature / culture / governance / infrastructure / commerce / fashion) determines how slowly a machine changes relative to others. The motor field captures the generative engine of the machine's activity.</p>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type / Enum</th>
+              <th>Required</th>
+              <th>Wave source</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">pace_layer</td>
+              <td><code>nature | culture | governance | infrastructure | commerce | fashion</code></td>
+              <td>yes</td>
+              <td class="wave-src">03-brander / brand</td>
+              <td>Brand's 6-layer stack. Slower layers constrain faster ones. Mismatch stress (pace_layer_mismatch_stress) fires when a fast machine structurally depends on a slow one changing rapidly.</td>
+            </tr>
+            <tr>
+              <td class="field-name">motor</td>
+              <td><code>pull | push | emergence | flywheel | null</code></td>
+              <td>yes</td>
+              <td class="wave-src">00-world-machines</td>
+              <td>Default: MM=<code>pull</code>, DM=<code>push</code> or <code>flywheel</code> (two-sided platforms). LM machines MUST set <code>motor=null</code> — the LM does not have a single unidirectional motor.</td>
+            </tr>
+            <tr>
+              <td class="field-name">heavy_or_light</td>
+              <td><code>heavy | light | heavy_light_asymmetric</code></td>
+              <td>yes</td>
+              <td class="wave-src">00-world-machines</td>
+              <td>Infrastructure weight. Heavy machines have high switching cost; light ones compose freely. <code>heavy_light_asymmetric</code> = heavy on one side (e.g., platform), light on the other.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:2rem;margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Pace layer stack — fast to slow</h3>
+        <div style="margin-bottom:1.5rem;">
+          <div style="display:flex;flex-direction:column;gap:0.375rem;max-width:28rem;">
+            <div style="padding:0.5rem 0.75rem;background:var(--w00);background:rgba(180,140,60,0.12);border-left:3px solid var(--w00);border-radius:var(--radius);font-family:var(--font-mono);font-size:0.8125rem;">fashion — years</div>
+            <div style="padding:0.5rem 0.75rem;background:rgba(60,100,120,0.08);border-left:3px solid var(--w01);border-radius:var(--radius);font-family:var(--font-mono);font-size:0.8125rem;">commerce — decades</div>
+            <div style="padding:0.5rem 0.75rem;background:rgba(100,60,120,0.08);border-left:3px solid var(--w02);border-radius:var(--radius);font-family:var(--font-mono);font-size:0.8125rem;">infrastructure — decades–centuries</div>
+            <div style="padding:0.5rem 0.75rem;background:rgba(40,90,60,0.08);border-left:3px solid var(--w03);border-radius:var(--radius);font-family:var(--font-mono);font-size:0.8125rem;">governance — centuries</div>
+            <div style="padding:0.5rem 0.75rem;background:rgba(140,70,40,0.08);border-left:3px solid var(--w04);border-radius:var(--radius);font-family:var(--font-mono);font-size:0.8125rem;">culture — centuries–millennia</div>
+            <div style="padding:0.5rem 0.75rem;background:rgba(60,60,140,0.08);border-left:3px solid var(--w05);border-radius:var(--radius);font-family:var(--font-mono);font-size:0.8125rem;">nature — millennia</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cyclical dynamics -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Cyclical Dynamics</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">Techno-economic paradigm (Perez), Kondratiev waves, secular cycles (Turchin), and Wallerstein world-system position are all captured as discriminator fields. These enable the retrieval layer to find structurally analogous machines across different calendar eras.</p>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type / Enum</th>
+              <th>Wave source</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">tep_paradigm_primary</td>
+              <td>TepParadigm (9 values)</td>
+              <td class="wave-src">03-perez</td>
+              <td>Required for MM/DM. Last 4 values (<code>tep3</code>–<code>tep6</code>) are [EXTRAP]; <code>tep6_ai_biotech</code> specifically contested.</td>
+            </tr>
+            <tr>
+              <td class="field-name">tep_phase</td>
+              <td><code>irruption | frenzy | turning_point | synergy | maturity</code></td>
+              <td class="wave-src">03-perez</td>
+              <td>Within-paradigm phase. Derived: <code>tep_period</code> = installation (irruption+frenzy+turning_point) or deployment (synergy+maturity).</td>
+            </tr>
+            <tr>
+              <td class="field-name">kondratiev_wave</td>
+              <td><code>K1 | K2 | K3 | K4 | K5 | K6</code></td>
+              <td class="wave-src">03-perez</td>
+              <td>K6 is [EXTRAP]. <code>kondratiev_phase</code>: K_A (growth) or K_B (stagnation).</td>
+            </tr>
+            <tr>
+              <td class="field-name">secular_cycle_phase</td>
+              <td><code>integrative | disintegrative</code></td>
+              <td class="wave-src">03-turchin</td>
+              <td>Turchin cliodynamics. High PSI (<code>psi</code> state variable) co-fires with <code>disintegrative</code>.</td>
+            </tr>
+            <tr>
+              <td class="field-name">wallerstein_position_geographic</td>
+              <td><code>core | semi_periphery | periphery | contested</code></td>
+              <td class="wave-src">05-wallerstein</td>
+              <td>Distinct from functional position. Time-varying form available as <code>wallerstein_position_trajectory</code>.</td>
+            </tr>
+            <tr>
+              <td class="field-name">dm_current</td>
+              <td>DMFourCurrent (4 values)</td>
+              <td class="wave-src">00-rao</td>
+              <td>DM-Day post-modernity current: <code>late_modernity</code>, <code>postmodernity</code>, <code>metamodernity</code>, <code>divergentism</code>. Calendar-bound to 1950–2150.</td>
+            </tr>
+            <tr>
+              <td class="field-name">artifact_type_in_2026</td>
+              <td><code>live | energetic_zombie | intelligent_ghost | ennervated_necromancy | historical</code></td>
+              <td class="wave-src">00-rao</td>
+              <td>Snapshot of the machine's 2026 vitality. Three pathology values are MM-Dusk-as-seen-from-DM-Day; do NOT use outside 1950–2150 window.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Temporal -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Temporal Fields</h2>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">t_emerge</td>
+              <td><code>int (year)</code></td>
+              <td>optional</td>
+              <td>Proof-of-concept year — before the machine enters full operation.</td>
+            </tr>
+            <tr>
+              <td class="field-name">t_active_start</td>
+              <td><code>int (year)</code></td>
+              <td>yes</td>
+              <td>Year active operation begins. The card slug is typically derived from this year.</td>
+            </tr>
+            <tr>
+              <td class="field-name">t_active_end</td>
+              <td><code>int or null</code></td>
+              <td>optional</td>
+              <td><code>null</code> = ongoing as of authoring. Used with <code>t_active_start</code> to compute <code>dormancy_period_years</code>.</td>
+            </tr>
+            <tr>
+              <td class="field-name">dormancy_period_years</td>
+              <td><code>int (derived)</code></td>
+              <td>derived</td>
+              <td><code>t_active_start − t_emerge</code>. Long dormancy periods flag long incubation phases (e.g., proto-industrial machinery).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Nav -->
+    <section class="section" style="padding-top:0;padding-bottom:2.5rem;">
+      <div class="container">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="ontology.html" class="btn btn--secondary">&larr; Ontological primitives</a>
+          <a href="couplings.html" class="btn btn--primary">Couplings &amp; Lineage &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">Prime Radiant &mdash; research corpus, 2026</span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../phase-1/index.html">Cards</a>
+        <a href="index.html">Schema</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

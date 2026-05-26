@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pressures &amp; State Variables — Schema v0.1 · Prime Radiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__sep">/</span>
+        <span class="masthead__phase">Schema v0.1 — Pressures</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html">Phase 0</a>
+        <a href="index.html">Schema</a>
+        <a href="ontology.html">Ontology</a>
+        <a href="era-phase.html">Era &amp; Phase</a>
+        <a href="couplings.html">Couplings</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding-top:1.5rem;padding-bottom:0.5rem;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="../index.html">Phase 0</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="index.html">Schema v0.1</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Pressures &amp; State Variables</span>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Pressures &amp; State Variables</h1>
+        <p class="section__lede">State variables are the metered quantities that define a machine's current condition: scalars, enums, and composite indices drawn from a closed 51-name registry. Landscape pressures are external forces acting on a machine from outside its own coupling graph. Together they drive the simulator's transition predictions.</p>
+      </div>
+    </section>
+
+    <!-- Landscape pressure -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">LandscapePressure</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">External pressures acting on the machine from the Geels landscape level. Each pressure entry describes the pressure vector, its intensity, and which regimes it targets.</p>
+
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">name</td>
+              <td><code>str</code></td>
+              <td>yes</td>
+              <td>Descriptive name of the pressure.</td>
+            </tr>
+            <tr>
+              <td class="field-name">target_regimes</td>
+              <td><code>list[str]</code></td>
+              <td>yes (&ge;1)</td>
+              <td>Which regimes this pressure destabilizes.</td>
+            </tr>
+            <tr>
+              <td class="field-name">intensity</td>
+              <td><code>float [0,1]</code></td>
+              <td>yes</td>
+              <td>0 = negligible; 1 = existential.</td>
+            </tr>
+            <tr>
+              <td class="field-name">pace_layer</td>
+              <td>PaceLayer enum</td>
+              <td>optional</td>
+              <td>Which pace layer the pressure originates from.</td>
+            </tr>
+            <tr>
+              <td class="field-name">polity_scope</td>
+              <td><code>local | regional | national | trans_national | planetary</code></td>
+              <td>optional</td>
+              <td>Geographic scope of the pressure.</td>
+            </tr>
+            <tr>
+              <td class="field-name">wave_source</td>
+              <td><code>str</code></td>
+              <td>yes</td>
+              <td>Research wave that established this pressure.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">pressure_response</td>
+              <td><code>none | absorb | reform | restructure | collapse | reorganize</code></td>
+              <td>Geels pathway selection — how the machine responds to pressure. Informs transition_pathway.</td>
+            </tr>
+            <tr>
+              <td class="field-name">transition_pathway</td>
+              <td><code>transformation | reconfiguration | technological_substitution | de_alignment_re_alignment | substrate_jump</code></td>
+              <td>Geels 4 + Wave 1 <code>substrate_jump</code> extension. Selected from Geels Multi-Level Perspective transition typology.</td>
+            </tr>
+            <tr>
+              <td class="field-name">geels_level</td>
+              <td><code>niche | regime | landscape</code></td>
+              <td>Multi-Level Perspective level at which the machine operates or is most analytically tractable.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- State variable registry -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Canonical State Variable Registry</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">State variable <code>name</code> must come from this 51-name closed registry. Atlas-style shorthand is rewritten at load time via alias map. All are authored as <code>StateVariable</code> list entries — not top-level Machine fields.</p>
+
+        <h3 style="margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">MM core — Wave 0 <span class="tag--canon" style="margin-left:0.5rem;">[CANON]</span></h3>
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr><th>Name</th><th>Type</th><th>Range</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-name">legibility_coverage</td><td>float</td><td>[0,1]</td><td>MM Day; standardized-state measurement coverage</td></tr>
+            <tr><td class="field-name">cadastral_coverage</td><td>float</td><td>[0,1]</td><td>MM; land-registry coverage fraction</td></tr>
+            <tr><td class="field-name">print_titles_per_capita</td><td>float</td><td>open</td><td>Titles per 1000 people per year; log normalize</td></tr>
+            <tr><td class="field-name">fiat_progress_credibility</td><td>float</td><td>[0,1]</td><td>MM teleological narrative strength</td></tr>
+            <tr><td class="field-name">mm_byproduct_load</td><td>enum</td><td>low/moderate/high/critical</td><td>Excess agency + info + scale composite</td></tr>
+            <tr><td class="field-name">narrative_coherence</td><td>float</td><td>[0,1]</td><td>Cross-class coordination via story</td></tr>
+            <tr><td class="field-name">excess_complexity_index</td><td>int</td><td>open</td><td>Distinct actor types unnarratable in one frame; log normalize</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">DM core — Wave 0 <span class="tag--canon" style="margin-left:0.5rem;">[CANON]</span></h3>
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr><th>Name</th><th>Type</th><th>Range</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-name">pluralism_index</td><td>float</td><td>bits (unbounded)</td><td>Identity/value formation diversity; Shannon entropy</td></tr>
+            <tr><td class="field-name">argument_of_progress_adoption</td><td>float</td><td>[0,1]</td><td>Non-stationary-progress discourse share</td></tr>
+            <tr><td class="field-name">push_fragmentation_count</td><td>int</td><td>open</td><td>Independent innovation centers; log normalize</td></tr>
+            <tr><td class="field-name">ontological_doubt_prevalence</td><td>float</td><td>[0,1]</td><td>Elite operating without premature commitment</td></tr>
+            <tr><td class="field-name">zombie_persistence_index</td><td>float</td><td>[0,1]</td><td>Institutional energy maintaining MM forms</td></tr>
+            <tr><td class="field-name">plasticity_demand</td><td>float</td><td>unbounded</td><td>Identity-form change rate; log normalize</td></tr>
+            <tr><td class="field-name">heretic_density</td><td>float</td><td>[0,1]</td><td>High-status actors oriented toward LM Dawn</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">LM core — Wave 0 <span class="tag--extrap" style="margin-left:0.5rem;">[EXTRAP]</span></h3>
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr><th>Name</th><th>Type</th><th>Range</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-name">capture_resistance_index</td><td>float</td><td>[0,1]</td><td>Resistance to extrinsic instrumentalization</td></tr>
+            <tr><td class="field-name">generative_ai_soc_proximity</td><td>float</td><td>[0,1]</td><td>AI proximity to self-organized criticality threshold</td></tr>
+            <tr><td class="field-name">new_nature_density</td><td>float</td><td>normalized</td><td>Tech-mediated near-natural-law systems per sector</td></tr>
+            <tr><td class="field-name">liveness_temporal_coupling</td><td>float</td><td>[0,1]</td><td>Bidirectional time/memory coupling</td></tr>
+            <tr><td class="field-name">rewilding_fraction</td><td>float</td><td>[0,1]</td><td>Surface permitting liveness/death entanglement</td></tr>
+            <tr><td class="field-name">self_organized_criticality_proximity</td><td>float</td><td>[0,1]</td><td>SOC proximity in tech stacks</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Firing-predicate composites — Wave 0</h3>
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr><th>Name</th><th>Composition</th><th>Canon flag</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">divergence_index</td>
+              <td><code>(1 - fiat_progress_credibility) &middot; argument_of_progress_adoption &middot; normalize(d(pluralism_index)/dt)</code></td>
+              <td><span class="tag--canon">[CANON-extension]</span></td>
+            </tr>
+            <tr>
+              <td class="field-name">mutual_intelligibility</td>
+              <td>Inversely coupled to <code>real_virtuality_saturation</code> + <code>push_fragmentation_count</code>; proxied by corpus lexical overlap + cross-citation rate</td>
+              <td><span class="tag--extrap">[EXTRAP]</span></td>
+            </tr>
+            <tr>
+              <td class="field-name">legibility_overhead</td>
+              <td><code>(legibility_coverage &middot; purification_index) / marginal_benefit_of_complexity</code></td>
+              <td><span class="tag--canon">[CANON-extension]</span></td>
+            </tr>
+            <tr>
+              <td class="field-name">coordination_yield_index</td>
+              <td><code>normalize(narrative_coherence / legibility_overhead)</code></td>
+              <td>MM <span class="tag--canon">[CANON-extension]</span>, DM <span class="tag--extrap">[EXTRAP]</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Other canonical names (selected)</h3>
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr><th>Name</th><th>Source</th><th>Range / type</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-name">real_virtuality_saturation</td><td class="wave-src">06-castells</td><td>float [0,1]; DM-Day fire threshold 0.40 (RVSI)</td></tr>
+            <tr><td class="field-name">identity_composition</td><td class="wave-src">06-castells</td><td>dict[(legitimating, resistance, project), float]; Δ² simplex summing to 1.0</td></tr>
+            <tr><td class="field-name">expulsion_index</td><td class="wave-src">05-sassen</td><td>float [0,1]; polity-level four-component</td></tr>
+            <tr><td class="field-name">psi</td><td class="wave-src">03-turchin</td><td>float (= MMP × EMP × SFD); political stress index</td></tr>
+            <tr><td class="field-name">triple_alignment_flag</td><td class="wave-src">03-perez × 03-turchin × 00</td><td>bool; Perez TP + PSI peak + Fiat collapse co-firing</td></tr>
+            <tr><td class="field-name">marginal_benefit_of_complexity</td><td class="wave-src">03-tainter</td><td>float open; EROI / complexity ratio</td></tr>
+            <tr><td class="field-name">energy_rate_density</td><td class="wave-src">04-smil</td><td>float erg/s/g; Chaisson Φm</td></tr>
+            <tr><td class="field-name">eci</td><td class="wave-src">04-hidalgo</td><td>float σ-normalized; Place-level Economic Complexity Index</td></tr>
+            <tr><td class="field-name">local_time_rate</td><td class="wave-src">01-massey</td><td>float [0.1, 10.0]; Place-level time rate relative to global</td></tr>
+            <tr><td class="field-name">pace_layer_mismatch_stress</td><td class="wave-src">07-brander</td><td>bool; fires when fast machine depends on slow layer changing rapidly</td></tr>
+            <tr><td class="field-name">regime_fragility_counter</td><td class="wave-src">07-brander</td><td>int [0, ∞); Brander fragility accumulator</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Atlas alias map (rewritten at load time)</h3>
+        <div style="background:var(--surface-alt);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1.5rem;">
+          <pre style="margin:0;font-family:var(--font-mono);font-size:0.8125rem;color:var(--ink);line-height:1.7;white-space:pre-wrap;">cadastral           → cadastral_coverage
+legibility          → legibility_coverage
+fiat_cred           → fiat_progress_credibility
+byproduct           → mm_byproduct_load
+narrative           → narrative_coherence
+pluralism           → pluralism_index
+fragmentation       → push_fragmentation_count
+plasticity          → plasticity_demand
+zombie              → zombie_persistence_index
+heretic             → heretic_density
+capture_resistance  → capture_resistance_index
+argument_of_progress → argument_of_progress_adoption
+ontological_doubt   → ontological_doubt_prevalence
+complexity          → excess_complexity_index</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canon/Extrap -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">CANON / EXTRAP flags</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">Every dated claim in the schema carries an epistemic flag. These propagate from state variables to couplings to snapshots. Hybrid forms like <code>[CANON-framing; EXTRAP-threshold]</code> are attested where the framing is grounded but the numeric threshold is speculative.</p>
+
+        <table class="schema-table">
+          <thead>
+            <tr><th>Flag</th><th>Meaning</th><th>Calibration rule</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag--canon">[CANON]</span></td>
+              <td>Grounded in accepted research findings or strong historical record</td>
+              <td>Brier calibration enabled; cross-card validators enforce presence</td>
+            </tr>
+            <tr>
+              <td><span class="tag--extrap">[EXTRAP]</span></td>
+              <td>Extrapolated beyond the evidentiary base; structurally plausible</td>
+              <td>Cross-era coupling confidence &lt; 0.5 implies [EXTRAP]; Brier suppressed for chaotic regime</td>
+            </tr>
+            <tr>
+              <td><code>[CANON-extension]</code></td>
+              <td>Novel combination of CANON elements; the combination is not itself directly evidenced</td>
+              <td>Intermediate; tag preserved in display for reader discrimination</td>
+            </tr>
+            <tr>
+              <td><code>[CANON-framing; EXTRAP-threshold]</code></td>
+              <td>The theoretical frame is CANON; the specific numeric threshold is EXTRAP</td>
+              <td>Hybrid attested form. Both parts must be cited separately.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Nav -->
+    <section class="section" style="padding-top:0;padding-bottom:2.5rem;">
+      <div class="container">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="couplings.html" class="btn btn--secondary">&larr; Couplings &amp; Lineage</a>
+          <a href="index.html" class="btn btn--secondary">Schema overview</a>
+          <a href="../../phase-1/cards/index.html" class="btn btn--primary">Browse all 182 cards &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">Prime Radiant &mdash; research corpus, 2026</span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../phase-1/index.html">Cards</a>
+        <a href="index.html">Schema</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

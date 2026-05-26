@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phase 0 — Schema · Prime Radiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__sep">/</span>
+        <span class="masthead__phase">Phase 0 — Schema</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../phase-minus-1/index.html">Phase −1</a>
+        <a href="schema/index.html">Schema</a>
+        <a href="../phase-1/index.html">Phase 1</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <div class="container">
+        <p class="kicker kicker--accent">Phase 0 — Complete</p>
+        <h1 class="display">How research became a typed world-model</h1>
+        <p class="lede">
+          Wave 0–5 research findings (23 accepted briefs) combined with Bryant&#x2019;s object-oriented ontology, DeLanda&#x2019;s assemblage theory, and Wave 6 extensions to produce Machine Card schema v0.1: 50+ fields, closed enums, phase-snapshot trajectories, cross-era coupling typology, and lineage machinery. Three hand-authored reference cards validated every field.
+        </p>
+        <dl class="hero__stats">
+          <div>
+            <dt>Status</dt>
+            <dd>Complete</dd>
+          </div>
+          <div>
+            <dt>Schema version</dt>
+            <dd>v0.1</dd>
+          </div>
+          <div>
+            <dt>Field count</dt>
+            <dd>50+</dd>
+          </div>
+          <div>
+            <dt>Reference cards</dt>
+            <dd>3</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Narrative section -->
+    <section class="section section--ruled">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <p class="kicker">How the schema was built</p>
+          <h2 class="h-display">From research to schema</h2>
+        </div>
+
+        <p style="font-size:1.0625rem;line-height:1.62;color:var(--ink-soft);margin-bottom:1.25rem">
+          The schema was built in two passes. The first pass read the 23 accepted research briefs from Waves 0–5 — covering world-machine eras, Bryant&#x2019;s onto-cartography, DeLanda&#x2019;s assemblage theory, Pearl causal DAGs, West scaling laws, Hidalgo economic complexity, Sassen global cities, Castells network society, Dator future archetypes, and the civilizational atlas stubs — and synthesized them into an independent schema draft. The second pass reconciled that draft against the prescribed specification from the MVP Plan and research/SYNTHESIS.md §2.
+        </p>
+        <p style="font-size:1.0625rem;line-height:1.62;color:var(--ink-soft);margin-bottom:1.25rem">
+          The two independent passes converged on ~43 of ~45 mandatory fields — a strong signal that the research-to-schema pipeline is reproducible. Of five reconciliation points, three converged with prior leans and two diverged with defensible rationale.
+        </p>
+        <p style="font-size:1.0625rem;line-height:1.62;color:var(--ink-soft);margin-bottom:1.25rem">
+          Wave 6 added four significant extensions to the baseline: a five-value cross-era coupling typology (zombie_dependency, adapted_inheritance, hostile_inheritance, parasitic_extraction, substrate_provision — later extended to 10); a lineage and succession machinery for when a machine&#x2019;s typology breaks across eras; phase-snapshot trajectories within cards; and a multi-embedding architecture (semantic + state + graph) for Phase 2 retrieval.
+        </p>
+
+        <h3 class="h-sub" style="margin-top:2.5rem">Key architectural decisions</h3>
+
+        <table class="schema-table" style="margin-bottom:1.5rem">
+          <thead>
+            <tr>
+              <th>Decision</th>
+              <th>Rationale</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="field-name">is_place</code> / <code class="field-name">is_path</code> discriminators</td>
+              <td>Flat ontology: Place and Path are Machine subclasses, not separate top-level types. Reduces schema surface while preserving the distinction.</td>
+              <td><span class="wave-src">SYNTHESIS §2.1</span></td>
+            </tr>
+            <tr>
+              <td><code class="field-name">gravitational_type</code> derived via PageRank</td>
+              <td>Never set directly by card authors. Derived from the coupling graph once populated. Prevents fabrication of structural position.</td>
+              <td><span class="wave-src">SYNTHESIS §2.8.2</span></td>
+            </tr>
+            <tr>
+              <td><code class="field-name">temporal_window</code> allows null end</td>
+              <td>Ongoing relationships need <code>[year, null]</code>. Requiring a closed sentinel year forces authors to invent dates. Fixed in v0.1 iteration.</td>
+              <td><span class="wave-src">spec-iteration-notes S2</span></td>
+            </tr>
+            <tr>
+              <td>Three worked reference cards</td>
+              <td>JSC lineage (3 cards: Mercantile → Industrial → Platform), Venice 1500 Maritime Trade, Wikipedia. Every field on every card populated honestly before schema commit.</td>
+              <td><span class="wave-src">MVP_PLAN §2 Phase 0</span></td>
+            </tr>
+            <tr>
+              <td>Classes-first granularity</td>
+              <td>Cards are machine classes ("joint-stock company"), not instances ("VOC") — unless singularly load-bearing for an era&#x2019;s identity (Wikipedia warrants its own card; VOC does not).</td>
+              <td><span class="wave-src">MVP_PLAN §2, RESEARCH_AUDIT_BRIEF §6.1</span></td>
+            </tr>
+            <tr>
+              <td><code class="field-name">motor</code> null for LM machines</td>
+              <td>LM machines must have <code>motor: null</code> (Wave 0 Q2 invariant). LM coordination is emergent rather than driven by pull or push.</td>
+              <td><span class="wave-src">Wave 0 Q2</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="h-sub" style="margin-top:2.5rem">Spec iteration surfaces</h3>
+        <p style="font-size:0.97rem;line-height:1.6;color:var(--ink-soft);margin-bottom:1rem">
+          Four surfaces were caught during the three-card validation round-trip:
+        </p>
+        <ul style="font-size:0.97rem;line-height:1.6;color:var(--ink-soft);margin-left:1.5rem">
+          <li><strong>S1:</strong> <code>place_subtype=city_state</code> absent from PlaceSubtype enum — worked around via <code>place_subtype=polity</code> + <code>spatial_extent=city_state</code>.</li>
+          <li><strong>S2:</strong> <code>temporal_window</code> second element must admit null — fixed to <code>tuple[int, Optional[int]]</code>.</li>
+          <li><strong>S3:</strong> <code>SourceCitation.notes</code> inline annotation field missing — added <code>notes: Optional[str]</code>.</li>
+          <li><strong>S5:</strong> YAML 1.1 scientific notation edge case — <code>1.0e9</code> parses as string; convention set to always use <code>1.0e+9</code> form.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Schema sub-pages nav -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Schema reference</p>
+          <h2 class="h-display">Schema v0.1 deep-dive</h2>
+          <p class="lede lede--small">Four sub-pages cover the schema&#x2019;s field groups, enums, and research sources.</p>
+        </div>
+        <div class="phase-index">
+          <a class="phase-tile" href="schema/index.html">
+            <p class="phase-tile__num">Overview</p>
+            <h3 class="phase-tile__name">Field inventory</h3>
+            <p class="phase-tile__desc">All 50+ fields organized by concern: identity, Bryant primitives, era/phase, stress, cyclical, temporal, inputs/outputs, lineage, snapshots, embeddings.</p>
+            <div class="phase-tile__status"><span class="badge badge--done">View</span></div>
+          </a>
+          <a class="phase-tile" href="schema/ontology.html">
+            <p class="phase-tile__num">Ontology</p>
+            <h3 class="phase-tile__name">Bryant &amp; DeLanda primitives</h3>
+            <p class="phase-tile__desc">machine_type, substrate, plasticity, has_interiority, actant_type — from Levi Bryant&#x2019;s onto-cartography. delanda_territorialization, delanda_coding — from Manuel DeLanda&#x2019;s assemblage theory.</p>
+            <div class="phase-tile__status"><span class="badge badge--done">View</span></div>
+          </a>
+          <a class="phase-tile" href="schema/era-phase.html">
+            <p class="phase-tile__num">Era &amp; Phase</p>
+            <h3 class="phase-tile__name">Eras, phases, pace layers</h3>
+            <p class="phase-tile__desc">parent_machine (MM|DM|LM), phase_in_parent (dawn|day|dusk), pace_layer (Brand 6-value), motor, heavy_or_light, regime, machine_lifespan.</p>
+            <div class="phase-tile__status"><span class="badge badge--done">View</span></div>
+          </a>
+          <a class="phase-tile" href="schema/couplings.html">
+            <p class="phase-tile__num">Couplings</p>
+            <h3 class="phase-tile__name">Couplings &amp; lineage</h3>
+            <p class="phase-tile__desc">Intra-era Coupling, CrossEraCoupling (10-value kind enum), identity lineage with succession_type (9 values), transition_pathway including substrate_jump.</p>
+            <div class="phase-tile__status"><span class="badge badge--done">View</span></div>
+          </a>
+          <a class="phase-tile" href="schema/pressures.html">
+            <p class="phase-tile__num">Pressures</p>
+            <h3 class="phase-tile__name">Pressure, state, signals</h3>
+            <p class="phase-tile__desc">LandscapePressure, the 23 canonical Wave 0 state variables, pressure_response, artifact_type_in_2026 (the zombie taxonomy), and [CANON]/[EXTRAP] provenance flagging.</p>
+            <div class="phase-tile__status"><span class="badge badge--done">View</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anchor card: Amsterdam Bourse -->
+    <section class="section section--soft">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <p class="kicker">Schema validation anchor</p>
+          <h2 class="h-display">Amsterdam Bourse (1602)</h2>
+          <p class="lede lede--small">One of three hand-authored reference cards used to validate the schema before Phase 1 bulk generation. Every field populated honestly against historical sources.</p>
+        </div>
+
+        <article class="machine-card">
+          <div class="machine-card__hero">
+            <div class="machine-card__badges">
+              <span class="era-badge era-badge--mm">MM</span>
+              <span class="tag">Dawn</span>
+              <span class="tag tag--canon">CANON</span>
+              <span class="tag">class card</span>
+            </div>
+            <h3 class="machine-card__name">Amsterdam Bourse (1602) — World&#x2019;s First Formal Stock Exchange</h3>
+            <p class="machine-card__sub">commerce pace layer · 1602–1795 · lifespan 400 yrs</p>
+          </div>
+          <div class="machine-card__body">
+            <div class="machine-card__desc">
+              <p>Class card for the Amsterdam Beurs, founded 1602 concurrent with the VOC charter as the world&#x2019;s first formal stock exchange — simultaneously trading equities (VOC shares), commodity futures, and state bonds. The Beurs van Hendrick de Keyser building opened 1611 on the Rokin, providing covered year-round trading.</p>
+              <p>Joseph de la Vega&#x2019;s <em>Confusi&#xF3;n de Confusiones</em> (1688) is the world&#x2019;s first stock-market analysis text, describing options, futures, short-selling, and speculative dynamics already operating on the Amsterdam Bourse within 86 years of founding. Functional decline commenced ~1700+ as London Royal Exchange and BoE absorbed the Dutch financial circuit post-Glorious Revolution.</p>
+            </div>
+            <div class="machine-card__panels" style="padding-top:1rem;border-top:1px solid var(--rule-soft);">
+              <div class="machine-card__panel">
+                <p class="machine-card__panel-label">Machine type</p>
+                <p style="font-size:0.95rem;color:var(--ink-soft);margin:0">corporeal</p>
+              </div>
+              <div class="machine-card__panel">
+                <p class="machine-card__panel-label">Substrate</p>
+                <p style="font-size:0.95rem;color:var(--ink-soft);margin:0">corporeal · social · semiotic</p>
+              </div>
+              <div class="machine-card__panel">
+                <p class="machine-card__panel-label">Motor</p>
+                <p style="font-size:0.95rem;color:var(--ink-soft);margin:0">pull (MM canonical)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-section">
+            <p class="card-section__title">State variables (dominant-phase values, ca. 1640–1688 peak)</p>
+            <div class="sv-grid">
+              <div class="sv-item">
+                <div class="sv-item__name">opp_strength</div>
+                <div class="sv-item__value">0.88</div>
+                <div class="sv-item__flag"><span class="tag tag--canon">CANON</span></div>
+              </div>
+              <div class="sv-item">
+                <div class="sv-item__name">gravitational_weight</div>
+                <div class="sv-item__value">0.80</div>
+                <div class="sv-item__flag"><span class="tag tag--canon">CANON</span></div>
+              </div>
+              <div class="sv-item">
+                <div class="sv-item__name">legibility_coverage</div>
+                <div class="sv-item__value">0.65</div>
+                <div class="sv-item__flag"><span class="tag tag--canon">CANON</span></div>
+              </div>
+              <div class="sv-item">
+                <div class="sv-item__name">coordination_yield_index</div>
+                <div class="sv-item__value">0.82</div>
+                <div class="sv-item__flag"><span class="tag tag--canon">CANON</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-section">
+            <p class="card-section__title">Intra-era couplings</p>
+            <ul class="coupling-list">
+              <li class="coupling-item">
+                <span class="coupling-item__kind">instruments</span>
+                <span class="coupling-item__target"><a href="../phase-1/cards/joint-stock-company-mercantile-1602.html">Joint-Stock Company (Mercantile, 1602)</a></span>
+                · 0.95 <span class="tag tag--canon">CANON</span>
+              </li>
+              <li class="coupling-item">
+                <span class="coupling-item__kind">chartered_by</span>
+                <span class="coupling-item__target"><span class="stub-ref">machine:dutch-republic-1581</span></span>
+                · 0.90 <span class="tag tag--canon">CANON</span>
+              </li>
+              <li class="coupling-item">
+                <span class="coupling-item__kind">contained_in</span>
+                <span class="coupling-item__target"><a href="../phase-1/cards/amsterdam-1650.html">Amsterdam as Global-City Hub (1650)</a></span>
+                · 0.92 <span class="tag tag--canon">CANON</span>
+              </li>
+              <li class="coupling-item">
+                <span class="coupling-item__kind">precedes</span>
+                <span class="coupling-item__target"><a href="../phase-1/cards/nyse-market-maker-1792.html">NYSE Market-Maker (Specialist System, 1792)</a></span>
+                · 0.70 <span class="tag tag--canon">CANON</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-section">
+            <p class="card-section__title">Cross-era coupling</p>
+            <ul class="coupling-list">
+              <li class="coupling-item">
+                <span class="coupling-item__kind">substrate_provision</span>
+                <span class="coupling-item__target"><a href="../phase-1/cards/stablecoin-issuer-class.html">Stablecoin Issuer (Digital Dollar Peg Class)</a></span>
+                · 0.40 <span class="tag tag--extrap">EXTRAP</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card-section">
+            <p class="card-section__title">Phase snapshots</p>
+            <div class="snapshots">
+              <div class="snapshot snapshot--dawn">
+                <div class="snapshot__head">
+                  <span class="snapshot__label">MM-Dawn</span>
+                  <span class="snapshot__years">1602–1700</span>
+                  <span class="tag">complicated</span>
+                </div>
+              </div>
+              <div class="snapshot snapshot--day">
+                <div class="snapshot__head">
+                  <span class="snapshot__label">MM-Day</span>
+                  <span class="snapshot__years">1700–2026</span>
+                  <span class="tag">complicated</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-section">
+            <p class="card-section__title">Sources</p>
+            <ul class="sources-list">
+              <li class="source-item"><strong>Neal, Larry</strong> (1990). <em>The Rise of Financial Capitalism: International Capital Markets in the Age of Reason</em> · 88%</li>
+              <li class="source-item"><strong>de Vries, Jan and van der Woude, Ad</strong> (1997). <em>The First Modern Economy: Success, Failure, and Perseverance of the Dutch Economy, 1500–1815</em> · 90%</li>
+              <li class="source-item"><strong>de la Vega, Joseph</strong> (1688). <em>Confusi&#xF3;n de Confusiones</em> · 92% (primary source)</li>
+            </ul>
+          </div>
+
+          <div class="card-section">
+            <a href="../phase-1/cards/amsterdam-bourse-1602.html" style="font-family:var(--ff-sans);font-size:0.875rem">View full card with all fields →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p class="page-footer__line">
+        Prime Radiant
+        <span class="page-footer__dot">·</span>
+        Phase 0 — Schema
+        <span class="page-footer__dot">·</span>
+        <a href="../index.html">Home</a>
+        <span class="page-footer__dot">·</span>
+        <a href="../phase-1/index.html">Phase 1 →</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

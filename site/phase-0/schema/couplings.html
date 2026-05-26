@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Couplings &amp; Lineage — Schema v0.1 · Prime Radiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__sep">/</span>
+        <span class="masthead__phase">Schema v0.1 — Couplings</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html">Phase 0</a>
+        <a href="index.html">Schema</a>
+        <a href="ontology.html">Ontology</a>
+        <a href="era-phase.html">Era &amp; Phase</a>
+        <a href="pressures.html">Pressures</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding-top:1.5rem;padding-bottom:0.5rem;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="../index.html">Phase 0</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="index.html">Schema v0.1</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Couplings &amp; Lineage</span>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Couplings &amp; Lineage</h1>
+        <p class="section__lede">The graph layer of Prime Radiant is built from two coupling types (intra-era and cross-era) and a lineage system that tracks how machines succeed, branch, and merge across historical time. Cross-era couplings form the load-bearing structure of the simulator — they describe how the Modernity Machine, Divergence Machine, and Liveness Machine are entangled right now.</p>
+      </div>
+    </section>
+
+    <!-- Intra-era -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Coupling (intra-era)</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">Edges within a single world-machine era. The <code>target_id</code> must share the same <code>parent_machine</code> as the source. Required for all cards with <code>lifecycle_status &ge; proposed</code>.</p>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">id</td>
+              <td><code>str</code></td>
+              <td>yes</td>
+              <td>Unique coupling identifier within the card.</td>
+            </tr>
+            <tr>
+              <td class="field-name">target_id</td>
+              <td><code>str (machine id)</code></td>
+              <td>yes</td>
+              <td>Same <code>parent_machine</code> as source card. Resolved to a card slug in the graph.</td>
+            </tr>
+            <tr>
+              <td class="field-name">kind</td>
+              <td>CouplingKindIntra enum</td>
+              <td>yes</td>
+              <td>Functional coupling kind within the era graph. Distinct from cross-era typology.</td>
+            </tr>
+            <tr>
+              <td class="field-name">strength</td>
+              <td><code>float [0,1]</code></td>
+              <td>optional</td>
+              <td>Edge weight for PageRank. High-strength couplings drive gravitational_type.</td>
+            </tr>
+            <tr>
+              <td class="field-name">temporal_window</td>
+              <td><code>tuple[int, int|null]</code></td>
+              <td>optional</td>
+              <td>Active year range. Null second element = ongoing as of authoring. Patched in surface S2.</td>
+            </tr>
+            <tr>
+              <td class="field-name">causal_kind</td>
+              <td><code>structural | behavioral | associational</code></td>
+              <td>optional</td>
+              <td>Pearl rung promotion gate.</td>
+            </tr>
+            <tr>
+              <td class="field-name">canon_flag</td>
+              <td>CanonFlag enum</td>
+              <td>yes</td>
+              <td><code>[CANON]</code>, <code>[EXTRAP]</code>, or hybrid form.</td>
+            </tr>
+            <tr>
+              <td class="field-name">wave_source</td>
+              <td><code>str</code></td>
+              <td>yes</td>
+              <td>Research wave that grounded this coupling.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Cross-era -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">CrossEraCoupling (10-kind enum)</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">The <code>target_id</code> must have a DIFFERENT <code>parent_machine</code> from the source. DM cards require &ge;1 cross-era coupling; LM cards require &ge;3. Patched per oq-6-5.</p>
+
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr>
+              <th>Value</th>
+              <th>Meaning</th>
+              <th>Observable signal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">zombie_dependency</td>
+              <td>Newer era machine needs older; older cannot reproduce conditions</td>
+              <td>Target's <code>zombie_persistence_index &gt; 0.60</code></td>
+            </tr>
+            <tr>
+              <td class="field-name">adapted_inheritance</td>
+              <td>Older reterritorializes to serve new era</td>
+              <td><code>delanda_coding</code> delta &gt; 0.30 + <code>machine_lifespan</code> continuity</td>
+            </tr>
+            <tr>
+              <td class="field-name">hostile_inheritance</td>
+              <td>Older actively blocks or taxes newer via OPP position</td>
+              <td><code>purification_index &gt; 0.60</code> on older machine</td>
+            </tr>
+            <tr>
+              <td class="field-name">parasitic_extraction</td>
+              <td>Newer extracts older's value flows without sustaining them</td>
+              <td>Older throughput declines; newer grows in same niche</td>
+            </tr>
+            <tr>
+              <td class="field-name">substrate_provision</td>
+              <td>Older's outputs are foundational substrate; no backflow</td>
+              <td>No substitute path; disruption halts newer</td>
+            </tr>
+            <tr>
+              <td class="field-name">sublimation_coupling</td>
+              <td>Newer renders older's OPP irrelevant; passive obsolescence</td>
+              <td>Older's <code>gravitational_type</code> degrades without coupling signal from newer</td>
+            </tr>
+            <tr>
+              <td class="field-name">black_hole_dependency</td>
+              <td>Single-node existential dependency (&ge;0.85 severity; no viable substitute)</td>
+              <td>Target's <code>gravitational_type = black_hole</code></td>
+            </tr>
+            <tr>
+              <td class="field-name">withholds_from</td>
+              <td>Directed denial via export controls / sanctions</td>
+              <td>Regulatory/legal action denying access</td>
+            </tr>
+            <tr>
+              <td class="field-name">tool_set_evolution_of</td>
+              <td>Same institutional identity across cards; different tool sets</td>
+              <td>Use only between cards sharing <code>identity_lineage_id</code></td>
+            </tr>
+            <tr>
+              <td class="field-name">mutualistic_coupling</td>
+              <td>Both sides materially reinforce; symmetric directionality</td>
+              <td>Maps to Bryant Path <code>relation_type: symbiotic</code>; both ends carry same label</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout" style="padding:1rem 1.25rem;background:var(--surface-alt);border-left:3px solid var(--w01);border-radius:var(--radius);margin-bottom:1.5rem;">
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-muted);"><strong style="color:var(--ink);">Key discriminator:</strong> <code>mutualistic_coupling</code> is symmetric — both machines reinforce each other. <code>adapted_inheritance</code> is asymmetric — the older reterritorializes to serve the newer, with no required backflow. Conflating them is the most common cross-era authoring error.</p>
+        </div>
+
+        <h3 style="margin-top:1.5rem;margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">CrossEraCoupling additional fields</h3>
+        <table class="schema-table">
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">path_type</td>
+              <td><code>corporeal | technological | semiotic | energetic</code></td>
+              <td>yes</td>
+              <td>Orthogonal to <code>kind</code>. Determines programmer-machine Castells rule.</td>
+            </tr>
+            <tr>
+              <td class="field-name">temporal_window</td>
+              <td><code>tuple[int, int|null]</code></td>
+              <td>yes</td>
+              <td>Cross-era temporal_window is required (unlike intra-era where it is optional).</td>
+            </tr>
+            <tr>
+              <td class="field-name">strength</td>
+              <td><code>float [0,1]</code></td>
+              <td>yes</td>
+              <td>Required on cross-era couplings.</td>
+            </tr>
+            <tr>
+              <td class="field-name">confidence</td>
+              <td><code>float [0,1]</code></td>
+              <td>yes</td>
+              <td>Confidence &lt; 0.5 implies <code>canon_flag = [EXTRAP]</code>.</td>
+            </tr>
+            <tr>
+              <td class="field-name">observable_signal</td>
+              <td><code>str</code></td>
+              <td>optional</td>
+              <td>Qualitative discriminator — the empirical observable that would distinguish this coupling kind from an alternative.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Lineage -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Lineage &amp; Succession</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">When a machine structurally transforms enough that it requires a new card, the <code>successor_of</code> / <code>preceded_by</code> chain links the two cards. The <code>identity_lineage_id</code> groups all cards in a chain under a single UUID cluster.</p>
+
+        <table class="schema-table" style="margin-bottom:2rem;">
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">successor_of</td>
+              <td><code>list[str]</code></td>
+              <td>optional</td>
+              <td>Predecessor card ids. List supports merger patterns (&ge;2 predecessors).</td>
+            </tr>
+            <tr>
+              <td class="field-name">preceded_by</td>
+              <td><code>list[str]</code></td>
+              <td>optional</td>
+              <td>Successor card ids. List supports branching patterns.</td>
+            </tr>
+            <tr>
+              <td class="field-name">identity_lineage_id</td>
+              <td><code>str (UUID)</code></td>
+              <td>required if <code>successor_of</code> non-empty</td>
+              <td>Shared across entire lineage chain. Enables cross-card lineage graph traversal.</td>
+            </tr>
+            <tr>
+              <td class="field-name">succession_type</td>
+              <td>SuccessionType (9 values)</td>
+              <td>required if <code>successor_of</code> non-empty</td>
+              <td><code>evolution</code> deliberately absent — use <code>adaptation</code> instead.</td>
+            </tr>
+            <tr>
+              <td class="field-name">succession_date_range</td>
+              <td><code>tuple[int, int]</code></td>
+              <td>required if <code>successor_of</code> non-empty</td>
+              <td>Typology break spans 5–20 years.</td>
+            </tr>
+            <tr>
+              <td class="field-name">typology_break_pattern</td>
+              <td>list[TypologyBreakPattern]</td>
+              <td>required (&ge;1; canonically &ge;2)</td>
+              <td>What structurally changed to require a new card.</td>
+            </tr>
+            <tr>
+              <td class="field-name">lineage_substrate</td>
+              <td><code>institutional | technical_memory | hybrid</code></td>
+              <td>required if <code>successor_of</code> non-empty</td>
+              <td>Per Stiegler: <code>technical_memory</code> lineages are susceptible to <code>proletarianization_terminus</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:1.5rem;margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">SuccessionType enum — 9 values</h3>
+        <table class="schema-table">
+          <thead>
+            <tr><th>Value</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-name">substitution</td><td>Niche matures and displaces predecessor (predecessor expires independently)</td></tr>
+            <tr><td class="field-name">adaptation</td><td>Predecessor restructures under pressure; restructured form requires new card</td></tr>
+            <tr><td class="field-name">hostile_takeover</td><td>Successor captures predecessor's infrastructure; predecessor dissolves into successor</td></tr>
+            <tr><td class="field-name">branching</td><td>One predecessor &rarr; &ge;2 simultaneous successors; all share <code>identity_lineage_id</code></td></tr>
+            <tr><td class="field-name">merger</td><td>Two predecessors &rarr; one successor</td></tr>
+            <tr><td class="field-name">vestigial</td><td>Predecessor persists as Dusk zombie while successor takes function</td></tr>
+            <tr><td class="field-name">crypto_continuation</td><td>Structurally continuous but genealogical link denied</td></tr>
+            <tr><td class="field-name">de_alignment_reconfig</td><td>Shock collapses predecessor pre-successor-ready; interregnum then re-alignment</td></tr>
+            <tr><td class="field-name">proletarianization_terminus</td><td>Lineage terminates while artifact persists; no living competence re-internalizes (Stiegler)</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:2rem;margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">TypologyBreakPattern enum — 6 values</h3>
+        <table class="schema-table">
+          <thead>
+            <tr><th>Value</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-name">substrate_replacement</td><td>The material substrate the machine runs on has changed</td></tr>
+            <tr><td class="field-name">substrate_addition</td><td>A new substrate layer was added without removing the old one</td></tr>
+            <tr><td class="field-name">input_set_replacement</td><td>Primary inputs have been fundamentally replaced</td></tr>
+            <tr><td class="field-name">output_category_replacement</td><td>The category of outputs produced has shifted</td></tr>
+            <tr><td class="field-name">coupling_typology_shift</td><td>The dominant coupling kind to other machines has changed</td></tr>
+            <tr><td class="field-name">operational_grammar_collapse</td><td>The machine's operational grammar has been replaced wholesale</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Nav -->
+    <section class="section" style="padding-top:0;padding-bottom:2.5rem;">
+      <div class="container">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="era-phase.html" class="btn btn--secondary">&larr; Era &amp; Phase</a>
+          <a href="pressures.html" class="btn btn--primary">Pressures &amp; State Variables &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">Prime Radiant &mdash; research corpus, 2026</span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../phase-1/index.html">Cards</a>
+        <a href="index.html">Schema</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

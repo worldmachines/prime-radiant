@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schema v0.1 — Field Inventory · Prime Radiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__sep">/</span>
+        <span class="masthead__phase">Schema v0.1</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html">Phase 0</a>
+        <a href="ontology.html">Ontology</a>
+        <a href="era-phase.html">Era &amp; Phase</a>
+        <a href="couplings.html">Couplings</a>
+        <a href="pressures.html">Pressures</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding-top:1.5rem;padding-bottom:0.5rem;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="../index.html">Phase 0</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Schema v0.1</span>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker kicker--accent">Schema v0.1 · 2026-05-24</p>
+          <h1 class="h-display">Machine Card — field inventory</h1>
+          <p class="lede lede--small">
+            One base entity (Machine) with two discriminated subclasses (Place, Path) and 13 embedded entity types. Fields are organized by concern; enums are closed — non-listed values are rejected at write time.
+          </p>
+        </div>
+
+        <div class="phase-index" style="margin-bottom:3rem">
+          <a class="phase-tile" href="ontology.html">
+            <p class="phase-tile__num">§3.3</p>
+            <h3 class="phase-tile__name">Bryant &amp; DeLanda primitives</h3>
+            <p class="phase-tile__desc">machine_type, substrate, plasticity, has_interiority, actant_type, delanda_territorialization, delanda_coding, opp_strength</p>
+          </a>
+          <a class="phase-tile" href="era-phase.html">
+            <p class="phase-tile__num">§3.4</p>
+            <h3 class="phase-tile__name">Era, phase &amp; pace</h3>
+            <p class="phase-tile__desc">parent_machine, phase_in_parent, pace_layer, regime, machine_lifespan, motor, heavy_or_light</p>
+          </a>
+          <a class="phase-tile" href="couplings.html">
+            <p class="phase-tile__num">§3.8–9</p>
+            <h3 class="phase-tile__name">Couplings &amp; lineage</h3>
+            <p class="phase-tile__desc">Coupling, CrossEraCoupling (10 kinds), identity_lineage_id, succession_type, transition_pathway</p>
+          </a>
+          <a class="phase-tile" href="pressures.html">
+            <p class="phase-tile__num">§3.5 / §3.10</p>
+            <h3 class="phase-tile__name">Pressure &amp; state</h3>
+            <p class="phase-tile__desc">LandscapePressure, 23 canonical state variables, artifact_type_in_2026, [CANON]/[EXTRAP] flags</p>
+          </a>
+        </div>
+
+        <h2 class="h-sub">Entity index</h2>
+        <table class="schema-table" style="margin-bottom:2.5rem">
+          <thead>
+            <tr><th>Entity</th><th>Realization</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code class="field-name">Machine</code></td><td>top-level node</td><td>base class; carries is_place / is_path discriminators</td></tr>
+            <tr><td><code class="field-name">MachineSnapshot</code></td><td>embedded list on Machine</td><td>per-phase typed state slice</td></tr>
+            <tr><td><code class="field-name">Throughput</code></td><td>embedded list (inputs/outputs, Path)</td><td>typed flow unit</td></tr>
+            <tr><td><code class="field-name">StateVariable</code></td><td>embedded list on Machine and Snapshot</td><td>typed scalar with provenance</td></tr>
+            <tr><td><code class="field-name">Coupling</code></td><td>embedded list on Machine</td><td>intra-era edge</td></tr>
+            <tr><td><code class="field-name">CrossEraCoupling</code></td><td>embedded list on Machine</td><td>era-spanning edge (different parent_machine)</td></tr>
+            <tr><td><code class="field-name">InstanceRef</code></td><td>embedded list on class-card Machine</td><td>named instance</td></tr>
+            <tr><td><code class="field-name">SourceCitation</code></td><td>embedded on any field carrier</td><td>per-attribute provenance</td></tr>
+            <tr><td><code class="field-name">LandscapePressure</code></td><td>embedded list on Machine</td><td>external pressure description</td></tr>
+            <tr><td><code class="field-name">ToolSetGeneration</code></td><td>embedded list on Machine</td><td>within-card tool-set evolution</td></tr>
+            <tr><td><code class="field-name">OrganizationalForm</code></td><td>embedded list on Machine</td><td>legal-form mutation history</td></tr>
+            <tr><td><code class="field-name">MachineState</code></td><td>embedded in Snapshot</td><td>per-snapshot typed state values</td></tr>
+            <tr><td><code class="field-name">CalibrationAnchor</code></td><td>top-level event node</td><td>dated historical calibration event</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="h-sub">§3.1 Identity / metadata</h2>
+        <table class="schema-table" style="margin-bottom:2rem">
+          <thead>
+            <tr><th>Field</th><th>Type / enum</th><th>Required</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code class="field-name">id</code></td><td>str</td><td>yes</td><td><code>machine:&lt;slug&gt;-&lt;era-or-year&gt;</code></td></tr>
+            <tr><td><code class="field-name">name</code></td><td>str</td><td>yes</td><td>human-readable class name</td></tr>
+            <tr><td><code class="field-name">description</code></td><td>str</td><td>yes</td><td>source for semantic_emb; 150–400 words</td></tr>
+            <tr><td><code class="field-name">lifecycle_status</code></td><td>LifecycleStatus enum</td><td>yes</td><td>proposed | reviewed | integrated</td></tr>
+            <tr><td><code class="field-name">class_card</code></td><td>bool</td><td>yes</td><td>default true; false = named instance card</td></tr>
+            <tr><td><code class="field-name">wave_source</code></td><td>str</td><td>yes</td><td>originating brief/wave slug</td></tr>
+            <tr><td><code class="field-name">canon_flag</code></td><td>CanonFlag enum</td><td>yes</td><td>[CANON] | [EXTRAP] | hybrid</td></tr>
+            <tr><td><code class="field-name">sources</code></td><td>list[SourceCitation]</td><td>yes</td><td>card-level provenance (1+)</td></tr>
+            <tr><td><code class="field-name">schema_version</code></td><td>str</td><td>yes</td><td>default "v0.1"</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="h-sub">§3.2 Discriminators</h2>
+        <table class="schema-table" style="margin-bottom:2rem">
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code class="field-name">is_place</code></td><td>bool (default false)</td><td>enables Place extra fields (ScalingState, PowerGeometryPosition, StoryEntry, GaWCTier)</td></tr>
+            <tr><td><code class="field-name">is_path</code></td><td>bool (default false)</td><td>enables Path extra fields; mutually exclusive with is_place</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="h-sub">§3.6 Cyclical dynamics / structural position</h2>
+        <table class="schema-table" style="margin-bottom:2rem">
+          <thead>
+            <tr><th>Field</th><th>Type / enum</th><th>Required</th><th>Wave source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code class="field-name">tep_paradigm_primary</code></td><td>TepParadigm enum</td><td>required for MM/DM</td><td><span class="wave-src">Wave 4 — Perez TEP</span></td></tr>
+            <tr><td><code class="field-name">tep_paradigm_secondary</code></td><td>TepParadigm enum</td><td>optional</td><td><span class="wave-src">Wave 4</span></td></tr>
+            <tr><td><code class="field-name">tep_phase</code></td><td>TepPhase enum</td><td>optional</td><td><span class="wave-src">Wave 4</span></td></tr>
+            <tr><td><code class="field-name">kondratiev_wave</code></td><td>K1–K6</td><td>optional</td><td><span class="wave-src">Wave 3 — Braudel cyclical</span></td></tr>
+            <tr><td><code class="field-name">kondratiev_phase</code></td><td>K_A | K_B</td><td>optional</td><td><span class="wave-src">Wave 3</span></td></tr>
+            <tr><td><code class="field-name">secular_cycle_phase</code></td><td>integrative | disintegrative</td><td>optional</td><td><span class="wave-src">Wave 3 — Turchin</span></td></tr>
+            <tr><td><code class="field-name">wallerstein_position_geographic</code></td><td>core | semi | periphery | contested</td><td>optional</td><td><span class="wave-src">Wave 5 — Wallerstein</span></td></tr>
+            <tr><td><code class="field-name">wallerstein_position_functional</code></td><td>same enum</td><td>optional</td><td><span class="wave-src">Wave 5</span></td></tr>
+            <tr><td><code class="field-name">dm_current</code></td><td>DMFourCurrent enum</td><td>optional (DM cards)</td><td><span class="wave-src">Wave 6 — Castells</span></td></tr>
+            <tr><td><code class="field-name">artifact_type_in_2026</code></td><td>live | energetic_zombie | intelligent_ghost | ennervated_necromancy | historical</td><td>optional</td><td><span class="wave-src">Wave 0</span></td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="h-sub">§3.7 Temporal</h2>
+        <table class="schema-table" style="margin-bottom:2rem">
+          <thead>
+            <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code class="field-name">t_emerge</code></td><td>int (year)</td><td>optional</td></tr>
+            <tr><td><code class="field-name">t_active_start</code></td><td>int (year)</td><td>yes</td></tr>
+            <tr><td><code class="field-name">t_active_end</code></td><td>int or null</td><td>optional (null = ongoing)</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="h-sub">§3.14 Multi-view embeddings (computed; not authored)</h2>
+        <table class="schema-table" style="margin-bottom:2rem">
+          <thead>
+            <tr><th>Field</th><th>Dimensions</th><th>Method</th><th>Computed when</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code class="field-name">semantic_emb</code></td><td>768d</td><td>embeddinggemma-300M over description</td><td>Phase 2</td></tr>
+            <tr><td><code class="field-name">state_emb</code></td><td>~50d</td><td>normalized state_variables + era/phase one-hot</td><td>Phase 2</td></tr>
+            <tr><td><code class="field-name">graph_emb</code></td><td>~64d</td><td>node2vec over coupling graph</td><td>Phase 2 (after cards + edges loaded)</td></tr>
+          </tbody>
+        </table>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p class="page-footer__line">
+        Prime Radiant
+        <span class="page-footer__dot">·</span>
+        Schema v0.1
+        <span class="page-footer__dot">·</span>
+        <a href="../../index.html">Home</a>
+        <span class="page-footer__dot">·</span>
+        <a href="../index.html">Phase 0</a>
+        <span class="page-footer__dot">·</span>
+        <a href="../../phase-1/index.html">Phase 1 →</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>

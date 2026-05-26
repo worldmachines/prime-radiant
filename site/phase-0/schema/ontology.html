@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ontological Primitives — Schema v0.1 · Prime Radiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__sep">/</span>
+        <span class="masthead__phase">Schema v0.1 — Ontology</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../index.html">Phase 0</a>
+        <a href="index.html">Schema</a>
+        <a href="era-phase.html">Era &amp; Phase</a>
+        <a href="couplings.html">Couplings</a>
+        <a href="pressures.html">Pressures</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding-top:1.5rem;padding-bottom:0.5rem;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="../index.html">Phase 0</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="index.html">Schema v0.1</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Ontological Primitives</span>
+      </nav>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <h1 class="section__title">Ontological Primitives</h1>
+        <p class="section__lede">The schema's entity model is grounded in three philosophical frameworks: Levi Bryant's Object-Oriented Ontology gives us the Machine/Path/Place tripartition and type discriminators; Manuel DeLanda's Assemblage Theory supplies the T/C axes and lineage mechanics; Bruno Latour's Actor-Network Theory provides OPP strength, actant types, and translation events.</p>
+      </div>
+    </section>
+
+    <!-- Bryant OOO -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Levi Bryant — Object-Oriented Ontology</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">Bryant's ontology treats all entities as machines: objects that withdraw from full presence, transform inputs into outputs, and couple with other machines through relations. Three discriminator fields instantiate this directly.</p>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type / Enum</th>
+              <th>Required</th>
+              <th>Wave source</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">machine_type</td>
+              <td><code>corporeal | incorporeal</code></td>
+              <td>yes</td>
+              <td class="wave-src">01-bryant</td>
+              <td>Distinguishes material machines (infrastructure, artifacts) from ideal/semiotic ones (laws, protocols, narratives).</td>
+            </tr>
+            <tr>
+              <td class="field-name">substrate</td>
+              <td><code>list[inanimate | animate | cognitive | social | semiotic]</code></td>
+              <td>yes (≥1)</td>
+              <td class="wave-src">01-bryant</td>
+              <td>Multi-valued. "What material the machine runs on." A bank is <code>social + semiotic</code>; a canal is <code>inanimate</code>.</td>
+            </tr>
+            <tr>
+              <td class="field-name">plasticity</td>
+              <td><code>rigid | plastic</code></td>
+              <td>yes</td>
+              <td class="wave-src">01-bryant</td>
+              <td>Rigid machines resist structural change; plastic ones can recode while maintaining identity. Coding collapse forces a new card.</td>
+            </tr>
+            <tr>
+              <td class="field-name">has_interiority</td>
+              <td><code>bool</code></td>
+              <td>yes</td>
+              <td class="wave-src">01-bryant</td>
+              <td>True when the machine has a distinct inner operational register that differs from its exo-relations. All <code>incorporeal</code> machines set true.</td>
+            </tr>
+            <tr>
+              <td class="field-name">actant_type</td>
+              <td>enum ActantType (7 values)</td>
+              <td>yes</td>
+              <td class="wave-src">01-latour</td>
+              <td>Latour/ANT actor category. Determines valid relation-types and OPP calculation inputs.</td>
+            </tr>
+            <tr>
+              <td class="field-name">gravitational_type</td>
+              <td>enum GravitationalType (derived)</td>
+              <td>derived</td>
+              <td class="wave-src">01-bryant</td>
+              <td>Computed from coupling density + PageRank. Never authored directly. Values: <code>bright | dim | dark | rogue | satellite | black_hole</code>.</td>
+            </tr>
+            <tr>
+              <td class="field-name">gravitational_weight</td>
+              <td><code>float [0,1]</code></td>
+              <td>state var</td>
+              <td class="wave-src">01-bryant</td>
+              <td>Participates in PageRank. Authored as a <code>StateVariable</code> entry, not a top-level field.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:2rem;margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">ActantType enum values</h3>
+        <table class="schema-table">
+          <thead>
+            <tr><th>Value</th><th>Meaning</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-name">human</td><td>Individual person as actant</td><td>Isaac Newton</td></tr>
+            <tr><td class="field-name">organization</td><td>Formal chartered body</td><td>Dutch East India Co.</td></tr>
+            <tr><td class="field-name">artifact</td><td>Non-living constructed thing</td><td>Steam engine, printing press</td></tr>
+            <tr><td class="field-name">infrastructure</td><td>Large-scale enabling substrate</td><td>Railways, internet backbone</td></tr>
+            <tr><td class="field-name">document</td><td>Text/semiotic inscription</td><td>Napoleonic Code, RFC 791</td></tr>
+            <tr><td class="field-name">place</td><td>Geographically/socially defined locus</td><td>Amsterdam 1650, Silicon Valley</td></tr>
+            <tr><td class="field-name">quasi_object</td><td>Hybrid boundary object (Serres)</td><td>Money, software platform</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:2rem;margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Path — Bryant relation field</h3>
+        <p style="color:var(--ink-muted);margin-bottom:1rem;font-size:0.9375rem;">When <code>is_path=true</code>, a Machine becomes a hyperedge connecting two nodes. Three relation fields apply:</p>
+        <table class="schema-table">
+          <thead>
+            <tr><th>Field</th><th>Values</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">path_type</td>
+              <td><code>corporeal | technological | semiotic | energetic</code></td>
+              <td>Bryant's four Path kinds. Determines Castells programmer-machine rule.</td>
+            </tr>
+            <tr>
+              <td class="field-name">relation_type</td>
+              <td><code>symbiotic | parasitic | competitive | neutral</code></td>
+              <td>Bryant 4-value. <code>symbiotic</code> ↔ <code>mutualistic_coupling</code> CrossEraCouplingKind.</td>
+            </tr>
+            <tr>
+              <td class="field-name">path_mediation_kind</td>
+              <td><code>transport | transform</code></td>
+              <td>Latour: transport preserves, transform alters what passes through.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DeLanda -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Manuel DeLanda — Assemblage Theory</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">DeLanda's T/C axes (territorialization–coding) define the stability and expressivity of an assemblage. In Prime Radiant these are authored floats that gate lineage mechanics: a coding collapse below continuity threshold forces a new card and a new <code>succession_type</code>.</p>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Wave source</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">delanda_territorialization</td>
+              <td><code>float [0,1]</code></td>
+              <td>recommended</td>
+              <td class="wave-src">01-delanda</td>
+              <td>T axis. 0 = fully deterritorialized (nomadic, fluid); 1 = fully territorialized (fixed, bounded). Shifts across phase snapshots.</td>
+            </tr>
+            <tr>
+              <td class="field-name">delanda_coding</td>
+              <td><code>float [0,1]</code></td>
+              <td>recommended</td>
+              <td class="wave-src">01-delanda</td>
+              <td>C axis. 0 = highly decoded (expressive freedom); 1 = highly coded (rigid grammar). Coding collapse (delta &gt; 0.30 across snapshots) signals <code>adapted_inheritance</code>.</td>
+            </tr>
+            <tr>
+              <td class="field-name">black_box_depth</td>
+              <td><code>int [0, ∞)</code></td>
+              <td>optional</td>
+              <td class="wave-src">01-latour</td>
+              <td>0 = fully transparent. Each layer of black-boxing adds 1. Deep black boxes are invisible to coupling stress analysis.</td>
+            </tr>
+            <tr>
+              <td class="field-name">purification_index</td>
+              <td><code>float [0,1]</code></td>
+              <td>optional (polities)</td>
+              <td class="wave-src">01-latour</td>
+              <td>MM-regime-level: fraction of hybrid quasi-objects purified into pure domains. &gt;0.60 on an older machine signals <code>hostile_inheritance</code> from a newer one.</td>
+            </tr>
+            <tr>
+              <td class="field-name">double_click_error</td>
+              <td><code>bool</code></td>
+              <td>optional</td>
+              <td class="wave-src">01-latour</td>
+              <td>Flags any "transparent transfer" claim across modes. Patched from <code>purification_error</code> in surface S4.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout" style="margin-top:1.5rem;padding:1rem 1.25rem;background:var(--surface-alt);border-left:3px solid var(--w01);border-radius:var(--radius);">
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-muted);"><strong style="color:var(--ink);">Lineage gate:</strong> When <code>delanda_coding</code> delta across consecutive snapshots exceeds 0.30, the card <em>must</em> spawn a successor card with <code>succession_type</code> set. If the institutional shell persists, use <code>adaptation</code>. If it dissolves, <code>substitution</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latour -->
+    <section class="section" style="padding-top:0;">
+      <div class="container">
+        <h2 class="section__title" style="font-size:1.25rem;margin-bottom:1rem;">Bruno Latour — Actor-Network Theory</h2>
+        <p style="color:var(--ink-muted);margin-bottom:1.5rem;font-size:0.9375rem;">Latour's OPP (Obligatory Passage Point) concept maps to <code>opp_strength</code> — a derived float measuring how indispensable a machine is to all alternative routes. Translation events (problematization → interessement → enrolment → mobilization → stabilized) are modeled as top-level <code>TranslationEvent</code> nodes, not Machine fields.</p>
+
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Wave source</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="field-name">opp_strength</td>
+              <td><code>float [0,1]</code></td>
+              <td>derived</td>
+              <td class="wave-src">01-latour</td>
+              <td>Inverse-count of alternative routes. &gt;0.85 ⟹ <code>gravitational_type = black_hole</code>. Also a canonical state variable for per-snapshot tracking.</td>
+            </tr>
+            <tr>
+              <td class="field-name">proletarianization_risk</td>
+              <td><code>float [0,1]</code></td>
+              <td>optional (LM-relevant)</td>
+              <td class="wave-src">01-latour + stiegler</td>
+              <td>High = re-internalization loop failing (Stiegler tertiary retention lost). Patched per surface S5 (oq-6-14).</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:2rem;margin-bottom:0.75rem;font-family:var(--font-sans);font-size:0.9375rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Latour AIME Mode Codes</h3>
+        <p style="color:var(--ink-muted);margin-bottom:1rem;font-size:0.9375rem;">Modes of Existence refine <code>actant_type</code>. Only first-class modes may be used directly; emergent and meta-modes are state-variable annotations.</p>
+
+        <table class="schema-table">
+          <thead>
+            <tr><th>Code</th><th>Mode</th><th>Class</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="field-name">TEC</td><td>Technology</td><td>First-class (quasi-subject/object)</td></tr>
+            <tr><td class="field-name">POL</td><td>Politics</td><td>First-class</td></tr>
+            <tr><td class="field-name">LAW</td><td>Law</td><td>First-class</td></tr>
+            <tr><td class="field-name">ORG</td><td>Organization</td><td>First-class</td></tr>
+            <tr><td class="field-name">ATT</td><td>Attachment</td><td>First-class</td></tr>
+            <tr><td class="field-name">REL</td><td>Religion</td><td>First-class (moved per oq-6-11)</td></tr>
+            <tr><td class="field-name">FIC | MOR | MET | HAB | REF</td><td>Fiction, Morality, Metamorphosis, Habit, Reference</td><td>Emergent — state variables only</td></tr>
+            <tr><td class="field-name">REP | NET | PRE | DC</td><td>Reproduction, Network, Preposition, Double-click</td><td>Meta-modes — detector flags only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Nav -->
+    <section class="section" style="padding-top:0;padding-bottom:2.5rem;">
+      <div class="container">
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="index.html" class="btn btn--secondary">&larr; Schema overview</a>
+          <a href="era-phase.html" class="btn btn--primary">Era &amp; Phase fields &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="footer__copy">Prime Radiant &mdash; research corpus, 2026</span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../phase-1/index.html">Cards</a>
+        <a href="index.html">Schema</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
