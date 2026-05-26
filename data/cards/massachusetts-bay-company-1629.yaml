@@ -1,0 +1,695 @@
+# Machine Card — Massachusetts Bay Company (1629)
+# Batch: Phase 1, Batch 3.h — §1.3 MM-instance card #4
+# Schema: prime_radiant/schema.py (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md
+#
+# INSTANCE of class machine:joint-stock-company-mercantile-1602.
+# SETTLER-COLONIAL sub-form: distinct from EIC (trade-monopoly) and HBC
+# (frontier-wilderness) because the Mass Bay charter physically relocated to
+# New England and became the de facto government of a colony. The Cambridge
+# Agreement (1629) was the decisive move — transferring charter possession to
+# the colonists themselves made the JSC its own sovereign body.
+#
+# Dissolution pattern: charter revoked 1684 by Charles II (quo warranto).
+# Dominion of New England 1686-89. Royal charter 1691 → Province of Massachusetts
+# Bay. The MACHINE dissolves; the substrate (Puritan church-covenant polity,
+# freeman-franchise, General Court proto-legislature) persists and seeds
+# American colonial constitutionalism. t_active_end = 1684.
+#
+# C7 NOTE: codfish, timber, beaver-pelts, land-grants-issued, freeman-status-grants,
+# settlers-transported are NOT in the Commodity enum. commodity: null + [STUB] used.
+# C6 NOTE: notes / wave_source REJECTED on StateVariable / Coupling / Throughput submodels;
+# absorbed into description or YAML comments.
+
+id: machine:massachusetts-bay-company-1629
+name: "Massachusetts Bay Company (1629)"
+
+description: >-
+  Chartered settler-colonial joint-stock company: the Massachusetts Bay Company
+  received its royal charter from Charles I in 1629 and was initially organized
+  on the standard Mercantile-JSC model (London shareholders, elected governor,
+  deputy governor, Court of Assistants). The decisive break from the EIC/HBC
+  template occurred at the Cambridge Agreement (August 1629): the leading Puritan
+  investors — Winthrop, Dudley, Johnson, Saltonstall — agreed to emigrate only if
+  the charter and its governance apparatus physically moved to New England. This
+  transferred legal sovereignty from the metropolitan shareholder body to the
+  colonists themselves, converting a trade-monopoly instrument into a
+  self-governing settler polity. The Winthrop fleet sailed in 1630 (eleven ships,
+  ~700 persons; Arbella sermon: "city upon a hill"). By 1630-34 the Court of
+  Assistants expanded into a bicameral General Court (governor + assistants +
+  deputies from the towns), the proto-legislature. Franchise was restricted to
+  church members (freemen) — fusing Puritan covenantal theology with civil
+  governance in a way the class card does not encode.
+  Key MM-instance-specific events: Antinomian Controversy 1636-38 (Anne Hutchinson
+  trial; banishment — the machine's internal discipline mechanism); Halfway Covenant
+  1662 (relaxed church-membership terms, signaling covenant-polity strain); King
+  Philip's War 1675-78 (existential stress; 600 colonial dead, fiscal and
+  demographic shock). Charles II initiated quo-warranto proceedings 1683; charter
+  revoked 1684; Dominion of New England 1686-89; Glorious Revolution 1688-89 →
+  Dominion collapsed; 1691 royal charter as Province of Massachusetts Bay (royal
+  governor appointed; franchise widened from church-members to property-holders).
+  DISSOLUTION vs. SUBSTRATE PERSISTENCE: the machine (JSC-as-government with
+  church-member franchise) dissolves in 1684/1691. Its substrate persists:
+  the General Court continues as the Massachusetts legislature; the township
+  governance pattern becomes the foundational unit of New England democracy;
+  the covenant-as-social-contract logic seeds Locke-influenced colonial
+  constitutionalism and eventually US-Constitutional-Convention-1787.
+  VARIANT AXIS (C2): settler-colonial JSC — charter-moves-to-colony pattern;
+  government power vested in colonists rather than metropolitan shareholders;
+  Puritan covenantal theology as legitimation; settlement rather than extraction
+  as primary output.
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:joint-stock-company-mercantile-1602
+wave_source: "wave9-atlas-mm-jsc-lineage"
+canon_flag: "[CANON]"
+schema_version: v0.1
+confidence: 0.82
+
+sources:
+  - author: "Bremer, Francis J."
+    work: "John Winthrop: America's Forgotten Founding Father"
+    year: 2003
+    confidence_class: High
+    confidence: 0.88
+  - author: "Morgan, Edmund S."
+    work: "The Puritan Dilemma: The Story of John Winthrop"
+    year: 1958
+    confidence_class: High
+    confidence: 0.87
+  - author: "Bailyn, Bernard"
+    work: "The New England Merchants in the Seventeenth Century"
+    year: 1955
+    confidence_class: High
+    confidence: 0.85
+  - author: "Andrews, Charles M."
+    work: "The Colonial Period of American History, Vol. I"
+    year: 1934
+    confidence_class: High
+    confidence: 0.83
+  - author: "Bushman, Richard L."
+    work: "From Puritan to Yankee: Character and the Social Order in Connecticut, 1690-1765"
+    year: 1967
+    confidence_class: Medium-High
+    confidence: 0.72
+
+# ---- discriminators ----
+is_place: false
+is_path: false
+
+# ---- Bryant primitives ----
+machine_type: corporeal
+# Substrate: social (freemen-body politic, church-member franchise), semiotic
+# (charter-text, covenant theology, General Court orders), cognitive (Puritan
+# covenantal intellectual tradition). NOT biotic (not a valid SubstrateType).
+# [STUB-substrate-enum-gap]: no SubstrateType for "territorial" — absorbed into corporeal.
+substrate:
+  - corporeal       # ships, land, settlements, forts (corporeal infrastructure)
+  - social          # freeman body-politic, church-covenant community
+  - semiotic        # charter text, covenant theology, General Court legislation
+  - cognitive       # Puritan covenantal intellectual tradition; sermon culture
+
+plasticity: rigid   # charter-locked; restructuring required royal re-grant
+has_interiority: true  # General Court monitored own state via tax rolls, church censuses, freeman lists
+actant_type: organization
+mode_set:
+  - ORG    # organizational form: JSC-as-government; Court of Assistants → General Court
+  - POL    # sovereign-political: de facto government of the colony
+  - LAW    # legal-personhood: charter as constitutional instrument; freeman franchise law
+  - REL    # Puritan covenantal theology as constitutive legitimation mode
+gravitational_weight: 0.68   # significant MM subgraph node; seeded US constitutionalism
+
+# ---- era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day      # MM-Day (~1629-1684): active colonial governance phase
+world_machine_phase: day
+pace_layer: governance    # primary: de facto colonial government; commerce secondary
+regime: complicated       # MM default; charter-based governance is expert-tractable
+machine_lifespan: 55      # 1629-1684 (charter revocation); substrate persists beyond
+motor: pull               # MM canonical; telos = Puritan "city upon a hill" + shareholder return
+heavy_or_light: heavy     # significant corporeal investment: ships, land-clearing, fort-building
+
+# ---- stress / pressure / pathway ----
+landscape_pressure:
+  - name: "English Civil War and Interregnum (1642-51): metropolitan authority disruption enabling colonial autonomy"
+    target_regimes: ["royal-charter-enforcement", "colonial-oversight"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave9-atlas-mm-colonial"
+  - name: "Restoration (1660): Crown reasserts colonial oversight; navigation acts tighten"
+    target_regimes: ["settler-self-governance", "colonial-charter-autonomy"]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave9-atlas-mm-colonial"
+  - name: "King Philip's War (1675-78): existential demographic-fiscal stress; 600 colonial dead"
+    target_regimes: ["colonial-settlement-expansion", "frontier-security"]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: regional
+    wave_source: "wave9-atlas-mm-colonial"
+  - name: "Glorious Revolution (1688-89): Dominion of New England collapsed; opened space for 1691 royal charter"
+    target_regimes: ["crown-colonial-governance", "dominion-administration"]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave9-atlas-mm-colonial"
+
+pressure_response: restructure
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- cyclical / structural position ----
+tep_paradigm_primary: pre_tep_atlantic    # Atlantic mercantile-colonial paradigm
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+secular_cycle_phase: integrative          # MM integrative phase ~1600-1750
+wallerstein_position_geographic: periphery    # Massachusetts Bay = periphery in 1629 Wallerstein terms
+wallerstein_position_functional: semi_periphery  # functional: semi-periphery (self-governing; not purely extractive)
+artifact_type_in_2026: historical
+
+# ---- temporal ----
+t_emerge: 1628    # New England Company (precursor) reorganized 1628
+t_active_start: 1629   # royal charter granted March 4, 1629
+t_active_end: 1684     # charter revoked by Charles II; quo warranto judgment
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.78   # strongly territorialized: charter grants specific New England territory
+delanda_coding: 0.80              # high coding: charter + General Court orders + church-covenant rules
+black_box_depth: 2                 # General Court public; shareholders see dividends; freemen see franchise
+purification_index: 0.55           # moderate; Puritan theology purifies civil/sacred boundary imperfectly (Antinomian Controversy)
+opp_strength: 0.80                 # near-singular OPP for New England colonial governance 1630-1684
+double_click_error: false          # explicitly tracks church-membership as franchise criterion
+
+# ---- inputs ----
+inputs:
+  - name: "Royal charter legitimacy (Charles I, 1629)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Andrews, Charles M."
+        work: "The Colonial Period of American History, Vol. I"
+        year: 1934
+        confidence: 0.95
+
+  - name: "Puritan emigrant settlers (1630 Winthrop fleet + subsequent waves)"
+    flow_type: information    # human capital / social knowledge; no animate SubstrateType
+    delanda_flow: material
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Bremer, Francis J."
+        work: "John Winthrop: America's Forgotten Founding Father"
+        year: 2003
+        confidence: 0.92
+
+  - name: "Shareholder capital (London subscribers, pre-Cambridge Agreement)"
+    flow_type: capital
+    commodity: capital_florin   # closest Smil enum; pre-modern capital stock
+    quantity: null              # [STUB] founding capital figure unclear in secondary sources
+    unit: null
+    year: 1629
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Bailyn, Bernard"
+        work: "The New England Merchants in the Seventeenth Century"
+        year: 1955
+        confidence: 0.72
+
+  - name: "Codfish, timber, beaver-pelts (natural resource inputs for trade)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null             # [STUB-C7]: codfish/timber/beaver-pelt not in Commodity enum
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Bailyn, Bernard"
+        work: "The New England Merchants in the Seventeenth Century"
+        year: 1955
+        confidence: 0.80
+
+# ---- outputs ----
+outputs:
+  - name: "Settlers transported and established in New England colonies"
+    flow_type: matter           # corporeal output: human settlement
+    delanda_flow: material
+    commodity: null             # [STUB-C7]: settlers-transported not in Commodity enum
+    quantity: 20000             # ~20,000 settlers transported 1630-1642 (Great Migration)
+    unit: persons
+    year: 1642
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Bremer, Francis J."
+        work: "John Winthrop: America's Forgotten Founding Father"
+        year: 2003
+        confidence: 0.85
+
+  - name: "Freeman-status grants (church-member franchise)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null             # [STUB-C7]: freeman-status-grants not in Commodity enum
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Morgan, Edmund S."
+        work: "The Puritan Dilemma: The Story of John Winthrop"
+        year: 1958
+        confidence: 0.88
+
+  - name: "General Court legislation (colonial law; proto-constitutional orders)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: true
+    programmer_machine_id: machine:massachusetts-bay-company-1629
+    directionality: unidirectional
+    materiality: corporeal      # inscribed on paper; enforced corporeally
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Andrews, Charles M."
+        work: "The Colonial Period of American History, Vol. I"
+        year: 1934
+        confidence: 0.90
+
+  - name: "Covenantal-constitutional template (seeded US colonial constitutionalism)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: true
+    programmer_machine_id: null   # substrate_provision-style; Mass Bay does not program downstream US polities
+    directionality: unidirectional
+    materiality: hybrid
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Bremer, Francis J."
+        work: "John Winthrop: America's Forgotten Founding Father"
+        year: 2003
+        confidence: 0.82
+
+target: >-
+  Establish a Puritan settler-commonwealth in New England governed by a church-member
+  franchise; extract Atlantic trade revenue (codfish, timber, pelts) for shareholders;
+  demonstrate a "city upon a hill" covenantal polity as proof-of-concept for godly
+  government — and, incidentally, pioneer the charter-as-constitution pattern that
+  seeds American colonial constitutionalism.
+
+# ---- state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.30
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Morgan, Edmund S."
+        work: "The Puritan Dilemma: The Story of John Winthrop"
+        year: 1958
+        confidence: 0.72
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.40
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Rao"
+        work: "MM canon (00-world-machines-eras brief findings)"
+        year: 2026
+        confidence: 0.68
+    wave_source: "wave0-mm"
+
+  - name: narrative_coherence
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Morgan, Edmund S."
+        work: "The Puritan Dilemma: The Story of John Winthrop"
+        year: 1958
+        confidence: 0.78
+    wave_source: "wave0-mm"
+    # High narrative coherence: Puritan "city upon a hill" provides strong
+    # unified legitimation narrative; Antinomian Controversy (1636-38) stress-tested
+    # but did not collapse it.
+
+  - name: opp_strength
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Bailyn, Bernard"
+        work: "The New England Merchants in the Seventeenth Century"
+        year: 1955
+        confidence: 0.78
+    wave_source: "wave1-latour"
+
+  - name: delanda_territorialization
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Andrews, Charles M."
+        work: "The Colonial Period of American History, Vol. I"
+        year: 1934
+        confidence: 0.75
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Andrews, Charles M."
+        work: "The Colonial Period of American History, Vol. I"
+        year: 1934
+        confidence: 0.75
+    wave_source: "wave1-delanda"
+
+  - name: gravitational_weight
+    value: 0.68
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 gravitational ranking"
+        year: 2026
+        confidence: 0.78
+    wave_source: "wave9-atlas"
+
+  - name: capture_resistance_index
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Morgan, Edmund S."
+        work: "The Puritan Dilemma: The Story of John Winthrop"
+        year: 1958
+        confidence: 0.72
+    wave_source: "wave0-mm"
+    # Moderate: Cambridge Agreement made the colonists self-governing, but the
+    # Crown retained ultimate sovereignty (demonstrated by 1684 revocation).
+
+# ---- phase snapshots ----
+phase_snapshots:
+  - id: snapshot:mass-bay-1629-1650-mm-dawn
+    era: MM
+    phase: dawn
+    year_range: [1629, 1650]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.15
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Bremer, Francis J."
+            work: "John Winthrop: America's Forgotten Founding Father"
+            year: 2003
+            confidence: 0.70
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.80
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Morgan, Edmund S."
+            work: "The Puritan Dilemma: The Story of John Winthrop"
+            year: 1958
+            confidence: 0.78
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.88
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Andrews, Charles M."
+            work: "The Colonial Period of American History, Vol. I"
+            year: 1934
+            confidence: 0.80
+        wave_source: "wave1-latour"
+      - name: gravitational_weight
+        value: 0.45
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking dawn"
+            year: 2026
+            confidence: 0.70
+        wave_source: "wave9-atlas"
+    class_agency_delta:
+      Monarch-Oligarchy: -0.30    # colonists wrest effective governance from Crown (Cambridge Agreement)
+      Oligarchy-Workers: -0.50    # Puritan magistrates over indentured servants and non-freemen
+      Church-State: 0.70          # church-membership franchise fuses church authority with civic governance
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Bremer, Francis J."
+        work: "John Winthrop: America's Forgotten Founding Father"
+        year: 2003
+        confidence: 0.85
+    wave_source: "wave9-atlas"
+
+  - id: snapshot:mass-bay-1650-1684-mm-day
+    era: MM
+    phase: day
+    year_range: [1650, 1684]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.42
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Bailyn, Bernard"
+            work: "The New England Merchants in the Seventeenth Century"
+            year: 1955
+            confidence: 0.72
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Bushman, Richard L."
+            work: "From Puritan to Yankee"
+            year: 1967
+            confidence: 0.72
+        wave_source: "wave0-mm"
+        # Declining: Halfway Covenant 1662 signals covenant-polity strain;
+        # King Philip's War 1675-78 shatters demographic confidence.
+      - name: opp_strength
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Andrews, Charles M."
+            work: "The Colonial Period of American History, Vol. I"
+            year: 1934
+            confidence: 0.72
+        wave_source: "wave1-latour"
+      - name: capture_resistance_index
+        value: 0.45
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Bremer, Francis J."
+            work: "John Winthrop: America's Forgotten Founding Father"
+            year: 2003
+            confidence: 0.70
+        wave_source: "wave0-mm"
+      - name: gravitational_weight
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking day"
+            year: 2026
+            confidence: 0.72
+        wave_source: "wave9-atlas"
+    class_agency_delta:
+      Monarch-Oligarchy: 0.15     # Restoration reasserts Crown; Navigation Acts (1660, 1663) constrain
+      Oligarchy-Workers: -0.40    # merchant class emerges against Puritan magistrate authority (Bailyn)
+      Church-State: 0.45          # declining from dawn peak; Halfway Covenant weakens church-franchise link
+    pace_layer_mismatch_stress: true    # commerce-layer (Atlantic trade) stresses governance-layer (Puritan franchise)
+    regime_fragility_counter: 2        # King Philip's War + quo-warranto threat
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Bailyn, Bernard"
+        work: "The New England Merchants in the Seventeenth Century"
+        year: 1955
+        confidence: 0.80
+      - author: "Bushman, Richard L."
+        work: "From Puritan to Yankee"
+        year: 1967
+        confidence: 0.72
+    wave_source: "wave9-atlas"
+
+# ---- intra-era couplings (MM ↔ MM; C1: NO cross_era_couplings required for MM instance) ----
+couplings:
+  - id: coupling:mass-bay-chartered-by-english-crown
+    target_id: machine:british-empire-state-machine-1815  # [NOTE] anachronistic label; best available MM state card on disk
+    kind: chartered_by
+    strength: 0.90
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1629, 1684]
+    wave_source: "wave9-atlas"
+
+  - id: coupling:mass-bay-precedes-us-constitutional-convention
+    target_id: machine:us-constitutional-convention-1787
+    kind: precedes
+    strength: 0.75
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1629, 1787]
+    wave_source: "wave9-atlas"
+    # General Court → bicameral proto-legislature pattern directly seeded colonial
+    # constitutional assemblies; Winthrop's covenant-as-constitution logic informed
+    # Locke and the revolutionary-era constitutional framers.
+
+  - id: coupling:mass-bay-sibling-eic
+    target_id: machine:east-india-company-1600
+    kind: sibling_instance_of
+    strength: 0.60
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1629, 1684]
+    wave_source: "wave9-atlas"
+    # Both are JSC-Mercantile-1602 instances; Mass Bay diverges via
+    # settler-colonial sub-form rather than trade-monopoly sub-form.
+
+  - id: coupling:mass-bay-depends-on-royal-navy
+    target_id: machine:royal-navy-british-1660
+    kind: depends_on
+    strength: 0.55
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    causal_kind: structural
+    temporal_window: [1660, 1684]
+    wave_source: "wave9-atlas"
+
+  - id: coupling:mass-bay-instruments-westphalian-state
+    target_id: machine:westphalian-nation-state-1648
+    kind: instrument_of
+    strength: 0.65
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [1648, 1684]
+    wave_source: "wave9-atlas"
+    # Mass Bay as colonial instrument of the English Westphalian sovereignty
+    # projection; and simultaneously a site of tension with it
+    # (Cambridge Agreement was a partial sovereignty grab).
+
+# ---- cross_era_couplings: NOT required for MM instance cards per C1 ----
+# The cross-era inheritance to US-federalism / modern administrative state runs
+# through machine:us-constitutional-convention-1787 (intra-MM; handled above
+# as intra-era coupling). No DM or LM cross-era coupling is load-bearing for
+# this card at the instance level.
+cross_era_couplings: []
+
+# ---- lineage ----
+# Mass Bay is a JSC-Mercantile instance (not a lineage successor in its own right).
+# successor_of is empty; no new lineage cluster.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required when successor_of is empty (§12.1.11).
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: mass-bay-london-jsc-1629
+    legal_form: "Joint-Stock Company under royal charter (standard Mercantile-JSC form)"
+    year_start: 1629
+    year_end: 1629
+    notes: >-
+      Initial London-shareholder model; governor and assistants elected in England.
+      Precursor New England Company (1628) reorganized into Mass Bay Company 1629.
+  - form_id: mass-bay-colonial-government-1630
+    legal_form: "Self-governing colonial polity (charter transferred to New England via Cambridge Agreement)"
+    year_start: 1630
+    year_end: 1684
+    nesting: "Court of Assistants → General Court (bicameral from 1634)"
+    notes: >-
+      Cambridge Agreement (August 1629) moved charter to New England. Winthrop fleet
+      1630. Court of Assistants expanded into General Court with deputies from towns
+      1634. Church-member franchise (freemen). Bicameral structure emerges 1644.
+  - form_id: mass-bay-dominion-interregnum-1686
+    legal_form: "Dominion of New England (charter revoked; Crown governance imposed)"
+    year_start: 1686
+    year_end: 1689
+    notes: >-
+      Andros appointed governor; General Court suspended; self-governance extinguished.
+      Dominion collapsed on news of Glorious Revolution 1689.
+  - form_id: mass-bay-province-1691
+    legal_form: "Province of Massachusetts Bay (1691 royal charter; appointed governor)"
+    year_start: 1691
+    year_end: 1776
+    notes: >-
+      Machine dissolved but substrate persists: General Court reconstituted as
+      the provincial legislature; franchise widened from church-members to
+      property-holders. Continuous institutional lineage into Commonwealth of
+      Massachusetts (1780) and beyond.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-mass-bay-1629-1634
+    year_range: [1629, 1634]
+    era: MM
+    tools:
+      - "royal charter (Charles I, March 1629)"
+      - "Cambridge Agreement (August 1629) — charter-transfer mechanism"
+      - "governor + deputy governor + Court of Assistants governance"
+      - "Winthrop fleet organizational system (11 ships, 1630)"
+      - "church-member franchise (freemen admission process)"
+
+  - generation_id: tools-mass-bay-1634-1684
+    year_range: [1634, 1684]
+    era: MM
+    tools:
+      - "bicameral General Court (deputies from towns + assistants, post-1644)"
+      - "body-of-liberties (1641) — proto-bill-of-rights"
+      - "township governance system"
+      - "church-covenant franchise enforcement (Antinomian Controversy precedent)"
+      - "Halfway Covenant (1662) — franchise strain management"
+      - "Indian-war military organization (King Philip's War 1675-78)"
+
+# ---- dynamics ----
+dynamics_model: sd    # system-dynamics: covenant-polity legitimacy stocks/flows model
+
+# ---- schema version ----
+schema_version: v0.1

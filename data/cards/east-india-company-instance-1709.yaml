@@ -1,0 +1,767 @@
+# Machine Card — United Company of Merchants of England Trading to the East Indies (1709)
+# Instance card: §1.3 MM-instance; class_card: false
+# Parent class: machine:joint-stock-company-mercantile-1602
+# Sibling instance on disk: machine:east-india-company-1600 (the standalone promoted class-card for EIC 1600–1858)
+# THIS CARD covers the 1709-unified "United Company" through 1858 dissolution — the canonical
+# named-instance form of a JSC-Mercantile (1602 class), with focus on what the 1709 unification
+# adds distinctively vs. the class: flywheel-reinforced Bengal sovereignty, opium triangular trade,
+# and the final government-absorption pattern.
+#
+# Constraint (C1) check: ALL couplings below to British-Empire-State, Royal-Navy, BoE-Gold,
+# mercantilist-trade-policy are MM machines → go in `couplings` (INTRA-MM). Zero MM→MM links
+# in cross_era_couplings. Only DM-era targets appear there.
+# Constraint (C2): class_card: false; class_parent_id: machine:joint-stock-company-mercantile-1602
+# Constraint (C3): substrate [social, semiotic, cognitive] + [STUB-substrate-enum-gap] note
+# Constraint (C4): instance_id field used in notable_instances (not `id`)
+# Constraint (C5): pace_layer scalar = commerce
+# Constraint (C6): no `notes`/`wave_source` on StateVariable/Coupling/Throughput/LandscapePressure
+# Constraint (C7): commodity: null for opium, sepoys, raw cotton — with [STUB] in description
+# Constraint (C8): EmergenceSubtype not used (EIC is not emergence motor)
+# Constraint (C9): instance-card discipline — no duplication of class's full state-var trajectory
+# Constraint (C10): canonical IDs used exactly as given
+#
+# Schema: prime_radiant/schema.py (v0.1)
+# Authoring guide: card-authoring-guide.md
+# Batch: Phase 1 Batch 3.h, instance bucket §1.3 #1
+
+id: machine:east-india-company-instance-1709
+name: "United Company of Merchants of England Trading to the East Indies (1709)"
+
+description: >-
+  The 1709 merger of the "Old" East India Company (chartered 1600) and the "English" East India
+  Company (Dowgate Company, chartered 1698) produced the United Company — the canonical named
+  instance of the JSC-Mercantile class (machine:joint-stock-company-mercantile-1602) for the
+  period 1709–1858. The 1709 unification was financed via a £3.2M loan to the Crown and granted
+  a unified monopoly on all English trade east of the Cape of Good Hope. Unlike the class card
+  (east-india-company-1600) which covers the full 1600–1858 arc, THIS instance card focuses on
+  what is distinctive about the 1709-onwards United Company form: (a) the quasi-sovereign Bengal
+  territorial pivot from 1757 (Battle of Plassey) onward, (b) the opium–tea–silver triangular
+  trade as the dominant revenue engine, (c) the institutional handover pattern (Government of
+  India Act 1858) that transferred the company-state's administrative apparatus directly to the
+  Crown — a unique dissolution-via-absorption rather than liquidation.
+  Motor rationale: `flywheel` — the United Company's post-Plassey revenue structure is a flywheel:
+  Bengal land-revenue funds sepoy army → sepoy army defends and extends Bengal sovereignty →
+  extended Bengal sovereignty generates more land-revenue → land-revenue funds opium monopoly →
+  opium exports to China generate silver → silver re-enters Bengal land-tax circuit. This is not
+  pure `pull` (MM canonical) but a self-reinforcing flywheel within an MM frame.
+  [STUB-substrate-enum-gap]: The Substrate enum lacks `institutional`; the triple
+  [social, semiotic, cognitive] approximates the institutional substrate of the United Company
+  (Court of Directors + Presidency bureaucracies + codified land-revenue systems).
+  [STUB] commodity: null for opium chests, raw cotton, Indian sepoy recruitment — no Smil enum
+  covers these flows. Revenue proxied via capital_florin for capital-flow slots.
+  The cross-era coupling to machine:east-india-company-1600 is intentionally absent: both cards
+  share parent_machine: MM, so any cross-reference between them is INTRA-MM → handled via
+  `couplings`, not `cross_era_couplings`. The `notable_instances` block registers the three
+  Presidencies as sub-instances.
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:joint-stock-company-mercantile-1602
+wave_source: "wave-9-atlas"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Robins, Nick"
+    work: "The Corporation That Changed the World"
+    year: 2006
+    confidence_class: High
+    confidence: 0.90
+  - author: "Stern, Philip J."
+    work: "The Company-State: Corporate Sovereignty and the Early Modern Foundations of the British Empire in India"
+    year: 2011
+    confidence_class: High
+    confidence: 0.90
+  - author: "Bowen, H.V."
+    work: "The Business of Empire: The East India Company and Imperial Britain 1756-1833"
+    year: 2006
+    confidence_class: High
+    confidence: 0.88
+  - author: "Marshall, P.J."
+    work: "East Indian Fortunes: The British in Bengal in the Eighteenth Century"
+    year: 1976
+    confidence_class: High
+    confidence: 0.85
+  - author: "Bayly, C.A."
+    work: "Indian Society and the Making of the British Empire"
+    year: 1988
+    confidence_class: High
+    confidence: 0.85
+  - author: "Roy, Tirthankar"
+    work: "The East India Company: The World's Most Powerful Trading Corporation"
+    year: 2012
+    confidence_class: High
+    confidence: 0.83
+  - author: "Atlas Wave 9"
+    work: "09-atlas-dm-mm-industrial-stubs findings MM-02"
+    year: 2026
+    notes_path: "research/09-atlas/dm-mm-industrial-stubs/findings.md"
+
+confidence: 0.78
+
+# ---- discriminators ----
+is_place: false
+is_path: false
+
+# ---- Bryant primitives ----
+machine_type: corporeal
+substrate:
+  # [STUB-substrate-enum-gap]: Substrate enum lacks `institutional`.
+  # Using [social, semiotic, cognitive] as the nearest approximation:
+  # social = Court of Directors + Presidencies + shareholders + colonial subjects
+  # semiotic = Crown charter + Regulating Acts + Permanent Settlement codes
+  # cognitive = land-revenue bureaucracy + double-entry accounts + ICS examinations
+  - social
+  - semiotic
+  - cognitive
+plasticity: rigid          # charter-locked; restructuring requires Parliamentary Act
+has_interiority: true      # Court of Directors monitors own state via Presidency reports + Parliamentary inquiries
+actant_type: organization
+mode_set:
+  - ORG    # Corporate organizational form; Court of Directors; three-Presidency system
+  - POL    # Sovereign-delegated war-and-treaty powers; de facto Bengal sovereignty 1757–1858
+  - LAW    # Regulating Act 1773; India Act 1784; Permanent Settlement 1793; colonial courts
+gravitational_weight: 0.82
+
+# ---- era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: commerce       # primary pace layer; governance-layer role expressed via description + couplings
+regime: complicated
+machine_lifespan: 149      # 1709–1858 = 149 years (United Company form; predecessor Old EIC from 1600)
+motor: flywheel            # post-Plassey: Bengal land-revenue → sepoy army → more territory → more revenue
+heavy_or_light: heavy      # forts, ships, sepoy armies; substantial corporeal infrastructure
+
+# ---- stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Mughal succession crises eroding Mughal authority and enabling territorial expansion"
+    target_regimes: ["Mughal-sovereignty", "Maratha-power", "Deccan-Sultanates"]
+    intensity: 0.88
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "wave-9-atlas"
+  - name: "Napoleonic Wars disrupting European trade circuits and redirecting British imperial capital toward India"
+    target_regimes: ["European-trade-circuits", "India-trade-revenue"]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "wave-9-atlas"
+  - name: "Indian Rebellion of 1857 shattering the Presidencies' sepoy-army loyalty"
+    target_regimes: ["sepoy-army-loyalty", "colonial-administrative-legitimacy"]
+    intensity: 0.92
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "wave-9-atlas"
+  - name: "Parliamentary monopoly-stripping (Charter Acts 1813, 1833) converting company to administrative agent"
+    target_regimes: ["chartered-monopoly-trade", "opium-revenue-circuit"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave-9-atlas"
+
+pressure_response: reform      # responded via Regulating Act 1773, India Act 1784, Charter Acts; ultimately dissolved
+transition_pathway: de_alignment_re_alignment
+geels_level: regime
+
+# ---- cyclical / structural position ----
+tep_paradigm_primary: pre_tep_atlantic       # 1709–~1770: Atlantic-mercantile commercial paradigm
+tep_paradigm_secondary: tep1_industrial      # ~1770–1858: early industrial paradigm overlap
+tep_paradigm_contested: true                 # EIC spans pre_tep_atlantic / tep1 boundary
+secular_cycle_phase: integrative             # British integrative phase ~1700–1780; disintegrative onset post-Mutiny
+wallerstein_position_geographic: core        # HQ London; English-chartered; metropolitan capital
+wallerstein_position_functional: core        # near-singular OPP on India/China trade 1709–1813
+artifact_type_in_2026: historical            # dissolved 1858; formally wound up 1874
+
+# ---- temporal ----
+t_emerge: 1708             # Indenture of 1708: formal merger agreement signed
+t_active_start: 1709       # United Company formally operative 1709 under Godolphin Award
+t_active_end: 1858         # Government of India Act 1858; Crown Raj begins November 1 1858
+
+# ---- lineage ----
+# Not a successor_of any earlier card (the United Company is an instance, not a lineage fork).
+# The 1709 unification was a merger of two prior EIC corporate forms, but within the same
+# JSC-Mercantile class rather than a typology break.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT set — successor_of is empty (§12.1.11)
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.85   # high post-Plassey: Bengal Permanent Settlement + cadastral surveys
+delanda_coding: 0.80               # rigid: Charter + India Acts + Permanent Settlement prescribe operational grammar
+black_box_depth: 3                 # London shareholders → Court of Directors → Presidencies → local factors/sepoys
+purification_index: 0.52           # moderate: EIC purifies commercial/sovereign boundary but hybrid persists
+opp_strength: 0.87                 # near-singular OPP on India/China trade 1709–1813; declining post-1813
+
+# ---- inputs ----
+inputs:
+  - name: "Crown charter (Godolphin Award 1709) — unified monopoly on East India trade"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Stern, Philip J."
+        work: "The Company-State"
+        year: 2011
+
+  - name: "Shareholder equity capital (£3.2M loan to Crown at merger; subsequent share subscriptions)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 3200000
+    unit: GBP (1709 founding loan to Crown)
+    year: 1709
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Robins, Nick"
+        work: "The Corporation That Changed the World"
+        year: 2006
+
+  - name: "Bengal land-revenue (post-Plassey diwani grant 1765)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Marshall, P.J."
+        work: "East Indian Fortunes"
+        year: 1976
+        notes: "[STUB] Bengal diwani revenue ca. 1765: ~£2-3M/yr order-of-magnitude; Marshall has estimates"
+
+  - name: "Bengal opium (forced cultivation via Opium Agency; commodity: null — no Smil enum)"
+    flow_type: matter
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Bowen, H.V."
+        work: "The Business of Empire"
+        year: 2006
+        notes: "[STUB] commodity: null — opium chests not in Smil enum; schema-extension candidate"
+
+  - name: "Sepoy recruitment (Bengal, Madras, Bombay Presidencies)"
+    flow_type: matter
+    commodity: null
+    quantity: 200000
+    unit: sepoys (peak ca. 1857)
+    year: 1857
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Bayly, C.A."
+        work: "Indian Society and the Making of the British Empire"
+        year: 1988
+        notes: "[STUB] commodity: null — Smil enum has no military-personnel category"
+
+# ---- outputs ----
+outputs:
+  - name: "Opium–tea–silver triangular trade (Bengal opium → China → British silver + tea)"
+    flow_type: capital
+    commodity: capital_florin    # revenue proxy; opium itself not in Smil enum
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Bowen, H.V."
+        work: "The Business of Empire"
+        year: 2006
+        notes: "[STUB] opium chests: ~2000/yr 1773 rising to ~75000/yr 1839; commodity:null for opium"
+      - author: "Marshall, P.J."
+        work: "East Indian Fortunes"
+        year: 1976
+
+  - name: "British India legal-administrative template (Permanent Settlement 1793; civil codes; cadastral survey)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Stern, Philip J."
+        work: "The Company-State"
+        year: 2011
+      - author: "Bayly, C.A."
+        work: "Indian Society and the Making of the British Empire"
+        year: 1988
+
+  - name: "Territorial-administrative apparatus transferred to Crown (1858 Government of India Act)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Roy, Tirthankar"
+        work: "The East India Company"
+        year: 2012
+
+  - name: "Dividends to shareholders (monopoly trade-rent revenue)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Robins, Nick"
+        work: "The Corporation That Changed the World"
+        year: 2006
+
+target: "Monopoly trade profit + Bengal territorial control; opium–tea–silver triangular revenue; British India administrative template transferred to Crown at dissolution"
+
+# ---- state variables (instance-distinctive; ca. 1780–1810 mid-period values) ----
+# Instance-card discipline (C9): only state-variables distinctive to the 1709 United Company.
+# Class-level variables (legibility_coverage, narrative_coherence, etc.) are on the parent class card.
+state_variables:
+  - name: mm_byproduct_load
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Bowen, H.V."
+        work: "The Business of Empire"
+        year: 2006
+        notes: "Bengal famine 1770 (~10M deaths); deindustrialization of Indian textiles; opium coercion; Mutiny"
+    wave_source: "wave-9-atlas"
+
+  - name: opp_strength
+    value: 0.87
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Stern, Philip J."
+        work: "The Company-State"
+        year: 2011
+    wave_source: "wave-1-latour"
+
+  - name: delanda_territorialization
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Bayly, C.A."
+        work: "Indian Society and the Making of the British Empire"
+        year: 1988
+    wave_source: "wave-1-delanda"
+
+  - name: delanda_coding
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Stern, Philip J."
+        work: "The Company-State"
+        year: 2011
+    wave_source: "wave-1-delanda"
+
+  - name: gravitational_weight
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Robins, Nick"
+        work: "The Corporation That Changed the World"
+        year: 2006
+    wave_source: "wave-9-atlas"
+
+  - name: excess_complexity_index
+    value: 65
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Roy, Tirthankar"
+        work: "The East India Company"
+        year: 2012
+        notes: "Administrative complexity overload by 1850s; governance strain → dissolution 1858"
+    wave_source: "wave-9-atlas"
+
+  - name: fiat_progress_credibility
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Robins, Nick"
+        work: "The Corporation That Changed the World"
+        year: 2006
+        notes: "Mid-period value: HIGH post-Plassey (~0.85 ca. 1780); LOW post-Mutiny (~0.30 ca. 1857)"
+    wave_source: "wave-0"
+
+# ---- phase snapshots (2 per instance-card norm) ----
+phase_snapshots:
+  - id: snapshot:eic-united-1709-1757-mm-dawn
+    era: MM
+    phase: dawn
+    year_range: [1709, 1757]
+    year_uncertainty: 15
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.88
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Stern, Philip J."
+            work: "The Company-State"
+            year: 2011
+        wave_source: "wave-1-latour"
+      - name: mm_byproduct_load
+        value: 0.40
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Bowen, H.V."
+            work: "The Business of Empire"
+            year: 2006
+        wave_source: "wave-9-atlas"
+      - name: fiat_progress_credibility
+        value: 0.45
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Robins, Nick"
+            work: "The Corporation That Changed the World"
+            year: 2006
+        wave_source: "wave-0"
+      - name: gravitational_weight
+        value: 0.62
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Atlas Wave 9"
+            work: "09-atlas-dm-mm-industrial-stubs findings MM-02"
+            year: 2026
+        wave_source: "wave-9-atlas"
+    coupling_strengths:
+      coupling:eic-1709-instance-of-jsc-mercantile: 0.95
+      coupling:eic-1709-instrument-of-mercantilist-policy: 0.82
+    class_agency_delta:
+      Merchant-Oligarchy-Crown: 0.12
+      Colonial-subjects-EIC-shareholders: -0.60
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Stern, Philip J."
+        work: "The Company-State"
+        year: 2011
+      - author: "Robins, Nick"
+        work: "The Corporation That Changed the World"
+        year: 2006
+    wave_source: "wave-9-atlas"
+
+  - id: snapshot:eic-united-1757-1858-mm-day
+    era: MM
+    phase: day
+    year_range: [1757, 1858]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Stern, Philip J."
+            work: "The Company-State"
+            year: 2011
+        wave_source: "wave-1-latour"
+      - name: mm_byproduct_load
+        value: 0.88
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Bowen, H.V."
+            work: "The Business of Empire"
+            year: 2006
+            notes: "Plassey-era extraction peak: Bengal famine 1770; opium wars precursors; Mutiny 1857"
+        wave_source: "wave-9-atlas"
+      - name: fiat_progress_credibility
+        value: 0.42
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Robins, Nick"
+            work: "The Corporation That Changed the World"
+            year: 2006
+            notes: "Average across arc: HIGH ~0.85 post-Plassey → LOW ~0.30 post-Mutiny"
+        wave_source: "wave-0"
+      - name: excess_complexity_index
+        value: 65
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Roy, Tirthankar"
+            work: "The East India Company"
+            year: 2012
+        wave_source: "wave-9-atlas"
+      - name: gravitational_weight
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Atlas Wave 9"
+            work: "09-atlas-dm-mm-industrial-stubs findings MM-02"
+            year: 2026
+        wave_source: "wave-9-atlas"
+    throughputs:
+      - name: "Bengal opium to China (peak triangular trade)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 30000
+        unit: chests/yr
+        year: 1835
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Bowen, H.V."
+            work: "The Business of Empire"
+            year: 2006
+            notes: "[STUB] ~30000 chests/yr ca. 1835; commodity:null for opium itself; capital_florin as revenue proxy"
+    coupling_strengths:
+      coupling:eic-1709-owned-by-british-empire: 0.90
+      coupling:eic-1709-depends-on-royal-navy: 0.88
+    class_agency_delta:
+      Merchant-Oligarchy-Crown: 0.28
+      Colonial-subjects-EIC-shareholders: -0.82
+      Parliament-EIC: 0.45
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Bowen, H.V."
+        work: "The Business of Empire"
+        year: 2006
+      - author: "Marshall, P.J."
+        work: "East Indian Fortunes"
+        year: 1976
+    wave_source: "wave-9-atlas"
+
+# ---- couplings (INTRA-MM only — constraint C1) ----
+# All targets below are MM machines. EIC (MM) ↔ MM machine → Coupling, not CrossEraCoupling.
+couplings:
+  - id: coupling:eic-1709-instance-of-jsc-mercantile
+    target_id: machine:joint-stock-company-mercantile-1602
+    kind: instance_of
+    strength: 0.95
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    causal_kind: structural
+    temporal_window: [1709, 1858]
+    wave_source: "wave-9-atlas"
+
+  - id: coupling:eic-1709-owned-by-british-empire
+    target_id: machine:british-empire-state-machine-1815
+    kind: owned_by
+    strength: 0.90
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1815, 1858]
+    wave_source: "wave-9-atlas"
+
+  - id: coupling:eic-1709-depends-on-royal-navy
+    target_id: machine:royal-navy-british-1660
+    kind: depends_on
+    strength: 0.88
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1709, 1858]
+    wave_source: "wave-9-atlas"
+
+  - id: coupling:eic-1709-anchored-by-boe-gold
+    target_id: machine:central-bank-boe-gold-1844
+    kind: anchored_by
+    strength: 0.72
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [1844, 1858]
+    wave_source: "wave-9-atlas"
+
+  - id: coupling:eic-1709-instrument-of-mercantilist-policy
+    target_id: machine:mercantilist-trade-policy-1664
+    kind: instrument_of
+    strength: 0.80
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1709, 1813]
+    wave_source: "wave-9-atlas"
+
+# ---- cross-era couplings (MM → DM; C1 compliant) ----
+# Zero MM→MM links here. Only DM-era forward links.
+cross_era_couplings:
+  - id: cross-era:eic-1709-adapted-inheritance-jsc-platform
+    target_id: machine:joint-stock-company-platform-1980
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [1980, null]
+    strength: 0.65
+    confidence: 0.65
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    observable_signal: >-
+      The United Company's permanent-capital + transferable-share legal-form, separation of
+      ownership from operation, and sovereign-authorized gatekeeper monopoly grammar are the
+      operational template inherited by DM Platform JSCs. The EIC's post-Plassey territorial
+      extraction model (data sovereignty analogized to geographic monopoly) is reterritorialized
+      in platform terms-of-service gatekeeper logic. Asymmetric: older EIC grammar serves newer
+      Platform logic; no required backflow.
+    causal_kind: structural
+    wave_source: "wave-1-cross-era-coupling-typology"
+
+  - id: cross-era:eic-1709-substrate-foxconn-cheap-labor
+    target_id: machine:foxconn-global-assembly-platform-1988
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [1988, null]
+    strength: 0.42
+    confidence: 0.42
+    canon_flag: "[EXTRAP]"
+    observable_signal: >-
+      EIC's mercantile-extraction grammar — cheap Asian labor + Western-capital orchestration +
+      state-mediated access — is the semiotic substrate template re-instantiated by Foxconn's
+      global-assembly platform. The institutional grammar (peripheral labor + metropolitan capital
+      + state-chartered access) persists as substrate provision; confidence low given indirect
+      structural analogy. [EXTRAP]: structural-template argument.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: "wave-1-cross-era-coupling-typology"
+
+# ---- notable instances ----
+# Three Presidencies as sub-instances of the United Company
+notable_instances:
+  - instance_id: null
+    name: "Bengal Presidency — post-Plassey (1757–1858)"
+    t_active_start: 1757
+    t_active_end: 1858
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    promotion_candidate: true
+    notes: >-
+      De facto Bengal sovereignty post-Battle of Plassey (June 23 1757); Robert Clive era.
+      Permanent Settlement 1793; Bengal famine 1770 (~10M deaths); opium Opium Agency;
+      key institutional DNA for British India. Highest promotion candidate in the instance set.
+
+  - instance_id: null
+    name: "Bombay Presidency (United Company form, 1709–1858)"
+    t_active_start: 1709
+    t_active_end: 1858
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Western-coast Presidency; Bombay acquired via Catherine of Braganza dowry 1668; leased
+      to EIC; became western commercial hub. Main node in Arabian Sea trade circuits.
+
+  - instance_id: null
+    name: "Madras Presidency — Fort St George (1709–1858)"
+    t_active_start: 1709
+    t_active_end: 1858
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Coromandel Coast Presidency; Fort St George 1640 (pre-United Company); key node in
+      southeastern India textile trade. Sepoy army base for Carnatic campaigns.
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-united-company-1709
+    legal_form: "United Company of Merchants (Godolphin Award 1709 — merger of Old and English EIC)"
+    year_start: 1709
+    year_end: 1773
+    notes: >-
+      Original United Company form: £3.2M loan to Crown for unified monopoly grant;
+      Court of Directors governs three Presidencies; mercantile-trade extraction phase
+      with early territorial encroachment.
+
+  - form_id: org-form-regulated-1773
+    legal_form: "Regulated United Company under Parliamentary supervision (Regulating Act 1773; India Act 1784)"
+    year_start: 1773
+    year_end: 1813
+    notes: >-
+      Post-Plassey crisis triggers oversight: Crown-appointed Governor-General (Regulating Act);
+      Board of Control (India Act 1784); Permanent Settlement 1793. Company retains corporate
+      form but gains Parliamentary oversight layer.
+
+  - form_id: org-form-administrative-agent-1813
+    legal_form: "Administrative agent only — monopolies stripped (Charter Acts 1813, 1833)"
+    year_start: 1813
+    year_end: 1858
+    notes: >-
+      Charter Act 1813 strips Indian-trade monopoly; 1833 strips China-trade monopoly; EIC
+      becomes purely administrative agent. Government of India Act 1858 dissolves company;
+      Crown Raj begins November 1 1858; formally wound up 1874.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-united-company-1709-1757
+    year_range: [1709, 1757]
+    era: MM
+    tools:
+      - "Godolphin Award monopoly charter (1709)"
+      - "Three-Presidency system (Bengal, Madras, Bombay)"
+      - "Court of Directors governance (24 directors)"
+      - "factor-and-supercargo trading networks"
+      - "armed Indiaman merchantmen"
+      - "fortified factory system"
+    notes: >-
+      Pre-Plassey phase; trade extraction via armed maritime commerce; factory system as
+      proto-colonial enclaves; unified monopoly under single Court of Directors.
+
+  - generation_id: tools-united-company-1757-1813
+    year_range: [1757, 1813]
+    era: MM
+    tools:
+      - "Bengal Presidency (quasi-sovereign territorial administration post-Plassey)"
+      - "Sepoy standing army (Plassey model; ~150,000 by 1800)"
+      - "Permanent Settlement cadastral system (1793)"
+      - "Bengal Opium Agency (forced cultivation + export monopoly)"
+      - "Parliamentary-oversight Board of Control (India Act 1784)"
+      - "diwani revenue collection (Bengal land-tax)"
+    notes: >-
+      Territorial-administrative phase; post-Plassey flywheel: land-revenue → sepoy army →
+      more territory → more revenue → opium monopoly → China silver circuit.
+
+  - generation_id: tools-united-company-1813-1858
+    year_range: [1813, 1858]
+    era: MM
+    tools:
+      - "Indian Civil Service (competitive examinations introduced 1853)"
+      - "Opium export-to-China trade circuit (peak ~75,000 chests/yr by 1839)"
+      - "Colonial railway concession infrastructure (Indian Railway Act 1853)"
+      - "Governor-General system (Dalhousie 1848–1856)"
+      - "Doctrine of Lapse (annexation policy)"
+    notes: >-
+      Post-monopoly-strip administrative agent phase; opium trade as revenue anchor; ICS
+      meritocracy introduces `cognitive` substrate; dissolution 1858 via Government of India Act.

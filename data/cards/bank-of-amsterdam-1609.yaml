@@ -1,0 +1,777 @@
+# Machine Card — Bank of Amsterdam (Wisselbank van Amsterdam), 1609
+# Instance-as-own-card: §1.3 MM-instance, INSTANCE of class machine:central-bank-wisselbank-merchant-1609
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §B, §C.1
+#
+# C1 NOTE: All couplings to BoE-Gold-1844, Dutch Republic, Amsterdam Bourse, VOC, bills-of-exchange
+# are intra-era (both cards parent_machine=MM). No cross_era_couplings required for MM instance.
+# C2 NOTE: class_card=false, class_parent_id=machine:central-bank-wisselbank-merchant-1609.
+#          The class card describes the merchant-deposit-bank phenotype; this card covers the
+#          Amsterdam-specific operational history (City of Amsterdam guarantee 1683, Stadhuis
+#          vault, Riley/Quinn/Roberds agio trajectory, 1672 panic, Adam Smith praise, 1795
+#          French invasion + revealed undercapitalization, 1819 liquidation).
+# C7 NOTE: bank-guilders / agio-bank-money / deposit-balances NOT in Commodity enum; commodity=null
+#          + [STUB] on relevant throughputs.
+
+id: machine:bank-of-amsterdam-1609
+name: "Bank of Amsterdam (Amsterdamsche Wisselbank, 1609–1819)"
+
+description: >-
+  The Amsterdamsche Wisselbank (Bank of Amsterdam) was founded 9 January 1609 by the
+  City of Amsterdam government to solve the coin-quality chaos of the Dutch Republic's
+  commercial economy, where approximately 1,000 different coin types circulated with
+  wildly varying silver content. The Bank accepted foreign coin at standardized assay
+  rates and credited depositors with "bank guilder" (bankgeld or banco money) — a stable
+  book-money unit of account that carried a premium (agio) over current coin. Merchants
+  with deposits at the Bank settled intermerchant payments by ledger transfer alone,
+  eliminating physical coin transport.
+
+  The Amsterdam instance is the canonical exemplar of the wisselbank-class. Its
+  operational specifics: (a) City of Amsterdam guarantee — city commissioners governed
+  the Bank annually; after the 1683 reform the city made explicit its backing of deposit
+  integrity. (b) Stadhuis vault — the Bank's reserves were held in the cellar of the
+  Amsterdam Town Hall (Stadhuis op de Dam), giving depositors a tangible municipal
+  security guarantee. (c) Agio premium — Quinn and Roberds (2007, 2014) reconstruct the
+  bank-money agio series showing the bankgeld commanded a 3–5% premium over current coin
+  through the 17th-century peak; the agio functioned as a market signal of institutional
+  credibility. (d) 1672 panic and recovery — the Rampjaar (Year of Disaster, French
+  invasion of the Republic) triggered a bank run; the Bank survived by opening its vaults
+  for full inspection, demonstrating full reserve backing. The agio recovered quickly.
+  (e) Adam Smith's praise — Book IV Chapter 3 of The Wealth of Nations (1776) describes
+  the Bank as the finest example of stable deposit banking in Europe, and attributes
+  Amsterdam's commercial supremacy partly to its existence.
+
+  Late-period deterioration: from the 1780s the Bank secretly extended substantial credit
+  to the financially distressed VOC (United East India Company) and the Dutch East Indies
+  trade system, violating its 100% reserve principle. The 4th Anglo-Dutch War (1780–1784)
+  disrupted trade flows. The 1795 French invasion of the Dutch Republic led to the
+  installation of the Batavian Republic, which commissioned a full audit revealing that
+  the Bank's reserves had fallen well below its outstanding bankgeld liabilities —
+  undercapitalization that had been concealed for years. The Bank limped on under French
+  and then Dutch royal administration but lost credibility. It was formally wound up and
+  liquidated in 1819.
+
+  Historical significance: The Bank of Amsterdam is the proximate institutional ancestor
+  of the Bank of England (founded 1694 on the Wisselbank deposit-clearing model),
+  which in turn is the ancestor of modern central banks. Riley (1984) documents its role
+  in Amsterdam's 18th-century capital-market dominance. Dehing & 't Hart (1997) trace its
+  linkages to Dutch Republic fiscal-military capacity. The bank-guilder was de facto
+  Europe's reserve currency through the 17th century and into the early 18th.
+
+  C7: bank-guilder / agio / deposit-balance throughputs use commodity=null + [STUB] because
+  "bank money" is a unit of account, not a physical commodity; the Commodity enum lacks an
+  institutional-money entry. C3: substrate is [social, semiotic, organizational-sense]; schema
+  SubstrateType lacks `institutional`; using [social, semiotic] + [STUB-substrate-enum-gap] in
+  description. C8: EmergenceSubtype narrow; municipal-chartered instance — not applicable here.
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:central-bank-wisselbank-merchant-1609
+wave_source: "wave6-substitution-lineage"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Quinn, Stephen F. & Roberds, William"
+    work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+    year: 2014
+    confidence_class: High
+    confidence: 0.88
+  - author: "Quinn, Stephen F. & Roberds, William"
+    work: "An Economic Explanation of the Early Bank of Amsterdam"
+    year: 2007
+    confidence_class: High
+    confidence: 0.85
+  - author: "Riley, James C."
+    work: "International Government Finance and the Amsterdam Capital Market 1740-1815"
+    year: 1980
+    confidence_class: High
+    confidence: 0.82
+  - author: "Smith, Adam"
+    work: "An Inquiry into the Nature and Causes of the Wealth of Nations, Book IV Ch. 3"
+    year: 1776
+    confidence_class: High
+    confidence: 0.90
+  - author: "Dehing, Pit & 't Hart, Marjolein"
+    work: "Linking the Fortunes: Currency and Banking, 1550-1800 (in A Financial History of the Netherlands)"
+    year: 1997
+    confidence_class: High
+    confidence: 0.82
+  - author: "van Dillen, J.G."
+    work: "History of the Principal Public Banks"
+    year: 1934
+    confidence_class: Medium-High
+    confidence: 0.75
+confidence: 0.82
+
+# ---- discriminators ----
+is_place: false
+is_path: false
+
+# ---- Bryant primitives ----
+machine_type: corporeal
+# C3: SubstrateType lacks `institutional`; closest valid values below.
+# [STUB-substrate-enum-gap]: `institutional` substrate not in enum; represented via [social, semiotic].
+substrate:
+  - corporeal       # Stadhuis vault, bullion reserves, coin deposits
+  - social          # City of Amsterdam governance structure, depositor network
+  - semiotic        # bank-guilder as unit of account, ledger entries, agio premium
+plasticity: rigid
+has_interiority: true
+actant_type: organization
+mode_set:
+  - ORG    # chartered monetary-clearing organization
+  - POL    # city-sovereign political charter; city commissioners govern
+  - LAW    # legal-personhood, municipal monopoly charter
+gravitational_weight: 0.75
+
+# ---- era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn          # MM-Dawn for 1609 founding; dominant phase spans dawn→day until 1780s collapse
+world_machine_phase: dawn
+pace_layer: commerce
+regime: complicated
+machine_lifespan: 210          # 1609–1819 = 210 years
+# motor: flywheel is tempting (deposit-network effects: agio stability → more depositors → agio stability)
+# but per B.9, MM machines use motor=pull. The deposit-network flywheel is the MECHANISM, not the motor.
+motor: pull
+heavy_or_light: heavy          # vault capital, bullion reserves; not platform-asymmetric
+
+# ---- stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Coin-quality chaos (~1000 coin types circulating in Dutch Republic, ca. 1609)"
+    target_regimes: ["bimetallic-coin-circulation", "merchant-trade-clearing"]
+    intensity: 0.88
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: "wave6-substitution-lineage"
+  - name: "4th Anglo-Dutch War 1780-1784: trade disruption and VOC financial distress"
+    target_regimes: ["deposit-banking", "merchant-trade-clearing"]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave6-substitution-lineage"
+  - name: "French invasion 1795 (Batavian Republic): revealed undercapitalization audit"
+    target_regimes: ["deposit-banking", "reserve-integrity"]
+    intensity: 0.90
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave6-substitution-lineage"
+  - name: "Napoleonic continental blockade 1806-1813: collapse of Amsterdam trade entrepot"
+    target_regimes: ["merchant-trade-clearing", "capital-market-intermediation"]
+    intensity: 0.80
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: "wave6-substitution-lineage"
+
+pressure_response: collapse
+transition_pathway: de_alignment_re_alignment   # Geels: the institution's legitimacy delocalizes from Amsterdam trade; French reconfig fires the collapse
+geels_level: regime
+
+# ---- cyclical / structural position ----
+tep_paradigm_primary: pre_tep_commercial
+tep_paradigm_contested: false
+secular_cycle_phase: integrative    # Dutch Golden Age integrative phase 1609–1700 peak; disintegrative by 1780s
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+artifact_type_in_2026: historical
+
+# ---- temporal ----
+t_emerge: 1609          # no true proto-period distinct from founding date for this specific instance
+t_active_start: 1609
+t_active_end: 1819
+
+# ---- per-machine DeLanda / Latour indices ----
+delanda_territorialization: 0.82    # strongly territorialized to Amsterdam city; Stadhuis vault is literal anchor
+delanda_coding: 0.88               # charter prescribes exact agio rates, deposit rules, withdrawal fees
+black_box_depth: 2                 # merchants see ledger balance; vault reserves opaque until 1795 audit
+purification_index: 0.55           # commercial/sovereign boundary partially maintained; breached by VOC loans
+opp_strength: 0.85                 # near-singular OPP: Amsterdam merchants must settle via bankgeld; confirmed by Smith
+
+# ---- inputs ----
+inputs:
+  - name: "Merchant foreign-coin deposits (silver and gold specie; ~1000 coin types accepted)"
+    flow_type: capital
+    delanda_flow: material
+    # C7: bank-guilder deposit credit is a unit of account, not a Commodity enum entry.
+    # commodity: null + [STUB] — no Smil enum value for institutional book-money.
+    commodity: silver    # best available Smil approximation for the physical specie deposited
+    quantity: null       # [STUB] Quinn & Roberds estimate ~10-16M guilders deposit stock by 1650; annual inflow not reconstructed
+    unit: null
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "An Economic Explanation of the Early Bank of Amsterdam"
+        year: 2007
+        confidence: 0.85
+      - author: "van Dillen, J.G."
+        work: "History of the Principal Public Banks"
+        year: 1934
+        confidence: 0.75
+
+  - name: "City of Amsterdam municipal charter monopoly (annual commissioner governance)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.92
+
+  - name: "Bill-of-exchange and merchant trade-paper (Amsterdam entrepot commercial expertise)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Dehing, Pit & 't Hart, Marjolein"
+        work: "Linking the Fortunes: Currency and Banking, 1550-1800"
+        year: 1997
+        confidence: 0.80
+
+  - name: "Exchange commission revenue (agio premium on bankgeld over coin; 3-5% peak)"
+    flow_type: capital
+    delanda_flow: material
+    # C7: agio is an institutional premium, not a Smil commodity.
+    commodity: null    # [STUB] agio is a rate differential, not a physical commodity
+    quantity: null     # [STUB] Quinn & Roberds document agio series but total commission revenue as flow not reconstructed
+    unit: null
+    year: 1670
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.82
+
+# ---- outputs ----
+outputs:
+  - name: "Payment clearing via ledger transfer (intermerchant bank-guilder settlement)"
+    flow_type: capital
+    delanda_flow: material
+    # C7: bank-guilder is a unit of account; commodity=null + [STUB].
+    commodity: null    # [STUB] bank-guilder is a unit of account, not a Smil-enum commodity
+    quantity: null     # [STUB] clearing volume not reconstructed as annual flow
+    unit: null
+    year: 1650
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.90
+
+  - name: "Bank-guilder (bankgeld): stable unit of account and Europe's de facto reserve currency"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null    # [STUB] C7: bank money is a unit of account, not in Commodity enum
+    is_flow: true
+    programmer_machine_id: machine:bank-of-amsterdam-1609    # Bank itself programs the unit of account
+    directionality: unidirectional
+    materiality: corporeal    # ledger entries, physical vault backing
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Smith, Adam"
+        work: "Wealth of Nations Book IV Ch. 3"
+        year: 1776
+        confidence: 0.90
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.88
+
+  - name: "Deposit safety (secure custody of merchant specie via Stadhuis vault)"
+    flow_type: information
+    delanda_flow: material
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "van Dillen, J.G."
+        work: "History of the Principal Public Banks"
+        year: 1934
+        confidence: 0.80
+
+  - name: "Clearing-bank institutional template (deposit-clearing model exported to BoE 1694, Bank of Hamburg 1619)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Riley, James C."
+        work: "International Government Finance and the Amsterdam Capital Market 1740-1815"
+        year: 1980
+        confidence: 0.82
+
+target: "Merchant-class exchange-rate stability + payment clearing via chartered deposit-clearing monopoly; bank-guilder as Europe's reserve unit of account"
+
+# ---- couplings (intra-MM; C1: all MM × MM) ----
+# C10: using canonical IDs on disk.
+couplings:
+  - id: coupling:boa-instrumented-by-dutch-republic
+    target_id: machine:dutch-republic-confederate-republic-1581
+    kind: instrumented_by
+    strength: 0.88
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1609, 1795]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:boa-clears-for-amsterdam-bourse
+    target_id: machine:amsterdam-bourse-1602
+    kind: clears_for
+    strength: 0.90
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1609, 1795]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:boa-depends-on-bills-of-exchange
+    target_id: machine:bills-of-exchange-1300s
+    kind: depends_on
+    strength: 0.80
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [1609, 1819]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:boa-clears-for-voc-jsc
+    target_id: machine:joint-stock-company-mercantile-1602
+    kind: clears_for
+    strength: 0.82
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1609, 1799]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:boa-template-for-boe-gold
+    target_id: machine:central-bank-boe-gold-1844
+    kind: precedes
+    strength: 0.88
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1694, 1844]
+    wave_source: "wave6-substitution-lineage"
+
+  - id: coupling:boa-depends-on-double-entry-bookkeeping
+    target_id: machine:double-entry-bookkeeping-1494
+    kind: depends_on
+    strength: 0.78
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [1609, 1819]
+    wave_source: "wave6-substitution-lineage"
+
+# ---- cross-era couplings ----
+# C1: instance card, parent_machine=MM. No cross-era couplings required.
+# BoE-Gold-1844 is also MM → that is intra-era (in couplings above).
+# No DM or LM targets needed for this instance card.
+cross_era_couplings: []
+
+# ---- lineage ----
+# This card is a named INSTANCE card; not in the lineage chain itself.
+# The class card (central-bank-wisselbank-merchant-1609) is the chain anchor.
+successor_of: []
+preceded_by: []
+# identity_lineage_id not required (successor_of is empty, §12.1.11)
+
+# ---- state variables ----
+# Card-level dominant-phase values ca. 1650–1700 (peak Wisselbank credibility).
+state_variables:
+  - name: opp_strength
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.88
+      - author: "Smith, Adam"
+        work: "Wealth of Nations Book IV Ch. 3"
+        year: 1776
+        confidence: 0.90
+    wave_source: "wave1-latour"
+
+  - name: coordination_yield_index
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.85
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.72    # bankgeld premium = high credibility for MM monetary machine; peak ~1650-1700
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "An Economic Explanation of the Early Bank of Amsterdam"
+        year: 2007
+        confidence: 0.82
+    wave_source: "wave0-mm"
+
+  - name: narrative_coherence
+    value: 0.78    # Dutch Republic's commercial narrative cohered around Wisselbank banking stability
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Dehing, Pit & 't Hart, Marjolein"
+        work: "Linking the Fortunes: Currency and Banking, 1550-1800"
+        year: 1997
+        confidence: 0.75
+    wave_source: "wave0-mm"
+
+  - name: legibility_coverage
+    value: 0.45    # ledger system made Amsterdam merchant commerce legible; partial (merchants only, not general public)
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.75
+    wave_source: "wave0-mm"
+
+  - name: delanda_territorialization
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.80
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.82
+    wave_source: "wave1-delanda"
+
+  - name: gravitational_weight
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Smith, Adam"
+        work: "Wealth of Nations Book IV Ch. 3"
+        year: 1776
+        confidence: 0.88
+    wave_source: "wave9-atlas"
+
+# ---- phase snapshots (3 snapshots) ----
+phase_snapshots:
+  - id: snapshot:boa-1609-1683-mm-dawn-founding
+    era: MM
+    phase: dawn
+    year_range: [1609, 1683]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.78    # growing but not yet at peak; agio premium establishing itself
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Quinn, Stephen F. & Roberds, William"
+            work: "An Economic Explanation of the Early Bank of Amsterdam"
+            year: 2007
+            confidence: 0.80
+        wave_source: "wave1-latour"
+      - name: fiat_progress_credibility
+        value: 0.60    # lower pre-1683 reform; city guarantee not yet explicit
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Quinn, Stephen F. & Roberds, William"
+            work: "An Economic Explanation of the Early Bank of Amsterdam"
+            year: 2007
+            confidence: 0.75
+        wave_source: "wave0-mm"
+      - name: coordination_yield_index
+        value: 0.78
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Quinn, Stephen F. & Roberds, William"
+            work: "An Economic Explanation of the Early Bank of Amsterdam"
+            year: 2007
+            confidence: 0.75
+        wave_source: "wave0-mm"
+      - name: gravitational_weight
+        value: 0.55    # Amsterdam not yet dominant entrepot; growing
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Dehing, Pit & 't Hart, Marjolein"
+            work: "Linking the Fortunes: Currency and Banking, 1550-1800"
+            year: 1997
+            confidence: 0.72
+        wave_source: "wave9-atlas"
+    class_agency_delta:
+      Oligarchy-Workers: -0.45    # merchant depositors vs. artisan/laborer class (no access to bankgeld)
+      Monarch-Oligarchy: 0.10     # Amsterdam merchant oligarchy empowered vs. Spanish/Stadtholders via banking control
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "An Economic Explanation of the Early Bank of Amsterdam"
+        year: 2007
+        confidence: 0.82
+    wave_source: "wave6-substitution-lineage"
+
+  - id: snapshot:boa-1683-1780-mm-day-peak
+    era: MM
+    phase: day
+    year_range: [1683, 1780]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.88    # post-1683 city guarantee reform: peak Wisselbank credibility; Smith's praise era
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Quinn, Stephen F. & Roberds, William"
+            work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+            year: 2014
+            confidence: 0.88
+          - author: "Smith, Adam"
+            work: "Wealth of Nations Book IV Ch. 3"
+            year: 1776
+            confidence: 0.90
+        wave_source: "wave1-latour"
+      - name: fiat_progress_credibility
+        value: 0.80    # post-1683 reform: explicit city backing; bankgeld agio 3-5% stable
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Quinn, Stephen F. & Roberds, William"
+            work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+            year: 2014
+            confidence: 0.85
+        wave_source: "wave0-mm"
+      - name: coordination_yield_index
+        value: 0.85    # peak coordination: Amsterdam entrepot clears European trade via bankgeld
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Riley, James C."
+            work: "International Government Finance and the Amsterdam Capital Market 1740-1815"
+            year: 1980
+            confidence: 0.80
+        wave_source: "wave0-mm"
+      - name: gravitational_weight
+        value: 0.82    # Amsterdam peak commercial gravity; de facto European monetary center
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Smith, Adam"
+            work: "Wealth of Nations Book IV Ch. 3"
+            year: 1776
+            confidence: 0.88
+        wave_source: "wave9-atlas"
+      - name: narrative_coherence
+        value: 0.82    # Dutch commercial narrative coherence at peak; BoE imitates model
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Dehing, Pit & 't Hart, Marjolein"
+            work: "Linking the Fortunes: Currency and Banking, 1550-1800"
+            year: 1997
+            confidence: 0.78
+        wave_source: "wave0-mm"
+    class_agency_delta:
+      Oligarchy-Workers: -0.48    # merchant class fully dominant; city artisans excluded from bankgeld
+      Monarch-Oligarchy: 0.15     # Amsterdam regent oligarchy at apex vs. Stadtholders after 1672 crisis
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.88
+      - author: "Smith, Adam"
+        work: "Wealth of Nations Book IV Ch. 3"
+        year: 1776
+        confidence: 0.90
+    wave_source: "wave6-substitution-lineage"
+
+  - id: snapshot:boa-1780-1819-mm-dusk-collapse
+    era: MM
+    phase: dusk
+    year_range: [1780, 1819]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.40    # post-4th Anglo-Dutch War: credibility collapsing; rivals (BoE) ascendant
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Quinn, Stephen F. & Roberds, William"
+            work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+            year: 2014
+            confidence: 0.80
+        wave_source: "wave1-latour"
+      - name: fiat_progress_credibility
+        value: 0.25    # VOC credit concealment + 1795 audit reveal: credibility destroyed
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Quinn, Stephen F. & Roberds, William"
+            work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+            year: 2014
+            confidence: 0.82
+        wave_source: "wave0-mm"
+      - name: coordination_yield_index
+        value: 0.30    # Napoleonic blockade + French occupation: Amsterdam trade entrepot function decimated
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Riley, James C."
+            work: "International Government Finance and the Amsterdam Capital Market 1740-1815"
+            year: 1980
+            confidence: 0.78
+        wave_source: "wave0-mm"
+      - name: excess_complexity_index
+        value: 55    # VOC credit expansion + war + French occupation: systemic overload
+        canon_flag: "[CANON]"
+        confidence: 0.62
+        sources:
+          - author: "Quinn, Stephen F. & Roberds, William"
+            work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+            year: 2014
+            confidence: 0.65
+        wave_source: "wave0-mm"
+      - name: gravitational_weight
+        value: 0.25    # Amsterdam gravity collapsed; London (BoE) now dominant
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Riley, James C."
+            work: "International Government Finance and the Amsterdam Capital Market 1740-1815"
+            year: 1980
+            confidence: 0.78
+        wave_source: "wave9-atlas"
+    class_agency_delta:
+      Oligarchy-Workers: -0.30    # merchant class power eroded with trade collapse
+      Monarch-Oligarchy: -0.20    # French administration displaces Dutch regent class entirely
+    pace_layer_mismatch_stress: true    # governance-layer French occupation stresses commerce-layer bank
+    regime_fragility_counter: 3
+    archetype_distribution:
+      continuation: 0.05
+      collapse: 0.65
+      disciplined: 0.10
+      transformation: 0.20
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Quinn, Stephen F. & Roberds, William"
+        work: "The Bank of Amsterdam through the Lens of Monetary Competition"
+        year: 2014
+        confidence: 0.80
+      - author: "Riley, James C."
+        work: "International Government Finance and the Amsterdam Capital Market 1740-1815"
+        year: 1980
+        confidence: 0.78
+    wave_source: "wave6-substitution-lineage"
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: form-1609-boa-original-charter
+    legal_form: "Municipal-chartered exchange bank (City of Amsterdam ordinance, 1609)"
+    year_start: 1609
+    year_end: 1683
+    notes: >-
+      Deposits accepted in foreign coin at fixed bankgeld rate; intermerchant ledger
+      transfer only; no note issuance. City commissioners governed (annual rotation).
+      Reserve nominally backed by deposited coin. City guarantee implicit but not codified.
+  - form_id: form-1683-boa-reformed-charter
+    legal_form: "Reformed City-guaranteed deposit bank (1683 reform; explicit city backing)"
+    year_start: 1683
+    year_end: 1795
+    notes: >-
+      1683 reform makes City of Amsterdam guarantee explicit. Agio system stabilizes.
+      Bank-guilder peak credibility phase: Smith praises in 1776 Wealth of Nations.
+      Reserve integrity maintained except for covert VOC loans from ~1780s.
+  - form_id: form-1795-boa-batavian-french
+    legal_form: "Bank under Batavian Republic and French administration"
+    year_start: 1795
+    year_end: 1819
+    notes: >-
+      1795 French invasion triggers audit revealing undercapitalization. Bank operates
+      under Batavian Republic, then Kingdom of Holland, then French Empire, then Kingdom
+      of the Netherlands. Formally wound up and liquidated 1819.
+
+# ---- dynamics ----
+dynamics_model: sd    # system-dynamics: agio feedback loop + reserve-ratio tracking
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-boa-1609-1683-founding
+    year_range: [1609, 1683]
+    era: MM
+    tools:
+      - "Municipal monopoly charter (Amsterdam city ordinance 1609)"
+      - "Commodity-backed bankgeld (bank money credited at fixed assay rate)"
+      - "Ledger-transfer settlement (no physical coin movement for intermerchant)"
+      - "Agio system (premium of bank money over coin; 1-3% range in early period)"
+      - "Double-entry ledger registers (full reserve accounting)"
+      - "Commissioner governance (annual rotation, city-appointed; 3 commissioners)"
+      - "Stadhuis vault (Town Hall cellar as secured specie storage)"
+  - generation_id: tools-boa-1683-1795-peak
+    year_range: [1683, 1795]
+    era: MM
+    tools:
+      - "Explicit City of Amsterdam guarantee (1683 reform codifies city backing)"
+      - "Stabilized agio premium (3-5% bank-money premium over current coin)"
+      - "Extended account network (foreign correspondent banks and traders)"
+      - "Proto-discount-window lending (covert VOC credit from 1780s — rule violation)"
+      - "Portage fee schedule (withdrawal fees that incentivized retaining deposits)"

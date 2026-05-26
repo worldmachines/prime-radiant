@@ -1,0 +1,851 @@
+# Machine Card — The Times of London (1785)
+# Instance card for machine:info-substrate-newspaper-broadcast-1830 (parent class).
+# Temporal paradox: this instance (1785) predates the class anchor (1830). The class
+# card describes the phenotype that crystallised ~1830 with steam-press scaling; The Times
+# is a precocious 1785 progenitor that BECAME the canonical class exemplar by ~1814 (Koenig
+# steam-press adoption). The instance therefore has t_active_start=1785 while the class
+# anchor is 1830. This is by design (C2 constraint).
+#
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authored: Phase 1 Batch 3.h (2026-05-26)
+# C7 note: newspaper-issues / issues-printed / stamps-paid are NOT in the Smil Commodity
+# enum. Throughputs with those commodities carry commodity: null and [STUB] flags.
+
+# ---- 3.1 identity / metadata ----
+id: machine:london-times-1785
+name: "The Times of London (1785)"
+description: >-
+  Founded 1785-01-01 as "The Daily Universal Register" by John Walter I; renamed
+  "The Times" in 1788. The Times is the canonical MM-Day instance of the
+  newspaper-as-fourth-estate machine — the precocious progenitor of the
+  info-substrate-newspaper-broadcast phenotype that crystallised at class level
+  ~1830 with penny-press takeoff and steam-press scaling. The Times itself adopted
+  the Koenig cylindrical steam press in 1814 (Walter II's initiative), making it
+  the first newspaper to use steam power and achieving ~1,100 copies per hour
+  vs. ~250 by hand — a 4x productivity step that became the template for the
+  mass-press era.
+  Motor = flywheel (subscription network: more readers → more advertising/political
+  revenue → more reporting investment → more readers; secondarily pull as MM
+  default toward a Progress-informing public sphere). Dominance of flywheel logic
+  over pure pull is evidenced by the deliberate editorial independence strategy
+  under Thomas Barnes (editor 1817–1841): "The Thunderer" nickname signals a
+  machine that used its readership mass as political leverage. By 1840 The Times
+  had ~40,000 daily circulation and commanded 60% of the total London daily
+  newspaper circulation — an OPP for political elites who could not govern without
+  managing The Times.
+  Key instance-specific milestones NOT in class card:
+  (1) 1814 Koenig steam press — first in journalism; Walter II financing;
+  (2) Thomas Barnes editorship 1817–1841 — newspaper-as-fourth-estate model;
+  (3) William Howard Russell Crimean War dispatches 1854–1856 — invented modern
+      war correspondence; exposed Charge of the Light Brigade; contributed to
+      fall of Aberdeen government; "The Thunderer" at peak power;
+  (4) Repeal of Stamp Duty (1855) after 1853 campaign — The Times supported
+      repeal, which then opened the penny-press market that ultimately eroded
+      its monopoly on elite readership;
+  (5) John Delane editorship 1841–1877 — Victorian apex; Disraeli / Gladstone
+      era political influence;
+  (6) Northcliffe acquisition 1908 — transition from Walter family ownership;
+  (7) Thomson Corporation acquisition 1967 — post-WWII commercial form;
+  (8) News Corporation (Rupert Murdoch) acquisition 1981 — DM-Dusk commercial
+      restructuring; editorial independence under "undertakings";
+  (9) Paywall introduction 2010 — first major UK quality daily to erect paywall;
+      subscription-model return echoes 1785 founding logic.
+  EmergenceSubtype: editorially-independent-press-of-record (not in EmergenceSubtype
+  enum; narrow per C8). The Times's core institutional innovation is the editorial
+  independence model: a newspaper that claims to serve the "public interest" above
+  any proprietorial, party, or government interest — Barnes's "fourth estate"
+  argument (1820s) formalised as institutional self-description. This model
+  propagated to Le Monde, FAZ, NYT, WaPo and became the dominant identity of the
+  "quality broadsheet" subtype worldwide.
+  Substrate: [semiotic, social, cognitive]. The information substrate is print-text
+  (semiotic); the reading public and editorial-profession social assemblage (social);
+  and the shared interpretive frame of the "informed citizen" (cognitive). The
+  corporeal substrate of printing presses is shared with the parent class and is
+  not the distinguishing institutional innovation of The Times as instance.
+  The Times is MM. Cross-era coupling: none required (MM-only instance). A DM
+  successor relation to social-media-platform exists at the class level (already
+  on the parent card). The Times's own 2010 paywall represents an intra-MM
+  restructuring, not a DM typology break.
+  Artifact type in 2026: intelligent_ghost. Capacity intact (award-winning
+  journalism, ~300,000 paying subscribers + 400,000 digital, strong brand);
+  but readership-life and political weight migrating to platform form. No longer
+  the sole OPP for political elites; parliamentary lobbying bypasses press.
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:info-substrate-newspaper-broadcast-1830
+wave_source: "phase1-batch3h"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Morison, Stanley"
+    work: "The History of The Times (4 vols., 1935–1952)"
+    year: 1952
+    confidence_class: High
+    confidence: 0.90
+  - author: "Williams, Kevin"
+    work: "Read All About It! A History of the British Newspaper"
+    year: 2010
+    confidence_class: High
+    confidence: 0.85
+  - author: "Curran, James; Seaton, Jean"
+    work: "Power Without Responsibility: Press, Broadcasting and the Internet in Britain (7th ed.)"
+    year: 2010
+    confidence_class: High
+    confidence: 0.85
+  - author: "Conboy, Martin"
+    work: "Journalism: A Critical History"
+    year: 2004
+    confidence_class: High
+    confidence: 0.82
+  - author: "Habermas, Juergen"
+    work: "The Structural Transformation of the Public Sphere"
+    year: 1962
+    confidence_class: High
+    confidence: 0.80
+confidence: 0.82
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal       # printing presses, foundry, paper supply chains — corporeal dominant
+                               # even though informational payload is semiotic
+substrate:
+  - semiotic                   # C3: print-text as sign-bearing output
+  - social                     # C3: reading public + editorial-profession assemblage
+  - cognitive                  # C3: shared interpretive frame of the "informed citizen"
+plasticity: rigid              # broadsheet format, editorial hierarchy, proprietor-editor chain — rigid
+has_interiority: true          # newsroom monitors own state: circulation figures, advertising rates,
+                               # editorial budget, political influence; Barnes tracked government reactions
+actant_type: organization
+mode_set:
+  - TEC                        # Koenig press as machine-technique (Latour TEC mode)
+  - ATT                        # newspaper as vehicle of shared public attention and political belief-change
+  - POL                        # The Times as fourth-estate political actor; "The Thunderer"; government-influencing
+  - ORG                        # newsroom organizational form as production institution
+gravitational_weight: 0.78     # high within MM-Day British info-substrate; below the class card (0.85) as an instance
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day           # MM-Day from 1785 through ~1981; MM-Dusk from Murdoch acquisition onward
+world_machine_phase: day
+pace_layer: culture            # newspaper-of-record operates at culture pace layer; parliamentary/political
+                               # influence is secondary (governance), but the card's organizing logic is
+                               # culture-layer agenda-setting per Brand
+regime: complicated            # MM default; editorial production, typesetting, distribution are expert-tractable
+machine_lifespan: 300          # 1785–present: 241 years active; likely lifespan ~300 years total [EXTRAP-end]
+motor: flywheel                # subscription-network flywheel: more readers → more political/advertising leverage
+                               # → more reporting investment → more readers. Secondary MM pull (Progress telos)
+                               # is present but flywheel explains The Times's monopoly strategy better.
+motor_secondary: pull
+heavy_or_light: heavy          # printing presses + paper mills + distribution network are heavy capital
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "French Revolution and Napoleonic Wars (1789–1815): demand for political news surges"
+    target_regimes: ["newspaper-press", "political-press"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "phase1-batch3h"
+  - name: "Stamp Duty regime (1712–1855): per-copy government tax raises cover price"
+    target_regimes: ["commercial-press", "penny-press"]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "phase1-batch3h"
+  - name: "Reform Act 1832: parliamentary expansion stresses existing press-political arrangements"
+    target_regimes: ["political-press", "elite-readership"]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "phase1-batch3h"
+  - name: "Repeal of Corn Laws 1846: free-trade coalition realigns press political alignments"
+    target_regimes: ["political-press", "elite-readership"]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "phase1-batch3h"
+  - name: "Crimean War 1853–1856: Russell dispatches expose military incompetence; demand for war reporting"
+    target_regimes: ["newspaper-press", "war-correspondence"]
+    intensity: 0.72
+    pace_layer: culture
+    polity_scope: national
+    wave_source: "phase1-batch3h"
+  - name: "Education Act 1870 (mass literacy): enlarged readership but drives penny-press mass-market competition"
+    target_regimes: ["elite-newspaper", "penny-press"]
+    intensity: 0.75
+    pace_layer: culture
+    polity_scope: national
+    wave_source: "phase1-batch3h"
+
+pressure_response: reform      # The Times reformed (steam press 1814, price adjustments, editorial independence
+                               # model) rather than restructuring or collapsing under stamp-duty pressure
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep1_industrial    # founded in early industrial era; Koenig steam press 1814 is tep1
+tep_paradigm_secondary: tep2_steam_railways  # Victorian peak coincides with steam/railways TEP2
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K2            # 1785 founding overlaps K1/K2 boundary; Victorian apex is K2 (steel wave
+                               # precursor); K3 more accurate for mid-century peak but K2 for founding anchor
+kondratiev_phase: K_A          # irruption/installation phase for 1785 founding
+secular_cycle_phase: integrative   # 1785–1900 integrative (British hegemony building)
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+artifact_type_in_2026: intelligent_ghost   # capacity intact (journalism, brand, paywall subscribers) but
+                                            # political weight and readership-life migrated to platform form
+
+# ---- 3.7 temporal ----
+t_emerge: 1785                 # first issue as "Daily Universal Register" 1785-01-01
+t_active_start: 1785
+t_active_end: null             # still publishing 2026
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: "Journalist and editorial labour (reporters, sub-editors, correspondents)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+        confidence: 0.88
+
+  - name: "Parliamentary reporting and political intelligence"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Curran, James; Seaton, Jean"
+        work: "Power Without Responsibility"
+        year: 2010
+        confidence: 0.85
+
+  - name: "Advertising revenue (display + classified)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Williams, Kevin"
+        work: "Read All About It!"
+        year: 2010
+        confidence: 0.80
+
+  - name: "Subscription and cover-price revenue"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+        confidence: 0.85
+
+  - name: "Newsprint (paper)"
+    flow_type: matter
+    commodity: timber
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+        confidence: 0.82
+
+  - name: "Koenig steam-press capital (1814 onwards)"
+    flow_type: matter
+    commodity: steel
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+        confidence: 0.88
+
+outputs:
+  - name: "Daily newspaper issues (political news, parliamentary reporting, editorial opinion)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    # C7: newspaper-issues not in Smil Commodity enum; commodity: null [STUB]
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+        confidence: 0.90
+
+  - name: "Editorial agenda-setting signal (The Thunderer political influence)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Curran, James; Seaton, Jean"
+        work: "Power Without Responsibility"
+        year: 2010
+        confidence: 0.85
+
+  - name: "War correspondence dispatches (Russell Crimea 1854 → modern war-reporting template)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Williams, Kevin"
+        work: "Read All About It!"
+        year: 2010
+        confidence: 0.85
+      - author: "Conboy, Martin"
+        work: "Journalism: A Critical History"
+        year: 2004
+        confidence: 0.85
+
+  - name: "Fourth-estate editorial-independence institutional model (propagated to global broadsheets)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Habermas, Juergen"
+        work: "The Structural Transformation of the Public Sphere"
+        year: 1962
+        confidence: 0.80
+      - author: "Curran, James; Seaton, Jean"
+        work: "Power Without Responsibility"
+        year: 2010
+        confidence: 0.82
+
+target: "Produce an editorially-independent daily record of public events that serves the informed citizen and constitutes an independent fourth estate of the realm"
+
+# ---- couplings (intra-MM; C1 constraint: all targets are MM machines) ----
+couplings:
+  - id: coupling:london-times-instance-of-newspaper-broadcast-class
+    target_id: machine:info-substrate-newspaper-broadcast-1830
+    kind: instance_of
+    strength: 0.95
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    causal_kind: structural
+    wave_source: "phase1-batch3h"
+
+  - id: coupling:london-times-successor-of-print-gutenberg-lineage
+    target_id: machine:info-substrate-print-gutenberg-1450
+    kind: succeeds
+    strength: 0.80
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [1785, 1830]
+    wave_source: "phase1-batch3h"
+
+  - id: coupling:london-times-preceded-wire-service-journalism
+    target_id: machine:wire-service-journalism-ap-reuters-1846
+    kind: precedes
+    strength: 0.78
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1830, 1846]
+    wave_source: "phase1-batch3h"
+
+  - id: coupling:london-times-instruments-british-empire-state
+    target_id: machine:british-empire-state-machine-1815
+    kind: instruments
+    strength: 0.72
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1815, 1981]
+    wave_source: "phase1-batch3h"
+
+  - id: coupling:london-times-regulated-by-stamp-duty-state
+    target_id: machine:british-empire-state-machine-1815
+    kind: regulated_by
+    strength: 0.65
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [1785, 1855]
+    wave_source: "phase1-batch3h"
+
+  - id: coupling:london-times-sibling-reuters-1851
+    target_id: machine:reuters-1851
+    kind: mutualistic_coupling
+    strength: 0.70
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1851, null]
+    wave_source: "phase1-batch3h"
+
+# ---- cross-era couplings ----
+# C1 constraint: The Times is MM. No cross-era couplings required.
+# The DM cross-era relations (sublimation by social-media-platform, parasitic
+# extraction by OpenAI) are already captured on the parent class card
+# (info-substrate-newspaper-broadcast-1830). This instance card is MM-only.
+cross_era_couplings: []
+
+# ---- 3.9 lineage ----
+# The Times is an INSTANCE card, not a lineage successor in the schema sense.
+# It does not have its own lineage cluster; it is a named instance of the class.
+successor_of: []
+preceded_by: []
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+        notes: "By 1840 The Times had ~60% of London daily newspaper circulation; Barnes editorship peak"
+    wave_source: "wave1-latour"
+
+  - name: narrative_coherence
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Habermas, Juergen"
+        work: "The Structural Transformation of the Public Sphere"
+        year: 1962
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Curran, James; Seaton, Jean"
+        work: "Power Without Responsibility"
+        year: 2010
+        notes: "Victorian apex: editorial independence = credibility signal; post-Murdoch (1981) credibility contested"
+    wave_source: "wave0-mm"
+
+  - name: legibility_coverage
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Williams, Kevin"
+        work: "Read All About It!"
+        year: 2010
+        notes: "Elite readership coverage high; mass readership coverage low pre-1855 stamp repeal"
+    wave_source: "wave0-mm"
+
+  - name: gravitational_weight
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+    wave_source: "wave1-bryant"
+
+  - name: delanda_coding
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Conboy, Martin"
+        work: "Journalism: A Critical History"
+        year: 2004
+        notes: "Inverted-pyramid not yet formalised 1785; but editorial independence norm is strongly coded by Barnes era"
+    wave_source: "wave1-delanda"
+
+  - name: delanda_territorialization
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Curran, James; Seaton, Jean"
+        work: "Power Without Responsibility"
+        year: 2010
+    wave_source: "wave1-delanda"
+
+  - name: print_titles_per_capita
+    value: 0.40
+    normalization_range: [0.0, 1.0]
+    unit: "normalized index"
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Williams, Kevin"
+        work: "Read All About It!"
+        year: 2010
+        notes: "Times-specific: ~40,000 copies/day by 1840 against London population of ~2M; high per-capita for elite press"
+    wave_source: "wave6-substitution-lineage"
+
+# ---- phase snapshots (3 snapshots) ----
+phase_snapshots:
+  - id: snapshot:london-times-1785-1814-mm-day-founding
+    era: MM
+    phase: day
+    year_range: [1785, 1814]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Morison, Stanley"
+            work: "The History of The Times (4 vols., 1935–1952)"
+            year: 1952
+            notes: "Founding era; modest circulation; Stamp Duty constrains reach; not yet dominant"
+        wave_source: "wave1-latour"
+      - name: gravitational_weight
+        value: 0.35
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Morison, Stanley"
+            work: "The History of The Times (4 vols., 1935–1952)"
+            year: 1952
+        wave_source: "wave1-bryant"
+      - name: fiat_progress_credibility
+        value: 0.60
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Williams, Kevin"
+            work: "Read All About It!"
+            year: 2010
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Daily circulation (pre-steam-press founding era)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null      # [STUB] newspaper-issues not in Smil enum (C7)
+        quantity: 5000
+        unit: copies/day
+        year: 1800
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Morison, Stanley"
+            work: "The History of The Times (4 vols., 1935–1952)"
+            year: 1952
+    coupling_strengths:
+      coupling:london-times-regulated-by-stamp-duty-state: 0.82
+    class_agency_delta:
+      Walter-Proprietor: 0.70      # John Walter I/II dominate; editors subordinate
+      Reader-Editor: 0.20          # elite readership only; Stamp Duty keeps price high
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+    wave_source: "phase1-batch3h"
+
+  - id: snapshot:london-times-1814-1855-mm-day-victorian-apex
+    era: MM
+    phase: day
+    year_range: [1814, 1855]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.88
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Morison, Stanley"
+            work: "The History of The Times (4 vols., 1935–1952)"
+            year: 1952
+            notes: "Barnes editorship peak; 60% of London daily circulation by 1840; 'The Thunderer'"
+        wave_source: "wave1-latour"
+      - name: gravitational_weight
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Morison, Stanley"
+            work: "The History of The Times (4 vols., 1935–1952)"
+            year: 1952
+        wave_source: "wave1-bryant"
+      - name: narrative_coherence
+        value: 0.85
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Habermas, Juergen"
+            work: "The Structural Transformation of the Public Sphere"
+            year: 1962
+        wave_source: "wave0-mm"
+      - name: fiat_progress_credibility
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Curran, James; Seaton, Jean"
+            work: "Power Without Responsibility"
+            year: 2010
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Daily circulation (Koenig steam press era, Barnes editorship peak)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null      # [STUB] newspaper-issues not in Smil enum (C7)
+        quantity: 40000
+        unit: copies/day
+        year: 1840
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Morison, Stanley"
+            work: "The History of The Times (4 vols., 1935–1952)"
+            year: 1952
+    coupling_strengths:
+      coupling:london-times-instruments-british-empire-state: 0.78
+      coupling:london-times-regulated-by-stamp-duty-state: 0.72
+    class_agency_delta:
+      Editor-Proprietor: 0.60      # Barnes asserts editorial independence from Walter family proprietor
+      Reader-Editor: 0.45          # elite readership gains political-intelligence access
+      State-Press: -0.40           # The Times resists state control; Aberdeen government falls post-Crimea dispatches
+    pace_layer_mismatch_stress: true    # Russell's Crimea dispatches accelerate public-opinion faster than governance
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Morison, Stanley"
+        work: "The History of The Times (4 vols., 1935–1952)"
+        year: 1952
+      - author: "Conboy, Martin"
+        work: "Journalism: A Critical History"
+        year: 2004
+    wave_source: "phase1-batch3h"
+
+  - id: snapshot:london-times-1855-2026-mm-dusk-late
+    era: MM
+    phase: dusk
+    year_range: [1855, 2026]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Curran, James; Seaton, Jean"
+            work: "Power Without Responsibility"
+            year: 2010
+            notes: "Stamp repeal 1855 opens mass-press competition; OPP erodes as penny press scales"
+        wave_source: "wave1-latour"
+      - name: gravitational_weight
+        value: 0.60
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Williams, Kevin"
+            work: "Read All About It!"
+            year: 2010
+        wave_source: "wave1-bryant"
+      - name: narrative_coherence
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Curran, James; Seaton, Jean"
+            work: "Power Without Responsibility"
+            year: 2010
+            notes: "Murdoch acquisition 1981 introduces tabloid-commercial tension with broadsheet identity"
+        wave_source: "wave0-mm"
+      - name: zombie_persistence_index
+        value: 0.30
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON-framing; EXTRAP-threshold]"
+        confidence: 0.62
+        sources:
+          - author: "Curran, James; Seaton, Jean"
+            work: "Power Without Responsibility"
+            year: 2010
+        wave_source: "wave0"
+    throughputs:
+      - name: "Digital subscribers (paywall era)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 400000
+        unit: subscribers
+        year: 2023
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "News UK (Times Newspapers Ltd)"
+            work: "Annual Report 2023"
+            year: 2023
+            confidence: 0.80
+    coupling_strengths:
+      coupling:london-times-sibling-reuters-1851: 0.70
+    class_agency_delta:
+      Editor-Proprietor: -0.30     # Murdoch 1981 acquisition; editorial independence undertakings but commercial pressure real
+      Reader-Digital: 0.40         # paywall 2010 returns to subscription logic; digital readership grows
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.05
+      disciplined: 0.30
+      transformation: 0.20
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Curran, James; Seaton, Jean"
+        work: "Power Without Responsibility"
+        year: 2010
+      - author: "Williams, Kevin"
+        work: "Read All About It!"
+        year: 2010
+    wave_source: "phase1-batch3h"
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-times-1785-1814-hand-press
+    year_range: [1785, 1814]
+    era: MM
+    tools:
+      - "wooden screw hand press"
+      - "movable metal type (hot metal)"
+      - "hand composition"
+      - "stamp-duty revenue collection"
+      - "parliamentary shorthand reporters"
+    notes: "Founding era. Walter I era: hand press, ~250 copies/hour, Stamp Duty constraint."
+
+  - generation_id: tools-times-1814-1855-steam-press
+    year_range: [1814, 1855]
+    era: MM
+    tools:
+      - "Koenig cylindrical steam press (1814) — 1,100 copies/hour (4x hand press)"
+      - "hot-metal typesetting"
+      - "railway distribution network (from 1840s)"
+      - "electric telegraph newsgathering (1840s)"
+      - "war correspondence by horse and ship dispatch"
+    notes: "Steam-press era. Walter II + Barnes editorship. The Thunderer peak power. Russell Crimea dispatches 1854."
+
+  - generation_id: tools-times-1855-1981-broadsheet-classic
+    year_range: [1855, 1981]
+    era: MM
+    tools:
+      - "high-speed rotary press"
+      - "linotype machine (1884)"
+      - "photographic reproduction (1880s)"
+      - "transatlantic telegraph + telephone (1866+)"
+      - "Reuters and AP wire feeds"
+      - "airmail + wire-photo transmission"
+      - "web offset printing"
+    notes: "Classic broadsheet era. Stamp repeal 1855 opens mass-press competition. Northcliffe 1908, Thomson 1967."
+
+  - generation_id: tools-times-1981-2026-digital-paywall
+    year_range: [1981, 2026]
+    era: MM
+    tools:
+      - "computer-assisted composition (Wapping 1986 — Murdoch's unions battle)"
+      - "digital press (coldset offset)"
+      - "website (thetimes.co.uk)"
+      - "paywall (2010 — first major UK quality daily)"
+      - "mobile apps"
+      - "podcast + audio journalism"
+    notes: "Murdoch/News Corp era. Wapping 1986 print-union battle is key transition. Paywall 2010 returns to subscription logic."
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-1785-walter-family
+    legal_form: "Proprietorial family press (John Walter I/II; 1785–1908)"
+    year_start: 1785
+    year_end: 1908
+    notes: "Walter family as sole proprietors. Editorial independence doctrine asserted by Barnes (1817–1841) against proprietorial interference."
+
+  - form_id: org-form-1908-northcliffe
+    legal_form: "Proprietorial press (Northcliffe / Astor family; 1908–1967)"
+    year_start: 1908
+    year_end: 1967
+    notes: "Northcliffe acquisition 1908. Astor family (Lord Astor of Hever) 1922–1967. Independent editorial board tradition maintained."
+
+  - form_id: org-form-1967-thomson
+    legal_form: "Thomson Corporation press (Roy Thomson; 1967–1981)"
+    year_start: 1967
+    year_end: 1981
+    notes: "Thomson era: commercial press conglomerate. Editorial independence maintained by contractual undertakings. Thomson sold to Murdoch 1981."
+
+  - form_id: org-form-1981-news-corp
+    legal_form: "News Corporation / News UK subsidiary (Rupert Murdoch; 1981–present)"
+    year_start: 1981
+    year_end: null
+    nesting: "subsidiary of News UK (News Corp)"
+    notes: "Murdoch acquisition 1981. National Graphical Association union battle; Wapping 1986 plant move. Editorial undertakings to independent board (contested in practice). Times Newspapers Ltd holds The Times + The Sunday Times."
+
+# ---- per-Machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.78    # strongly territorialised: London-centric geography, national-press distribution
+                                     # circuits, Stamp Duty territorial licensing, Wapping plant geography
+delanda_coding: 0.72                 # moderately-to-strongly coded: editorial independence norm, inverted-pyramid
+                                     # (post-1855), house style, paywall subscription code
+black_box_depth: 3                   # readers see only output; advertisers see audience metrics; editorial process
+                                     # is partially opaque; production chain (press, distribution) fully black-boxed
+purification_index: 0.55             # moderate-high: editorial independence model attempts to purify "journalism"
+                                     # from commerce and state; partially successful (Barnes era high; Murdoch era low)
+double_click_error: false            # The Times does not claim transparent transfer of "truth" — it claims
+                                     # editorial process (verifiable sourcing, named correspondents, corrections)
+opp_strength: 0.78                   # Victorian apex OPP (1840s–1890s high); eroded by mass press post-1855;
+                                     # partial recovery via quality-broadsheet niche; declining post-2000
+dynamics_model: hybrid

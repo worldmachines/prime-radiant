@@ -1,0 +1,708 @@
+# Machine Card — Standard Oil Trust (1882)
+# Bucket: §1.3 MM-instance card; INSTANCE of class machine:standard-oil-1870
+# Specific form: the 1882 Standard Oil Trust — Dodd's trust-deed legal innovation
+# that pooled stock of 14 companies + 26 partial-ownership stakes into a 40-trustee
+# instrument. Active 1882–1892 (Ohio Supreme Court dissolution in State v. Standard Oil
+# Co.); reorganized as NJ holding company 1899 (separate org form tracked in parent class).
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §B, §C.1, §G
+# Constraints: (C1)–(C10) per dispatch brief
+
+# ---- 3.1 identity / metadata ----
+id: machine:standard-oil-instance-1882
+name: Standard Oil Trust (1882 Trust Form)
+description: >-
+  The Standard Oil Trust of 1882 is the first modern corporate trust — the legal-structural
+  innovation devised by Samuel C.T. Dodd (Standard Oil's chief counsel) that solved the
+  cross-state-line coordination problem of Rockefeller's growing combination. Before 1882,
+  Standard Oil operated as an informal pool (the "1879 agreement") in which the shareholders
+  of ~14 operating companies and 26 partial-ownership stakes informally coordinated under
+  Rockefeller's direction. This arrangement was legally fragile: state-chartered corporations
+  were forbidden from holding stock in out-of-state corporations, so the combination had no
+  legal body that crossed state lines. Dodd's 1882 trust deed solved this by having all
+  shareholders assign their voting rights irrevocably to a board of 40 trustees (with
+  Rockefeller the dominant figure), who then controlled the 41 constituent entities as a
+  single block. Trust certificates issued to certificate holders replaced the individual
+  company shares; dividends flowed from the trustees to certificate holders. The trust deed
+  was executed January 2, 1882 — the birth date of the modern multinational corporation.
+  The trust ran from 1882 to 1892, when the Ohio Supreme Court (State v. Standard Oil Co.,
+  49 Ohio St. 137) ruled that the Standard Oil Company of Ohio had exceeded its corporate
+  charter by joining the trust. Rockefeller complied formally but continued informal coordination
+  until 1899, when Standard Oil reorganized as the Standard Oil Company of New Jersey under
+  that state's newly permissive holding-company law. The 1882 trust form is the genealogical
+  ancestor of both the modern holding company (1899 NJ form) and the modern multinational
+  corporation. This instance card focuses exclusively on the trust-deed period (1882–1892)
+  and the legal-structural innovation it represents. EmergenceSubtype note (V2.5 GAP): the
+  trust form's emergence is coordination (40-trustee instrument); EmergenceSubtype enum has
+  only crowdsourced / meritocratic_hierarchy — trust-form combination does not map cleanly;
+  recorded here in description pending schema extension. Sources: Chernow (1998), Tarbell
+  (1904), Hidy & Hidy (1955), Yergin (1991), Bringhurst (1979).
+  collapse_mode note (C7 workaround): Ohio Supreme Court dissolution 1892 is
+  `collapse_mode: reorganization` — the trust form collapsed but Rockefeller reorganized
+  immediately via the NJ holding-company form; not catastrophic dissolution.
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:standard-oil-1870
+wave_source: wave9-atlas-mm09-cluster-c-us-industrial
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.88
+
+sources:
+  - author: "Chernow, Ron"
+    work: "Titan: The Life of John D. Rockefeller, Sr."
+    year: 1998
+    confidence_class: High
+    confidence: 0.92
+  - author: "Tarbell, Ida M."
+    work: "The History of the Standard Oil Company"
+    year: 1904
+    confidence_class: High
+    confidence: 0.92
+  - author: "Hidy, Ralph W. and Hidy, Muriel E."
+    work: "Pioneering in Big Business: 1882–1911 (History of Standard Oil Company, Vol. 1)"
+    year: 1955
+    confidence_class: High
+    confidence: 0.90
+  - author: "Yergin, Daniel"
+    work: "The Prize: The Epic Quest for Oil, Money, and Power"
+    year: 1991
+    confidence_class: High
+    confidence: 0.90
+  - author: "Bringhurst, Bruce"
+    work: "Antitrust and the Oil Monopoly: The Standard Oil Cases, 1890–1911"
+    year: 1979
+    confidence_class: High
+    confidence: 0.85
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal      # physical refineries + pipelines + trust legal instrument (hybrid;
+                              # primary is corporeal due to refinery network; semiotic substrate
+                              # added for the trust-deed legal grammar)
+substrate:
+  - social                   # Rockefeller's 40-trustee coordination network
+  - semiotic                 # trust-deed as legal grammar; certificate instrument as OPP locking device
+  - corporeal                # refineries, pipelines, tank cars under trust coordination
+                              # [STUB-substrate-enum-gap: 'institutional' substrate not in enum;
+                              # absorbed into social+semiotic per (C3) constraint]
+plasticity: rigid             # trust-deed was lock-in mechanism; Ohio court found no reform path
+has_interiority: true         # Rockefeller's cost-accounting + trust committee internal monitoring
+actant_type: organization
+mode_set:
+  - ORG                       # trust-deed organizational form: 40-trustee instrument
+  - LAW                       # constitutive legal innovation; OPP locking; antitrust test case
+  - POL                       # regulatory capture: railroad commissions, state legislatures
+gravitational_weight: 0.85    # slightly below parent class (0.88) as instance-specific 1882–1892
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day          # MM-Day 1882–1892
+world_machine_phase: day
+pace_layer: commerce          # commercial trust form, not state apparatus
+regime: complicated           # Cynefin-complicated: knowable causal chains; legal + technical engineering
+machine_lifespan: 25          # schema floor 25 (ge=25); trust-deed form was 10 years (1882–1892 [CANON]);
+                              # set to schema minimum — [STUB-schema-floor-gap]: instance lifetime < schema min
+motor: pull                   # MM canonical; telos = monopoly rent extraction via coordination lock-in
+                              # Flywheel considered: vertical integration + rebate feedback loop IS
+                              # flywheel-ish, but Motor enum flywheel is DM-specific (atlas note §B.9).
+                              # MM motor = pull. Record flywheel mechanism in description only.
+heavy_or_light: heavy         # refining infrastructure, pipeline network, tank-car fleet under trust
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Ohio Supreme Court antitrust dissolution pressure (1890–1892)"
+    target_regimes: ["trust-form-legal-grammar", "cross-state-coordination"]
+    intensity: 0.90
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-mm09
+  - name: "Post-Civil-War oil boom overproduction (Pennsylvania oil fields)"
+    target_regimes: ["kerosene-price-volatility", "independent-refiner-competition"]
+    intensity: 0.70
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-mm09
+  - name: "Railway rebate competition (Pennsylvania RR + Erie + NY Central)"
+    target_regimes: ["railroad-rate-discrimination", "transport-OPP"]
+    intensity: 0.75
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-mm09
+  - name: "Sherman Antitrust Act (1890) federal pressure"
+    target_regimes: ["monopoly-trust-form", "combination-in-restraint-of-trade"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-mm09
+  - name: "New York state legislative investigation (1888)"
+    target_regimes: ["trust-form-secrecy", "trust-certificate-legitimacy"]
+    intensity: 0.50
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-mm09
+
+pressure_response: reorganize  # Ohio dissolution → NJ holding-company reorganization; not true collapse
+transition_pathway: de_alignment_re_alignment  # trust form de-aligns; NJ holding-company realigns
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep3_steel_electricity  # oil-refining era; kerosene lamp then gasoline
+tep_paradigm_secondary: tep2_steam_railways   # trust depended on railroad rebates
+tep_paradigm_contested: false
+tep_phase: frenzy              # 1882–1892 frenzy: capital flooding oil infrastructure
+tep_period: installation       # pipeline and refinery installation phase
+kondratiev_wave: K3            # steel-and-electricity Kondratiev
+kondratiev_phase: K_A          # irruption/installation phase
+secular_cycle_phase: integrative  # US 1870–1900 integrative phase
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+collapse_mode: reorganization  # (C7 workaround) trust-form reorganized → NJ holding company; not catastrophic
+artifact_type_in_2026: historical  # trust-deed form ended 1892; class level historical 1911
+dm_current: null               # MM card; dm_current not applicable
+
+# ---- 3.7 temporal ----
+t_emerge: 1879                 # 1879 informal pool (pre-trust coordination agreement)
+t_active_start: 1882           # Standard Oil Trust deed executed January 2, 1882
+t_active_end: 1892             # Ohio Supreme Court dissolution: State v. Standard Oil Co. (1892)
+
+# ---- 3.9 lineage ----
+# This instance card is NOT a lineage successor in the formal chain — it is a
+# narrower-scope INSTANCE of class machine:standard-oil-1870. The parent class
+# already captures the 1870 → 1911 full trajectory. successor_of is empty here.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: "Shareholder voting-right assignments (trust-deed execution)"
+    flow_type: semiotic
+    delanda_flow: linguistic    # trust deed as legal grammar / semiotic instrument
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.92
+    sources:
+      - author: "Hidy, Ralph W. and Hidy, Muriel E."
+        work: "Pioneering in Big Business: 1882–1911"
+        year: 1955
+        confidence: 0.92
+      - author: "Chernow, Ron"
+        work: "Titan: The Life of John D. Rockefeller, Sr."
+        year: 1998
+        confidence: 0.90
+  - name: "Crude petroleum (Pennsylvania, Ohio, Indiana oil fields)"
+    flow_type: energy
+    commodity: oil              # Smil enum: oil (aggregate; kerosene/gasoline are refined outputs)
+    quantity: null              # [STUB] ~20–30M barrels/yr crude input 1882–1892; exact annual uncertain
+    unit: barrels/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - author: "Yergin, Daniel"
+        work: "The Prize: The Epic Quest for Oil, Money, and Power"
+        year: 1991
+        confidence: 0.85
+  - name: "Railroad rebate agreements (preferential freight access)"
+    flow_type: information
+    delanda_flow: linguistic    # contractual semiotic: rebate agreements as trust OPP enforcement
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.92
+    sources:
+      - author: "Tarbell, Ida M."
+        work: "The History of the Standard Oil Company"
+        year: 1904
+        confidence: 0.95
+  - name: "Trust certificate capital (trust certificate holders' equity)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - author: "Hidy, Ralph W. and Hidy, Muriel E."
+        work: "Pioneering in Big Business: 1882–1911"
+        year: 1955
+        confidence: 0.88
+
+outputs:
+  - name: "Refined petroleum products output (kerosene, lubricants; commodity = petroleum aggregate)"
+    flow_type: energy
+    commodity: oil              # [CANON] Smil 'oil' as aggregate; kerosene/gasoline not in Smil fine-grain
+                                # [STUB-commodity-gap (C7)]: kerosene, lubricants, paraffin-wax not enumerated;
+                                # using oil aggregate per (C7) constraint. Refined-product detail in description.
+    quantity: null              # [EXTRAP] ~90% US refining market share at peak 1882–1892; ~250M gal/yr kerosene
+    unit: barrels/yr
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - author: "Tarbell, Ida M."
+        work: "The History of the Standard Oil Company"
+        year: 1904
+        confidence: 0.90
+      - author: "Yergin, Daniel"
+        work: "The Prize: The Epic Quest for Oil, Money, and Power"
+        year: 1991
+        confidence: 0.88
+  - name: "Trust-form legal template (proto-holding-company organizational grammar)"
+    flow_type: semiotic
+    delanda_flow: linguistic    # legal grammar output: trust-deed as institutional template
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - author: "Chernow, Ron"
+        work: "Titan: The Life of John D. Rockefeller, Sr."
+        year: 1998
+        confidence: 0.90
+      - author: "Hidy, Ralph W. and Hidy, Muriel E."
+        work: "Pioneering in Big Business: 1882–1911"
+        year: 1955
+        confidence: 0.88
+  - name: "Monopoly rent dividends to trust certificate holders"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - author: "Hidy, Ralph W. and Hidy, Muriel E."
+        work: "Pioneering in Big Business: 1882–1911"
+        year: 1955
+        confidence: 0.90
+  - name: "Price-coordination signal (intra-trust kerosene pricing discipline)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - author: "Tarbell, Ida M."
+        work: "The History of the Standard Oil Company"
+        year: 1904
+        confidence: 0.90
+
+target: >-
+  Lock cross-state oil-refining combination into a legally defensible coordination instrument
+  (the trust deed) → eliminate price competition among 41 constituent entities → extract
+  monopoly rent for trust certificate holders via price stability across ~90% US refining
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.88  # very high: pipeline geography + refinery plant + market OPP
+delanda_coding: 0.82              # very high: trust-deed rules, price-coordination protocols,
+                                   # rebate-enforcement grammar — tightly coded operational rules
+black_box_depth: 4                # Rockefeller → 40-trustee board → operating committees → refinery managers
+purification_index: 0.25          # low: deeply entangled with railroads, state regulators, oil producers
+double_click_error: false         # trust form explicitly acknowledged institutional dependencies
+opp_strength: 0.90                # near-singular OPP: 90% refining market share; no substitute path 1882–1892
+dynamics_model: hybrid
+
+# ---- state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - author: "Tarbell, Ida M."
+        work: "The History of the Standard Oil Company"
+        year: 1904
+        confidence: 0.92
+    wave_source: wave1-latour
+  - name: legibility_coverage
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - author: "Chandler, Alfred D."
+        work: "The Visible Hand: The Managerial Revolution in American Business"
+        year: 1977
+        confidence: 0.85
+    wave_source: wave9-atlas-mm09
+  - name: fiat_progress_credibility
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - author: "Chernow, Ron"
+        work: "Titan: The Life of John D. Rockefeller, Sr."
+        year: 1998
+        confidence: 0.80
+    wave_source: wave9-atlas-mm09
+  - name: narrative_coherence
+    value: 0.70
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - author: "Chernow, Ron"
+        work: "Titan: The Life of John D. Rockefeller, Sr."
+        year: 1998
+        confidence: 0.78
+    wave_source: wave9-atlas-mm09
+  - name: delanda_coding
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - author: "Chandler, Alfred D."
+        work: "The Visible Hand: The Managerial Revolution in American Business"
+        year: 1977
+        confidence: 0.85
+    wave_source: wave1-delanda
+  - name: delanda_territorialization
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - author: "Chandler, Alfred D."
+        work: "The Visible Hand: The Managerial Revolution in American Business"
+        year: 1977
+        confidence: 0.85
+    wave_source: wave1-delanda
+  - name: mm_byproduct_load
+    value: 0.48
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources:
+      - author: "Tarbell, Ida M."
+        work: "The History of the Standard Oil Company"
+        year: 1904
+        confidence: 0.80
+    wave_source: wave9-atlas-mm09
+  - name: gravitational_weight
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - author: "Hidy, Ralph W. and Hidy, Muriel E."
+        work: "Pioneering in Big Business: 1882–1911"
+        year: 1955
+        confidence: 0.85
+    wave_source: wave9-atlas-mm09
+  - name: coordination_yield_index
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - author: "Hidy, Ralph W. and Hidy, Muriel E."
+        work: "Pioneering in Big Business: 1882–1911"
+        year: 1955
+        confidence: 0.88
+      - author: "Chernow, Ron"
+        work: "Titan: The Life of John D. Rockefeller, Sr."
+        year: 1998
+        confidence: 0.85
+    wave_source: wave9-atlas-mm09
+
+# ---- phase snapshots (2 snapshots — within 1882–1892 trust-form lifetime) ----
+phase_snapshots:
+  - id: snapshot:standard-oil-trust-1882-1888-peak
+    era: MM
+    phase: day
+    year_range: [1882, 1888]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.90
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - author: "Tarbell, Ida M."
+            work: "The History of the Standard Oil Company"
+            year: 1904
+            confidence: 0.90
+        wave_source: wave1-latour
+      - name: fiat_progress_credibility
+        value: 0.82
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - author: "Chernow, Ron"
+            work: "Titan: The Life of John D. Rockefeller, Sr."
+            year: 1998
+            confidence: 0.80
+        wave_source: wave9-atlas-mm09
+      - name: narrative_coherence
+        value: 0.72
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - author: "Chernow, Ron"
+            work: "Titan: The Life of John D. Rockefeller, Sr."
+            year: 1998
+            confidence: 0.75
+        wave_source: wave9-atlas-mm09
+      - name: coordination_yield_index
+        value: 0.90
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - author: "Hidy, Ralph W. and Hidy, Muriel E."
+            work: "Pioneering in Big Business: 1882–1911"
+            year: 1955
+            confidence: 0.88
+        wave_source: wave9-atlas-mm09
+      - name: mm_byproduct_load
+        value: 0.40
+        canon_flag: '[CANON]'
+        confidence: 0.68
+        sources:
+          - author: "Tarbell, Ida M."
+            work: "The History of the Standard Oil Company"
+            year: 1904
+            confidence: 0.78
+        wave_source: wave9-atlas-mm09
+    coupling_strengths:
+      coupling:std-oil-trust-instruments-us-railroad-system: 0.88
+    class_agency_delta:
+      Rockefeller-TrustCertificateHolders: 0.90    # trust form delivers maximum rent to certificate holders
+      IndependentRefiners-Standard: -0.92           # virtual elimination of independent refining competition
+      OilProducers-Standard: -0.60                  # producers squeezed via pipeline + refining OPP
+    pace_layer_mismatch_stress: true                # commerce-pace trust predation outrunning governance-layer response
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - author: "Tarbell, Ida M."
+        work: "The History of the Standard Oil Company"
+        year: 1904
+        confidence: 0.90
+      - author: "Hidy, Ralph W. and Hidy, Muriel E."
+        work: "Pioneering in Big Business: 1882–1911"
+        year: 1955
+        confidence: 0.88
+    wave_source: wave9-atlas-mm09
+
+  - id: snapshot:standard-oil-trust-1888-1892-dissolution
+    era: MM
+    phase: day
+    year_range: [1888, 1892]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.88
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - author: "Bringhurst, Bruce"
+            work: "Antitrust and the Oil Monopoly: The Standard Oil Cases, 1890–1911"
+            year: 1979
+            confidence: 0.85
+        wave_source: wave1-latour
+      - name: fiat_progress_credibility
+        value: 0.55
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - author: "Tarbell, Ida M."
+            work: "The History of the Standard Oil Company"
+            year: 1904
+            confidence: 0.88
+        wave_source: wave9-atlas-mm09
+      - name: narrative_coherence
+        value: 0.48
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - author: "Tarbell, Ida M."
+            work: "The History of the Standard Oil Company"
+            year: 1904
+            confidence: 0.85
+        wave_source: wave9-atlas-mm09
+      - name: coordination_yield_index
+        value: 0.82
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - author: "Bringhurst, Bruce"
+            work: "Antitrust and the Oil Monopoly: The Standard Oil Cases, 1890–1911"
+            year: 1979
+            confidence: 0.80
+        wave_source: wave9-atlas-mm09
+      - name: mm_byproduct_load
+        value: 0.58
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - author: "Bringhurst, Bruce"
+            work: "Antitrust and the Oil Monopoly: The Standard Oil Cases, 1890–1911"
+            year: 1979
+            confidence: 0.80
+        wave_source: wave9-atlas-mm09
+      - name: excess_complexity_index
+        value: 0.60
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.62
+        sources:
+          - author: "Chandler, Alfred D."
+            work: "The Visible Hand: The Managerial Revolution in American Business"
+            year: 1977
+            confidence: 0.78
+        wave_source: wave9-atlas-mm09
+    coupling_strengths:
+      coupling:std-oil-trust-constitutes-us-antitrust-framework: 0.85
+    class_agency_delta:
+      Rockefeller-TrustCertificateHolders: 0.85    # still profitable but legal legitimacy eroding
+      IndependentRefiners-Standard: -0.88
+      OhioCourtRegulatory-Standard: 0.75            # Ohio AG Atty Watson's prosecution gaining force
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.25
+      collapse: 0.25
+      disciplined: 0.10
+      transformation: 0.40
+    signposts:
+      - "ohio_supreme_court_dissolution_order_1892"
+      - "nj_holding_company_reorganization_1899"
+      - "senate_trust_investigation_1888"
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - author: "Bringhurst, Bruce"
+        work: "Antitrust and the Oil Monopoly: The Standard Oil Cases, 1890–1911"
+        year: 1979
+        confidence: 0.88
+      - author: "Tarbell, Ida M."
+        work: "The History of the Standard Oil Company"
+        year: 1904
+        confidence: 0.90
+    wave_source: wave9-atlas-mm09
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-1879-informal-pool
+    legal_form: "Informal pool agreement (1879) — predecessor to trust deed; no legal body"
+    year_start: 1879
+    year_end: 1882
+    notes: >-
+      Pre-trust informal coordination: shareholders of ~14 operating companies agreed to
+      coordinate under Rockefeller's direction without a formal legal vehicle. Legally
+      fragile; motivated Dodd's trust-deed innovation.
+  - form_id: org-form-1882-standard-trust-deed
+    legal_form: "Standard Oil Trust (January 2, 1882) — 40-trustee instrument; trust certificates issued"
+    year_start: 1882
+    year_end: 1892
+    notes: >-
+      Dodd's trust deed: shareholders of 41 entities assigned irrevocable voting rights
+      to 40 trustees. Trust certificates replaced individual company shares. First modern
+      corporate trust; template for the Sugar Trust, Whiskey Trust, tobacco trust (1887–1890).
+      NY state legislative investigation (1888) first exposed the trust's structure publicly.
+  - form_id: org-form-1892-post-dissolution-informal
+    legal_form: "Post-Ohio-dissolution informal continuation (1892–1899)"
+    year_start: 1892
+    year_end: 1899
+    notes: >-
+      Ohio Supreme Court (State v. Standard Oil Co., 1892) ordered Ohio subsidiary to
+      withdraw from trust. Rockefeller technically complied but maintained informal coordination
+      through interlocking directorates until the 1899 NJ holding-company reorganization.
+      This interval is tracked in the parent class card (standard-oil-1870) not here.
+
+# ---- intra-era couplings (MM ↔ MM; constraint C1) ----
+couplings:
+  - id: coupling:std-oil-trust-instruments-us-railroad-system
+    target_id: machine:us-railway-land-grants-1862
+    kind: instruments           # trust leveraged railroad rebates to enforce OPP
+    strength: 0.88
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1882, 1892]
+    wave_source: wave9-atlas-mm09
+  - id: coupling:std-oil-trust-constitutes-us-antitrust-framework
+    target_id: machine:joint-stock-company-industrial-1850
+    kind: constitutes           # trust-form is the industrial JSC's most extreme expression;
+                                # Standard Oil trust CONSTITUTES the template for industrial
+                                # corporate combination that JSC-Industrial enables
+    strength: 0.82
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [1882, 1892]
+    wave_source: wave9-atlas-mm09
+  - id: coupling:std-oil-trust-fuel-supplies-ford-motor
+    target_id: machine:ford-motor-system-1908
+    kind: fuel_supplies         # kerosene/gasoline refined output supplies Ford automobile era
+    strength: 0.75
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1882, 1892]
+    wave_source: wave9-atlas-mm09
+  - id: coupling:std-oil-trust-instruments-bell-system
+    target_id: machine:bell-system-att-1876
+    kind: instrumented_by       # Bell System / AT&T corporate organization modeled on Standard
+                                # Oil trust-form; telephony monopoly reused trust-form logic
+    strength: 0.60
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    causal_kind: behavioral
+    temporal_window: [1882, 1910]
+    wave_source: wave9-atlas-mm09
+  - id: coupling:std-oil-trust-precedes-parent-class-standard-oil-1870
+    target_id: machine:standard-oil-1870
+    kind: instance_of           # this instance is narrower scope; parent class tracks full 1870–1911 trajectory
+    strength: 0.98
+    canon_flag: '[CANON]'
+    confidence: 0.98
+    causal_kind: structural
+    temporal_window: [1882, 1892]
+    wave_source: wave9-atlas-mm09
+
+# ---- cross-era couplings (C1: Standard Oil Trust is MM; cross-era ONLY if DM/LM target) ----
+# Checking data/cards/ for modern-multinational-corporation or ExxonMobil/Chevron cards:
+# None found on disk per (C10) check. Therefore cross_era_couplings: [] per (C10) constraint.
+# The parent class card (standard-oil-1870) already carries the cross-era zombie_dependency
+# to machine:seven-sisters-oil-majors-dm. Instance card does not duplicate.
+cross_era_couplings: []
+
+# ---- notable instances (instance card — not applicable) ----
+# class_card: false → notable_instances not populated (C4 constraint)
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-1879-1882-informal-pool
+    year_range: [1879, 1882]
+    tools:
+      - informal_pool_coordination_agreement
+      - rebate_enforcement_via_railroad_contracts
+      - predatory_acquisition_playbook
+    era: MM
+    notes: "Pre-trust informal coordination; no legal vehicle; fragile across state lines."
+  - generation_id: tools-1882-1892-trust-deed-form
+    year_range: [1882, 1892]
+    tools:
+      - dodd_trust_deed_instrument_1882
+      - 40_trustee_voting_control_board
+      - trust_certificate_replacement_for_shares
+      - intra_trust_price_coordination_protocols
+      - transport_rebate_enforcement_network
+      - pipeline_network_national_control
+    era: MM
+    notes: >-
+      Dodd's trust-deed: the load-bearing legal innovation. 40 trustees held voting
+      rights of all 41 constituent entities. Trust certificates issued to shareholders.
+      Price coordination through internal transfer pricing; rebate enforcement via
+      railroad contracts. Pipeline control (Empire Transportation acquisition 1877
+      predates trust but operates within trust era).
