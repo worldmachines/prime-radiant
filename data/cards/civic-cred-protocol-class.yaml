@@ -1,0 +1,1369 @@
+# =====================================================================
+# Machine Card: Civic Credential Protocol (class) — LM-Dawn
+# id: machine:civic-cred-protocol-class
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Status: proposed
+# Bucket: LM-Dawn class card — §1.2(b) bug→feature inverter item #12;
+#         brief.md §4 third Batch-3 bullet — "protocol-mediated civic trust"
+#         Inverts DM platform-monopoly-on-identity-and-reputation into
+#         open civic-credential protocols.
+# Authored: 2026-05-25 — Phase 1 Batch 3.e
+# Distinguished from sibling machine:decentralized-identity-protocol-class:
+#   that card = IDENTITY-credential layer (proving who you are).
+#   THIS card = CIVIC-CLAIM credentials (verifying civic facts ABOUT you:
+#   voter eligibility, residence, tax status, vaccination, professional
+#   licensure, education completion, criminal-record absence) without
+#   revealing the underlying identifier or releasing data to a central
+#   registry.
+# Hard invariants: motor=null (§12.1.2); ≥3 cross_era_couplings (§12.2.2)
+#   pace_layer=governance (primary); regime=chaotic;
+#   confidence=0.30–0.45; canon_flag=[EXTRAP];
+#   capture_resistance_index=HIGH; proletarianization_risk=MEDIUM;
+#   rewilding_fraction=LOW; liveness_temporal_coupling=MEDIUM
+# =====================================================================
+
+# ---- §3.1 Required identity / metadata ----
+id: machine:civic-cred-protocol-class
+name: "Civic Credential Protocol (LM-Dawn class)"
+description: >
+  Class card for the LM-Dawn cluster of protocol-mediated civic trust
+  mechanisms — the set of open, interoperable, cryptographically
+  verifiable credential systems that allow civic claims to be proven
+  WITHOUT revealing the underlying identifier or routing through a
+  central state or corporate registry.
+
+  DISTINCTION FROM SIBLING DECENTRALIZED-IDENTITY-PROTOCOL:
+  machine:decentralized-identity-protocol-class (on disk) models the
+  IDENTITY-credential layer: proving who you are (DID Documents,
+  Verifiable Credentials, Fediverse identity handles). This card models
+  the CIVIC-CLAIM credential layer: verifying specific civic facts ABOUT
+  you — voter eligibility, lawful residence, tax compliance, vaccination
+  status, professional licensure, educational credential, criminal-record
+  absence, age eligibility — without exposing your name, national ID
+  number, or activating a central registry lookup. The civic credential
+  layer USES identity protocols as substrate but its distinct machine
+  logic is claim-selectivity and institutional-trust without institutional-
+  capture.
+
+  INVERTER MECHANIC (§1.2(b) bug→feature): DM platform-mediated civic
+  trust (Google login as civic auth, Facebook profile as de-facto identity
+  proxy for civic services, LinkedIn as professional credential, Apple/
+  Google OAuth for tax-app and government-service authentication) accumulates
+  capture vectors: platform collapses, API closures, and data-monetization
+  incentives all expose civic trust infrastructure to single-point-of-
+  failure risks. The DM bug = `push_fragmentation_count` chaos of platform
+  civic-auth dependencies + `plasticity_demand` on citizens to maintain
+  coherent digital identity across 50+ fragmented service silos. The LM
+  feature = civic claims verifiable WITHOUT revealing the underlying
+  identifier and WITHOUT the verifier touching a central registry. Inversion
+  mechanism: enforcement_becomes_protocol (DM capture mechanisms become
+  explicit and contestable → LM protocol design principle).
+
+  REAL-WORLD PROTO-LM INSTANCES (notable_instances below): Estonian
+  e-Residency + X-Road interoperability layer (2014+; closest mature
+  implementation — note Estonia is an MM-state operating proto-LM
+  infrastructure); EUDI European Digital Identity Wallet (eIDAS 2.0, 2024+);
+  W3C Verifiable Credentials (VC) Data Model 2.0 + DIF Presentation
+  Exchange; Hyperledger AnonCreds (zero-knowledge proofs for selective
+  disclosure without revealing holder DID); DECODE Barcelona/Amsterdam
+  (2017-2020 civic data sovereignty pilot); BC.diploma / Blockcerts
+  (academic credential verification, MIT 2018+); Open Credentials API
+  (Microsoft Entra Verified ID, Mattr, Spruce ID, Trinsic); IDunion /
+  Lissi.id (German federated VC infrastructure); Self-Sovereign Identity
+  (Hyperledger Indy / Aries / Sovrin Network); privacy-preserving age
+  verification (Yoti, AU Trust Exchange); Aadhaar QR-based privacy-
+  preserving credentials (mixed MM/LM signal — capture-vulnerable but
+  template); Taiwan digital identity reform (2023+).
+
+  LM MECHANISM SIGNATURES: The machine's core design principle is zero-
+  knowledge selective disclosure — a civic verifier can confirm that a
+  holder satisfies a civic criterion (e.g., "is over 18," "is a licensed
+  physician," "has no criminal record in the past 5 years") without
+  learning the holder's name, national ID, or any attribute beyond the
+  binary claim result. The cryptographic mechanism (ZK-SNARKs, BBS+
+  signatures, AnonCreds selective disclosure) is what makes the LM
+  design principle achievable. Without ZK-proofs, the claim would require
+  database lookup → re-centralization. With ZK-proofs, the claim is
+  locally verifiable → decentralized civic trust.
+
+  PROLETARIANIZATION RISK is MEDIUM (0.50 [EXTRAP]): civic credential
+  systems require cryptographic competence at the integration layer
+  (ZK-proof library implementation, VC schema design, governance-framework
+  authoring) that is narrowly distributed. Unlike identity protocols where
+  the W3C DID Core spec is relatively stable, civic credential schemas
+  are per-jurisdiction and per-domain — requiring ongoing jurisdictional
+  customization that amplifies proletarianization risk as specialist
+  communities thin. Estonia's X-Road maintainer pool is thin; Hyperledger
+  AnonCreds contributor community is <100 globally (2026 estimate [EXTRAP]).
+
+  CAPTURE RESISTANCE INDEX is HIGH (0.75 design intent [EXTRAP]):
+  zero-knowledge proofs + decentralized verifier architecture; no single
+  state or corporate registry holds the master record. However, PRACTICAL
+  capture resistance is lower (0.60 [EXTRAP]) due to: (a) issuing
+  authorities remain centralized (states issue driver's licenses;
+  universities issue degrees); (b) did:web method reintroduces DNS/TLS
+  dependency on DM infrastructure; (c) EU eIDAS 2.0 governance architecture
+  creates regulatory capture vectors at the wallet-certification layer.
+
+  emergence_subtype: protocol_class (standards-body-ratified civic-trust
+  protocol cluster; not emergent from market dynamics but from governance-
+  pace standards coordination).
+
+  All quantitative state-variable values are [EXTRAP]; framing derives
+  from W3C VC Data Model 2.0 [CANON], eIDAS 2.0 regulation [CANON],
+  Estonian X-Road interoperability framework [CANON], and Wave-6 inverter
+  logic + framework-native-generators §2 inverter section [EXTRAP].
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+canon_flag: "[EXTRAP]"
+confidence: 0.38
+sources:
+  - author: "W3C"
+    work: "Verifiable Credentials Data Model v2.0 — W3C Candidate Recommendation"
+    year: 2024
+    confidence_class: High
+    confidence: 0.92
+    notes: "VC 2.0 adds BBS+ selective disclosure signatures; foundational civic-claim layer. https://www.w3.org/TR/vc-data-model-2.0/"
+  - author: "EU Commission"
+    work: "eIDAS 2.0 Regulation (Regulation 2024/1183 amending eIDAS 2014/910)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.90
+    notes: "European Digital Identity Wallet framework; entered force May 2024; wallet rollout 2026+. EUDI Wallet ARF (Architecture and Reference Framework)."
+  - author: "Hyperledger Foundation"
+    work: "AnonCreds Specification v1.0 (Hyperledger AnonCreds)"
+    year: 2023
+    confidence_class: High
+    confidence: 0.85
+    notes: "ZK-proof-based selective disclosure VC spec; core civic-claim implementation layer. https://hyperledger.github.io/anoncreds-spec/"
+  - author: "Estonian Information System Authority"
+    work: "X-Road — Data Exchange Layer for Information Systems"
+    year: 2014
+    confidence_class: High
+    confidence: 0.88
+    notes: "X-Road 2014+: Estonian e-Residency + interoperability layer. Closest mature proto-LM civic credential implementation."
+  - author: "Decentralized Identity Foundation"
+    work: "Presentation Exchange v2.0 (DIF)"
+    year: 2022
+    confidence_class: High
+    confidence: 0.82
+    notes: "DIF Presentation Exchange — query format for selective VC disclosure; civic-claim exchange protocol."
+  - author: "Sporny, Manu; Longley, Dave; Burnett, Dave"
+    work: "Verifiable Credentials Use Cases (W3C Working Group Note)"
+    year: 2019
+    confidence_class: High
+    confidence: 0.82
+    notes: "Canonical civic-credential use-cases: education, employment, financial, government, healthcare."
+  - author: "Allen, Christopher"
+    work: "The Path to Self-Sovereign Identity"
+    year: 2016
+    confidence_class: Medium-High
+    confidence: 0.78
+    notes: "SSI conceptual foundation for civic-claim selective disclosure."
+  - author: "Wave-6"
+    work: "research/02-causal-substrate/framework-native-generators/findings.md §2 inverter section"
+    year: 2026
+    confidence_class: High
+    confidence: 0.82
+    notes_path: "research/02-causal-substrate/framework-native-generators/findings.md"
+  - author: "Wave-6"
+    work: "research/01-ontology/cross-era-coupling-typology/findings.md §5 Stub 2 (decentralized-identity sibling)"
+    year: 2026
+    confidence_class: High
+    confidence: 0.80
+    notes_path: "research/01-ontology/cross-era-coupling-typology/findings.md"
+  - author: "Rao"
+    work: "World Machines — civilizational-era framing"
+    year: 2024
+    confidence_class: High
+    notes_path: "research/00-world-machines-eras/findings.md"
+  - author: "Stiegler, Bernard"
+    work: "Automatic Society vol. 1"
+    year: 2016
+    confidence_class: Medium
+    notes_path: "phase-0-DONE-schema/outputs/notes/oq-6-14.md"
+  - author: "Cavoukian, Ann"
+    work: "Privacy by Design — The 7 Foundational Principles"
+    year: 2009
+    confidence_class: Medium-High
+    confidence: 0.78
+    notes: "Privacy-by-Design foundational framework; civic-credential selective-disclosure is a PbD implementation."
+
+# ---- §3.2 Discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal
+# Civic credential schemas + ZK-proof systems + selective-disclosure
+# protocols: no physical instantiation required. The issuing authorities
+# (states, universities, professional bodies) are corporeal MM machines;
+# the credential-protocol class itself is the incorporeal operational
+# grammar running over them. Distinguished from identity protocols:
+# civic-cred protocols add a claim-selection + ZK-proof layer.
+substrate:
+  - cognitive    # ZK-proof algorithm competence, VC-schema design knowledge,
+                 # governance-framework authoring, jurisdictional mapping of
+                 # civic claim categories to verifiable credential schemas
+  - semiotic     # VC Data Model 2.0 JSON-LD schemas, DIF Presentation Exchange
+                 # query grammar, AnonCreds specification, BBS+ signature suite,
+                 # governance frameworks (Sovrin Governance Framework, EUDI ARF),
+                 # eIDAS 2.0 legal framework as semiotic substrate
+plasticity: plastic
+# Highly plastic: VC schemas are per-jurisdiction and per-domain; no single
+# canonical "vaccination credential" schema across jurisdictions; EUDI ARF
+# v1.4 (2024) and VC 2.0 are actively evolving. ZK-proof library diversity
+# (AnonCreds, BBS+, PLONK, Groth16) adds implementation plasticity.
+# Plasticity is a double-edged signal: enables local adaptation (LM virtue)
+# but amplifies fragmentation risk and proletarianization_risk.
+has_interiority: false
+# Protocol class has no monitoring center. Issuing authorities (states,
+# universities) have interiority; verifier organizations have interiority;
+# but the civic-credential protocol class itself lacks a constitutive
+# observing apparatus. EU eIDAS 2.0 certification body introduces weak
+# regulatory interiority at governance layer. [EXTRAP]
+actant_type: artifact
+# Protocol-as-machine: the VC Data Model spec, DIF Presentation Exchange,
+# AnonCreds spec are artifact actants. The W3C / DIF / EU are governance
+# coordinators but the protocol class itself is the LM machine.
+mode_set:
+  - TEC    # technical: ZK-proof systems, BBS+ selective disclosure, VC
+           # issuance and verification algorithms, DIF credential exchange
+  - LAW    # quasi-legal: eIDAS 2.0 gives legal weight to EU VC wallet
+           # credentials; civic credentials ARE legal claims (voter
+           # eligibility, professional licensure); governance frameworks
+           # are normatively binding on issuers and verifiers
+  - POL    # political: civic-credential architecture is constitutively
+           # political — it encodes which institutions are trusted issuers
+           # and which claims are civic-valid; the design is a political
+           # choice about the topology of civic trust
+gravitational_weight: 0.22
+# Low-moderate: higher than pure identity protocols (0.18 on sibling card)
+# because civic credentials have direct government-mandated use cases
+# (EU eIDAS 2.0 wallet; Estonian X-Road at national scale). EU eIDAS 2.0
+# mandates wallet rollout across 27 member states by 2026+, which would
+# push gravitational_weight toward 0.35–0.45 by 2030 if realized. [EXTRAP]
+
+# ---- §3.4 Era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: governance
+# PRIMARY: governance pace — civic credential schemas, issuing authority
+# trust frameworks, legal recognition (eIDAS 2.0) evolve at governance
+# pace (5–20 year cycles). The EU Regulation entered force 2024 after a
+# 10-year legislative process from eIDAS 2014. Secondary infrastructure
+# pace layer via ZK-proof cryptographic substrate (slower evolution than
+# governance; BBS+ signatures standardized 2023).
+regime: chaotic
+# LM canonical per Wave-0 (chaotic-leaning). The civic credential space
+# is genuinely chaotic in 2026: EUDI Wallet ARF v1.4 vs. OpenID4VCI
+# protocol vs. DIF Presentation Exchange vs. AnonCreds vs. mDL (ISO/IEC
+# 18013-5 mobile driver's license) — competing implementations, no
+# dominant paradigm, governance-pace regulation diverging from
+# infrastructure-pace protocol evolution. [EXTRAP]
+machine_lifespan: 250
+# [CANON-trend; EXTRAP-LM-value] Governance-pace protocol standards have
+# long half-lives when legally mandated (eIDAS 1.0 issued 2014; eIDAS 2.0
+# is successor; 10yr legislative cycle suggests 250yr LM estimate at
+# governance pace). Conditional on adoption: if civic credential protocols
+# fail to reach mass adoption, proletarianization_terminus may fire within
+# 50yr.
+motor: null
+# HARD INVARIANT §12.1.2 — LM machines MUST set motor=null (Wave 0 Q2).
+# No extrinsic telos of Progress drives civic-credential protocol
+# development. EU bureaucratic mandate (eIDAS 2.0) is the strongest
+# driving force in 2026; Stiegler: state mandates are not a telos of
+# Progress but an administrative response to accumulated trust failures.
+heavy_or_light: light
+# Incorporeal protocol class: no physical infrastructure owned. The EUDI
+# Wallet app is light; the cryptographic proof systems are light;
+# the governance frameworks are semiotic. Issuing authorities (states)
+# bear the corporeal integration cost.
+dm_current: null
+# DM-Day-specific field (oq-6-3). LM card leaves null.
+
+# ---- §3.5 Stress / pressure / pathway ----
+landscape_pressure:
+  - name: kyc_aml_identity_anchoring_wall
+    target_regimes: [selective-disclosure-civic-auth, zkp-credential-verification]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+    # FATF Travel Rule, EU AMLD6, US FinCEN KYC requirements impose
+    # full-identity disclosure at the civic-service layer, directly
+    # blocking ZK-proof selective disclosure adoption. Verifiers in
+    # regulated industries (banking, healthcare) face legal liability
+    # for accepting selective-disclosure credentials without full identity
+    # anchoring. Intensity: 0.80 — highest single pressure on the class.
+  - name: wallet_certification_regulatory_capture
+    target_regimes: [eudi-wallet-open-ecosystem, competing-wallet-implementations]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+    # EU eIDAS 2.0 wallet certification process creates a regulatory
+    # chokepoint: only certified wallets can issue/hold EU-recognized VCs.
+    # Certification requirements may favor state-affiliated wallet
+    # implementations over open-protocol alternatives, introducing
+    # capture at the certification layer (the very bottleneck the
+    # LM protocol design aims to eliminate).
+  - name: vc_schema_fragmentation_interoperability_failure
+    target_regimes: [cross-jurisdiction-civic-credential-portability, mdl-vs-vc-convergence]
+    intensity: 0.70
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+    # ISO/IEC 18013-5 mDL (mobile driver's license — DM-era solution) and
+    # W3C VC Data Model 2.0 use incompatible data models and proof
+    # mechanisms. mDL uses CBOR/COSE (device-bound, state-controlled);
+    # VC 2.0 uses JSON-LD/BBS+ (holder-controlled). Fragmentation between
+    # these two paradigms blocks civic-credential portability across
+    # jurisdictions and use cases.
+  - name: cryptographic_competence_concentration
+    target_regimes: [zkp-civic-credentials, anoncreds-selective-disclosure]
+    intensity: 0.55
+    pace_layer: culture
+    polity_scope: planetary
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+    # ZK-proof implementation competence is concentrated in <200 globally
+    # distributed specialists (2026 estimate [EXTRAP]). If this community
+    # thins, civic credential protocols persist as specs while effective
+    # ZK-proof integration capability degrades — canonical Stiegler
+    # proletarianization risk scenario.
+pressure_response: reform
+# EU eIDAS 2.0 and EUDI Wallet ARF represent governance-level reform
+# response to fragmentation; W3C VC 2.0 standardization process; DIF
+# Presentation Exchange v2.0 standardization. All are reform responses,
+# not collapse or revolutionary redesign.
+transition_pathway: de_alignment_re_alignment
+# Civic-credential protocols attempt to de-align civic trust verification
+# from state identity registries and DM platform OAuth flows, and re-align
+# around holder-controlled, selective-disclosure credential protocols.
+# Incomplete in 2026.
+geels_level: niche
+# LM-Dawn niche: civic credential protocols exist within the consolidated
+# MM-state identity infrastructure and DM-platform civic-auth landscape.
+# Estonian X-Road is the most advanced national deployment; EU eIDAS 2.0
+# mandates adoption but implementation is still early.
+
+# ---- §3.6 Cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+# Civic credential protocols are built on ICT substrate (DNS, TLS,
+# cryptographic primitive libraries, JSON-LD — all K5 infrastructure).
+tep_paradigm_secondary: tep6_ai_biotech
+# [EXTRAP] AI-mediated credential verification (AI reading and validating
+# complex civic claim documents), AI-generated identity fraud (driver for
+# ZK-proof adoption), and biotech-linked credentials (vaccination records,
+# health status) are tep6 adjacency.
+tep_paradigm_contested: false
+tep_phase: irruption
+# 2014-2026: irruption phase — eIDAS 2014 (first wave), W3C VC 1.1 (2022),
+# AnonCreds (2023), eIDAS 2.0 (2024), VC 2.0 (2024). Governance-level
+# recognition crystallizing; mass adoption not yet achieved.
+tep_period: installation
+kondratiev_wave: K6
+# [EXTRAP] LM-distinctive; civic credential protocols at frontier of K6
+# (AI+biotech wave) as AI identity fraud drives ZK-proof adoption urgency.
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+# Civic credential protocols emerge in the disintegrative secular cycle;
+# the drive for capture-resistant civic trust is a direct response to
+# disintegrative-phase institutional trust collapse in MM-state identity
+# systems and DM-platform civic-auth intermediaries.
+wallerstein_position_geographic: core
+# EU + US + Estonia as primary protocol governance centers. W3C VC work:
+# US/EU. eIDAS 2.0: EU. Estonian X-Road: EU. DIF (US). Periphery adoption
+# exists (Aadhaar QR-VC in India) but governance is core-geographic.
+wallerstein_position_functional: semi_periphery
+# Functionally: if civic-credential protocols reach LM-scale, they would
+# be core governance infrastructure. In 2026 they are semi-periphery —
+# significant presence in government digital-ID reform communities but
+# not yet dominant civic-auth infrastructure. [EXTRAP]
+artifact_type_in_2026: live
+# W3C VC Data Model 1.1 is live W3C Recommendation; AnonCreds spec live
+# 2023; eIDAS 2.0 entered force 2024; Estonian X-Road operational.
+# EU eIDAS 2.0 wallet rollout beginning. Not zombie/ghost.
+
+# ---- §3.7 Temporal ----
+t_emerge: 2014
+# Estonian X-Road (2014) and eIDAS 1.0 (2014) as civic-credential protocol
+# crystallization; W3C Credentials Community Group civic use-case framing
+# (2014-2015); conceptual roots in privacy-by-design (Cavoukian 2009).
+t_active_start: 2022
+# 2022: W3C VC Data Model 1.1 W3C Recommendation; AnonCreds v1.0 work
+# initiating in Hyperledger; eIDAS 2.0 legislative process at advanced
+# stage. Meaningful civic-credential protocol class formation begins.
+t_active_end: null
+
+# ---- §3.9 Lineage (standalone LM class card — no prior lineage) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+# lineage_substrate required ONLY when successor_of non-empty (§12.1.11).
+# Advisory: future successor cards should set lineage_substrate: hybrid
+# (governance-institution lineage [eIDAS chain] + technical_memory
+# [ZK-proof specs as inscribed technical supports]).
+
+# ---- §3.8 Inputs / outputs ----
+# v0.2 gap: commodity=null + [STUB] for novel civic-credential throughputs
+# (verifications-performed, civic-claim-attestations-issued,
+# zero-knowledge-proofs-generated, selective-disclosure-presentations)
+# not in the Smil ~30-value commodity enum. All flagged per embedded
+# constraints workaround.
+inputs:
+  - name: "issuing_authority_civic_registry_access"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Estonian Information System Authority"
+        work: "X-Road — Data Exchange Layer"
+        year: 2014
+        confidence_class: High
+        confidence: 0.88
+      - author: "EU Commission"
+        work: "eIDAS 2.0 Regulation"
+        year: 2024
+        confidence_class: High
+        confidence: 0.90
+
+  - name: "zkp_cryptographic_proof_libraries"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Hyperledger Foundation"
+        work: "AnonCreds Specification v1.0"
+        year: 2023
+        confidence_class: High
+        confidence: 0.85
+      - author: "W3C"
+        work: "VC Data Model 2.0 — BBS+ Cryptosuite"
+        year: 2024
+        confidence_class: High
+        confidence: 0.88
+
+  - name: "voluntary_protocol_contributor_expertise"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.72
+    sources:
+      - author: "Decentralized Identity Foundation"
+        work: "Presentation Exchange v2.0"
+        year: 2022
+        confidence_class: High
+        confidence: 0.82
+      - author: "Allen, Christopher"
+        work: "The Path to Self-Sovereign Identity"
+        year: 2016
+        confidence_class: Medium-High
+        confidence: 0.75
+
+  - name: "governance_framework_legal_mandate_eidas"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "EU Commission"
+        work: "eIDAS 2.0 Regulation — EUDI Wallet mandate"
+        year: 2024
+        confidence_class: High
+        confidence: 0.90
+
+  - name: "holder_consent_and_citizen_participation"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Cavoukian, Ann"
+        work: "Privacy by Design — 7 Foundational Principles"
+        year: 2009
+        confidence_class: Medium-High
+        confidence: 0.78
+
+outputs:
+  - name: "selective_disclosure_civic_claim_presentation"
+    # [STUB] commodity field: not in Smil enum; civic-claim-attestation
+    # is a novel throughput category. commodity=null per v0.2 workaround.
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    canon_flag: "[CANON-framing; EXTRAP-LM-classification]"
+    confidence: 0.80
+    sources:
+      - author: "W3C"
+        work: "VC Data Model 2.0"
+        year: 2024
+        confidence_class: High
+        confidence: 0.88
+      - author: "Decentralized Identity Foundation"
+        work: "Presentation Exchange v2.0"
+        year: 2022
+        confidence_class: High
+        confidence: 0.82
+
+  - name: "zero_knowledge_proof_civic_verification"
+    # [STUB] commodity field: zero-knowledge-proofs-generated not in Smil enum.
+    # commodity=null per v0.2 workaround.
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    canon_flag: "[CANON-framing; EXTRAP-metric]"
+    confidence: 0.78
+    sources:
+      - author: "Hyperledger Foundation"
+        work: "AnonCreds Specification v1.0"
+        year: 2023
+        confidence_class: High
+        confidence: 0.85
+
+  - name: "interoperable_civic_trust_without_registry_lookup"
+    # [STUB] commodity field: verifications-performed not in Smil enum.
+    # commodity=null per v0.2 workaround.
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Estonian Information System Authority"
+        work: "X-Road — Data Exchange Layer"
+        year: 2014
+        confidence_class: High
+        confidence: 0.88
+      - author: "Wave-6"
+        work: "research/01-ontology/cross-era-coupling-typology/findings.md §5 Stub 2"
+        year: 2026
+        confidence_class: High
+        confidence: 0.80
+
+  - name: "capture_resistant_civic_auth_layer"
+    # [STUB] commodity field: novel LM throughput category; not in Smil enum.
+    # commodity=null per v0.2 workaround.
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Wave-6"
+        work: "research/02-causal-substrate/framework-native-generators/findings.md §2"
+        year: 2026
+        confidence_class: High
+        confidence: 0.82
+
+target: >
+  Provide cryptographically-verifiable CIVIC CLAIMS without revealing the
+  underlying identifier and without routing through a central state or
+  corporate registry. Decouple civic trust verification from national ID
+  registries and DM-platform OAuth intermediaries. Output: portable,
+  selective-disclosure civic credential presentations that preserve holder
+  agency, claim specificity, and cross-jurisdiction portability.
+  Distinguished from identity protocols: the machine's defining innovation
+  is the ZK-proof layer that makes civic verification possible WITHOUT
+  identity disclosure. Not a telos of Progress; constituted by the
+  convergent protocol standardization of W3C, DIF, EU eIDAS governance,
+  and open-source cryptographic proof system communities.
+
+# ---- Intra-LM couplings (same parent_machine=LM) ----
+couplings:
+  - id: coupling:civic-cred-protocol-to-decentralized-identity-protocol
+    target_id: machine:decentralized-identity-protocol-class
+    # ON DISK — parent_machine: LM — intra-era coupling correct.
+    # Civic-cred protocols USE identity protocols as substrate: the DID
+    # Document is the cryptographic anchor for the civic-claim VC issuer
+    # and holder; the W3C VC Data Model sits on top of the DID Core spec.
+    # civic-cred is a higher-level machine that rests on identity protocols
+    # as infrastructure. mutualistic: civic-cred use cases drive DID
+    # adoption; DID adoption enables civic-cred infrastructure.
+    kind: mutualistic_coupling
+    strength: 0.85
+    confidence: 0.70
+    canon_flag: "[CANON-framing; EXTRAP-LM-classification]"
+    causal_kind: structural
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+  - id: coupling:civic-cred-protocol-to-capture-resistance-protocol
+    target_id: machine:capture-resistance-protocol-class
+    # ON DISK — parent_machine: LM — intra-era coupling correct.
+    # Civic-cred protocols are a sub-family of capture-resistance protocols:
+    # the defining design principle (no central registry capture) is a
+    # specific instantiation of the general capture-resistance-by-architecture
+    # principle. ActivityPub federation ≈ capture-resistant social; civic-cred
+    # ≈ capture-resistant civic trust. Both are LM protocol design patterns.
+    kind: mutualistic_coupling
+    strength: 0.72
+    confidence: 0.62
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+  - id: coupling:civic-cred-protocol-to-argument-of-progress-collective
+    target_id: machine:argument-of-progress-collective-class
+    # ON DISK — parent_machine: LM — intra-era coupling correct.
+    # Citizens' assemblies and civic-jury processes PRODUCE civic claims
+    # (deliberative mandates, participation records, collective foresight
+    # propositions) that civic-credential protocols could make verifiable.
+    # The deliberative-collective form generates the social content;
+    # the civic-credential protocol makes it cryptographically verifiable
+    # without surveillance. A nascent but structurally coherent LM mutualism.
+    kind: mutualistic_coupling
+    strength: 0.42
+    confidence: 0.38
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+# ---- Cross-era couplings (§12.2.2: LM REQUIRES ≥3; this card has 5) ----
+# P29 CHECK: all kinds below are CrossEraCouplingKind (§11.19, 10 values).
+# No SuccessionType values used here. Verified.
+# P13 CHECK: confidence < 0.5 ⟹ canon_flag=[EXTRAP] — honored throughout.
+cross_era_couplings:
+
+  # 1. hostile_inheritance ← westphalian-nation-state-1648 (MM, ON DISK)
+  #    National identity systems + KYC/AML regulatory walls actively resist
+  #    selective-disclosure civic credential adoption.
+  - id: cross_era:civic-cred-hostile-inheritance-westphalian-nation-state
+    target_id: machine:westphalian-nation-state-1648
+    # ON DISK — parent_machine: MM — VERIFIED ≠ LM.
+    # The Westphalian state's fundamental operating logic is state-monopoly
+    # on civic identity: passports, national ID cards, social security
+    # numbers, voter rolls, birth/death registries are core sovereignty
+    # instruments. Civic-credential selective disclosure threatens this
+    # monopoly by enabling citizens to prove civic status (voter eligibility,
+    # residency, tax compliance) without routing through state systems.
+    # States respond with hostile regulatory inheritance: KYC/AML compliance
+    # requirements anchored to state-issued documents, biometric database
+    # mandates, anti-anonymity laws, identity verification requirements
+    # that specifically preclude selective-disclosure credentials.
+    # Observable: FATF Travel Rule KYC requirements; UK Online Safety Act
+    # age-verification mandates requiring full identity; US Real ID Act
+    # mandating physical driver's license (resists digital VC substitution).
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2014, null]
+    strength: 0.75
+    severity_scalar: 0.70
+    confidence: 0.78
+    observable_signal: >
+      KYC (Know Your Customer) and AML (Anti-Money Laundering) compliance
+      frameworks across all G20 jurisdictions require identity verification
+      anchored to state-issued documents (passport, national ID, driver's
+      license) — not selective-disclosure VCs. EU AMLD6 (6th Anti-Money-
+      Laundering Directive) requires full identity disclosure for financial
+      services. US REAL ID Act (2005, enforcement phased 2023+) mandates
+      physical driver's license compliance at federal-security checkpoints,
+      resisting digital VC substitution. UK Online Safety Act age-
+      verification requirements (2024) push toward centralized age-
+      verification databases rather than ZK-proof age claims. The
+      Westphalian state cannot reproduce its own sovereignty-through-
+      identity-monopoly logic in the face of cryptographic alternatives —
+      but it actively taxes and delays civic-credential adoption through
+      regulatory enforcement. purification_index on westphalian-state
+      re: identity: ~0.80 (2026): insists identity is pure state domain.
+    programmer_machine_id: null
+    canon_flag: "[CANON-def; EXTRAP-LM-framing]"
+    causal_kind: structural
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+  # 2. adapted_inheritance ← post-humboldtian-research-university-1810 (MM, ON DISK)
+  #    Academic credential verification is the proto-LM civic-cred use case;
+  #    university degree verification drove VC adoption (MIT Blockcerts 2018).
+  - id: cross_era:civic-cred-adapted-inheritance-humboldtian-university
+    target_id: machine:post-humboldtian-research-university-1810
+    # ON DISK — parent_machine: MM — VERIFIED ≠ LM.
+    # The Humboldtian university generates the highest-volume, most-portable
+    # civic credential: the academic degree. University degree verification
+    # is the canonical use case that drove VC adoption: MIT Media Lab
+    # Blockcerts (2018) was the first large-scale institution issuing
+    # machine-verifiable academic credentials. The Humboldtian university
+    # adapted its degree-issuing function to serve civic-credential
+    # infrastructure — reterritorialization of the degree-granting OPP
+    # into a VC issuance function. The older machine modified its operations
+    # (issuing infrastructure + verification API) to serve the newer
+    # credential protocol logic. adapted_inheritance: asymmetric — the older
+    # MM university serves the newer LM protocol class.
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2018, null]
+    strength: 0.70
+    confidence: 0.72
+    observable_signal: >
+      MIT Media Lab + Learning Machine (now Hyland Credentials) launched
+      Blockcerts standard in 2018: blockchain-anchored academic credentials
+      for MIT degrees. Over 100 higher-education institutions issued
+      Blockcerts or W3C VC-format credentials by 2024. EU eIDAS 2.0 EUDI
+      Wallet explicitly names "diploma credentials" as a primary use case
+      (EUDI Wallet Architecture Reference Framework v1.4 §5.3.2, 2024).
+      UK Open University (and 50+ others) issuing VC-format credentials
+      via Open Credentials standard (2022+). The Humboldtian university
+      did not create civic-credential protocols; it is reterritorializing
+      its credential-issuing function to serve the newer VC protocol
+      layer. programmer_machine_id=null per Castells rule: the university
+      adapts its OPP to the protocol, not targeted by a specific newer
+      machine engineer.
+    programmer_machine_id: null
+    canon_flag: "[CANON-def; EXTRAP-LM-classification]"
+    causal_kind: structural
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+  # 3. substrate_provision ← icann-ietf-w3c-internet-governance-1998 (DM, ON DISK)
+  #    W3C standardizes VC 1.1 + 2.0; IETF provides TLS/DNS substrate;
+  #    the DM-era governance machine standardizes the LM-era civic protocol.
+  - id: cross_era:civic-cred-substrate-provision-icann-ietf-w3c
+    target_id: machine:icann-ietf-w3c-internet-governance-1998
+    # ON DISK — parent_machine: DM — VERIFIED ≠ LM.
+    # W3C Verifiable Credentials Data Model 1.1 (W3C Recommendation 2022)
+    # and VC 2.0 (Candidate Recommendation 2024) are standardized by the
+    # W3C — the DM-era internet governance body. IETF TLS 1.3 (RFC 8446)
+    # provides the transport security substrate for civic credential exchange.
+    # DNS (ICANN-managed) underpins DID resolution for did:web-based
+    # credential issuers. The DM governance machine provides the invisible
+    # substrate that all civic credential infrastructure rests on.
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [2019, null]
+    strength: 0.88
+    severity_scalar: 0.82
+    confidence: 0.85
+    observable_signal: >
+      W3C Verifiable Credentials Working Group produced VC Data Model 1.1
+      (W3C Recommendation March 2022); VC 2.0 (Candidate Recommendation
+      2024) adds BBS+ selective disclosure signatures. W3C Credentials
+      Community Group (2014+) incubated the civic-credential use-case
+      framing. IETF TLS 1.3 (RFC 8446, 2018) provides the transport
+      security for all VC exchange over HTTPS. IETF JSON Web Token (JWT,
+      RFC 7519) and JSON Web Signature (JWS, RFC 7515) are the proof
+      format substrate for VC JWT flavor. DNS (ICANN root zone) underlies
+      did:web credential issuer resolution and HTTPS endpoint discovery.
+      No viable substitute path for civic-credential protocols exists
+      without these DM-era internet governance substrates.
+      programmer_machine_id=null per Castells rule: substrate provided
+      passively; LM civic-cred designers did not target ICANN/IETF/W3C
+      as a specific capture point. [CANON-def for W3C standardization;
+      EXTRAP-LM-membership]
+    programmer_machine_id: null
+    canon_flag: "[CANON-def; EXTRAP-LM-membership]"
+    causal_kind: structural
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+  # 4. hostile_inheritance ← eu-gdpr-regulatory-apparatus-2018 (DM, ON DISK)
+  #    GDPR right-to-erasure conflicts with blockchain immutability in VC
+  #    anchoring; GDPR consent framework imposes compliance costs that
+  #    complicate ZK-proof selective disclosure adoption.
+  - id: cross_era:civic-cred-hostile-inheritance-eu-gdpr
+    target_id: machine:eu-gdpr-regulatory-apparatus-2018
+    # ON DISK — parent_machine: DM — VERIFIED ≠ LM.
+    # GDPR (entered force 2018) imposes the right to erasure (Art. 17),
+    # data minimization (Art. 5(1)(c)), and purpose limitation (Art. 5(1)(b)).
+    # These provisions create specific friction for civic credential protocols:
+    # (a) blockchain-anchored VC revocation registries may contain personal
+    # data that cannot be erased per GDPR without forking the ledger;
+    # (b) GDPR consent framework requires explicit purpose-specific consent
+    # for each data processing operation, conflicting with the ZK-proof
+    # model where the verifier does not learn what credential is being
+    # presented; (c) GDPR enforcement by national data protection authorities
+    # has created compliance uncertainty for VC issuers.
+    # Despite being a DM-era regulatory machine, GDPR's data-minimization
+    # principle is structurally ALIGNED with civic-credential selective
+    # disclosure — a partially-mutualistic relationship that is nonetheless
+    # net-hostile due to implementation friction. Classified hostile_inheritance
+    # because the net coupling is coercive via compliance overhead.
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2018, null]
+    strength: 0.58
+    severity_scalar: 0.52
+    confidence: 0.72
+    observable_signal: >
+      European Data Protection Board (EDPB) issued guidance (2019) that
+      personal data on public blockchains is presumptively incompatible
+      with GDPR right-to-erasure. This created a legal chilling effect
+      on blockchain-anchored VC revocation registries: Hyperledger Indy
+      (Sovrin) pivoted to a "no personal data on ledger" architecture
+      specifically to comply with GDPR (AnonCreds ZK-proof model avoids
+      ledger-persisted holder data). EU eIDAS 2.0 wallet certification
+      requires GDPR Data Protection Impact Assessment (DPIA) per each
+      wallet implementation. The DM-era GDPR regulatory apparatus imposes
+      compliance overhead on civic-credential protocol adoption while
+      being structurally aligned with data-minimization goals: this
+      partial alignment + partial hostility is the defining ambiguity
+      of the GDPR/VC relationship in 2026. Net assessment: hostile
+      because compliance costs exceed alignment benefits at current
+      adoption scale. [CANON for GDPR text; EXTRAP for LM-class framing]
+    programmer_machine_id: null
+    canon_flag: "[CANON-def; EXTRAP-LM-framing]"
+    causal_kind: structural
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+  # 5. zombie_dependency → vaccination-compulsory-1853 (MM, ON DISK)
+  #    Civic-credential protocols for vaccination status depend on
+  #    MM-era compulsory vaccination infrastructure for their social
+  #    legitimacy — the credential is only meaningful if the underlying
+  #    vaccination program is functioning.
+  - id: cross_era:civic-cred-zombie-dependency-vaccination-compulsory
+    target_id: machine:vaccination-compulsory-1853
+    # ON DISK — parent_machine: MM — VERIFIED ≠ LM.
+    # COVID-19 vaccine passports (2021-2022) were the highest-visibility
+    # civic credential deployment in LM-proto history: EU Digital COVID
+    # Certificate (EU DCC, 2021), SMART Health Cards (US Vaccine Credential
+    # Initiative 2021), WHO DDCC (Digital Documentation of COVID-19
+    # Certificates 2022). These civic credential protocols depended for
+    # their social meaning entirely on the MM-era compulsory/recommended
+    # vaccination infrastructure. The older machine (vaccination programs)
+    # cannot reproduce its own conditions of social legitimacy in an era
+    # of declining public-health institutional trust (MM-Dusk zombie
+    # signal), yet civic credential protocols require the vaccination
+    # infrastructure to be functioning for vaccination credentials to
+    # have meaningful civic claim content.
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [2021, null]
+    strength: 0.65
+    severity_scalar: 0.60
+    confidence: 0.70
+    observable_signal: >
+      EU Digital COVID Certificate (EU DCC) issued June 2021; 591M
+      certificates issued by December 2021 across EU member states.
+      WHO DDCC (2022) as global standardization attempt. SMART Health
+      Cards (Vaccination Credential Initiative, US 2021): HL7 FHIR +
+      QR-code-based vaccine credentials deployed in 22+ US states.
+      All these civic-credential systems depended on functioning
+      vaccination programs and maintained national vaccination registries.
+      Post-2022 withdrawal: EU DCC framework extended but usage declined;
+      most national health app deployments reduced activity as public-
+      health emergency ended. The vaccination-credential use case revealed
+      the zombie_dependency: LM civic-credential protocols are only
+      viable for vaccination status when the underlying MM vaccination
+      infrastructure is socially legitimate — and that legitimacy is
+      declining (MM-Dusk: anti-vaccination sentiment rising, institutional
+      trust in public-health agencies declining). zombie_persistence_index
+      on vaccination-compulsory-1853: ~0.55 (2026 [EXTRAP]).
+    programmer_machine_id: null
+    canon_flag: "[CANON-def; EXTRAP-LM-framing]"
+    causal_kind: structural
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+# ---- §3.10 State variables ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.62
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-def; EXTRAP-metric]"
+    # CANON: civic-credential protocols are *designed* for capture
+    # resistance (no central registry required; ZK-proof makes registry
+    # lookup unnecessary for verification). EXTRAP: 0.62 metric is
+    # speculative — practical capture_resistance is lower than design
+    # intent (0.75) due to: (a) issuing authorities remain centralized;
+    # (b) did:web re-centralizes on DNS; (c) eIDAS wallet certification
+    # creates regulatory capture vectors. Net estimate: 0.62. [EXTRAP]
+    confidence: 0.55
+    sources:
+      - author: "Hyperledger Foundation"
+        work: "AnonCreds Specification v1.0 — ZK-proof selective disclosure"
+        year: 2023
+        confidence_class: High
+        confidence: 0.85
+      - author: "Wave-6"
+        work: "research/01-ontology/cross-era-coupling-typology/findings.md §5 Stub 2"
+        year: 2026
+        confidence_class: High
+        confidence: 0.80
+    wave_source: wave-0
+
+  - name: liveness_temporal_coupling
+    value: 0.58
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    # MEDIUM liveness coupling: civic credentials are temporally sensitive
+    # (voter-eligibility changes at elections; professional licences expire
+    # annually; vaccination records updated per booster cycle) but less
+    # highly coupled than pure identity protocols (DIDs update on every key
+    # rotation). Civic claim update frequency is governance-pace, not
+    # infrastructure-pace. [EXTRAP]
+    confidence: 0.45
+    sources:
+      - author: "EU Commission"
+        work: "eIDAS 2.0 — EUDI Wallet credential lifecycle management"
+        year: 2024
+        confidence_class: High
+        confidence: 0.82
+      - author: "Wave-0"
+        work: "liveness_temporal_coupling definition"
+        year: 2026
+        confidence_class: Medium
+    wave_source: wave-0
+
+  - name: proletarianization_risk
+    value: 0.50
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    # MEDIUM per embedded constraints and oq-6-14. Lower than sibling
+    # decentralized-identity-protocol-class (0.70) because:
+    # (a) EU eIDAS 2.0 creates a governance mandate that sustains
+    # institutional attention and funding for civic-credential maintenance;
+    # (b) academic credential VC adoption (MIT Blockcerts lineage) has
+    # broader institutional backing than pure identity protocols.
+    # But ZK-proof library competence concentration (<200 specialists
+    # globally [EXTRAP]) maintains MEDIUM risk. [EXTRAP]
+    confidence: 0.50
+    sources:
+      - author: "Stiegler, Bernard"
+        work: "Automatic Society vol. 1 (oq-6-14 proletarianization_risk)"
+        year: 2016
+        confidence_class: Medium
+        confidence: 0.68
+      - author: "Wave-6"
+        work: "research/02-causal-substrate/framework-native-generators/findings.md §2"
+        year: 2026
+        confidence_class: High
+        confidence: 0.80
+    wave_source: wave-0
+
+  - name: push_fragmentation_count
+    value: 8
+    unit: "count (distinct civic-credential protocol families with live deployments)"
+    normalization_range: [1, 100]
+    time_window: 2
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    # [EXTRAP] rough count: W3C VC 1.1 JWT flavor, W3C VC 2.0 BBS+,
+    # AnonCreds/Hyperledger Indy, ISO/IEC 18013-5 mDL, EU DCC (COVID),
+    # SMART Health Cards (US), Blockcerts/Open Credentials, Estonian
+    # X-Road-based VC. Fragmentation is HIGH-2026: no single dominant
+    # protocol; mDL vs. VC convergence unresolved.
+    confidence: 0.42
+    sources:
+      - author: "W3C"
+        work: "VC Data Model 2.0 — implementation diversity"
+        year: 2024
+        confidence_class: High
+        confidence: 0.82
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+  - name: rewilding_fraction
+    value: 0.03
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    # LOW: civic credential protocols do not directly contribute to
+    # biological rewilding or physical-world restoration. Environmental
+    # credential use cases (carbon credit verification, biodiversity offset
+    # claims) are an emerging adjacency but not the core machine function.
+    # rewilding_fraction ≈ 0.03 for environmental credential adjacency.
+    confidence: 0.35
+    sources:
+      - author: "Wave-0"
+        work: "rewilding_fraction definition"
+        year: 2026
+        confidence_class: Medium
+    wave_source: wave-0
+
+  - name: machine_lifespan
+    value: 250
+    unit: years
+    canon_flag: "[CANON-trend; EXTRAP-LM-value]"
+    confidence: 0.38
+    sources:
+      - author: "Wave-0"
+        work: "machine_lifespan LM trend (governance-pace machine)"
+        year: 2026
+        confidence_class: Medium-High
+        confidence: 0.68
+    wave_source: wave-0
+
+  - name: gravitational_weight
+    value: 0.22
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.38
+    sources:
+      - author: "phase-1-hand-author-lm-batch3e-2026-05-25"
+        work: "LM-Dawn gravitational assessment 2026"
+        year: 2026
+        confidence_class: Low
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+# ---- Phase snapshots (2 snapshots) ----
+phase_snapshots:
+  - id: snap:civic-cred-protocol-2014-2022-lm-dawn-early
+    era: LM
+    phase: dawn
+    year_range: [2014, 2022]
+    year_uncertainty: 25
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.70
+        # Early period: design intent high; DM platform capture of civic
+        # auth not yet fully mobilized; eIDAS 2.0 legislative process not
+        # yet complete; ZK-proof selective disclosure (AnonCreds) still
+        # maturing.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - author: "Estonian Information System Authority"
+            work: "X-Road — Data Exchange Layer"
+            year: 2014
+            confidence_class: High
+            confidence: 0.88
+        wave_source: wave-0
+      - name: proletarianization_risk
+        value: 0.42
+        # Early period: lower proletarianization risk because EU mandate not
+        # yet imposed → more volunteer community engagement; fewer
+        # compliance-driven implementations that thin the specialist pool.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: "Stiegler, Bernard"
+            work: "Automatic Society vol. 1"
+            year: 2016
+            confidence_class: Medium
+            confidence: 0.65
+        wave_source: wave-0
+      - name: liveness_temporal_coupling
+        value: 0.48
+        # Early period: lower liveness coupling — civic credential use cases
+        # (academic degrees, professional licences) have long validity periods;
+        # vaccination credential use case not yet activated (pre-COVID).
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: "W3C"
+            work: "VC Data Model 1.1 W3C Recommendation 2022"
+            year: 2022
+            confidence_class: High
+            confidence: 0.85
+        wave_source: wave-0
+      - name: push_fragmentation_count
+        value: 4
+        unit: "count (distinct civic-credential protocol families)"
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources:
+          - author: "W3C"
+            work: "VC Data Model 1.1 — early implementations"
+            year: 2022
+            confidence_class: High
+            confidence: 0.82
+        wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+    archetype_distribution:
+      continuation: 0.20
+      transformation: 0.55
+      disciplined: 0.18
+      collapse: 0.07
+    pace_layer_mismatch_stress: true
+    # Governance-pace eIDAS 2014 legal mandate + infrastructure-pace protocol
+    # maturation gap: EU legally mandated electronic identity while VC/ZK-proof
+    # infrastructure was still maturing. Governance mandate outran protocol
+    # readiness; implementations used eIDAS 1.0 centralized identity federation
+    # (SAML-based) rather than decentralized VC model.
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: "EU Commission"
+        work: "eIDAS Regulation 2014/910 (eIDAS 1.0)"
+        year: 2014
+        confidence_class: High
+        confidence: 0.88
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+  - id: snap:civic-cred-protocol-2022-2026-lm-dawn-mid
+    era: LM
+    phase: dawn
+    year_range: [2022, 2026]
+    year_uncertainty: 25
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.62
+        # Mid-period: slight decline from design intent due to:
+        # (a) ISO/IEC 18013-5 mDL gaining traction as state-preferred
+        # alternative to W3C VC (re-centralizing);
+        # (b) eIDAS 2.0 wallet certification creating regulatory capture
+        # vectors; (c) did:web adoption for credential issuers re-introduces
+        # DNS/TLS dependency chain. [EXTRAP]
+        canon_flag: "[CANON-def; EXTRAP-metric]"
+        confidence: 0.50
+        sources:
+          - author: "EU Commission"
+            work: "eIDAS 2.0 Regulation"
+            year: 2024
+            confidence_class: High
+            confidence: 0.90
+        wave_source: wave-0
+      - name: proletarianization_risk
+        value: 0.50
+        # Mid-period: rising as implementation complexity increases
+        # with eIDAS 2.0 compliance requirements; AnonCreds community
+        # thin; ZK-proof specialist concentration visible.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.48
+        sources:
+          - author: "Stiegler, Bernard"
+            work: "Automatic Society vol. 1"
+            year: 2016
+            confidence_class: Medium
+            confidence: 0.65
+          - author: "Hyperledger Foundation"
+            work: "AnonCreds Specification v1.0"
+            year: 2023
+            confidence_class: High
+            confidence: 0.82
+        wave_source: wave-0
+      - name: liveness_temporal_coupling
+        value: 0.58
+        # Mid-period: rising as COVID vaccination credential experience
+        # demonstrated the need for dynamic civic credential updates; eIDAS
+        # 2.0 credential lifecycle management requirements specify expiry and
+        # revocation protocols that increase liveness coupling.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.45
+        sources:
+          - author: "EU Commission"
+            work: "eIDAS 2.0 — EUDI Wallet credential lifecycle"
+            year: 2024
+            confidence_class: High
+            confidence: 0.85
+        wave_source: wave-0
+      - name: push_fragmentation_count
+        value: 8
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: "W3C"
+            work: "VC Data Model 2.0 — implementation reports 2024"
+            year: 2024
+            confidence_class: High
+            confidence: 0.82
+        wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+    archetype_distribution:
+      transformation: 0.50
+      continuation: 0.28
+      disciplined: 0.15
+      collapse: 0.07
+    pace_layer_mismatch_stress: true
+    # Governance-pace eIDAS 2.0 mandate (entered force 2024; wallet rollout
+    # 2026+) pushing adoption faster than ZK-proof selective disclosure
+    # implementation maturity has resolved: governance mandate + infrastructure
+    # fragmentation = pace-layer mismatch continues into mid-dawn.
+    regime_fragility_counter: 3
+    signposts:
+      - "eudi-wallet-reaches-50M-eu-citizens-2027"
+      - "iso-mdl-and-w3c-vc-convergence-protocol-agreed"
+      - "anoncreds-v2-zkp-deployed-in-10plus-member-states"
+      - "us-state-digital-drivers-license-accepts-selective-disclosure-vc"
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: "EU Commission"
+        work: "eIDAS 2.0 Regulation"
+        year: 2024
+        confidence_class: High
+        confidence: 0.90
+      - author: "W3C"
+        work: "VC Data Model 2.0"
+        year: 2024
+        confidence_class: High
+        confidence: 0.88
+    wave_source: wave-6-framework-native-generators-inverter-item12-batch3e-2026-05-25
+
+# ---- §3.11 Per-machine DeLanda / Latour indices ----
+delanda_territorialization: 0.35
+# MODERATE: civic credentials carry jurisdiction-specific content (EU
+# voter eligibility is territorially bounded; professional licensure
+# is jurisdiction-specific). Higher territorialization than pure identity
+# protocols (0.20) because civic claims are inherently territorial:
+# the claim "is a licensed physician in Germany" requires the German
+# medical authority as issuing territory. ZK-proof verification
+# decentralizes the VERIFIER but not the ISSUING TERRITORY.
+delanda_coding: 0.68
+# HIGH: VC Data Model 2.0 is formally specified with normative
+# requirements (MUST/SHOULD/MAY), W3C conformance test suites,
+# and interoperability reports. AnonCreds v1.0 spec is precisely
+# defined. eIDAS 2.0 EUDI Wallet ARF v1.4 is a 150+ page normative
+# document. However, civic credential SCHEMAS (the per-domain/per-
+# jurisdiction claim definitions) have low coding uniformity:
+# each jurisdiction defines its own schema. Net: coding = 0.68.
+black_box_depth: 3
+# THREE LAYERS: (1) ZK-proof cryptographic primitives (Groth16,
+# PLONK, BBS+ — black-boxed to civic service developers);
+# (2) DID method resolution (blockchain / DNS complexity invisible
+# to credential verifiers); (3) governance framework legal layer
+# (eIDAS 2.0 certification requirements opaque to end holders).
+purification_index: 0.28
+# LOW-MODERATE: civic credential advocates reject the MM purification
+# move (civic identity as pure state domain). The LM design is
+# explicitly hybrid: cryptographic proof + social trust in issuing
+# authority + legal recognition framework. AnonCreds selective
+# disclosure mixes cryptographic + social + legal categories.
+# Higher than capture-resistance-protocol (0.20) because the
+# legal layer (eIDAS 2.0) introduces purification pressure at the
+# certification/compliance level.
+double_click_error: false
+# Civic credential practitioners explicitly acknowledge that selective
+# disclosure requires active governance — "credential portability by
+# design" requires ongoing issuer cooperation, revocation infrastructure
+# maintenance, and jurisdictional alignment. Not a transparent transfer.
+opp_strength: 0.28
+# MODERATE-LOW: civic credential protocols have not yet become an
+# obligatory passage point for civic authentication. EU eIDAS 2.0
+# may raise this to 0.50-0.60 by 2030 if wallet rollout reaches
+# mandated scale. Estonian X-Road is the one jurisdiction where
+# civic-credential OPP is genuinely high (>0.60). [EXTRAP]
+proletarianization_risk: 0.50
+# MEDIUM per embedded constraints and oq-6-14 patch.
+# See state_variables above for reasoning.
+dynamics_model: abm
+# Agent-based: heterogeneous issuing authorities (states, universities,
+# professional bodies), wallet providers, verifier organizations,
+# regulatory bodies, and individual holders interact with diverse
+# strategies. No global telos; emergent civic-credential ecosystem.
+
+# ---- §3.12 Containment / dynamics ----
+place_id: null
+lineage_substrate: technical_memory
+# Advisory (standalone card, successor_of empty, so not formally required
+# per §12.1.11 — documented for future successor cards).
+# Civic credential protocols are canonical technical_memory machines:
+# W3C Recommendations, IETF RFCs, eIDAS 2.0 legal text, EUDI Wallet ARF,
+# AnonCreds spec, GitHub-hosted implementations are the inscribed technical
+# supports. If no living engineering and governance community re-internalizes
+# these protocol grammars, civic credential interoperability degrades while
+# specs persist. Canonical Stiegler proletarianization risk scenario.
+
+# ---- §3.13 Notable instances (class_card=true; 6 instances) ----
+notable_instances:
+  - instance_id: null
+    name: "Estonian X-Road + e-Residency (2014+)"
+    t_active_start: 2014
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: >
+      Estonian X-Road interoperability layer: government database
+      federation protocol allowing civic services to exchange data
+      without each service building direct integrations. e-Residency
+      digital identity (2014+): ~100,000 e-residents by 2024. X-Road
+      is the closest mature proto-LM implementation of civic credential
+      protocol infrastructure: standardized data exchange, no central
+      database, audit trail, citizen access to own data.
+      promotion_candidate=true: X-Road's distinct national-scale
+      deployment with own governance model may warrant its own card.
+
+  - instance_id: null
+    name: "EUDI Wallet (EU Digital Identity Wallet, 2024+)"
+    t_active_start: 2024
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      EU Digital Identity Wallet mandated by eIDAS 2.0 (Regulation
+      2024/1183). All EU member states must offer citizens a digital
+      identity wallet by 2026. EUDI Wallet Architecture Reference
+      Framework (ARF) v1.4 (2024) specifies VC-based civic credentials.
+      First large-scale state-mandated civic-credential deployment.
+      Credential types: national ID, driving licence, diplomas,
+      professional qualifications, tax records.
+
+  - instance_id: null
+    name: "Blockcerts / Open Credentials (MIT, 2018+)"
+    t_active_start: 2018
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      MIT Media Lab + Learning Machine (now Hyland Credentials) launched
+      Blockcerts in 2018: blockchain-anchored, machine-verifiable academic
+      credentials. Open Credentials standard (2022+) extended to W3C VC
+      format. 100+ higher-education institutions issuing VCs by 2024.
+      Canonical proto-LM academic-credential use case.
+
+  - instance_id: null
+    name: "Hyperledger AnonCreds v1.0 (2023)"
+    t_active_start: 2023
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Hyperledger Foundation AnonCreds Specification v1.0 (2023).
+      ZK-proof-based selective disclosure VC format: holder can prove
+      "over 18" or "has medical license" without revealing name, ID
+      number, or exact age. BBS+ signature variant provides multi-message
+      selective disclosure. The canonical ZK-civic-credential mechanism
+      in the LM design: the technical substrate of the inversion mechanic.
+
+  - instance_id: null
+    name: "EU Digital COVID Certificate (EU DCC, 2021-2023)"
+    t_active_start: 2021
+    t_active_end: 2023
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      EU Digital COVID Certificate (Regulation 953/2021): 591M+ certificates
+      issued across EU member states 2021-2022. QR-code-based vaccination,
+      test, and recovery credentials; digitally signed by national health
+      authorities; verifiable without central database lookup. Highest-volume
+      proto-LM civic-credential deployment in history. Key limitation:
+      state-issued and state-read (not holder-controlled); not selective
+      disclosure. Invaluable real-world stress test for civic-credential
+      infrastructure at scale.
+
+  - instance_id: null
+    name: "DECODE Pilot (Barcelona/Amsterdam, 2017-2020)"
+    t_active_start: 2017
+    t_active_end: 2020
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      DECODE (Decentralised Citizens OWNed Data Ecosystems) EU Horizon
+      2020 project: pilot of attribute-based credential systems for
+      civic data sovereignty in Barcelona (participation surveys) and
+      Amsterdam (smart city data). Citizens held their own civic
+      attribute credentials (residency, neighborhood affiliation,
+      community membership) and selectively disclosed them to civic
+      services. Proof-of-concept for LM civic-credential design
+      principle; ended 2020 without scaling to production.
+
+# ---- §3.14 Embeddings (computed downstream — not authored) ----
+schema_version: "v0.1"
+# semantic_emb: null   # computed Phase 2 (gemma3 over description)
+# state_emb: null      # computed Phase 2 (deterministic from state vars)
+# graph_emb: null      # computed Phase 2 (node2vec over coupling graph)
