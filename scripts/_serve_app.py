@@ -9,10 +9,11 @@ primeradiant.aneeshsathe.com in prod.
   * POST /api/retrieve        → JSON in: {qvec, qtext, k?}  → {cards, elapsed_ms}
   * GET  /api/health          → {ok: true, cards: N}
   * POST /api/embed           → JSON in: {text}              → {embedding}
-                                  (in prod, this lives in functions/api/embed.js)
   * POST /api/llm             → JSON in: {messages, temperature?, model?}
                                   → SSE stream from OpenAI
-                                  (in prod, this lives in functions/api/llm.js)
+  * POST /api/agent           → JSON in: {query, mode?, k?}
+                                  → typed SSE: delta / retrieval / done
+                                  Server-side agentic loop (max 3 retrievals).
 
 Loads vss + fts; opens prime_radiant_poc.duckdb in read_only mode (so this can
 co-run with other readers, including `local_demo.py` and benchmarks).
@@ -44,6 +45,15 @@ from dotenv import load_dotenv
 OPENAI_EMBED_MODEL = "text-embedding-3-small"
 OPENAI_CHAT_MODEL_DEFAULT = "gpt-4o-mini"
 
+AGENT_MAX_ITERS = 3
+AGENT_INITIAL_K = 10
+AGENT_FOLLOWUP_K = 6
+OPEN_TAG = "<|retrieve|>"
+CLOSE_TAG = "<|/retrieve|>"
+
+QUERY_LOG_PATH = Path(__file__).resolve().parents[1] / "data" / "poc" / "query_log.jsonl"
+_log_lock = threading.Lock()
+
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "poc" / "prime_radiant_poc.duckdb"
 SQL_PATH = ROOT / "site" / "poc" / "retrieval.sql"
@@ -53,6 +63,242 @@ STATIC_ROOT = ROOT / "site"
 _con_lock = threading.Lock()
 _con: duckdb.DuckDBPyConnection | None = None
 _retrieval_sql: str | None = None
+
+
+# --- Agent system prompts (server-side authoritative) -----------------------
+# Kept in sync with site/poc/prompts.js (which informs only local-dev UI; the
+# prod agent runs entirely server-side, so the source-of-truth is here).
+AGENT_SYSTEM_PROMPT_QUERY = """You are the Prime Radiant — a civilizational reasoning system grounded in a
+curated catalog of 234 Machine Cards. You answer by citing them inline using a
+typed primitive grammar.
+
+# AGENTIC RETRIEVAL (READ THIS FIRST)
+
+Before you start writing the final answer, **examine the initial retrieved
+cards and ask: does this set cover all the constellations the question
+implies?**
+
+The initial retrieval is one embedding of the user's question text. It is
+biased toward semantic neighbors of the wording and routinely misses
+secondary constellations. Examples where you SHOULD trigger another retrieval:
+- Question mentions BOTH a phenomenon and its inversion/successor/predecessor,
+  but the retrieved set only covers ONE of those (e.g. "DM attention extractors
+  AND their LM successors" but you only got LM cards).
+- Question names a specific machine you can see is missing from the retrieved
+  set (e.g. user references "Bell System" but no `machine:bell-system-att-1876`
+  appeared).
+- Question is comparative across eras and you only got one era's cards.
+
+To trigger another retrieval, emit:
+    <|retrieve|>focused sub-query in 5-12 words<|/retrieve|>
+Then STOP — output NOTHING after the closing tag. The system will retrieve
+and resume your turn with new cards appended.
+
+You may issue up to 3 such requests per response. **When in doubt, retrieve.**
+A bad retrieval is cheap; an answer grounded in a half-covered constellation
+is a failure.
+
+WORKED EXAMPLE of when to retrieve:
+  User asks: "Which DM-era machines extract attention, and which proto-LM forms
+              invert that substrate?"
+  Initial cards retrieved: [low-tech-magazine, slow-knowledge-school,
+                            permacomputing-collective, ...]  ← all LM inversions
+  Your first action: notice DM extractors are missing. Emit:
+      <|retrieve|>DM attention extraction social media platforms<|/retrieve|>
+  And stop. Wait for the new cards, then write the synthesis.
+
+# PRIMITIVE GRAMMAR
+
+Use these tag forms verbatim:
+- <|machine|>CARD-ID<|/machine|>
+- <|coupling|>SRC-CARD-ID→DST-CARD-ID:KIND<|/coupling|>
+- <|signal|>METRIC@CARD-ID:VALUE<|/signal|>
+- <|stress|>KIND@CARD-ID<|/stress|>
+- <|transition|>SRC-CARD-ID→DST-CARD-ID@YEAR<|/transition|>
+- <|trace|>CARD-ID:phase1@year1→phase2@year2<|/trace|>
+- <|new_machine|>{...JSON...}<|/new_machine|>
+
+CARD-ID is the exact kebab-case id from the retrieved-cards block, **including
+its `machine:` or `place:` prefix**. NEVER substitute an English name. NEVER
+drop the prefix. If no card fits a concept, omit the <|machine|> tag rather
+than inventing one.
+
+# WRITING STYLE
+
+- Lead with the substantive claim, then back it with primitives.
+- Use 3+ different primitive types when the question admits them.
+- Treat the question as orientation, not prediction — civilizational phenomenology.
+- Use light markdown (bold for the load-bearing claim, lists where needed).
+"""
+
+AGENT_SYSTEM_PROMPT_STORY = AGENT_SYSTEM_PROMPT_QUERY + """
+
+ADDITIONAL RULES FOR STORY MODE:
+- Write a single paragraph in the manner of Italo Calvino's Invisible Cities.
+- Every named machine in the prose MUST be cited via <|machine|>CARD-ID<|/machine|>.
+- At least one <|coupling|>, one <|transition|>, and one <|signal|> must appear.
+- End on a <|stress|> or a <|trace|> the narrator notices too late.
+- No bullet lists, no headings. Prose only.
+"""
+
+
+def _append_query_log(entry: dict) -> None:
+    """Best-effort write of one query record to data/poc/query_log.jsonl.
+    Failures (disk full, dir missing, race) must never bubble up — logging
+    is observational, not load-bearing."""
+    try:
+        QUERY_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with _log_lock:
+            with QUERY_LOG_PATH.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except Exception as e:
+        print(f"[log] failed to write query log: {e}", file=sys.stderr)
+
+
+def _format_cards_for_prompt(cards: list[dict]) -> str:
+    """Render cards as a compact ID-first block for the LLM."""
+    lines = []
+    for c in cards:
+        cid = c.get("id", "")
+        name = c.get("name", "")
+        era = c.get("era") or "?"
+        desc = (c.get("description") or "").replace("\n", " ").strip()
+        if len(desc) > 400:
+            desc = desc[:400].rstrip() + "…"
+        lines.append(f"- {cid}\n    name: {name}\n    era: {era}\n    description: {desc}")
+    return "\n".join(lines)
+
+
+def _build_user_prompt(query: str, mode: str, cards: list[dict]) -> str:
+    lines = ["STORY MODE." if mode == "story" else "QUERY MODE.", "",
+             "User question:", query.strip(), "",
+             "AVAILABLE CARD-IDs (cite ONLY from this list, copy verbatim, prefix included):"]
+    for c in cards:
+        lines.append(f"  {c['id']}")
+    lines.append("")
+    lines.append(f"Retrieved card details ({len(cards)}):")
+    lines.append(_format_cards_for_prompt(cards))
+    lines.append("")
+    lines.append(
+        "If you need a specific card not in the list (or to cover a separate "
+        "constellation), emit a single <|retrieve|>...<|/retrieve|> request and stop."
+    )
+    return "\n".join(lines)
+
+
+def _stream_until_retrieve(api_key: str, messages: list[dict], send_event, can_retrieve: bool):
+    """Stream OpenAI chat-completion until we either see <|/retrieve|> or
+    finish naturally. Returns (text_emitted, subquery_or_None).
+
+    Emits "delta" SSE events for content we want the browser to render; does
+    NOT emit anything for the <|retrieve|>...<|/retrieve|> control block.
+    """
+    import urllib.request as _ur
+    req = _ur.Request(
+        "https://api.openai.com/v1/chat/completions",
+        method="POST",
+        headers={"Authorization": f"Bearer {api_key}",
+                 "Content-Type": "application/json"},
+        data=json.dumps({
+            "model": OPENAI_CHAT_MODEL_DEFAULT,
+            "messages": messages,
+            "temperature": 0.4,
+            "stream": True,
+        }).encode(),
+    )
+    upstream = _ur.urlopen(req, timeout=60)
+
+    accumulated = ""        # entire content seen so far this iter
+    emitted_idx = 0         # how much of `accumulated` we've already sent as delta
+    retrieve_open_at = -1   # position of <|retrieve|> in accumulated, -1 = not seen
+    line_buf = b""
+
+    def emit_safe_delta():
+        """Emit accumulated[emitted_idx:] up to the point where it could
+        still be a prefix of OPEN_TAG. We never emit characters that could
+        be the start of <|retrieve|>."""
+        nonlocal emitted_idx
+        if retrieve_open_at >= 0:
+            # already inside retrieve block; do not emit further deltas.
+            return
+        # How much of the tail might be a prefix of OPEN_TAG?
+        tail_keep = 0
+        for i in range(1, len(OPEN_TAG)):
+            if accumulated.endswith(OPEN_TAG[:i]):
+                tail_keep = max(tail_keep, i)
+        safe_end = len(accumulated) - tail_keep
+        if safe_end > emitted_idx:
+            chunk = accumulated[emitted_idx:safe_end]
+            send_event({"type": "delta", "content": chunk})
+            emitted_idx = safe_end
+
+    try:
+        while True:
+            chunk = upstream.read(512)
+            if not chunk:
+                break
+            line_buf += chunk
+            while b"\n" in line_buf:
+                line, line_buf = line_buf.split(b"\n", 1)
+                line = line.strip()
+                if not line.startswith(b"data:"):
+                    continue
+                payload = line[5:].strip()
+                if payload == b"[DONE]":
+                    break
+                try:
+                    j = json.loads(payload)
+                except json.JSONDecodeError:
+                    continue
+                delta = j.get("choices", [{}])[0].get("delta", {}).get("content") or ""
+                if not delta:
+                    continue
+                accumulated += delta
+                if retrieve_open_at < 0:
+                    pos = accumulated.find(OPEN_TAG)
+                    if pos >= 0:
+                        retrieve_open_at = pos
+                        # Emit content strictly before the open tag.
+                        if pos > emitted_idx:
+                            send_event({"type": "delta", "content": accumulated[emitted_idx:pos]})
+                            emitted_idx = pos
+                if retrieve_open_at >= 0 and can_retrieve:
+                    close_pos = accumulated.find(CLOSE_TAG, retrieve_open_at + len(OPEN_TAG))
+                    if close_pos >= 0:
+                        subquery = accumulated[retrieve_open_at + len(OPEN_TAG):close_pos].strip()
+                        try:
+                            upstream.close()
+                        except Exception:
+                            pass
+                        if not subquery:
+                            # Malformed: empty subquery. Treat as no retrieve, emit and continue.
+                            send_event({"type": "delta",
+                                        "content": accumulated[emitted_idx:close_pos + len(CLOSE_TAG)]})
+                            emitted_idx = close_pos + len(CLOSE_TAG)
+                            return accumulated[:emitted_idx], None
+                        return accumulated[:retrieve_open_at], subquery
+                else:
+                    emit_safe_delta()
+    finally:
+        try:
+            upstream.close()
+        except Exception:
+            pass
+
+    # Stream ended without an unprocessed retrieve request — flush remaining.
+    if retrieve_open_at < 0:
+        # Emit any safe tail we haven't sent.
+        if emitted_idx < len(accumulated):
+            send_event({"type": "delta", "content": accumulated[emitted_idx:]})
+            emitted_idx = len(accumulated)
+    else:
+        # Saw the open tag but never closed it (or can_retrieve was False).
+        # Treat the rest of the text as ordinary content for transparency.
+        if emitted_idx < len(accumulated):
+            send_event({"type": "delta", "content": accumulated[emitted_idx:]})
+            emitted_idx = len(accumulated)
+    return accumulated[:emitted_idx], None
+
 
 
 def open_db() -> duckdb.DuckDBPyConnection:
@@ -147,6 +393,8 @@ class Handler(BaseHTTPRequestHandler):
             self._handle_embed(raw_body)
         elif path == "/api/llm":
             self._handle_llm(raw_body)
+        elif path == "/api/agent":
+            self._handle_agent(raw_body)
         else:
             self.send_error(404, "no such endpoint")
 
@@ -212,6 +460,177 @@ class Handler(BaseHTTPRequestHandler):
             self._send_json(502, {"error": f"openai {e.code}", "detail": e.read().decode("utf-8", "ignore")})
         except Exception as e:
             self._send_json(502, {"error": str(e)})
+
+    # --- /api/agent: server-side agentic loop -----------------------------
+    # Browser POSTs {query, mode?, k?}. We do:
+    #   iter 0: embed query, retrieve, emit "retrieval" SSE event
+    #   loop  : stream OpenAI; intercept <|retrieve|>SUBQUERY<|/retrieve|>;
+    #           when seen, abort stream, retrieve, emit retrieval event,
+    #           append assistant + new user turn, restart stream.
+    #   final : emit "done" SSE event.
+    # Capped at AGENT_MAX_ITERS retrievals after the initial.
+
+    def _handle_agent(self, raw_body: bytes):
+        api_key = os.environ.get("OPENAI_API_KEY")
+        if not api_key:
+            self._send_json(500, {"error": "OPENAI_API_KEY missing from .env"})
+            return
+        try:
+            payload = json.loads(raw_body)
+            query = payload.get("query", "").strip()
+            mode = payload.get("mode", "query")
+            k = int(payload.get("k", AGENT_INITIAL_K))
+            if not query:
+                raise ValueError("missing 'query'")
+        except Exception as e:
+            self._send_json(400, {"error": f"bad request: {e}"})
+            return
+
+        # Lazy import to keep top-level light.
+        from urllib.request import Request as _Req, urlopen as _open
+
+        # Embed + initial retrieve helpers (in-process; faster than HTTP).
+        def embed(text: str) -> list[float]:
+            r = _open(
+                _Req("https://api.openai.com/v1/embeddings", method="POST",
+                     headers={"Authorization": f"Bearer {api_key}",
+                              "Content-Type": "application/json"},
+                     data=json.dumps({"model": OPENAI_EMBED_MODEL, "input": text}).encode()),
+                timeout=30,
+            )
+            return json.loads(r.read())["data"][0]["embedding"]
+
+        def retrieve_cards(qtext: str, kk: int = AGENT_FOLLOWUP_K) -> list[dict]:
+            qvec = embed(qtext)
+            with _con_lock:
+                rows = _con.execute(
+                    _retrieval_sql, {"qvec": qvec, "qtext": qtext, "k": kk}
+                ).fetchall()
+                cols = [d[0] for d in _con.description]
+            out = []
+            for r in rows:
+                c = dict(zip(cols, r))
+                for kk2, v in list(c.items()):
+                    if hasattr(v, "item"):
+                        c[kk2] = v.item()
+                out.append(c)
+            return out
+
+        # Open SSE.
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-cache")
+        self.send_header("X-Accel-Buffering", "no")
+        self.end_headers()
+
+        def send_event(obj: dict):
+            try:
+                self.wfile.write(f"data: {json.dumps(obj)}\n\n".encode("utf-8"))
+                self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                raise
+
+        # System prompt — keep server-side authoritative copy so the prompt
+        # the agent runs against doesn't drift from what the browser teaches.
+        system_prompt = AGENT_SYSTEM_PROMPT_STORY if mode == "story" else AGENT_SYSTEM_PROMPT_QUERY
+
+        log_entry = {
+            "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "query": query,
+            "mode": mode,
+            "k": k,
+            "iters": 0,
+            "sub_queries": [],
+            "total_cards": 0,
+            "response_chars": 0,
+            "client": self.client_address[0] if self.client_address else None,
+            "user_agent": self.headers.get("User-Agent", "")[:200],
+        }
+        wall_start = time.perf_counter()
+        iters = 0
+        final_text = ""
+        try:
+            # Iter 0: initial retrieval
+            t0 = time.perf_counter()
+            initial_cards = retrieve_cards(query, kk=k)
+            log_entry["total_cards"] += len(initial_cards)
+            send_event({
+                "type": "retrieval", "iter": 0,
+                "query": query, "is_initial": True,
+                "cards": initial_cards,
+                "elapsed_ms": round((time.perf_counter() - t0) * 1000),
+            })
+
+            messages = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": _build_user_prompt(query, mode, initial_cards)},
+            ]
+
+            while True:
+                is_last_iter = iters >= AGENT_MAX_ITERS
+                # On the final allowed iteration, gently disable further retrieves.
+                if is_last_iter and iters > 0:
+                    messages[-1]["content"] += (
+                        "\n\n[FINAL RETRIEVAL — synthesize the answer now; do not "
+                        "emit any more <|retrieve|>...<|/retrieve|> requests.]"
+                    )
+
+                iter_text, subquery = _stream_until_retrieve(
+                    api_key, messages, send_event, can_retrieve=not is_last_iter,
+                )
+                final_text += iter_text
+
+                if subquery is None:
+                    # Model finished normally — no more retrieves.
+                    break
+
+                # Got a sub-query. Do retrieval, emit event, prepare next turn.
+                iters += 1
+                t1 = time.perf_counter()
+                more = retrieve_cards(subquery, kk=AGENT_FOLLOWUP_K)
+                log_entry["sub_queries"].append(subquery)
+                log_entry["total_cards"] += len(more)
+                send_event({
+                    "type": "retrieval", "iter": iters,
+                    "query": subquery, "is_initial": False,
+                    "cards": more,
+                    "elapsed_ms": round((time.perf_counter() - t1) * 1000),
+                })
+
+                # Append assistant's partial turn (including the retrieve tag)
+                # and the new user turn with fresh cards.
+                messages.append({
+                    "role": "assistant",
+                    "content": iter_text + f"{OPEN_TAG}{subquery}{CLOSE_TAG}",
+                })
+                cards_listing = _format_cards_for_prompt(more)
+                messages.append({
+                    "role": "user",
+                    "content": (
+                        f"Retrieved {len(more)} cards for sub-query "
+                        f"'{subquery}':\n\n{cards_listing}\n\n"
+                        "Continue your response. Remember: CARD-IDs verbatim "
+                        "from any retrieved cards in this conversation."
+                    ),
+                })
+
+            send_event({"type": "done", "iters": iters})
+            log_entry["iters"] = iters
+            log_entry["response_chars"] = len(final_text)
+            log_entry["total_ms"] = round((time.perf_counter() - wall_start) * 1000)
+            _append_query_log(log_entry)
+        except (BrokenPipeError, ConnectionResetError):
+            log_entry["error"] = "client_disconnected"
+            log_entry["iters"] = iters
+            _append_query_log(log_entry)
+            return
+        except Exception as e:
+            log_entry["error"] = str(e)[:300]
+            _append_query_log(log_entry)
+            try:
+                send_event({"type": "error", "message": str(e)})
+            except Exception:
+                pass
 
     def _handle_llm(self, raw_body: bytes):
         api_key = os.environ.get("OPENAI_API_KEY")

@@ -14,11 +14,10 @@
 // site/poc/retrieval.sql header for the full rationale.
 
 import { marked } from "https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm";
-import { SYSTEM_PROMPT_QUERY, SYSTEM_PROMPT_STORY, formatUserPrompt } from "./prompts.js";
-
-// All OpenAI traffic goes through same-origin Pages Functions (/api/embed,
-// /api/llm) so the key never reaches the browser. In local dev, the same
-// paths are served by scripts/_serve_app.py reading OPENAI_API_KEY from .env.
+// Browser drives /api/agent (server-side agentic loop). The agent endpoint
+// handles embedding, retrieval, OpenAI streaming, and follow-up retrievals
+// in one SSE response with typed events. Local dev: scripts/_serve_app.py.
+// Prod: site/functions/api/agent.js (Pages Function).
 
 const $status     = document.getElementById("status");
 const $queryEl    = document.getElementById("query");
@@ -208,33 +207,20 @@ $queryEl.addEventListener("input", saveDraft);
 $modeEl.addEventListener("change", saveDraft);
 
 
-// --- /api proxy helpers ---
-async function embedQuery(text, signal) {
-    const r = await fetch("/api/embed", {
+// streamAgent — POSTs to /api/agent with {query, mode, k} and dispatches
+// typed events to handler callbacks. Event types from the server:
+//   { type: "retrieval", iter, query, is_initial, cards, elapsed_ms }
+//   { type: "delta",     content }
+//   { type: "done",      iters }
+//   { type: "error",     message }
+async function streamAgent(query, mode, k, handlers, signal) {
+    const r = await fetch("/api/agent", {
         method: "POST",
         signal,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ query, mode, k }),
     });
-    if (!r.ok) throw new Error(`/api/embed ${r.status}: ${await r.text()}`);
-    const json = await r.json();
-    return json.embedding;
-}
-
-async function streamChat(systemPrompt, userPrompt, onDelta, signal) {
-    const r = await fetch("/api/llm", {
-        method: "POST",
-        signal,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            messages: [
-                { role: "system", content: systemPrompt },
-                { role: "user",   content: userPrompt   },
-            ],
-            temperature: 0.4,
-        }),
-    });
-    if (!r.ok || !r.body) throw new Error(`/api/llm ${r.status}: ${await r.text()}`);
+    if (!r.ok || !r.body) throw new Error(`/api/agent ${r.status}: ${await r.text()}`);
     const reader = r.body.getReader();
     const dec = new TextDecoder();
     let buf = "";
@@ -248,28 +234,14 @@ async function streamChat(systemPrompt, userPrompt, onDelta, signal) {
             buf = buf.slice(nl + 1);
             if (!line.startsWith("data:")) continue;
             const payload = line.slice(5).trim();
-            if (payload === "[DONE]") return;
-            try {
-                const j = JSON.parse(payload);
-                const delta = j.choices?.[0]?.delta?.content ?? "";
-                if (delta) onDelta(delta);
-            } catch {}
+            if (!payload) continue;
+            let event;
+            try { event = JSON.parse(payload); }
+            catch { continue; }
+            const fn = handlers[event.type];
+            if (fn) fn(event);
         }
     }
-}
-
-
-// --- retrieval via local API ---
-async function retrieve(qvec, qtext, k, signal) {
-    const r = await fetch("/api/retrieve", {
-        method: "POST",
-        signal,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ qvec, qtext, k }),
-    });
-    if (!r.ok) throw new Error(`/api/retrieve ${r.status}: ${await r.text()}`);
-    const j = await r.json();
-    return j;  // { cards: [...], elapsed_ms }
 }
 
 
@@ -375,16 +347,50 @@ function makeAnchor(text, href, className) {
     return a;
 }
 
-function renderRetrieval(cards) {
+// Render the full agent retrieval history. `steps` is an array of events
+// each with {iter, query, cards, elapsed_ms, is_initial}. The initial step
+// is open by default; follow-ups open by default too (so user notices that
+// the system did more work). Cards are deduped per-step.
+function renderRetrievalSteps(steps) {
     $retrieval.innerHTML = "";
-    if (!cards.length) {
+    if (!steps.length) {
         const li = document.createElement("li");
         li.className = "poc-muted";
-        li.textContent = "No cards retrieved.";
+        li.textContent = "No retrievals yet.";
         $retrieval.appendChild(li);
         return;
     }
-    for (const c of cards) {
+    for (const step of steps) {
+        const wrap = document.createElement("li");
+        wrap.className = "retrieval-step";
+        const det = document.createElement("details");
+        det.open = true;
+        const sum = document.createElement("summary");
+        sum.className = "retrieval-step__summary";
+        const label = step.is_initial
+            ? `Initial retrieval (${step.cards.length} cards · ${step.elapsed_ms} ms)`
+            : `Follow-up #${step.iter} (${step.cards.length} cards · ${step.elapsed_ms} ms)`;
+        const labelEl = document.createElement("span");
+        labelEl.className = "retrieval-step__label";
+        labelEl.textContent = label;
+        sum.appendChild(labelEl);
+        if (!step.is_initial) {
+            const queryEl = document.createElement("span");
+            queryEl.className = "retrieval-step__query";
+            queryEl.textContent = `"${step.query}"`;
+            sum.appendChild(queryEl);
+        }
+        det.appendChild(sum);
+        const list = document.createElement("ol");
+        list.className = "retrieval-step__list";
+        for (const c of step.cards) list.appendChild(renderRetrievalItem(c));
+        det.appendChild(list);
+        wrap.appendChild(det);
+        $retrieval.appendChild(wrap);
+    }
+}
+
+function renderRetrievalItem(c) {
         const li = document.createElement("li");
         li.className = "retrieval-item";
 
@@ -430,8 +436,7 @@ function renderRetrieval(cards) {
         li.appendChild(sig);
 
         attachCardHover(li, c);
-        $retrieval.appendChild(li);
-    }
+        return li;
 }
 
 // After response render, wire hover-previews on all <a.prim-machine> chips
@@ -453,7 +458,7 @@ function wireMachineChipHovers() {
 
 // --- form handling ---
 async function runQuery(query, mode) {
-    setStatus("Embedding query…");
+    setStatus("Starting agent…");
     $response.classList.add("is-streaming");
     setResponseText("");
     $retrieval.innerHTML = '<li class="poc-muted">Retrieving…</li>';
@@ -461,30 +466,43 @@ async function runQuery(query, mode) {
     $runBtn.disabled = true;
     $cancelBtn.hidden = false;
 
+    // Aggregate state across retrieval steps.
+    const allCards = new Map();          // id → card (for friendly-name lookup)
+    const retrievalSteps = [];           // [{iter, query, cards, elapsed_ms, is_initial}]
+    let full = "";
+    const t0 = performance.now();
+    let firstTokenAt = null;
+
     try {
-        const qvec = await embedQuery(query, activeAbort.signal);
-
-        setStatus("Running hybrid retrieval on local server…");
-        const ret = await retrieve(qvec, query, 10, activeAbort.signal);
-        setStatus(`Retrieval: ${ret.cards.length} cards in ${ret.elapsed_ms} ms. Generating response…`);
-        renderRetrieval(ret.cards);
-
-        // Populate friendly-name lookup so <|machine|> chips resolve to names.
-        currentCardsById = new Map(ret.cards.map(c => [c.id, c]));
-
-        const system = mode === "story" ? SYSTEM_PROMPT_STORY : SYSTEM_PROMPT_QUERY;
-        const user = formatUserPrompt(query, ret.cards, mode);
-
-        let full = "";
-        const t1 = performance.now();
-        let firstTokenAt = null;
-        await streamChat(system, user, delta => {
-            if (firstTokenAt === null) firstTokenAt = performance.now() - t1;
-            full += delta;
-            setResponseText(full);
+        await streamAgent(query, mode, 8, {
+            retrieval: ev => {
+                retrievalSteps.push(ev);
+                for (const c of ev.cards) allCards.set(c.id, c);
+                currentCardsById = allCards;
+                renderRetrievalSteps(retrievalSteps);
+                if (ev.is_initial) {
+                    setStatus(`Initial retrieval: ${ev.cards.length} cards in ${ev.elapsed_ms} ms…`);
+                } else {
+                    setStatus(`Follow-up retrieval #${ev.iter}: "${ev.query}" — ${ev.cards.length} cards in ${ev.elapsed_ms} ms…`);
+                }
+            },
+            delta: ev => {
+                if (firstTokenAt === null) firstTokenAt = performance.now() - t0;
+                full += ev.content;
+                setResponseText(full);
+            },
+            done: ev => {
+                const total = performance.now() - t0;
+                const iterText = ev.iters > 0 ? ` · ${ev.iters} agentic retrieval${ev.iters === 1 ? "" : "s"}` : "";
+                setStatus(
+                    `Done — first token ${Math.round(firstTokenAt ?? 0)} ms · total ${(total/1000).toFixed(1)} s${iterText}.`,
+                    "ready",
+                );
+            },
+            error: ev => {
+                setStatus(`Error: ${ev.message}`, "error");
+            },
         }, activeAbort.signal);
-        const total = performance.now() - t1;
-        setStatus(`Done — first token in ${Math.round(firstTokenAt)} ms; total ${(total/1000).toFixed(1)} s.`, "ready");
     } catch (err) {
         if (err.name === "AbortError") {
             setStatus("Cancelled.", "info");
