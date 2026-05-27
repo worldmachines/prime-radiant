@@ -9,6 +9,7 @@
 
 - **Already in `data/cards/` from Phase 0 A.3** (6 cards): `venice-1500-maritime-trade.yaml`, `joint-stock-company-mercantile-1602.yaml`, `joint-stock-company-industrial-1850.yaml`, `joint-stock-company-platform-1980.yaml`, `wikipedia-2001.yaml`, `bioregional-rewilding-2020.yaml`.
 - **Target**: ~360 (floor 200) per `MVP_PLAN.md` §3. Net new in Phase 1: ~354.
+- **Current cumulative**: 224/360 (62%) on main, post-session-3.k (`encyclopedie-diderot-1751` + 6 §1.6.a cards landed 2026-05-27).
 
 ## Batched-dispatch checkboxes (per `brief.md` §4)
 
@@ -71,9 +72,9 @@
 
 ### §1.6 + §1.7 extended composition (added 2026-05-27 per user direction)
 
-- [ ] **§1.6.a** — 6 missing predecessor cards landed (audit resolution): `national-park-1872`, `conservation-ngo-1960`, `university-platform-bayh-dole-1980`, `central-bank-digital-EXTRAP`, `info-substrate-genai-EXTRAP`, `university-open-knowledge-LM-EXTRAP`
+- [x] **§1.6.a** — 6 missing predecessor cards landed (audit resolution) in session 3.k (2026-05-27): `national-park-1872`, `conservation-ngo-1960`, `university-platform-bayh-dole-1980`, `central-bank-digital-EXTRAP`, `info-substrate-genai-EXTRAP`, `university-open-knowledge-LM-EXTRAP`
 - [ ] **§1.6.b** — 3 LM card cross-era backfill edits committed (audit resolution): `bioregional-rewilding-2020`, `rewilding-project-network-class`, `mutual-aid-network-scale-class`
-- [ ] **§1.7.a** — MM cluster fill (~30: 8 pre-modern empires + 6 religious institutions + 8 MM-Day industrial + 4 stock exchanges + 4 atlas backfill)
+- [ ] **§1.7.a** — MM cluster fill (~32: 8 pre-modern empires + 6 religious institutions + 8 MM-Day industrial + 4 stock exchanges + 4 atlas backfill + 2 MM-Day Enlightenment knowledge-substrate per 2026-05-27 user direction: `encyclopedie-diderot-1751` [DONE in 3.k as scope-expansion fold-in] + `underground-book-trade-france-1750-1789` [DEFERRED to a later §1.7.a session])
 - [ ] **§1.7.b** — DM cluster fill (~30: 8 social/media + 6 SaaS/productivity + 6 fintech + 6 APAC + 4 AI/data infra)
 - [ ] **§1.7.c** — Instance cluster fill (~30: 15 DM platform instances + 8 LM instances + 7 MM-Day instances)
 - [ ] **§1.7.d** — Place cluster fill (~10: Genoa/Bruges/Florence/Lisbon/Paris/Berlin/Shanghai/Tokyo/Singapore/Dubai)
@@ -121,6 +122,16 @@ Aggregate v0.2 candidates surfaced during Phase 1 here. Per `brief.md` §7: a si
 ## Notes
 
 (Append observations, blockers, decisions here as they arise. Per `brief.md` §9, user check-ins reserved for: schema-bump escalation, Batch 1 gate FAIL, Phase-1-close.)
+
+### Batch 3.k session (2026-05-27) — §1.6.a audit-resolution authoring + Encyclopédie scope expansion
+
+- **7/7 cards landed** in meta-supervisor session 3.k: 6 §1.6.a missing-predecessor cards (lineage-link audit resolution) + 1 user-direction scope expansion (Diderot's Encyclopédie). All 7 dispatched as parallel Sonnet sub-subagents via Agent tool (`model: sonnet`). All 7/7 Pydantic round-trip PASS at sub-subagent time.
+- **Composition**: §1.6.a — `national-park-1872` (MM, conservation predecessor); `conservation-ngo-1960` (DM-Dawn membership-NGO substrate); `university-platform-bayh-dole-1980` (DM IP-extracting platform-university); `central-bank-digital-EXTRAP` (LM holder-controlled-programmable money; motor=null); `info-substrate-genai-EXTRAP` (LM hybrid human-machine info-production; motor=null); `university-open-knowledge-LM-EXTRAP` (LM open-knowledge-commons; motor=null). Scope expansion (per user direction 2026-05-27): `encyclopedie-diderot-1751` (MM-Day Enlightenment epistemic substrate; Diderot + d'Alembert 1751-1772 as a SYSTEM machine per Darnton 1979 "The Business of Enlightenment"; sits in info_substrate_lineage between print-gutenberg-1450 and newspaper-broadcast-1830).
+- **Lightweight gate PASS**: cumulative 224/360 cards (62%) pass `validate_card_collection`. **§12.1.6 SWEEP: ZERO hard errors (0/7 = 0% incidence)**. Pre-declared canonical-sibling-ids worked; no id-drift. Grep sanity PASS: all 7 new cards have `motor:` + `parent_machine:` present. LM cards (3 of the 4 LM in §1.6.a) include `motor: null` per §12.1.2; canon_flag includes EXTRAP per §12.1.7; confidence ≤ 0.45.
+- **Audit-resolution effects**: §1.6.a-1 (`national-park-1872`) + §1.6.a-2 (`conservation-ngo-1960`) now on-disk → resolves 2 of the 11 dangling successor_of pointers (`bioregional-rewilding-2020` predecessors). §1.6.a-3 (`university-platform-bayh-dole-1980`) on-disk → resolves 1 of the preceded_by-to-EXTRAP dangling pointers. §1.6.a-4/5/6 (LM-EXTRAP cards) on-disk → resolves 4 of the forward-looking preceded_by-to-EXTRAP pointers from on-disk MM/DM cards. **Lineage-link audit dangling-pointer count reduced from 11 → ~4** (full re-audit deferred to next session). §1.6.b remains pending: 3 LM cards still <3-on-disk-cross-era until §1.6.b edits land.
+- **v0.2 surfaces (Batch-3.k increment)**: (a) `Substrate.institutional` MISSING continues at scale (used `[social, semiotic, cognitive]` + `[STUB-substrate-enum-gap]` on ALL 7 cards); (b) `Commodity` enum gap continues (~6 throughputs across 7 cards used `commodity: null` + `[STUB]`); (c) **P29 anti-pitfall re-surfaced 4 times** — 4 of 7 sub-subagents initially used `succession_type: substrate_jump` (which is `TransitionPathway` not `SuccessionType`); all 4 self-caught at Pydantic round-trip and fixed to `de_alignment_reconfig` / `adaptation`. Suggests `card-authoring-guide.md` §C P29 reminder is load-bearing — agents read it but the `substrate_jump` framing is so natural that the slip recurs. v0.2 doc-clarify candidate: add a `SuccessionType` enum REJECT list with "do NOT use: substrate_jump (that is TransitionPathway), …".
+- **0 operationally-blocking gaps**. **0 schema-bump escalations**.
+- **Encyclopédie scope-expansion follow-up**: a sibling card `machine:underground-book-trade-france-1750-1789` (Darnton 1995 "Forbidden Best-Sellers of Pre-Revolutionary France" coverage) was added to `outputs/batch-3-plan.md` §1.7.a MM-Day-Enlightenment-knowledge-substrate sub-block but DEFERRED to a later §1.7.a session.
 
 ### Batch 3.j session (2026-05-26) — FINAL Phase-1 dispatch; Batch 3 CLOSED at 217/360
 

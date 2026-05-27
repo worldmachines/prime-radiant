@@ -275,14 +275,15 @@ If the user asks you to pause (token budget, end of session, etc.):
 
 ### 6. Latest pause-point state (OVERWRITE on every pause; do not append)
 
-**Pause timestamp**: 2026-05-27T02:30Z (after meta-supervisor processed USER ESCALATION gate per Resume runbook §5; user-directed override on 2026-05-27 superseded the per-session-supervisor "Phase 1 substantially complete at 217" recommendation, restoring brief §1 ~360 target)
-**Cumulative**: **217/360 (60%) on main at `1293382`** ("Phase 1 batch 3.j: 5 cards merged (cumulative 217/360) + Batch 3 close"). HEAD will be this prompt-update commit on top of `1293382` once pushed.
-**Batch 3 status**: **CLOSED (92/92 plan items ✓)**. §1.4 Place 5/5 ✓. Whole batch composition: 8 (3.a) + 10 (3.b) + 9 (3.c) + 10 (3.d) + 10 (3.e) + 10 (3.f) + 10 (3.g) + 10 (3.h) + 10 (3.i) + 5 (3.j) = 92.
-**Phase 1 status**: **continuing toward brief §1 ~360 target per user direction 2026-05-27** ("follow the original plan; disregard past supervisor token-budget recommendations"). 217/360 (60%) on disk; ~127 more cards expected via §1.6 (9 items = 6 new + 3 edits) + §1.7 (~118 cluster-fill) of `phase-1-TODO-cards/outputs/batch-3-plan.md`. **OK to auto-relaunch the orchestrator**.
+**Pause timestamp**: 2026-05-27T03:30Z (after session 3.k completion; §1.6.a lineage-link-audit-resolution authored + user-direction Encyclopédie scope-expansion folded in)
+**Cumulative**: **224/360 (62%) on main at HEAD** (will be the session-3.k commit on top of `f8a9e1b` Phase-1-extension prompt-update once pushed).
+**Batch 3 status**: ORIGINAL 92-item plan CLOSED; **§1.6.a (6 cards) COMPLETE 2026-05-27 in session 3.k** + **§1.6.a scope expansion +1 (Encyclopédie) done in same session**. §1.6.b (3 LM edits) PENDING. §1.7.a/b/c/d/e PENDING.
+**Phase 1 status**: extension active per user direction 2026-05-27. 224/360 (62%) on disk; ~120 more cards expected via §1.6.b (3 edits, 0 new cards) + §1.7 (~118 cluster-fill incl. `underground-book-trade-france-1750-1789` Darnton-companion in §1.7.a per user scope expansion). **OK to auto-relaunch the orchestrator**.
 **Prior pause iter history**:
   - 3.j → 5 Place cards CLOSED §1.4 + ORIGINAL Batch 3 92/92 → 217/360 at `1293382`.
-**Live processes at pause**: none. Orchestrator stopped via `TaskStop bhxrl1897` within the 20 s INTER_SESSION_PAUSE window after iter 1 COMMIT. `supacode tab list` shows only the parent meta-supervisor tab. No `claude.*opus-4-7` process running. `/tmp/meta-supervisor/current-tab.txt` absent.
-**Reason for pause**: USER ESCALATION gate hit at 217/360; resolved 2026-05-27 by user direction "follow original plan; disregard past supervisor token-budget recommendations". Audit criteria NOT relaxed; brief §1 ~360 target restored.
+  - 3.k → 6 §1.6.a missing-predecessor cards + 1 Encyclopédie scope-expansion = 7 new cards → 224/360 at HEAD (post session-3.k commit).
+**Live processes at pause**: none. Session 3.k ran via Agent-tool sub-subagents (no orchestrator-tab launched this session — direct in-conversation dispatch). No `claude.*opus-4-7` external processes spawned. `supacode tab list` shows only the parent meta-supervisor tab. `/tmp/meta-supervisor/current-tab.txt` absent.
+**Reason for pause**: end of session 3.k after 7 cards landed (under ≤10 cap); next session 3.l = §1.6.b 3 LM cross-era backfill EDITS (Sonnet sub-subagent edit tasks; not new-card authoring); subsequent sessions begin §1.7.a MM cluster fill.
 
 **RESOLVED USER DIRECTION (2026-05-27)**:
 
@@ -290,7 +291,9 @@ If the user asks you to pause (token budget, end of session, etc.):
 2. **Lineage-link audit**: DO NOT relax. Populate the 6 missing predecessor cards via §1.6.a authoring.
 3. **LM cross-era audit**: DO NOT relax. Backfill the 3 LM cards via §1.6.b edits.
 
-**Audit-first sequencing**: §1.6.a (6 predecessor cards) → §1.6.b (3 LM backfill edits) → §1.7 cluster fill in order (a → b → c → d → e). See `outputs/batch-3-plan.md` §1.8 for per-session sequence.
+**Audit-first sequencing**: §1.6.a (6 predecessor cards) **DONE in 3.k 2026-05-27** → §1.6.b (3 LM backfill edits) **NEXT session 3.l** → §1.7 cluster fill in order (a → b → c → d → e). See `outputs/batch-3-plan.md` §1.8 for per-session sequence.
+
+**Scope expansion 2026-05-27 (user direction)**: Diderot's Encyclopédie added as a critical MM-Day info-substrate hinge missing from the original plan. `encyclopedie-diderot-1751` was authored in session 3.k as a fold-in (cumulative now 224/360, not 223). Companion card `underground-book-trade-france-1750-1789` (Darnton 1995 "Forbidden Best-Sellers of Pre-Revolutionary France" coverage) added to §1.7.a MM cluster-fill deferred queue. The MM-Day Enlightenment knowledge-substrate sub-block in `outputs/batch-3-plan.md` §1.7.a now enumerates both.
 
 **Per-session-supervisor behavior change**: §1.6.b is the FIRST instance in Phase 1 of supervisor-dispatched **edit** tasks (not new-card authoring). The per-session prompt body "Author the next 5-10 cards…" generally assumes new authoring, but the per-session supervisor is already capable of dispatching edit work via Sonnet sub-subagents (and has done so for §12.1.6 sweeps repeatedly). For §1.6.b: dispatch each LM card to a Sonnet sub-subagent with prompt "Read [card], add ≥3 cross_era_couplings entries to [enumerated MM/DM on-disk targets per §1.6.b], preserve all other fields exactly, round-trip-validate, return diff". Treat the resulting commit as part of the same batch-close umbrella (still Batch 3, e.g. `3.l: 0 new cards + 3 LM cross-era backfill edits`).
 

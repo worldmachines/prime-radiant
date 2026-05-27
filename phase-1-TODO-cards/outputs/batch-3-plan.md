@@ -239,6 +239,10 @@ Pre-modern empires + religious institutions + MM-Day industrial firms not yet co
 - `machine:mm-25-trade-union-act-1871` (UK Trade Union Act 1871)
 - `machine:mm-34-british-broadcasting-corporation-1922` (BBC institutional form)
 
+**MM-Day Enlightenment knowledge-substrate (1-2 cards)** — added 2026-05-27 per user direction: Diderot's Encyclopédie is a critical MM-Day hinge in the InfoSubstrate lineage (between print-gutenberg-1450 and newspaper-broadcast-1830) where state-religious epistemic monopoly is first systematically displaced by a commercial-print-Enlightenment epistemic substrate. Darnton's "The Business of Enlightenment" (1979) is the load-bearing scholarly source:
+- `machine:encyclopedie-diderot-1751` — **AUTHORED in session 3.k (2026-05-27)**. Diderot + d'Alembert's 28-vol Encyclopédie (1751-1772) as a SYSTEM MACHINE: philosophical-editorial project + multi-publisher syndicate + subscription-financing + censorship-evasion infrastructure. STN-Neuchâtel + Panckoucke + Le Breton enumerated as notable_instances. Sits in `info_substrate_lineage` cluster.
+- `machine:underground-book-trade-france-1750-1789` (1 card, **DEFERRED to a later §1.7.a session**) — the broader Darnton-covered "Forbidden Best-Sellers of Pre-Revolutionary France" (1995) underground-clandestine-book-trade substrate that the Encyclopédie's quarto/octavo expansion rode within. Distinct machine: parallel philosophical-pornographic + libelles + clandestine-publishing-network feeding pre-Revolutionary public-sphere. parent_machine=MM. Exemplars: Encyclopédie itself + STN archive as Darnton's empirical base. tep_paradigm pre-steam. Cluster: `info_substrate_lineage` companion (NOT direct successor; parallel substrate).
+
 ### §1.7.b — DM cluster fill (~30 cards)
 
 DM platforms + DM firms not yet covered. Focus on the 2010s-2020s tech platform layer + DM financial / media firms.
