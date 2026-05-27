@@ -1,0 +1,1617 @@
+# =====================================================================
+# Machine Card: Digital-Network Place (2020) — LM-Dawn Place class
+# id: place:digital-network-place-2020
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Status: proposed
+# Bucket: §1.4 Place — Massey-style non-bounded Place; Castells space-of-flows
+#         nexus; LM-Dawn liminal; the non-geographic Place of distributed digital
+#         network — fediverse + mutual-aid + retrieval-commons.
+# Authored: 2026-05-26 — Phase 1 Batch 3.j LAST card (#5); closes §1.4 Place bucket.
+# Hard invariants:
+#   motor=null (§12.1.2 HF1); is_place=true, is_path=false (§12.1.1);
+#   flows_in + flows_out non-empty (§12.1.9); local_time_rate in [0.1,10.0];
+#   place_subtype required; lat=null lon=null (non-bounded);
+#   canon_flag includes EXTRAP (confidence < 0.5 → §12.1.7);
+#   ≥3 cross_era_couplings to MM/DM (HF6 soft → hard at Phase-1 close);
+#   Path-extra fields MUST be null (§12.1.12-ext).
+# v0.2 gaps:
+#   commodity=null+[STUB] for all digital-network throughputs (commodity enum
+#     has no fediverse/mutual-aid/protocol-traffic value — Smil enum is
+#     matter/energy focused; digital-coordination commodities are absent);
+#   substrate `institutional` missing from SubstrateType enum;
+#   pace_layer is scalar not list (primary=infrastructure documented;
+#     secondary=culture/commerce described in description);
+#   EmergenceSubtype 2-value enum lacks `federated_protocol_collective`;
+#   liveness_fluctuation_tolerance missing from CANONICAL_STATE_VARIABLE_NAMES;
+#   spatial_extent for non-bounded Place (no null option; using `continent`
+#     as "spans continents" proxy with disclaimer);
+#   gawc_tier null — non-geographic Place is outside Sassen global-city frame.
+# Forced [STUB]: federation-events, protocol-traffic-bytes, mutual-aid-actions-
+#   coordinated, retrieval-queries-served, fediverse-MAUs, commons-curators-active,
+#   peer-witnessing-events, encrypted-messages-routed — all commodity-enum-gap.
+# [STUB-target] flows introduced:
+#   path:federation-protocol-traffic-2020, path:voluntary-attention-inflows-2020,
+#   path:peer-witnessing-event-flows-2020, path:mutual-aid-call-response-flows-2020,
+#   path:federated-protocol-publication-flows-2020,
+#   path:mutual-aid-coordination-broadcast-flows-2020,
+#   path:retrieval-knowledge-broadcast-flows-2020,
+#   path:dissident-information-routes-2020
+# LM-specific schema gaps noted in final section.
+# =====================================================================
+
+# ---- §3.1 Required identity / metadata ----
+id: place:digital-network-place-2020
+name: "Digital-Network Place (LM-Dawn class, 2020)"
+description: >
+  Class card for the LM-Dawn non-bounded Place constituted by distributed
+  digital-coordination protocols — the fediverse (ActivityPub / AT Protocol /
+  Matrix), mutual-aid coordination networks (Big Door Brigade, MADR, Bay Area
+  Mutual Aid, Bed-Stuy Strong), and retrieval commons (Wikipedia + Internet
+  Archive + arXiv + Wikidata + Sci-Hub + Zenodo). This is the experimental
+  Place that BREAKS the Sassen/Braudel bounded-hub frame: where Amsterdam 1650
+  and New York City 2000 are global cities constituted by colocation of command
+  functions in geographic space, Digital-Network Place 2020 is constituted
+  ENTIRELY by flows-that-touch it (Massey, For Space, 2005, ch. 9–10). Place
+  identity = the bundle of protocol flows, not the address of a datacenter or
+  server cluster.
+
+  Massey/Castells theoretical grounding: Doreen Massey (For Space, 2005)
+  defines place as the product of interrelations constituted through
+  interactions — a "particular constellation of social relations, meeting and
+  weaving together at a particular locus" — that are always already thrown
+  into a global context. The Digital-Network Place is the canonical LM instance
+  of Massey's non-bounded, non-essentialist Place: it has no necessary
+  geographic center; instances (the-Mastodon-fediverse, the-Wikipedia-
+  knowledge-network, the-MADR-pod-network) are constituted by the protocols
+  that route through them. Manuel Castells (The Rise of the Network Society,
+  1996, ch. 6) identifies the "space of flows" as the dominant spatial logic
+  of the Information Age — a space of electronic impulses, telecommunications
+  infrastructure, and nodes of interaction. The Digital-Network Place 2020 is
+  the LM-Dawn realization of Castells's space-of-flows: the fediverse is not
+  INSIDE a place, it IS a place constituted by flows.
+
+  Distinction from bounded-place predecessors: New York City 2000 (DM) and
+  Silicon Valley 1990 (DM) are bounded global-city / cluster-region forms that
+  Sassen's command-function model describes well — APS firms colocated,
+  financial flows routed through geographic addresses, FDI concentrated in
+  CBDs. Digital-Network Place 2020 exceeds and partially supercedes this frame:
+  Mastodon has no single geographic headquarters; MADR mutual-aid pods form
+  and dissolve across US cities without a command center; the retrieval commons
+  operates from servers distributed across multiple continents with no single
+  OPP address. The form is NOT a city, NOT a region, NOT a polity:
+  place_subtype=generic encodes the Massey-non-bounded case. The PlaceSubtype
+  enum has three bounded values (global_city, polity, region) + one
+  non-bounded value (generic); generic is the canonical case for non-geographic
+  place-as-flow-bundle.
+
+  2020 apogee context: COVID-19 (March 2020) catalyzed the surge-and-ebb
+  pattern that defines Digital-Network Place's operational rhythm — mutual-aid
+  networks proliferated in weeks (Bed-Stuy Strong, Crown Heights, Bay Area
+  Mutual Aid all formed March–April 2020); fediverse grew as Twitter/X
+  moderation failures pushed platform-skeptics to Mastodon; retrieval commons
+  (Sci-Hub, arXiv, Internet Archive) absorbed pandemic-era knowledge-access
+  demand with no single-point-of-failure failure. The 2020 threshold is the
+  LM-Dawn activation point when the place-form became operationally significant
+  (though not yet dominant over DM platform forms).
+
+  Core OPPs [EXTRAP]: (1) protocol-mediated coordination without platform
+  capture — ActivityPub federation routes social coordination without
+  behavioral-surplus extraction; (2) mutual-aid surge-response — MADR pod
+  coordination enabled disaster-response faster than institutional mutual aid
+  in Harvey 2017, COVID 2020, community emergencies; (3) retrieval-commons —
+  Wikipedia + Internet Archive + arXiv serve knowledge access at planetary
+  scale without paywall OPP; (4) liveness-fluctuation-tolerance — the place
+  continues operating under partial outage (federation fails gracefully;
+  mutual-aid pods reorganize; retrieval mirrors spin up).
+
+  Substrate note [STUB-substrate-enum-gap]: The SubstrateType enum
+  (inanimate, animate, cognitive, social, semiotic, corporeal, incorporeal)
+  lacks `institutional` as a value. Digital-Network Place's protocol-and-
+  affinity-network institutional substrate — the shared norms, governance
+  rules, and trust relationships of the federated protocol community — is
+  not capturable under any available enum value. Workaround: substrate set
+  to [corporeal, semiotic, cognitive] with this note. The corporeal layer
+  = device-and-cable infrastructure (servers, cables, datacenters, handsets);
+  the semiotic layer = protocols, APIs, content, RFCs, documentation; the
+  cognitive layer = the human-and-AI cognition coordinated through these.
+
+  Pace layer note: primary = infrastructure (the protocol substrate is the
+  OPP; ActivityPub, Matrix, and TCP/IP are the obligatory passage points for
+  federation). Secondary = culture (the emergent LM practices of mutual aid,
+  commons curation, and decentralized moderation are culture-layer work);
+  tertiary = commerce (some flows: Mastodon hosting costs, commons
+  fundraising, cooperative-platform revenue). Only infrastructure expressible
+  in pace_layer scalar.
+
+  lat/lon explicitly null: non-bounded Place has no point coordinates.
+  Null encodes the Massey-non-bounded nature. The schema allows Optional
+  lat/lon; null is the honest encoding and is NOT a gap — it is the correct
+  value for a Massey-non-bounded Place.
+
+  gawc_tier null: Digital-Network Place is outside Sassen's global-city-
+  of-locations frame. GaWC tier is defined for geographic APS-command-
+  function cities; non-geographic places are outside this measurement domain.
+
+  local_time_rate = 6.0 [EXTRAP]: The place is multi-rate. TCP-packet
+  exchanges happen at millisecond timescale; federation-protocol events at
+  seconds; mutual-aid pod coordination at hours; commons governance at
+  weeks-months. The schema requires a scalar; 6.0 is chosen as higher than
+  DM global cities (NYC = ~3.0 [EXTRAP]) because asynchronous-distributed-
+  coordination operates faster than any bounded-place hub for information
+  flows, but slower for governance flows. The necessary fiction of a single
+  scalar represents the information-flow-dominant timescale. Massey/Castells
+  framing: the place LACKS a single tempo; the scalar is an imposed
+  measurement convention.
+
+  All quantitative state-variable values are [EXTRAP]; Massey/Castells/
+  Benkler framing is [CANON]. The place-form is LM-Dawn emerging (2020):
+  not yet dominant, growing.
+lifecycle_status: proposed
+class_card: true
+wave_source: "phase-1-batch-3j-place-2026-05-26"
+canon_flag: "[CANON-framing; EXTRAP-LM-place-form-2020]"
+confidence: 0.35
+sources:
+  - author: Massey
+    work: "For Space"
+    year: 2005
+    confidence_class: High
+    notes: "Chapters 9-10: place-as-flow-bundle; non-bounded place; throwntogetherness"
+  - author: Castells
+    work: "The Rise of the Network Society (The Information Age, Vol. 1)"
+    year: 1996
+    confidence_class: High
+    notes: "Chapter 6: Space of Flows vs. Space of Places; network society spatial logic"
+  - author: Benkler
+    work: "The Wealth of Networks: How Social Production Transforms Markets and Freedom"
+    year: 2006
+    confidence_class: High
+    notes: "Commons-based peer production; the networked information economy"
+  - author: Spade
+    work: "Mutual Aid: Building Solidarity During This Crisis (and the Next)"
+    year: 2020
+    confidence_class: High
+    notes: "MADR and COVID-era mutual-aid operational substrate; surge-and-ebb pattern"
+  - author: Rao
+    work: "World Machines — civilizational-era framing"
+    year: 2024
+    confidence_class: High
+    notes_path: "research/00-world-machines-eras/findings.md"
+  - author: Wave-0
+    work: "world-machines-eras findings.md (LM definitions)"
+    year: 2026
+    confidence_class: High
+    notes_path: "phase-0-DONE-schema/outputs/notes/00-world-machines-eras.md"
+  - author: ActivityPub-W3C
+    work: "ActivityPub W3C Recommendation"
+    year: 2018
+    confidence_class: Medium-High
+    notes: "Federation protocol enabling the fediverse place-form"
+  - author: Doctorow
+    work: "Pluralistic: How to Stop AI from Strangling the Internet"
+    year: 2023
+    confidence_class: Medium
+    notes: "Enshittification cycle + fediverse as exit substrate"
+
+# ---- §3.2 Discriminators ----
+is_place: true
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal
+  # The place is constituted by protocol flows, not physical co-location;
+  # the substrate includes corporeal elements (servers) but the PLACE-FORM
+  # is incorporeal — identity is in the flow-bundle, not the hardware.
+substrate: [corporeal, semiotic, cognitive]
+  # [STUB-substrate-enum-gap]: `institutional` missing from SubstrateType enum.
+  # corporeal: device-and-cable infrastructure (servers, cables, datacenters,
+  #   handsets, photovoltaic/grid power for edge compute).
+  # semiotic: protocols (ActivityPub, Matrix, TCP/IP, HTTP, RDF), APIs,
+  #   content (federated posts, wiki pages, preprints, mutual-aid forms),
+  #   RFCs, governance documents, moderation policies.
+  # cognitive: the human-and-AI cognition coordinated through these flows
+  #   (instance admins, mutual-aid pod coordinators, wiki editors,
+  #    LLM-assisted retrieval systems, commons curators).
+  # [MISSING]: affinity-network institutional substrate — shared norms, trust
+  #   relationships, governance rules of the federated protocol community.
+plasticity: plastic
+  # The place-form is deliberately plastic: new instances fork, join, and
+  # leave federation; mutual-aid pods form and dissolve; commons policies
+  # update by community vote. Plasticity is a design principle (capture
+  # resistance requires the ability to fork and reorganize).
+has_interiority: true
+  # The place monitors its own state: fediverse instances track federation
+  # health (relay latency, block lists, instance counts); mutual-aid networks
+  # track pod capacity, request volume, resource availability; retrieval
+  # commons tracks query load, index freshness, coverage gaps. Monitoring IS
+  # operation in the LM-Dawn mode.
+actant_type: place
+mode_set: [TEC, ORG, MOR, NET]
+  # TEC: protocol-design and engineering practice (ActivityPub, Matrix spec
+  #   work; instance administration; retrieval indexing infrastructure).
+  # ORG: federated governance (instance admin collectives, mutual-aid pod
+  #   structures, commons steering committees).
+  # MOR: ethical commitments to care, reciprocity, and anti-capture
+  #   (mutual-aid ethos; commons stewardship; Spade solidarity logic).
+  # NET: the place IS primarily a network-mode machine — Latour NET mode
+  #   (circulation without detour) is the dominant operational grammar.
+  #   [Note: LM-distinctive modes LIV/ECO absent from v0.1 ModeCode enum;
+  #    NET is the closest available approximation for a flow-constituted place.]
+gravitational_weight: 0.30
+  # [EXTRAP] LM-Dawn rising signal; ~0.30 in 2020 (significant but not
+  # dominant vs. DM platforms); expected to grow through LM-Dawn trajectory.
+
+# ---- §3.4 Era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: infrastructure
+  # Primary pace layer: the protocol substrate is the OPP; ActivityPub,
+  # Matrix, TCP/IP are obligatory passage points for federation. Secondary
+  # (in description): culture (commons practices, mutual-aid ethos) and
+  # commerce (hosting costs, cooperative revenue).
+regime: chaotic
+  # Wave 0 LM invariant (Cynefin chaotic): the place-form is emergent,
+  # without stable OPP dominance; novel probe-and-respond required;
+  # moderation crises, protocol forks, and mutual-aid surge-events are
+  # signals that the system operates in Cynefin chaotic mode.
+machine_lifespan: 300
+  # [CANON-trend; EXTRAP-LM-value] Wave 0 LM lifespan trend applied.
+motor: null
+  # HARD INVARIANT §12.1.2 — LM machines MUST set motor=null (Wave 0 Q2).
+  # The Digital-Network Place has no source telos of Progress; it operates
+  # through federated-protocol self-organization, not pulled toward an
+  # extrinsic goal (fiat progress) or pushed by independent small-scale
+  # forces (DM-push). The place-form is emergent in the Massey sense:
+  # constituted by the throwntogetherness of flows, not directed by a motor.
+motor_secondary: null
+heavy_or_light: light
+  # Platform-asymmetric: the coordination infrastructure (protocols, APIs,
+  # federation software) is light relative to DM cloud hardware; the place
+  # itself is constituted by information flows, not physical weight.
+  # However: the underlying DM cloud infrastructure (AWS, Azure, Cloudflare)
+  # on which fediverse instances run is heavy. The place-form itself is light;
+  # its substrate dependencies are heavy (see cross_era_couplings).
+
+# ---- §3.5 Stress / pressure / pathway ----
+landscape_pressure:
+  - name: platform_capture_resistance_pressure
+    target_regimes: [proprietary_social_platform, behavioral_surplus_extraction, attention_economy]
+    intensity: 0.70
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: phase-1-batch-3j-place-2026-05-26
+  - name: mutual_aid_coordination_demand_surge
+    target_regimes: [charity_sector_gatekeeping, nonprofit_regulatory_capture]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: phase-1-batch-3j-place-2026-05-26
+  - name: knowledge_commons_access_pressure
+    target_regimes: [academic_paywall_system, proprietary_search, publisher_monopoly]
+    intensity: 0.65
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: phase-1-batch-3j-place-2026-05-26
+pressure_response: reorganize
+  # Not collapse; the place-form reorganizes in response to capture attempts
+  # (Twitter/X collapse → Mastodon surge; platform-enshittification →
+  # federation fork; disaster → mutual-aid surge). Reorganize is the
+  # canonical LM pressure response.
+transition_pathway: de_alignment_re_alignment
+  # DM proprietary platform de-aligns from user needs (enshittification);
+  # LM federated-protocol place re-aligns. Not a simple substitution
+  # (DM platforms persist); a de-alignment/re-alignment dynamic.
+geels_level: niche
+  # LM-Dawn niche inside consolidated DM platform regime; not yet
+  # regime-level; landscape-level only for protocol-design governance.
+
+# ---- §3.6 Cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+  # [EXTRAP] The place-form is a late-TEP5 (ICT paradigm) emergence;
+  # ActivityPub and the fediverse are ICT-era protocols. The TEP6
+  # (AI/biotech) dimension is emerging through LLM-mediated retrieval
+  # commons and AI-assisted mutual-aid coordination (speculative).
+tep_paradigm_secondary: tep6_ai_biotech
+  # [EXTRAP] AI-mediated retrieval (embedding, RAG) is making the
+  # retrieval-commons dimension of Digital-Network Place increasingly
+  # TEP6-adjacent. Contested but growing signal.
+tep_paradigm_contested: true
+  # Whether Digital-Network Place represents a TEP5-extension or a
+  # genuinely new TEP7/LM paradigm is disputed in the literature.
+tep_phase: irruption
+  # 2020s: irruption phase for LM-Dawn coordination forms.
+tep_period: installation
+  # Derived: installation ⊇ {irruption}. The distributed-protocol
+  # installation phase (2008–2035 [EXTRAP]) is underway.
+kondratiev_wave: K6
+  # [EXTRAP] LM-Dawn coordination forms are K6 (AI/biotech wave) early.
+kondratiev_phase: K_A
+  # K_A (expansion); still early in the wave.
+secular_cycle_phase: disintegrative
+  # Turchin: Digital-Network Place emerges in the disintegrative secular
+  # cycle window (DM institutions losing legitimacy; mutual aid fills gaps).
+wallerstein_position_geographic: contested
+  # Non-geographic Place; wallerstein_position_geographic is approximate.
+  # The place spans core (EU, North America) + periphery (digital diaspora
+  # networks, Global South retrieval commons users). `contested` is the
+  # most honest encoding for a non-bounded place.
+wallerstein_position_functional: semi_periphery
+  # Functional positioning: the place operates at semi-peripheral
+  # governance capacity relative to DM platform dominance; not yet
+  # core-power sufficient in 2020.
+dm_current: null
+  # DM-Day specific field; LM card leaves null (§B.12).
+artifact_type_in_2026: live
+  # Active and growing in 2026; fediverse, mutual-aid networks, and
+  # retrieval commons are all operational. Not zombie/ghost.
+
+# ---- §3.7 Temporal ----
+t_emerge: 2008
+  # Wikipedia / arXiv mature by 2008; financial crisis catalyzes
+  # alternative-finance and mutual-aid experiments; ActivityPub precursors
+  # (OStatus, Statusnet) emerge 2008–2010. 2008 = LM-Dawn emergence threshold.
+t_active_start: 2017
+  # Mastodon launch (April 2017) + MADR formation (2017) = the place-form
+  # becomes operationally significant with multiple constituent machines
+  # actively operational simultaneously.
+t_active_end: null
+  # Ongoing [EXTRAP]: expected to grow throughout LM-Dawn; t_active_end
+  # is [EXTRAP-2150] per the LM-Dawn extrapolation window.
+
+# ---- §3.7 Place-extra fields (§7) ----
+flows_in:
+  # Massey identity-by-touch: the place IS constituted by these flows.
+  # All paths are [STUB-target] — path cards not yet authored in Phase 1.
+  - path:federation-protocol-traffic-2020
+    # [STUB-target] ActivityPub federation events: posts, boosts, follows,
+    # replies routed across instances. The primary constitutive flow of
+    # the fediverse dimension of this place.
+  - path:voluntary-attention-inflows-2020
+    # [STUB-target] Voluntary attention contributions from participants:
+    # wiki edits, mutual-aid resource listings, fediverse posts, commons
+    # contributions. Non-extracted attention (contrast with DM behavioral
+    # surplus). The gift-economy substrate.
+  - path:peer-witnessing-event-flows-2020
+    # [STUB-target] Peer-witnessing and solidarity-signal flows: mutual aid
+    # requests visible to network, dissident-information sharing, crisis
+    # notification cascades (Castells "networks of outrage and hope").
+  - path:mutual-aid-call-response-flows-2020
+    # [STUB-target] Mutual-aid call-and-response flows: resource requests
+    # (food, medicine, rides, childcare) routed through pod coordination
+    # networks. The mutual-aid dimension's constitutive flow.
+flows_out:
+  - path:federated-protocol-publication-flows-2020
+    # [STUB-target] Federated-protocol publications: posts, articles, media
+    # routed outward across the fediverse to subscribing instances. The
+    # primary output flow of the fediverse dimension.
+  - path:mutual-aid-coordination-broadcast-flows-2020
+    # [STUB-target] Mutual-aid coordination broadcasts: pod formation
+    # announcements, resource-availability updates, request-fulfillment
+    # confirmations. The mutual-aid dimension's output flow.
+  - path:retrieval-knowledge-broadcast-flows-2020
+    # [STUB-target] Retrieval-knowledge broadcasts: Wikipedia content
+    # served, arXiv preprints downloaded, Internet Archive records delivered,
+    # Wikidata queries answered. The retrieval-commons output flow.
+  - path:dissident-information-routes-2020
+    # [STUB-target] Dissident-information routes: Sci-Hub access, Tor-
+    # mediated retrieval, encrypted messaging traffic, VPN-routed access
+    # to blocked content. The capture-resistance dimension's output flow.
+
+local_time_rate: 6.0
+  # [EXTRAP] Multi-rate place; 6.0 is a representative scalar. See
+  # description for full treatment. Higher than DM bounded-place hubs
+  # because asynchronous-distributed-coordination dominates the
+  # information-flow timescale. Massey/Castells framing: the place lacks
+  # a single tempo; the scalar is an imposed measurement convention.
+
+place_subtype: generic
+  # Canonical non-bounded Massey-Place. The PlaceSubtype enum has 3
+  # bounded values (global_city, polity, region) + 1 non-bounded value
+  # (generic). generic encodes that Digital-Network Place is constituted
+  # by flows, not by geographic location or political authority.
+
+lat: null
+lon: null
+  # Explicitly null: non-bounded Place has no point coordinates.
+  # Null encodes the Massey-non-bounded nature. This is the correct
+  # value, not a gap.
+
+spatial_extent: continent
+  # [EXTRAP] Non-bounded Place workaround: `continent` is the most
+  # expansive enum value (city / city_state / region / empire / continent).
+  # Used to signal "spans continents" (the fediverse has nodes on all
+  # inhabited continents; retrieval commons serves planetary users).
+  # [SCHEMA-GAP-NOTE]: spatial_extent enum has no `planetary` value and
+  # no `null-for-non-bounded` affordance; `continent` is the closest
+  # approximation. A `non_bounded` or `planetary` enum value is needed
+  # for non-geographic Place cards in v0.2.
+
+gawc_tier: null
+  # Digital-Network Place is outside Sassen's global-city-of-locations
+  # frame. GaWC tier is defined for geographic APS-command-function cities;
+  # non-geographic places are outside this measurement domain.
+
+scaling_state:
+  scaling_era: LM
+  pre_1962_proxy: null
+  beta_socioeconomic: null
+    # [EXTRAP] West/Ortman scaling laws require bounded cities; non-bounded
+    # place has no reliable beta estimate.
+  beta_innovation: null
+    # [EXTRAP] Same: not applicable to non-bounded place.
+  eci: null
+    # Not applicable: ECI is a product-space metric for geographic economies.
+    # Digital-Network Place does not export physical commodities.
+  capability_bundle:
+    - "protocol-design-and-federation-engineering"
+    - "federated-coordination-without-platform-capture"
+    - "mutual-aid-surge-response"
+    - "retrieval-commons-curation"
+    - "capture-resistant-infrastructure-operation"
+    - "liveness-fluctuation-tolerance-engineering"
+    - "non-bounded-place-governance"
+    - "commons-based-peer-production"
+  product_diversity: null
+    # Not applicable: non-commodity place.
+  canon_flag: "[EXTRAP]"
+
+power_geometry_position:
+  mobility_score: 0.75
+    # [EXTRAP] High outbound mobility of flows: federated posts route to
+    # any subscribing instance; mutual-aid broadcasts reach pods across
+    # cities; retrieval commons serves planetary users. Mobility is
+    # structurally high by design (no walled garden).
+  connectivity_score: 0.55
+    # [EXTRAP] Moderate-high connectivity: the fediverse is genuinely
+    # distributed and has moderate global coverage; retrieval commons has
+    # planetary reach; but mutual-aid coordination remains locally dense
+    # and globally thin. 0.55 reflects the LM-Dawn partial-coverage state.
+  agency_over_flows: 0.60
+    # [EXTRAP] Moderate agency: participants and instance operators have
+    # more agency over flows than DM platform users (no algorithmic
+    # engagement maximization; no behavioral-surplus extraction; can fork
+    # and leave). But agency is constrained by DM infrastructure dependencies
+    # (AWS/Azure cloud substrate; Cloudflare middleware; ICANN/IETF protocols).
+
+# ---- §3.8 Inputs / outputs / couplings ----
+inputs:
+  - name: voluntary_attention_and_labor_contributions
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+      # [STUB-commodity-enum-gap] No enum value for voluntary-attention-
+      # contributions / gift-economy labor. Smil enum is matter/energy
+      # focused; digital coordination inputs are absent.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: Benkler
+        work: "The Wealth of Networks"
+        year: 2006
+        confidence_class: High
+      - author: Wave-0
+        work: "LM core state variables"
+        year: 2026
+        confidence_class: High
+
+  - name: device_and_infrastructure_substrate_inputs
+    flow_type: matter
+    delanda_flow: material
+    commodity: null
+      # [STUB-commodity-enum-gap] Server hardware, cable infrastructure,
+      # semiconductor devices — no single Smil commodity captures this
+      # composite (not `steel`; not `electricity` alone; `copper` is partial).
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: Castells
+        work: "The Rise of the Network Society"
+        year: 1996
+        confidence_class: High
+
+  - name: protocol_design_and_rfcs
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.70
+    sources:
+      - author: ActivityPub-W3C
+        work: "ActivityPub W3C Recommendation"
+        year: 2018
+        confidence_class: Medium-High
+
+  - name: digital_coordination_protocol_traffic
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+      # [STUB-commodity-enum-gap] federation-events, protocol-traffic-bytes
+      # are not in the Commodity enum.
+    is_flow: true
+    programmer_machine_id: machine:icann-ietf-w3c-internet-governance-1998
+      # Castells rule: is_flow=true; TCP/IP/HTTP protocol stack (governed by
+      # ICANN/IETF/W3C) is the programmer machine for these flows.
+    volume: 1.0e+9
+    unit: events/yr
+    directionality: bidirectional
+    temporal_signature: continuous
+    materiality: digital
+    is_blocked: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Castells
+        work: "The Rise of the Network Society"
+        year: 1996
+        confidence_class: High
+      - author: phase-1-batch-3j-place
+        work: "speculative order-of-magnitude; no reliable public figure for cross-instance fediverse traffic"
+        year: 2026
+        confidence_class: Low
+
+outputs:
+  - name: federated_coordination_without_platform_capture
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+      # [STUB-commodity-enum-gap] federated-coordination-events have no
+      # Commodity enum value.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: Massey
+        work: "For Space"
+        year: 2005
+        confidence_class: High
+      - author: Benkler
+        work: "The Wealth of Networks"
+        year: 2006
+        confidence_class: High
+
+  - name: capture_resistant_knowledge_access
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+      # [STUB-commodity-enum-gap] retrieval-queries-served has no enum value.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.60
+    sources:
+      - author: Benkler
+        work: "The Wealth of Networks"
+        year: 2006
+        confidence_class: High
+      - author: Wave-0
+        work: "capture_resistance_index definition"
+        year: 2026
+        confidence_class: High
+
+  - name: mutual_aid_coordination_output
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+      # [STUB-commodity-enum-gap] mutual-aid-actions-coordinated has no
+      # Commodity enum value.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: Spade
+        work: "Mutual Aid: Building Solidarity During This Crisis"
+        year: 2020
+        confidence_class: High
+
+  - name: liveness_fluctuation_tolerant_infrastructure
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.45
+    sources:
+      - author: Castells
+        work: "The Rise of the Network Society"
+        year: 1996
+        confidence_class: High
+      - author: Wave-0
+        work: "LM liveness-fluctuation-tolerance concept"
+        year: 2026
+        confidence_class: Medium-High
+
+target: >
+  Constitute a non-geographic, non-bounded Place through distributed
+  protocol flows — fediverse federation, mutual-aid coordination, and
+  retrieval commons — that sustains coordination without platform capture,
+  without single-point-of-failure, and without telos of Progress.
+  The place-form is constituted by the throwntogetherness (Massey) of
+  protocols, contributors, and flows: no motor, no central command, no
+  geographic address. Liveness-fluctuation-tolerance is the primary
+  LM-distinctive output: the place continues under partial failure.
+
+# ---- Intra-LM couplings (§9.1 Coupling — same parent_machine=LM) ----
+couplings:
+  - id: coupling:digital-network-place-contains-fediverse-protocol-collective
+    target_id: machine:fediverse-protocol-collective-class
+    kind: contains
+    strength: 0.85
+    confidence: 0.65
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    temporal_window: [2017, null]
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: coupling:digital-network-place-contains-mutual-aid-network
+    target_id: machine:mutual-aid-network-scale-class
+    kind: contains
+    strength: 0.80
+    confidence: 0.60
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    temporal_window: [2017, null]
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: coupling:digital-network-place-contains-retrieval-knowledge-commons
+    target_id: machine:retrieval-knowledge-commons-class
+    kind: contains
+    strength: 0.80
+    confidence: 0.60
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    temporal_window: [2017, null]
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: coupling:digital-network-place-mutualistic-with-bioregional-rewilding
+    target_id: machine:bioregional-rewilding-2020
+    kind: mutualistic_coupling
+    strength: 0.45
+    confidence: 0.40
+    canon_flag: "[EXTRAP]"
+    causal_kind: behavioral
+    temporal_window: [2020, null]
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+# ---- Cross-era couplings (§9.2 CrossEraCoupling — targets: MM or DM) ----
+# LM SOFT RULE §12.2.2: ≥3 required to MM/DM. This card has 9.
+# Each target verified parent_machine ≠ LM (see inline comments).
+cross_era_couplings:
+
+  # ---- MM targets (2 couplings) ----
+
+  - id: cross_era:digital-network-place-sublimation-mm-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830
+    # parent_machine: MM — cross-era rule satisfied
+    kind: sublimation_coupling
+    path_type: semiotic
+    temporal_window: [2017, null]
+    strength: 0.55
+    severity_scalar: 0.60
+    confidence: 0.40
+    observable_signal: >
+      The MM newspaper-broadcast information substrate (centralized
+      editorial OPP: newspaper printing, broadcast licensing, editorial
+      gatekeeping) is rendered structurally passive-obsolete by the
+      federated-protocol information substrate of Digital-Network Place.
+      The federated place provides information flow without editorial
+      gatekeeping; any instance can publish; any subscriber can aggregate.
+      The MM OPP (centralized editorial control as the obligatory passage
+      point for public information) becomes irrelevant for populations
+      routing through the fediverse / retrieval commons. Sublimation:
+      the digital-network-place does not NEED the newspaper-broadcast
+      machine; it simply routes around it. The older machine's operational
+      grammar (editorial gatekeeping) becomes passive noise.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: cross_era:digital-network-place-zombie-dependency-fiat-money
+    target_id: machine:federal-reserve-system-1913
+    # parent_machine: MM — cross-era rule satisfied
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [2017, null]
+    strength: 0.60
+    severity_scalar: 0.55
+    confidence: 0.40
+    observable_signal: >
+      Digital-Network Place operates through fiat-money substrate (hosting
+      costs paid in USD/EUR; Mastodon donations in fiat; Wikipedia endowment
+      in USD; mutual-aid funds in fiat). The MM Federal Reserve system and
+      fiat money infrastructure is a zombie dependency: the place depends
+      on fiat for operational costs, yet the fiat system cannot reproduce
+      the conditions of trust and solidarity that make the place work
+      (reciprocity, care, anti-capture norms are not fiat-fungible).
+      LM alt-finance experiments (cooperative finance, mutual credit,
+      stablecoin experiments) are attempting to reduce this dependency
+      [EXTRAP] but have not succeeded at scale in 2020.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  # ---- DM targets (7 couplings) ----
+
+  - id: cross_era:digital-network-place-sublimation-silicon-valley
+    target_id: place:silicon-valley-1990
+    # parent_machine: DM — cross-era rule satisfied
+    kind: sublimation_coupling
+    path_type: semiotic
+    temporal_window: [2017, null]
+    strength: 0.50
+    severity_scalar: 0.55
+    confidence: 0.35
+    observable_signal: >
+      Silicon Valley 1990 (DM) is the bounded cluster-region global-city
+      form for digital-platform capitalism: APS firms colocated, VC flows
+      concentrated, startup grammar (exit → IPO → platform dominance) as
+      the OPP. Digital-Network Place renders the Silicon Valley OPP
+      structurally incomplete: the federated-protocol place produces
+      coordination infrastructure WITHOUT the SV command-function bundle
+      (no Series A, no IPO, no platform dominance requirement). The SV
+      form is not destroyed but its OPP (command-function geographic
+      colocalization as the obligatory path to digital infrastructure)
+      becomes passive for populations routing through the fediverse /
+      mutual-aid / retrieval commons. Sublimation: the digital-network-
+      place makes the bounded-place form unnecessary for many coordination
+      functions, not through direct replacement but through route-around.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: cross_era:digital-network-place-sublimation-proprietary-social-platform
+    target_id: machine:info-substrate-social-platform-1995
+    # parent_machine: DM — cross-era rule satisfied
+    kind: sublimation_coupling
+    path_type: semiotic
+    temporal_window: [2017, null]
+    strength: 0.55
+    severity_scalar: 0.60
+    confidence: 0.40
+    observable_signal: >
+      The DM proprietary social-platform (Twitter, Facebook, Instagram,
+      TikTok) constitutes an OPP for social coordination based on
+      behavioral-surplus extraction and algorithmic engagement maximization.
+      The fediverse dimension of Digital-Network Place renders this OPP
+      structurally passive-obsolete for populations who route through
+      ActivityPub-federated instances: the fediverse provides social
+      coordination without behavioral-surplus extraction, without
+      engagement-maximization algorithms, without a single company
+      controlling the moderation grammar. The older DM OPP (proprietary
+      platform as obligatory passage for social coordination) becomes
+      irrelevant for federated participants. Sublimation dynamics
+      accelerated by Twitter/X enshittification 2022–2024 (Doctorow):
+      the route-around became operationally available when the DM platform
+      actively degraded.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: cross_era:digital-network-place-substrate-provision-internet-governance
+    target_id: machine:icann-ietf-w3c-internet-governance-1998
+    # parent_machine: DM — cross-era rule satisfied
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [2017, null]
+    strength: 0.90
+    severity_scalar: 0.85
+    confidence: 0.80
+    observable_signal: >
+      The DM internet-governance complex (ICANN/IETF/W3C) provides the
+      foundational protocol substrate that enables Digital-Network Place:
+      TCP/IP, HTTP, DNS, and W3C web standards are the obligatory passage
+      points for any federated protocol (ActivityPub runs over HTTPS;
+      Matrix runs over HTTP/WebSocket; retrieval commons is served via
+      HTTP). Without ICANN/IETF/W3C substrate, the digital-network-place
+      cannot exist. Asymmetric: the internet-governance substrate does not
+      benefit from or depend on the LM place-form specifically.
+    programmer_machine_id: null
+      # substrate_provision: programmer_machine_id null per Castells rule.
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: cross_era:digital-network-place-substrate-provision-aws-cloud
+    target_id: machine:aws-cloud-infrastructure-2006
+    # parent_machine: DM — cross-era rule satisfied
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [2017, null]
+    strength: 0.75
+    severity_scalar: 0.70
+    confidence: 0.70
+    observable_signal: >
+      The uncomfortable LM dependency on DM cloud infrastructure: most
+      Mastodon instances, Wikipedia servers, and retrieval-commons
+      infrastructure run on DM cloud substrate (AWS, Hetzner, OVH, DigitalOcean).
+      The digital-network-place depends on AWS-class cloud infrastructure
+      for compute, storage, and CDN — substrate it cannot yet replicate
+      at scale with LM-native infrastructure. This is a load-bearing
+      dependency that the LM ethos (capture resistance) is structurally
+      uncomfortable with: the place is built on DM cloud substrates
+      controlled by DM corporations (AWS ToS can remove instances;
+      Cloudflare bandwidth policies affect fediverse traffic). The LM
+      response is diversification (self-hosted instances, Hetzner, OVH)
+      but the DM substrate_provision dependency is not yet resolved.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: cross_era:digital-network-place-mutualistic-linux-open-source
+    target_id: machine:linux-open-source-ecosystem-1991
+    # parent_machine: DM — cross-era rule satisfied
+    kind: mutualistic_coupling
+    path_type: technological
+    temporal_window: [2017, null]
+    strength: 0.80
+    severity_scalar: null
+    confidence: 0.75
+    observable_signal: >
+      Symmetric reinforcement: the Linux/open-source ecosystem provides
+      the technical substrate underpinning all fediverse software (Mastodon
+      = Ruby on Rails on Linux; PeerTube = Node.js on Linux; Lemmy = Rust
+      on Linux; retrieval commons infrastructure runs on Linux servers).
+      In return, the Digital-Network Place generates new Linux users,
+      self-hosting practitioners, and sysadmin communities that contribute
+      back to Linux ecosystem development, bug reports, and security patches.
+      Both sides materially gain (oq-6-5 mutualistic_coupling patch).
+      The Linux ecosystem grows its community of practice; the digital-
+      network-place gains its non-proprietary operational substrate.
+    programmer_machine_id: machine:linux-open-source-ecosystem-1991
+      # technological path_type + mutualistic: programmer non-null per
+      # Castells convention (Linux engineers deliberately route through
+      # the open-source substrate).
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: cross_era:digital-network-place-mutualistic-wikipedia
+    target_id: machine:wikipedia-2001
+    # parent_machine: DM — cross-era rule satisfied
+    kind: mutualistic_coupling
+    path_type: technological
+    temporal_window: [2017, null]
+    strength: 0.75
+    severity_scalar: null
+    confidence: 0.70
+    observable_signal: >
+      Wikipedia is a constitutive node of the digital-network-place:
+      it is simultaneously an inhabitant of the place (commons-based peer
+      production, LM-style coordination) and a substrate that the place
+      depends on (retrieval commons anchors to Wikipedia knowledge graph).
+      Mutualistic: the digital-network-place's federated-protocol commons
+      norms (transparency, community moderation, anti-capture governance)
+      reinforce Wikipedia's operational grammar; Wikipedia's open-data
+      outputs (Wikidata, DBpedia, Wikimedia Commons) feed back into the
+      retrieval-commons and LLM-assisted coordination infrastructure of
+      the digital-network-place. Both sides materially gain.
+    programmer_machine_id: machine:wikipedia-2001
+      # technological path_type + mutualistic: programmer non-null.
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+  - id: cross_era:digital-network-place-parasitic-google-search
+    target_id: machine:google-search-advertising-1998
+    # parent_machine: DM — cross-era rule satisfied
+    kind: parasitic_extraction
+    path_type: technological
+    temporal_window: [2017, null]
+    strength: 0.50
+    severity_scalar: 0.40
+    confidence: 0.40
+    observable_signal: >
+      The retrieval-commons dimension of Digital-Network Place extracts
+      value from the Google Search infrastructure without sustaining it:
+      Wikipedia content (indexed by Google) drives Google's PageRank
+      quality signals; fediverse content (indexed by some Google crawlers)
+      improves Google's semantic coverage; but retrieval-commons users
+      increasingly route around Google (Sci-Hub, arXiv direct, Internet
+      Archive) rather than through it. The LM place extracts the
+      infrastructure quality-signal value from the Google substrate while
+      reducing Google's behavioral-surplus extraction opportunity (Wikipedia
+      readers who go directly to Wikipedia do not see Google ads).
+      Programmer_machine_id: the retrieval-commons operators (Wikimedia,
+      arXiv, Internet Archive) deliberately route their content through
+      open protocols rather than Google-exclusive indexing.
+    programmer_machine_id: machine:retrieval-knowledge-commons-class
+      # [STUB-target-partially-on-disk] LM class card; used as programmer.
+      # Castells rule: technological + parasitic_extraction → programmer non-null.
+    canon_flag: "[EXTRAP]"
+    causal_kind: behavioral
+    wave_source: phase-1-batch-3j-place-2026-05-26
+
+# ---- §3.9 Lineage ----
+# Digital-Network Place does NOT use successor_of: this is a NEW place-form,
+# not a temporal successor of any prior bounded-place hub. Massey's framing:
+# non-bounded place is not a successor to bounded place; it is a different
+# ontological form. No lineage fields set.
+successor_of: null
+preceded_by: null
+identity_lineage_id: null
+succession_type: null
+typology_break_pattern: null
+succession_date_range: null
+lineage_substrate: null
+
+# ---- §3.10 Snapshots / state ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.65
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+      # LM cross-era prediction state; counterfactual rung [EXTRAP].
+    canon_flag: "[CANON-definition; EXTRAP-2020-metric]"
+    confidence: 0.45
+    sources:
+      - author: Wave-0
+        work: "capture_resistance_index definition"
+        year: 2026
+        confidence_class: High
+      - author: Benkler
+        work: "The Wealth of Networks"
+        year: 2006
+        confidence_class: High
+    wave_source: wave-0
+    # HIGH: 0.65 — federated-protocol design + diversity-of-instances +
+    # forking-as-governance-mechanism resist capture. The fediverse is
+    # specifically designed so that no single actor can extract
+    # behavioral surplus from all participants simultaneously.
+
+  - name: coordination_yield_index
+    value: 0.50
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Wave-0
+        work: "coordination_yield_index definition"
+        year: 2026
+        confidence_class: High
+      - author: Castells
+        work: "The Rise of the Network Society"
+        year: 1996
+        confidence_class: High
+    wave_source: wave-0
+    # MODERATE: 0.50 — coordination is real (mutual-aid COVID surge
+    # showed operational capacity) but slower and less legible than
+    # DM platform coordination (Amsterdam 1650: 0.85; NYC 2000: ~0.75).
+    # The absence of algorithmic amplification means coordination relies
+    # on voluntary attention and is inherently lower-yield.
+
+  - name: self_organized_criticality_proximity
+    value: 0.70
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Castells
+        work: "The Rise of the Network Society"
+        year: 1996
+        confidence_class: High
+      - author: Wave-0
+        work: "self_organized_criticality_proximity definition"
+        year: 2026
+        confidence_class: Medium-High
+    wave_source: wave-0
+    # HIGH: 0.70 — protocol-traffic exhibits scale-free patterns
+    # (federation traffic follows power-law degree distributions);
+    # mutual-aid surge-and-ebb shows classic SOC dynamics (small events
+    # most common; occasional large-scale coordination cascades). The
+    # distributed-protocol place is a classic SOC system.
+
+  - name: liveness_temporal_coupling
+    value: 0.65
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Wave-0
+        work: "liveness_temporal_coupling definition"
+        year: 2026
+        confidence_class: Medium-High
+    wave_source: wave-0
+    # HIGH: 0.65 — the place is live-without-being-always-on;
+    # surge-cadence is real (COVID mutual-aid surge; Twitter migration
+    # surge; disaster-response surge). Liveness-fluctuation-tolerance
+    # is the canonical LM signature of this place-form: the place
+    # continues under partial failure (instance outages, pod dissolution,
+    # mirror rotation) through redundancy and re-routing.
+
+  - name: divergence_index
+    value: 0.70
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Wave-0
+        work: "divergence_index definition"
+        year: 2026
+        confidence_class: High
+    wave_source: wave-0
+    # HIGH: 0.70 — multiple incompatible protocols proliferate
+    # (ActivityPub vs. AT Protocol vs. Matrix vs. Nostr); mutual-aid
+    # pod structures diverge by locality; retrieval commons uses
+    # different indexing approaches. Divergence is a design feature
+    # (pluralism) not a failure mode.
+
+  - name: pluralism_index
+    value: 0.80
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Massey
+        work: "For Space"
+        year: 2005
+        confidence_class: High
+      - author: Wave-0
+        work: "pluralism_index definition"
+        year: 2026
+        confidence_class: High
+    wave_source: wave-0
+    # VERY HIGH: 0.80 — the whole point of the Digital-Network Place is
+    # to enable plural protocols, communities, practices, and governance
+    # without a single authoritative OPP. Massey: the place is constituted
+    # by the coexistence of difference.
+
+  - name: mutual_intelligibility
+    value: 0.45
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.30
+    sources:
+      - author: Wave-0
+        work: "mutual_intelligibility definition"
+        year: 2026
+        confidence_class: Medium-High
+    wave_source: wave-0
+    # MODERATE: 0.45 — cross-protocol intelligibility is partial. A
+    # Mastodon user and a Nostr user can in principle bridge, but in
+    # practice many protocol communities are siloed. Mutual-aid pods
+    # in different cities use incompatible coordination forms. The
+    # retrieval commons is accessible to all but navigated differently
+    # by different communities.
+
+  - name: legibility_overhead
+    value: 0.65
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Wave-0
+        work: "legibility_overhead definition"
+        year: 2026
+        confidence_class: Medium-High
+      - author: Benkler
+        work: "The Wealth of Networks"
+        year: 2006
+        confidence_class: High
+    wave_source: wave-0
+    # HIGH: 0.65 — the place is harder to legibilize than bounded-place
+    # hubs. No single address, no single census, no single authority.
+    # High legibility_overhead is a feature (capture resistance) but a
+    # cost (coordination requires explicit effort; new participants face
+    # high onboarding cost). The DM platform's low legibility_overhead
+    # (algorithmic amplification does the work) is precisely what
+    # Digital-Network Place gives up for capture resistance.
+
+  - name: network_centrality
+    value: 0.30
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Castells
+        work: "The Rise of the Network Society"
+        year: 1996
+        confidence_class: High
+    wave_source: wave-0
+    # DECENTRALIZED: 0.30 — deliberately distributed; no single node
+    # approaches the centrality of a DM platform. The fediverse relay
+    # graph shows large-instance hubs (mastodon.social, fosstodon.org)
+    # but no single-node dominance comparable to Twitter peak (2020).
+
+  - name: gravitational_weight
+    value: 0.30
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.30
+    sources:
+      - author: phase-1-batch-3j-place
+        work: "LM-Dawn weak-signal gravitational assessment 2020"
+        year: 2026
+        confidence_class: Low
+    wave_source: phase-1-batch-3j-place-2026-05-26
+    # RISING: 0.30 at 2020 EXTRAP; LM-Dawn early; expected to grow.
+
+  - name: opp_strength
+    value: 0.35
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.30
+    sources:
+      - author: phase-1-batch-3j-place
+        work: "LM-Dawn pre-apogee OPP assessment"
+        year: 2026
+        confidence_class: Low
+    wave_source: phase-1-batch-3j-place-2026-05-26
+    # RISING: 0.35 EXTRAP; LM-Dawn pre-apogee. Not yet indispensable
+    # at planetary scale; growing as fediverse + retrieval-commons
+    # demonstrate operational reliability.
+
+  - name: delanda_territorialization
+    value: 0.15
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: DeLanda
+        work: "Assemblage Theory"
+        year: 2016
+        confidence_class: High
+    wave_source: wave-1-delanda
+    # VERY LOW: 0.15 — deliberately deterritorializing; the place resists
+    # fixed territorial identity. Massey's non-bounded place is the
+    # theoretical articulation of this anti-territorialization logic.
+    # No geographic address; forking-as-governance removes even the
+    # "home server" territorial anchor.
+
+  - name: delanda_coding
+    value: 0.40
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: DeLanda
+        work: "Assemblage Theory"
+        year: 2016
+        confidence_class: High
+    wave_source: wave-1-delanda
+    # VARIABLE: 0.40 (protocol-layer is highly coded; ActivityPub spec
+    # is precise; mutual-aid practices are informal; commons governance
+    # is semi-formal). The 0.40 average captures the bimodal coding:
+    # high protocol-layer + low social-practice-layer.
+
+  - name: proletarianization_risk
+    value: 0.35
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Stiegler
+        work: "Automatic Society vol.1"
+        year: 2016
+        confidence_class: Medium
+      - author: Wave-0
+        work: "proletarianization_risk LM relevance"
+        year: 2026
+        confidence_class: High
+    wave_source: wave-0
+    # MODERATE: 0.35 — participants who control protocols (instance
+    # admins, commons curators, mutual-aid pod coordinators) have low
+    # proletarianization risk because living competence is required.
+    # But participants who depend on DM-platform-mediated work (gig
+    # workers using DM platforms that intersect with the digital-network-
+    # place) face higher risk via the DM substrate dependency. The 0.35
+    # represents the average; the distribution is bimodal.
+
+  - name: fiat_progress_credibility
+    value: 0.30
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.30
+    sources:
+      - author: Rao
+        work: "World Machines — civilizational-era framing"
+        year: 2024
+        confidence_class: High
+    wave_source: wave-0
+    # LOW: 0.30 — many participants are explicitly post-fiat-progress
+    # (mutual-aid ethos rejects charity hierarchy; fediverse ethos rejects
+    # VC-backed growth narrative; retrieval-commons ethos rejects paywall
+    # progress). The place is constituted in part by the rejection of
+    # the MM/DM fiat-progress narrative.
+
+  - name: narrative_coherence
+    value: 0.35
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    pearl_rung: counterfactual
+    canon_flag: "[EXTRAP]"
+    confidence: 0.30
+    sources:
+      - author: Wave-0
+        work: "narrative_coherence definition"
+        year: 2026
+        confidence_class: High
+    wave_source: wave-0
+    # LOW-MODERATE: 0.35 — the place is emerging without a single
+    # coherent narrative. Multiple LM-Dawn frames compete: Massey's
+    # non-bounded place; Castells's space-of-flows; Benkler's networked
+    # information economy; Spade's mutual-aid solidarity; retrieval-
+    # commons-as-digital-public-library. No single frame dominates.
+
+  - name: regime
+    value: chaotic
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: Wave-0
+        work: "Cynefin regime assignment for LM"
+        year: 2026
+        confidence_class: High
+    wave_source: wave-0
+
+  - name: machine_lifespan
+    value: 300
+    unit: years
+    canon_flag: "[CANON-trend; EXTRAP-LM-value]"
+    confidence: 0.45
+    sources:
+      - author: Wave-0
+        work: "machine_lifespan LM trend"
+        year: 2026
+        confidence_class: High
+    wave_source: wave-0
+
+phase_snapshots:
+  - id: snap:digital-network-place-2017-2025-lm-dawn
+    era: LM
+    phase: dawn
+    year_range: [2017, 2025]
+    year_uncertainty: 25
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.60
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources: [{author: Wave-0, work: "capture_resistance_index", year: 2026, confidence_class: High}]
+        wave_source: wave-0
+      - name: network_centrality
+        value: 0.25
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: Castells, work: "The Rise of the Network Society", year: 1996, confidence_class: High}]
+        wave_source: wave-0
+      - name: liveness_temporal_coupling
+        value: 0.55
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: Wave-0, work: "liveness_temporal_coupling definition", year: 2026, confidence_class: Medium-High}]
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.25
+        canon_flag: "[EXTRAP]"
+        confidence: 0.30
+        sources: [{author: phase-1-batch-3j-place, work: "LM-Dawn gravitational assessment", year: 2026, confidence_class: Low}]
+        wave_source: phase-1-batch-3j-place-2026-05-26
+      - name: opp_strength
+        value: 0.25
+        canon_flag: "[EXTRAP]"
+        confidence: 0.30
+        sources: [{author: phase-1-batch-3j-place, work: "LM-Dawn pre-apogee OPP", year: 2026, confidence_class: Low}]
+        wave_source: phase-1-batch-3j-place-2026-05-26
+    archetype_distribution:
+      transformation: 0.60
+      continuation: 0.22
+      disciplined: 0.12
+      collapse: 0.06
+      # sum: 0.60 + 0.22 + 0.12 + 0.06 = 1.00 ✓
+    pace_layer_mismatch_stress: true
+      # Infrastructure-layer place embedded in commerce-layer DM dominant
+      # context — mismatch active in 2017–2025 window.
+    regime_fragility_counter: 4
+    brier_update:
+      prediction_id: pred:digital-network-place-2030-opp-strength
+      forecast_value: 0.25
+      realized_value: null
+      regime_tag: chaotic
+      forecast_style: fox
+      overconfidence_flag: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources: [{author: Wave-0, work: "world-machines-eras LM trajectory", year: 2026, confidence_class: High}]
+    wave_source: wave-0
+
+  - id: snap:digital-network-place-2040-lm-dawn-speculative
+    era: LM
+    phase: dawn
+    year_range: [2040, 2060]
+    year_uncertainty: 75
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.75
+        canon_flag: "[EXTRAP]"
+        confidence: 0.22
+        sources: [{author: Wave-0, work: "LM trajectory speculation", year: 2026, confidence_class: Low}]
+        wave_source: wave-0
+      - name: network_centrality
+        value: 0.40
+        canon_flag: "[EXTRAP]"
+        confidence: 0.20
+        sources: [{author: Castells, work: "The Rise of the Network Society", year: 1996, confidence_class: Low}]
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.50
+        canon_flag: "[EXTRAP]"
+        confidence: 0.20
+        sources: [{author: phase-1-batch-3j-place, work: "LM-Dawn 2050 speculative", year: 2026, confidence_class: Low}]
+        wave_source: phase-1-batch-3j-place-2026-05-26
+      - name: opp_strength
+        value: 0.55
+        canon_flag: "[EXTRAP]"
+        confidence: 0.20
+        sources: [{author: phase-1-batch-3j-place, work: "LM-Dawn 2050 speculative OPP", year: 2026, confidence_class: Low}]
+        wave_source: phase-1-batch-3j-place-2026-05-26
+    archetype_distribution:
+      transformation: 0.65
+      continuation: 0.18
+      disciplined: 0.12
+      collapse: 0.05
+      # sum: 0.65 + 0.18 + 0.12 + 0.05 = 1.00 ✓
+    pace_layer_mismatch_stress: false
+      # [EXTRAP]: by 2040-2060 pace-layer mismatch may partially resolve
+      # if federated-protocol infrastructure achieves governance-layer
+      # recognition (EU Digital Services Act analogs for fediverse; LM
+      # commons securing statutory public-good status).
+    regime_fragility_counter: 6
+    brier_update:
+      prediction_id: pred:digital-network-place-2050-gravitational-weight
+      forecast_value: 0.50
+      realized_value: null
+      regime_tag: chaotic
+      forecast_style: fox
+      overconfidence_flag: true  # honest: 2040-2060 is deeply speculative
+    canon_flag: "[EXTRAP]"
+    confidence: 0.20
+    sources: [{author: Wave-0, work: "LM trajectory speculation", year: 2026, confidence_class: Low}]
+    wave_source: wave-0
+
+tool_set_generations:
+  - generation_id: tools:digital-network-place-2017-2025
+    year_range: [2017, 2025]
+    tools:
+      - "ActivityPub (W3C 2018 — federated social protocol; Mastodon / Pixelfed / PeerTube / Lemmy)"
+      - "Matrix/Element (2014+ — federated encrypted messaging and group coordination)"
+      - "Wikipedia + Wikidata + Wikimedia Commons (retrieval commons substrate)"
+      - "Internet Archive / Wayback Machine (digital preservation commons)"
+      - "arXiv / Zenodo / Sci-Hub (open-access preprint and retrieval infrastructure)"
+      - "Mastodon (2016+, Ruby on Rails ActivityPub server; ~10M registered accounts 2023)"
+      - "Pod-coordination tools (Google Sheets, Airtable, Signal groups — MADR substrate)"
+      - "Big Door Brigade pod-mapping and resource-tracking tooling"
+    era: LM
+    notes: >
+      First-generation 2017–2025 tool set: heavy reliance on DM cloud substrate
+      (AWS, Hetzner, DigitalOcean) for fediverse instance hosting. Mutual-aid
+      coordination relies on DM-platform-adjacent tools (Signal, WhatsApp, Google Docs).
+      The LM place-form is constituted but its tooling is partially DM-substrate-
+      dependent — the uncomfortable substrate_provision coupling is operational.
+
+  - generation_id: tools:digital-network-place-2030s-speculative
+    year_range: [2030, 2050]
+    tools:
+      - "AT Protocol (2022+ — Bluesky; post-ActivityPub federated social; DID-based identity)"
+      - "Nostr (2021+ — cryptographic identity-based federated social)"
+      - "LLM-assisted commons curation (AI-mediated retrieval over open corpora)"
+      - "Decentralized identity protocols (DIDs, Verifiable Credentials, KERI)"
+      - "Self-hosted federated compute (edge-compute cooperatives reducing DM cloud dependency)"
+      - "Bioregional mutual-aid coordination protocols (digital-network-place + bioregional-rewilding coupling)"
+    era: LM
+    notes: >
+      [EXTRAP] speculative 2030s tool set. Assumes partial success in reducing DM
+      cloud infrastructure dependency; AT Protocol / Nostr gaining operational scale;
+      LLM-assisted retrieval-commons becoming standard for knowledge access without
+      proprietary search OPP.
+
+organizational_history:
+  - form_id: org:digital-network-place-protocol-collectives-2017
+    legal_form: "Distributed voluntary associations (no single legal shell; instance cooperatives, Wikimedia Foundation, Internet Archive 501(c)(3), mutual-aid pods)"
+    year_start: 2017
+    year_end: null
+    nesting: >
+      No hierarchical nesting: the Digital-Network Place is constituted by
+      a non-hierarchical assemblage of protocol collectives (ActivityPub
+      instance operators), knowledge commons (Wikimedia Foundation, Internet
+      Archive), and mutual-aid pods (MADR, Big Door Brigade, COVID-era networks).
+      Each has its own legal form; none is subordinate to a central entity.
+      This non-hierarchical organizational form IS the LM-distinctive feature.
+    notes: >
+      The organizational form is itself the experiment: can a Place be
+      constituted without a single legal entity governing it? The
+      Digital-Network Place 2020 says yes. Massey's non-bounded place does
+      not require organizational unity.
+
+# ---- §3.11 Per-machine Latour / DeLanda / pressure indices ----
+delanda_territorialization: 0.15
+  # Very low: deliberately deterritorializing; the place resists fixed
+  # territorial identity; no geographic address; forking-as-governance
+  # removes even the "home server" territorial anchor.
+delanda_coding: 0.40
+  # Variable: 0.40 average. Protocol-layer is highly coded (ActivityPub
+  # spec is precise; TCP/IP is rigidly coded); social-practice-layer is
+  # informal (mutual-aid norms are contextual; commons governance varies
+  # by community). Bimodal coding; 0.40 represents the informal layer
+  # weighted average.
+black_box_depth: 1
+  # Shallow: the place is intentionally transparent; open-source software
+  # makes the protocol substrate legible; commons governance is public;
+  # mutual-aid pod structures are explicitly non-hierarchical. Anti-
+  # black-boxing is a design principle.
+purification_index: 0.15
+  # Very low: the place explicitly mixes technical/social/political in
+  # the Latour sense; practitioners are aware of and resist purification
+  # moves (the fediverse is not "just technology"; mutual aid is not
+  # "just charity"; retrieval commons is not "just search").
+double_click_error: false
+  # Practitioners explicitly reject "transparent transfer" claims
+  # (federation is not "just Twitter without ads"; mutual aid is not
+  # "just a Google doc"; the place requires living competence to navigate).
+opp_strength: 0.35
+  # EXTRAP: LM-Dawn rising; not yet indispensable at planetary scale.
+proletarianization_risk: 0.35
+  # MODERATE: see state_variables above. Bimodal: low for protocol
+  # operators / commons curators / pod coordinators (living competence
+  # required); higher for participants whose work is DM-platform-mediated.
+
+# ---- §3.12 Containment / dynamics ----
+place_id: null
+  # Digital-Network Place is not contained within any bounded geographic
+  # place; it is non-bounded. null is correct.
+contained_machine_ids:
+  - machine:fediverse-protocol-collective-class     # on disk; LM
+  - machine:mutual-aid-network-scale-class          # on disk; LM
+  - machine:retrieval-knowledge-commons-class       # on disk; LM
+dynamics_model: abm
+  # Agent-based: heterogeneous protocol operators, mutual-aid pod
+  # coordinators, commons curators, and participants interact locally;
+  # no global telos drives dynamics; federation routing and mutual-aid
+  # coordination are emergent from local interactions.
+
+# ---- §3.13 Notable instances (class_card=true) ----
+notable_instances:
+  - instance_id: machine:mastodon-fediverse-network-2017
+    name: "The Mastodon / fediverse network (ActivityPub instances, 2017+)"
+    t_active_start: 2017
+    t_active_end: null
+    wallerstein_position_geographic: contested
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      The fediverse dimension of Digital-Network Place: ~10M registered
+      accounts across 8,000+ servers as of 2024. Stays as InstanceRef;
+      the fediverse-protocol-collective-class card is the class-level
+      encoding. The Mastodon network per se is an instance of the
+      fediverse dimension of the broader digital-network-place.
+
+  - instance_id: machine:mutual-aid-disaster-relief-instance-2017
+    name: "Mutual Aid Disaster Relief (MADR, 2017+)"
+    t_active_start: 2017
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: >
+      MADR: formed after Harvey 2017; active in COVID 2020; paradigmatic
+      LM mutual-aid coordination instance. promotion_candidate=true: MADR
+      has a distinct operational grammar (distributed pod coordination,
+      disaster-specific surge protocol) that warrants its own card when
+      Phase 1 close-out makes space. Referenced in mutual-aid-network-
+      scale-class as a notable instance; promote to own card at Phase 2.
+
+  - instance_id: machine:wikipedia-retrieval-commons-instance-2001
+    name: "Wikipedia / Wikimedia Commons (as retrieval-commons instance, 2001+)"
+    t_active_start: 2001
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Wikipedia-as-retrieval-commons-instance: the knowledge-graph and
+      open-content dimension of Digital-Network Place. Wikipedia is already
+      a load-bearing machine (machine:wikipedia-2001 is its own card per
+      §B.1 singleton rules). Stays as InstanceRef here to document the
+      containment relationship; the machine:wikipedia-2001 card is the
+      canonical encoding.
+
+# ---- §3.14 Embeddings (computed downstream — not authored) ----
+schema_version: "v0.1"
+# semantic_emb: null  # computed Phase 2 (gemma3 over description)
+# state_emb: null     # computed Phase 2 (deterministic from state vars)
+# graph_emb: null     # computed Phase 2 (node2vec over coupling graph)
+
+# ==========================================================================
+# LM-SPECIFIC SCHEMA GAPS ENCOUNTERED (v0.2 surface report)
+# ==========================================================================
+# 1. spatial_extent enum lacks `planetary` or `non_bounded` value: used
+#    `continent` as proxy for non-bounded Place that spans all continents.
+#    A `non_bounded` SpatialExtent enum value is needed for v0.2 to
+#    honestly encode Massey-non-bounded Place cards.
+# 2. SubstrateType enum lacks `institutional`: the protocol-and-affinity-
+#    network institutional substrate of Digital-Network Place is not
+#    capturable under any available enum value. v0.2 needs `institutional`
+#    in SubstrateType.
+# 3. liveness_fluctuation_tolerance missing from CANONICAL_STATE_VARIABLE_NAMES:
+#    the most LM-distinctive state variable of Digital-Network Place is not
+#    in the 51-name registry. Workaround: capture_resistance_index (0.65) +
+#    liveness_temporal_coupling (0.65) + self_organized_criticality_proximity
+#    (0.70) + coordination_yield_index (0.50) as an ensemble proxy. v0.2 needs
+#    `liveness_fluctuation_tolerance` added to CANONICAL_STATE_VARIABLE_NAMES.
+# 4. lat=null + lon=null on is_place=true: the schema allows Optional[float] for
+#    lat/lon, which correctly admits null for non-bounded Place. No hard-fail.
+#    The §12.1.12-ext Place-extras check does NOT require lat/lon to be non-null.
+#    This is a correct v0.1 behavior for non-bounded Place.
+# 5. motor=null interaction with gravitational_weight / opp_strength: the schema
+#    does not reject these fields when motor=null; they are correctly optional
+#    and null-or-valued independently. No interaction bug; working as designed.
+# 6. gawc_tier=null on is_place=true: the schema allows Optional[GaWCTier] for
+#    gawc_tier; null is correct for non-geographic Place. No hard-fail.
+# 7. pre_1962_proxy has no `null` value: ScalingState.pre_1962_proxy is
+#    Optional[Pre1962Proxy]; null is correct when no proxy applies (LM era;
+#    non-bounded place). No hard-fail; working as designed.
+# ==========================================================================
