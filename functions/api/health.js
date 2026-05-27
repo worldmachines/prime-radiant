@@ -3,7 +3,7 @@
 // Forwards to the container's health endpoint.
 
 // See functions/api/retrieve.js for the URL provenance note.
-const SERVER_URL = "https://prime-radiant-server.aneeshsathe.workers.dev/api/health";
+const SERVER_URL = "https://api.primeradiant.aneeshsathe.com/api/health";
 
 export async function onRequestGet() {
     const upstream = await fetch(SERVER_URL);

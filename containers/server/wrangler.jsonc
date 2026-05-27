@@ -34,17 +34,15 @@
     }
   ],
 
-  // Custom domain: api.primeradiant.aneeshsathe.com
-  // INITIAL DEPLOY: commented out — user is creating the DNS record manually.
-  // After the CNAME is in CF DNS, uncomment and re-run `wrangler deploy` to
-  // bind the Worker to the custom domain. Until then, the Worker is reachable
-  // at the default `prime-radiant-server.<account-subdomain>.workers.dev` URL.
-  // "routes": [
-  //   {
-  //     "pattern": "api.primeradiant.aneeshsathe.com",
-  //     "custom_domain": true
-  //   }
-  // ],
+  // Custom domain attached via CF dashboard (Workers → Settings →
+  // Domains & Routes). Keep this binding in wrangler.jsonc so future
+  // `wrangler deploy` runs don't detach it.
+  "routes": [
+    {
+      "pattern": "api.primeradiant.aneeshsathe.com",
+      "custom_domain": true
+    }
+  ],
 
   "observability": {
     "enabled": true

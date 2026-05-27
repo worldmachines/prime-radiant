@@ -4,11 +4,9 @@
 // The Pages domain and the container live on different hostnames so we go
 // over HTTPS; CF colocates them so latency is minimal.
 
-// Container Worker URL. Initially the workers.dev default; switch to
-// https://api.primeradiant.aneeshsathe.com/api/retrieve once the custom-domain
-// CNAME is added in CF DNS and the container's wrangler.jsonc routes binding
-// is enabled.
-const SERVER_URL = "https://prime-radiant-server.aneeshsathe.workers.dev/api/retrieve";
+// Container Worker custom domain (attached via CF dashboard).
+// Workers.dev URL still works as a fallback.
+const SERVER_URL = "https://api.primeradiant.aneeshsathe.com/api/retrieve";
 
 export async function onRequestPost({ request }) {
     return forward(request, SERVER_URL);
