@@ -25,11 +25,11 @@ Then, before writing any code:
 
   - Skim 2-3 cards in data/cards/ (amsterdam-1650.yaml is representative)
     to understand the YAML schema flatness needed for parquet.
-  - Open POC_PLAN.md §14 (the 15 scenarios). Read them all. Several
-    must_appear_in_top_10 IDs are educated guesses; verify each one
-    matches a real file in data/cards/ (use `ls data/cards/` and grep).
-    Report any mismatches to the user before authoring tests/scenarios.yaml.
-    THIS PAIRING WITH THE USER IS STEP 4 OF APPENDIX B — do not skip it.
+  - Open tests/scenarios.yaml. This is the canonical test set, authored
+    with the user on 2026-05-26 (15 scenarios across 8 categories). All
+    card IDs are pre-verified against data/cards/. POC_PLAN.md §14 is the
+    draft and rationale; tests/scenarios.yaml supersedes it. Do not modify
+    scenarios.yaml without user confirmation.
 
 Scope discipline:
 
@@ -78,7 +78,7 @@ each Appendix B step completes (one or two sentences).
 
 ## Variants you might want to use instead
 
-- **If you want the fresh session to ALSO refine the scenarios with you in-session** (instead of in this session, before kickoff), append to the prompt: *"After reading POC_PLAN.md §14, do not start any other work until the 15 scenarios are finalized with the user. Walk through each one and ask multiple-choice clarifying questions for any whose wording or expected IDs need refinement."*
+- **If you want to revisit any scenario before the fresh session starts**: edit tests/scenarios.yaml directly. The schema is documented at the top of the file.
 
 - **If you want the fresh session to skip the build and just generate code stubs** (e.g., you want to review the structure before paying for OpenAI calls), append: *"Implement the scripts and site/ files per the plan, but do NOT run any scripts that call OpenAI yet. Stop after step 8 of Appendix B and report back so the user can review."*
 

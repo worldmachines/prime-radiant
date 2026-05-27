@@ -601,7 +601,7 @@ Two layers: quantitative (from §13 benchmark) + qualitative (running the scenar
 These do **not** block Stage 1 execution. Most resolve when Stage 2 starts:
 
 1. **Card selection.** Use all 234 cards, or curate ~50 cross-era exemplars for the PoC? Recommendation: **all 234**. Total OpenAI cost (cards + triples, Batch API) ~ $0.13. Broader corpus = more honest retrieval signal.
-2. **Scenario authoring co-author session.** The 15 §14 drafts need a human pass against `data/cards/` to verify the `must_appear` IDs match real cards and the wording reads natural. Estimate: ~2 hours pairing. **When?** Recommend: at the start of Stage 1, before any code, so the spec is locked.
+2. **Scenario authoring (DONE).** `tests/scenarios.yaml` was finalized in the planning session on 2026-05-26 with all 15 entries refined against the actual corpus. No further authoring needed unless the fresh session spots issues during benchmark runs.
 3. **Stage 2 trigger.** What level of Stage-1 success commits us to Stage 2 (Pages + CF Container) vs. returning to `MVP_PLAN.md` Phase 2 (local llama)? Worth deciding *before* validation to avoid sunk-cost in either direction. Recommend a concrete number — e.g., "≥12/15 scenarios pass + qualitative-gate clean → Stage 2".
 4. **Public vs. gated demo URL** *(Stage 2 question, not Stage 1).* At ~$0.005/query × gpt-4o-mini, abuse cost is bounded but nonzero. Plan for Cloudflare Turnstile or header-check on the Functions.
 5. **Domain** *(Stage 2 question).* Where does the deployed demo live — same domain as existing `site/`, a subdomain, or a separate Pages project?
@@ -809,7 +809,7 @@ Step order. **No Cloudflare deploy steps in Stage 1.**
 1. Read this file end-to-end (the source of truth; **do not** improvise around it).
 2. Skim `MVP_PLAN.md` §1 and §4 (primitive grammar + system prompt).
 3. Skim 2-3 cards in `data/cards/` (`amsterdam-1650.yaml` is representative) to understand schema flatness for parquet.
-4. **Author `tests/scenarios.yaml`** by starting from the §14 drafts. Open `data/cards/` and confirm each scenario's `must_appear_in_top_10` IDs match actual cards in the corpus (some drafts will need adjustment). **Bring the user into this step** — the scenarios are the spec; the user should see and approve them before downstream work. This typically takes one session of pairing.
+4. **`tests/scenarios.yaml` is already authored** — the user paired with the planning session on 2026-05-26 to refine all 15 entries. Card IDs are verified against `data/cards/`. The §14 drafts in this plan are now superseded by `tests/scenarios.yaml`; that file is the canonical spec. Read it once to internalize the test set, but do not modify it without user confirmation.
 5. `uv add openai pyarrow duckdb && uv sync`.
 6. Implement `scripts/build_poc_data.py`, `scripts/extract_triples.py`, `scripts/build_duckdb.py`, `scripts/serve_quack.sh`, `scripts/generate_config_js.py` per §4 and §6.
 7. Run the build (uses Batch API, polls for minutes); confirm `data/poc/prime_radiant_poc.duckdb` exists with HNSW + FTS + pgq.

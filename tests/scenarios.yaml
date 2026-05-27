@@ -1,0 +1,483 @@
+# Prime Radiant PoC scenarios — user-confirmed via session 2026-05-26
+# Serves three purposes simultaneously:
+#   1. Retrieval recall ground truth (scripts/bench_retrieval.py).
+#   2. Primitive-emission ground truth (browser app validation).
+#   3. UI onboarding cards (rendered by site/poc/app.js so first-time users have
+#      example queries to click since the primitive-grammar interaction is novel).
+#
+# Schema (all keys required unless noted):
+#   id:                       kebab-case slug, unique
+#   category:                 cross-era-analogy | succession-trace | coupling-trace |
+#                             stress-identification | substrate-analysis |
+#                             counterfactual | new-machine-proposal | story
+#   label:                    short UI chip title (<60 chars)
+#   query:                    the actual user-facing query text
+#   mode:                     query | story
+#   must_appear_in_top_10:    list of card IDs that MUST appear in top-10 retrieval
+#   should_appear_in_top_10:  list of card IDs we hope appear (not gated; informational)
+#   expected_primitives:      list of primitive types the response should emit
+#   notes:                    (optional) authoring rationale
+
+scenarios:
+
+  - id: cross-era-amsterdam-analog
+    category: cross-era-analogy
+    label: "What's the DM-era Amsterdam?"
+    query: |
+      Amsterdam 1650 was the apex MM-Day global-city hub coordinating Baltic
+      grain, VOC spices, and Iberian silver via the Wisselbank's bank-money
+      clearing and the Bourse's joint-stock liquidity. In DM-Day, no single
+      machine plays this role — the function has fragmented across substrate
+      layers. Map Amsterdam's coordination machinery onto the DM constellation
+      that has absorbed its functions, naming specific couplings.
+    mode: query
+    must_appear_in_top_10:
+      - place:amsterdam-1650
+      - machine:bank-of-amsterdam-1609
+      - machine:amsterdam-bourse-1602
+    should_appear_in_top_10:
+      - machine:aws-cloud-infrastructure-2006
+      - machine:alibaba-commerce-ecosystem-1999
+      - machine:swift-network-1973
+      - machine:jpmorgan-chase-fortress-balance-sheet-2000
+    expected_primitives:
+      - machine
+      - transition
+      - coupling
+    notes: |
+      Constellation framing chosen over single-analog: tests the system's
+      ability to surface multiple related DM cards and reason about MM→DM
+      substrate fragmentation. Confirmed 2026-05-26.
+
+  - id: cross-era-bell-system-successor
+    category: cross-era-analogy
+    label: "Bell System's DM successor?"
+    query: |
+      The Bell System (1876-1984) coupled physical-substrate switching to a
+      regulated monopoly on long-distance signaling, vertically integrated
+      across network + handset + service + research. In DM-Day, Bell's pattern
+      has fragmented across Big Tech: discovery-signaling, social-signaling,
+      and device-service vertical integration are now separate machines.
+      Trace the fragmentation, naming which DM machines inherit which slices
+      of Bell's role and how the substrate changed.
+    mode: query
+    must_appear_in_top_10:
+      - machine:bell-system-att-1876
+    should_appear_in_top_10:
+      - machine:google-search-advertising-1998
+      - machine:meta-social-media-platform-2004
+      - machine:apple-device-services-complex-1984
+      - machine:info-substrate-social-platform-1995
+    expected_primitives:
+      - machine
+      - transition
+      - coupling
+    notes: |
+      Constellation framing (Google + Meta + Apple) over single-analog,
+      parallels Scenario 1. Confirmed 2026-05-26.
+
+  - id: cross-era-tsmc-mm-analog
+    category: cross-era-analogy
+    label: "What's the MM analog of TSMC?"
+    query: |
+      TSMC's EUV monopoly is the DM-era's apex substrate-bottleneck machine —
+      whoever controls the marginal cost of producing advanced silicon controls
+      who else can build. The MM era had its own substrate bottleneck: Standard
+      Oil's refining monopoly was the energy gate beneath every other industrial
+      machine. Compare the two: how do the coupling kinds differ, and what
+      stresses pressed on Standard Oil that might press on TSMC?
+    mode: query
+    must_appear_in_top_10:
+      - machine:tsmc-advanced-semiconductor-foundry-1987
+      - machine:standard-oil-1870
+    should_appear_in_top_10:
+      - machine:asml-euv-lithography-monopoly-2019
+      - machine:manchester-cotton-mill-complex-1780
+      - machine:standard-oil-instance-1882
+    expected_primitives:
+      - machine
+      - coupling
+      - stress
+      - transition
+    notes: |
+      Single-analog framing this time (Standard Oil), since the substrate-
+      bottleneck pattern is sharpest as a 1:1 mapping. Adds `stress` primitive
+      to the expected set since the query explicitly asks about stresses.
+      Confirmed 2026-05-26.
+
+  - id: succession-world-economy-hub
+    category: succession-trace
+    label: "Trace the world-economy hub succession"
+    query: |
+      Braudel traced the world-economy hub succession Venice 1500 → Antwerp
+      1585 → Amsterdam 1650 → London 1900 → New York 2000. The corpus also
+      contains a candidate LM-era successor: the digital network as a
+      non-physical Place. Trace the full succession, name the substrate
+      inversion at each step (corporeal/social/semiotic), and explain what
+      signals indicate that the hub form is now becoming non-physical.
+    mode: query
+    must_appear_in_top_10:
+      - machine:venice-1500-maritime-trade
+      - place:antwerp-1500-1568
+      - place:amsterdam-1650
+      - place:london-1900
+      - place:new-york-city-2000
+      - place:digital-network-place-2020
+    should_appear_in_top_10:
+      - place:silicon-valley-1990
+      - machine:bills-of-exchange-1300s
+    expected_primitives:
+      - machine
+      - transition
+      - signal
+    notes: |
+      Venice is machine:venice-1500-maritime-trade (NOT a place card despite
+      its city name) — corpus quirk. Confirmed 2026-05-26.
+
+  - id: succession-currency-of-trust
+    category: succession-trace
+    label: "Currency-of-trust succession"
+    query: |
+      The currency-of-trust succession ran: bills of exchange (1300s) →
+      Wisselbank bank-money (1609) → Bank of England gold (1844) → post-Nixon
+      fiat (1971). At the LM-era terminus, two competing candidates emerge:
+      state-led central-bank digital currency (CBDC) and market-led stablecoins.
+      Trace the full succession, contrast the two LM candidates on substrate
+      and coupling, and name the stresses pressing each.
+    mode: query
+    must_appear_in_top_10:
+      - machine:bills-of-exchange-1300s
+      - machine:central-bank-wisselbank-merchant-1609
+      - machine:central-bank-boe-gold-1844
+      - machine:central-bank-fiat-post-nixon-1971
+      - machine:central-bank-digital-EXTRAP
+      - machine:stablecoin-issuer-class
+    should_appear_in_top_10:
+      - machine:gold-standard-system-1870
+      - machine:bretton-woods-system-1944
+      - machine:swift-network-1973
+    expected_primitives:
+      - machine
+      - transition
+      - stress
+      - coupling
+    notes: |
+      Two-candidate terminus (CBDC + stablecoins) tests system's ability to
+      reason about competing LM-era forms. Confirmed 2026-05-26.
+
+  - id: coupling-silicon-supply-chain
+    category: coupling-trace
+    label: "ASML → TSMC → Foxconn → Apple"
+    query: |
+      Trace the four-machine silicon supply chain from EUV lithography to
+      consumer device: ASML → TSMC → Foxconn → Apple. For each coupling, name
+      the kind (extraction, clearing, signaling, gating, …) and the dominant
+      flow (silicon, capital, IP, labor, attention). Where in the chain is the
+      tightest bottleneck, and what stresses would cascade if that node failed?
+    mode: query
+    must_appear_in_top_10:
+      - machine:asml-euv-lithography-monopoly-2019
+      - machine:tsmc-advanced-semiconductor-foundry-1987
+      - machine:foxconn-global-assembly-platform-1988
+      - machine:apple-device-services-complex-1984
+    should_appear_in_top_10:
+      - machine:smic-china-semiconductor-foundry-2000
+      - machine:electronics-assembly-system-1966
+    expected_primitives:
+      - machine
+      - coupling
+      - stress
+    notes: |
+      Full 4-machine pipeline framing. Tests multi-hop graph traversal AND
+      coupling-kind vocabulary use. Confirmed 2026-05-26.
+
+  - id: coupling-aws-downstream
+    category: coupling-trace
+    label: "AWS ↔ three downstream platforms"
+    query: |
+      AWS sits beneath roughly half of DM-era platforms. Pick three downstream
+      machines from the corpus that depend on AWS as substrate, and for each
+      enumerate the distinct coupling kinds (substrate dependency, extraction,
+      clearing, signaling, gating) and the dominant flows (compute, data,
+      capital, attention). Note any platforms in the corpus that explicitly
+      do NOT depend on AWS — and why.
+    mode: query
+    must_appear_in_top_10:
+      - machine:aws-cloud-infrastructure-2006
+    should_appear_in_top_10:
+      - machine:airbnb-peer-marketplace-2008
+      - machine:uber-rideshare-gig-platform-2009
+      - machine:youtube-video-platform-2005
+      - machine:aws-s3-instance-2006
+      - machine:microsoft-azure-cloud-2010
+      - machine:cloudflare-internet-middleware-2010
+    expected_primitives:
+      - machine
+      - coupling
+    notes: |
+      Open-ended framing kept per user choice: LLM picks the 3 downstream
+      platforms. Tests retrieval breadth more than coupling-vocabulary depth.
+      Recall scored only on AWS appearing; should_appear lists likely picks.
+      Confirmed 2026-05-26.
+
+  - id: stress-bell-pattern-reappearing
+    category: stress-identification
+    label: "Bell System pattern reappearing on Google?"
+    query: |
+      The Bell System (1876-1984) was broken up after stresses on its vertical
+      monopoly accumulated: regulatory capture exhaustion, downstream-innovation
+      throttling, and political legitimacy collapse. The same pattern appears to
+      be pressing on Google's search+advertising machine: US v Google antitrust
+      verdicts, regulatory action from EU/UK, advertiser revolt signals. Map the
+      Bell stresses onto Google's current pressure points, and identify which
+      stresses are most acute.
+    mode: query
+    must_appear_in_top_10:
+      - machine:bell-system-att-1876
+      - machine:google-search-advertising-1998
+    should_appear_in_top_10:
+      - machine:apple-device-services-complex-1984
+      - machine:meta-social-media-platform-2004
+      - machine:eu-gdpr-regulatory-apparatus-2018
+    expected_primitives:
+      - machine
+      - stress
+      - signal
+      - transition
+    notes: |
+      Single-target framing (Google) for clear recall scoring. Tests stress
+      pattern-matching across eras. Confirmed 2026-05-26.
+
+  - id: stress-eic-overstretch-belt-road
+    category: stress-identification
+    label: "EIC overstretch → Belt-Road today"
+    query: |
+      The English East India Company's late-1700s decline came from coercive
+      peripheral extraction outpacing institutional capacity: military-fiscal
+      overstretch, local rebellions (Bengal famine, 1857 mutiny precursors),
+      and metropolitan political backlash forcing Crown takeover (1858). The
+      Belt-Road Infrastructure Initiative is exhibiting analogous overstretch
+      signals: debt distress in client states, sovereign pushback in Africa
+      and Central Asia, domestic Chinese fiscal limits. Map the EIC stresses
+      onto BRI's current pressure points, and name which are most acute.
+    mode: query
+    must_appear_in_top_10:
+      - machine:east-india-company-1600
+      - machine:belt-road-infrastructure-initiative-2013
+    should_appear_in_top_10:
+      - machine:east-india-company-instance-1709
+      - machine:dutch-republic-1581
+      - machine:brics-informal-coordination-2009
+    expected_primitives:
+      - machine
+      - stress
+      - signal
+      - transition
+    notes: |
+      English EIC chosen over Dutch VOC because the corpus has explicit EIC
+      cards but no Dutch-VOC card (closest is joint-stock-company-mercantile-1602).
+      Confirmed 2026-05-26.
+
+  # --- scenarios 10-15 extrapolated 2026-05-26 from user's pattern on 1-9 ---
+  # Pattern: single sharp analog when clean mapping exists; constellation when
+  # fragmentation is the point; canonical EXTRAP/class cards for LM candidates;
+  # open-ended only for genuinely large answer spaces. User asked to skip MC
+  # questions for these and review the result in-file. Flag any that need
+  # adjustment via comment.
+
+  - id: substrate-attention-extraction-and-inversion
+    category: substrate-analysis
+    label: "Attention extractors and their LM inversion"
+    query: |
+      Several DM-Day machines have attention as their primary extracted resource,
+      coordinated across the social-platform info-substrate. Enumerate the DM
+      attention-extraction constellation, then identify which proto-LM forms
+      in the corpus perform a substrate inversion — they no longer require
+      attention extraction because they couple time, locality, and embodied
+      practice differently. Name the inversion mechanism in each LM candidate.
+    mode: query
+    must_appear_in_top_10:
+      - machine:meta-social-media-platform-2004
+      - machine:google-search-advertising-1998
+      - machine:bytedance-tiktok-algorithm-2012
+      - machine:info-substrate-social-platform-1995
+    should_appear_in_top_10:
+      - machine:x-twitter-public-discourse-2006
+      - machine:instagram-instance-2010
+      - machine:youtube-video-platform-2005
+      - machine:slow-knowledge-school-class
+      - machine:low-tech-magazine-instance-2007
+      - machine:repair-cafe-network-class
+    expected_primitives:
+      - machine
+      - signal
+      - transition
+      - coupling
+    notes: |
+      Constellation framing (DM attention extractors) + multi-LM-class
+      inversion candidates. Fits user's constellation preference for
+      fragmentation cases. Extrapolated 2026-05-26.
+
+  - id: substrate-bioregional-as-proto-lm
+    category: substrate-analysis
+    label: "Bioregional rewilding as proto-LM"
+    query: |
+      Bioregional rewilding (2020) is tagged as a proto-LM machine: it inverts
+      the DM-era substrate of long-distance extractive supply chains by
+      re-coupling food, water, biodiversity, and human practice to a specific
+      watershed. Which DM-era machines would it most directly substitute for
+      if it scaled, what substrate inversion is happening, and what stresses
+      currently block scaling?
+    mode: query
+    must_appear_in_top_10:
+      - machine:bioregional-rewilding-2020
+      - machine:knepp-estate-rewilding-2001
+    should_appear_in_top_10:
+      - machine:standard-oil-1870
+      - machine:walmart-logistics-complex-1962
+      - machine:container-shipping-sealand-1956
+      - machine:water-stewardship-watershed-class
+      - machine:bioregional-permaculture-collective-class
+      - machine:new-nature-density-collective-class
+    expected_primitives:
+      - machine
+      - transition
+      - stress
+      - coupling
+      - signal
+    notes: |
+      Sharp single-instance framing (bioregional-rewilding-2020 + knepp-estate
+      as the canonical proto-LM examples) + DM substitution targets (Standard
+      Oil's energy substrate, Walmart's long-supply-chain logistics). Tests
+      whether the system can argue LM substrate inversion concretely.
+      Extrapolated 2026-05-26.
+
+  - id: counterfactual-no-bourse-1602
+    category: counterfactual
+    label: "If the Amsterdam Bourse hadn't existed (1602)"
+    query: |
+      Counterfactual: the Amsterdam Bourse is not instituted in 1602. Which MM
+      machines in the corpus would most plausibly have absorbed its joint-stock
+      liquidity and price-discovery functions — and what would that have done
+      to the Venice → Antwerp → Amsterdam → London succession? Would London
+      1900 have still emerged as the next hub, or would Italian banking or
+      the EIC have captured the trajectory?
+    mode: query
+    must_appear_in_top_10:
+      - machine:amsterdam-bourse-1602
+      - machine:joint-stock-company-mercantile-1602
+      - machine:italian-city-state-banking-medici-1397
+      - machine:east-india-company-1600
+      - machine:bills-of-exchange-1300s
+    should_appear_in_top_10:
+      - place:amsterdam-1650
+      - place:antwerp-1500-1568
+      - place:london-1900
+      - machine:bank-of-amsterdam-1609
+    expected_primitives:
+      - machine
+      - transition
+      - coupling
+    notes: |
+      Counterfactual reasoning test. Single-counterfactual framing per user
+      preference for clean recall scoring. Adds London/Amsterdam/Antwerp
+      should_appear to verify succession reasoning. Extrapolated 2026-05-26.
+
+  - id: new-machine-proto-lm-candidates-2026
+    category: new-machine-proposal
+    label: "What proto-LM machines exist in 2026?"
+    query: |
+      Identify 2-3 proto-machines in 2026 that exhibit Liveness-coded substrate
+      properties — corporeal+bioregional+semiotic continuity over generations,
+      capture-resistance, time-coupled rather than attention-extractive. Each
+      proposal must (a) reference at least one stress in an existing DM machine
+      that the proto-LM form addresses, and (b) cite at least one already-named
+      proto-LM card in the corpus as a structural cousin. Emit each proposal
+      as a <|new_machine|> primitive with a short proposal JSON.
+    mode: query
+    must_appear_in_top_10:
+      - machine:bioregional-rewilding-2020
+      - machine:low-tech-magazine-instance-2007
+      - machine:mutual-aid-network-scale-class
+      - machine:capture-resistance-protocol-class
+    should_appear_in_top_10:
+      - machine:repair-cafe-network-class
+      - machine:community-land-trust-class
+      - machine:seed-saving-network-class
+      - machine:permacomputing-collective-class
+      - machine:slow-knowledge-school-class
+      - machine:meta-social-media-platform-2004
+      - machine:airbnb-peer-marketplace-2008
+    expected_primitives:
+      - new_machine
+      - machine
+      - stress
+      - signal
+    notes: |
+      Open-ended framing per user preference for genuinely large answer spaces.
+      Seeded with multiple proto-LM class cards + 2 DM machines whose stresses
+      the new proposals should address. Primary test of `new_machine` primitive
+      emission. Extrapolated 2026-05-26.
+
+  - id: story-attention-inversion-2050-city
+    category: story
+    label: "Calvino: 2050 city under attention inversion"
+    query: |
+      In the manner of Calvino's Invisible Cities, write a one-paragraph
+      description of a 2050 city whose primary metabolism is the inversion
+      of DM-era attention-extraction machines. The city must couple time,
+      locality, and embodied practice in ways that make attention non-extractable.
+      Every named machine in the description must reference a card from the
+      retrieved subgraph; cite each via the <|machine|> primitive. The city
+      should also reveal a <|stress|> that its substrate has not yet resolved.
+    mode: story
+    must_appear_in_top_10:
+      - machine:meta-social-media-platform-2004
+      - machine:bytedance-tiktok-algorithm-2012
+      - machine:slow-knowledge-school-class
+    should_appear_in_top_10:
+      - machine:bioregional-rewilding-2020
+      - machine:low-tech-magazine-instance-2007
+      - machine:repair-cafe-network-class
+      - machine:permacomputing-collective-class
+      - machine:google-search-advertising-1998
+    expected_primitives:
+      - machine
+      - coupling
+      - transition
+      - stress
+      - signal
+    notes: |
+      Story mode test, references scenarios 10's attention-extraction theme.
+      Must use retrieved cards explicitly via <|machine|>; must reveal a
+      <|stress|> for non-glib closure. Extrapolated 2026-05-26.
+
+  - id: story-fall-of-the-global-city-hub
+    category: story
+    label: "Calvino: the day the hub fell"
+    query: |
+      In the manner of Calvino's Invisible Cities, narrate the moment when a
+      2030s candidate global-city hub realizes its succession has slipped to a
+      non-place substrate (the digital-network as a Place). The narration must
+      reference at least three places from the world-economy hub succession
+      via <|machine|> and <|transition|> primitives, and at least one
+      <|signal|> that the protagonist-place observes too late.
+    mode: story
+    must_appear_in_top_10:
+      - place:amsterdam-1650
+      - place:london-1900
+      - place:new-york-city-2000
+      - place:digital-network-place-2020
+    should_appear_in_top_10:
+      - machine:venice-1500-maritime-trade
+      - place:antwerp-1500-1568
+      - place:silicon-valley-1990
+    expected_primitives:
+      - machine
+      - transition
+      - signal
+      - stress
+    notes: |
+      Story mode test, references scenario 4's hub-succession theme. Requires
+      ≥3 succession references + ≥1 signal. Tests narrative-constrained
+      retrieval (story mode must NOT hallucinate cards). Extrapolated 2026-05-26.
