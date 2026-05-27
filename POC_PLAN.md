@@ -10,7 +10,7 @@ This document is the **single source of truth for the PoC build**. A fresh sessi
 
 ## 0. The one-sentence summary
 
-A static page on `site/poc/` loads DuckDB-Wasm in the user's browser, queries parquet files of cards + embeddings served from the same origin, sends the top retrieved cards + the query to a thin Cloudflare Pages Function that proxies OpenAI, and renders the response with inline primitive-grammar tokens (`<|machine|>`, `<|coupling|>`, …) highlighted.
+A static page on `site/poc/` loads a lightweight DuckDB-Wasm in the user's browser, which `ATTACH 'quack://…'`-es to a native DuckDB instance (local → tunneled → eventually CF Container) that has **VSS (HNSW) + FTS (BM25) + duckpgq (property graph + PageRank) + json/parquet** loaded — so hybrid vector+keyword retrieval and graph expansion all happen server-side with full extension power; the browser only assembles the retrieved subgraph and posts {query, retrieved} to a Cloudflare Pages Function that streams `gpt-4o-mini` back with inline primitive-grammar tokens (`<|machine|>`, `<|coupling|>`, …) highlighted in the UI.
 
 ---
 
@@ -34,35 +34,68 @@ The **load-bearing hypothesis** of Prime Radiant is *"a small LLM, prompted with
                               browser
    ┌────────────────────────────────────────────────────────────┐
    │  site/poc/index.html                                        │
-   │  ├── duckdb-wasm (loaded from jsdelivr CDN)                 │
-   │  ├── fetches /poc/data/cards.parquet (same-origin)          │
-   │  ├── fetches /poc/data/embeddings.parquet                   │
-   │  └── runs SQL: vector seed (cosine) → assemble context      │
-   │                       │                                      │
-   └───────────────────────┼──────────────────────────────────────┘
-                           │  POST {query, retrieved_cards}
-                           ▼
-   ┌────────────────────────────────────────────────────────────┐
-   │  site/functions/api/llm.js  (Cloudflare Pages Function)     │
-   │  ├── reads secret bound to env.OPENAI_API_KEY               │
-   │  ├── builds system prompt with primitive grammar            │
-   │  ├── calls OpenAI chat completions (streaming)              │
-   │  └── streams SSE back to browser                            │
-   └────────────────────────────────────────────────────────────┘
-                           │
-                           ▼
-                         OpenAI
+   │  ├── duckdb-wasm (lightweight; from jsdelivr CDN)           │
+   │  ├── INSTALL quack; LOAD quack;                             │
+   │  ├── CREATE SECRET (TYPE quack, TOKEN 'demo-token');        │
+   │  ├── ATTACH 'quack://<env-host>:9494' AS pr;                │
+   │  ├── POST query text → /api/embed → 1536-dim vector         │
+   │  ├── SQL on pr.* uses server-side extensions:               │
+   │  │     • VSS HNSW: top-K seed cards by embedding cosine     │
+   │  │     • FTS BM25: top-K seed cards by keyword match        │
+   │  │     • Reciprocal Rank Fusion (SQL CTE) merges seeds      │
+   │  │     • duckpgq pagerank() or 2-hop traversal expands      │
+   │  │       to neighbors via entity-graph                      │
+   │  └── POST {query, mode, retrieved[]} → /api/llm             │
+   └──────────────┬─────────────────────────┬───────────────────┘
+                  │                         │
+                  ▼                         ▼
+   ┌─────────────────────────┐   ┌────────────────────────────────┐
+   │ Quack server            │   │ Pages Functions                │
+   │ native DuckDB v1.5.3+   │   │ /api/embed → OpenAI embeddings │
+   │ extensions loaded:      │   │ /api/llm   → gpt-4o-mini (SSE) │
+   │   vss, fts, duckpgq,    │   │ uses OPENAI_API_KEY secret     │
+   │   json, parquet, icu    │   └────────────────┬───────────────┘
+   │ tables:                 │                    │
+   │   cards (FTS index)     │                    ▼
+   │   embeddings (HNSW)     │                  OpenAI
+   │   entities (HNSW)       │
+   │   edges (pgq graph)     │
+   │ hosted: dev=localhost,  │
+   │   demo=cloudflared      │
+   │   tunnel, prod=CF       │
+   │   Container             │
+   └─────────────────────────┘
 ```
 
-**Deploy target [LOCKED]:** Cloudflare Pages (which already auto-deploys from the repo on push). Pages Functions handle the Worker side. No new infra to provision.
+**Why this shape:** the user explicitly asked to take *maximum* advantage of DuckDB extension affordances. Browser DuckDB-Wasm cannot load VSS, FTS, or duckpgq (not in the default bundle, no runtime extension loading in WASM is limited to a small whitelist). Quack solves this cleanly: the heavy DB lives where it can load anything, the browser is a thin Quack client. Same SQL across dev/demo/prod — no dual retrieval implementation to maintain.
 
-**Embedding model [LOCKED]:** `text-embedding-3-small` (1536 dims). Computed **offline** once at build time. Cards re-embedded only when their content changes.
+**Three deployment configurations, same code [LOCKED]:**
 
-**Reasoning model [LOCKED for PoC]:** `gpt-4o-mini`. If a newer/cheaper model exists at execution time (knowledge cutoff Jan 2026), the fresh session may swap — keep model id in a single constant `POC_MODEL` so it is one-line change.
+| Config | Quack host | Use case |
+|---|---|---|
+| `dev` | `localhost:9494` (your laptop) | Local development; browser at `localhost:8788` (`wrangler pages dev`) |
+| `demo` | `quack.<tunnel>.trycloudflare.com` via `cloudflared` | Shareable preview demos while laptop is running |
+| `prod` | `quack.<your-domain>` → CF Container | Always-on public demo |
 
-**Retrieval algorithm [LOCKED for Stage 1]:** brute-force cosine similarity in DuckDB SQL over the embeddings column (`list_cosine_similarity(query_vec, embedding)`). At ≤485 cards × 1536 dims this is sub-millisecond and avoids the VSS-extension limitation in browser duckdb-wasm.
+The browser app reads `QUACK_HOST` from a `<meta>` tag injected at build time (or from `BUILD_INFO.json`). Switching configs = redeploy Pages with a different env var. **Stage 1 ships dev + demo. Prod (CF Container) is Stage 2.**
 
-**Graph traversal [DEFERRED to Stage 2]:** no entity-graph PPR for Stage 1. We retrieve by card-level vector similarity only. This is enough to test the primitives-grammar hypothesis. Graph comes back in Stage 2 (see §8).
+**Deploy target for the static site + Functions [LOCKED]:** Cloudflare Pages (auto-deploys from repo on push).
+
+**Embedding model [LOCKED]:** `text-embedding-3-small` (1536 dims). Computed **offline** for cards via the **OpenAI Batch API** (50% discount, ≤24h SLA; for 485 cards in a single request, real turnaround is typically minutes). Query-time embedding for the user's query goes through the non-batch API via `/api/embed` (latency-sensitive). Re-embedded only when card content changes.
+
+**Reasoning model [LOCKED for PoC]:** `gpt-4o-mini`. Held in a single `POC_MODEL` constant for one-line swap.
+
+**Retrieval algorithm [LOCKED]:** hybrid VSS+FTS with graph expansion.
+
+1. **Seed by vector:** `SELECT card_id FROM embeddings ORDER BY array_distance(embedding, $qvec, 'cosine') LIMIT 20` over the HNSW index (VSS extension).
+2. **Seed by keyword:** `SELECT card_id FROM cards WHERE fts_main_cards.match_bm25(card_id, $qtext) > 0 ORDER BY 2 DESC LIMIT 20` (FTS extension).
+3. **Fuse:** Reciprocal Rank Fusion combines (1) and (2) into a single ranked list of ~30 candidate cards.
+4. **Graph expand (duckpgq):** seed entities are cards' top mentioned entities; `CALL pagerank(graph_name => 'card_graph', personalization => seeds)` (or 2-hop neighborhood query in PGQ MATCH syntax) produces 5-10 additional cards reachable from seeds. Add to candidates.
+5. **Final select:** top-10 cards by fused score, with rationale columns showing which signal(s) surfaced each.
+
+This single SQL pipeline runs against `pr.*` over Quack, so the browser sees one result set.
+
+**Triple extraction [LOCKED, Stage 1]:** for the entity graph, run gpt-4o-mini in Batch mode over all 485 cards with an OpenIE prompt: *"Extract (subject_entity, predicate, object_entity) triples …"*. Yields `entities.parquet` + `edges.parquet` (with source_card_id provenance). One-time cost ~$0.12 in batch. Re-run only when cards change.
 
 ---
 
@@ -71,63 +104,137 @@ The **load-bearing hypothesis** of Prime Radiant is *"a small LLM, prompted with
 ```
 prime-radiant/
 ├── scripts/
-│   └── build_poc_data.py        # NEW: cards/*.yaml → parquet + OpenAI embeddings
+│   ├── build_poc_data.py        # NEW: cards/*.yaml → parquet + OpenAI embeddings (Batch API)
+│   ├── extract_triples.py       # NEW: cards → (entity, predicate, entity) triples via gpt-4o-mini Batch
+│   ├── build_duckdb.py          # NEW: parquet → prime_radiant_poc.duckdb with HNSW + FTS + pgq
+│   ├── serve_quack.sh           # NEW: starts native DuckDB with quack_serve on :9494
+│   ├── bench_retrieval.py       # NEW: benchmarks plain SQL vs VSS vs FTS vs hybrid vs +pgq
+│   ├── bench_quack_overhead.py  # NEW: native vs quack round-trip latency
+│   └── local_demo.py            # NEW: end-to-end CLI demo (no browser) for fast iteration
+├── data/
+│   ├── cards/                   # existing yaml sources
+│   └── poc/                     # NEW: gitignored built artifacts
+│       ├── cards.parquet
+│       ├── embeddings.parquet
+│       ├── entities.parquet
+│       ├── edges.parquet
+│       ├── prime_radiant_poc.duckdb   # native DB with HNSW + FTS + pgq materialized
+│       └── BUILD_INFO.json
+├── tests/
+│   └── gold_queries.yaml        # NEW: hand-picked queries with expected top-K cards (recall eval)
 ├── site/
 │   ├── poc/                     # NEW: the demo page
 │   │   ├── index.html
-│   │   ├── app.js               # duckdb-wasm + UI logic
-│   │   ├── prompts.js           # primitive-grammar system prompt
-│   │   └── data/                # NEW: built artifacts (parquet)
-│   │       ├── cards.parquet
-│   │       ├── embeddings.parquet
-│   │       └── BUILD_INFO.json  # git sha + card count + model versions
+│   │   ├── app.js               # duckdb-wasm + Quack client + UI
+│   │   ├── retrieval.sql        # NEW: the canonical hybrid+graph SQL, loaded by app.js
+│   │   ├── prompts.js           # primitive-grammar system prompts
+│   │   └── config.js            # NEW: reads QUACK_HOST from build-injected meta
 │   └── functions/               # NEW: Cloudflare Pages Functions
 │       └── api/
-│           └── llm.js           # OpenAI streaming proxy
+│           ├── embed.js         # OpenAI embeddings proxy (query-time)
+│           └── llm.js           # OpenAI chat completions streaming proxy
 ├── POC_PLAN.md                  # THIS FILE
-└── .env.example                 # UPDATE: add OPENAI_API_KEY + CF_SECRET_OPENAI_API_KEY_NAME
+└── .env.example                 # UPDATE: add OPENAI_API_KEY, QUACK_HOST, QUACK_TOKEN
 ```
 
-**Why `site/poc/data/` and not `data/cards/`:** the existing `data/cards/*.yaml` are the *source* of truth; the parquet built artifacts belong in `site/` so Cloudflare Pages serves them at `/poc/data/cards.parquet` for the browser to fetch. `site/poc/data/` is gitignored — `scripts/build_poc_data.py` regenerates it. (Decision: do **not** commit parquet to the repo. CI / Pages build step regenerates.)
+**Why `data/poc/` and not `site/poc/data/`:** the browser never fetches parquet directly anymore — it goes through Quack. The parquet + duckdb files are workspace artifacts for the Quack server (which lives on the laptop/tunnel/container, not in the static `site/`). `data/poc/` is gitignored; `scripts/build_poc_data.py` regenerates it.
 
-**Wait — Pages build step?** Yes. Cloudflare Pages can run a build command before publish. We will add a Pages build that runs `python scripts/build_poc_data.py` and outputs into `site/`. See §6.
+**No Pages build step for the PoC.** The browser does not need the parquet files at deploy time; it talks to Quack at runtime. `site/poc/` is shipped as static files, full stop. The build runs locally (`uv run scripts/build_poc_data.py && uv run scripts/build_duckdb.py`), and the resulting `prime_radiant_poc.duckdb` is served via Quack from whichever host config is active.
 
 ---
 
-## 4. The Machine Card → parquet pipeline **[LOCKED]**
+## 4. The Machine Card → DuckDB pipeline **[LOCKED]**
 
-`scripts/build_poc_data.py` (≈150 lines, no new heavy deps beyond `pyarrow`, `openai`, `pyyaml` which is already in `pyproject.toml` via the existing schema work).
+Three scripts, run in sequence. All use **OpenAI Batch API** (50% discount, async).
+
+### 4a. `scripts/build_poc_data.py` — yaml → parquet + embeddings (Batch)
 
 ```python
-# pseudocode — fresh session implements
+# pseudocode — fresh session implements (~120 lines)
 def main():
-    cards = load_all_yaml("data/cards/")               # → list[dict]
-    cards = [normalize_card(c) for c in cards]          # flatten nested fields for parquet
+    cards = [normalize_card(load_yaml(p)) for p in glob("data/cards/*.yaml")]
 
-    embedding_text = lambda c: f"{c['name']}. {c['description']}"
-    embeddings = batch_embed(                           # OpenAI batch API: ~$0.01 for 485 cards
-        [embedding_text(c) for c in cards],
-        model="text-embedding-3-small",
-    )
+    embed_inputs = [f"{c['name']}. {c['description']}" for c in cards]
 
-    # cards.parquet: id, name, description, era, regime, pace_layer, sources_json, full_yaml
-    # embeddings.parquet: id, embedding (LIST<FLOAT>[1536])
-    # (kept in two tables so the embeddings table can be re-built independently)
+    # Idempotency: hash each input; reuse prior embedding if hash matches BUILD_INFO.
+    new_inputs, reuse = split_changed_inputs(embed_inputs, BUILD_INFO_PATH)
 
-    write_parquet(cards, "site/poc/data/cards.parquet")
-    write_parquet(embeddings, "site/poc/data/embeddings.parquet")
+    # Submit Batch job (50% off). Polls every 30s; typical turnaround minutes, SLA 24h.
+    batch_id = openai.batches.create(
+        input_file = upload_jsonl(new_inputs, "/v1/embeddings",
+                                  body_template={"model":"text-embedding-3-small"}),
+        endpoint = "/v1/embeddings",
+        completion_window = "24h",
+    ).id
+    poll_until_complete(batch_id)
+    new_embeds = parse_batch_output(openai.batches.retrieve(batch_id))
 
-    write_build_info("site/poc/data/BUILD_INFO.json", {
-        "card_count": len(cards),
-        "embedding_model": "text-embedding-3-small",
-        "git_sha": git_head_sha(),
-        "built_at": utc_now_iso(),
-    })
+    embeds = merge(reuse, new_embeds)            # 1536-dim arrays
+
+    write_parquet(cards,  "data/poc/cards.parquet")
+    write_parquet(embeds, "data/poc/embeddings.parquet")   # id, embedding LIST<FLOAT>[1536]
+    write_build_info(...)
 ```
 
-**Idempotency:** check existing `BUILD_INFO.json`; if card content hashes match, skip re-embedding. Saves money on repeated Pages builds.
+**Cost:** 485 × ~1500 tokens × $0.01/M (Batch) = **~$0.0075**. Trivial.
 
-**Cost estimate:** 485 cards × ~1500 tokens avg = 730K tokens × $0.02/M = **$0.015 for full re-embed**. Trivial.
+### 4b. `scripts/extract_triples.py` — cards → entities + edges (Batch)
+
+```python
+# pseudocode (~150 lines)
+PROMPT = """Extract (subject_entity, predicate, object_entity) triples from this Machine Card.
+Entities must be canonical names (use the form "Amsterdam Wisselbank (1609)", not "the bank").
+Predicates are 1-3 word verb phrases ("clears", "extracts attention from", "succeeds").
+Output strict JSON list. Max 12 triples per card. Skip if no clear factual relation.
+CARD: {card_yaml}"""
+
+# Batch all 485 cards through gpt-4o-mini.
+# Output: triples.parquet (source_card_id, subject, predicate, object)
+# Derive: entities.parquet (entity_id, name, embedding via Batch embed of name)
+#         edges.parquet (subject_id, predicate, object_id, source_card_id)
+```
+
+**Cost:** 485 × ~1500 in + ~500 out × Batch rates = **~$0.12**. One-time.
+
+### 4c. `scripts/build_duckdb.py` — parquet → loaded DuckDB
+
+```python
+# pseudocode (~80 lines)
+con = duckdb.connect("data/poc/prime_radiant_poc.duckdb")
+
+con.sql("INSTALL vss; LOAD vss;")
+con.sql("INSTALL fts; LOAD fts;")
+con.sql("INSTALL duckpgq FROM community; LOAD duckpgq;")
+con.sql("INSTALL quack; LOAD quack;")  # bundled core extension as of v1.5.3
+
+# Materialize tables from parquet
+con.sql("CREATE TABLE cards AS SELECT * FROM 'data/poc/cards.parquet'")
+con.sql("""CREATE TABLE embeddings AS
+           SELECT id, embedding::FLOAT[1536] AS embedding
+           FROM 'data/poc/embeddings.parquet'""")
+con.sql("CREATE TABLE entities AS SELECT * FROM 'data/poc/entities.parquet'")
+con.sql("CREATE TABLE edges    AS SELECT * FROM 'data/poc/edges.parquet'")
+
+# HNSW vector index over card embeddings
+con.sql("CREATE INDEX cards_hnsw ON embeddings USING HNSW (embedding) WITH (metric='cosine')")
+con.sql("""CREATE TABLE entity_embeddings AS
+           SELECT entity_id, embedding::FLOAT[1536] FROM 'data/poc/entity_embeddings.parquet'""")
+con.sql("CREATE INDEX entities_hnsw ON entity_embeddings USING HNSW (embedding) WITH (metric='cosine')")
+
+# FTS BM25 index over card text
+con.sql("PRAGMA create_fts_index('cards', 'id', 'name', 'description')")
+
+# duckpgq property graph
+con.sql("""CREATE PROPERTY GRAPH card_graph
+           VERTEX TABLES (entities LABEL entity)
+           EDGE TABLES (edges SOURCE KEY (subject_id) REFERENCES entities (entity_id)
+                              DESTINATION KEY (object_id) REFERENCES entities (entity_id)
+                              LABEL relates)""")
+
+con.close()
+```
+
+**Idempotent.** Re-run anytime; HNSW + FTS indexes are persisted to the .duckdb file.
 
 ---
 
@@ -136,41 +243,95 @@ def main():
 `site/poc/app.js` does:
 
 1. On page load, import duckdb-wasm from jsDelivr (`@duckdb/duckdb-wasm@latest`).
-2. Initialize a duckdb-wasm instance with the `mvp` bundle (no VSS, no duckpgq — by design).
-3. Run `CREATE VIEW cards AS SELECT * FROM read_parquet('/poc/data/cards.parquet')` (same-origin, no CORS issue).
-4. Likewise for `embeddings`.
+2. Initialize duckdb-wasm with the default `mvp` bundle (lightweight; we are not loading server-side extensions in the browser).
+3. Load the Quack extension into duckdb-wasm:
+   ```sql
+   INSTALL quack; LOAD quack;
+   CREATE SECRET (TYPE quack, TOKEN '${QUACK_TOKEN}');
+   ATTACH 'quack://${QUACK_HOST}:9494' AS pr;
+   ```
+   `QUACK_HOST` and `QUACK_TOKEN` come from `site/poc/config.js`, which is generated at build time from env vars.
+4. Load the canonical retrieval SQL once from `site/poc/retrieval.sql` (a single parameterized prepared statement that does VSS seed + FTS seed + RRF + pgq expand — all executed server-side on the native DuckDB via Quack).
 5. On user query submit:
-   a. POST query text to `/api/embed` (a second Pages function — see §7) to get a query embedding.
-   b. Run `SELECT c.id, c.name, c.description, list_cosine_similarity(e.embedding, $query_vec) AS sim FROM cards c JOIN embeddings e USING (id) ORDER BY sim DESC LIMIT 10`.
-   c. POST {query, retrieved_cards[10]} to `/api/llm`.
-   d. Stream the SSE response into the page, tokenizing as primitives arrive.
+   a. POST query text to `/api/embed` (Pages Function — see §7) to get a 1536-dim vector.
+   b. Bind `$qvec` and `$qtext` into the prepared statement, execute against `pr.*` — single round-trip over Quack returns the top-10 cards with score breakdown (vss_rank, fts_rank, pgq_rank).
+   c. POST `{query, mode, retrieved}` to `/api/llm`.
+   d. Stream the SSE response, tokenizing primitives as they arrive.
 
-**UI [LOCKED minimum]:** single textarea for the query, two-button mode switch (Query / Story), main panel for the streamed response, side panel listing retrieved cards with links to the existing `phase-1/cards/<slug>.html` pages. Use the existing `site/styles.css` design tokens — do not reinvent visual style.
+**The canonical retrieval SQL [LOCKED] — `site/poc/retrieval.sql`:**
 
-**Primitive token highlighting [LOCKED]:** simple regex post-process. Tokens are literal strings `<|machine|>`, `<|coupling|>`, etc.; wrap each in a `<span class="prim prim-machine">…</span>`. Style in CSS with the existing accent palette.
+```sql
+-- Parameters: $qvec FLOAT[1536], $qtext VARCHAR, $k INT DEFAULT 10
+WITH
+vss_seeds AS (
+  SELECT id AS card_id,
+         row_number() OVER (ORDER BY array_distance(embedding, $qvec, 'cosine')) AS rank
+  FROM pr.embeddings ORDER BY rank LIMIT 20
+),
+fts_seeds AS (
+  SELECT id AS card_id,
+         row_number() OVER (ORDER BY fts_main_cards.match_bm25(id, $qtext) DESC) AS rank
+  FROM pr.cards
+  WHERE fts_main_cards.match_bm25(id, $qtext) > 0
+  LIMIT 20
+),
+fused AS (
+  SELECT card_id, SUM(1.0 / (60 + rank)) AS rrf_score
+  FROM (SELECT * FROM vss_seeds UNION ALL SELECT * FROM fts_seeds)
+  GROUP BY card_id
+),
+pgq_expand AS (
+  -- entities mentioned by seed cards become PPR personalization vector
+  SELECT * FROM GRAPH_TABLE (pr.card_graph
+    MATCH (a:entity)-[r:relates]->(b:entity)
+    WHERE a.entity_id IN (SELECT entity_id FROM pr.entities
+                          WHERE source_card_id IN (SELECT card_id FROM fused))
+    COLUMNS (b.entity_id AS expanded_entity)
+  )
+),
+pgq_cards AS (
+  SELECT source_card_id AS card_id, COUNT(*) AS pgq_score
+  FROM pr.entities
+  WHERE entity_id IN (SELECT expanded_entity FROM pgq_expand)
+  GROUP BY source_card_id
+)
+SELECT c.id, c.name, c.description, c.era,
+       f.rrf_score, COALESCE(p.pgq_score, 0) AS pgq_score,
+       f.rrf_score + 0.1 * COALESCE(p.pgq_score, 0) AS final_score
+FROM fused f
+JOIN pr.cards c ON c.id = f.card_id
+LEFT JOIN pgq_cards p ON p.card_id = f.card_id
+ORDER BY final_score DESC
+LIMIT $k;
+```
+
+Exact pgq syntax may need adjustment based on duckpgq's current MATCH dialect — the bench script (§13) is where we validate the exact form. If duckpgq `pagerank()` proves easier than MATCH, swap; either works.
+
+**UI [LOCKED minimum]:** single textarea for query, two-button mode switch (Query / Story), main panel for streamed response, side panel listing retrieved cards with the three score columns (VSS / FTS / pgq) shown — so the user can *see* which extensions are contributing to which retrievals. Links to existing `phase-1/cards/<slug>.html`. Use existing `site/styles.css` tokens.
+
+**Primitive token highlighting [LOCKED]:** regex post-process wraps `<|machine|>{id}`, `<|coupling|>{…}`, etc. in `<span class="prim prim-machine">…</span>` with style in `site/styles.css`.
 
 ---
 
-## 6. Cloudflare Pages build configuration **[LOCKED]**
+## 6. Cloudflare Pages configuration **[LOCKED]**
 
 The existing repo deploys to Cloudflare Pages via repo-pull (confirmed: no `wrangler.toml`, no `_redirects`, no `functions/` — the site is published as static files from `site/`).
 
-For the PoC, add Pages build settings (done in Cloudflare dashboard, **not** in repo, the first time only):
+No build command is required (the parquet/duckdb artifacts are NOT in the deployed site; they live with the Quack server). Pages just serves `site/` static + runs `site/functions/*`.
 
-| Setting | Value |
-|---|---|
-| Framework preset | None |
-| Build command | `uv sync --frozen && uv run python scripts/build_poc_data.py` |
-| Build output directory | `site` |
-| Root directory | (empty / repo root) |
-| Env var: `OPENAI_API_KEY` | the actual key, also bound as Pages **secret** for Functions |
+Pages env vars / secrets (set in Cloudflare dashboard, *Settings → Environment variables → Production*):
 
-**The key is needed at build time** (to call OpenAI embeddings) **and at runtime** (for the LLM proxy Function). Same secret, two scopes. In Cloudflare Pages dashboard:
-- *Settings → Environment variables → Production*: add `OPENAI_API_KEY` for both *Production* and *Production build*.
+| Name | Type | Used by |
+|---|---|---|
+| `OPENAI_API_KEY` | secret | `/api/embed`, `/api/llm` |
+| `QUACK_HOST` | env var (plain) | injected into `site/poc/config.js` at build via a tiny prepublish script, or read at runtime by a Pages Function that serves `/poc/config.js` |
+| `QUACK_TOKEN` | secret | same as above |
 
-`.env` already contains `CF_SECRET_OPENAI_API_KEY_NAME` — this PoC plan **standardizes the Cloudflare-side secret name to `OPENAI_API_KEY`** to match conventional Workers code. Fresh session should:
+`.env` already contains `CF_SECRET_OPENAI_API_KEY_NAME` — this PoC **standardizes the Cloudflare-side secret name to `OPENAI_API_KEY`** to match conventional Workers code. Fresh session should:
 1. Read `CF_SECRET_OPENAI_API_KEY_NAME` from `.env` to know which existing CF secret holds the key.
-2. Either (a) re-bind that same secret value under the name `OPENAI_API_KEY` in the Pages project, or (b) update the Function code to read `env[process.env.CF_SECRET_OPENAI_API_KEY_NAME]`. **Prefer (a)** — clearer code.
+2. Re-bind that same key value under the name `OPENAI_API_KEY` in the Pages project. (Cleaner than parameterizing the Function code.)
+
+**Important: `QUACK_TOKEN` is visible to the browser by design.** It's a soft auth (rate-limiting handle), not a strong secret. Treat the Quack server as semi-public. Stage 2 hardening (§8) adds proper auth via a Worker reverse-proxy that strips writes and validates origin.
 
 ---
 
@@ -245,39 +406,39 @@ export async function onRequestPost({ request, env }) {
 
 ---
 
-## 8. Stage 2 — entity graph + Quack scaling path **[DEFERRED, documented]**
+## 8. Stage 2 — production hardening **[DEFERRED, documented]**
 
-This section is **not part of the executable PoC**. It exists so we know where we are going if Stage 1 succeeds. A fresh session implementing Stage 1 should *not* start this until §10 success criteria are met.
+Stage 1 already uses VSS + FTS + duckpgq + Quack. Stage 2 is **not new features** — it is **moving the Quack server off the laptop and locking down access**.
 
-### 8a. Add an entity graph (still in browser, plain SQL)
+### 8a. Cloudflare Container for the Quack server
 
-If primitives work but we want true multi-hop reasoning:
+Replace `serve_quack.sh` on the laptop with a CF Container running the same DuckDB binary. Image is small: Alpine + DuckDB v1.5.3+ + the four extensions + the `prime_radiant_poc.duckdb` file. Roughly 80MB. Wrangler config binds the container to a Worker route. The `QUACK_HOST` env var swaps from the cloudflared tunnel to the container's public URL.
 
-1. Offline (`scripts/build_poc_data.py` extended): for each card, call `gpt-4o-mini` with an OpenIE-style prompt: *"Extract (subject, predicate, object) triples from this card. Subjects and objects must be canonical entity names; predicates are short verb phrases."* — store as `triples.parquet`.
-2. Derive `entities.parquet` (unique entities + their text + their embedding) and `edges.parquet` (subject_id, predicate, object_id, source_card_id).
-3. Browser-side retrieval becomes:
-   - Query → embedding → seed entities by cosine.
-   - Recursive CTE expands 2 hops over `edges`.
-   - Cards are scored by how many expanded entities they mention.
-4. PPR-lite is doable as a fixed-iteration power iteration directly in SQL with recursive CTEs (4-5 iterations is enough at this scale), or in JS over the edge list (~30 lines, `numjs` not needed).
+**Trigger to do this:** demo usage outgrows the laptop being on, OR the user wants a public demo URL that survives restarts.
 
-Cost: one-time ~$0.50 in OpenAI calls to extract triples across 485 cards. Re-run only when cards change.
+### 8b. Worker reverse-proxy for Quack
 
-### 8b. Quack server with full extensions (when scale demands)
+Currently the browser holds `QUACK_TOKEN` and any client can read/write. Stage 2 fronts Quack with a Worker that:
 
-When cards exceed ~5K, or we want HNSW indexes for sub-ms vector search at 100K+ embeddings, or we want duckpgq's real PPR:
+1. Validates `Origin` and a Turnstile token before forwarding.
+2. Strips non-SELECT statements at the Quack-protocol layer (or runs the container DB in read-only mode — simpler).
+3. Rate-limits per-IP with a Durable Object counter.
 
-- Build a **Cloudflare Container** running native DuckDB v1.5.3+ with the Quack server on port 9494 (HTTP). Container image: ~80MB (Alpine + DuckDB + extensions VSS, FTS, duckpgq).
-- Browser duckdb-wasm runs: `INSTALL quack; LOAD quack; ATTACH 'quack://pr-data.qureator.com:9494' AS pr;` then `SELECT * FROM pr.cards JOIN pr.embeddings …` and the heavy lifting happens server-side.
-- A Worker fronts the container with auth + rate limiting (Quack itself has no auth in beta — **do not expose Quack publicly without a Worker in front**).
+After this, the Worker holds the real Quack token; the browser holds a per-session ticket. Documented in CF docs as "Securing Quack with a Reverse Proxy" — we follow that pattern.
 
-**Risk:** Quack is in beta until DuckDB v2.0 (Sept 2026). For a public demo, this is acceptable; for a paid product, wait for stable.
+### 8c. Embeddings → custom Worker AI (optional, cheaper)
 
-**Why not start with Quack?** At 485 cards the round-trip latency (browser → CF container → browser) is slower than just doing brute-force cosine in browser-WASM. Quack pays off when the data does not fit in the user's RAM or when many users share the cache; neither applies at PoC scale.
+Cloudflare Workers AI ships embedding models (e.g. `@cf/baai/bge-base-en-v1.5`, 768 dim). Free up to a daily quota. If the embedding budget ever becomes a concern (it will not at PoC scale, but might at the Liveness Machine demo scale), swap `/api/embed` to use Workers AI and re-embed the corpus with a Workers AI model. Dimension change = re-build embeddings + HNSW index.
 
-### 8c. The other deferred path: Worker-side DuckDB
+### 8d. Switch reasoning model
 
-`@ducklings/workers` lets a Worker run DuckDB-Wasm natively, querying parquet directly from R2 via httpfs. **Not recommended for this PoC** because (a) it costs Workers Paid plan, (b) the 9.6MB WASM in the Worker eats cold-start CPU time, (c) it duplicates work the browser can do for free. Documented here for completeness — if `@ducklings/workers` ships VSS/duckpgq pre-compiled in a future release, revisit.
+`POC_MODEL = "gpt-4o-mini"` is fine for the PoC. If/when we want to demonstrate the **local-llama endgame** from `MVP_PLAN.md`, swap `/api/llm` for a route that calls a llama.cpp server (could even be another CF Container running Gemma 3 4B GGUF). Same SSE contract — only the upstream changes.
+
+### 8e. What is **explicitly not** in Stage 2
+
+- @ducklings/workers (Worker-side DuckDB-Wasm). Documented earlier but superseded by the Quack-server design; we now own a full DuckDB.
+- Migrating retrieval into the Worker. The whole point of Quack is to keep retrieval in DuckDB. Don't reinvent.
+- Local llama in the PoC path. That belongs in `MVP_PLAN.md` Phase 2, post-validation.
 
 ---
 
@@ -286,34 +447,70 @@ When cards exceed ~5K, or we want HNSW indexes for sub-ms vector search at 100K+
 Fresh session, after `git checkout poc/duckdb-cf-demo`:
 
 ```sh
+# === Phase A: native DuckDB stack on the laptop ===
+
 # 1. Python deps — add the few new packages
-uv add openai pyarrow                    # pyyaml is already present via the schema work
+uv add openai pyarrow duckdb             # pyyaml already present
 uv sync
 
-# 2. .env: confirm OPENAI_API_KEY is set locally (the fresh session needs it for building)
-#    If only CF_SECRET_OPENAI_API_KEY_NAME is set, the user must add OPENAI_API_KEY too.
+# 2. .env: confirm OPENAI_API_KEY is set locally (build scripts need it).
+#    If only CF_SECRET_OPENAI_API_KEY_NAME is set, copy that key's value into OPENAI_API_KEY too.
 
-# 3. Build the parquet artifacts locally to validate before pushing
+# 3. Build parquet artifacts (Batch API; will poll OpenAI for a few minutes)
 uv run python scripts/build_poc_data.py
-ls -lh site/poc/data/                    # should show cards.parquet + embeddings.parquet
+uv run python scripts/extract_triples.py
+uv run python scripts/build_duckdb.py
+ls -lh data/poc/                         # cards/embeddings/entities/edges parquet + .duckdb
 
-# 4. Local preview — serve site/ via any static server
-python -m http.server 8000 --directory site
-# open http://localhost:8000/poc/index.html
-# The /api/* routes will 404 locally — that is expected. Use wrangler for Functions preview.
+# 4. Sanity-check the loaded DuckDB by hand
+duckdb data/poc/prime_radiant_poc.duckdb -c "SELECT count(*) FROM cards; SELECT count(*) FROM edges;"
 
-# 5. Preview Functions locally with wrangler (already installed + authed per user)
+# === Phase B: local Quack server + local demo (NO BROWSER YET) ===
+
+# 5. Start the Quack server
+bash scripts/serve_quack.sh              # starts native DuckDB with CALL quack_serve('quack:localhost', token='demo-token')
+# Leave running in this terminal.
+
+# 6. In another terminal, run the CLI demo to validate end-to-end before any browser work
+uv run python scripts/local_demo.py "How did Venice 1500 couple to Antwerp 1585?"
+# Connects to localhost:9494 via Quack from a Python duckdb client, runs retrieval SQL,
+# calls OpenAI, prints colored primitive-grammar output. ~3-5s total.
+
+# === Phase C: local benchmark ===
+
+# 7. Run the retrieval benchmark to see what each extension contributes
+uv run python scripts/bench_retrieval.py
+# Outputs data/poc/BENCH_RESULTS.md with mode × {p50_ms, p99_ms, recall@5, recall@10}
+
+# 8. Measure Quack overhead vs native
+uv run python scripts/bench_quack_overhead.py
+# Outputs the wire-protocol cost in ms for typical queries.
+
+# === Phase D: browser + Pages Functions, still local ===
+
+# 9. Configure local browser → local Quack
+echo "QUACK_HOST=localhost" >> .env
+echo "QUACK_TOKEN=demo-token" >> .env
+
+# 10. Preview with wrangler (already authed)
 wrangler pages dev site --compatibility-date=2026-05-01
-# This serves site/ AND runs site/functions/* — full demo at http://localhost:8788/poc/
+# Demo at http://localhost:8788/poc/
 
-# 6. Deploy: push to the branch. Cloudflare Pages should auto-deploy a preview at
-#    <branch>.<project>.pages.dev. If preview deploys are not enabled for this branch,
-#    enable them in the Pages dashboard, OR deploy explicitly:
+# === Phase E: shareable preview via cloudflared tunnel ===
+
+# 11. In another terminal, tunnel the local Quack server
+cloudflared tunnel --url http://localhost:9494
+# Note the printed URL, e.g. https://abc-xyz.trycloudflare.com
+
+# 12. Set Pages env vars in the Cloudflare dashboard:
+#       OPENAI_API_KEY = <secret>
+#       QUACK_HOST     = abc-xyz.trycloudflare.com
+#       QUACK_TOKEN    = demo-token
+# Then deploy:
 git push -u origin poc/duckdb-cf-demo
-# or:
-wrangler pages deploy site --branch=poc/duckdb-cf-demo
+# Pages auto-deploys preview at poc-duckdb-cf-demo.<project>.pages.dev
 
-# 7. After first successful preview deploy, verify the Function:
+# 13. Smoke test deployed:
 curl -X POST https://<preview-url>/api/embed \
   -H 'content-type: application/json' \
   -d '{"text":"Amsterdam global city hub"}' | jq '.embedding | length'
@@ -324,43 +521,123 @@ curl -X POST https://<preview-url>/api/embed \
 
 ## 10. Validation gate before declaring PoC success
 
-Run these checks in the deployed preview, not just locally. Record results in `POC_RESULTS.md` (new file, branch only).
+Two layers: quantitative (from §13 benchmark) + qualitative (eyeball). Record everything in `POC_RESULTS.md` on the branch.
 
-1. **Cold load:** open the page in an incognito window with cache disabled. Confirm duckdb-wasm + parquet finish loading in < 5s on a typical broadband connection. Record load time.
-2. **Retrieval sanity (3 queries):**
-   - `"How did Venice 1500 couple to Antwerp 1585?"` → expect Venice, Antwerp, Genoa, bills-of-exchange cards in top 10.
-   - `"What signals predicted the decline of the Bell System?"` → expect bell-system-att-1876 in top 5.
-   - `"Which DM-era machines extracted attention as a resource?"` → expect platform/attention-economy cards.
-3. **Primitive emission:** for each of the 3 queries, count the number of `<|machine|>`, `<|coupling|>`, etc. tokens in the response. Expect ≥ 3 distinct primitive types used per response. Confirm at least 80% of `<|machine|>` references resolve to a card ID present in the retrieved-cards list (no hallucinated cards).
-4. **Latency:** end-to-end time from query submit to first streamed token < 2s. Total time to complete response < 15s.
-5. **Cost:** record OpenAI dashboard spend after 20 test queries. Expect < $0.10.
+**Quantitative gate** (from `data/poc/BENCH_RESULTS.md`):
+1. Best retrieval mode achieves **recall@10 ≥ 0.7** on the `must_appear_in_top_10` set in `tests/gold_queries.yaml`.
+2. Best retrieval mode achieves **recall@5 ≥ 0.5** on the same set.
+3. Server-side retrieval latency p99 < 50ms (native), < 200ms (over Quack).
 
-**If 1-5 pass:** the primitives-grammar hypothesis is validated for the current corpus. Proceed to Stage 2 (entity graph) **or** return to `MVP_PLAN.md` Phase 2 with confidence.
+**Qualitative gate** (from deployed preview, in an incognito window):
+4. **Cold load:** duckdb-wasm + Quack handshake finish in < 5s on broadband. Record load time.
+5. **Primitive emission** for 5 hand-tested queries: ≥ 3 distinct primitive types used per response; ≥ 80% of `<|machine|>` references resolve to a card ID present in the retrieved-cards list (no hallucinated cards).
+6. **End-to-end latency:** time from query submit to first streamed token < 2s. Total time to complete response < 15s.
+7. **Cost:** OpenAI dashboard spend after 20 test queries < $0.10.
 
-**If primitives fail (hallucinated cards, no primitives emitted, garbled output):** the failure is the load-bearing finding. Document in `POC_RESULTS.md` what failed and which prompt variants were tried. Do **not** patch with prompt engineering for more than 2-3 iterations — the point of the PoC is to find out, not to force a pass.
+**If all pass:** primitives-grammar hypothesis is validated. Either move to Stage 2 hardening (§8) or return to `MVP_PLAN.md` Phase 2 (local llama) with confidence.
+
+**If quantitative fails but qualitative passes:** retrieval is mediocre but the LLM compensates. Tune the hybrid weights / pgq influence in `retrieval.sql` before declaring victory.
+
+**If qualitative fails (hallucinated cards, no primitives emitted, garbled output):** that is the load-bearing finding. Document in `POC_RESULTS.md` exactly what failed and which prompt variants were tried. **Do not** prompt-engineer for more than 2-3 iterations — the point of the PoC is to learn, not to force a pass.
 
 ---
 
 ## 11. Open questions for the user **[OPEN]**
 
-These do **not** block Stage 1 execution but should be resolved before Stage 2:
+These do **not** block Stage 1 execution. Resolve before Stage 2:
 
-1. **Public vs. gated demo.** The OpenAI API key is in the Worker; that is fine. But the demo URL itself — public or password-gated? At ~$0.005/query and gpt-4o-mini, abuse cost is bounded but not zero. Recommend: rate-limit by Cloudflare Turnstile or a simple header check for the public URL.
-2. **Card selection for Stage 1.** Use all 234 cards, or curate ~50 cross-era exemplars? Recommendation: all 234 — the cost difference is $0.005 vs $0.015 in embeddings, and a broader corpus is more honest about retrieval quality.
-3. **Domain.** Where does the demo live? Same domain as existing `site/` (whatever Pages project hosts it), or a subdomain? Affects only the user-visible URL.
-4. **Stage 2 trigger.** What threshold of Stage-1 success commits us to Stage 2 vs. returning to the original MVP_PLAN local-llama path? Worth deciding before starting, to avoid sunk-cost continuation.
+1. **Demo deploy config.** Which is the target for the first shareable URL — `dev` (you only), `demo` (cloudflared tunnel from laptop), or jump straight to `prod` (CF Container)? Recommendation: `dev` while iterating, `demo` for first stakeholder share. Prod only after Stage 1 validates.
+2. **Public vs. gated demo URL.** At ~$0.005/query × gpt-4o-mini, abuse cost is bounded but nonzero. Recommend Cloudflare Turnstile or a header-check on the Pages Functions for any public URL.
+3. **Card selection.** Use all 234 cards, or curate ~50 cross-era exemplars? Recommendation: all 234. Total OpenAI cost for cards + triples ~ $0.13 in Batch. Broader corpus = more honest retrieval signal.
+4. **Domain.** Where does the demo live — same domain as existing `site/` (the current Pages project), a subdomain, or a separate Pages project? Affects DNS + which Pages project holds the env vars.
+5. **Stage 2 trigger.** What threshold of Stage-1 success commits us to Stage 2 (CF Container hardening) vs. returning to `MVP_PLAN.md` Phase 2 (local llama)? Worth deciding *before* validation, to avoid sunk-cost continuation in either direction.
 
 ---
 
 ## 12. Decision log (so a fresh session does not re-litigate)
 
-- **Why not HippoRAG-the-library?** Python-heavy, can't run in browser or Cloudflare Workers without Containers. Its core algorithm is reproducible in ~100 lines of SQL + JS at this scale. Revisit if cards > 5K.
-- **Why not local llama.cpp now?** That's the MVP_PLAN.md endgame. The PoC tests whether the *interaction shape* (primitive grammar + retrieved cards) works at all; if it does, the cost of swapping gpt-4o-mini for a local 4B model later is small.
-- **Why not VSS / duckpgq in browser?** Not in the duckdb-wasm default bundle. Custom builds are possible but unnecessary at 485 cards.
-- **Why not Quack now?** Beta protocol, requires a Container deployment, no scale need at 485 cards.
-- **Why Pages over Workers Sites?** Pages already auto-deploys this repo. Workers Sites would need a new wrangler setup with no benefit at this scale.
-- **Why parquet over JSON?** DuckDB-Wasm reads parquet directly with one SQL call. JSON would need a parse step and lose embedding storage efficiency (parquet stores float arrays compactly).
-- **Why same-origin parquet over R2?** Pages serves static files at the same origin → no CORS, no R2 bucket setup, repo-pull deploy already handles it. Move to R2 only if parquet exceeds Pages free-tier per-file limit (~25MB; we are nowhere near).
+- **Why Quack from day one?** User explicitly asked to take maximum advantage of DuckDB extension affordances. Browser DuckDB-Wasm cannot load VSS, FTS, or duckpgq. Quack lets the browser stay thin while the heavy DB runs anywhere it can load anything. Same SQL across dev/demo/prod. The "is this overkill at 485 cards" concern is real but the user has accepted it consciously.
+- **Why not HippoRAG-the-library?** Python-heavy framework. We reproduce its three load-bearing ideas (OpenIE triple extraction, embedding-based entity linking, PageRank-style multi-hop expansion) directly in DuckDB + duckpgq. Cheaper, faster, plays well with everything else.
+- **Why not local llama.cpp now?** That's `MVP_PLAN.md` Phase 2-4 endgame. The PoC tests whether the *interaction shape* (primitive grammar + retrieved cards) works at all. Swapping `gpt-4o-mini` for a local 4B model later is a one-route change.
+- **Why Batch API for embeddings + triples?** 50% off. The build script is offline, so the ≤24h SLA is irrelevant (real turnaround is minutes for small jobs). Query-time embedding still uses the non-batch API at `/api/embed`.
+- **Why Pages over Workers Sites?** Pages already auto-deploys this repo. No new wrangler setup.
+- **Why cloudflared tunnel for `demo` config?** Lets us share a public URL without standing up a CF Container yet. Tunnel runs while the laptop is on — acceptable for stakeholder reviews, not for unsupervised public use.
+- **Why is Quack OK in beta for this PoC?** It's stable enough for prototyping (DuckDB team explicitly endorses this use). Stable release lands with DuckDB v2.0 in Sept 2026. The PoC is internal-validation, not a paid product.
+- **Why is `QUACK_TOKEN` in the browser?** It's a rate-limiting handle, not a real secret. Stage 2's Worker reverse-proxy moves the real token server-side and issues per-session tickets.
+
+---
+
+## 13. Local benchmark + Quack experiment **[REQUIRED before deploy]**
+
+This section produces empirical data that informs (a) whether the extensions actually help at this scale, (b) the Quack round-trip cost, and (c) whether retrieval quality is good enough for the LLM step to matter.
+
+### 13a. `tests/gold_queries.yaml`
+
+Hand-crafted 10-15 query → expected-top-K pairs. Example:
+
+```yaml
+- query: "How did Venice 1500 couple to Antwerp 1585 in Braudel's world-economy succession?"
+  must_appear_in_top_10:
+    - place:venice-1500
+    - place:antwerp-1500-1568
+    - machine:bills-of-exchange-1300s
+  should_appear_in_top_10:
+    - place:amsterdam-1650
+- query: "What signals predicted the decline of the Bell System?"
+  must_appear_in_top_10:
+    - machine:bell-system-att-1876
+  should_appear_in_top_10:
+    - machine:apple-device-services-complex-1984
+```
+
+Authoring takes ~30 min and is throw-away if Stage 1 succeeds. Worth the investment.
+
+### 13b. `scripts/bench_retrieval.py`
+
+Loads `tests/gold_queries.yaml`, runs each query through 5 retrieval modes against `prime_radiant_poc.duckdb`:
+
+| Mode | What it does |
+|---|---|
+| `plain` | Brute-force `array_distance(embedding, $qvec, 'cosine')` — no HNSW |
+| `vss` | Same metric, but using HNSW index |
+| `fts` | BM25 only |
+| `hybrid` | VSS+FTS via Reciprocal Rank Fusion |
+| `hybrid+pgq` | The full pipeline from §5 (canonical retrieval SQL) |
+
+For each (query, mode) pair, records: latency (ms), top-10 card IDs, recall@5, recall@10. Writes `data/poc/BENCH_RESULTS.md` with a summary table + per-query breakdown.
+
+**Decision the benchmark drives:**
+
+- If `vss` ≈ `plain` in recall AND `plain` p99 < 5ms → VSS adds nothing at this scale (interesting datum, but we keep VSS for code-shape symmetry).
+- If `hybrid` > `vss` in recall → FTS earning its keep, ship.
+- If `hybrid+pgq` > `hybrid` in recall by ≥10% on must-appear → pgq earning its keep, ship.
+- If `hybrid+pgq` adds latency but no recall → keep `hybrid`, drop pgq from retrieval (but keep it loaded — useful for future query types and for exploratory SQL).
+
+### 13c. `scripts/bench_quack_overhead.py`
+
+Same retrieval SQL, two ways:
+
+1. Python `duckdb.connect("data/poc/prime_radiant_poc.duckdb")` and `.sql(retrieval_sql)`.
+2. Python `duckdb.connect()` + `ATTACH 'quack://localhost:9494' AS pr` and `.sql(retrieval_sql)`.
+
+100 trials each. Reports the wire overhead in ms. **Expected:** 5-30ms per query. If significantly higher (>100ms), investigate.
+
+### 13d. `scripts/local_demo.py`
+
+Not a benchmark — a fast-iteration tool that runs the *full* pipeline (Quack retrieval + OpenAI call + ANSI-colored primitive output) from the command line. Lets us tune the system prompt without rebuilding the browser app.
+
+Usage: `uv run python scripts/local_demo.py "your query here" [--mode story]`.
+
+### 13e. The Quack local experiment
+
+The point: prove the full architecture works without any cloud deploy. Steps:
+
+1. Terminal 1: `bash scripts/serve_quack.sh` — local Quack server on `localhost:9494`.
+2. Terminal 2: `duckdb -c "INSTALL quack; LOAD quack; CREATE SECRET (TYPE quack, TOKEN 'demo-token'); ATTACH 'quack://localhost:9494' AS pr; SELECT count(*) FROM pr.cards;"` — confirms client-server connection.
+3. Terminal 3: `wrangler pages dev site` — Pages dev server + Functions on `localhost:8788`.
+4. Browser → `http://localhost:8788/poc/` — duckdb-wasm in browser connects to local Quack, hits Pages Function for OpenAI calls.
+
+If all three work, the architecture is end-to-end validated. Push to a branch; Pages auto-deploys; same architecture works in the cloud config.
 
 ---
 
@@ -385,17 +662,21 @@ Fresh session: **copy the table from MVP_PLAN.md §1 verbatim into `site/poc/pro
 
 A truly fresh session can read this doc and execute. The order:
 
-1. Read this file.
+1. Read this file end-to-end (it is the source of truth; **do not** improvise around it).
 2. Skim `MVP_PLAN.md` §1 and §4 (primitive grammar + system prompt) — only those sections.
-3. Skim 2-3 cards in `data/cards/` to understand schema flatness needed for parquet (`amsterdam-1650.yaml` is a good representative).
-4. `uv add openai pyarrow && uv sync`.
-5. Implement `scripts/build_poc_data.py` per §4.
-6. Run it; confirm parquet output.
-7. Implement `site/poc/index.html`, `site/poc/app.js`, `site/poc/prompts.js` per §5.
-8. Implement `site/functions/api/embed.js` and `site/functions/api/llm.js` per §7.
-9. `wrangler pages dev site` — verify locally.
-10. Push branch; verify Pages preview.
-11. Run §10 validation. Write `POC_RESULTS.md`.
-12. Report back to user with the validation results.
+3. Skim 2-3 cards in `data/cards/` (`amsterdam-1650.yaml` is representative) to understand schema flatness for parquet.
+4. `uv add openai pyarrow duckdb && uv sync`.
+5. Implement `scripts/build_poc_data.py`, `scripts/extract_triples.py`, `scripts/build_duckdb.py`, `scripts/serve_quack.sh` per §4.
+6. Run the build; confirm `data/poc/prime_radiant_poc.duckdb` exists with HNSW + FTS + pgq.
+7. Author `tests/gold_queries.yaml` (15 queries; reuse the examples in §13a).
+8. Implement `scripts/local_demo.py`, `scripts/bench_retrieval.py`, `scripts/bench_quack_overhead.py` per §13.
+9. Run benchmarks. Commit `data/poc/BENCH_RESULTS.md` to the branch (this one IS committed, unlike parquet).
+10. If retrieval quality looks good, proceed. If not, debug retrieval before any browser work.
+11. Implement `site/poc/{index.html, app.js, retrieval.sql, prompts.js, config.js}` and `site/functions/api/{embed.js, llm.js}` per §5 and §7.
+12. `wrangler pages dev site` — verify locally with local Quack.
+13. `cloudflared tunnel --url http://localhost:9494` — get a tunnel URL.
+14. Set Pages env vars; push branch; verify preview deployment.
+15. Run §10 validation. Write `POC_RESULTS.md`.
+16. Report back to user with validation + benchmark results.
 
-**Do not** modify files under `research/`, `phase-*-TODO-*/`, or `prime_radiant/`. The PoC is additive to `site/` and `scripts/` only. The PoC must not affect any other phase of the project.
+**Do not** modify files under `research/`, `phase-*-TODO-*/`, or `prime_radiant/`. The PoC is additive to `site/`, `scripts/`, `tests/`, and `data/poc/` only.
