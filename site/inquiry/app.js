@@ -14,6 +14,7 @@
 // site/poc/retrieval.sql header for the full rationale.
 
 import { marked } from "https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm";
+import { initMinimap, loadAndRenderMinimap } from "./minimap.js";
 // Browser drives /api/agent (server-side agentic loop). The agent endpoint
 // handles embedding, retrieval, OpenAI streaming, and follow-up retrievals
 // in one SSE response with typed events. Local dev: scripts/_serve_app.py.
@@ -350,12 +351,12 @@ $modeEl.addEventListener("change", saveDraft);
 //   { type: "delta",     content }
 //   { type: "done",      iters }
 //   { type: "error",     message }
-async function streamAgent(query, mode, k, history, handlers, signal) {
+async function streamAgent(query, mode, k, history, handlers, signal, extraBody = {}) {
     const r = await fetch("/api/agent", {
         method: "POST",
         signal,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, mode, k, history }),
+        body: JSON.stringify({ query, mode, k, history, ...extraBody }),
     });
     if (!r.ok || !r.body) throw new Error(`/api/agent ${r.status}: ${await r.text()}`);
     const reader = r.body.getReader();
@@ -660,12 +661,24 @@ async function runQuery(query, mode) {
     const t0 = performance.now();
     let firstTokenAt = null;
 
+    // If this is the first turn of a branched inquiry, pass the seed card
+    // (and drop the marker so subsequent turns don't re-pin it).
+    const extraBody = {};
+    if (window.__branchedFrom && userTurnCount() === 1) {
+        extraBody.seed_cards = [window.__branchedFrom.seed_card_id];
+        asstTurn.branchedFrom = window.__branchedFrom;
+        // Keep __branchedFrom on the window so persist captures it via metadata
+        // accessors, but we don't want to re-send on later turns.
+    }
+
     try {
         await streamAgent(query, mode, 8, historyForRequest, {
             retrieval: ev => {
                 asstTurn.retrievalSteps.push(ev);
                 for (const c of ev.cards) currentCardsById.set(c.id, c);
                 renderRetrievalSteps(combineSteps());
+                // Update the minimap with the union of all retrieved card-ids so far.
+                loadAndRenderMinimap([...currentCardsById.keys()]);
                 if (ev.is_initial) {
                     setStatus(`Initial retrieval: ${ev.cards.length} cards in ${ev.elapsed_ms} ms…`);
                 } else {
@@ -691,7 +704,7 @@ async function runQuery(query, mode) {
                 );
             },
             error: ev => { setStatus(`Error: ${ev.message}`, "error"); },
-        }, activeAbort.signal);
+        }, activeAbort.signal, extraBody);
     } catch (err) {
         if (err.name === "AbortError") {
             setStatus("Cancelled.", "info");
@@ -710,6 +723,9 @@ async function runQuery(query, mode) {
         activeAbort = null;
         updateTurnCounter();
         persistConversation();
+        // The branch seed only applies to the first turn; clear it so
+        // subsequent turns of this same inquiry don't re-pin.
+        if (extraBody.seed_cards) delete window.__branchedFrom;
     }
 }
 
@@ -852,6 +868,56 @@ $resetBtn.addEventListener("click", () => {
 });
 
 
+// --- branch-from-node ---
+const $branchForm = document.getElementById("branch-form");
+const $branchCardName = document.getElementById("branch-card-name");
+const $branchQuery = document.getElementById("branch-query");
+const $branchSubmit = document.getElementById("branch-submit");
+const $branchCancel = document.getElementById("branch-cancel");
+let _branchCardId = null;
+
+function openBranchForm(card) {
+    _branchCardId = card.id;
+    $branchCardName.textContent = card.name || card.id;
+    $branchQuery.value = "";
+    $branchForm.hidden = false;
+    setTimeout(() => $branchQuery.focus(), 50);
+}
+function closeBranchForm() {
+    $branchForm.hidden = true;
+    _branchCardId = null;
+}
+$branchCancel.addEventListener("click", closeBranchForm);
+$branchForm.addEventListener("click", (e) => { if (e.target === $branchForm) closeBranchForm(); });
+$branchSubmit.addEventListener("click", () => {
+    const text = $branchQuery.value.trim();
+    if (!text || !_branchCardId) return;
+    const seed = _branchCardId;
+    const parentId = window.__convoId || null;
+    closeBranchForm();
+    // close the modal if it's open, the new inquiry starts in the main panel
+    document.getElementById("minimap-modal").hidden = true;
+    // Persist current convo, then reset and start fresh with the branch metadata.
+    persistConversation();
+    resetConversation();
+    window.__branchedFrom = { parent_inquiry_id: parentId, seed_card_id: seed };
+    $queryEl.value = text;
+    $modeEl.value = "query";
+    saveDraft();
+    $form.requestSubmit($runBtn);
+});
+
+// Hook called by minimap on hover.
+function onMinimapNodeHover(payload) {
+    if (!payload) { document.getElementById("card-tooltip").hidden = true; return; }
+    const { event, card, scope } = payload;
+    // Use the lookup we already maintain; fall back to graph node's own meta.
+    const known = currentCardsById.get(card.id);
+    const tipCard = known || card;
+    document.getElementById("card-tooltip").innerHTML = tooltipHtmlForCard(tipCard);
+    placeTooltipNear(event.target);
+}
+
 // --- boot ---
 async function main() {
     loadDraft();
@@ -859,6 +925,10 @@ async function main() {
     updateTurnCounter();
     refreshCostMeter();
     refreshGlobalStats();
+    initMinimap({
+        onNodeClick: ({ card }) => openBranchForm(card),
+        onNodeHover: onMinimapNodeHover,
+    });
     try {
         await Promise.all([
             checkHealth(),

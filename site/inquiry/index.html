@@ -107,6 +107,13 @@
       </section>
 
       <aside class="poc-retrieval" aria-labelledby="retrieval-title">
+        <h2 class="poc-section-title">Minimap</h2>
+        <p class="poc-section-sub">Retrieved cards as a graph;
+          <em>greyed nodes</em> are shortest-path bridges. Click to expand.</p>
+        <div id="minimap" class="minimap">
+          <p class="poc-muted minimap__empty">No retrievals yet.</p>
+        </div>
+
         <h2 id="retrieval-title" class="poc-section-title">Retrieved cards</h2>
         <p class="poc-section-sub">Ranked top-10 from a hybrid VSS+FTS+1-hop-graph
           pipeline. Each row shows which signal surfaced it.</p>
@@ -114,6 +121,37 @@
           <li class="poc-muted">No query run yet.</li>
         </ol>
       </aside>
+
+      <!-- Click-to-expand minimap modal -->
+      <div id="minimap-modal" class="minimap-modal" hidden role="dialog" aria-modal="true" aria-labelledby="minimap-modal-title">
+        <div class="minimap-modal__inner">
+          <header class="minimap-modal__head">
+            <h2 id="minimap-modal-title" class="poc-section-title">Inquiry minimap</h2>
+            <button type="button" id="minimap-modal-close" class="btn btn--mini" aria-label="Close minimap">Close ✕</button>
+          </header>
+          <div class="minimap-modal__legend">
+            <span class="legend-chip legend-chip--mm">MM</span>
+            <span class="legend-chip legend-chip--dm">DM</span>
+            <span class="legend-chip legend-chip--lm">LM</span>
+            <span class="legend-chip legend-chip--bridge">bridge</span>
+            <span class="legend-note">Click a node to ask about it.</span>
+          </div>
+          <div id="minimap-big" class="minimap minimap--big"></div>
+        </div>
+      </div>
+
+      <!-- Branch-from-node inline form -->
+      <div id="branch-form" class="branch-form" hidden role="dialog" aria-labelledby="branch-form-title">
+        <div class="branch-form__inner">
+          <h3 id="branch-form-title">Ask about <span id="branch-card-name">this card</span></h3>
+          <p class="branch-form__sub">Starts a new inquiry seeded with this card.</p>
+          <textarea id="branch-query" rows="3" placeholder="What specifically about this machine? E.g. 'How does it couple to AWS?'"></textarea>
+          <div class="branch-form__actions">
+            <button type="button" id="branch-cancel" class="btn btn--mini">Cancel</button>
+            <button type="button" id="branch-submit" class="btn btn--accent btn--mini">Start branched inquiry</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <footer class="poc-footer container">

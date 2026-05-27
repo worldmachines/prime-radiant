@@ -102,6 +102,100 @@ LIMIT $k
 _con_lock = threading.Lock()
 _con: duckdb.DuckDBPyConnection | None = None
 
+_card_index_lock = threading.Lock()
+_cards_for_entity: dict | None = None
+_entities_for_card: dict | None = None
+_card_meta: dict | None = None
+
+
+def _build_card_index():
+    global _cards_for_entity, _entities_for_card, _card_meta
+    with _card_index_lock:
+        if _cards_for_entity is not None:
+            return
+        with _con_lock:
+            ent_rows = _con.execute("SELECT entity_id, all_source_card_ids FROM entities").fetchall()
+            card_rows = _con.execute("SELECT id, name, era FROM cards").fetchall()
+        cfe, efc = {}, {}
+        for eid, csv in ent_rows:
+            cards = {c for c in (csv or "").split(",") if c}
+            if not cards: continue
+            cfe[eid] = cards
+            for cid in cards:
+                efc.setdefault(cid, set()).add(eid)
+        _cards_for_entity = {k: frozenset(v) for k, v in cfe.items()}
+        _entities_for_card = {k: frozenset(v) for k, v in efc.items()}
+        _card_meta = {cid: {"id": cid, "name": name, "era": era} for cid, name, era in card_rows}
+
+
+def _shared_entities(a, b):
+    return _entities_for_card.get(a, frozenset()) & _entities_for_card.get(b, frozenset())
+
+
+def _bridge_between(a, b, max_hops=2):
+    if a == b:
+        return []
+    visited = {a}
+    parent = {}
+    frontier = [a]
+    for _ in range(max_hops):
+        nxt = []
+        for cur in frontier:
+            for eid in _entities_for_card.get(cur, ()):
+                for nb in _cards_for_entity.get(eid, ()):
+                    if nb in visited: continue
+                    visited.add(nb)
+                    parent[nb] = cur
+                    if nb == b:
+                        path = [nb]
+                        while path[-1] in parent: path.append(parent[path[-1]])
+                        path.reverse()
+                        return path[1:-1]
+                    nxt.append(nb)
+        if not nxt: break
+        frontier = nxt
+    return None
+
+
+def _build_subgraph(card_ids, with_bridges=True, max_bridge_hops=2):
+    _build_card_index()
+    seed = [c for c in card_ids if c in _entities_for_card]
+    nodes_set = set(seed)
+    edges = []
+    seen = set()
+    for i in range(len(seed)):
+        for j in range(i + 1, len(seed)):
+            sh = _shared_entities(seed[i], seed[j])
+            if sh:
+                edges.append({"source": seed[i], "target": seed[j], "shared": len(sh), "bridge": False})
+                seen.add((seed[i], seed[j]))
+    bridges_added = set()
+    if with_bridges:
+        for i in range(len(seed)):
+            for j in range(i + 1, len(seed)):
+                a, b = seed[i], seed[j]
+                if (a, b) in seen: continue
+                path = _bridge_between(a, b, max_bridge_hops)
+                if path is None: continue
+                full = [a, *path, b]
+                for k in range(len(full) - 1):
+                    s, t = full[k], full[k + 1]
+                    if (s, t) in seen or (t, s) in seen: continue
+                    sh = _shared_entities(s, t)
+                    edges.append({"source": s, "target": t, "shared": len(sh), "bridge": True})
+                    seen.add((s, t))
+                for p in path:
+                    nodes_set.add(p)
+                    bridges_added.add(p)
+    seed_set = set(seed)
+    nodes = []
+    for cid in nodes_set:
+        meta = _card_meta.get(cid, {"id": cid, "name": cid, "era": None})
+        nodes.append({**meta,
+                      "is_retrieved": cid in seed_set,
+                      "is_bridge": cid in bridges_added})
+    return {"nodes": nodes, "edges": edges}
+
 
 def open_db() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect(DB_PATH, read_only=True)
@@ -126,11 +220,37 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
-        path = urlparse(self.path).path
+        parsed = urlparse(self.path)
+        path = parsed.path
         if path == "/api/health":
             with _con_lock:
                 n = _con.execute("SELECT count(*) FROM cards").fetchone()[0]
             self._send_json(200, {"ok": True, "cards": n})
+            return
+        if path == "/api/graph":
+            from urllib.parse import parse_qs
+            qs = parse_qs(parsed.query)
+            ids = [s for s in (qs.get("ids", [""])[0]).split(",") if s]
+            bridges = qs.get("bridges", ["1"])[0] != "0"
+            if not ids:
+                self._send_json(400, {"error": "missing 'ids' query param"})
+                return
+            self._send_json(200, _build_subgraph(ids, with_bridges=bridges))
+            return
+        if path == "/api/cards":
+            from urllib.parse import parse_qs
+            qs = parse_qs(parsed.query)
+            ids = [s for s in (qs.get("ids", [""])[0]).split(",") if s][:50]
+            if not ids:
+                self._send_json(400, {"error": "missing 'ids' query param"})
+                return
+            with _con_lock:
+                rows = _con.execute(
+                    "SELECT id, name, description, era FROM cards WHERE id = ANY(?)",
+                    [ids],
+                ).fetchall()
+            cards = [{"id": r[0], "name": r[1], "description": r[2], "era": r[3]} for r in rows]
+            self._send_json(200, {"cards": cards})
             return
         self.send_error(404, "no such endpoint")
 

@@ -71,6 +71,14 @@ _con_lock = threading.Lock()
 _con: duckdb.DuckDBPyConnection | None = None
 _retrieval_sql: str | None = None
 
+# In-memory card↔entity index. Lazily built on first /api/graph request.
+# `cards_for_entity[entity_id] = frozenset(card_ids)`  — fast O(1) lookups
+# `entities_for_card[card_id] = frozenset(entity_ids)` — for BFS
+_card_index_lock = threading.Lock()
+_cards_for_entity: dict[str, frozenset[str]] | None = None
+_entities_for_card: dict[str, frozenset[str]] | None = None
+_card_meta: dict[str, dict] | None = None     # id → {id, name, era}
+
 
 # --- Agent system prompts (server-side authoritative) -----------------------
 # Kept in sync with site/inquiry/prompts.js (which informs only local-dev UI; the
@@ -189,6 +197,135 @@ def _compute_stats() -> dict:
     out["all_time_cost_usd"] = round(out["all_time_cost_usd"], 6)
     out["today_cost_usd"] = round(out["today_cost_usd"], 6)
     return out
+
+
+def _build_card_index() -> None:
+    """Materialize card↔entity index from DuckDB. Called once, lazily."""
+    global _cards_for_entity, _entities_for_card, _card_meta
+    with _card_index_lock:
+        if _cards_for_entity is not None:
+            return
+        with _con_lock:
+            # entities.all_source_card_ids is a CSV of cards that mention each entity.
+            ent_rows = _con.execute(
+                "SELECT entity_id, all_source_card_ids FROM entities"
+            ).fetchall()
+            card_rows = _con.execute(
+                "SELECT id, name, era FROM cards"
+            ).fetchall()
+        cfe: dict[str, set[str]] = {}
+        efc: dict[str, set[str]] = {}
+        for eid, csv in ent_rows:
+            cards = {c for c in (csv or "").split(",") if c}
+            if not cards:
+                continue
+            cfe[eid] = cards
+            for cid in cards:
+                efc.setdefault(cid, set()).add(eid)
+        _cards_for_entity = {k: frozenset(v) for k, v in cfe.items()}
+        _entities_for_card = {k: frozenset(v) for k, v in efc.items()}
+        _card_meta = {cid: {"id": cid, "name": name, "era": era} for cid, name, era in card_rows}
+
+
+def _shared_entities(card_a: str, card_b: str) -> set[str]:
+    a = _entities_for_card.get(card_a, frozenset())
+    b = _entities_for_card.get(card_b, frozenset())
+    return a & b
+
+
+def _bridge_between(card_a: str, card_b: str, max_hops: int = 2) -> list[str] | None:
+    """BFS in card-card graph (edge = "shares ≥1 entity") to find a shortest
+    path from a to b through bridge cards. Returns the list of bridge cards
+    (excluding a + b). None if no path within max_hops.
+
+    Card-card adjacency: for each entity that card X mentions, add an edge
+    X — Y for every other card Y mentioning that entity.
+    """
+    if card_a == card_b:
+        return []
+    # BFS one ring at a time, capped at max_hops.
+    visited = {card_a}
+    parent: dict[str, str] = {}
+    frontier = [card_a]
+    for hop in range(max_hops):
+        next_frontier: list[str] = []
+        for cur in frontier:
+            for eid in _entities_for_card.get(cur, ()):
+                for nb in _cards_for_entity.get(eid, ()):
+                    if nb in visited:
+                        continue
+                    visited.add(nb)
+                    parent[nb] = cur
+                    if nb == card_b:
+                        # Reconstruct path a → ... → b; strip endpoints.
+                        path = [nb]
+                        while path[-1] in parent:
+                            path.append(parent[path[-1]])
+                        path.reverse()
+                        return path[1:-1]
+                    next_frontier.append(nb)
+        if not next_frontier:
+            break
+        frontier = next_frontier
+    return None
+
+
+def _build_subgraph(card_ids: list[str], with_bridges: bool = True, max_bridge_hops: int = 2) -> dict:
+    """Return {nodes: [...], edges: [...]} for a minimap of the given cards."""
+    _build_card_index()
+    seed = [c for c in card_ids if c in _entities_for_card]
+    nodes_set: set[str] = set(seed)
+    edges: list[dict] = []
+    seen_edge: set[tuple[str, str]] = set()
+
+    # Direct edges between seed cards (shared entities).
+    for i in range(len(seed)):
+        for j in range(i + 1, len(seed)):
+            shared = _shared_entities(seed[i], seed[j])
+            if shared:
+                edges.append({
+                    "source": seed[i], "target": seed[j],
+                    "shared": len(shared), "bridge": False,
+                })
+                seen_edge.add((seed[i], seed[j]))
+
+    bridges_added: set[str] = set()
+    if with_bridges:
+        # For each disconnected pair, find a shortest bridge path.
+        for i in range(len(seed)):
+            for j in range(i + 1, len(seed)):
+                a, b = seed[i], seed[j]
+                if (a, b) in seen_edge:
+                    continue
+                path = _bridge_between(a, b, max_hops=max_bridge_hops)
+                if path is None:
+                    continue
+                # Add bridge cards + edges along the path.
+                full_path = [a, *path, b]
+                for k in range(len(full_path) - 1):
+                    s, t = full_path[k], full_path[k + 1]
+                    if (s, t) in seen_edge or (t, s) in seen_edge:
+                        continue
+                    shared = _shared_entities(s, t)
+                    edges.append({
+                        "source": s, "target": t,
+                        "shared": len(shared), "bridge": True,
+                    })
+                    seen_edge.add((s, t))
+                for p in path:
+                    nodes_set.add(p)
+                    bridges_added.add(p)
+
+    seed_set = set(seed)
+    nodes = []
+    for cid in nodes_set:
+        meta = _card_meta.get(cid, {"id": cid, "name": cid, "era": None})
+        nodes.append({
+            **meta,
+            "is_retrieved": cid in seed_set,
+            "is_bridge": cid in bridges_added,
+        })
+    return {"nodes": nodes, "edges": edges}
 
 
 def _append_query_log(entry: dict) -> None:
@@ -439,6 +576,33 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/stats":
             self._send_json(200, _compute_stats())
             return
+        if path == "/api/graph":
+            # ids=card:a,card:b,...&bridges=1
+            from urllib.parse import parse_qs
+            qs = parse_qs(urlparse(self.path).query)
+            ids = [s for s in (qs.get("ids", [""])[0]).split(",") if s]
+            bridges = qs.get("bridges", ["1"])[0] != "0"
+            if not ids:
+                self._send_json(400, {"error": "missing 'ids' query param"})
+                return
+            self._send_json(200, _build_subgraph(ids, with_bridges=bridges))
+            return
+        if path == "/api/cards":
+            from urllib.parse import parse_qs
+            qs = parse_qs(urlparse(self.path).query)
+            ids = [s for s in (qs.get("ids", [""])[0]).split(",") if s][:50]
+            if not ids:
+                self._send_json(400, {"error": "missing 'ids' query param"})
+                return
+            with _con_lock:
+                rows = _con.execute(
+                    "SELECT id, name, description, era FROM cards WHERE id = ANY(?)",
+                    [ids],
+                ).fetchall()
+            self._send_json(200, {"cards": [
+                {"id": r[0], "name": r[1], "description": r[2], "era": r[3]} for r in rows
+            ]})
+            return
         if path == "/":
             path = "/inquiry/"  # send people to the inquiry page by default
         # Back-compat: old /poc/... URLs redirect to /inquiry/...
@@ -554,6 +718,10 @@ class Handler(BaseHTTPRequestHandler):
             mode = payload.get("mode", "query")
             k = int(payload.get("k", AGENT_INITIAL_K))
             history = payload.get("history") or []
+            seed_cards = payload.get("seed_cards") or []
+            if not isinstance(seed_cards, list):
+                raise ValueError("'seed_cards' must be a list of card ids")
+            seed_cards = [str(c) for c in seed_cards if isinstance(c, str)][:5]
             if not query:
                 raise ValueError("missing 'query'")
             if not isinstance(history, list):
@@ -642,9 +810,29 @@ class Handler(BaseHTTPRequestHandler):
         iters = 0
         final_text = ""
         try:
-            # Iter 0: initial retrieval
+            # Iter 0: initial retrieval (regular)
             t0 = time.perf_counter()
             initial_cards = retrieve_cards(query, kk=k)
+            # If this is a branched inquiry, prepend seed cards to the
+            # retrieved set so the model always sees them — even if they
+            # would have ranked below k otherwise.
+            if seed_cards:
+                with _con_lock:
+                    rows = _con.execute(
+                        "SELECT id, name, description, era FROM cards WHERE id = ANY(?)",
+                        [seed_cards],
+                    ).fetchall()
+                seed_card_rows = [
+                    {"id": r[0], "name": r[1], "description": r[2], "era": r[3],
+                     "vss_rank": None, "fts_rank": None, "pgq_score": 0,
+                     "rrf_score": 0.0, "final_score": 1.0, "is_seed": True}
+                    for r in rows
+                ]
+                # De-dupe: drop any seed already in the retrieved set.
+                existing_ids = {c["id"] for c in initial_cards}
+                seed_card_rows = [c for c in seed_card_rows if c["id"] not in existing_ids]
+                initial_cards = seed_card_rows + initial_cards
+                log_entry["seed_cards"] = [c["id"] for c in seed_card_rows]
             log_entry["total_cards"] += len(initial_cards)
             send_event({
                 "type": "retrieval", "iter": 0,

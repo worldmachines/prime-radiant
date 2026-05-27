@@ -12,6 +12,7 @@
 // and resume with new cards appended.
 
 const RETRIEVE_URL = "https://api.primeradiant.aneeshsathe.com/api/retrieve";
+const CARDS_URL = "https://api.primeradiant.aneeshsathe.com/api/cards";
 const EMBED_MODEL = "text-embedding-3-small";
 const CHAT_MODEL = "gpt-4o-mini";
 const AGENT_MAX_ITERS = 3;
@@ -120,6 +121,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
             role: String(m.role || "user"),
             content: String(m.content || "").slice(0, 8000),
         }));
+    const seedCards = Array.isArray(payload.seed_cards)
+        ? payload.seed_cards.filter(c => typeof c === "string").slice(0, 5)
+        : [];
     const userTurnsSoFar = history.filter(m => m.role === "user").length;
     if (userTurnsSoFar >= AGENT_MAX_TURNS) {
         return badRequest(`conversation already at the ${AGENT_MAX_TURNS}-turn limit`);
@@ -147,7 +151,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
     const sendEvent = (obj) => writer.write(enc.encode(`data: ${JSON.stringify(obj)}\n\n`));
 
-    runAgent({ query, mode, k, env, sendEvent, logCtx, history }).catch(async (e) => {
+    runAgent({ query, mode, k, env, sendEvent, logCtx, history, seedCards }).catch(async (e) => {
         logCtx.error = String(e.message ?? e).slice(0, 300);
         try { await sendEvent({ type: "error", message: logCtx.error }); } catch {}
     }).finally(async () => {
@@ -203,13 +207,21 @@ async function shortHash(s) {
 }
 
 
-async function runAgent({ query, mode, k, env, sendEvent, logCtx, history = [] }) {
+async function runAgent({ query, mode, k, env, sendEvent, logCtx, history = [], seedCards = [] }) {
     const systemPrompt = mode === "story" ? SYSTEM_PROMPT_STORY : SYSTEM_PROMPT_QUERY;
     const usage = { embed_tokens: 0, prompt_tokens: 0, completion_tokens: 0 };
 
     // Initial retrieve for the current turn (fresh; not biased by prior turns).
     const t0 = Date.now();
-    const initialCards = await embedAndRetrieve(query, k, env, usage);
+    let initialCards = await embedAndRetrieve(query, k, env, usage);
+    // Branched inquiry: prepend seed cards so they're guaranteed visible.
+    if (seedCards.length) {
+        const seeded = await fetchSeedCards(seedCards);
+        const have = new Set(initialCards.map(c => c.id));
+        const fresh = seeded.filter(c => !have.has(c.id));
+        initialCards = [...fresh, ...initialCards];
+        logCtx.seed_cards = fresh.map(c => c.id);
+    }
     logCtx.total_cards += initialCards.length;
     await sendEvent({
         type: "retrieval", iter: 0, query, is_initial: true,
@@ -273,6 +285,17 @@ async function runAgent({ query, mode, k, env, sendEvent, logCtx, history = [] }
 
 
 // ---- helpers ----
+
+async function fetchSeedCards(ids) {
+    if (!ids?.length) return [];
+    const r = await fetch(`${CARDS_URL}?ids=${encodeURIComponent(ids.join(","))}`);
+    if (!r.ok) return [];
+    const j = await r.json();
+    return (j.cards || []).map(c => ({
+        ...c, vss_rank: null, fts_rank: null,
+        pgq_score: 0, rrf_score: 0, final_score: 1, is_seed: true,
+    }));
+}
 
 async function embedAndRetrieve(text, k, env, usage) {
     const er = await fetch("https://api.openai.com/v1/embeddings", {
