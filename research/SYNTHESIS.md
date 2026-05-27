@@ -171,7 +171,7 @@ When a Machine migrates substrate cross-era, the **CrossEraCoupling** still uses
 
 ## 6. The 80-stub atlas (seed list for Phase 1)
 
-`research/09-atlas/dm-mm-industrial-stubs/findings.md` (Wave 6) delivered 80 Machine-Card stubs in compact stub-block format. These are the seed list for `MVP_PLAN.md` §3 Phase 1 bulk card generation (Sonnet sub-subagents producing ~360 cards target).
+`research/09-atlas/dm-mm-industrial-stubs/findings.md` (Wave 6) delivered 80 Machine-Card stubs in compact stub-block format. These are the seed list for `MVP_PLAN.md` §3 Phase 1 bulk card generation (Sonnet sub-subagents producing ~485 cards target; the 80 atlas stubs anchor the MM/DM core, the rest is hand-curated lateral coverage per `phase-1-TODO-cards/outputs/batch-3-plan.md` §1.7). Target revised 2026-05-27 from ~360 → ~485 per user direction; MVP_PLAN.md §1.6 range 200-500.
 
 ### 6.1 Atlas composition
 
@@ -193,7 +193,7 @@ When a Machine migrates substrate cross-era, the **CrossEraCoupling** still uses
 
 ### 6.2 Atlas's role in Phase 1 + smoke tests
 
-- **Phase 1 bulk generation** (Sonnet sub-subagents per `MVP_PLAN.md` §3, with `phase-1-TODO-cards/prompts/card-authoring-guide.md` as system prompt) expands each stub to a full Pydantic-validated YAML card. Targets ~360 cards (80 stubs + 5 Wave-6 LM stubs + ~280 in-Wave-1-area expansion + Wave-6 lineage-chain instances).
+- **Phase 1 bulk generation** (Sonnet sub-subagents per `MVP_PLAN.md` §3, with `phase-1-TODO-cards/prompts/card-authoring-guide.md` as system prompt) expands each stub to a full Pydantic-validated YAML card. Targets ~485 cards (80 atlas stubs + 5 Wave-6 LM stubs + ~280 hand-curated geographic/MM-Day expansion + Wave-6 lineage-chain instances + ~120 lateral-lens cards across 18 clusters covering culture/cosmology/care/biophysical/criminal/subaltern/ecclesiastical/knowledge-infra/surveillance/gift/diaspora/space/Paths/cartel — see `phase-1-TODO-cards/outputs/batch-3-plan.md` §1.7). Target revised 2026-05-27 from ~360 → ~485.
 - **Cross-era coupling density** in the atlas: 49 MM→DM couplings across 80 stubs (≥1 per DM, average 1.2) — already supplies a non-trivial DAG for early simulator iteration.
 - **Smoke-test seeds** for the scorecard (§7): hindcast items H1–H5 use MM-09 (Standard-Oil), MM-10 (Ford), MM-12 (Bell-System-AT&T), MM-34 (Industrial-Era-Patent-System), MM-31 (Post-Humboldtian-Research-University) as observation-year=1980/1987/1990/1995/2005 seeds; hold-out items P1–P5 use DM-11 (AWS), DM-04 (Meta), DM-31 (ICANN-IETF-W3C), DM-36 (OpenAI), DM-30 (Linux) as DM-Day seeds for LM-Dawn projection.
 
@@ -355,7 +355,7 @@ The cross-era prediction MVP per `WHAT_THIS_IS.md` and `MVP_PLAN.md` is **GO**. 
 1. **Schema is law.** `prime_radiant/schema.py` Pydantic v0.1 + `validators.py` cross-card rules + 32/32 pytest + 6 worked-example cards round-tripping cleanly. Phase 1 has a hard contract to author against (`phase-1-TODO-cards/prompts/card-authoring-guide.md` + 16 sample cards across MM/DM/LM × Opus/Sonnet; Sonnet quality confirmed sufficient for bulk gen).
 2. **Three generators are operationally specified.** Heretic-finder, bug→feature inverter, machine-space adjacency each have signature, pseudocode, worked historical example, training-data structure, failure modes, and a composite policy mapped to §6.4 task taxonomy. Stage 5 LLM edit agent has a concrete operating manual.
 3. **Cross-era coupling typology is closed.** 10-value `CrossEraCouplingKind` enum + `substrate_jump` pathway; 5 canonical lineage chains; snapshot-vs-lineage discrimination rule; P29 anti-pitfall enforced at schema layer.
-4. **80-stub atlas is the Phase 1 seed.** Concrete card IDs (MM-01 through MM-40 + DM-01 through DM-40 + 5 Wave-6 LM stubs) with 49 cross-era couplings already enumerated. Phase 1 expansion to ~360 cards is mechanical from this seed.
+4. **80-stub atlas is the Phase 1 seed.** Concrete card IDs (MM-01 through MM-40 + DM-01 through DM-40 + 5 Wave-6 LM stubs) with 49 cross-era couplings already enumerated. Phase 1 expansion to ~485 cards (revised 2026-05-27 from ~360) is mechanical from this seed plus the lateral-lens clusters in `phase-1-TODO-cards/outputs/batch-3-plan.md` §1.7.
 5. **Validation scorecard is operational.** 10 items (5 hindcasts + 5 hold-outs) with explicit probabilities, resolution criteria using typed schema fields, per-generator scoring rubric, Brier thresholds. Hindcast half PASSES 4/5 on first construction (H5 Bitcoin FAIL diagnoses adjacency peripheral-trap; concrete prompt-variant A/B-test target for autoresearch).
 6. **Phase-overlap mechanics are operationally specified.** 9 mechanism table + 3 multi-card worked examples (atlas-grounded). Brander Stage 5 has a per-tick cross-era reasoning vocabulary.
 7. **Mesa boundary decision is pinned.** Option A; LLM-edit-agent owns structural emissions; Mesa is timing-only. Integration contract (PHASE 1–5) concrete; worked-tick example for open-source-AI-infra DM→LM 2031 demonstrates the full handoff.
@@ -369,7 +369,7 @@ The cross-era prediction MVP per `WHAT_THIS_IS.md` and `MVP_PLAN.md` is **GO**. 
 
 ### 11.3 Recommended next step
 
-Phase 1 (`MVP_PLAN.md` §3) bulk Sonnet card generation against the pinned schema, seeded from the 80-stub atlas + 5 Wave-6 LM stubs + 5 Wave-6 lineage chains. Use `phase-1-TODO-cards/prompts/card-authoring-guide.md` (ready-to-paste system prompt) + `phase-4-TODO-reasoning/prompts/opus-card-quality-judge.md` (rubric) as the dispatch contract. Target: ~360 cards validated against `prime_radiant/schema.py`, landing in `data/cards/`. Then Phase 2 (DuckDB+VSS embedding pipeline) + Phase 3 (HippoRAG-lite retrieval) + Phase 5 (Brander Stage 5 LLM edit agent + Mesa Phase 4 perception-log integration).
+Phase 1 (`MVP_PLAN.md` §3) bulk Sonnet card generation against the pinned schema, seeded from the 80-stub atlas + 5 Wave-6 LM stubs + 5 Wave-6 lineage chains + 18 lateral-lens clusters (`phase-1-TODO-cards/outputs/batch-3-plan.md` §1.7). Use `phase-1-TODO-cards/prompts/card-authoring-guide.md` (ready-to-paste system prompt) + `phase-4-TODO-reasoning/prompts/opus-card-quality-judge.md` (rubric) as the dispatch contract. Target: ~485 cards (revised 2026-05-27 from ~360; MVP_PLAN.md §1.6 range 200-500) validated against `prime_radiant/schema.py`, landing in `data/cards/`. Then Phase 2 (DuckDB+VSS embedding pipeline) + Phase 3 (HippoRAG-lite retrieval) + Phase 5 (Brander Stage 5 LLM edit agent + Mesa Phase 4 perception-log integration).
 
 The research substrate is complete. The project moves to build.
 

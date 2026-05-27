@@ -8,7 +8,7 @@
 
 ## 1. Mission
 
-Author ~360 Machine Cards (revised target per MVP_PLAN.md §3; absolute floor 200) as Pydantic-valid YAML files in `data/cards/`. The cards are the corpus the simulator retrieves over for cross-era structural prediction (`WHAT_THIS_IS.md`, `RESEARCH_AUDIT_BRIEF.md` §6.4). The schema is **law** — `prime_radiant/schema.py` v0.1 (1489 lines; 32/32 pytest pass) + `prime_radiant/validators.py` (cross-card rules). Every card MUST validate before landing on main.
+Author ~485 Machine Cards (target revised 2026-05-27 per user direction from ~360 → ~485; MVP_PLAN.md §1.6 range 200-500; absolute floor 200, ceiling 500) as Pydantic-valid YAML files in `data/cards/`. The cards are the corpus the simulator retrieves over for cross-era structural prediction (`WHAT_THIS_IS.md`, `RESEARCH_AUDIT_BRIEF.md` §6.4). The expanded ~485 corpus adds 18 lateral-lens clusters (§1.7.a-r of `outputs/batch-3-plan.md`) — geographic non-Western coverage, cultural-cosmological-ritual, care-reproduction, biophysical-agronomic, criminal-shadow, subaltern-resistance, ecclesiastical-detail, knowledge-epistemic-infrastructure, surveillance-security, gift-reciprocity, trader-diasporas, space-substrate, Paths-as-corridors, cartel-think-tank-foundation — so the knowledge-graph substrate for the Prime Radiant has dense node + edge coverage. The schema is **law** — `prime_radiant/schema.py` v0.1 (1489 lines; 32/32 pytest pass) + `prime_radiant/validators.py` (cross-card rules). Every card MUST validate before landing on main.
 
 You orchestrate; you do not author. Card authoring is delegated to **Sonnet sub-subagents via the `Agent` tool** (the pattern Phase 0 A.3 used for the 6 worked-example cards in `data/cards/`). Your job: dispatch in batches, validate, merge, gate the next batch on the previous batch's signal.
 
@@ -58,7 +58,7 @@ Up to ~6 sub-subagents in parallel per batch dispatch (Anthropic API rate limits
 
 ## 4. The batched-dispatch guardrail (load-bearing)
 
-**Do not single-shot the 360-card dispatch.** Split into 3 sequential batches with a validation gate between each. The guardrail bounds the blast radius of any systematic Sonnet authoring error to ~30 cards instead of 360, and converts the "discover a v0.2 patch at card 80" failure mode into "discover at card 20 of batch 1, batch 2 absorbs."
+**Do not single-shot the ~485-card dispatch.** Split into 3 sequential batches with a validation gate between each. The guardrail bounds the blast radius of any systematic Sonnet authoring error to ~30 cards instead of all-at-once, and converts the "discover a v0.2 patch at card 80" failure mode into "discover at card 20 of batch 1, batch 2 absorbs." Batch 3 was rescoped 2026-05-27 from 92 → ~350 cards under a single batch-close umbrella via `outputs/batch-3-plan.md` §1.6 (audit-resolution) + §1.7 (~250-card lateral expansion). Original 360-card framing preserved historically below; current authoritative target is ~485 (ceiling 500).
 
 ### Batch 1 — Pilot (30 cards) — stress test the schema at scale
 
@@ -119,7 +119,7 @@ For each batch:
 5. **Run batch validators** (`uv run pytest`) on the cumulative `data/cards/`.
 6. **Apply the 5-point gate** (per §4).
 7. **Append PROGRESS.md row**: batch N dispatched/completed; cards-merged count; cards-quarantined count; v0.2 surfaces if any.
-8. **Commit** to main with message format: `Phase 1 batch <N>: <count> cards merged (cumulative <total>/360)`.
+8. **Commit** to main with message format: `Phase 1 batch <N>: <count> cards merged (cumulative <total>/360)` — note the `/360` denominator is preserved for commit-history consistency across all sessions in the Phase 1 run even though the actual target was revised to ~485 on 2026-05-27. The wrapper's `TARGET` env var is what gates loop termination; the denominator string is cosmetic.
 
 ---
 
@@ -178,7 +178,7 @@ Schema bumps require: (a) supervisor escalates to user with the ≥3-card eviden
 
 Phase 1 closes when:
 
-1. ≥200 cards on main in `data/cards/` (target ~360; floor 200 per MVP_PLAN.md §3).
+1. ≥200 cards on main in `data/cards/` (target revised 2026-05-27 to ~485; floor 200 + ceiling 500 per MVP_PLAN.md §1.6).
 2. Pydantic + cross-card validators all PASS on the cumulative corpus.
 3. Lineage-link audit PASS (no dangling `successor_of`/`preceded_by`; `identity_lineage_id` clusters connected).
 4. Cross-era coupling audit PASS (every LM card has ≥3 cross_era_couplings; every coupling `target_id` exists).

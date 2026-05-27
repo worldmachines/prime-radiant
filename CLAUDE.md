@@ -32,7 +32,7 @@ No test suite, linter, or build step is configured yet — don't invent one unle
 ```
 research/ findings.md  →  schema.py (Pydantic)
                               ↓
-Sonnet API  ──────────►  ~360 Machine Cards as JSON (data/cards/)
+Sonnet API  ──────────►  ~485 Machine Cards as JSON (data/cards/)  [target revised 2026-05-27 from ~360 → ~485; MVP_PLAN.md §1.6 range 200-500]
                               ↓
                        DuckDB + VSS  ──HNSW index over gemma3-embedding(description)──
                               ↓

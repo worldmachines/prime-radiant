@@ -3,7 +3,7 @@
 **Author**: Phase 1 supervisor (2026-05-25; meta-supervisor session 1)
 **Spec**: `phase-1-TODO-cards/brief.md` §4 (Batch 3 = "Final fill" ~210 cards target, scoped down per session-by-session dispatch).
 **Position**: ENTERED 2026-05-25 after Batch-2 close at commit `9489852` (cumulative 125/360). 27 MM hand-curated cards deferred from Batch 2 + remaining LM/instance/Place coverage.
-**Cumulative target after Batch 3**: ~217/360 (floor 200 satisfied).
+**Cumulative target after Batch 3**: originally ~217/360 (floor 200 satisfied); **revised 2026-05-27 to ~485/500** per user direction (lateral expansion for knowledge-graph substrate depth — §1.7 18-cluster expansion). MVP_PLAN.md §1.6 range 200-500.
 **Dispatch mode**: meta-supervisor sessions per `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md` — each session authors ≤10 cards then commits + exits; wrapper relaunches until the batch is exhausted. Alpha-suffix commits (batch 3.a, 3.b, …).
 
 ---
@@ -183,17 +183,40 @@ For each LM card below: load the YAML, add ≥3 (target 4-5) cross_era_couplings
 
 ---
 
-## 1.7 Batch 3 continuation fill (~118 cards to reach brief §1 / MVP_PLAN.md §3 target ~360)
+## 1.7 Batch 3 lateral expansion (~250 cards → cumulative ~485; ≤500 per MVP_PLAN.md §1.6)
 
-Per user direction 2026-05-27, Batch 3 extends beyond the original 92-card composition with ~118 more cards drawn from the clusters below. The clusters are structured so any meta-supervisor session can pick the next 5-10 cards from the next-incomplete cluster. **Clusters land in numbered order** (§1.7.a before §1.7.b, etc.) so cross-references arrive in semantically-sensible succession. Card ids enumerated are exemplar seeds — the per-session supervisor may substitute close-equivalents if research surfaces a better-fit anchor.
+Per user direction 2026-05-27 (revised 2026-05-27 mid-Batch-3): Phase 1's seed corpus is the knowledge-graph substrate for the Prime Radiant. Cluster coverage breadth matters more than hitting brief §1's nominal ~360 number. Expansion authorized to ≤500 cards. Clusters below were composed via lateral-lens enumeration: geography (non-Western coverage), cultural-cosmological-ritual machinery, care-reproduction, biophysical-agronomic, criminal-shadow, subaltern-resistance, ecclesiastical-detail, knowledge-epistemic-infrastructure, surveillance-security, gift-reciprocity, trader-diasporas, space-substrate, Paths-as-corridors, cartel-think-tank-foundation.
 
-Target distribution to reach ~360 from current 217+9 (§1.6 = 6 new cards + 3 edits) = 226:
-- Additional MM cards: ~30 (yields cumulative MM ~141)
-- Additional DM cards: ~30 (yields cumulative DM ~85)
-- Additional instance cards: ~30 (yields cumulative instances ~52)
-- Additional Place cards: ~10 (yields cumulative Place ~17)
-- Additional LM-EXTRAP cards: ~18 (yields cumulative LM ~72; LM-Day mid-stage forms beyond LM-Dawn-extrap)
-- **Total**: ~118 → cumulative ~344, leaving slight margin under 360 cap (per MVP_PLAN.md §1.6 range 200–500). Acceptable per brief floor (200) + target (~360).
+**MANDATORY PRE-FLIGHT ERA-VERIFICATION (root-cause fix for iter 3.m supervisor-side mislabeling)**: every cross-era target id named in this file is suffixed with its on-disk era tag `[MM]` / `[DM]` / `[LM]`. **Per-session supervisors composing dispatch prompts MUST**:
+
+1. For every on-disk target referenced as cross-era in a dispatch prompt, run `grep -h "^parent_machine:" data/cards/<id>.yaml` to confirm the actual era; do NOT trust the era hint from prose framing or this file's tag alone.
+2. Or run inline `uv run python -c "import yaml; print(yaml.safe_load(open('data/cards/<id>.yaml'))['parent_machine'])"` as a one-shot check per target.
+3. Pre-declare every cross-era target with explicit era-tag inline in the dispatch prompt's C2 block.
+
+Iter 3.m surfaced 4 §12.1.6 HARD-FAILs (21% incidence) because the supervisor mis-labeled 3 MM targets (`bretton-woods-system-1944` MM, `post-humboldtian-research-university-1810` MM, `us-new-deal-admin-state-1933` MM) as DM in dispatch prompts. The pre-flight check above closes that failure mode.
+
+**Cluster-order sequencing**: §1.7.a → §1.7.b → ... → §1.7.r in alphabetical order. Per-session supervisor picks next 5-10 unfilled cards from the next-incomplete cluster. Cards listed are **exemplar seeds** — the supervisor may substitute close-equivalents when research surfaces a better-fit anchor. Era-tags reflect intended era at authoring time (will be the `parent_machine` field value).
+
+Target distribution to reach cumulative ~485 from current 234:
+- Additional MM cards (§1.7.a): ~50
+- Additional DM cards (§1.7.b): ~32
+- Additional Instance cards (§1.7.c): ~40
+- Additional Place cards (§1.7.d): ~22
+- Additional LM-Day mid-stage cards (§1.7.e): ~25
+- Cultural-cosmological-ritual (§1.7.f): ~25
+- Care-reproduction-household (§1.7.g): ~15
+- Biophysical-agronomic-material (§1.7.h): ~22
+- Criminal-shadow-economy (§1.7.i): ~12
+- Subaltern-resistance-liberation (§1.7.j): ~22
+- Ecclesiastical-spiritual-detail (§1.7.k): ~15
+- Knowledge-epistemic-infrastructure (§1.7.l): ~15
+- Surveillance-security-private-military (§1.7.m): ~14
+- Gift-reciprocity-non-market (§1.7.n): ~12
+- Trader-diaspora-networks (§1.7.o): ~8
+- Space-extra-terrestrial-substrate (§1.7.p): ~10
+- Paths-as-corridors (§1.7.q): ~45
+- Cartel-coordination-think-tank-foundation (§1.7.r): ~15
+- **Total**: ~252 → cumulative ~486, just inside MVP_PLAN.md §1.6 500 cap.
 
 ### §1.7.a — MM cluster fill (~30 cards)
 
@@ -365,25 +388,476 @@ Beyond LM-Dawn-extrap (already at 40 from §1.2 + 11 originals = 51), additional
 - `machine:open-source-pharma-collective-class` (drug-discovery as LM commons)
 - `machine:ecological-debt-coordination-class` (LM-Day ecological-debt accounting)
 
+### §1.7.a-e geographic expansion (~95 cards added across existing clusters per 2026-05-27 user direction)
+
+The original §1.7.a-e clusters above are Euro/Western-anchored. Adding the following to each, with explicit non-Western coverage. Era-tags inline.
+
+**§1.7.a MM expansion (+20)** — pre-modern non-European empires + religious orders missed:
+
+- `machine:mali-empire-mansa-musa-1312` [MM] (Mali apogee Hajj 1324; gold-Sahel-trade)
+- `machine:songhai-empire-askia-1493` [MM] (Songhai successor of Mali; Timbuktu-scholarship apex)
+- `machine:aksum-solomonic-ethiopia-1270` [MM] (Solomonic dynasty + Ethiopian-Orthodox-Christianity Tewahedo)
+- `machine:kingdom-of-kongo-1390` [MM] (Manikongo + Atlantic-slave-trade entanglement)
+- `machine:zulu-impi-mfecane-1816` [MM] (Shaka Zulu impi military reform; Mfecane diaspora)
+- `machine:aztec-mexica-tribute-1428` [MM] (Aztec Triple Alliance; tribute-extraction-motor)
+- `machine:inca-mit-a-ayllu-1438` [MM] (Inca empire mit'a labor-tax + ayllu kin-economy; Qhapaq-Ñan road)
+- `machine:vijayanagara-empire-1336` [MM] (South Indian Hindu empire pre-Mughal counterweight)
+- `machine:khmer-angkor-temple-state-802` [MM] (Khmer hydraulic temple-state; Angkor Wat)
+- `machine:srivijaya-maritime-thalassocracy-650` [MM] (Sumatran maritime trade empire; Buddhist Nalanda link)
+- `machine:majapahit-maritime-1293` [MM] (Javanese maritime empire; successor to Srivijaya thalassocracy)
+- `machine:mongol-yuan-pax-mongolica-1206` [MM] (Mongol empire trans-Eurasian-trade-pacification)
+- `machine:mamluk-egypt-bahri-1250` [MM] (Mamluk-Sultanate Egypt + Levant; slave-soldier-elite system)
+- `machine:safavid-persia-twelver-1501` [MM] (Safavid empire; Twelver-Shia state-religion fusion)
+- `machine:cossack-hetmanate-zaporozhian-1649` [MM] (Cossack military-democratic frontier polity)
+- `machine:tibetan-ganden-phodrang-1642` [MM] (Tibetan Buddhist-theocratic government under Dalai Lama)
+- `machine:korean-joseon-yangban-1392` [MM] (Joseon Korea yangban aristocracy + Confucian-bureaucratic exam)
+- `machine:mongol-yam-relay-postal-1226` [MM] (Mongol Yam postal-relay; pre-modern info-substrate; could also be Path)
+- `machine:potosi-silver-mountain-1545` [MM] (Cerro Rico silver extraction + mit'a-labor-conscription; financed Habsburg + Asian-silver flow)
+- `machine:bantu-iron-age-expansion-1000bce` [MM] (Bantu agricultural-iron-working expansion across sub-Saharan Africa; demographic-substrate)
+
+**§1.7.b DM expansion (+15)** — non-Western DM firms:
+
+- `machine:naspers-prosus-media-holding-1915` [DM] (South African media; Tencent $32M→$200B stake; Prosus 2019 split)
+- `machine:mtn-pan-african-telco-1994` [DM] (MTN South African pan-African mobile leapfrog)
+- `machine:safaricom-mpesa-platform-2007` [DM] (Kenya M-Pesa mobile-money substrate; ~50M users)
+- `machine:tata-group-conglomerate-1868` [DM] (Tata Indian conglomerate; salt-to-software diversified)
+- `machine:reliance-industries-jio-2016` [DM] (Reliance Jio 4G mobile-data revolution India)
+- `machine:petrobras-brazil-deepwater-1953` [DM] (Petrobras state-energy-firm; pre-salt-deepwater)
+- `machine:vale-iron-mining-1942` [DM] (Vale Brazil iron-ore export; commodity-supercycle exposure)
+- `machine:embraer-brazil-aviation-1969` [DM] (Embraer regional-jet aviation; state-firm-to-private)
+- `machine:aramco-saudi-oil-1933` [DM] (Saudi Aramco state-oil-firm; geopolitical-energy-anchor)
+- `machine:saudi-pif-sovereign-wealth-1971` [DM] (Saudi Public Investment Fund; Vision-2030 capital)
+- `machine:temasek-singapore-sovereign-1974` [DM] (Singapore Temasek + GIC sovereign-wealth model)
+- `machine:khazanah-malaysia-sovereign-1993` [DM] (Khazanah Malaysian sovereign-wealth)
+- `machine:byd-ev-automotive-1995` [DM] (BYD China EV + battery; Tesla rival at scale)
+- `machine:xiaomi-iot-ecosystem-2010` [DM] (Xiaomi Chinese IoT + smartphone affordable-tech)
+- `machine:nubank-brazil-digital-bank-2013` [DM] (Nubank Brazil DM challenger-bank; LatAm fintech apex)
+
+**§1.7.c Instances expansion (+10)** — non-Western DM/LM named instances:
+
+- `machine:grameen-bank-yunus-1983` [DM] (Grameen Bank Bangladesh; microcredit instance of cooperative-platform-class-precursor)
+- `machine:sewa-self-employed-women-1972` [DM] (SEWA India Ela Bhatt; informal-women-workers-union)
+- `machine:shofco-kibera-2004` [DM] (Shining Hope for Communities Kenya; Kennedy Odede)
+- `machine:bolsa-familia-brazil-2003` [DM] (Bolsa Família conditional-cash-transfer; Lula PT)
+- `machine:nrega-india-rural-2005` [DM] (National Rural Employment Guarantee Act India)
+- `machine:khan-academy-instance-2008` [DM] (Khan Academy free-online-education instance)
+- `machine:bandung-conference-instance-1955` [MM] (Bandung Asian-African Conference; Non-Aligned-Movement origin)
+- `machine:wangari-maathai-greenbelt-1977` [DM] (Green Belt Movement Kenya; tree-planting + women-empowerment)
+- `machine:zapatista-caracoles-instance-1994` [LM] (Zapatista EZLN autonomous-municipalities Chiapas)
+- `machine:standing-rock-nodapl-2016` [LM] (Standing Rock Sioux NoDAPL indigenous-pipeline-resistance)
+
+**§1.7.d Places expansion (+15)** — non-Western Places + missing Euro-pre-modern hubs:
+
+- `place:genoa-1300-1500` [MM] (Braudel hub-1; Mediterranean banking-galley pre-Venice)
+- `place:bruges-1350-1500` [MM] (Braudel hub-2; Hanseatic-Flemish cloth-wool fairs)
+- `place:florence-1300-1500` [MM] (Medici banking + Renaissance Place)
+- `place:lisbon-1500-1580` [MM] (Portuguese entrepôt pre-Antwerp; cape-route)
+- `place:paris-1850-1930` [MM] (Haussmann Paris MM-Day continental apex)
+- `place:berlin-1871-1914` [MM] (Wilhelmine Berlin German-Empire industrial + military)
+- `place:istanbul-constantinople-330-1453` [MM] (Byzantine + Ottoman dual-era capital)
+- `place:lagos-2000-2025` [DM] (Lagos megacity; Nollywood + fintech + petro-state)
+- `place:cairo-1800-2025` [MM-to-DM] (Cairo Levantine apex + DM regional-financial-MENA; parent_machine=DM)
+- `place:nairobi-2000-2025` [DM] (Nairobi M-Pesa origin + East-African tech hub; Silicon-Savannah)
+- `place:johannesburg-1886-2025` [MM-to-DM] (Witwatersrand-gold + post-apartheid financial; parent_machine=DM)
+- `place:mumbai-1850-2025` [MM-to-DM] (Bombay-cotton-textile + Bollywood + financial; parent_machine=DM)
+- `place:bangalore-bengaluru-1990-2025` [DM] (Bangalore IT-outsourcing + Tata + Infosys hub)
+- `place:jakarta-1990-2025` [DM] (Jakarta megacity SEA-hub; Indonesia-archipelago capital)
+- `place:mexico-city-1500-2025` [MM-to-DM] (Mexico-City Tenochtitlan → colonial-viceroyalty → DM-megacity; parent_machine=DM)
+
+**§1.7.e LM-Day expansion (+12)** — non-Western LM coordination:
+
+- `machine:ubuntu-cooperatives-southern-africa-class` [LM] (Ubuntu philosophy operationalized in southern-African cooperatives)
+- `machine:buen-vivir-andean-coordination-class` [LM] (Andean Buen-Vivir Bolivia/Ecuador Plurinational; post-extractivism)
+- `machine:swadeshi-postdevelopment-india-class` [LM] (Indian post-development village-economy revival; Schumacher inheritance)
+- `machine:community-radio-india-class` [LM] (Community-radio LM info-substrate India + Latin-America)
+- `machine:african-feminist-collective-class` [LM] (AWDF + Solidaridad Mujeres; pan-African feminist coordination)
+- `machine:indigenous-data-sovereignty-class` [LM] (CARE-principles + GIDA + Maori-data-sovereignty)
+- `machine:pacific-climate-resilience-network-class` [LM] (PIF-Pacific-Islands-Forum climate-resilience coordination)
+- `machine:agroforestry-cooperative-class` [LM] (Agroforestry-collectives; LM-Day distributed-ag)
+- `machine:land-back-coalition-class` [LM] (Indigenous land-return coordination; LandBack movement)
+- `machine:degrowth-policy-collective-class` [LM] (LM-Day post-growth policy coordination)
+- `machine:climate-emergency-org-class` [LM] (Climate-emergency-coordination LM-Day)
+- `machine:extinction-rebellion-network-class` [LM] (LM-Day direct-action climate-coordination)
+
 ---
 
-## 1.8 Updated totals & sequencing
+### §1.7.f — Cultural / cosmological / ritual / festival machines (~25)
 
-**Updated batch 3 total**: 92 (original) + 9 (§1.6 = 6 new + 3 edits) + ~118 (§1.7) = **~219 cards in Batch 3**, cumulative ~344 (post-§1.6+§1.7), inside MVP_PLAN.md §1.6 200–500 range and approaching brief §1 ~360 target.
+Civilizational machines we currently ignore by treating "machine = formal institution". These coordinate massive throughputs, persist across centuries, and modulate other machines.
 
-**Per-session-supervisor sequencing (from 217/360 forward)**:
-- Session **3.k** (audit-resolution authoring): 6 cards from §1.6.a in parallel → cumulative 223.
-- Session **3.l** (audit-resolution edits): 3 LM cards from §1.6.b (Sonnet-dispatched edit tasks) → cumulative still 223 (edits, not new cards).
-- Sessions **3.m / 3.n / 3.o** (MM cluster): 10 cards/session × 3 from §1.7.a → cumulative 253.
-- Sessions **3.p / 3.q / 3.r** (DM cluster): 10 cards/session × 3 from §1.7.b → cumulative 283.
-- Sessions **3.s / 3.t / 3.u** (Instance cluster): 10 cards/session × 3 from §1.7.c → cumulative 313.
-- Session **3.v** (Place cluster): 10 cards from §1.7.d → cumulative 323.
-- Sessions **3.w / 3.x** (LM-Day mid-stage cluster): ~10 cards/session × 2 from §1.7.e → cumulative ~341–344.
-- Session **3.y** (Batch-3 final close gate): full 5-point + whole-corpus audits on cumulative ~344. If audits PASS, append `Phase 1 complete` row, rename to `phase-1-DONE-cards/`. If audits surface NEW dangling pointers, queue an additional audit-resolution mini-batch before final close.
+**Calendar systems (8)**:
+- `machine:gregorian-calendar-1582` [MM] (Gregorian; Catholic-reform replacing Julian; global hegemonic)
+- `machine:hijri-islamic-calendar-622` [MM] (Hijri lunar; Mecca-Medina pilgrimage timing)
+- `machine:hindu-vedic-panchanga-calendar-class` [MM] (Hindu panchanga; lunisolar; ritual + agricultural)
+- `machine:mayan-long-count-calendar-class` [MM] (Mayan Long Count; cyclical-cosmological)
+- `machine:chinese-lunisolar-calendar-class` [MM] (Chinese lunar; New-Year + 24-solar-terms)
+- `machine:persian-jalali-calendar-1079` [MM] (Persian Jalali; Khayyam-era astronomical precision)
+- `machine:ethiopian-coptic-calendar-class` [MM] (Ethiopian + Coptic; 13-month year)
+- `machine:hebrew-jewish-calendar-class` [MM] (Hebrew lunisolar; Talmudic-fixed)
 
-Approximate session count: **~14 more meta-supervisor sessions** to close Phase 1 at ~344. Per `prompts/meta-supervisor-prompt.md` cost notes (~$8-15 Sonnet/session + Opus context), total ~$110–210 Sonnet + ~14k Opus/session cumulative.
+**Festival / ritual-event machines (8)**:
+- `machine:olympic-games-modern-1896` [MM] (IOC modern Olympics; 4-year-cycle; geopolitical-soft-power)
+- `machine:fifa-world-cup-1930` [MM] (FIFA quadrennial; football-global-stage)
+- `machine:kumbh-mela-12-yearly-class` [MM] (Hindu Kumbh Mela; ~120M pilgrims; largest periodic human gathering)
+- `machine:hajj-saudi-administration-class` [MM] (Hajj Saudi-administration of Mecca; ~2-3M annual pilgrims)
+- `machine:lunar-new-year-coordination-class` [MM] (Chinese New Year global-diaspora-coordination; world's largest annual migration)
+- `machine:carnival-rio-trinidad-class` [MM] (Carnival Brazil + Trinidad; samba-schools + steel-bands)
+- `machine:day-of-the-dead-dia-de-muertos-class` [MM] (Mexican Día de Muertos; pre-Columbian + Catholic syncretism)
+- `machine:eid-al-fitr-coordination-class` [MM] (Eid al-Fitr global-Muslim-coordination)
 
-**Carry-forward patches** (already in `prompts/meta-supervisor-prompt.md` §6) remain load-bearing for every dispatch in §1.6 + §1.7 sessions: Substrate.animate / InstanceRef.instance_id / PolityScope.planetary / pace_layer-scalar / Substrate.institutional-missing / notes-on-submodels rejected / EmergenceSubtype narrow / Commodity-null / liveness_fluctuation_tolerance-missing / pre-declared-canonical-sibling-ids / class-vs-lineage distinction / cross-class-era instance pattern / framing-distinct duplicates / multi-coupling on same target / Place-card invariants. Plus the 3.j-surfaced Place-specific v0.2 candidates (SpatialExtent.non_bounded / GaWCTier.Alpha++ / TransitionPathway.collapse).
+**Storytelling / film-industry pipelines (5)**:
+- `machine:hollywood-studio-system-1920` [MM] (Hollywood studio system; mass-cultural-narrative-export)
+- `machine:bollywood-mumbai-cinema-1913` [MM] (Bollywood Hindi-film-industry; world's largest film-output)
+- `machine:nollywood-nigerian-cinema-1992` [DM] (Nollywood Nigeria; direct-to-video-then-streaming; ~2500/yr)
+- `machine:hong-kong-cinema-shaw-1958` [MM] (Hong Kong cinema Shaw Brothers + Golden Harvest; kung-fu + noir export)
+- `machine:k-pop-trainee-system-sm-1995` [DM] (K-pop SM/YG/JYP trainee-pipeline; Korean-soft-power)
+
+**Cuisine substrates (4)** — cuisines as machines (coordinating ingredient supply chains + restaurant networks + culinary-school pipelines):
+- `machine:italian-cuisine-substrate-class` [MM] (Italian cuisine as systemic export; pasta-pizza global)
+- `machine:chinese-cuisine-eight-regional-substrate-class` [MM] (Chinese 8-regional cuisines; diaspora-pipelines)
+- `machine:indian-mughlai-cuisine-substrate-class` [MM] (Indian + Mughlai cuisine; diaspora-export)
+- `machine:japanese-washoku-substrate-class` [MM] (Japanese washoku; UNESCO-inscribed; sushi-global)
+
+### §1.7.g — Care / reproduction / household machines (~15)
+
+Long-ignored substrate that does most of the actual reproductive labor of civilizational machines.
+
+- `machine:gaokao-chinese-college-exam-1952` [MM] (Chinese Gaokao; 12M annual takers; meritocratic-pressure-cooker)
+- `machine:jee-iit-indian-engineering-exam-1961` [MM] (Indian IIT-JEE; tech-meritocracy-funnel)
+- `machine:hagwon-korean-cram-school-class` [DM] (Korean Hagwon private-tutoring; structural after-school)
+- `machine:juku-japanese-cram-school-class` [DM] (Japanese juku/yobikō; ~80% middle-school participation)
+- `machine:grandes-ecoles-concours-france-1794` [MM] (French Grandes-Écoles concours; technocratic-elite-selection)
+- `machine:filipina-ofw-domestic-worker-network-1974` [DM] (Filipina-OFW global-domestic-labor; Bagong-Bayani export)
+- `machine:dowry-system-south-asia-class` [MM] (Dowry as institutional substrate India + Pakistan + Nepal)
+- `machine:hindu-marriage-act-india-1955` [DM] (Hindu Marriage Act India; codification + reform)
+- `machine:gay-marriage-legalization-2015-class` [DM] (LGBT marriage-equality movement → state-recognition)
+- `machine:bismarckian-pflegeversicherung-1995` [DM] (German long-term-care-insurance Pflegeversicherung)
+- `machine:nhs-uk-national-health-service-1948` [MM] (British NHS post-WWII universal healthcare)
+- `machine:cuban-medical-internationalism-class` [DM] (Cuba medical-doctor-export + medical-internationalism)
+- `machine:singaporean-medisave-1984` [DM] (Singapore Medisave compulsory-medical-savings)
+- `machine:indian-aanganwadi-childcare-1975` [DM] (Indian Aanganwadi child-nutrition + early-care system)
+- `machine:ivf-clinic-reproductive-economy-class` [DM] (IVF + surrogacy + cross-border-reproductive-tourism)
+
+### §1.7.h — Biophysical / agronomic / material machines (~22)
+
+Crops, livestock, water, mining systems treated as civilizational machines.
+
+**Crops as machines (8)**:
+- `machine:rice-paddy-east-asia-class` [MM] (East-Asian rice-paddy; wet-rice-civilizational-substrate)
+- `machine:maize-mesoamerica-class` [MM] (Mesoamerican maize triad; columbian-exchange-spread)
+- `machine:potato-andean-then-irish-class` [MM] (Potato Andean origin + Irish-famine-1845 + global-spread)
+- `machine:wheat-mediterranean-class` [MM] (Wheat Mediterranean + temperate-agricultural-staple)
+- `machine:sugar-cane-caribbean-plantation-class` [MM] (Caribbean sugar plantation; slavery-substrate; triangular-trade)
+- `machine:cotton-american-south-plantation-1793` [MM] (American-South cotton plantation post-Eli-Whitney-gin)
+- `machine:opium-bengal-china-trade-class` [MM] (Bengal-grown opium + Chinese market; Opium-Wars)
+- `machine:coffee-ethiopian-then-brazilian-colombian-class` [MM] (Coffee Ethiopian-origin + Brazilian/Colombian plantation)
+
+**Livestock systems (3)**:
+- `machine:cattle-american-great-plains-class` [MM] (American-Great-Plains cattle + barbed-wire-enclosure)
+- `machine:tyson-broiler-chicken-system-1935` [DM] (Tyson Foods broiler-chicken vertical-integration)
+- `machine:factory-fishing-fleet-class` [DM] (Industrial-factory-fishing; ocean-extraction-collapse)
+
+**Water systems (5)**:
+- `machine:mesopotamian-canal-irrigation-class` [MM] (Mesopotamian Tigris-Euphrates canal-irrigation; first hydraulic-civilization)
+- `machine:aztec-chinampas-floating-gardens-class` [MM] (Aztec chinampas Lake Texcoco; high-density floating-agriculture)
+- `machine:persian-qanat-underground-class` [MM] (Persian qanat underground water-conduit; arid-region-substrate)
+- `machine:tang-grand-canal-china-605` [MM] (Tang Grand Canal Beijing-Hangzhou; longest pre-modern canal)
+- `machine:california-water-project-1960` [MM] (California State Water Project; Owens-Valley + Colorado-River appropriation)
+
+**Mining / extraction (4)**:
+- `machine:witwatersrand-gold-mining-1886` [MM] (South African gold; Anglo American Corp + apartheid-labor-system)
+- `machine:congolese-cobalt-mining-class` [DM] (DRC Congo cobalt; battery-supply-chain; artisanal-mining)
+- `machine:australian-iron-ore-pilbara-class` [DM] (Australian iron-ore Pilbara; China-export-dependency)
+- `machine:chilean-copper-chuquicamata-class` [MM] (Chilean copper Chuquicamata + Codelco; resource-nationalism)
+
+**Land / forest (2)**:
+- `machine:enclosure-acts-uk-1604-1914` [MM] (UK Enclosure Acts; commons-to-private-property primitive-accumulation)
+- `machine:brazilian-amazon-cattle-frontier-class` [DM] (Brazilian Amazon cattle + soy + deforestation frontier)
+
+### §1.7.i — Criminal / shadow-economy machines (~12)
+
+Load-bearing for many DM-era stories; ignoring them produces a sanitized corpus.
+
+- `machine:sinaloa-cartel-narcotraffic-1989` [DM] (Sinaloa Cartel Mexico; cocaine + fentanyl + heroin trafficking)
+- `machine:medellin-cartel-pablo-escobar-1976` [DM] (Medellín Cartel Colombia 1970s-80s; cocaine origin-flow)
+- `machine:italian-mafia-cosa-nostra-class` [MM] (Italian-American Cosa Nostra; commission-structure; labor-racketeering)
+- `machine:yakuza-japanese-bōryokudan-class` [MM] (Japanese yakuza; Kumicho-syndicate-tradition)
+- `machine:triads-hong-kong-chinese-class` [MM] (Triads Hong Kong + diaspora; 14K + Sun-Yee-On + Wo-Shing-Wo)
+- `machine:russian-bratva-organized-crime-1991` [DM] (Russian Bratva post-USSR-collapse; vor-v-zakone)
+- `machine:hawala-islamic-financial-network-class` [MM] (Hawala trust-based-money-transfer; pre-modern + persistent)
+- `machine:offshore-tax-haven-cayman-bvi-class` [DM] (Cayman + BVI + Panama offshore-finance; secrecy-jurisdictions)
+- `machine:russian-laundromat-money-laundering-2008` [DM] (Russian Laundromat $20B Moldovan-scheme; instance machine)
+- `machine:conti-ransomware-collective-2020` [DM] (Conti ransomware-as-a-service; Russian-state-aligned)
+- `machine:lazarus-group-north-korean-apt-class` [DM] (Lazarus DPRK state-cyber; cryptocurrency-theft funding)
+- `machine:wildlife-trafficking-network-class` [DM] (Wildlife trafficking; ivory + rhino-horn + pangolin)
+
+### §1.7.j — Subaltern / resistance / liberation machines (~22)
+
+Movements that altered the trajectory of state machines. Currently we have a handful (Quakers, Owenites, Socialist International, Mutual-Aid LM) — adding the substrate.
+
+**Slave / Maroon resistance (4)**:
+- `machine:palmares-quilombo-brazil-1605` [MM] (Quilombo dos Palmares Brazil; ~100 years autonomous-Maroon-republic)
+- `machine:jamaica-maroons-windward-leeward-class` [MM] (Jamaica Maroons + Leeward + Windward Treaty 1740)
+- `machine:saramaccan-suriname-maroons-class` [MM] (Suriname Saramaccan Bush-Negroes treaty 1762)
+- `machine:underground-railroad-1830` [MM] (US Underground Railroad anti-slavery escape-network)
+
+**Anti-colonial / independence (5)**:
+- `machine:indian-national-congress-inc-1885` [MM] (INC; pre-independence + post-independence ruling party)
+- `machine:vietnamese-viet-minh-1941` [MM] (Viet Minh Ho Chi Minh; anti-French → anti-American)
+- `machine:algerian-fln-1954` [MM] (Algerian FLN war-of-independence 1954-1962)
+- `machine:cuban-26-of-july-movement-1953` [DM] (Cuban M-26-7 Castro; barbudos guerrilla-to-state)
+- `machine:african-national-congress-anc-1912` [MM] (South African ANC; founding-to-Mandela-presidency 1994)
+
+**Civil-rights infrastructure (3)**:
+- `machine:naacp-civil-rights-1909` [MM] (NAACP; W.E.B. Du Bois; legal-strategy)
+- `machine:sncc-snic-1960` [MM] (Student Nonviolent Coordinating Committee + SCLC)
+- `machine:black-panther-party-1966` [MM] (Black Panthers; armed self-defense + survival programs)
+
+**Indigenous rights / land-back (3)**:
+- `machine:american-indian-movement-aim-1968` [MM] (AIM US; Wounded-Knee 1973 + Trail-of-Broken-Treaties)
+- `machine:idle-no-more-canada-2012` [LM] (Idle No More Canada; Indigenous-led; Theresa Spence hunger strike)
+- `machine:un-drips-indigenous-2007` [DM] (UN Declaration on Rights of Indigenous Peoples 2007)
+
+**Feminist / LGBT / disability (4)**:
+- `machine:wspu-suffragettes-uk-1903` [MM] (Women's Social and Political Union UK; militant suffragette)
+- `machine:ni-una-menos-argentina-2015` [LM] (Ni Una Menos Argentine feminist-coordination; spread Latin-America)
+- `machine:stonewall-act-up-lgbt-1969` [DM] (Stonewall + ACT-UP; LGBT-rights infrastructure)
+- `machine:ada-uncrpd-disability-rights-1990` [DM] (ADA 1990 + UNCRPD 2006; disability-rights legal frame)
+
+**Trade unions / class-struggle (3)**:
+- `machine:iww-wobblies-1905` [MM] (Industrial Workers of the World; one-big-union)
+- `machine:south-african-cosatu-1985` [DM] (COSATU South Africa; anti-apartheid + post-apartheid labor)
+- `machine:indian-aituc-citu-trade-union-class` [MM] (Indian AITUC + CITU + INTUC; pluralized labor)
+
+### §1.7.k — Ecclesiastical / spiritual-administration machines (~15)
+
+Religious-institutional administration beyond what we have. Each is a working machine with throughputs, lineage, and cross-era couplings.
+
+- `machine:talmud-yeshiva-system-class` [MM] (Talmud-Yeshiva system; rabbinic-scholarly-economy)
+- `machine:shariah-madrasah-system-class` [MM] (Shari'a + Madrasah Islamic legal-pedagogical)
+- `machine:hindu-brahmin-vedic-system-class` [MM] (Hindu Brahmin-Vedic scholarly + ritual)
+- `machine:tibetan-monastic-geluk-1409` [MM] (Tibetan Geluk + Sakya + Nyingma + Karma orders)
+- `machine:daoist-temples-zhengyi-quanzhen-class` [MM] (Daoist Zhengyi + Quanzhen orders; Chinese folk-religion)
+- `machine:sufi-tariqas-naqshbandi-class` [MM] (Sufi Naqshbandi + Qadiri + Chishti + Mevlevi orders)
+- `machine:lds-mormon-salt-lake-1830` [MM] (LDS Church Salt Lake organization; missionary-system)
+- `machine:jehovahs-witnesses-watch-tower-1879` [MM] (Watch Tower Bible & Tract Society; door-to-door)
+- `machine:bahai-administrative-order-1844` [MM] (Bahá'í Universal House of Justice Haifa; global-unity)
+- `machine:soka-gakkai-japan-1930` [DM] (Soka Gakkai Japanese-Buddhist + Komeito political-coordination)
+- `machine:iskcon-hare-krishna-1966` [DM] (ISKCON Bhaktivedanta Hare Krishna; global-distribution)
+- `machine:falun-gong-1992` [DM] (Falun Gong qigong + Chinese-state-suppression + global-diaspora)
+- `machine:vatican-holy-year-jubilee-administration-class` [MM] (Vatican Jubilee + pilgrimage-administration)
+- `machine:sikh-khalsa-panth-1699` [MM] (Sikh Khalsa Guru Gobind Singh; military-spiritual-order)
+- `machine:cao-dai-vietnamese-syncretism-1926` [MM] (Cao Đài Vietnamese syncretic-religion; Tay Ninh-Holy-See)
+
+### §1.7.l — Knowledge / epistemic-infrastructure machines (~15)
+
+Beyond universities/sciences already covered. Translation networks, libraries, archives, standards.
+
+- `machine:bayt-al-hikma-abbasid-translation-832` [MM] (Bayt al-Hikma Baghdad; Greek-to-Arabic + Persian-Indian)
+- `machine:toledo-school-of-translators-1085` [MM] (Toledo Christian + Muslim + Jewish translation 12thC)
+- `machine:lxx-septuagint-jewish-greek-3bc` [MM] (Septuagint LXX; Hebrew-to-Greek; Alexandrian-Jewish)
+- `machine:library-of-alexandria-3bc` [MM] (Library of Alexandria; Mouseion; ancient knowledge-cluster)
+- `machine:cairo-geniza-1000` [MM] (Cairo Geniza repository; medieval-Mediterranean-Jewish documents)
+- `machine:dunhuang-mogao-cave-manuscripts-class` [MM] (Dunhuang Mogao Caves; Tang-era Silk-Road manuscripts)
+- `machine:timbuktu-manuscripts-mali-class` [MM] (Timbuktu Sankore + private library manuscripts; Mali-Songhai scholarship)
+- `machine:nalanda-buddhist-university-427` [MM] (Nalanda Mahavihara India; Buddhist + secular-scholarship)
+- `machine:bletchley-park-cryptanalysis-1939` [MM] (Bletchley Park WWII cryptanalysis; Enigma; Turing)
+- `machine:diffie-hellman-rsa-public-key-1976` [DM] (Diffie-Hellman + RSA public-key cryptography)
+- `machine:iso-international-standards-1947` [MM] (ISO; international-standards-coordination)
+- `machine:ieee-electrical-electronics-standards-1963` [MM] (IEEE; electrical-electronics-standards)
+- `machine:bipm-weights-measures-paris-1875` [MM] (BIPM Bureau International des Poids et Mesures)
+- `machine:panini-sanskrit-grammar-class` [MM] (Pāṇini Aṣṭādhyāyī Sanskrit-grammar; ~500BCE)
+- `machine:oed-oxford-english-dictionary-1857` [MM] (OED descriptive-lexicography; reading-program)
+
+### §1.7.m — Surveillance / security / private-military machines (~14)
+
+- `machine:chinese-social-credit-system-2014` [DM] (Chinese Social Credit; local-pilot-then-national)
+- `machine:indian-aadhaar-biometric-id-2009` [DM] (Aadhaar UIDAI biometric-ID; ~1.3B enrollees)
+- `machine:us-nsa-section-702-surveillance-2008` [DM] (NSA Section-702 + Five-Eyes signals-intelligence)
+- `machine:five-eyes-anglo-intelligence-1946` [MM] (UKUSA Five Eyes; UK + US + CA + AU + NZ)
+- `machine:kgb-fsb-svr-russian-intelligence-class` [MM] (KGB→FSB+SVR Russian intelligence)
+- `machine:mossad-aman-shin-bet-israeli-intelligence-class` [MM] (Mossad + Aman + Shin Bet)
+- `machine:isi-pakistani-intelligence-1948` [MM] (ISI Inter-Services Intelligence Pakistan)
+- `machine:raw-india-research-analysis-1968` [MM] (RAW India external intelligence)
+- `machine:mss-china-state-security-1983` [DM] (MSS Ministry of State Security PRC)
+- `machine:blackwater-academi-pmc-1997` [DM] (Blackwater→Academi private-military-contractor)
+- `machine:wagner-group-russian-pmc-2014` [DM] (Wagner Group Russian-state-aligned PMC; Prigozhin)
+- `machine:executive-outcomes-south-africa-pmc-1989` [DM] (Executive Outcomes South African 1990s PMC)
+- `machine:nnsa-us-nuclear-arsenal-stewardship-2000` [DM] (NNSA US-nuclear-arsenal management)
+- `machine:khan-network-pakistan-proliferation-1987` [DM] (AQ Khan Network; nuclear-proliferation Pakistan-Iran-Libya-NK)
+
+### §1.7.n — Gift / reciprocity / non-market machines (~12)
+
+- `machine:andean-ayni-reciprocity-class` [MM] (Andean Ayni labor-reciprocity; Inca + persisting)
+- `machine:indian-jajmani-caste-occupation-class` [MM] (Indian Jajmani pre-modern caste-occupation reciprocity)
+- `machine:potlatch-pacific-northwest-class` [MM] (Potlatch ceremonial-gift-giving; PNW indigenous)
+- `machine:kula-ring-trobriand-class` [MM] (Kula Ring Trobriand; Malinowski; shell-necklace + armband exchange)
+- `machine:sikh-langar-community-kitchen-class` [MM] (Sikh Langar; free-community-kitchen at Gurudwaras)
+- `machine:shtetl-pre-ww2-mutual-aid-class` [MM] (Polish-Jewish shtetl pre-WW2; chevra-kadisha + tzedakah)
+- `machine:time-bank-lets-class` [DM] (Time-banks + Local-Exchange-Trading-Systems; non-market exchange)
+- `machine:grameen-microfinance-yunus-class` [DM] (Grameen + Bank-of-Poor microfinance; female-borrower-collective)
+- `machine:brac-bangladesh-class` [DM] (BRAC Bangladesh; largest-NGO global)
+- `machine:m-pesa-mobile-money-coordination-class` [DM] (M-Pesa mobile-money substrate; Safaricom Kenya 2007)
+- `machine:wechat-alipay-china-mobile-pay-class` [DM] (WeChat Pay + Alipay China; QR-code-economy)
+- `machine:bkash-bangladesh-mobile-money-2011` [DM] (bKash Bangladesh mobile-money + remittance)
+
+### §1.7.o — Trader-diaspora networks (~8)
+
+Long-distance commerce machines persisting across centuries.
+
+- `machine:marwari-gujarati-merchants-class` [MM] (Marwari + Gujarati Indian-merchant-diaspora; Hundi-credit)
+- `machine:armenian-trade-diaspora-class` [MM] (Armenian merchant-diaspora Julfan; New Julfa-Iran-network)
+- `machine:greek-levantine-trade-diaspora-class` [MM] (Greek Levantine + Pontic + diaspora-merchant-network)
+- `machine:hokkien-teochew-overseas-chinese-class` [MM] (Overseas Chinese Hokkien + Teochew + Cantonese-diaspora)
+- `machine:lebanese-west-africa-diaspora-class` [MM] (Lebanese-diaspora West Africa; 1860s-present)
+- `machine:sephardic-jewish-trade-diaspora-class` [MM] (Sephardic Jews post-1492 expulsion; Amsterdam + Salonika)
+- `machine:parsi-zoroastrian-trade-network-class` [MM] (Parsi Zoroastrian-Indian merchant-class; Tata-origin)
+- `machine:chinese-hokkien-southeast-asia-class` [MM] (Hokkien Southeast-Asia-network; pre-and-post-colonial)
+
+### §1.7.p — Space / extra-terrestrial substrate machines (~10)
+
+- `machine:nasa-us-space-administration-1958` [MM] (NASA; Apollo-to-Artemis; Space-Shuttle)
+- `machine:roscosmos-russian-space-1992` [DM] (Roscosmos; post-Soviet; Soyuz + ISS-partnership)
+- `machine:isro-indian-space-research-1969` [DM] (ISRO; Mars Orbiter 2014 + Chandrayaan-3-2023)
+- `machine:cnsa-china-space-1993` [DM] (CNSA; Chang'e + Tiangong-station + Mars-Tianwen)
+- `machine:esa-european-space-1975` [DM] (ESA; Ariane + Galileo-GNSS + Rosetta)
+- `machine:jaxa-japanese-space-2003` [DM] (JAXA; Hayabusa + Akatsuki)
+- `machine:iter-international-fusion-2007` [DM] (ITER international-fusion-reactor; Cadarache France)
+- `machine:ligo-gravity-wave-detection-2002` [DM] (LIGO; gravity-wave detection 2015-first-detection)
+- `machine:cern-particle-physics-1954` [MM] (CERN; LHC; Higgs-boson 2012)
+- `machine:square-kilometre-array-ska-2020` [DM] (SKA Africa + Australia; radio-astronomy)
+
+### §1.7.q — Paths-as-corridors cluster (~45)
+
+Path cards are critically thin in the corpus (1 currently). Adding canonical trade/migration/communication/ecological corridors at scale. Every Path requires `is_path: true`, `is_place: false`, `source_id` + `target_id` + `path_type`; `flows_in`/`flows_out` are NOT applicable (those are Place fields per §12.1.12-ext).
+
+**Pre-modern overland / maritime trade corridors (12)**:
+- `path:trans-saharan-gold-salt-route-700-1500` [MM] (Trans-Saharan; Ghana/Mali/Songhai → Mediterranean)
+- `path:indian-ocean-monsoon-network-100-1500` [MM] (Indian Ocean monsoon; Swahili → Arabia → Gujarat → Malabar → Spice Islands)
+- `path:manila-galleon-acapulco-route-1565-1815` [MM] (Manila Galleon; Acapulco ↔ Manila ↔ Fujian)
+- `path:hajj-pilgrimage-mecca-medina-630-present` [MM] (Hajj corridor; cross-era persistent)
+- `path:trans-atlantic-triangular-trade-1500-1850` [MM] (Triangular Trade; Europe → W-Africa → Americas → Europe)
+- `path:bantu-expansion-corridor-1000bce-1500` [MM] (Bantu agricultural-iron-working expansion; demographic)
+- `path:trans-pacific-polynesian-wayfinding-1000bce-1300` [MM] (Polynesian Lapita expansion; Hawaii/Aotearoa/Rapa-Nui)
+- `path:silk-road-mongol-overland-1206-1368` [MM] (Mongol overland Silk Road; Pax Mongolica)
+- `path:mongol-yam-relay-postal-network-1226` [MM] (Mongol Yam postal-relay; pre-modern info-substrate)
+- `path:roman-via-system-class` [MM] (Roman Via Appia + Egnatia + Aurelia + Augusta network)
+- `path:inca-qhapaq-nan-road-network-class` [MM] (Inca Qhapaq Ñan ~40000km road-network)
+- `path:trans-saharan-slave-route-700-1900` [MM] (Trans-Saharan slave trade; distinct from gold-salt)
+
+**MM-Day rail / canal / sea corridors (10)**:
+- `path:hanseatic-baltic-north-sea-trade-1356-1669` [MM] (Hanseatic League routes; Lübeck-Hamburg-Bergen-Novgorod)
+- `path:suez-canal-corridor-1869-as-path` [MM] (Suez Canal corridor; Mediterranean-Red-Sea)
+- `path:panama-canal-corridor-1914-as-path` [MM] (Panama Canal corridor; Atlantic-Pacific)
+- `path:cape-of-good-hope-route-1488-present` [MM] (Cape Route; Portuguese around southern-Africa; persistent)
+- `path:potosi-seville-silver-flow-1545-1700` [MM] (Potosí silver via Lima/Cartagena to Seville; Atlantic-silver)
+- `path:berlin-baghdad-railway-1903-1940` [MM] (Berlin-Baghdad Railway; geopolitical-pre-WWI)
+- `path:cape-cairo-rhodes-railway-class` [MM] (Cecil Rhodes Cape-Cairo railway vision; partial-build)
+- `path:trans-american-transcontinental-railroad-1869` [MM] (US Trans-Continental Railroad; Promontory Point)
+- `path:trans-siberian-railway-corridor-1916-as-path` [MM] (Trans-Siberian; Moscow-Vladivostok ridable corridor)
+- `path:underground-railroad-anti-slavery-network-1830` [MM] (Underground Railroad; escape-corridor)
+
+**DM physical-infrastructure Paths (10)**:
+- `path:internet-undersea-cable-system-1858-present` [DM] (Undersea-cable trans-Atlantic + trans-Pacific + Indian-Ocean trunks)
+- `path:global-container-shipping-routes-1956-present` [DM] (Container-shipping Suez + Panama + Cape circuits)
+- `path:airline-hub-spoke-network-class` [DM] (Hub-spoke airline network; ATL + DXB + HKG + LHR + ORD nodes)
+- `path:air-cargo-fedex-dhl-network-1971` [DM] (FedEx + DHL air-cargo networks; overnight-global-delivery)
+- `path:high-speed-rail-shinkansen-tgv-crh-1964` [DM] (High-speed rail Shinkansen→TGV→CRH; passenger-rail-renaissance)
+- `path:global-pipeline-oil-gas-network-class` [DM] (Global pipeline network; Nord-Stream + Druzhba + TAPI + Keystone)
+- `path:trans-atlantic-fiber-backbone-class` [DM] (Trans-Atlantic fiber backbone; replaces Cable-Atlantic-1858)
+- `path:ten-t-eu-trans-european-network-1996` [DM] (TEN-T EU trans-European transport network)
+- `path:belt-road-corridor-2013-as-path` [DM] (BRI corridors; six-Silk-Road-Economic-Belt segments)
+- `path:trans-pacific-trans-shipping-route-class` [DM] (Trans-Pacific shipping; China → US-West-Coast)
+
+**Pilgrimage / migration / information corridors (6)**:
+- `path:camino-de-santiago-9thC` [MM] (Camino de Santiago Galicia-pilgrimage; 9thC-present)
+- `path:char-dham-india-pilgrimage-class` [MM] (Char Dham Hindu pilgrimage; Yamunotri-Gangotri-Kedarnath-Badrinath)
+- `path:shikoku-88-temple-japan-class` [MM] (Shikoku 88-Temple Buddhist pilgrimage; Kūkai)
+- `path:trans-atlantic-cable-1858-information` [MM] (Trans-Atlantic Cable 1858/1866; first-instant-Atlantic-news)
+- `path:pony-express-1860-1861` [MM] (Pony Express; St-Joseph-to-Sacramento; 18-month-history)
+- `path:central-america-us-climate-migration-corridor-class` [LM] (Central America → US climate-and-violence migration)
+
+**LM-Dawn flow-substrate Paths (4)**:
+- `path:federated-fediverse-server-topology-class` [LM] (Fediverse ActivityPub server-federation topology)
+- `path:open-source-code-mirror-network-class` [LM] (Open-source code-mirror federation; GitHub + GitLab + Codeberg + Gitea)
+- `path:mutual-aid-distribution-pop-up-corridors-class` [LM] (Mutual-aid pop-up distribution corridors; post-disaster)
+- `path:yellowstone-to-yukon-ecological-corridor-y2y-1993` [DM] (Y2Y Yellowstone-to-Yukon ecological-connectivity-corridor)
+
+**Submerged / under-acknowledged Paths (3)**:
+- `path:zanzibar-east-african-slave-route-700-1900` [MM] (Zanzibar Indian-Ocean slave trade route; distinct from trans-Atlantic)
+- `path:hajj-overland-sahel-route-class` [MM] (West African Hajj-overland sub-Saharan-to-Mecca route)
+- `path:saharan-uranium-niger-france-class` [DM] (Niger uranium → France-EDF reactor-fuel; post-colonial Françafrique)
+
+### §1.7.r — Cartel / coordination / think-tank / foundation machines (~15)
+
+Soft-coordination machines that operate across formal-institutional lines.
+
+- `machine:debeers-diamond-cartel-1888` [MM] (De Beers; Oppenheimer-family; diamond-supply-control + marketing-machine)
+- `machine:opec-petroleum-cartel-1960` [MM] (OPEC; oil-supply-coordination + Saudi/Iran/Iraq/Venezuela axis)
+- `machine:basel-bcbs-banking-supervision-1974` [DM] (Basel Committee on Banking Supervision; capital-adequacy-norms)
+- `machine:big-four-accounting-cartel-class` [DM] (Deloitte + EY + KPMG + PwC; audit + consulting market-share)
+- `machine:k-street-washington-lobbying-class` [MM] (K Street DC corporate-lobbying infrastructure)
+- `machine:rand-corporation-1948` [MM] (RAND Corporation; nuclear-doctrine + systems-analysis origin)
+- `machine:brookings-institution-1916` [MM] (Brookings Institution; centrist policy)
+- `machine:heritage-foundation-1973` [MM] (Heritage Foundation; conservative Project-2025)
+- `machine:chatham-house-royal-institute-1920` [MM] (Chatham House Royal Institute International Affairs UK)
+- `machine:orf-india-observer-research-foundation-1990` [DM] (ORF India; Mukesh-Ambani-funded Indian policy)
+- `machine:saiia-south-african-institute-1934` [MM] (SAIIA South African Institute of International Affairs)
+- `machine:gates-foundation-2000` [DM] (Gates Foundation; global-health + agriculture grant-flow)
+- `machine:ford-foundation-1936` [MM] (Ford Foundation; democracy + economic-fairness grantmaking)
+- `machine:tata-trusts-class` [MM] (Tata Trusts India; oldest-philanthropy-Asia; ~66% of Tata Sons holding)
+- `machine:aga-khan-development-network-1967` [DM] (Aga Khan Development Network; Ismaili-led; Central + South Asia + East Africa)
+
+---
+
+## 1.8 Updated totals & sequencing (revised 2026-05-27 mid-Batch 3.m)
+
+**Updated Batch 3 total**: 92 (original §1.1-§1.4 closed at 3.j) + 6 new (§1.6.a closed at 3.k) + 0 new (§1.6.b edits at 3.l) + 10 new (§1.7.a partial at 3.m: encyclopedie + pre-modern empires + religious orders) + remaining ~242 (§1.7.a-r) = **~350 cards in Batch 3**, cumulative ~485 from current 234.
+
+Phase 1 floor (200 per brief §10) cleared long ago at +285; Phase 1 target (~360 per brief §1) cleared at iter 3.m + ~10 more sessions; Phase 1 ceiling (500 per MVP_PLAN.md §1.6) approached but not crossed.
+
+**Per-session-supervisor sequencing (from 234/360 forward)** — picks next 5-10 from the next-incomplete §1.7.{a..r} cluster in alphabetical order:
+
+- Sessions **3.n / 3.o / 3.p** (~25 cards): continue §1.7.a MM cluster fill (20 non-Western pre-modern + 8 industrial + 4 stock-exchange + 4 atlas-backfill + 6 religious; some overlap allowed where 3.m authored already) → cumulative ~259.
+- Sessions **3.q / 3.r / 3.s** (~30 cards): §1.7.b DM cluster (8 social/media + 6 SaaS + 6 fintech + 6 APAC + 4 AI/data + 15 non-Western DM) → cumulative ~289.
+- Sessions **3.t / 3.u / 3.v / 3.w** (~40 cards): §1.7.c Instance cluster (15 DM platform + 8 LM + 7 MM-Day + 10 non-Western) → cumulative ~329.
+- Sessions **3.x / 3.y** (~22 cards): §1.7.d Place cluster (10 original + 15 non-Western) → cumulative ~351.
+- Sessions **3.z / 3.aa** (~25 cards): §1.7.e LM-Day mid-stage cluster (18 original + 12 non-Western LM coordination) → cumulative ~376.
+- Sessions **3.ab / 3.ac / 3.ad** (~25 cards): §1.7.f Cultural/cosmological/ritual cluster → cumulative ~401.
+- Sessions **3.ae / 3.af** (~15 cards): §1.7.g Care/reproduction/household cluster → cumulative ~416.
+- Sessions **3.ag / 3.ah** (~22 cards): §1.7.h Biophysical/agronomic/material cluster → cumulative ~438.
+- Session **3.ai** (~12 cards): §1.7.i Criminal/shadow-economy cluster → cumulative ~450.
+- Sessions **3.aj / 3.ak** (~22 cards): §1.7.j Subaltern/resistance/liberation cluster → cumulative ~472.
+- Session **3.al** (~15 cards): §1.7.k Ecclesiastical/spiritual-administration cluster → cumulative ~487.
+- Session **3.am** (~15 cards): §1.7.l Knowledge/epistemic-infrastructure cluster → cumulative ~502 (HALT condition; see §1.8.2 below).
+- Session **3.an** (~14 cards): §1.7.m Surveillance/security/private-military cluster — may need re-budget if §1.7.l overshoots 500.
+- Session **3.ao** (~12 cards): §1.7.n Gift/reciprocity/non-market cluster.
+- Session **3.ap** (~8 cards): §1.7.o Trader-diaspora networks cluster.
+- Session **3.aq** (~10 cards): §1.7.p Space-extra-terrestrial cluster.
+- Sessions **3.ar / 3.as / 3.at / 3.au / 3.av** (~45 cards): §1.7.q Paths-as-corridors cluster.
+- Session **3.aw** (~15 cards): §1.7.r Cartel/think-tank/foundation cluster.
+- **Session 3.ax (Batch-3 final close gate)**: full 5-point + whole-corpus audits on cumulative ~485-500 cards. Run the DuckDB raw load per brief §10 item 6 + produce HANDOFF_REPORT.md + rename to `phase-1-DONE-cards/`.
+
+### 1.8.1 Cluster sequencing rules (FIRM)
+
+- **Alphabetical order**: §1.7.a → §1.7.b → ... → §1.7.r. Each cluster fully closed before the next opens. Reason: cluster cohesion + cross-cluster references can assume earlier clusters are on disk.
+- **5-10 cards per session**: never more, regardless of how attractive the cluster is. Token-budget guard.
+- **No skipping clusters**: even if a cluster looks less load-bearing, walk through it. The user explicitly directed broad coverage.
+- **Substitution OK within cluster**: per-session supervisor may swap a listed card id for a close-equivalent if research surfaces a better-fit anchor. Do NOT swap across clusters.
+
+### 1.8.2 HALT condition (500-card ceiling)
+
+If at any point cumulative on-disk ≥ 500, the **next per-session supervisor MUST halt** and write a `USER ESCALATION` row in `research/PROGRESS.md` reporting the cumulative count + the unfilled cluster remainder. Do NOT exceed 500 without user re-authorization (MVP_PLAN.md §1.6 hard ceiling).
+
+### 1.8.3 Cost estimate (revised)
+
+~25-30 more meta-supervisor sessions to close Phase 1 at ~485. Per `prompts/meta-supervisor-prompt.md` cost notes (~$8-15 Sonnet/session + Opus context), total ~$200-450 Sonnet + ~25-30k Opus/session cumulative. Inside MVP_PLAN.md §5 risk-9 ($500 cap).
+
+### 1.8.4 Live patches load-bearing across all §1.7 dispatches
+
+The per-session prompt's embedded constraints block MUST carry every patch listed in `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md` §6 ("Live patches"). Confirmed load-bearing after Batch 3.m: Substrate.animate (not biotic) / InstanceRef.instance_id (not id) / PolityScope.planetary (not global) / pace_layer scalar / Substrate.institutional missing → triple-substrate workaround / notes/wave_source rejected on submodels → absorb to description / EmergenceSubtype narrow → describe in prose / Commodity null + [STUB] / liveness_fluctuation_tolerance missing → proxy via coordination_yield_index + self_organized_criticality_proximity / class_parent_id ≠ successor_of (class membership ≠ lineage predecessor) / cross-class-era instances admissible (DM-instance + MM class_parent) / framing-distinct duplicates admissible / multi-coupling on same target_id admissible / Motor enum `appropriative`/`productive` missing → use `pull` for tribute-extraction.
+
+**Post-3.m era-verification mandate (NEW; root-cause fix)**: before composing dispatch prompts, supervisor MUST `grep -h "^parent_machine:" data/cards/<target>.yaml` for every on-disk target referenced as cross-era. Iter 3.m failed because supervisor mis-labeled 3 MM-on-disk cards (bretton-woods-1944, post-humboldtian-1810, us-new-deal-1933) as DM in dispatch prompts → 4 §12.1.6 HARD-FAILs caught + swept at gate. The grep is fast (<1s for 6-8 targets per session); skipping it costs a sweep + commit-message-narrative inflation.
 
 ---
 

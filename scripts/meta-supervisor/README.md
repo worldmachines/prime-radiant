@@ -24,11 +24,13 @@ sequential not parallel, etc.).
 ```sh
 PROMPT_FILE=/Users/aneeshsathe/Code/prime-radiant/phase-1-TODO-cards/prompts/meta-supervisor-prompt.md \
 REPO=/Users/aneeshsathe/Code/prime-radiant \
-TARGET=360 \
+TARGET=500 \
 bash scripts/meta-supervisor/orchestrator.sh
 ```
 
-Defaults: `COUNT_GLOB=data/cards/*.yaml`, `TARGET=360`, `MAX_ITER=80`,
+(Target revised 2026-05-27 from 360 → 500 per user direction; MVP_PLAN.md §1.6 range 200-500. The orchestrator default `TARGET=360` is preserved for backwards-compatibility; for the current Phase 1 run pass `TARGET=500` explicitly.)
+
+Defaults: `COUNT_GLOB=data/cards/*.yaml`, `TARGET=360` (override to `500` for current run), `MAX_ITER=80`,
 `SESSION_TIMEOUT=4500`, `POLL_INTERVAL=60`, `INTER_SESSION_PAUSE=20`,
 `STATE_DIR=/tmp/meta-supervisor`, `CLAUDE_MODEL=claude-opus-4-7`.
 

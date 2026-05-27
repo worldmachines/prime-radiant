@@ -8,8 +8,8 @@
 ## Cumulative card count
 
 - **Already in `data/cards/` from Phase 0 A.3** (6 cards): `venice-1500-maritime-trade.yaml`, `joint-stock-company-mercantile-1602.yaml`, `joint-stock-company-industrial-1850.yaml`, `joint-stock-company-platform-1980.yaml`, `wikipedia-2001.yaml`, `bioregional-rewilding-2020.yaml`.
-- **Target**: ~360 (floor 200) per `MVP_PLAN.md` §3. Net new in Phase 1: ~354.
-- **Current cumulative**: 234/360 (65%) on main, post-session-3.m (10 §1.7.a pre-modern empire + religious institution cards 2026-05-27).
+- **Target**: ~485 (floor 200, ceiling 500) per `MVP_PLAN.md` §1.6 — revised 2026-05-27 from ~360 by user direction (lateral expansion for knowledge-graph substrate depth; see `outputs/batch-3-plan.md` §1.7 18-cluster expansion). Net new in Phase 1: ~479.
+- **Current cumulative**: 234/500 (47%) on main, post-session-3.m (10 §1.7.a pre-modern empire + religious institution cards 2026-05-27).
 
 ## Batched-dispatch checkboxes (per `brief.md` §4)
 
@@ -75,10 +75,26 @@
 - [x] **§1.6.a** — 6 missing predecessor cards landed (audit resolution) in session 3.k (2026-05-27): `national-park-1872`, `conservation-ngo-1960`, `university-platform-bayh-dole-1980`, `central-bank-digital-EXTRAP`, `info-substrate-genai-EXTRAP`, `university-open-knowledge-LM-EXTRAP`
 - [x] **§1.6.b** — 3 LM card cross-era backfill edits committed in session 3.l (2026-05-27): `bioregional-rewilding-2020` (+3 entries: conservation-ngo-1960 adapted_inheritance / three-field-crop-rotation-1000 zombie_dependency / wikipedia-2001 substrate_provision; on-disk 1→4), `rewilding-project-network-class` (+3 entries: national-park-1872 adapted_inheritance / conservation-ngo-1960 adapted_inheritance / arxiv-preprint-infrastructure-1991 substrate_provision; on-disk 1→4), `mutual-aid-network-scale-class` (+2 entries: quaker-society-1648 adapted_inheritance / owenite-cooperatives-1825 adapted_inheritance; on-disk 2→4)
 - [ ] **§1.7.a** — MM cluster fill (~32 target; **11/32 = 34% DONE post-3.m**). Authored in 3.m (10 cards 2026-05-27): 6 pre-modern empires (`roman-republic-public-administration-509bce`, `byzantine-imperial-administration-330`, `caliphate-abbasid-administration-750`, `ottoman-millet-system-1453`, `mughal-revenue-jagir-system-1556`, `qing-imperial-examination-1644`) + 4 religious institutions (`papal-states-administration-756`, `jesuit-society-of-jesus-1540`, `anglican-church-establishment-1534`, `eastern-orthodox-patriarchate-1054`). Plus `encyclopedie-diderot-1751` [DONE in 3.k as scope-expansion fold-in]. **Remaining (~21)**: 2 pre-modern empires (tokugawa-bakuhan-shogunate-1603, song-paper-money-jiaozi-1023) + 2 religious institutions (buddhist-sangha-monastic-economy-500bce, second-temple-judaism-rabbinic-70) + 8 MM-Day industrial firms + 4 stock exchanges + 4 atlas backfill + 1 deferred Darnton-companion (`underground-book-trade-france-1750-1789`).
-- [ ] **§1.7.b** — DM cluster fill (~30: 8 social/media + 6 SaaS/productivity + 6 fintech + 6 APAC + 4 AI/data infra)
-- [ ] **§1.7.c** — Instance cluster fill (~30: 15 DM platform instances + 8 LM instances + 7 MM-Day instances)
-- [ ] **§1.7.d** — Place cluster fill (~10: Genoa/Bruges/Florence/Lisbon/Paris/Berlin/Shanghai/Tokyo/Singapore/Dubai)
-- [ ] **§1.7.e** — LM-Day mid-stage cards (~18: climate-emergency / extinction-rebellion / agroforestry-coop / land-back / degrowth-policy / doughnut-municipality / wellbeing-economy-gov / ecological-grief / disaster-collectivism / relocalization-currency / participatory-budgeting / citizens-assembly / platform-coop-federation / fab-city-municipality / civic-data-trust / public-interest-archive / open-source-pharma / ecological-debt-coordination)
+- [ ] **§1.7.a expansion** — MM non-Western (+20: mali-empire / songhai / aksum-solomonic / kingdom-of-kongo / zulu-impi / aztec-mexica / inca-mit-a-ayllu / vijayanagara / khmer-angkor / srivijaya-thalassocracy / majapahit / mongol-yuan / mamluk-egypt / safavid-persia / cossack-hetmanate / tibetan-ganden-phodrang / korean-joseon-yangban / mongol-yam-postal / potosi-silver / bantu-iron-age)
+- [ ] **§1.7.b** — DM cluster fill (~32: 8 social/media + 6 SaaS/productivity + 6 fintech + 6 APAC + 4 AI/data infra + 15 non-Western DM = naspers / mtn / safaricom-m-pesa / tata / reliance-jio / petrobras / vale / embraer / aramco / saudi-pif / temasek / khazanah / byd / xiaomi / nubank)
+- [ ] **§1.7.c** — Instance cluster fill (~40: 15 DM platform + 8 LM + 7 MM-Day + 10 non-Western = grameen-yunus / sewa / shofco / bolsa-família / nrega / khan-academy / bandung-conference / wangari-maathai-greenbelt / zapatista-caracoles / standing-rock-nodapl)
+- [ ] **§1.7.d** — Place cluster fill (~22: 10 original + 15 non-Western = genoa / bruges / florence / lisbon / paris / berlin / istanbul / lagos / cairo / nairobi / johannesburg / mumbai / bangalore / jakarta / mexico-city)
+- [ ] **§1.7.e** — LM-Day mid-stage cards (~25: 18 original + 12 non-Western = ubuntu-cooperatives / buen-vivir-andean / swadeshi-postdevelopment / community-radio-india / african-feminist-collective / indigenous-data-sovereignty / pacific-climate-resilience / agroforestry-coop / land-back-coalition / degrowth-policy / climate-emergency / extinction-rebellion)
+- [ ] **§1.7.f** — Cultural/cosmological/ritual/festival (~25: 8 calendars + 8 festival/ritual events + 5 storytelling pipelines + 4 cuisine substrates)
+- [ ] **§1.7.g** — Care/reproduction/household (~15: cram-school systems + marriage systems + healthcare systems + childcare/elderly-care + IVF reproductive economy)
+- [ ] **§1.7.h** — Biophysical/agronomic/material (~22: 8 crops + 3 livestock + 5 water + 4 mining + 2 land/forest)
+- [ ] **§1.7.i** — Criminal/shadow-economy (~12: cartels + mafias + hawala + offshore + cybercrime + trafficking)
+- [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
+- [ ] **§1.7.k** — Ecclesiastical/spiritual-administration (~15: talmud-yeshiva / shari'a-madrasah / brahmin-vedic / tibetan-monastic / daoist / sufi-tariqas / LDS / JW / Bahá'í / Soka-Gakkai / ISKCON / Falun-Gong / Vatican-Jubilee / Sikh-Khalsa / Cao-Đài)
+- [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED)
+- [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network)
+- [ ] **§1.7.n** — Gift/reciprocity/non-market (~12: ayni / jajmani / potlatch / kula-ring / sikh-langar / shtetl-mutual-aid / time-banks / grameen / BRAC / M-Pesa / WeChat-Alipay / bKash)
+- [ ] **§1.7.o** — Trader-diaspora networks (~8: marwari-gujarati / armenian-julfan / greek-levantine / hokkien-overseas-chinese / lebanese-west-africa / sephardic / parsi-zoroastrian / hokkien-SEA)
+- [ ] **§1.7.p** — Space/extra-terrestrial substrate (~10: NASA / Roscosmos / ISRO / CNSA / ESA / JAXA / ITER / LIGO / CERN / SKA)
+- [ ] **§1.7.q** — Paths-as-corridors (~45: 12 pre-modern + 10 MM-Day rail/canal + 10 DM physical infra + 6 pilgrimage/migration/info + 4 LM-Dawn + 3 under-acknowledged)
+- [ ] **§1.7.r** — Cartel/coordination/think-tank/foundation (~15: De-Beers / OPEC / BCBS / Big-Four / K-Street / RAND / Brookings / Heritage / Chatham-House / ORF-India / SAIIA / Gates / Ford / Tata-Trusts / Aga-Khan-Development-Network)
+
+**Note (2026-05-27)**: target raised from ~344 to ~485 per user direction "we can go to 500 no problem; rich coverage + connections matter for the knowledge-graph substrate". MVP_PLAN.md §1.6 ceiling = 500. Updated cluster sequencing in `outputs/batch-3-plan.md` §1.8.
 
 ## v0.2 surfaces log
 
