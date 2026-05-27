@@ -10,7 +10,7 @@ This document is the **single source of truth for the PoC build**. A fresh sessi
 
 ## 0. The one-sentence summary
 
-A static page on `site/poc/` loads a lightweight DuckDB-Wasm in the user's browser, which `ATTACH 'quack://…'`-es to a native DuckDB instance (local → tunneled → eventually CF Container) that has **VSS (HNSW) + FTS (BM25) + duckpgq (property graph + PageRank) + json/parquet** loaded — so hybrid vector+keyword retrieval and graph expansion all happen server-side with full extension power; the browser only assembles the retrieved subgraph and posts {query, retrieved} to a Cloudflare Pages Function that streams `gpt-4o-mini` back with inline primitive-grammar tokens (`<|machine|>`, `<|coupling|>`, …) highlighted in the UI.
+**Stage 1 (local-only):** a static `site/poc/` page loaded via `wrangler pages dev` runs DuckDB-Wasm in the browser, `ATTACH 'quack://localhost:9494'`-es to a native DuckDB instance running on the same laptop with **VSS (HNSW) + FTS (BM25) + duckpgq (property graph + PageRank) + json/parquet** loaded; hybrid vector+keyword retrieval + graph expansion happens server-side with full extension power; the browser posts `{query, retrieved}` to a Pages Function that streams `gpt-4o-mini` back with primitive-grammar tokens highlighted. **Stage 2 (deploy):** Pages goes to production and the Quack server moves into a Cloudflare Container — same code, only `QUACK_HOST` changes.
 
 ---
 
@@ -69,17 +69,18 @@ The **load-bearing hypothesis** of Prime Radiant is *"a small LLM, prompted with
 
 **Why this shape:** the user explicitly asked to take *maximum* advantage of DuckDB extension affordances. Browser DuckDB-Wasm cannot load VSS, FTS, or duckpgq (not in the default bundle, no runtime extension loading in WASM is limited to a small whitelist). Quack solves this cleanly: the heavy DB lives where it can load anything, the browser is a thin Quack client. Same SQL across dev/demo/prod — no dual retrieval implementation to maintain.
 
-**Three deployment configurations, same code [LOCKED]:**
+**Two deployment configurations, same code [LOCKED]:**
 
-| Config | Quack host | Use case |
-|---|---|---|
-| `dev` | `localhost:9494` (your laptop) | Local development; browser at `localhost:8788` (`wrangler pages dev`) |
-| `demo` | `quack.<tunnel>.trycloudflare.com` via `cloudflared` | Shareable preview demos while laptop is running |
-| `prod` | `quack.<your-domain>` → CF Container | Always-on public demo |
+| Config | Stage | Quack host | Use case |
+|---|---|---|---|
+| `dev` | **Stage 1** | `localhost:9494` (your laptop) | `wrangler pages dev` — browser at `localhost:8788`. Entire system runs on your laptop. |
+| `prod` | **Stage 2** | `quack.<your-domain>` → Cloudflare Container | Always-on public demo |
 
-The browser app reads `QUACK_HOST` from a `<meta>` tag injected at build time (or from `BUILD_INFO.json`). Switching configs = redeploy Pages with a different env var. **Stage 1 ships dev + demo. Prod (CF Container) is Stage 2.**
+The browser app reads `QUACK_HOST` from `site/poc/config.js` (generated from env vars). Switching configs = redeploy with a different value.
 
-**Deploy target for the static site + Functions [LOCKED]:** Cloudflare Pages (auto-deploys from repo on push).
+**Stage 1 ends at fully-working local demo via `wrangler pages dev`. No Cloudflare deployment in Stage 1.** Stage 2 is where the system goes public (web app to Pages + Quack into Container, together).
+
+**Deploy target for the static site + Functions [LOCKED for Stage 2]:** Cloudflare Pages (auto-deploys from repo on push). In Stage 1 we only run via `wrangler pages dev`.
 
 **Embedding model [LOCKED]:** `text-embedding-3-small` (1536 dims). Computed **offline** for cards via the **OpenAI Batch API** (50% discount, ≤24h SLA; for 485 cards in a single request, real turnaround is typically minutes). Query-time embedding for the user's query goes through the non-batch API via `/api/embed` (latency-sensitive). Re-embedded only when card content changes.
 
@@ -307,31 +308,63 @@ LIMIT $k;
 
 Exact pgq syntax may need adjustment based on duckpgq's current MATCH dialect — the bench script (§13) is where we validate the exact form. If duckpgq `pagerank()` proves easier than MATCH, swap; either works.
 
-**UI [LOCKED minimum]:** single textarea for query, two-button mode switch (Query / Story), main panel for streamed response, side panel listing retrieved cards with the three score columns (VSS / FTS / pgq) shown — so the user can *see* which extensions are contributing to which retrievals. Links to existing `phase-1/cards/<slug>.html`. Use existing `site/styles.css` tokens.
+**UI [LOCKED minimum]:**
+
+- **Top:** masthead matching existing `site/` styling.
+- **Onboarding panel (left or top):** "Try a scenario" — renders the 15 entries from `tests/scenarios.yaml` (fetched at page load) as clickable cards grouped by `category`. Each card shows its `label` and a one-line preview of the `query`. Click → query auto-fills + auto-submits. **This panel is non-optional** — users will not invent good primitive-grammar queries on their own; the scenarios teach the interaction shape by example.
+- **Query input:** textarea + mode switch (Query / Story). Persisted across page reloads via `localStorage` so refreshing doesn't erase a half-written query.
+- **Response panel:** streamed `gpt-4o-mini` output with primitive-token highlighting.
+- **Retrieval panel (side):** retrieved cards ranked, with three score columns (VSS / FTS / pgq) visible — so the user can *see* which extensions surfaced which cards. Each card title links to the existing `phase-1/cards/<slug>.html`.
+- **Footer hint:** "New to Prime Radiant? Start with the scenarios above. The system reasons in inline primitives — `<|machine|>`, `<|coupling|>`, `<|stress|>`, `<|transition|>`, `<|signal|>` — referencing the curated card corpus."
+
+Use existing `site/styles.css` tokens. Do not reinvent visual style.
 
 **Primitive token highlighting [LOCKED]:** regex post-process wraps `<|machine|>{id}`, `<|coupling|>{…}`, etc. in `<span class="prim prim-machine">…</span>` with style in `site/styles.css`.
 
 ---
 
-## 6. Cloudflare Pages configuration **[LOCKED]**
+## 6. Local environment configuration **[Stage 1]**
 
-The existing repo deploys to Cloudflare Pages via repo-pull (confirmed: no `wrangler.toml`, no `_redirects`, no `functions/` — the site is published as static files from `site/`).
+Stage 1 runs entirely locally. **No Cloudflare deployment in Stage 1.** All env vars live in `.env` and are loaded by `wrangler pages dev` and the Python build scripts.
 
-No build command is required (the parquet/duckdb artifacts are NOT in the deployed site; they live with the Quack server). Pages just serves `site/` static + runs `site/functions/*`.
+`.env` keys for Stage 1:
 
-Pages env vars / secrets (set in Cloudflare dashboard, *Settings → Environment variables → Production*):
-
-| Name | Type | Used by |
+| Name | Used by | Source |
 |---|---|---|
-| `OPENAI_API_KEY` | secret | `/api/embed`, `/api/llm` |
-| `QUACK_HOST` | env var (plain) | injected into `site/poc/config.js` at build via a tiny prepublish script, or read at runtime by a Pages Function that serves `/poc/config.js` |
-| `QUACK_TOKEN` | secret | same as above |
+| `OPENAI_API_KEY` | `scripts/*.py`, `/api/embed`, `/api/llm` (via wrangler dev) | Pulled from the existing CF secret whose name is in `CF_SECRET_OPENAI_API_KEY_NAME`. Copy the value into local `.env`. |
+| `QUACK_HOST` | `site/poc/config.js` (generated) | `localhost` |
+| `QUACK_TOKEN` | `serve_quack.sh`, `site/poc/config.js` | A throw-away token for local dev, e.g. `dev-token` |
 
-`.env` already contains `CF_SECRET_OPENAI_API_KEY_NAME` — this PoC **standardizes the Cloudflare-side secret name to `OPENAI_API_KEY`** to match conventional Workers code. Fresh session should:
-1. Read `CF_SECRET_OPENAI_API_KEY_NAME` from `.env` to know which existing CF secret holds the key.
-2. Re-bind that same key value under the name `OPENAI_API_KEY` in the Pages project. (Cleaner than parameterizing the Function code.)
+`site/poc/config.js` is generated by a tiny prepublish script run before `wrangler pages dev`:
 
-**Important: `QUACK_TOKEN` is visible to the browser by design.** It's a soft auth (rate-limiting handle), not a strong secret. Treat the Quack server as semi-public. Stage 2 hardening (§8) adds proper auth via a Worker reverse-proxy that strips writes and validates origin.
+```sh
+# Run in setup; generates site/poc/config.js from .env
+uv run python -c "
+import os, dotenv
+dotenv.load_dotenv()
+host  = os.environ['QUACK_HOST']
+token = os.environ['QUACK_TOKEN']
+open('site/poc/config.js','w').write(
+  f'export const QUACK_HOST = {host!r};\\nexport const QUACK_TOKEN = {token!r};\\n'
+)
+"
+```
+
+(In Stage 2, the same script runs in the Pages build hook with the deployed values.)
+
+## 6b. Cloudflare Pages configuration **[Stage 2 — for reference only]**
+
+When Stage 2 begins, set Pages env vars in the CF dashboard (*Settings → Environment variables → Production*):
+
+| Name | Type |
+|---|---|
+| `OPENAI_API_KEY` | secret |
+| `QUACK_HOST` | env var (plain) — will be the CF Container's public hostname |
+| `QUACK_TOKEN` | secret |
+
+This PoC **standardizes the Cloudflare-side secret name to `OPENAI_API_KEY`** to match conventional Workers code. If `CF_SECRET_OPENAI_API_KEY_NAME` holds a different name, re-bind the key under `OPENAI_API_KEY` in the Pages project.
+
+`QUACK_TOKEN` is visible to the browser by design — it is a rate-limiting handle, not a strong secret. Stage 2 also adds a Worker reverse-proxy (§8b) that holds the real token and issues per-session tickets.
 
 ---
 
@@ -486,71 +519,60 @@ uv run python scripts/bench_retrieval.py
 uv run python scripts/bench_quack_overhead.py
 # Outputs the wire-protocol cost in ms for typical queries.
 
-# === Phase D: browser + Pages Functions, still local ===
+# === Phase D: browser + Pages Functions, locally ===
 
 # 9. Configure local browser → local Quack
-echo "QUACK_HOST=localhost" >> .env
-echo "QUACK_TOKEN=demo-token" >> .env
+echo "QUACK_HOST=localhost"   >> .env
+echo "QUACK_TOKEN=dev-token"  >> .env
 
-# 10. Preview with wrangler (already authed)
+# 10. Generate site/poc/config.js from .env
+uv run python scripts/generate_config_js.py     # writes site/poc/config.js
+
+# 11. Preview with wrangler (already authed). Runs site/ static + Functions.
 wrangler pages dev site --compatibility-date=2026-05-01
 # Demo at http://localhost:8788/poc/
-
-# === Phase E: shareable preview via cloudflared tunnel ===
-
-# 11. In another terminal, tunnel the local Quack server
-cloudflared tunnel --url http://localhost:9494
-# Note the printed URL, e.g. https://abc-xyz.trycloudflare.com
-
-# 12. Set Pages env vars in the Cloudflare dashboard:
-#       OPENAI_API_KEY = <secret>
-#       QUACK_HOST     = abc-xyz.trycloudflare.com
-#       QUACK_TOKEN    = demo-token
-# Then deploy:
-git push -u origin poc/duckdb-cf-demo
-# Pages auto-deploys preview at poc-duckdb-cf-demo.<project>.pages.dev
-
-# 13. Smoke test deployed:
-curl -X POST https://<preview-url>/api/embed \
-  -H 'content-type: application/json' \
-  -d '{"text":"Amsterdam global city hub"}' | jq '.embedding | length'
-# expect: 1536
+# This is the final Stage 1 state. No tunnel, no deploy.
 ```
+
+**Stage 1 ends here.** When ready to make it public, follow Stage 2 in §8.
 
 ---
 
-## 10. Validation gate before declaring PoC success
+## 10. Stage 1 validation gate
 
-Two layers: quantitative (from §13 benchmark) + qualitative (eyeball). Record everything in `POC_RESULTS.md` on the branch.
+Two layers: quantitative (from §13 benchmark) + qualitative (running the scenarios from §14 in the local browser via `wrangler pages dev`). Record everything in `POC_RESULTS.md` on the branch.
 
 **Quantitative gate** (from `data/poc/BENCH_RESULTS.md`):
-1. Best retrieval mode achieves **recall@10 ≥ 0.7** on the `must_appear_in_top_10` set in `tests/gold_queries.yaml`.
+1. Best retrieval mode achieves **recall@10 ≥ 0.7** on the `must_appear_in_top_10` set in `tests/scenarios.yaml`.
 2. Best retrieval mode achieves **recall@5 ≥ 0.5** on the same set.
-3. Server-side retrieval latency p99 < 50ms (native), < 200ms (over Quack).
+3. Server-side retrieval latency p99 < 50ms (native), < 200ms (over Quack from same machine).
 
-**Qualitative gate** (from deployed preview, in an incognito window):
-4. **Cold load:** duckdb-wasm + Quack handshake finish in < 5s on broadband. Record load time.
-5. **Primitive emission** for 5 hand-tested queries: ≥ 3 distinct primitive types used per response; ≥ 80% of `<|machine|>` references resolve to a card ID present in the retrieved-cards list (no hallucinated cards).
-6. **End-to-end latency:** time from query submit to first streamed token < 2s. Total time to complete response < 15s.
-7. **Cost:** OpenAI dashboard spend after 20 test queries < $0.10.
+**Qualitative gate** (from the local browser running each of the §14 scenarios end-to-end):
+4. **Cold load:** duckdb-wasm + Quack handshake finish in < 3s on localhost.
+5. **Primitive emission per scenario:** the response emits **at least the primitive types listed in `expected_primitives`** for that scenario (each scenario declares which primitives it should elicit).
+6. **No hallucinated cards:** ≥ 90% of `<|machine|>` references resolve to a card ID actually in the retrieved-cards list (locally we can be strict — no network variance).
+7. **End-to-end latency:** time from query submit to first streamed token < 2s. Total response < 15s.
+8. **Cost:** OpenAI dashboard spend after running all 15 scenarios < $0.10.
 
-**If all pass:** primitives-grammar hypothesis is validated. Either move to Stage 2 hardening (§8) or return to `MVP_PLAN.md` Phase 2 (local llama) with confidence.
+**Per-scenario pass/fail:** a scenario passes if (a) all `must_appear_in_top_10` cards appear AND (b) at least 2/3 of the `expected_primitives` types are emitted AND (c) the response is not obvious nonsense. Target: **≥ 12 of 15 scenarios pass**.
 
-**If quantitative fails but qualitative passes:** retrieval is mediocre but the LLM compensates. Tune the hybrid weights / pgq influence in `retrieval.sql` before declaring victory.
+**If gate passes:** primitives-grammar hypothesis is validated. Decide between Stage 2 (deploy) or returning to `MVP_PLAN.md` Phase 2 (local llama).
 
-**If qualitative fails (hallucinated cards, no primitives emitted, garbled output):** that is the load-bearing finding. Document in `POC_RESULTS.md` exactly what failed and which prompt variants were tried. **Do not** prompt-engineer for more than 2-3 iterations — the point of the PoC is to learn, not to force a pass.
+**If quantitative fails but qualitative passes:** retrieval is mediocre, LLM compensates. Tune `retrieval.sql` weights before victory call.
+
+**If qualitative fails (hallucinated cards, no primitives, garbled output):** that is the load-bearing finding. Document in `POC_RESULTS.md` what failed and prompt variants tried. **Do not** prompt-engineer for more than 2-3 iterations — the PoC is to learn, not force a pass.
 
 ---
 
 ## 11. Open questions for the user **[OPEN]**
 
-These do **not** block Stage 1 execution. Resolve before Stage 2:
+These do **not** block Stage 1 execution. Most resolve when Stage 2 starts:
 
-1. **Demo deploy config.** Which is the target for the first shareable URL — `dev` (you only), `demo` (cloudflared tunnel from laptop), or jump straight to `prod` (CF Container)? Recommendation: `dev` while iterating, `demo` for first stakeholder share. Prod only after Stage 1 validates.
-2. **Public vs. gated demo URL.** At ~$0.005/query × gpt-4o-mini, abuse cost is bounded but nonzero. Recommend Cloudflare Turnstile or a header-check on the Pages Functions for any public URL.
-3. **Card selection.** Use all 234 cards, or curate ~50 cross-era exemplars? Recommendation: all 234. Total OpenAI cost for cards + triples ~ $0.13 in Batch. Broader corpus = more honest retrieval signal.
-4. **Domain.** Where does the demo live — same domain as existing `site/` (the current Pages project), a subdomain, or a separate Pages project? Affects DNS + which Pages project holds the env vars.
-5. **Stage 2 trigger.** What threshold of Stage-1 success commits us to Stage 2 (CF Container hardening) vs. returning to `MVP_PLAN.md` Phase 2 (local llama)? Worth deciding *before* validation, to avoid sunk-cost continuation in either direction.
+1. **Card selection.** Use all 234 cards, or curate ~50 cross-era exemplars for the PoC? Recommendation: **all 234**. Total OpenAI cost (cards + triples, Batch API) ~ $0.13. Broader corpus = more honest retrieval signal.
+2. **Scenario authoring co-author session.** The 15 §14 drafts need a human pass against `data/cards/` to verify the `must_appear` IDs match real cards and the wording reads natural. Estimate: ~2 hours pairing. **When?** Recommend: at the start of Stage 1, before any code, so the spec is locked.
+3. **Stage 2 trigger.** What level of Stage-1 success commits us to Stage 2 (Pages + CF Container) vs. returning to `MVP_PLAN.md` Phase 2 (local llama)? Worth deciding *before* validation to avoid sunk-cost in either direction. Recommend a concrete number — e.g., "≥12/15 scenarios pass + qualitative-gate clean → Stage 2".
+4. **Public vs. gated demo URL** *(Stage 2 question, not Stage 1).* At ~$0.005/query × gpt-4o-mini, abuse cost is bounded but nonzero. Plan for Cloudflare Turnstile or header-check on the Functions.
+5. **Domain** *(Stage 2 question).* Where does the deployed demo live — same domain as existing `site/`, a subdomain, or a separate Pages project?
 
 ---
 
@@ -571,26 +593,36 @@ These do **not** block Stage 1 execution. Resolve before Stage 2:
 
 This section produces empirical data that informs (a) whether the extensions actually help at this scale, (b) the Quack round-trip cost, and (c) whether retrieval quality is good enough for the LLM step to matter.
 
-### 13a. `tests/gold_queries.yaml`
+### 13a. `tests/scenarios.yaml` — shared test corpus + user onboarding cards
 
-Hand-crafted 10-15 query → expected-top-K pairs. Example:
+15 hand-crafted scenarios serve **two purposes simultaneously**:
+
+1. **Retrieval recall ground truth.** Each scenario lists `must_appear_in_top_10` card IDs for `bench_retrieval.py`.
+2. **Primitive-emission ground truth.** Each scenario declares which primitive types a correct response *should* emit.
+3. **UI onboarding.** The browser app reads `scenarios.yaml` and renders each as a clickable card grouped by category — so first-time users (who do not yet know how to talk to a primitive-grammar reasoning system) can run examples to see the system in action.
+
+Coverage of the 15 scenarios is designed across the **eight modes of Prime Radiant reasoning**. See §14 for the full set. Schema:
 
 ```yaml
-- query: "How did Venice 1500 couple to Antwerp 1585 in Braudel's world-economy succession?"
+- id: cross-era-amsterdam-analog
+  category: cross-era-analogy
+  label: "What's the DM-era Amsterdam?"     # shown as the UI chip / card title
+  query: "Amsterdam 1650 was the apex MM-Day global-city hub coordinating Baltic grain, VOC spices, and Iberian silver via the Wisselbank and Bourse. Which DM-Day machine plays the structurally equivalent global-clearing-and-coordination role today, and how does it differ?"
+  mode: query
   must_appear_in_top_10:
-    - place:venice-1500
-    - place:antwerp-1500-1568
-    - machine:bills-of-exchange-1300s
-  should_appear_in_top_10:
     - place:amsterdam-1650
-- query: "What signals predicted the decline of the Bell System?"
-  must_appear_in_top_10:
-    - machine:bell-system-att-1876
+    - machine:bank-of-amsterdam-1609
+    - machine:amsterdam-bourse-1602
   should_appear_in_top_10:
-    - machine:apple-device-services-complex-1984
+    - machine:aws-cloud-infrastructure-2006
+    - machine:alibaba-commerce-ecosystem-1999
+  expected_primitives:
+    - machine          # references named machines on both sides
+    - transition       # MM→DM cross-era succession
+    - coupling         # how flows are coupled
 ```
 
-Authoring takes ~30 min and is throw-away if Stage 1 succeeds. Worth the investment.
+Authoring all 15 takes ~2 hours (with the user, drawing from real cards in `data/cards/`). Worth every minute — these are the artifact the PoC is measured against, AND the artifact users meet first.
 
 ### 13b. `scripts/bench_retrieval.py`
 
@@ -637,7 +669,87 @@ The point: prove the full architecture works without any cloud deploy. Steps:
 3. Terminal 3: `wrangler pages dev site` — Pages dev server + Functions on `localhost:8788`.
 4. Browser → `http://localhost:8788/poc/` — duckdb-wasm in browser connects to local Quack, hits Pages Function for OpenAI calls.
 
-If all three work, the architecture is end-to-end validated. Push to a branch; Pages auto-deploys; same architecture works in the cloud config.
+If all three work locally (no Pages deploy in Stage 1), the architecture is end-to-end validated and Stage 1 is complete.
+
+---
+
+## 14. The 15 scenarios (drafted) **[author + user finalize together]**
+
+These are **starter drafts** for `tests/scenarios.yaml`. They are designed to (a) exercise every Prime Radiant reasoning mode, (b) cover MM/DM/LM eras roughly evenly, (c) elicit each primitive type at least 3 times across the set, and (d) read as natural curiosity questions a human would actually ask. **The fresh session and the user should refine these together before benchmarking** — the wording and expected-card-IDs need a human pass against the actual `data/cards/` content.
+
+### Category: cross-era analogy (3 scenarios)
+
+> Tests whether the system can map machines across MM/DM/LM substrate shifts. Expected primitives: `machine`, `transition`, `coupling`.
+
+1. **What's the DM-era Amsterdam?** — *"Amsterdam 1650 was the apex MM-Day global-city hub coordinating Baltic grain, VOC spices, and Iberian silver via the Wisselbank and Bourse. Which DM-Day machine plays the structurally equivalent global-clearing-and-coordination role today, and how does it differ in substrate?"*
+2. **Bell System's DM successor.** — *"The Bell System (1876-1984) coupled physical-substrate switching to a regulated monopoly on long-distance signaling. Which DM-era platform inherits the equivalent gate-keeping coupling on signaling at scale, and what changed about the substrate?"*
+3. **MM analog of TSMC.** — *"TSMC's EUV monopoly is the DM-era's apex extraction-cost-of-replication machine. What MM machine played a structurally similar role of monopolizing the marginal cost of reproducing the era's most valuable artifacts?"*
+
+### Category: succession trace (2 scenarios)
+
+> Tests whether the system reconstructs Braudel-style hub successions and predicts the next link. Expected: `machine`, `transition`, `signal`.
+
+4. **Hub succession to LM.** — *"Trace the world-economy hub succession Venice 1500 → Antwerp 1585 → Amsterdam 1650 → London 1750 → New York 1950 → ?. What signals in 2026 indicate the next hub form, and is it a Place, a Machine, or something else under LM substrate?"*
+5. **Currency-of-trust succession.** — *"Bills of exchange (1300s) → Wisselbank bank-money (1609) → sterling bills (1750s) → eurodollar (1960s) → ? What is the current candidate, and what stresses are pressing it?"*
+
+### Category: coupling trace (2 scenarios)
+
+> Tests whether the system explains how two named machines are coupled. Expected: `machine`, `coupling`.
+
+6. **TSMC ↔ Apple.** — *"How are the ASML→TSMC EUV monopoly and Apple's device-services complex coupled? Name the specific coupling kinds (extraction, clearing, signaling, …) and which flows pass through them."*
+7. **AWS ↔ everything.** — *"AWS sits beneath roughly half of DM-era platforms. Enumerate the distinct coupling kinds AWS has with three downstream platforms of your choice from the corpus."*
+
+### Category: stress identification (2 scenarios)
+
+> Tests whether the system surfaces stresses pressing on a machine. Expected: `stress`, `signal`, `machine`.
+
+8. **Bell System pattern reappearing.** — *"What stresses precipitated the 1984 Bell System breakup, and what 2026 signals indicate the same pattern reappearing on a DM-era platform?"*
+9. **VOC-style overstretch in DM.** — *"The Dutch VOC's late-1700s decline involved over-extension of coercive peripheral extraction outpacing institutional capacity. Which DM-era machines are currently exhibiting analogous overstretch signals?"*
+
+### Category: substrate analysis (2 scenarios)
+
+> Tests whether the system reasons about substrate (corporeal/social/semiotic) as a load-bearing concept. Expected: `machine`, `signal`.
+
+10. **Attention-extraction machines.** — *"Which DM-Day machines in the corpus have attention as their primary extracted resource, and what corporeal/semiotic substrate inversion would mark an LM-era successor that no longer requires attention extraction?"*
+11. **Bioregional rewilding as proto-LM.** — *"Bioregional rewilding (2020) is tagged as a proto-LM machine. What substrate inversion does it perform relative to MM/DM modes, and which DM machines would it most directly substitute for if it scaled?"*
+
+### Category: counterfactual (1 scenario)
+
+> Tests historical-counterfactual reasoning. Expected: `machine`, `transition`, `coupling`.
+
+12. **No Bourse, 1602.** — *"If the Amsterdam Bourse hadn't been instituted in 1602, which MM machines from the corpus would most plausibly have absorbed its joint-stock liquidity function, and how would that have altered the Amsterdam → London succession?"*
+
+### Category: new-machine proposal (1 scenario)
+
+> Tests whether the system can responsibly propose a `<|new_machine|>` token referencing a real proto-form. Expected: `new_machine`, `machine`, `signal`.
+
+13. **2026 proto-LM candidates.** — *"Identify 2-3 proto-machines in 2026 that exhibit Liveness-coded substrate properties (corporeal+bioregional+semiotic continuity over generations) and propose them as new machine cards. Each proposal must reference at least one stress in an existing DM machine that the proto-LM form addresses."*
+
+### Category: story mode (2 scenarios)
+
+> Tests Calvino-layer narrative constrained to retrieved subgraph. Expected: `machine`, `coupling`, `transition`, `signal`.
+
+14. **An Invisible City under attention extraction.** — *"Write a one-paragraph Calvino-style description of a 2050 city whose primary metabolism is the inversion of attention-extraction machines (#10). Every named machine in the description must be from the corpus."*
+15. **The day the global-city hub fell.** — *"In the manner of Calvino's Invisible Cities, narrate the moment a 2030s candidate global-city hub (#4) realizes its succession has slipped to a non-place substrate. Reference at least three cards from the retrieved subgraph."*
+
+### Coverage check
+
+| Primitive type | Scenarios using it (target ≥3) |
+|---|---|
+| `machine` | 1-15 (all) ✓ |
+| `coupling` | 1, 2, 6, 7, 12, 14 ✓ |
+| `transition` | 1, 2, 3, 4, 5, 12, 14, 15 ✓ |
+| `stress` | 8, 9 ✓ (note: target met, expand if needed) |
+| `signal` | 4, 5, 8, 9, 10, 13, 14 ✓ |
+| `new_machine` | 13 ✓ (single but appropriate) |
+
+| Era coverage | Scenarios |
+|---|---|
+| MM-heavy | 1, 3, 4, 5, 12 |
+| DM-heavy | 2, 6, 7, 8, 9, 10 |
+| LM-projecting | 4, 5, 10, 11, 13, 14, 15 |
+
+Roughly balanced — neither MM-nostalgia nor LM-speculation is overweighted.
 
 ---
 
@@ -658,25 +770,26 @@ Fresh session: **copy the table from MVP_PLAN.md §1 verbatim into `site/poc/pro
 
 ---
 
-## Appendix B — fresh-session execution checklist
+## Appendix B — fresh-session execution checklist (Stage 1, local-only)
 
-A truly fresh session can read this doc and execute. The order:
+Step order. **No Cloudflare deploy steps in Stage 1.**
 
-1. Read this file end-to-end (it is the source of truth; **do not** improvise around it).
-2. Skim `MVP_PLAN.md` §1 and §4 (primitive grammar + system prompt) — only those sections.
+1. Read this file end-to-end (the source of truth; **do not** improvise around it).
+2. Skim `MVP_PLAN.md` §1 and §4 (primitive grammar + system prompt).
 3. Skim 2-3 cards in `data/cards/` (`amsterdam-1650.yaml` is representative) to understand schema flatness for parquet.
-4. `uv add openai pyarrow duckdb && uv sync`.
-5. Implement `scripts/build_poc_data.py`, `scripts/extract_triples.py`, `scripts/build_duckdb.py`, `scripts/serve_quack.sh` per §4.
-6. Run the build; confirm `data/poc/prime_radiant_poc.duckdb` exists with HNSW + FTS + pgq.
-7. Author `tests/gold_queries.yaml` (15 queries; reuse the examples in §13a).
+4. **Author `tests/scenarios.yaml`** by starting from the §14 drafts. Open `data/cards/` and confirm each scenario's `must_appear_in_top_10` IDs match actual cards in the corpus (some drafts will need adjustment). **Bring the user into this step** — the scenarios are the spec; the user should see and approve them before downstream work. This typically takes one session of pairing.
+5. `uv add openai pyarrow duckdb && uv sync`.
+6. Implement `scripts/build_poc_data.py`, `scripts/extract_triples.py`, `scripts/build_duckdb.py`, `scripts/serve_quack.sh`, `scripts/generate_config_js.py` per §4 and §6.
+7. Run the build (uses Batch API, polls for minutes); confirm `data/poc/prime_radiant_poc.duckdb` exists with HNSW + FTS + pgq.
 8. Implement `scripts/local_demo.py`, `scripts/bench_retrieval.py`, `scripts/bench_quack_overhead.py` per §13.
-9. Run benchmarks. Commit `data/poc/BENCH_RESULTS.md` to the branch (this one IS committed, unlike parquet).
-10. If retrieval quality looks good, proceed. If not, debug retrieval before any browser work.
-11. Implement `site/poc/{index.html, app.js, retrieval.sql, prompts.js, config.js}` and `site/functions/api/{embed.js, llm.js}` per §5 and §7.
-12. `wrangler pages dev site` — verify locally with local Quack.
-13. `cloudflared tunnel --url http://localhost:9494` — get a tunnel URL.
-14. Set Pages env vars; push branch; verify preview deployment.
-15. Run §10 validation. Write `POC_RESULTS.md`.
-16. Report back to user with validation + benchmark results.
+9. Run benchmarks. Commit `data/poc/BENCH_RESULTS.md` to the branch (this is committed; parquet and .duckdb are not).
+10. **Gate check:** if §10 quantitative gates fail, debug retrieval (tune RRF weights, pgq score multiplier in `retrieval.sql`) before any browser work. Iterate on benchmarks until ≥12/15 scenarios show their `must_appear` cards in top-10.
+11. Implement `site/poc/{index.html, app.js, retrieval.sql, prompts.js, config.js}` per §5. The onboarding panel that renders scenarios is non-optional.
+12. Implement `site/functions/api/{embed.js, llm.js}` per §7.
+13. `wrangler pages dev site` — full local demo at `http://localhost:8788/poc/`.
+14. **Manual run-through:** click through all 15 scenarios in the local browser. Record per-scenario pass/fail (per §10 criteria) in `POC_RESULTS.md`.
+15. Report back to user with: benchmark numbers, scenario pass-rate, and a recommendation (proceed to Stage 2 / iterate / pivot to local llama).
 
 **Do not** modify files under `research/`, `phase-*-TODO-*/`, or `prime_radiant/`. The PoC is additive to `site/`, `scripts/`, `tests/`, and `data/poc/` only.
+
+**Do not** attempt Cloudflare deployment, `cloudflared tunnel`, or CF Container setup as part of Stage 1. Those are Stage 2 (§8).
