@@ -9,7 +9,7 @@
 
 - **Already in `data/cards/` from Phase 0 A.3** (6 cards): `venice-1500-maritime-trade.yaml`, `joint-stock-company-mercantile-1602.yaml`, `joint-stock-company-industrial-1850.yaml`, `joint-stock-company-platform-1980.yaml`, `wikipedia-2001.yaml`, `bioregional-rewilding-2020.yaml`.
 - **Target**: ~360 (floor 200) per `MVP_PLAN.md` §3. Net new in Phase 1: ~354.
-- **Current cumulative**: 224/360 (62%) on main, post-session-3.k (`encyclopedie-diderot-1751` + 6 §1.6.a cards landed 2026-05-27).
+- **Current cumulative**: 224/360 (62%) on main, post-session-3.l (3 LM cross-era backfill edits 2026-05-27; no new cards).
 
 ## Batched-dispatch checkboxes (per `brief.md` §4)
 
@@ -64,7 +64,7 @@
 **2026-05-27 user direction**: "follow the original plan; disregard past supervisor token-budget recommendations". Audit criteria NOT relaxed; Phase 1 continues toward brief §1 + MVP_PLAN.md §3 target ~360. See `outputs/batch-3-plan.md` §1.6 + §1.7 for the extended composition.
 
 - [ ] Lineage-link audit PASS — **resolution plan**: populate 6 unique missing predecessor cards per `outputs/batch-3-plan.md` §1.6.a (national-park-1872 MM, conservation-ngo-1960 MM→DM, university-platform-bayh-dole-1980 DM, central-bank-digital-EXTRAP LM, info-substrate-genai-EXTRAP LM, university-open-knowledge-LM-EXTRAP LM). After these land, all 11 dangling `successor_of`/`preceded_by` pointers resolve.
-- [ ] Cross-era coupling audit PASS — **resolution plan**: edit 3 LM cards per `outputs/batch-3-plan.md` §1.6.b adding ≥3 on-disk MM/DM cross-era couplings each (bioregional-rewilding-2020 → +national-park-1872 + conservation-ngo-1960 + 1-2 more; mutual-aid-network-scale-class → +quaker-society-1648 + owenite-cooperatives-1825 + 1-2 more; rewilding-project-network-class → +national-park-1872 + conservation-ngo-1960 + 1-2 more).
+- [x] Cross-era coupling audit PASS — **RESOLVED 2026-05-27 in session 3.l**: 3 LM cards backfilled per §1.6.b. After edits: bioregional-rewilding-2020 7 couplings (4 on-disk: national-park-1872 + conservation-ngo-1960 + three-field-crop-rotation-1000 + wikipedia-2001 — all ≥4 on-disk target met); rewilding-project-network-class 7 couplings (4 on-disk: post-humboldtian-1810 + national-park-1872 + conservation-ngo-1960 + arxiv-preprint-infrastructure-1991); mutual-aid-network-scale-class 6 couplings (4 on-disk: meta-social-media-platform-2004 + us-new-deal-admin-state-1933 + quaker-society-1648 + owenite-cooperatives-1825). All 3 cards now ≥3-on-disk-cross-era; HF6 hard PASS at Phase-1-close criterion satisfied.
 - [ ] 10-card random manual review PASS — deferred to final batch-3-close session (session 3.y per `outputs/batch-3-plan.md` §1.8)
 - [ ] All cards loaded into `data/prime_radiant.duckdb` (raw load; embeddings come in Phase 2) — final batch-3-close item
 - [ ] Consolidated user handoff report produced (per `brief.md` §9) — final batch-3-close session
@@ -73,7 +73,7 @@
 ### §1.6 + §1.7 extended composition (added 2026-05-27 per user direction)
 
 - [x] **§1.6.a** — 6 missing predecessor cards landed (audit resolution) in session 3.k (2026-05-27): `national-park-1872`, `conservation-ngo-1960`, `university-platform-bayh-dole-1980`, `central-bank-digital-EXTRAP`, `info-substrate-genai-EXTRAP`, `university-open-knowledge-LM-EXTRAP`
-- [ ] **§1.6.b** — 3 LM card cross-era backfill edits committed (audit resolution): `bioregional-rewilding-2020`, `rewilding-project-network-class`, `mutual-aid-network-scale-class`
+- [x] **§1.6.b** — 3 LM card cross-era backfill edits committed in session 3.l (2026-05-27): `bioregional-rewilding-2020` (+3 entries: conservation-ngo-1960 adapted_inheritance / three-field-crop-rotation-1000 zombie_dependency / wikipedia-2001 substrate_provision; on-disk 1→4), `rewilding-project-network-class` (+3 entries: national-park-1872 adapted_inheritance / conservation-ngo-1960 adapted_inheritance / arxiv-preprint-infrastructure-1991 substrate_provision; on-disk 1→4), `mutual-aid-network-scale-class` (+2 entries: quaker-society-1648 adapted_inheritance / owenite-cooperatives-1825 adapted_inheritance; on-disk 2→4)
 - [ ] **§1.7.a** — MM cluster fill (~32: 8 pre-modern empires + 6 religious institutions + 8 MM-Day industrial + 4 stock exchanges + 4 atlas backfill + 2 MM-Day Enlightenment knowledge-substrate per 2026-05-27 user direction: `encyclopedie-diderot-1751` [DONE in 3.k as scope-expansion fold-in] + `underground-book-trade-france-1750-1789` [DEFERRED to a later §1.7.a session])
 - [ ] **§1.7.b** — DM cluster fill (~30: 8 social/media + 6 SaaS/productivity + 6 fintech + 6 APAC + 4 AI/data infra)
 - [ ] **§1.7.c** — Instance cluster fill (~30: 15 DM platform instances + 8 LM instances + 7 MM-Day instances)
@@ -122,6 +122,16 @@ Aggregate v0.2 candidates surfaced during Phase 1 here. Per `brief.md` §7: a si
 ## Notes
 
 (Append observations, blockers, decisions here as they arise. Per `brief.md` §9, user check-ins reserved for: schema-bump escalation, Batch 1 gate FAIL, Phase-1-close.)
+
+### Batch 3.l session (2026-05-27) — §1.6.b LM cross-era backfill EDITS
+
+- **3 LM cards edited** (0 new cards) in meta-supervisor session 3.l: `bioregional-rewilding-2020`, `rewilding-project-network-class`, `mutual-aid-network-scale-class`. First session in Phase 1 to dispatch supervisor-driven EDIT tasks (not new-card authoring) to Sonnet sub-subagents (`model: sonnet`). 8 new cross_era_couplings entries added across 3 cards (3 + 3 + 2). All 3/3 Pydantic round-trip PASS at sub-subagent time, first attempt.
+- **Edits**: `bioregional-rewilding-2020` 4→7 couplings (added conservation-ngo-1960 adapted_inheritance + three-field-crop-rotation-1000 zombie_dependency + wikipedia-2001 substrate_provision). `rewilding-project-network-class` 4→7 couplings (added national-park-1872 adapted_inheritance + conservation-ngo-1960 adapted_inheritance + arxiv-preprint-infrastructure-1991 substrate_provision). `mutual-aid-network-scale-class` 4→6 couplings (added quaker-society-1648 adapted_inheritance + owenite-cooperatives-1825 adapted_inheritance).
+- **Lightweight gate PASS**: cumulative 224/360 cards (62%) pass `validate_card_collection`. **§12.1.6 SWEEP: ZERO hard errors** (all 8 new entries LM → MM/DM cross-era valid). No id-drift (all 8 target_ids point to verified on-disk MM/DM cards). Grep sanity PASS: motor=null + parent_machine=LM + class_card=true on all 3 cards preserved exactly.
+- **Audit-resolution effect**: **Cross-era coupling audit RESOLVED**. All 3 prior-flagged-<3-on-disk LM cards now have 4 on-disk cross-era couplings. HF6 ≥3-on-disk-cross-era hard criterion met across full corpus. Whole-corpus audit gating Phase-1-close pivots from PARTIAL→PASS for the cross-era criterion (lineage-link still has ~4-5 dangling pointers post-§1.6.a; planned for resolution during §1.7 cluster fill via additional EXTRAP companion cards, or accepted as forward-looking `[STUB-target]` per existing soft-warning rule).
+- **v0.2 surfaces (Batch-3.l increment)**: 1 NEW single-card v0.2 candidate from bioregional-rewilding-2020 sub-subagent: **`PathType` enum lacks `financial`** — the conservation-ngo-1960 adapted_inheritance coupling's primary mechanism (donor networks + grant pipelines + Birdlife/WWF endowments) is financially mediated; forced to `semiotic` as closest valid value. Single-card surface (not ≥3 incidence); log to v0.2-surfaces.md for batched absorption, no escalation. **0 operationally-blocking gaps**. **0 schema-bump escalations**.
+- **Per-session-supervisor edit-task pattern validated**: edit dispatches with constrained scope (add ≥N entries, preserve all other fields exactly, round-trip) work cleanly via Sonnet sub-subagents. Pattern reusable for any future schema-extension or bulk-correction work that doesn't require new card authoring.
+- **Next**: session 3.m = §1.7.a MM cluster fill start (~10 cards; pick from 8 pre-modern empires + 6 religious institutions + 8 MM-Day industrial + 4 stock exchanges + 4 atlas backfill + the deferred `underground-book-trade-france-1750-1789` Darnton companion).
 
 ### Batch 3.k session (2026-05-27) — §1.6.a audit-resolution authoring + Encyclopédie scope expansion
 
