@@ -35,6 +35,27 @@ export function initMinimap({ onNodeClick, onNodeHover } = {}) {
 }
 
 
+// Cache of full card metadata keyed by id. Populated by hydrateBridgeNodes()
+// so the tooltip for a bridge node can show its description.
+const cardMetaCache = new Map();
+
+export function primeCardMeta(card) {
+    if (card && card.id) cardMetaCache.set(card.id, card);
+}
+
+async function hydrateBridgeNodes(nodes) {
+    const missing = nodes
+        .filter(n => !cardMetaCache.has(n.id) || !cardMetaCache.get(n.id).description)
+        .map(n => n.id);
+    if (!missing.length) return;
+    try {
+        const r = await fetch(`/api/cards?ids=${encodeURIComponent(missing.join(","))}`);
+        if (!r.ok) return;
+        const j = await r.json();
+        for (const c of (j.cards || [])) cardMetaCache.set(c.id, c);
+    } catch {}
+}
+
 export async function loadAndRenderMinimap(cardIds) {
     if (!cardIds || !cardIds.length) {
         renderEmpty();
@@ -51,10 +72,19 @@ export async function loadAndRenderMinimap(cardIds) {
         return;
     }
     currentGraph = data;
+    // Fetch descriptions for bridge nodes BEFORE rendering, so the very
+    // first hover already has the rich tooltip — no race window where the
+    // user sees a name-only popup.
+    await hydrateBridgeNodes(data.nodes);
+
     renderInto(document.getElementById("minimap"), data, { width: 320, height: 220, mini: true });
-    // If the modal is open, re-render it too.
     const $modal = document.getElementById("minimap-modal");
     if (!$modal.hidden) renderBig();
+}
+
+// Returns the best-known card object for a node id, merging cache.
+export function lookupCardMeta(id, fallback) {
+    return cardMetaCache.get(id) || fallback || null;
 }
 
 
@@ -76,17 +106,28 @@ function renderInto(container, graph, { width, height, mini }) {
         .attr("viewBox", `0 0 ${width} ${height}`)
         .attr("preserveAspectRatio", "xMidYMid meet");
 
+    // Wrap drawing in a <g> so we can pan/zoom by setting its transform.
+    const viewport = svg.append("g").attr("class", "minimap__viewport");
+
     // Edge group
-    const link = svg.append("g")
+    const link = viewport.append("g")
         .attr("class", "minimap__edges")
         .selectAll("line")
         .data(links)
         .join("line")
-        .attr("class", d => "minimap__edge" + (d.bridge ? " minimap__edge--bridge" : ""))
-        .attr("stroke-width", d => Math.min(3, 0.8 + Math.log2(1 + (d.shared || 1))));
+        .attr("class", d => {
+            let cls = "minimap__edge";
+            if (d.kind === "bridge" || d.bridge) cls += " minimap__edge--bridge";
+            if (d.kind === "semantic") cls += " minimap__edge--semantic";
+            return cls;
+        })
+        .attr("stroke-width", d => {
+            if (d.kind === "semantic") return 1;
+            return Math.min(3, 0.8 + Math.log2(1 + (d.shared || 1)));
+        });
 
     // Node group
-    const node = svg.append("g")
+    const node = viewport.append("g")
         .attr("class", "minimap__nodes")
         .selectAll("g")
         .data(nodes, d => d.id)
@@ -146,12 +187,53 @@ function renderInto(container, graph, { width, height, mini }) {
 
     // Run a few hundred ticks synchronously so the small minimap doesn't wiggle.
     if (mini) {
-        for (let i = 0; i < 180; i++) sim.tick();
+        for (let i = 0; i < 220; i++) sim.tick();
         sim.stop();
         // Apply final positions.
         link.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
             .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
         node.attr("transform", d => `translate(${d.x}, ${d.y})`);
+    }
+
+    // Zoom behavior. On modal: free scroll-zoom + drag-pan.
+    // On mini: auto fit-to-bbox so all nodes are visible without scrolling.
+    const zoom = d3.zoom()
+        .scaleExtent(mini ? [0.5, 4] : [0.25, 8])
+        .filter((event) => mini ? false : true)  // mini: ignore wheel/drag
+        .on("zoom", (event) => {
+            viewport.attr("transform", event.transform);
+        });
+    svg.call(zoom);
+
+    function fitToNodes(pad = 14) {
+        if (!nodes.length) return;
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const n of nodes) {
+            if (n.x < minX) minX = n.x;
+            if (n.y < minY) minY = n.y;
+            if (n.x > maxX) maxX = n.x;
+            if (n.y > maxY) maxY = n.y;
+        }
+        const bbW = Math.max(40, maxX - minX);
+        const bbH = Math.max(40, maxY - minY);
+        const scale = Math.min(
+            (width  - pad * 2) / bbW,
+            (height - pad * 2) / bbH,
+            1.6,   // don't zoom past 1.6x even if graph is tiny
+        );
+        const tx = (width  - scale * (minX + maxX)) / 2;
+        const ty = (height - scale * (minY + maxY)) / 2;
+        svg.call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
+    }
+
+    if (mini) {
+        fitToNodes();
+    } else {
+        // For the big modal: let the user zoom freely, but start with a
+        // fit-all transform so they see the whole graph first.
+        sim.on("end", () => fitToNodes(40));
+        // sim runs async; queue a fit after enough ticks too.
+        setTimeout(() => fitToNodes(40), 400);
     }
 
     container._sim = sim;  // hold reference so it doesn't GC mid-tick

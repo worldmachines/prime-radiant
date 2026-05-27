@@ -78,6 +78,7 @@ _card_index_lock = threading.Lock()
 _cards_for_entity: dict[str, frozenset[str]] | None = None
 _entities_for_card: dict[str, frozenset[str]] | None = None
 _card_meta: dict[str, dict] | None = None     # id → {id, name, era}
+_card_embeddings: dict[str, list[float]] | None = None  # id → 1536-d vector
 
 
 # --- Agent system prompts (server-side authoritative) -----------------------
@@ -201,17 +202,19 @@ def _compute_stats() -> dict:
 
 def _build_card_index() -> None:
     """Materialize card↔entity index from DuckDB. Called once, lazily."""
-    global _cards_for_entity, _entities_for_card, _card_meta
+    global _cards_for_entity, _entities_for_card, _card_meta, _card_embeddings
     with _card_index_lock:
         if _cards_for_entity is not None:
             return
         with _con_lock:
-            # entities.all_source_card_ids is a CSV of cards that mention each entity.
             ent_rows = _con.execute(
                 "SELECT entity_id, all_source_card_ids FROM entities"
             ).fetchall()
             card_rows = _con.execute(
                 "SELECT id, name, era FROM cards"
+            ).fetchall()
+            emb_rows = _con.execute(
+                "SELECT id, embedding FROM embeddings"
             ).fetchall()
         cfe: dict[str, set[str]] = {}
         efc: dict[str, set[str]] = {}
@@ -225,12 +228,29 @@ def _build_card_index() -> None:
         _cards_for_entity = {k: frozenset(v) for k, v in cfe.items()}
         _entities_for_card = {k: frozenset(v) for k, v in efc.items()}
         _card_meta = {cid: {"id": cid, "name": name, "era": era} for cid, name, era in card_rows}
+        _card_embeddings = {cid: list(vec) for cid, vec in emb_rows}
 
 
 def _shared_entities(card_a: str, card_b: str) -> set[str]:
     a = _entities_for_card.get(card_a, frozenset())
     b = _entities_for_card.get(card_b, frozenset())
     return a & b
+
+
+def _cosine(a: list[float], b: list[float]) -> float:
+    # text-embedding-3-small vectors are L2-normalized by OpenAI, so dot
+    # product is exactly cosine similarity. Still divide defensively in
+    # case the embedding source ever changes.
+    import math
+    dot = 0.0
+    na = nb = 0.0
+    for x, y in zip(a, b):
+        dot += x * y
+        na += x * x
+        nb += y * y
+    if na == 0 or nb == 0:
+        return 0.0
+    return dot / (math.sqrt(na) * math.sqrt(nb))
 
 
 def _bridge_between(card_a: str, card_b: str, max_hops: int = 2) -> list[str] | None:
@@ -270,53 +290,86 @@ def _bridge_between(card_a: str, card_b: str, max_hops: int = 2) -> list[str] | 
     return None
 
 
-def _build_subgraph(card_ids: list[str], with_bridges: bool = True, max_bridge_hops: int = 2) -> dict:
-    """Return {nodes: [...], edges: [...]} for a minimap of the given cards."""
+def _build_subgraph(card_ids: list[str], with_bridges: bool = True,
+                    max_bridge_hops: int = 3, semantic_threshold: float = 0.35) -> dict:
+    """Return {nodes: [...], edges: [...]} for a minimap of the given cards.
+
+    Edge types in increasing order of "weakness":
+      kind = "entity"   — both cards share ≥1 OpenIE-extracted entity (direct)
+      kind = "bridge"   — both cards are connected via an entity-graph path
+                          through one or more `is_bridge` cards
+      kind = "semantic" — fallback: cards have no entity path but their
+                          embeddings cosine ≥ semantic_threshold; we add the
+                          edge directly so the subgraph stays connected
+    """
     _build_card_index()
-    seed = [c for c in card_ids if c in _entities_for_card]
-    nodes_set: set[str] = set(seed)
+    # Drop seeds we don't know anything about (rare; only happens if a seed
+    # id was never indexed). Keep order stable.
+    known_seeds = [c for c in card_ids if c in _card_meta]
+    seed = [c for c in known_seeds if c in _entities_for_card]
+    isolated_seeds = [c for c in known_seeds if c not in _entities_for_card]
+
+    nodes_set: set[str] = set(known_seeds)
     edges: list[dict] = []
     seen_edge: set[tuple[str, str]] = set()
 
-    # Direct edges between seed cards (shared entities).
+    def add_edge(s, t, *, shared, bridge, kind, weight=None):
+        key = (s, t) if s < t else (t, s)
+        if key in seen_edge:
+            return
+        seen_edge.add(key)
+        edges.append({
+            "source": s, "target": t,
+            "shared": shared, "bridge": bridge, "kind": kind,
+            **({"weight": round(weight, 3)} if weight is not None else {}),
+        })
+
+    # Direct (entity) edges between seed cards.
     for i in range(len(seed)):
         for j in range(i + 1, len(seed)):
             shared = _shared_entities(seed[i], seed[j])
             if shared:
-                edges.append({
-                    "source": seed[i], "target": seed[j],
-                    "shared": len(shared), "bridge": False,
-                })
-                seen_edge.add((seed[i], seed[j]))
+                add_edge(seed[i], seed[j], shared=len(shared), bridge=False, kind="entity")
 
+    # Bridge paths through the card-entity graph.
     bridges_added: set[str] = set()
     if with_bridges:
-        # For each disconnected pair, find a shortest bridge path.
         for i in range(len(seed)):
             for j in range(i + 1, len(seed)):
                 a, b = seed[i], seed[j]
-                if (a, b) in seen_edge:
+                key = (a, b) if a < b else (b, a)
+                if key in seen_edge:
                     continue
                 path = _bridge_between(a, b, max_hops=max_bridge_hops)
                 if path is None:
                     continue
-                # Add bridge cards + edges along the path.
                 full_path = [a, *path, b]
                 for k in range(len(full_path) - 1):
                     s, t = full_path[k], full_path[k + 1]
-                    if (s, t) in seen_edge or (t, s) in seen_edge:
-                        continue
-                    shared = _shared_entities(s, t)
-                    edges.append({
-                        "source": s, "target": t,
-                        "shared": len(shared), "bridge": True,
-                    })
-                    seen_edge.add((s, t))
+                    add_edge(s, t, shared=len(_shared_entities(s, t)),
+                             bridge=True, kind="bridge")
                 for p in path:
                     nodes_set.add(p)
                     bridges_added.add(p)
 
-    seed_set = set(seed)
+    # Semantic fallback: for any retrieved pair STILL disconnected (no entity
+    # edge, no bridge path), add a semantic edge if cosine >= threshold.
+    # Also covers fully-isolated cards (no entity index entry at all).
+    all_seeds = known_seeds  # includes isolated
+    for i in range(len(all_seeds)):
+        for j in range(i + 1, len(all_seeds)):
+            a, b = all_seeds[i], all_seeds[j]
+            key = (a, b) if a < b else (b, a)
+            if key in seen_edge:
+                continue
+            va, vb = _card_embeddings.get(a), _card_embeddings.get(b)
+            if va is None or vb is None:
+                continue
+            sim = _cosine(va, vb)
+            if sim >= semantic_threshold:
+                add_edge(a, b, shared=0, bridge=False, kind="semantic", weight=sim)
+
+    seed_set = set(known_seeds)
     nodes = []
     for cid in nodes_set:
         meta = _card_meta.get(cid, {"id": cid, "name": cid, "era": None})

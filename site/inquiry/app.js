@@ -14,7 +14,7 @@
 // site/poc/retrieval.sql header for the full rationale.
 
 import { marked } from "https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm";
-import { initMinimap, loadAndRenderMinimap } from "./minimap.js";
+import { initMinimap, loadAndRenderMinimap, lookupCardMeta, primeCardMeta } from "./minimap.js";
 // Browser drives /api/agent (server-side agentic loop). The agent endpoint
 // handles embedding, retrieval, OpenAI streaming, and follow-up retrievals
 // in one SSE response with typed events. Local dev: scripts/_serve_app.py.
@@ -675,7 +675,10 @@ async function runQuery(query, mode) {
         await streamAgent(query, mode, 8, historyForRequest, {
             retrieval: ev => {
                 asstTurn.retrievalSteps.push(ev);
-                for (const c of ev.cards) currentCardsById.set(c.id, c);
+                for (const c of ev.cards) {
+                    currentCardsById.set(c.id, c);
+                    primeCardMeta(c);  // feed full meta into minimap's hover cache
+                }
                 renderRetrievalSteps(combineSteps());
                 // Update the minimap with the union of all retrieved card-ids so far.
                 loadAndRenderMinimap([...currentCardsById.keys()]);
@@ -909,13 +912,18 @@ $branchSubmit.addEventListener("click", () => {
 
 // Hook called by minimap on hover.
 function onMinimapNodeHover(payload) {
-    if (!payload) { document.getElementById("card-tooltip").hidden = true; return; }
-    const { event, card, scope } = payload;
-    // Use the lookup we already maintain; fall back to graph node's own meta.
-    const known = currentCardsById.get(card.id);
-    const tipCard = known || card;
+    if (!payload) {
+        document.getElementById("card-tooltip").hidden = true;
+        return;
+    }
+    const { event, card } = payload;
+    // Look up best-known card meta: retrieved-cards map first, then minimap
+    // cache (which hydrates bridge-node descriptions in the background).
+    const tipCard = currentCardsById.get(card.id) || lookupCardMeta(card.id, card);
     document.getElementById("card-tooltip").innerHTML = tooltipHtmlForCard(tipCard);
-    placeTooltipNear(event.target);
+    // Use the actual hovered element so the tooltip lands next to the node.
+    const target = event.target.closest("g") || event.target;
+    placeTooltipNear(target);
 }
 
 // --- boot ---

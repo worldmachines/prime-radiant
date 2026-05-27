@@ -106,16 +106,18 @@ _card_index_lock = threading.Lock()
 _cards_for_entity: dict | None = None
 _entities_for_card: dict | None = None
 _card_meta: dict | None = None
+_card_embeddings: dict | None = None
 
 
 def _build_card_index():
-    global _cards_for_entity, _entities_for_card, _card_meta
+    global _cards_for_entity, _entities_for_card, _card_meta, _card_embeddings
     with _card_index_lock:
         if _cards_for_entity is not None:
             return
         with _con_lock:
             ent_rows = _con.execute("SELECT entity_id, all_source_card_ids FROM entities").fetchall()
             card_rows = _con.execute("SELECT id, name, era FROM cards").fetchall()
+            emb_rows = _con.execute("SELECT id, embedding FROM embeddings").fetchall()
         cfe, efc = {}, {}
         for eid, csv in ent_rows:
             cards = {c for c in (csv or "").split(",") if c}
@@ -126,10 +128,19 @@ def _build_card_index():
         _cards_for_entity = {k: frozenset(v) for k, v in cfe.items()}
         _entities_for_card = {k: frozenset(v) for k, v in efc.items()}
         _card_meta = {cid: {"id": cid, "name": name, "era": era} for cid, name, era in card_rows}
+        _card_embeddings = {cid: list(vec) for cid, vec in emb_rows}
 
 
 def _shared_entities(a, b):
     return _entities_for_card.get(a, frozenset()) & _entities_for_card.get(b, frozenset())
+
+
+def _cosine(a, b):
+    import math
+    dot = na = nb = 0.0
+    for x, y in zip(a, b):
+        dot += x * y; na += x * x; nb += y * y
+    return 0.0 if (na == 0 or nb == 0) else dot / (math.sqrt(na) * math.sqrt(nb))
 
 
 def _bridge_between(a, b, max_hops=2):
@@ -157,43 +168,62 @@ def _bridge_between(a, b, max_hops=2):
     return None
 
 
-def _build_subgraph(card_ids, with_bridges=True, max_bridge_hops=2):
+def _build_subgraph(card_ids, with_bridges=True, max_bridge_hops=3, semantic_threshold=0.35):
     _build_card_index()
-    seed = [c for c in card_ids if c in _entities_for_card]
-    nodes_set = set(seed)
+    known = [c for c in card_ids if c in _card_meta]
+    seed = [c for c in known if c in _entities_for_card]
+    nodes_set = set(known)
     edges = []
     seen = set()
+
+    def add(s, t, *, shared, bridge, kind, weight=None):
+        key = (s, t) if s < t else (t, s)
+        if key in seen: return
+        seen.add(key)
+        e = {"source": s, "target": t, "shared": shared, "bridge": bridge, "kind": kind}
+        if weight is not None: e["weight"] = round(weight, 3)
+        edges.append(e)
+
     for i in range(len(seed)):
         for j in range(i + 1, len(seed)):
             sh = _shared_entities(seed[i], seed[j])
             if sh:
-                edges.append({"source": seed[i], "target": seed[j], "shared": len(sh), "bridge": False})
-                seen.add((seed[i], seed[j]))
+                add(seed[i], seed[j], shared=len(sh), bridge=False, kind="entity")
+
     bridges_added = set()
     if with_bridges:
         for i in range(len(seed)):
             for j in range(i + 1, len(seed)):
                 a, b = seed[i], seed[j]
-                if (a, b) in seen: continue
+                key = (a, b) if a < b else (b, a)
+                if key in seen: continue
                 path = _bridge_between(a, b, max_bridge_hops)
                 if path is None: continue
                 full = [a, *path, b]
                 for k in range(len(full) - 1):
                     s, t = full[k], full[k + 1]
-                    if (s, t) in seen or (t, s) in seen: continue
-                    sh = _shared_entities(s, t)
-                    edges.append({"source": s, "target": t, "shared": len(sh), "bridge": True})
-                    seen.add((s, t))
+                    add(s, t, shared=len(_shared_entities(s, t)), bridge=True, kind="bridge")
                 for p in path:
                     nodes_set.add(p)
                     bridges_added.add(p)
-    seed_set = set(seed)
+
+    # Semantic fallback for still-disconnected pairs (and fully-isolated cards).
+    for i in range(len(known)):
+        for j in range(i + 1, len(known)):
+            a, b = known[i], known[j]
+            key = (a, b) if a < b else (b, a)
+            if key in seen: continue
+            va, vb = _card_embeddings.get(a), _card_embeddings.get(b)
+            if va is None or vb is None: continue
+            sim = _cosine(va, vb)
+            if sim >= semantic_threshold:
+                add(a, b, shared=0, bridge=False, kind="semantic", weight=sim)
+
+    seed_set = set(known)
     nodes = []
     for cid in nodes_set:
         meta = _card_meta.get(cid, {"id": cid, "name": cid, "era": None})
-        nodes.append({**meta,
-                      "is_retrieved": cid in seed_set,
-                      "is_bridge": cid in bridges_added})
+        nodes.append({**meta, "is_retrieved": cid in seed_set, "is_bridge": cid in bridges_added})
     return {"nodes": nodes, "edges": edges}
 
 
