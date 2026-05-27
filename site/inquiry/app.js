@@ -910,20 +910,15 @@ $branchSubmit.addEventListener("click", () => {
     $form.requestSubmit($runBtn);
 });
 
-// Hook called by minimap on hover.
-function onMinimapNodeHover(payload) {
-    if (!payload) {
-        document.getElementById("card-tooltip").hidden = true;
-        return;
-    }
-    const { event, card } = payload;
-    // Look up best-known card meta: retrieved-cards map first, then minimap
-    // cache (which hydrates bridge-node descriptions in the background).
-    const tipCard = currentCardsById.get(card.id) || lookupCardMeta(card.id, card);
-    document.getElementById("card-tooltip").innerHTML = tooltipHtmlForCard(tipCard);
-    // Use the actual hovered element so the tooltip lands next to the node.
-    const target = event.target.closest("g") || event.target;
-    placeTooltipNear(target);
+// Called by minimap.js for every node element. We wire the same hover
+// behavior that the retrieved-card list uses (proven, with show/hide
+// timers + viewport-aware positioning) instead of reinventing it.
+function attachMinimapHover(nodeEl, nodeData) {
+    const tipCard =
+        currentCardsById.get(nodeData.id) ||
+        lookupCardMeta(nodeData.id, nodeData) ||
+        nodeData;
+    attachCardHover(nodeEl, tipCard);
 }
 
 // --- boot ---
@@ -935,7 +930,7 @@ async function main() {
     refreshGlobalStats();
     initMinimap({
         onNodeClick: ({ card }) => openBranchForm(card),
-        onNodeHover: onMinimapNodeHover,
+        attachHover: attachMinimapHover,
     });
     try {
         await Promise.all([

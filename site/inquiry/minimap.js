@@ -19,12 +19,16 @@ let currentGraph = null;
 
 // External hooks set via init().
 let onNodeClickCb = null;
-let onNodeHoverCb = null;
+let attachHoverCb = null;
 
 
-export function initMinimap({ onNodeClick, onNodeHover } = {}) {
+export function initMinimap({ onNodeClick, attachHover } = {}) {
     onNodeClickCb = onNodeClick || (() => {});
-    onNodeHoverCb = onNodeHover || (() => {});
+    // attachHover gets called with (DOMElement, cardDatum). The caller is
+    // expected to wire whatever hover-tooltip mechanism they already have.
+    // We use this (instead of a fire-once onHover) so the minimap doesn't
+    // reinvent timer/tooltip logic that lives in app.js.
+    attachHoverCb = attachHover || (() => {});
     // Wire small-→-big "click to expand"
     const $small = document.getElementById("minimap");
     $small.addEventListener("click", openModal);
@@ -157,14 +161,18 @@ function renderInto(container, graph, { width, height, mini }) {
     }
 
     // Hover + click — wire on each node element.
-    node.on("mouseenter", (event, d) => onNodeHoverCb({ event, card: d, scope: container }))
-        .on("mouseleave", () => onNodeHoverCb(null))
-        .on("click", (event, d) => {
-            event.stopPropagation();
-            // Mini: defer to clicking-the-minimap (opens modal). Big: branch.
-            if (mini) { openModal(); return; }
-            onNodeClickCb({ card: d });
-        });
+    // Hover: delegate to the app-provided attachHover. It uses the same
+    // proven hover-tooltip wiring that the retrieved-card list uses, so
+    // hover behavior is consistent.
+    node.each(function (d) {
+        attachHoverCb(this, d);
+    });
+    // Click: open modal on mini, branch on the big graph.
+    node.on("click", (event, d) => {
+        event.stopPropagation();
+        if (mini) { openModal(); return; }
+        onNodeClickCb({ card: d });
+    });
 
     // Force simulation — short tick budget so it converges quickly at small size.
     const sim = d3.forceSimulation(nodes)

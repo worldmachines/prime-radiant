@@ -226,12 +226,14 @@ MASTHEAD_MARK = (
 
 MASTHEAD_CARD = (
     '<header class="masthead"><div class="masthead__inner">'
+    '<a class="masthead__home" href="../../">'
     + MASTHEAD_MARK
     + '<div class="masthead__text">'
     '<span class="masthead__project">Prime Radiant</span>'
     '<span class="masthead__sep">/</span>'
     '<span class="masthead__phase">Machine Cards</span>'
     "</div>"
+    "</a>"
     '<nav class="masthead__nav" aria-label="Site">'
     '<a href="../../index.html">Home</a>'
     '<a href="../index.html">Phase 1</a>'
@@ -561,12 +563,14 @@ FILTER_JS = """<script>
 
 MASTHEAD_INDEX = (
     '<header class="masthead"><div class="masthead__inner">'
+    '<a class="masthead__home" href="../../">'
     + MASTHEAD_MARK
     + '<div class="masthead__text">'
     '<span class="masthead__project">Prime Radiant</span>'
     '<span class="masthead__sep">/</span>'
     '<span class="masthead__phase">Machine Cards — Browse</span>'
     "</div>"
+    "</a>"
     '<nav class="masthead__nav" aria-label="Site">'
     '<a href="../../index.html">Home</a>'
     '<a href="../index.html">Phase 1</a>'
