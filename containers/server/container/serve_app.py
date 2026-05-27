@@ -4,7 +4,7 @@ Adapted from scripts/_serve_app.py (the local-dev server). Differences:
   * No static-file serving (Cloudflare Pages handles site/).
   * No /api/embed or /api/llm (Pages Functions handle OpenAI).
   * .duckdb file lives at /app/prime_radiant_poc.duckdb (baked into image).
-  * Reads retrieval SQL from an env var since site/poc/retrieval.sql isn't
+  * Reads retrieval SQL from an env var since site/inquiry/retrieval.sql isn't
     in the container; the SQL is short and rarely changes.
 
 ENV:
@@ -26,9 +26,9 @@ import duckdb
 
 DB_PATH = "/app/prime_radiant_poc.duckdb"
 
-# Canonical hybrid retrieval SQL. Mirrors site/poc/retrieval.sql with the
+# Canonical hybrid retrieval SQL. Mirrors site/inquiry/retrieval.sql with the
 # {S} placeholder substituted out. Inlined here so the container image
-# doesn't need the rest of the repo. Update this whenever site/poc/retrieval.sql
+# doesn't need the rest of the repo. Update this whenever site/inquiry/retrieval.sql
 # changes (deploy_container.sh diff-warns if they drift).
 RETRIEVAL_SQL = """
 WITH

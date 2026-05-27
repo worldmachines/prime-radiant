@@ -63,7 +63,7 @@ _log_lock = threading.Lock()
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "poc" / "prime_radiant_poc.duckdb"
-SQL_PATH = ROOT / "site" / "poc" / "retrieval.sql"
+SQL_PATH = ROOT / "site" / "inquiry" / "retrieval.sql"
 STATIC_ROOT = ROOT / "site"
 
 
@@ -73,7 +73,7 @@ _retrieval_sql: str | None = None
 
 
 # --- Agent system prompts (server-side authoritative) -----------------------
-# Kept in sync with site/poc/prompts.js (which informs only local-dev UI; the
+# Kept in sync with site/inquiry/prompts.js (which informs only local-dev UI; the
 # prod agent runs entirely server-side, so the source-of-truth is here).
 AGENT_SYSTEM_PROMPT_QUERY = """You are the Prime Radiant — a civilizational reasoning system grounded in a
 curated catalog of 234 Machine Cards. You answer by citing them inline using a
@@ -434,7 +434,14 @@ class Handler(BaseHTTPRequestHandler):
             self._send_json(200, _compute_stats())
             return
         if path == "/":
-            path = "/poc/"  # send people to the PoC by default
+            path = "/inquiry/"  # send people to the inquiry page by default
+        # Back-compat: old /poc/... URLs redirect to /inquiry/...
+        if path.startswith("/poc/") or path == "/poc":
+            new_path = path.replace("/poc", "/inquiry", 1) or "/inquiry/"
+            self.send_response(308)
+            self.send_header("Location", new_path)
+            self.end_headers()
+            return
         self._send_static(path)
 
     # --- POST routing ---
@@ -785,7 +792,7 @@ def main():
     n = _con.execute("SELECT count(*) FROM cards").fetchone()[0]
     has_key = bool(os.environ.get("OPENAI_API_KEY"))
     print(f"[serve] duckdb {duckdb.__version__}, {n} cards loaded; OPENAI_API_KEY={'set' if has_key else 'MISSING'}")
-    print(f"[serve] http://{host}:{port}/poc/   (endpoints: /api/{{retrieve,embed,llm,health}})")
+    print(f"[serve] http://{host}:{port}/inquiry/   (endpoints: /api/{{retrieve,embed,llm,health,stats,agent}})")
     if not has_key:
         print("[serve] WARNING: /api/embed and /api/llm will return 500 until OPENAI_API_KEY is in .env", file=sys.stderr)
 

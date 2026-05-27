@@ -4,7 +4,7 @@
 # Steps:
 #   1. Verify the .duckdb file exists.
 #   2. Verify the inline RETRIEVAL_SQL inside container/serve_app.py matches
-#      site/poc/retrieval.sql (warn on drift).
+#      site/inquiry/retrieval.sql (warn on drift).
 #   3. Copy data/poc/prime_radiant_poc.duckdb → containers/server/container/.
 #   4. cd containers/server, install node deps if needed, run `wrangler deploy`.
 #
@@ -17,7 +17,7 @@ ROOT=$(pwd)
 
 DB_SRC="$ROOT/data/poc/prime_radiant_poc.duckdb"
 DB_DST="$ROOT/containers/server/container/prime_radiant_poc.duckdb"
-SQL_CANONICAL="$ROOT/site/poc/retrieval.sql"
+SQL_CANONICAL="$ROOT/site/inquiry/retrieval.sql"
 SERVE_APP="$ROOT/containers/server/container/serve_app.py"
 
 # --- 1. .duckdb must exist
@@ -33,7 +33,7 @@ canonical_normalized=$(grep -v '^--' "$SQL_CANONICAL" | grep -v '^$' | tr -d '[:
 inline_normalized=$(awk '/^RETRIEVAL_SQL = """/,/^"""/' "$SERVE_APP" | grep -v '^--' | grep -v '^$' | grep -v '^RETRIEVAL_SQL' | grep -v '^"""' | tr -d '[:space:]')
 if [[ "$canonical_normalized" != "$inline_normalized" ]]; then
   echo "[deploy] WARNING: containers/server/container/serve_app.py's inline RETRIEVAL_SQL"
-  echo "         differs from site/poc/retrieval.sql. Update the container copy by hand."
+  echo "         differs from site/inquiry/retrieval.sql. Update the container copy by hand."
   echo "         (continuing — this is a warning, not a fatal error)"
 fi
 

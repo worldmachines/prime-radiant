@@ -9,9 +9,9 @@ Usage:
     uv run python scripts/local_demo.py --mode story "City under attention inversion"
     uv run python scripts/local_demo.py --scenario succession-world-economy-hub
 
-Reads the canonical retrieval SQL from site/poc/retrieval.sql (single source
+Reads the canonical retrieval SQL from site/inquiry/retrieval.sql (single source
 of truth shared with the browser). Reads the system prompts from a Python copy
-that mirrors site/poc/prompts.js — keep in sync if you edit either.
+that mirrors site/inquiry/prompts.js — keep in sync if you edit either.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from openai import OpenAI
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "poc" / "prime_radiant_poc.duckdb"
-SQL_PATH = ROOT / "site" / "poc" / "retrieval.sql"
+SQL_PATH = ROOT / "site" / "inquiry" / "retrieval.sql"
 SCENARIOS_PATH = ROOT / "tests" / "scenarios.yaml"
 
 POC_MODEL = "gpt-4o-mini"

@@ -31,7 +31,7 @@ from openai import OpenAI
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "poc" / "prime_radiant_poc.duckdb"
-SQL_PATH = ROOT / "site" / "poc" / "retrieval.sql"
+SQL_PATH = ROOT / "site" / "inquiry" / "retrieval.sql"
 SCENARIOS_PATH = ROOT / "tests" / "scenarios.yaml"
 OUT_PATH = ROOT / "data" / "poc" / "BENCH_RESULTS.md"
 

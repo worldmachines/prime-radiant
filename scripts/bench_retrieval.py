@@ -7,7 +7,7 @@ Runs each scenario in tests/scenarios.yaml through 5 retrieval modes:
     fts          BM25 only (top-K).
     hybrid       VSS + FTS via Reciprocal Rank Fusion (RRF, k=60).
     hybrid+pgq   hybrid + 1-hop edge expansion through entities table
-                 (this is the canonical site/poc/retrieval.sql path).
+                 (this is the canonical site/inquiry/retrieval.sql path).
 
 For each (scenario, mode) pair records:
     - latency_ms
@@ -37,7 +37,7 @@ from openai import OpenAI
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "poc" / "prime_radiant_poc.duckdb"
-SQL_PATH = ROOT / "site" / "poc" / "retrieval.sql"
+SQL_PATH = ROOT / "site" / "inquiry" / "retrieval.sql"
 SCENARIOS_PATH = ROOT / "tests" / "scenarios.yaml"
 OUT_PATH = ROOT / "data" / "poc" / "BENCH_RESULTS.md"
 
@@ -283,7 +283,7 @@ def write_report(results: list[dict]):
     lines.append("## Method notes")
     lines.append("- `plain` runs `array_distance` over a TEMP-table copy of `embeddings` so the HNSW index is bypassed (apples-to-apples scan).")
     lines.append("- `hybrid` is VSS-top20 + FTS-top20 fused with Reciprocal Rank Fusion (k=60), final top-10.")
-    lines.append("- `hybrid+pgq` is the canonical `site/poc/retrieval.sql` — RRF fused, then 1-hop edge expansion through `entities`/`edges`, then re-score. (We use raw edge expansion instead of duckpgq GRAPH_TABLE per POC_PLAN §5's allowance to swap if simpler.)")
+    lines.append("- `hybrid+pgq` is the canonical `site/inquiry/retrieval.sql` — RRF fused, then 1-hop edge expansion through `entities`/`edges`, then re-score. (We use raw edge expansion instead of duckpgq GRAPH_TABLE per POC_PLAN §5's allowance to swap if simpler.)")
     lines.append("- Latency is median of N=3 trials; p99 reported as max-of-3. Run on the same machine as the .duckdb file (no Quack round-trip; see `bench_quack_overhead.py`).")
 
     OUT_PATH.write_text("\n".join(lines))
