@@ -60,12 +60,24 @@
 
 ### Phase-1-close whole-corpus audits
 
-- [/] Lineage-link audit **PARTIAL** — 11 dangling pointers (2 successor_of: bioregional-rewilding-2020 → 2 MM predecessors not on disk; 9 preceded_by: forward-EXTRAP placeholders to central-bank-digital-EXTRAP / info-substrate-genai-EXTRAP / university-platform-bayh-dole-1980 / university-open-knowledge-LM-EXTRAP). All 11 are pre-existing Phase-0/Batch-1 carry-forward, not introduced in Batch 3. 7 identity_lineage_id clusters present and internally connected (central-bank 4, info-substrate 4, jsc 3, military 4, university 2, conservation-to-rewilding 1, scientific-method 1). **USER DECISION REQUIRED**: relax criterion (treat dangling preceded_by as admissible forward-looking [STUB-target]) OR populate 11 missing forward-EXTRAP cards before Phase-1 close.
-- [/] Cross-era coupling audit **PARTIAL** — 3 LM cards with <3 on-disk cross-era couplings (bioregional-rewilding-2020 0/4 on-disk; mutual-aid-network-scale-class 2/4; rewilding-project-network-class 1/4). All 3 are pre-existing Phase-0/Batch-1 carry-forward, not introduced in Batch 3. 48/51 LM cards (94%) satisfy HF6 ≥3-cross-era PASS criterion at on-disk-target level; 100% satisfy at total-cross-era-coupling level (including [STUB-target] forward-references). 48 cross-era target_ids missing from collection (admissible [STUB-target] soft warnings). **USER DECISION REQUIRED**: backfill 3 pre-existing LM cards OR relax criterion to count [STUB-target] forward-references.
-- [ ] 10-card random manual review PASS — deferred to dedicated batch-close invocation; supervisor-driven 5-card spot-check above is partial-credit
-- [ ] All cards loaded into `data/prime_radiant.duckdb` (raw load; embeddings come in Phase 2) — Phase 2 work, not Phase 1 close
-- [ ] Consolidated user handoff report produced (per `brief.md` §9) — pending user scope decision (a/b/c per PROGRESS.md USER ESCALATION row)
-- [ ] Phase 1 close: PROGRESS row appended + directory renamed `phase-1-DONE-cards/` — pending user decision on scope gap (143-card gap vs brief's ~360 target; supervisor recommends option (b) declare Phase 1 substantially complete at 217 + move to Phase 2)
+**2026-05-27 user direction**: "follow the original plan; disregard past supervisor token-budget recommendations". Audit criteria NOT relaxed; Phase 1 continues toward brief §1 + MVP_PLAN.md §3 target ~360. See `outputs/batch-3-plan.md` §1.6 + §1.7 for the extended composition.
+
+- [ ] Lineage-link audit PASS — **resolution plan**: populate 6 unique missing predecessor cards per `outputs/batch-3-plan.md` §1.6.a (national-park-1872 MM, conservation-ngo-1960 MM→DM, university-platform-bayh-dole-1980 DM, central-bank-digital-EXTRAP LM, info-substrate-genai-EXTRAP LM, university-open-knowledge-LM-EXTRAP LM). After these land, all 11 dangling `successor_of`/`preceded_by` pointers resolve.
+- [ ] Cross-era coupling audit PASS — **resolution plan**: edit 3 LM cards per `outputs/batch-3-plan.md` §1.6.b adding ≥3 on-disk MM/DM cross-era couplings each (bioregional-rewilding-2020 → +national-park-1872 + conservation-ngo-1960 + 1-2 more; mutual-aid-network-scale-class → +quaker-society-1648 + owenite-cooperatives-1825 + 1-2 more; rewilding-project-network-class → +national-park-1872 + conservation-ngo-1960 + 1-2 more).
+- [ ] 10-card random manual review PASS — deferred to final batch-3-close session (session 3.y per `outputs/batch-3-plan.md` §1.8)
+- [ ] All cards loaded into `data/prime_radiant.duckdb` (raw load; embeddings come in Phase 2) — final batch-3-close item
+- [ ] Consolidated user handoff report produced (per `brief.md` §9) — final batch-3-close session
+- [ ] Phase 1 close: PROGRESS row appended + directory renamed `phase-1-DONE-cards/` — at cumulative ~344 (post-§1.6 + §1.7) per `outputs/batch-3-plan.md` §1.8 sequencing
+
+### §1.6 + §1.7 extended composition (added 2026-05-27 per user direction)
+
+- [ ] **§1.6.a** — 6 missing predecessor cards landed (audit resolution): `national-park-1872`, `conservation-ngo-1960`, `university-platform-bayh-dole-1980`, `central-bank-digital-EXTRAP`, `info-substrate-genai-EXTRAP`, `university-open-knowledge-LM-EXTRAP`
+- [ ] **§1.6.b** — 3 LM card cross-era backfill edits committed (audit resolution): `bioregional-rewilding-2020`, `rewilding-project-network-class`, `mutual-aid-network-scale-class`
+- [ ] **§1.7.a** — MM cluster fill (~30: 8 pre-modern empires + 6 religious institutions + 8 MM-Day industrial + 4 stock exchanges + 4 atlas backfill)
+- [ ] **§1.7.b** — DM cluster fill (~30: 8 social/media + 6 SaaS/productivity + 6 fintech + 6 APAC + 4 AI/data infra)
+- [ ] **§1.7.c** — Instance cluster fill (~30: 15 DM platform instances + 8 LM instances + 7 MM-Day instances)
+- [ ] **§1.7.d** — Place cluster fill (~10: Genoa/Bruges/Florence/Lisbon/Paris/Berlin/Shanghai/Tokyo/Singapore/Dubai)
+- [ ] **§1.7.e** — LM-Day mid-stage cards (~18: climate-emergency / extinction-rebellion / agroforestry-coop / land-back / degrowth-policy / doughnut-municipality / wellbeing-economy-gov / ecological-grief / disaster-collectivism / relocalization-currency / participatory-budgeting / citizens-assembly / platform-coop-federation / fab-city-municipality / civic-data-trust / public-interest-archive / open-source-pharma / ecological-debt-coordination)
 
 ## v0.2 surfaces log
 

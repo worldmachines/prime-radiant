@@ -145,10 +145,241 @@ Place cards for canonical instances per `brief.md` §4 Batch-3 line "Amsterdam a
 4. `place:silicon-valley-1990` (Sassen extension; DM platform-cluster Place)
 5. `place:digital-network-place-2020` (Massey-style non-bounded Place; Castells space-of-flows; LM-Day liminal)
 
-### 1.5 Totals
+### 1.5 Totals (original Batch 3 composition)
 
 27 MM hand-curated + 40 LM-Dawn extrap + 20 instance + 5 Place = **92 cards**.
-Cumulative on main after Batch 3 = 125 + 92 = **217/360**, floor 200 cleared with margin.
+Cumulative on main after Batch 3 closed at 3.j = 125 + 92 = **217/360**.
+
+**STATUS 2026-05-27**: original Batch 3 composition (92 cards) CLOSED at 217/360. Brief §4 calls for Batch 3 = "Final fill (~210 cards)" and §1 calls for ~360 total — composed plan was undersized by ~118. Per user direction 2026-05-27 ("follow the original plan; disregard past supervisor token-budget recommendations"), Batch 3 continues under the SAME batch-close umbrella with §1.6–§1.8 below. The 5-point + whole-corpus gates remain final at the actual Batch 3 close (now expected at cumulative ~360).
+
+---
+
+## 1.6 Audit-resolution work (BLOCKING for Batch 3 close per brief §"Phase-1-close whole-corpus audits")
+
+Per the gate enumerated in this file §6 + brief §10, Batch 3 only closes cleanly when (a) **no dangling `successor_of`/`preceded_by` pointers**, (b) **every LM card has ≥3 cross_era_couplings to active on-disk MM/DM**. As of 217/360 the audits surfaced 11 dangling pointers (6 unique missing predecessor card ids) + 3 LM cards <3 on-disk cross-era. **User direction 2026-05-27**: do NOT relax the criteria — populate the 6 missing predecessor cards and backfill the 3 LM cards.
+
+### §1.6.a — 6 missing predecessor cards (authored via Sonnet sub-subagents per standard pattern)
+
+Concrete inventory derived 2026-05-27 from `validate_card_collection` lineage audit on 217/217:
+
+1. `machine:national-park-1872` (**MM, parent_machine=MM**) — Yellowstone Act 1872 + Yosemite + the MM Progressive-era national-park system. Successor_of target from `machine:bioregional-rewilding-2020`. Cluster: MM-Day conservation. Exemplars: any MM-Day infra card (`machine:smithsonian-institution-1846`, `machine:royal-geographic-society-1830`). 700–900 lines.
+2. `machine:conservation-ngo-1960` (**MM→DM transitional; parent_machine=DM**) — mid-20thC conservation NGO substrate (Sierra Club post-1960 transformation, WWF founded 1961, Friends of the Earth 1969, Greenpeace 1971, Nature Conservancy modernization). Successor_of target from `machine:bioregional-rewilding-2020`. Cluster: DM-Dawn environmental movement. Exemplars: `machine:owenite-cooperatives-1825` (movement form), `machine:socialist-international-second-1889` (international NGO form). 700–900 lines.
+3. `machine:university-platform-bayh-dole-1980` (**DM, parent_machine=DM**) — DM university-as-platform consequent on the 1980 Bayh-Dole Act (US Public Law 96-517) enabling university IP commercialization → tech-transfer-offices → biotech/SV-spinoffs (Genentech 1976, Cisco 1984, Google 1998 Stanford-licensed). Preceded_by target from `machine:post-humboldtian-research-university-1810` + `machine:university-medieval-bologna-1088`. Cluster: DM-Dawn knowledge institution. Exemplars: `machine:joint-stock-company-platform-1980` (DM platform form), `machine:post-humboldtian-research-university-1810` (MM predecessor on disk). class_parent_id back to `university` lineage cluster. 700–900 lines.
+4. `machine:central-bank-digital-EXTRAP` (**LM, parent_machine=LM, motor=null**) — LM-EXTRAP forward central-bank-digital-currency (CBDC) substrate consequent on programmable-money + privacy-preserving cryptography. Preceded_by target from `machine:central-bank-boe-gold-1844` + `machine:central-bank-fiat-post-nixon-1971`. Cluster: LM-Dawn fiscal substrate. `confidence ≤ 0.45`, `canon_flag` includes `EXTRAP`. ≥3 cross-era couplings to on-disk MM/DM (BoE-Gold-1844 + Fiat-post-Nixon-1971 + bills-of-exchange-1300s + amazon-commerce-platform-1994 as DM payment infrastructure). lineage_substrate=hybrid. 500–700 lines (narrow-form LM-EXTRAP).
+5. `machine:info-substrate-genai-EXTRAP` (**LM, parent_machine=LM, motor=null**) — LM-EXTRAP forward info-substrate succeeding social-platform-1995, where generative AI displaces broadcast/social attention regimes with hybrid human-machine info-production. Preceded_by target from 4 cards (info-substrate-scribal-pre-1450 + print-gutenberg-1450 + newspaper-broadcast-1830 + social-platform-1995). Cluster: LM-Dawn epistemic substrate. ≥3 cross-era couplings to on-disk MM/DM (newspaper-broadcast-1830 + social-platform-1995 + chatgpt-instance-2022 + claude-instance-2024 + gemini-instance-2023). class_parent_id back to `info_substrate` lineage. 500–700 lines.
+6. `machine:university-open-knowledge-LM-EXTRAP` (**LM, parent_machine=LM, motor=null**) — LM-EXTRAP forward university succeeding post-humboldtian + Bayh-Dole platform-university with open-knowledge-commons coordination (post-credentialism + p2p-credentials + open-pedagogy). Preceded_by target from `machine:university-medieval-bologna-1088`. Cluster: LM-Dawn knowledge institution. ≥3 cross-era couplings to on-disk MM/DM (post-humboldtian-1810 + university-platform-bayh-dole-1980 once §1.6.a-3 lands + decentralized-science-platform-class + post-credentialism-network-class + slow-knowledge-school-class). class_parent_id back to `university` lineage. 500–700 lines.
+
+**Authoring dispatch order (§1.6.a)**: parallel-batch all 6 in a single session (no inter-dependencies among them). Use the standard Sonnet sub-subagent pattern with the canonical-sibling-id pre-declaration including all 6 of §1.6.a + the 3 LM-backfill-edit targets in §1.6.b + every existing 217/217 card relevant to cross-era couplings.
+
+### §1.6.b — 3 LM card cross-era backfill edits (dispatched as Sonnet sub-subagent **edit** tasks)
+
+For each LM card below: load the YAML, add ≥3 (target 4-5) cross_era_couplings entries pointing to on-disk MM/DM cards, preserve all other fields exactly, round-trip via the standard Pydantic check, return diff. NOT new-card authoring — these are constrained edits.
+
+1. `machine:bioregional-rewilding-2020` (0 on-disk / 4 stub → target 4+ on-disk after edit). Suggested cross-era targets now on disk: `machine:national-park-1872` (once §1.6.a-1 lands; `adapted_inheritance`), `machine:conservation-ngo-1960` (once §1.6.a-2 lands; `adapted_inheritance`), `machine:three-field-crop-rotation-1000s`-like agriculture root (`zombie_dependency` on MM ag substrate), `machine:standard-oil-1870` or `machine:ford-motor-system-1908` (`parasitic_extraction` on DM extractive base), `machine:wikipedia-2001` or `machine:arxiv-preprint-infrastructure-1991` (`mutualistic_coupling` with DM citizen-science). Existing 4 stub targets should be reviewed: keep if semantically load-bearing as forward-EXTRAP-targets (admissible per `[STUB-target]` soft warning) or remove if replaceable by on-disk. Edit goal: cumulative on-disk ≥4 + ≤4 stubs.
+2. `machine:rewilding-project-network-class` (1 on-disk / 3 stub → target 3+ on-disk). Suggested targets: `machine:national-park-1872` (`adapted_inheritance`), `machine:conservation-ngo-1960` (`adapted_inheritance`), `machine:standard-oil-1870` or `machine:bell-system-att-1876` (`parasitic_extraction`), `machine:wikipedia-2001` or `machine:arxiv-preprint-infrastructure-1991` (`mutualistic_coupling`).
+3. `machine:mutual-aid-network-scale-class` (2 on-disk / 2 stub → target 3+ on-disk). Suggested targets: `machine:quaker-society-1648` (`adapted_inheritance` — mutual-aid friendly-society root), `machine:owenite-cooperatives-1825` (`adapted_inheritance` — cooperative-coordination predecessor), `machine:facebook-instance-2004` or `machine:meta-social-media-platform-2004` (`parasitic_extraction` — coordination platform that mutual-aid bypasses), `machine:wikipedia-2001` or `machine:reddit-2005`-style commons (`mutualistic_coupling`).
+
+**Edit dispatch order (§1.6.b)**: dispatch sequentially AFTER §1.6.a lands (so the §1.6.a-1 + §1.6.a-2 + §1.6.a-3 cards are on-disk for back-references). Or dispatch in parallel with §1.6.a if the per-session supervisor explicitly stages the §1.6.b edits to land in the SECOND commit after §1.6.a's commit.
+
+---
+
+## 1.7 Batch 3 continuation fill (~118 cards to reach brief §1 / MVP_PLAN.md §3 target ~360)
+
+Per user direction 2026-05-27, Batch 3 extends beyond the original 92-card composition with ~118 more cards drawn from the clusters below. The clusters are structured so any meta-supervisor session can pick the next 5-10 cards from the next-incomplete cluster. **Clusters land in numbered order** (§1.7.a before §1.7.b, etc.) so cross-references arrive in semantically-sensible succession. Card ids enumerated are exemplar seeds — the per-session supervisor may substitute close-equivalents if research surfaces a better-fit anchor.
+
+Target distribution to reach ~360 from current 217+9 (§1.6 = 6 new cards + 3 edits) = 226:
+- Additional MM cards: ~30 (yields cumulative MM ~141)
+- Additional DM cards: ~30 (yields cumulative DM ~85)
+- Additional instance cards: ~30 (yields cumulative instances ~52)
+- Additional Place cards: ~10 (yields cumulative Place ~17)
+- Additional LM-EXTRAP cards: ~18 (yields cumulative LM ~72; LM-Day mid-stage forms beyond LM-Dawn-extrap)
+- **Total**: ~118 → cumulative ~344, leaving slight margin under 360 cap (per MVP_PLAN.md §1.6 range 200–500). Acceptable per brief floor (200) + target (~360).
+
+### §1.7.a — MM cluster fill (~30 cards)
+
+Pre-modern empires + religious institutions + MM-Day industrial firms not yet covered.
+
+**Pre-modern empires (8)**:
+- `machine:roman-republic-public-administration-509bce` (Roman institutional substrate)
+- `machine:byzantine-imperial-administration-330` (Byzantine bureaucratic continuity)
+- `machine:caliphate-abbasid-administration-750` (Islamic-empire fiscal-judicial system)
+- `machine:mughal-revenue-jagir-system-1556` (Mughal land-revenue + zabt + jagir grant assignment)
+- `machine:ottoman-millet-system-1453` (Ottoman religious-administrative pluralism)
+- `machine:qing-imperial-examination-1644` (Qing scholar-bureaucrat state)
+- `machine:tokugawa-bakuhan-shogunate-1603` (Tokugawa Japan han-bakuhan dual sovereignty)
+- `machine:song-paper-money-jiaozi-1023` (Song-dynasty paper-currency substrate; MM proto-fiat)
+
+**Religious institutions (6)**:
+- `machine:papal-states-administration-756` (Papal-States temporal power until 1870)
+- `machine:anglican-church-establishment-1534` (Act of Supremacy → established Church of England)
+- `machine:eastern-orthodox-patriarchate-1054` (Great Schism + Orthodox autocephaly)
+- `machine:buddhist-sangha-monastic-economy-500bce` (Buddhist monastic economy as pre-modern institutional form)
+- `machine:jesuit-society-of-jesus-1540` (Counter-Reformation educational + missionary order)
+- `machine:second-temple-judaism-rabbinic-70` (Rabbinic-Judaism diaspora institutional form)
+
+**MM-Day industrial firms (8)**:
+- `machine:us-steel-corporation-1901` (Carnegie + Morgan 1901 mega-merger; vertical integration)
+- `machine:general-electric-edison-1892` (GE post-Edison-Westinghouse merger; industrial R&D lab)
+- `machine:westinghouse-electric-1886` (AC-power industrial complex)
+- `machine:siemens-halske-1847` (Siemens telegraph + electrical industrial conglomerate)
+- `machine:krupp-thyssen-industrial-1811` (Krupp Essen steel + arms; German MM-Day apex)
+- `machine:imperial-chemical-industries-1926` (ICI; UK chemical industrial coalition)
+- `machine:dupont-chemicals-corporation-1802` (DuPont gunpowder → chemical industrial)
+- `machine:ig-farben-chemical-cartel-1925` (German chemical cartel; tragic MM-Day apex)
+
+**MM-Day stock exchanges + financial venues (4)**:
+- `machine:london-stock-exchange-1801` (LSE institutional form pre-Big-Bang)
+- `machine:nyse-1817` (NYSE pre-electronification; classical floor-traded form)
+- `machine:tokyo-stock-exchange-1878` (TSE Meiji-era founding through post-WWII)
+- `machine:paris-bourse-1724` (Paris Bourse Compagnie des Agents de Change)
+
+**MM atlas backfill (4)** — atlas stubs not picked in Batches 1/2:
+- `machine:mm-16-german-imperial-railway-1871` (if not already covered; check)
+- `machine:mm-22-progressive-era-trust-busting-1890` (Sherman Antitrust)
+- `machine:mm-25-trade-union-act-1871` (UK Trade Union Act 1871)
+- `machine:mm-34-british-broadcasting-corporation-1922` (BBC institutional form)
+
+### §1.7.b — DM cluster fill (~30 cards)
+
+DM platforms + DM firms not yet covered. Focus on the 2010s-2020s tech platform layer + DM financial / media firms.
+
+**DM social/media platforms (8)**:
+- `machine:twitter-x-platform-2006` (Twitter→X; microblogging substrate)
+- `machine:youtube-video-platform-2005` (YouTube; user-generated video)
+- `machine:tiktok-bytedance-platform-2016` (TikTok; algorithmic short-video)
+- `machine:netflix-streaming-platform-2007` (Netflix; subscription-streaming)
+- `machine:spotify-music-platform-2008` (Spotify; subscription-music; rights-licensing model)
+- `machine:reddit-community-platform-2005` (Reddit; community-moderated forum aggregation)
+- `machine:discord-voice-community-2015` (Discord; voice + text gaming/community substrate)
+- `machine:snapchat-ephemeral-messaging-2011` (Snapchat; ephemeral-messaging UX origin)
+
+**DM SaaS / productivity platforms (6)**:
+- `machine:salesforce-crm-platform-1999` (Salesforce; SaaS pioneer + cloud-CRM)
+- `machine:slack-workplace-messaging-2013` (Slack; workplace-messaging)
+- `machine:zoom-video-conferencing-2011` (Zoom; pandemic-era videoconferencing apex)
+- `machine:notion-knowledge-workspace-2016` (Notion; modular-workspace)
+- `machine:figma-design-collaboration-2016` (Figma; browser-native design platform)
+- `machine:shopify-merchant-platform-2006` (Shopify; SMB e-commerce platform)
+
+**DM fintech / commerce (6)**:
+- `machine:stripe-payments-infrastructure-2010` (Stripe; developer-first payments API)
+- `machine:square-block-merchant-payments-2009` (Square→Block; merchant + cash app)
+- `machine:robinhood-retail-brokerage-2013` (Robinhood; gamified-retail-brokerage)
+- `machine:coinbase-crypto-exchange-2012` (Coinbase; crypto exchange + custodian)
+- `machine:plaid-financial-data-aggregator-2013` (Plaid; bank-account-data aggregation)
+- `machine:adyen-merchant-payments-2006` (Adyen; merchant-payments at scale)
+
+**DM Asia-Pacific platforms (6)**:
+- `machine:alibaba-commerce-ecosystem-1999` (already on disk — verify, otherwise add)
+- `machine:tencent-superapp-ecosystem-1998` (Tencent; WeChat + game + payment substrate)
+- `machine:bytedance-content-platform-2012` (ByteDance umbrella; Douyin + TikTok + Toutiao)
+- `machine:grab-southeast-asia-superapp-2012` (Grab; SE-Asia super-app)
+- `machine:sea-shopee-platform-2009` (Sea; Shopee + Garena; SE-Asia commerce-gaming)
+- `machine:mercado-libre-latin-america-1999` (Mercado Libre; LatAm e-commerce)
+
+**DM AI/data infra (4)**:
+- `machine:microsoft-azure-cloud-2010` (Azure; second-place cloud + AI infrastructure)
+- `machine:google-cloud-platform-2008` (GCP; data + ML platform)
+- `machine:nvidia-cuda-compute-platform-2006` (NVIDIA CUDA; AI-acceleration substrate)
+- `machine:hugging-face-model-hub-2016` (HuggingFace; open-model commons)
+
+### §1.7.c — Instance cluster fill (~30 cards)
+
+Concrete named DM/LM instances beyond the original 20.
+
+**DM platform instances (15)** — class_parent_id back to existing DM class cards:
+- `machine:youtube-creator-instance-2005` (instance of youtube-video-platform-2005; named-creator economy detail)
+- `machine:tiktok-creator-economy-instance-2019` (instance of tiktok-bytedance-platform-2016)
+- `machine:netflix-original-content-instance-2013` (instance of netflix-streaming-platform-2007; original-content vertical)
+- `machine:spotify-podcast-instance-2019` (instance of spotify-music-platform-2008; podcast acquisition era)
+- `machine:reddit-wsb-meme-stock-instance-2021` (instance of reddit-community-platform-2005; GameStop saga)
+- `machine:openai-gpt4-instance-2023` (instance of openai-foundation-model-lab-2015)
+- `machine:anthropic-claude-foundation-2021` (Anthropic founding instance/class)
+- `machine:deepmind-alphafold-instance-2018` (instance of google-deepmind-ai-lab-2014)
+- `machine:nvidia-h100-gpu-instance-2022` (instance of nvidia-cuda-compute-platform-2006)
+- `machine:tesla-fsd-instance-2020` (instance of tesla-energy-platform-instance-2015 OR new tesla-vehicles class)
+- `machine:spacex-falcon-9-instance-2010` (SpaceX named-firm DM instance)
+- `machine:starlink-leo-satellite-instance-2020` (Starlink; LEO-satellite-internet)
+- `machine:uber-ride-hailing-instance-2009` (instance of cooperative-platform-class antithesis)
+- `machine:airbnb-host-economy-instance-2008` (already on disk as airbnb-peer-marketplace-2008 — verify, otherwise add)
+- `machine:cloudflare-edge-network-instance-2009` (instance of internet-infrastructure DM)
+
+**LM instances (8)** — class_parent_id back to LM class cards from §1.2:
+- `machine:debian-foundation-lm-instance-1993` (instance of open-source-ecosystem-class; LM framing of FOSS-governance)
+- `machine:wikipedia-as-lm-commons-instance-2001` (LM-framing of wikipedia-2001 distinct from existing DM-class framing)
+- `machine:platform-coop-stocksy-instance-2014` (instance of cooperative-platform-class)
+- `machine:mondragon-cooperative-corporation-1956` (instance of cooperative-platform-class; older lineage exemplar)
+- `machine:wikihouse-open-build-instance-2011` (instance of open-hardware-fab-collective-class)
+- `machine:precious-plastic-network-instance-2013` (instance of open-hardware-fab-collective-class)
+- `machine:transition-towns-network-instance-2005` (instance of bioregional-permaculture-collective-class)
+- `machine:diem-fediverse-instance-2017` (instance of fediverse-protocol-collective-class)
+
+**MM-Day instances (7)** — class_parent_id back to existing MM class cards:
+- `machine:rothschild-banking-house-instance-1798` (instance of central-bank lineage or independent banking-house class)
+- `machine:lloyds-of-london-insurance-instance-1688` (instance of joint-stock-company-mercantile-1602 cluster; insurance market)
+- `machine:du-pont-de-nemours-instance-1802` (already covered if MM-Day industrial firm above)
+- `machine:carnegie-steel-company-instance-1892` (predecessor of US Steel; instance of standard-oil-1870 cluster as industrial trust)
+- `machine:morgan-house-banking-instance-1871` (J.P. Morgan house banking; instance of central-bank-related class)
+- `machine:rockefeller-foundation-instance-1913` (instance of standard-oil-1870 wealth-philanthropy continuation)
+- `machine:imperial-tobacco-company-instance-1901` (instance of MM-Day consolidation pattern)
+
+### §1.7.d — Place cluster fill (~10 cards)
+
+Additional canonical Places per Braudel 8-hub + Sassen GlobalCity + Castells space-of-flows + Massey topology.
+
+- `place:genoa-1300-1500` (Braudel hub-1; Mediterranean banking/galley pre-Venice apex)
+- `place:bruges-1350-1500` (Braudel hub-2; Hanseatic-Flemish wool/cloth fair-system)
+- `place:florence-1300-1500` (Medici banking + Renaissance Place)
+- `place:lisbon-1500-1580` (Portuguese-empire entrepôt; predecessor of Antwerp)
+- `place:paris-1850-1930` (Haussmann Paris; MM-Day continental apex)
+- `place:berlin-1871-1914` (Wilhelmine Berlin; German MM-Day industrial + military apex)
+- `place:shanghai-1990-2020` (Shanghai-Pudong DM rise)
+- `place:tokyo-1960-1990` (Tokyo MM-Day → DM transition; Keiretsu apex)
+- `place:singapore-1965-2020` (Lee-Kuan-Yew Singapore; DM city-state)
+- `place:dubai-2000-2020` (Dubai; DM petro-finance + trade-zone)
+
+### §1.7.e — LM-Day mid-stage cards (~18)
+
+Beyond LM-Dawn-extrap (already at 40 from §1.2 + 11 originals = 51), additional LM-Day mid-stage forms that are NOT obvious LM-Dawn-EXTRAP candidates but rather distinctive operational forms. All `motor=null`, `[EXTRAP]`, ≥3 cross-era couplings.
+
+- `machine:climate-emergency-org-class` (Greta-style climate emergency coordination LM-Day)
+- `machine:extinction-rebellion-network-class` (LM-Day direct-action climate)
+- `machine:agroforestry-cooperative-class` (LM-Day distributed-ag form)
+- `machine:land-back-coalition-class` (indigenous-sovereignty LM-Day coordination)
+- `machine:degrowth-policy-collective-class` (LM-Day post-growth policy form)
+- `machine:doughnut-economics-municipality-class` (LM-Day Raworth-municipality)
+- `machine:wellbeing-economy-government-class` (WEAll government coordination)
+- `machine:ecological-grief-collective-class` (LM-Day psychospiritual-substrate; cognitive-substrate distinctive)
+- `machine:disaster-collectivism-network-class` (Solnit "Paradise Built in Hell"-style)
+- `machine:relocalization-currency-class` (LM-Day local-currency / Bristol-Pound forward)
+- `machine:participatory-budgeting-municipality-class` (Porto-Alegre forward LM-Day)
+- `machine:citizens-assembly-deliberation-class` (sortition / mini-publics LM-Day)
+- `machine:platform-cooperative-federation-class` (federated platform-coops at scale)
+- `machine:fab-city-municipality-class` (Barcelona fab-city forward-applied)
+- `machine:civic-data-trust-class` (data-trust civic-control LM-Day)
+- `machine:public-interest-internet-archive-class` (Internet-Archive-style LM commons)
+- `machine:open-source-pharma-collective-class` (drug-discovery as LM commons)
+- `machine:ecological-debt-coordination-class` (LM-Day ecological-debt accounting)
+
+---
+
+## 1.8 Updated totals & sequencing
+
+**Updated batch 3 total**: 92 (original) + 9 (§1.6 = 6 new + 3 edits) + ~118 (§1.7) = **~219 cards in Batch 3**, cumulative ~344 (post-§1.6+§1.7), inside MVP_PLAN.md §1.6 200–500 range and approaching brief §1 ~360 target.
+
+**Per-session-supervisor sequencing (from 217/360 forward)**:
+- Session **3.k** (audit-resolution authoring): 6 cards from §1.6.a in parallel → cumulative 223.
+- Session **3.l** (audit-resolution edits): 3 LM cards from §1.6.b (Sonnet-dispatched edit tasks) → cumulative still 223 (edits, not new cards).
+- Sessions **3.m / 3.n / 3.o** (MM cluster): 10 cards/session × 3 from §1.7.a → cumulative 253.
+- Sessions **3.p / 3.q / 3.r** (DM cluster): 10 cards/session × 3 from §1.7.b → cumulative 283.
+- Sessions **3.s / 3.t / 3.u** (Instance cluster): 10 cards/session × 3 from §1.7.c → cumulative 313.
+- Session **3.v** (Place cluster): 10 cards from §1.7.d → cumulative 323.
+- Sessions **3.w / 3.x** (LM-Day mid-stage cluster): ~10 cards/session × 2 from §1.7.e → cumulative ~341–344.
+- Session **3.y** (Batch-3 final close gate): full 5-point + whole-corpus audits on cumulative ~344. If audits PASS, append `Phase 1 complete` row, rename to `phase-1-DONE-cards/`. If audits surface NEW dangling pointers, queue an additional audit-resolution mini-batch before final close.
+
+Approximate session count: **~14 more meta-supervisor sessions** to close Phase 1 at ~344. Per `prompts/meta-supervisor-prompt.md` cost notes (~$8-15 Sonnet/session + Opus context), total ~$110–210 Sonnet + ~14k Opus/session cumulative.
+
+**Carry-forward patches** (already in `prompts/meta-supervisor-prompt.md` §6) remain load-bearing for every dispatch in §1.6 + §1.7 sessions: Substrate.animate / InstanceRef.instance_id / PolityScope.planetary / pace_layer-scalar / Substrate.institutional-missing / notes-on-submodels rejected / EmergenceSubtype narrow / Commodity-null / liveness_fluctuation_tolerance-missing / pre-declared-canonical-sibling-ids / class-vs-lineage distinction / cross-class-era instance pattern / framing-distinct duplicates / multi-coupling on same target / Place-card invariants. Plus the 3.j-surfaced Place-specific v0.2 candidates (SpatialExtent.non_bounded / GaWCTier.Alpha++ / TransitionPathway.collapse).
 
 ---
 
