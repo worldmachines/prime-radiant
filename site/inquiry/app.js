@@ -108,7 +108,12 @@ async function refreshGlobalStats() {
 // The model name is set server-side (Pages Function / local _serve_app.py).
 // Browser only knows the abstract endpoint.
 
+// Two forms we tolerate from the model:
+//   canonical: <|machine|>CARD-ID<|/machine|>     ← proper open+close
+//   shorthand: <|machine:CARD-ID|>                 ← single-tag form the
+//                                                    model sometimes emits
 const PRIM_RE = /<\|(machine|coupling|signal|stress|transition|trace|new_machine)\|>([\s\S]*?)<\|\/\1\|>/g;
+const PRIM_SHORTHAND_RE = /<\|(machine|coupling|signal|stress|transition|trace|new_machine):([^|<>]+?)\|>/g;
 
 
 // --- status helpers ---
@@ -438,8 +443,16 @@ function renderPrimitiveChip(kind, body) {
 // Placeholders use §§ delimiters which marked passes through as plain text.
 function renderResponse(text) {
     const placeholders = [];
+    // Pass 1: canonical <|kind|>BODY<|/kind|>
     PRIM_RE.lastIndex = 0;
-    const placeholderized = text.replace(PRIM_RE, (_full, kind, body) => {
+    let placeholderized = text.replace(PRIM_RE, (_full, kind, body) => {
+        const i = placeholders.length;
+        placeholders.push(renderPrimitiveChip(kind, body));
+        return `§§PRIM-${i}§§`;
+    });
+    // Pass 2: shorthand <|kind:BODY|>
+    PRIM_SHORTHAND_RE.lastIndex = 0;
+    placeholderized = placeholderized.replace(PRIM_SHORTHAND_RE, (_full, kind, body) => {
         const i = placeholders.length;
         placeholders.push(renderPrimitiveChip(kind, body));
         return `§§PRIM-${i}§§`;

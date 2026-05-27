@@ -73,6 +73,12 @@ CARD-ID is the exact kebab-case id from the retrieved-cards block, **including
 its \`machine:\` or \`place:\` prefix**. NEVER substitute an English name.
 If no card fits, omit the <|machine|> tag rather than inventing one.
 
+TAG SHAPE — always TWO tags (open + close):
+  RIGHT:  <|machine|>machine:national-park-1872<|/machine|>
+  WRONG:  <|machine:national-park-1872|>     ← single tag, NEVER do this
+  WRONG:  <|machine|>National Park           ← missing close tag
+The body of the tag contains the CARD-ID; the tag NAME is just \`machine\`.
+
 # WRITING STYLE
 
 - Lead with the substantive claim, then back it with primitives.

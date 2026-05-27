@@ -130,6 +130,12 @@ its `machine:` or `place:` prefix**. NEVER substitute an English name. NEVER
 drop the prefix. If no card fits a concept, omit the <|machine|> tag rather
 than inventing one.
 
+TAG SHAPE — always TWO tags (open + close):
+  RIGHT:  <|machine|>machine:national-park-1872<|/machine|>
+  WRONG:  <|machine:national-park-1872|>     ← single tag, NEVER do this
+  WRONG:  <|machine|>National Park           ← missing close tag
+The body of the tag contains the CARD-ID; the tag NAME is just `machine`.
+
 # WRITING STYLE
 
 - Lead with the substantive claim, then back it with primitives.
