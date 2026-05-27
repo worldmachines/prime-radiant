@@ -10,7 +10,7 @@ This document is the **single source of truth for the PoC build**. A fresh sessi
 
 ## 0. The one-sentence summary
 
-**Stage 1 (local-only):** a static `site/poc/` page loaded via `wrangler pages dev` runs DuckDB-Wasm in the browser, `ATTACH 'quack://localhost:9494'`-es to a native DuckDB instance running on the same laptop with **VSS (HNSW) + FTS (BM25) + duckpgq (property graph + PageRank) + json/parquet** loaded; hybrid vector+keyword retrieval + graph expansion happens server-side with full extension power; the browser posts `{query, retrieved}` to a Pages Function that streams `gpt-4o-mini` back with primitive-grammar tokens highlighted. **Stage 2 (deploy):** Pages goes to production and the Quack server moves into a Cloudflare Container — same code, only `QUACK_HOST` changes.
+**Stage 1 (strictly local):** a static `site/poc/` page served via plain `python -m http.server` runs DuckDB-Wasm in the browser, `ATTACH 'quack://localhost:9494'`-es to a native DuckDB instance running on the same laptop with **VSS (HNSW) + FTS (BM25) + duckpgq (property graph + PageRank) + json/parquet** loaded; hybrid vector+keyword retrieval + graph expansion happens server-side with full extension power; the browser calls OpenAI directly (key in local-only gitignored `config.js`) and renders `gpt-4o-mini` output with primitive-grammar tokens highlighted. No Cloudflare, no wrangler, no Pages Functions in Stage 1. **Stage 2 (deploy):** introduce Pages Functions to proxy OpenAI (so the key isn't in the browser), deploy the static site to Cloudflare Pages, and move the Quack server into a Cloudflare Container.
 
 ---
 
@@ -30,42 +30,50 @@ The **load-bearing hypothesis** of Prime Radiant is *"a small LLM, prompted with
 
 ## 2. Architecture **[LOCKED]**
 
+### Stage 1 (local only, no Cloudflare in the picture)
+
 ```
-                              browser
-   ┌────────────────────────────────────────────────────────────┐
-   │  site/poc/index.html                                        │
-   │  ├── duckdb-wasm (lightweight; from jsdelivr CDN)           │
-   │  ├── INSTALL quack; LOAD quack;                             │
-   │  ├── CREATE SECRET (TYPE quack, TOKEN 'demo-token');        │
-   │  ├── ATTACH 'quack://<env-host>:9494' AS pr;                │
-   │  ├── POST query text → /api/embed → 1536-dim vector         │
-   │  ├── SQL on pr.* uses server-side extensions:               │
-   │  │     • VSS HNSW: top-K seed cards by embedding cosine     │
-   │  │     • FTS BM25: top-K seed cards by keyword match        │
-   │  │     • Reciprocal Rank Fusion (SQL CTE) merges seeds      │
-   │  │     • duckpgq pagerank() or 2-hop traversal expands      │
-   │  │       to neighbors via entity-graph                      │
-   │  └── POST {query, mode, retrieved[]} → /api/llm             │
-   └──────────────┬─────────────────────────┬───────────────────┘
-                  │                         │
-                  ▼                         ▼
-   ┌─────────────────────────┐   ┌────────────────────────────────┐
-   │ Quack server            │   │ Pages Functions                │
-   │ native DuckDB v1.5.3+   │   │ /api/embed → OpenAI embeddings │
-   │ extensions loaded:      │   │ /api/llm   → gpt-4o-mini (SSE) │
-   │   vss, fts, duckpgq,    │   │ uses OPENAI_API_KEY secret     │
-   │   json, parquet, icu    │   └────────────────┬───────────────┘
-   │ tables:                 │                    │
-   │   cards (FTS index)     │                    ▼
-   │   embeddings (HNSW)     │                  OpenAI
-   │   entities (HNSW)       │
+                              browser (localhost:8000)
+   ┌──────────────────────────────────────────────────────────────┐
+   │  site/poc/index.html                                          │
+   │  ├── duckdb-wasm (lightweight; from jsdelivr CDN)             │
+   │  ├── reads OPENAI_API_KEY from site/poc/config.js (gitignored)│
+   │  ├── INSTALL quack; LOAD quack;                               │
+   │  ├── CREATE SECRET (TYPE quack, TOKEN 'dev-token');           │
+   │  ├── ATTACH 'quack://localhost:9494' AS pr;                   │
+   │  ├── SQL on pr.* uses server-side extensions:                 │
+   │  │     • VSS HNSW: top-K seed cards by embedding cosine       │
+   │  │     • FTS BM25: top-K seed cards by keyword match          │
+   │  │     • Reciprocal Rank Fusion (SQL CTE) merges seeds        │
+   │  │     • duckpgq 2-hop / pagerank expand via entity-graph     │
+   │  ├── fetch('https://api.openai.com/v1/embeddings') directly   │
+   │  └── fetch('https://api.openai.com/v1/chat/completions')      │
+   └────────────┬────────────────────────────────┬────────────────┘
+                │                                │
+                ▼                                ▼
+   ┌─────────────────────────┐         ┌─────────────────┐
+   │ Quack server (localhost)│         │ OpenAI API      │
+   │ native DuckDB v1.5.3+   │         │ (direct browser │
+   │ extensions loaded:      │         │  call, key from │
+   │   vss, fts, duckpgq,    │         │  config.js)     │
+   │   json, parquet, icu    │         └─────────────────┘
+   │ tables: cards,          │
+   │   embeddings (HNSW),    │
+   │   entities (HNSW),      │
    │   edges (pgq graph)     │
-   │ hosted: dev=localhost,  │
-   │   demo=cloudflared      │
-   │   tunnel, prod=CF       │
-   │   Container             │
    └─────────────────────────┘
 ```
+
+Static `site/` is served by `python -m http.server 8000 --directory site`. Nothing else runs.
+
+### Stage 2 (deferred — added when going public)
+
+When deploying, three things change at once:
+1. Browser code switches from direct OpenAI calls to fetch(`/api/embed`) and fetch(`/api/llm`).
+2. Cloudflare Pages Functions `site/functions/api/embed.js` and `/llm.js` are added to proxy OpenAI (key moves from `config.js` into a Pages secret).
+3. The Quack server moves off the laptop into a Cloudflare Container; `QUACK_HOST` env var flips from `localhost` to the Container hostname.
+
+`config.js` is regenerated for Stage 2 *without* `OPENAI_API_KEY` (the browser no longer needs it; the Function holds it). Diagram for Stage 2 is in §8.
 
 **Why this shape:** the user explicitly asked to take *maximum* advantage of DuckDB extension affordances. Browser DuckDB-Wasm cannot load VSS, FTS, or duckpgq (not in the default bundle, no runtime extension loading in WASM is limited to a small whitelist). Quack solves this cleanly: the heavy DB lives where it can load anything, the browser is a thin Quack client. Same SQL across dev/demo/prod — no dual retrieval implementation to maintain.
 
@@ -124,16 +132,13 @@ prime-radiant/
 ├── tests/
 │   └── gold_queries.yaml        # NEW: hand-picked queries with expected top-K cards (recall eval)
 ├── site/
-│   ├── poc/                     # NEW: the demo page
-│   │   ├── index.html
-│   │   ├── app.js               # duckdb-wasm + Quack client + UI
-│   │   ├── retrieval.sql        # NEW: the canonical hybrid+graph SQL, loaded by app.js
-│   │   ├── prompts.js           # primitive-grammar system prompts
-│   │   └── config.js            # NEW: reads QUACK_HOST from build-injected meta
-│   └── functions/               # NEW: Cloudflare Pages Functions
-│       └── api/
-│           ├── embed.js         # OpenAI embeddings proxy (query-time)
-│           └── llm.js           # OpenAI chat completions streaming proxy
+│   └── poc/                     # NEW: the demo page
+│       ├── index.html
+│       ├── app.js               # duckdb-wasm + Quack client + direct OpenAI calls
+│       ├── retrieval.sql        # NEW: the canonical hybrid+graph SQL, loaded by app.js
+│       ├── prompts.js           # primitive-grammar system prompts
+│       └── config.js            # NEW, GITIGNORED: holds OPENAI_API_KEY + QUACK_HOST for Stage 1
+# (Stage 2 adds site/functions/api/{embed,llm}.js — not in Stage 1)
 ├── POC_PLAN.md                  # THIS FILE
 └── .env.example                 # UPDATE: add OPENAI_API_KEY, QUACK_HOST, QUACK_TOKEN
 ```
@@ -253,11 +258,12 @@ con.close()
    ```
    `QUACK_HOST` and `QUACK_TOKEN` come from `site/poc/config.js`, which is generated at build time from env vars.
 4. Load the canonical retrieval SQL once from `site/poc/retrieval.sql` (a single parameterized prepared statement that does VSS seed + FTS seed + RRF + pgq expand — all executed server-side on the native DuckDB via Quack).
-5. On user query submit:
-   a. POST query text to `/api/embed` (Pages Function — see §7) to get a 1536-dim vector.
-   b. Bind `$qvec` and `$qtext` into the prepared statement, execute against `pr.*` — single round-trip over Quack returns the top-10 cards with score breakdown (vss_rank, fts_rank, pgq_rank).
-   c. POST `{query, mode, retrieved}` to `/api/llm`.
+5. On user query submit (Stage 1 — browser calls OpenAI directly):
+   a. `fetch('https://api.openai.com/v1/embeddings', { headers: { Authorization: 'Bearer ' + OPENAI_API_KEY } })` to embed the query text → 1536-dim vector.
+   b. Bind `$qvec` and `$qtext` into the prepared statement, execute against `pr.*` over Quack — single round-trip returns top-10 cards with score breakdown (vss_rank, fts_rank, pgq_rank).
+   c. `fetch('https://api.openai.com/v1/chat/completions', { stream: true, ... })` with `{system: SYSTEM_PROMPT, user: formatPrompt(query, retrieved)}`.
    d. Stream the SSE response, tokenizing primitives as they arrive.
+   (In Stage 2 these direct calls become `fetch('/api/embed')` and `fetch('/api/llm')`. ~30 lines of code change.)
 
 **The canonical retrieval SQL [LOCKED] — `site/poc/retrieval.sql`:**
 
@@ -325,50 +331,61 @@ Use existing `site/styles.css` tokens. Do not reinvent visual style.
 
 ## 6. Local environment configuration **[Stage 1]**
 
-Stage 1 runs entirely locally. **No Cloudflare deployment in Stage 1.** All env vars live in `.env` and are loaded by `wrangler pages dev` and the Python build scripts.
+Stage 1 runs entirely locally. **No Cloudflare, no wrangler, no Pages Functions.** All config lives in `.env` (Python scripts) and `site/poc/config.js` (browser, gitignored).
 
-`.env` keys for Stage 1:
+`.env` keys:
 
 | Name | Used by | Source |
 |---|---|---|
-| `OPENAI_API_KEY` | `scripts/*.py`, `/api/embed`, `/api/llm` (via wrangler dev) | Pulled from the existing CF secret whose name is in `CF_SECRET_OPENAI_API_KEY_NAME`. Copy the value into local `.env`. |
+| `OPENAI_API_KEY` | `scripts/*.py` (build) AND injected into `site/poc/config.js` (browser) | Pulled from the existing CF secret whose name is in `CF_SECRET_OPENAI_API_KEY_NAME`. Copy the value into local `.env`. |
 | `QUACK_HOST` | `site/poc/config.js` (generated) | `localhost` |
-| `QUACK_TOKEN` | `serve_quack.sh`, `site/poc/config.js` | A throw-away token for local dev, e.g. `dev-token` |
+| `QUACK_TOKEN` | `serve_quack.sh`, `site/poc/config.js` | Throw-away token for local dev, e.g. `dev-token` |
 
-`site/poc/config.js` is generated by a tiny prepublish script run before `wrangler pages dev`:
+`scripts/generate_config_js.py` reads `.env` and writes `site/poc/config.js`:
 
-```sh
-# Run in setup; generates site/poc/config.js from .env
-uv run python -c "
+```python
+# scripts/generate_config_js.py — run once after editing .env
 import os, dotenv
 dotenv.load_dotenv()
-host  = os.environ['QUACK_HOST']
-token = os.environ['QUACK_TOKEN']
-open('site/poc/config.js','w').write(
-  f'export const QUACK_HOST = {host!r};\\nexport const QUACK_TOKEN = {token!r};\\n'
-)
-"
+open("site/poc/config.js","w").write(f"""\
+export const OPENAI_API_KEY = {os.environ['OPENAI_API_KEY']!r};
+export const QUACK_HOST     = {os.environ['QUACK_HOST']!r};
+export const QUACK_TOKEN    = {os.environ['QUACK_TOKEN']!r};
+""")
 ```
 
-(In Stage 2, the same script runs in the Pages build hook with the deployed values.)
+**CRITICAL — gitignore enforcement:** `site/poc/config.js` contains the OpenAI key in Stage 1. It MUST be in `.gitignore`. The fresh session should:
+1. Verify `.gitignore` contains `site/poc/config.js` (add it if not).
+2. Verify `git status` does not list `config.js` as tracked.
+3. Add a `git check-ignore site/poc/config.js` step to the build to catch regressions.
+
+Because the file holds a real secret, **never** browse the demo from a network the laptop is not exclusively on, and **never** commit the file. Stage 2 removes the key from `config.js` entirely.
 
 ## 6b. Cloudflare Pages configuration **[Stage 2 — for reference only]**
 
-When Stage 2 begins, set Pages env vars in the CF dashboard (*Settings → Environment variables → Production*):
+When Stage 2 begins, do four things together:
+
+1. Write `site/functions/api/embed.js` and `site/functions/api/llm.js` (see §7 — only built in Stage 2).
+2. Modify `site/poc/app.js` to fetch `/api/embed` and `/api/llm` instead of calling OpenAI directly. Remove `OPENAI_API_KEY` from `config.js`.
+3. Set Pages env vars in the CF dashboard (*Settings → Environment variables → Production*):
 
 | Name | Type |
 |---|---|
-| `OPENAI_API_KEY` | secret |
-| `QUACK_HOST` | env var (plain) — will be the CF Container's public hostname |
+| `OPENAI_API_KEY` | secret (used by Functions only) |
+| `QUACK_HOST` | env var — the CF Container's public hostname |
 | `QUACK_TOKEN` | secret |
 
 This PoC **standardizes the Cloudflare-side secret name to `OPENAI_API_KEY`** to match conventional Workers code. If `CF_SECRET_OPENAI_API_KEY_NAME` holds a different name, re-bind the key under `OPENAI_API_KEY` in the Pages project.
+
+4. Push the branch. Cloudflare Pages auto-deploys.
 
 `QUACK_TOKEN` is visible to the browser by design — it is a rate-limiting handle, not a strong secret. Stage 2 also adds a Worker reverse-proxy (§8b) that holds the real token and issues per-session tickets.
 
 ---
 
-## 7. The Pages Functions **[LOCKED]**
+## 7. The Pages Functions **[Stage 2 — not in Stage 1]**
+
+These do NOT exist in Stage 1. Stage 1's browser code calls OpenAI directly. Below is the Stage 2 spec, kept here so the migration is mechanical when the time comes.
 
 Two functions, both ~30-50 lines.
 
@@ -439,17 +456,26 @@ export async function onRequestPost({ request, env }) {
 
 ---
 
-## 8. Stage 2 — production hardening **[DEFERRED, documented]**
+## 8. Stage 2 — deployment **[DEFERRED, documented]**
 
-Stage 1 already uses VSS + FTS + duckpgq + Quack. Stage 2 is **not new features** — it is **moving the Quack server off the laptop and locking down access**.
+Stage 2 bundles three things together: write the Pages Functions, deploy the static site to Cloudflare Pages, and move the Quack server into a Cloudflare Container.
 
-### 8a. Cloudflare Container for the Quack server
+### 8a. Add Pages Functions to proxy OpenAI
 
-Replace `serve_quack.sh` on the laptop with a CF Container running the same DuckDB binary. Image is small: Alpine + DuckDB v1.5.3+ + the four extensions + the `prime_radiant_poc.duckdb` file. Roughly 80MB. Wrangler config binds the container to a Worker route. The `QUACK_HOST` env var swaps from the cloudflared tunnel to the container's public URL.
+The Pages Functions don't exist in Stage 1. Add them now (specs in §7):
 
-**Trigger to do this:** demo usage outgrows the laptop being on, OR the user wants a public demo URL that survives restarts.
+1. Create `site/functions/api/embed.js` and `site/functions/api/llm.js` per §7.
+2. Modify `site/poc/app.js` — replace direct `fetch('https://api.openai.com/...')` calls with `fetch('/api/embed')` and `fetch('/api/llm')`. The Quack/SQL code is unchanged.
+3. Remove `OPENAI_API_KEY` from `scripts/generate_config_js.py` output. The key now lives in Pages secrets, accessed by the Function via `env.OPENAI_API_KEY`.
+4. Test locally with `wrangler pages dev site` (this is when wrangler enters the picture).
 
-### 8b. Worker reverse-proxy for Quack
+### 8b. Cloudflare Container for the Quack server
+
+Replace `serve_quack.sh` on the laptop with a CF Container running the same DuckDB binary. Image is small: Alpine + DuckDB v1.5.3+ + the four extensions + the `prime_radiant_poc.duckdb` file. Roughly 80MB. Wrangler config binds the container to a Worker route. The `QUACK_HOST` env var swaps from `localhost` to the container's public URL.
+
+**Trigger:** Stage 1 validation passes AND we want a shareable URL.
+
+### 8c. Worker reverse-proxy for Quack
 
 Currently the browser holds `QUACK_TOKEN` and any client can read/write. Stage 2 fronts Quack with a Worker that:
 
@@ -459,15 +485,15 @@ Currently the browser holds `QUACK_TOKEN` and any client can read/write. Stage 2
 
 After this, the Worker holds the real Quack token; the browser holds a per-session ticket. Documented in CF docs as "Securing Quack with a Reverse Proxy" — we follow that pattern.
 
-### 8c. Embeddings → custom Worker AI (optional, cheaper)
+### 8d. Embeddings → custom Worker AI (optional, cheaper)
 
 Cloudflare Workers AI ships embedding models (e.g. `@cf/baai/bge-base-en-v1.5`, 768 dim). Free up to a daily quota. If the embedding budget ever becomes a concern (it will not at PoC scale, but might at the Liveness Machine demo scale), swap `/api/embed` to use Workers AI and re-embed the corpus with a Workers AI model. Dimension change = re-build embeddings + HNSW index.
 
-### 8d. Switch reasoning model
+### 8e. Switch reasoning model
 
 `POC_MODEL = "gpt-4o-mini"` is fine for the PoC. If/when we want to demonstrate the **local-llama endgame** from `MVP_PLAN.md`, swap `/api/llm` for a route that calls a llama.cpp server (could even be another CF Container running Gemma 3 4B GGUF). Same SSE contract — only the upstream changes.
 
-### 8e. What is **explicitly not** in Stage 2
+### 8f. What is **explicitly not** in Stage 2
 
 - @ducklings/workers (Worker-side DuckDB-Wasm). Documented earlier but superseded by the Quack-server design; we now own a full DuckDB.
 - Migrating retrieval into the Worker. The whole point of Quack is to keep retrieval in DuckDB. Don't reinvent.
@@ -519,19 +545,25 @@ uv run python scripts/bench_retrieval.py
 uv run python scripts/bench_quack_overhead.py
 # Outputs the wire-protocol cost in ms for typical queries.
 
-# === Phase D: browser + Pages Functions, locally ===
+# === Phase D: browser locally ===
 
 # 9. Configure local browser → local Quack
 echo "QUACK_HOST=localhost"   >> .env
 echo "QUACK_TOKEN=dev-token"  >> .env
+# OPENAI_API_KEY is already in .env from earlier steps.
 
-# 10. Generate site/poc/config.js from .env
-uv run python scripts/generate_config_js.py     # writes site/poc/config.js
+# 10. Verify .gitignore protects the generated config file
+grep -q '^site/poc/config.js$' .gitignore || echo 'site/poc/config.js' >> .gitignore
+git check-ignore site/poc/config.js     # must print the path (= it IS ignored)
 
-# 11. Preview with wrangler (already authed). Runs site/ static + Functions.
-wrangler pages dev site --compatibility-date=2026-05-01
-# Demo at http://localhost:8788/poc/
-# This is the final Stage 1 state. No tunnel, no deploy.
+# 11. Generate site/poc/config.js from .env (writes OPENAI_API_KEY + QUACK_* into JS)
+uv run python scripts/generate_config_js.py
+
+# 12. Serve site/ statically. No wrangler, no Functions, just files.
+python -m http.server 8000 --directory site
+# Demo at http://localhost:8000/poc/
+# Browser DuckDB-Wasm connects to localhost:9494 Quack and calls OpenAI directly.
+# Stage 1 is now fully operational locally.
 ```
 
 **Stage 1 ends here.** When ready to make it public, follow Stage 2 in §8.
@@ -547,7 +579,7 @@ Two layers: quantitative (from §13 benchmark) + qualitative (running the scenar
 2. Best retrieval mode achieves **recall@5 ≥ 0.5** on the same set.
 3. Server-side retrieval latency p99 < 50ms (native), < 200ms (over Quack from same machine).
 
-**Qualitative gate** (from the local browser running each of the §14 scenarios end-to-end):
+**Qualitative gate** (from the local browser at `http://localhost:8000/poc/` running each of the §14 scenarios end-to-end):
 4. **Cold load:** duckdb-wasm + Quack handshake finish in < 3s on localhost.
 5. **Primitive emission per scenario:** the response emits **at least the primitive types listed in `expected_primitives`** for that scenario (each scenario declares which primitives it should elicit).
 6. **No hallucinated cards:** ≥ 90% of `<|machine|>` references resolve to a card ID actually in the retrieved-cards list (locally we can be strict — no network variance).
@@ -784,12 +816,15 @@ Step order. **No Cloudflare deploy steps in Stage 1.**
 8. Implement `scripts/local_demo.py`, `scripts/bench_retrieval.py`, `scripts/bench_quack_overhead.py` per §13.
 9. Run benchmarks. Commit `data/poc/BENCH_RESULTS.md` to the branch (this is committed; parquet and .duckdb are not).
 10. **Gate check:** if §10 quantitative gates fail, debug retrieval (tune RRF weights, pgq score multiplier in `retrieval.sql`) before any browser work. Iterate on benchmarks until ≥12/15 scenarios show their `must_appear` cards in top-10.
-11. Implement `site/poc/{index.html, app.js, retrieval.sql, prompts.js, config.js}` per §5. The onboarding panel that renders scenarios is non-optional.
-12. Implement `site/functions/api/{embed.js, llm.js}` per §7.
-13. `wrangler pages dev site` — full local demo at `http://localhost:8788/poc/`.
-14. **Manual run-through:** click through all 15 scenarios in the local browser. Record per-scenario pass/fail (per §10 criteria) in `POC_RESULTS.md`.
-15. Report back to user with: benchmark numbers, scenario pass-rate, and a recommendation (proceed to Stage 2 / iterate / pivot to local llama).
+11. Implement `site/poc/{index.html, app.js, retrieval.sql, prompts.js}` per §5. **The onboarding panel that renders scenarios is non-optional** — users need scaffolding for the novel interaction shape. Browser code makes direct `fetch` calls to `https://api.openai.com/...` using `OPENAI_API_KEY` from `config.js`.
+12. **Do NOT** implement `site/functions/api/*` — those are Stage 2 only.
+13. Run `scripts/generate_config_js.py`. Verify `site/poc/config.js` is gitignored (`git check-ignore site/poc/config.js` must print the path).
+14. `python -m http.server 8000 --directory site` — full local demo at `http://localhost:8000/poc/`.
+15. **Manual run-through:** click through all 15 scenarios in the local browser. Record per-scenario pass/fail (per §10 criteria) in `POC_RESULTS.md`.
+16. Report back to user with: benchmark numbers, scenario pass-rate, and a recommendation (proceed to Stage 2 / iterate / pivot to local llama).
 
 **Do not** modify files under `research/`, `phase-*-TODO-*/`, or `prime_radiant/`. The PoC is additive to `site/`, `scripts/`, `tests/`, and `data/poc/` only.
 
-**Do not** attempt Cloudflare deployment, `cloudflared tunnel`, or CF Container setup as part of Stage 1. Those are Stage 2 (§8).
+**Do not** install wrangler, write Pages Functions, run `cloudflared tunnel`, or set up CF Containers as part of Stage 1. Those are Stage 2 (§8).
+
+**Do not** commit `site/poc/config.js` — it contains the OpenAI API key in Stage 1. Verify gitignore at every step where config is regenerated.
