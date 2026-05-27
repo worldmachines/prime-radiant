@@ -17,8 +17,14 @@ const CHAT_MODEL = "gpt-4o-mini";
 const AGENT_MAX_ITERS = 3;
 const AGENT_INITIAL_K = 10;
 const AGENT_FOLLOWUP_K = 6;
+const AGENT_MAX_TURNS = 5;
 const OPEN_TAG = "<|retrieve|>";
 const CLOSE_TAG = "<|/retrieve|>";
+
+// USD per 1M tokens. Mirrors scripts/_serve_app.py constants.
+const PRICE_PER_M_INPUT_TOKENS  = 0.15;
+const PRICE_PER_M_OUTPUT_TOKENS = 0.60;
+const PRICE_PER_M_EMBED_TOKENS  = 0.02;
 
 const SYSTEM_PROMPT_QUERY = `You are the Prime Radiant — a civilizational reasoning system grounded in a
 curated catalog of 234 Machine Cards. You answer by citing them inline using a
@@ -100,10 +106,24 @@ export async function onRequestPost({ request, env, waitUntil }) {
     const k = Number.isFinite(payload.k) ? payload.k : AGENT_INITIAL_K;
     if (!query) return badRequest("missing 'query'");
 
+    // Validate + normalize history.
+    const rawHistory = Array.isArray(payload.history) ? payload.history : [];
+    const history = rawHistory
+        .filter(m => m && typeof m === "object")
+        .map(m => ({
+            role: String(m.role || "user"),
+            content: String(m.content || "").slice(0, 8000),
+        }));
+    const userTurnsSoFar = history.filter(m => m.role === "user").length;
+    if (userTurnsSoFar >= AGENT_MAX_TURNS) {
+        return badRequest(`conversation already at the ${AGENT_MAX_TURNS}-turn limit`);
+    }
+
     // Logging context — populated by runAgent, written to D1 (if bound) at end.
     const logCtx = {
         ts: new Date().toISOString(),
         query, mode, k,
+        turn: userTurnsSoFar + 1,
         iters: 0,
         sub_queries: [],
         total_cards: 0,
@@ -121,7 +141,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
     const sendEvent = (obj) => writer.write(enc.encode(`data: ${JSON.stringify(obj)}\n\n`));
 
-    runAgent({ query, mode, k, env, sendEvent, logCtx }).catch(async (e) => {
+    runAgent({ query, mode, k, env, sendEvent, logCtx, history }).catch(async (e) => {
         logCtx.error = String(e.message ?? e).slice(0, 300);
         try { await sendEvent({ type: "error", message: logCtx.error }); } catch {}
     }).finally(async () => {
@@ -145,16 +165,22 @@ export async function onRequestPost({ request, env, waitUntil }) {
 // Skips silently if no D1 binding is configured on the Pages project.
 async function logToD1(env, c) {
     if (!env.QUERY_LOG_DB) return;
+    const u = c.usage || {};
     try {
         await env.QUERY_LOG_DB.prepare(
             `INSERT INTO queries
-             (ts, query, mode, k, iters, sub_queries, total_cards,
-              response_chars, total_ms, country, ua_hash, error)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+             (ts, query, mode, k, turn, iters, sub_queries, total_cards,
+              response_chars, total_ms,
+              embed_tokens, prompt_tokens, completion_tokens, cost_usd,
+              country, ua_hash, error)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         ).bind(
-            c.ts, c.query, c.mode, c.k, c.iters,
+            c.ts, c.query, c.mode, c.k, c.turn ?? null, c.iters,
             JSON.stringify(c.sub_queries), c.total_cards,
-            c.response_chars, c.total_ms, c.country, c.ua_hash, c.error,
+            c.response_chars, c.total_ms,
+            u.embed_tokens ?? null, u.prompt_tokens ?? null,
+            u.completion_tokens ?? null, u.cost_usd ?? null,
+            c.country, c.ua_hash, c.error,
         ).run();
     } catch (e) {
         console.error("D1 insert failed:", e);
@@ -171,20 +197,23 @@ async function shortHash(s) {
 }
 
 
-async function runAgent({ query, mode, k, env, sendEvent, logCtx }) {
+async function runAgent({ query, mode, k, env, sendEvent, logCtx, history = [] }) {
     const systemPrompt = mode === "story" ? SYSTEM_PROMPT_STORY : SYSTEM_PROMPT_QUERY;
+    const usage = { embed_tokens: 0, prompt_tokens: 0, completion_tokens: 0 };
 
-    // Initial retrieve.
+    // Initial retrieve for the current turn (fresh; not biased by prior turns).
     const t0 = Date.now();
-    const initialCards = await embedAndRetrieve(query, k, env);
+    const initialCards = await embedAndRetrieve(query, k, env, usage);
     logCtx.total_cards += initialCards.length;
     await sendEvent({
         type: "retrieval", iter: 0, query, is_initial: true,
         cards: initialCards, elapsed_ms: Date.now() - t0,
     });
 
+    // Multi-turn: [system, ...history, current_user_with_retrieval]
     const messages = [
         { role: "system", content: systemPrompt },
+        ...history,
         { role: "user", content: buildUserPrompt(query, mode, initialCards) },
     ];
 
@@ -197,7 +226,7 @@ async function runAgent({ query, mode, k, env, sendEvent, logCtx }) {
                 "\n\n[FINAL RETRIEVAL — synthesize the answer now; do not emit any more <|retrieve|>...<|/retrieve|> requests.]";
         }
         const { textBeforeRetrieve, subquery } = await streamUntilRetrieve({
-            env, messages, sendEvent, canRetrieve: !isLast,
+            env, messages, sendEvent, canRetrieve: !isLast, usage,
         });
         totalText += textBeforeRetrieve;
         if (!subquery) break;
@@ -205,7 +234,7 @@ async function runAgent({ query, mode, k, env, sendEvent, logCtx }) {
         iters += 1;
         logCtx.sub_queries.push(subquery);
         const t1 = Date.now();
-        const more = await embedAndRetrieve(subquery, AGENT_FOLLOWUP_K, env);
+        const more = await embedAndRetrieve(subquery, AGENT_FOLLOWUP_K, env, usage);
         logCtx.total_cards += more.length;
         await sendEvent({
             type: "retrieval", iter: iters, query: subquery, is_initial: false,
@@ -226,13 +255,20 @@ async function runAgent({ query, mode, k, env, sendEvent, logCtx }) {
     }
     logCtx.iters = iters;
     logCtx.response_chars = totalText.length;
-    await sendEvent({ type: "done", iters });
+    const cost = (
+        usage.prompt_tokens     * PRICE_PER_M_INPUT_TOKENS  / 1_000_000 +
+        usage.completion_tokens * PRICE_PER_M_OUTPUT_TOKENS / 1_000_000 +
+        usage.embed_tokens      * PRICE_PER_M_EMBED_TOKENS  / 1_000_000
+    );
+    const usagePayload = { ...usage, cost_usd: Number(cost.toFixed(8)) };
+    logCtx.usage = usagePayload;
+    await sendEvent({ type: "done", iters, usage: usagePayload });
 }
 
 
 // ---- helpers ----
 
-async function embedAndRetrieve(text, k, env) {
+async function embedAndRetrieve(text, k, env, usage) {
     const er = await fetch("https://api.openai.com/v1/embeddings", {
         method: "POST",
         headers: {
@@ -243,6 +279,7 @@ async function embedAndRetrieve(text, k, env) {
     });
     if (!er.ok) throw new Error(`embed ${er.status}: ${await er.text()}`);
     const ed = await er.json();
+    if (usage) usage.embed_tokens += (ed.usage?.total_tokens ?? ed.usage?.prompt_tokens ?? 0);
     const qvec = ed.data[0].embedding;
 
     const rr = await fetch(RETRIEVE_URL, {
@@ -256,7 +293,7 @@ async function embedAndRetrieve(text, k, env) {
 }
 
 
-async function streamUntilRetrieve({ env, messages, sendEvent, canRetrieve }) {
+async function streamUntilRetrieve({ env, messages, sendEvent, canRetrieve, usage }) {
     const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: {
@@ -268,6 +305,7 @@ async function streamUntilRetrieve({ env, messages, sendEvent, canRetrieve }) {
             messages,
             temperature: 0.4,
             stream: true,
+            stream_options: { include_usage: true },
         }),
     });
     if (!upstream.ok || !upstream.body) {
@@ -309,6 +347,12 @@ async function streamUntilRetrieve({ env, messages, sendEvent, canRetrieve }) {
                 if (p === "[DONE]") break;
                 let j;
                 try { j = JSON.parse(p); } catch { continue; }
+                // OpenAI emits a final SSE event with empty choices but a
+                // usage block when stream_options.include_usage is set.
+                if (j.usage && usage) {
+                    usage.prompt_tokens     += j.usage.prompt_tokens     || 0;
+                    usage.completion_tokens += j.usage.completion_tokens || 0;
+                }
                 const delta = j.choices?.[0]?.delta?.content ?? "";
                 if (!delta) continue;
                 accumulated += delta;

@@ -46,7 +46,12 @@
         <code>&lt;|signal|&gt;</code>, <code>&lt;|trace|&gt;</code>,
         <code>&lt;|new_machine|&gt;</code>.
       </p>
-      <p class="poc-status" id="status">Initializing DuckDB-Wasm and connecting to local Quack…</p>
+      <p class="poc-status" id="status">Connecting to retrieval server…</p>
+      <p class="cost-meter" id="cost-meter" hidden>
+        <span class="cost-meter__session" id="cost-session">session: $0.0000</span>
+        <span class="cost-meter__day" id="cost-day">today: $0.0000 / $5</span>
+        <span class="cost-meter__global" id="cost-global" hidden>all users: —</span>
+      </p>
     </section>
 
     <section class="poc-grid container">
@@ -57,16 +62,32 @@
         <div id="scenarios" class="scenarios-list" aria-live="polite">
           <p class="poc-muted">Loading scenarios…</p>
         </div>
+
+        <h2 class="poc-section-title">Past inquiries</h2>
+        <p class="poc-section-sub">Saved in this browser only. <a href="logbook.html">Open logbook →</a></p>
+        <ul id="past-inquiries" class="past-inquiries" aria-live="polite">
+          <li class="poc-muted">None yet.</li>
+        </ul>
       </aside>
 
       <section class="poc-workbench" aria-labelledby="query-title">
-        <h2 id="query-title" class="poc-section-title">Query</h2>
+        <div class="workbench-head">
+          <h2 id="query-title" class="poc-section-title">Inquiry</h2>
+          <div class="workbench-meta">
+            <span id="turn-counter" class="turn-counter">Turn 1 of 5</span>
+            <button type="button" id="reset-convo" class="btn btn--mini">New inquiry</button>
+            <a class="btn btn--mini" href="logbook.html">Logbook</a>
+          </div>
+        </div>
+
+        <ol id="conversation" class="conversation" aria-live="polite"></ol>
+
         <form id="query-form" class="query-form">
           <textarea
             id="query"
             name="query"
-            rows="5"
-            placeholder="e.g. How does Amsterdam 1650 couple to AWS 2006?"
+            rows="4"
+            placeholder="e.g. What machine are we inside without realizing it?"
             autocomplete="off"
             spellcheck="true"></textarea>
           <div class="query-controls">
@@ -78,16 +99,11 @@
               </select>
             </label>
             <button type="submit" id="run" class="btn btn--accent" disabled>
-              Run
+              Send
             </button>
             <button type="button" id="cancel" class="btn" hidden>Cancel</button>
           </div>
         </form>
-
-        <h2 class="poc-section-title">Response</h2>
-        <div id="response" class="response-panel" aria-live="polite">
-          <p class="poc-muted">Submit a query above or click a scenario.</p>
-        </div>
       </section>
 
       <aside class="poc-retrieval" aria-labelledby="retrieval-title">

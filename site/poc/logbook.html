@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prime Radiant — Logbook</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__page">Logbook</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="./">Inquiry</a>
+        <a href="../">Home</a>
+        <a href="../phase-1/cards/index.html">Cards</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="poc-main">
+
+    <section class="poc-intro container">
+      <p class="kicker kicker--accent">Logbook</p>
+      <h1 class="poc-title">Your saved inquiries</h1>
+      <p class="lede">
+        Every multi-turn inquiry you run on this site is saved locally in
+        your browser — never sent to a server. Download any inquiry as
+        Markdown, import one from a file, or wipe the lot.
+      </p>
+      <p class="poc-status" id="lb-status">Loading…</p>
+    </section>
+
+    <section class="container logbook-toolbar">
+      <div class="logbook-toolbar__counts" id="lb-counts">—</div>
+      <div class="logbook-toolbar__actions">
+        <label class="btn btn--mini" for="lb-import">
+          Import .md
+          <input type="file" id="lb-import" accept=".md,.markdown,text/markdown,text/plain" hidden>
+        </label>
+        <button type="button" id="lb-export-all" class="btn btn--mini">Download all (.md)</button>
+        <button type="button" id="lb-clear-all" class="btn btn--mini btn--danger">Clear all</button>
+      </div>
+    </section>
+
+    <section class="container">
+      <ol id="lb-list" class="logbook-list" aria-live="polite">
+        <li class="poc-muted">No inquiries yet — head back to the <a href="./">Inquiry page</a> to start one.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <script type="module" src="./logbook.js"></script>
+</body>
+</html>

@@ -21,11 +21,16 @@ CREATE TABLE IF NOT EXISTS queries (
   query           TEXT NOT NULL,
   mode            TEXT NOT NULL,
   k               INTEGER NOT NULL,
+  turn            INTEGER,              -- which user-turn in the conversation
   iters           INTEGER NOT NULL,
   sub_queries     TEXT NOT NULL,        -- JSON array of strings
   total_cards     INTEGER NOT NULL,
   response_chars  INTEGER NOT NULL,
   total_ms        INTEGER,
+  embed_tokens    INTEGER,
+  prompt_tokens   INTEGER,
+  completion_tokens INTEGER,
+  cost_usd        REAL,
   country         TEXT,                 -- CF-IPCountry header value
   ua_hash         TEXT,                 -- short hash of UA, not the raw UA
   error           TEXT                  -- null on success

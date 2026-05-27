@@ -19,15 +19,91 @@ import { marked } from "https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm";
 // in one SSE response with typed events. Local dev: scripts/_serve_app.py.
 // Prod: site/functions/api/agent.js (Pages Function).
 
-const $status     = document.getElementById("status");
-const $queryEl    = document.getElementById("query");
-const $modeEl     = document.getElementById("mode");
-const $runBtn     = document.getElementById("run");
-const $cancelBtn  = document.getElementById("cancel");
-const $form       = document.getElementById("query-form");
-const $response   = document.getElementById("response");
-const $retrieval  = document.getElementById("retrieval");
-const $scenarios  = document.getElementById("scenarios");
+const $status        = document.getElementById("status");
+const $queryEl       = document.getElementById("query");
+const $modeEl        = document.getElementById("mode");
+const $runBtn        = document.getElementById("run");
+const $cancelBtn     = document.getElementById("cancel");
+const $form          = document.getElementById("query-form");
+const $retrieval     = document.getElementById("retrieval");
+const $scenarios     = document.getElementById("scenarios");
+const $conversation  = document.getElementById("conversation");
+const $turnCounter   = document.getElementById("turn-counter");
+const $resetBtn      = document.getElementById("reset-convo");
+const $pastInquiries = document.getElementById("past-inquiries");
+const $costMeter     = document.getElementById("cost-meter");
+const $costSession   = document.getElementById("cost-session");
+const $costDay       = document.getElementById("cost-day");
+const $costGlobal    = document.getElementById("cost-global");
+
+const MAX_TURNS = 5;
+const DAILY_BUDGET_USD = 5.00;
+const WARN_FRACTION = 0.80;
+
+// Per-session cost (resets on page reload). Cumulative across all turns.
+let sessionCostUsd = 0;
+
+// Daily cost persists in localStorage under a date key.
+const DAILY_COST_KEY = "prime-radiant-cost-by-date";
+function todayKey() { return new Date().toISOString().slice(0, 10); }
+
+function loadDailyCost() {
+    try {
+        const m = JSON.parse(localStorage.getItem(DAILY_COST_KEY) || "{}");
+        return m[todayKey()] || 0;
+    } catch { return 0; }
+}
+function addDailyCost(delta) {
+    if (!delta) return;
+    try {
+        const m = JSON.parse(localStorage.getItem(DAILY_COST_KEY) || "{}");
+        m[todayKey()] = (m[todayKey()] || 0) + delta;
+        // Prune entries older than 14 days.
+        const cutoff = new Date(Date.now() - 14*24*60*60*1000).toISOString().slice(0, 10);
+        for (const k of Object.keys(m)) if (k < cutoff) delete m[k];
+        localStorage.setItem(DAILY_COST_KEY, JSON.stringify(m));
+    } catch {}
+}
+
+function formatUsd(n) {
+    if (n < 0.001) return `$${n.toFixed(6)}`;
+    return `$${n.toFixed(4)}`;
+}
+
+function refreshCostMeter() {
+    if ($costMeter.hidden) $costMeter.hidden = false;
+    $costSession.textContent = `session: ${formatUsd(sessionCostUsd)}`;
+    const today = loadDailyCost();
+    $costDay.textContent = `today: ${formatUsd(today)} / $${DAILY_BUDGET_USD.toFixed(2)}`;
+    $costMeter.classList.toggle("cost-meter--warn", today >= DAILY_BUDGET_USD * WARN_FRACTION);
+    $costMeter.classList.toggle("cost-meter--over", today >= DAILY_BUDGET_USD);
+}
+
+function recordCost(usage) {
+    if (!usage || typeof usage.cost_usd !== "number") return;
+    sessionCostUsd += usage.cost_usd;
+    addDailyCost(usage.cost_usd);
+    refreshCostMeter();
+    // Refresh the global counter shortly after; the new write should be visible.
+    setTimeout(refreshGlobalStats, 500);
+}
+
+async function refreshGlobalStats() {
+    try {
+        const r = await fetch("/api/stats", { cache: "no-store" });
+        if (!r.ok) return;
+        const j = await r.json();
+        if (j.all_time_cost_usd == null) {
+            $costGlobal.hidden = true;
+            return;
+        }
+        $costGlobal.hidden = false;
+        $costGlobal.textContent =
+            `all users: ${formatUsd(j.all_time_cost_usd)} · ${j.all_time_queries} queries`;
+    } catch {
+        // ignore — global stats are best-effort
+    }
+}
 
 // The model name is set server-side (Pages Function / local _serve_app.py).
 // Browser only knows the abstract endpoint.
@@ -46,6 +122,62 @@ function setStatus(msg, kind = "info") {
 
 let scenariosData = null;
 let activeAbort = null;
+
+// ----------------------------------------------------------------------------
+// Conversation state. `conversation` is the full history of completed turns
+// plus (during streaming) one in-progress assistant turn.
+//
+// Shape:
+//   [{ role: "user",      content: string },
+//    { role: "assistant", content: string,
+//      retrievalSteps: [retrievalEvent], iters: number,
+//      mode: "query"|"story", streaming?: true }]
+// ----------------------------------------------------------------------------
+let conversation = [];
+
+function userTurnCount() {
+    return conversation.filter(m => m.role === "user").length;
+}
+function nextTurnIndex() { return userTurnCount() + 1; }
+function reachedLimit()  { return userTurnCount() >= MAX_TURNS; }
+
+function updateTurnCounter() {
+    const n = userTurnCount();
+    const next = n + 1;
+    if (reachedLimit()) {
+        $turnCounter.textContent = `Conversation full (${n}/${MAX_TURNS}) — start a new one`;
+        $turnCounter.classList.add("turn-counter--full");
+    } else {
+        $turnCounter.textContent = `Turn ${next} of ${MAX_TURNS}`;
+        $turnCounter.classList.remove("turn-counter--full");
+    }
+    $queryEl.disabled = reachedLimit();
+    if (!reachedLimit() && !activeAbort) $runBtn.disabled = false;
+    else if (reachedLimit()) $runBtn.disabled = true;
+}
+
+function resetConversation() {
+    if (activeAbort) activeAbort.abort();
+    conversation = [];
+    currentCardsById = new Map();
+    delete window.__convoId;
+    delete window.__convoStarted;
+    $conversation.innerHTML = "";
+    $retrieval.innerHTML = '<li class="poc-muted">No retrievals yet.</li>';
+    $queryEl.value = "";
+    saveDraft();
+    updateTurnCounter();
+    renderPastInquiries();
+    setStatus("New inquiry — ready.", "ready");
+}
+
+// Serializable history to send to /api/agent: every completed turn (drop the
+// streaming one if any), with retrievalSteps stripped (server doesn't need them).
+function buildHistoryForRequest() {
+    return conversation
+        .filter(m => !m.streaming)
+        .map(m => ({ role: m.role, content: m.content }));
+}
 
 
 // --- shared floating tooltip (hover-preview of cards) ------------------
@@ -213,12 +345,12 @@ $modeEl.addEventListener("change", saveDraft);
 //   { type: "delta",     content }
 //   { type: "done",      iters }
 //   { type: "error",     message }
-async function streamAgent(query, mode, k, handlers, signal) {
+async function streamAgent(query, mode, k, history, handlers, signal) {
     const r = await fetch("/api/agent", {
         method: "POST",
         signal,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, mode, k }),
+        body: JSON.stringify({ query, mode, k, history }),
     });
     if (!r.ok || !r.body) throw new Error(`/api/agent ${r.status}: ${await r.text()}`);
     const reader = r.body.getReader();
@@ -322,9 +454,37 @@ function renderResponse(text) {
     html = html.replace(/§§PRIM-(\d+)§§/g, (_, i) => placeholders[Number(i)] || "");
     return html;
 }
-function setResponseText(text) {
-    $response.innerHTML = renderResponse(text);
-    wireMachineChipHovers();
+// Per-turn renderers — append/update DOM in $conversation.
+function renderUserTurn(text) {
+    const li = document.createElement("li");
+    li.className = "convo-turn convo-turn--user";
+    li.innerHTML = `<div class="convo-turn__role">you</div><div class="convo-turn__body"></div>`;
+    li.querySelector(".convo-turn__body").textContent = text;
+    $conversation.appendChild(li);
+    li.scrollIntoView({ behavior: "smooth", block: "end" });
+    return li;
+}
+
+function renderAssistantTurn() {
+    const li = document.createElement("li");
+    li.className = "convo-turn convo-turn--assistant is-streaming";
+    li.innerHTML = `
+        <div class="convo-turn__role">prime radiant</div>
+        <div class="convo-turn__body response-panel"></div>
+    `;
+    $conversation.appendChild(li);
+    li.scrollIntoView({ behavior: "smooth", block: "end" });
+    return li;
+}
+
+function updateAssistantBody(li, text) {
+    const body = li.querySelector(".convo-turn__body");
+    body.innerHTML = renderResponse(text);
+    wireMachineChipHovers(body);
+}
+
+function finishAssistantTurn(li) {
+    li.classList.remove("is-streaming");
 }
 
 
@@ -439,13 +599,12 @@ function renderRetrievalItem(c) {
         return li;
 }
 
-// After response render, wire hover-previews on all <a.prim-machine> chips
-// whose card-id we know from the current retrieved set.
-function wireMachineChipHovers() {
-    if (!currentCardsById.size) return;
-    for (const a of $response.querySelectorAll("a.prim-machine")) {
+// After response render, wire hover-previews on <a.prim-machine> chips in a
+// given DOM scope whose card-id we know.
+function wireMachineChipHovers(scope) {
+    if (!currentCardsById.size || !scope) return;
+    for (const a of scope.querySelectorAll("a.prim-machine")) {
         const href = a.getAttribute("href") || "";
-        // href is `../phase-1/cards/<slug>.html`; reverse-lookup the id.
         const slug = href.replace("../phase-1/cards/", "").replace(".html", "");
         let card = null;
         for (const c of currentCardsById.values()) {
@@ -458,50 +617,67 @@ function wireMachineChipHovers() {
 
 // --- form handling ---
 async function runQuery(query, mode) {
+    if (reachedLimit()) {
+        setStatus("Conversation is full — click \"New conversation\" to start over.", "error");
+        return;
+    }
     setStatus("Starting agent…");
-    $response.classList.add("is-streaming");
-    setResponseText("");
-    $retrieval.innerHTML = '<li class="poc-muted">Retrieving…</li>';
+
+    // Push the user turn into state + UI; render an empty assistant turn next.
+    conversation.push({ role: "user", content: query });
+    renderUserTurn(query);
+    const asstLi = renderAssistantTurn();
+    const asstTurn = {
+        role: "assistant", content: "", mode,
+        retrievalSteps: [], iters: 0, streaming: true,
+    };
+    conversation.push(asstTurn);
+
+    // Build the history to send (everything except this in-progress turn).
+    const historyForRequest = buildHistoryForRequest()
+        // drop the user turn we just pushed; server adds it via `query`
+        .slice(0, -1);
+
     activeAbort = new AbortController();
     $runBtn.disabled = true;
     $cancelBtn.hidden = false;
+    $queryEl.value = "";
+    saveDraft();
 
-    // Aggregate state across retrieval steps.
-    const allCards = new Map();          // id → card (for friendly-name lookup)
-    const retrievalSteps = [];           // [{iter, query, cards, elapsed_ms, is_initial}]
-    let full = "";
     const t0 = performance.now();
     let firstTokenAt = null;
 
     try {
-        await streamAgent(query, mode, 8, {
+        await streamAgent(query, mode, 8, historyForRequest, {
             retrieval: ev => {
-                retrievalSteps.push(ev);
-                for (const c of ev.cards) allCards.set(c.id, c);
-                currentCardsById = allCards;
-                renderRetrievalSteps(retrievalSteps);
+                asstTurn.retrievalSteps.push(ev);
+                for (const c of ev.cards) currentCardsById.set(c.id, c);
+                renderRetrievalSteps(combineSteps());
                 if (ev.is_initial) {
                     setStatus(`Initial retrieval: ${ev.cards.length} cards in ${ev.elapsed_ms} ms…`);
                 } else {
-                    setStatus(`Follow-up retrieval #${ev.iter}: "${ev.query}" — ${ev.cards.length} cards in ${ev.elapsed_ms} ms…`);
+                    setStatus(`Follow-up #${ev.iter}: "${ev.query}" — ${ev.cards.length} cards in ${ev.elapsed_ms} ms…`);
                 }
             },
             delta: ev => {
                 if (firstTokenAt === null) firstTokenAt = performance.now() - t0;
-                full += ev.content;
-                setResponseText(full);
+                asstTurn.content += ev.content;
+                updateAssistantBody(asstLi, asstTurn.content);
             },
             done: ev => {
+                asstTurn.iters = ev.iters;
+                if (ev.usage) recordCost(ev.usage);
                 const total = performance.now() - t0;
-                const iterText = ev.iters > 0 ? ` · ${ev.iters} agentic retrieval${ev.iters === 1 ? "" : "s"}` : "";
+                const iterText = ev.iters > 0
+                    ? ` · ${ev.iters} agentic retrieval${ev.iters === 1 ? "" : "s"}` : "";
+                const costText = ev.usage
+                    ? ` · ${formatUsd(ev.usage.cost_usd)}` : "";
                 setStatus(
-                    `Done — first token ${Math.round(firstTokenAt ?? 0)} ms · total ${(total/1000).toFixed(1)} s${iterText}.`,
+                    `Done — first token ${Math.round(firstTokenAt ?? 0)} ms · total ${(total/1000).toFixed(1)} s${iterText}${costText}.`,
                     "ready",
                 );
             },
-            error: ev => {
-                setStatus(`Error: ${ev.message}`, "error");
-            },
+            error: ev => { setStatus(`Error: ${ev.message}`, "error"); },
         }, activeAbort.signal);
     } catch (err) {
         if (err.name === "AbortError") {
@@ -510,17 +686,140 @@ async function runQuery(query, mode) {
             console.error(err);
             setStatus(`Error: ${err.message}`, "error");
             const errEl = document.createElement("div");
-            errEl.style.color = "#b03425";
-            errEl.style.fontFamily = "var(--ff-mono)";
-            errEl.style.fontSize = "0.85rem";
+            errEl.className = "convo-turn__error";
             errEl.textContent = err.message;
-            $response.appendChild(errEl);
+            asstLi.appendChild(errEl);
         }
     } finally {
-        $response.classList.remove("is-streaming");
-        $runBtn.disabled = false;
+        delete asstTurn.streaming;
+        finishAssistantTurn(asstLi);
         $cancelBtn.hidden = true;
         activeAbort = null;
+        updateTurnCounter();
+        persistConversation();
+    }
+}
+
+// All retrieval steps from all assistant turns so far, in order.
+function combineSteps() {
+    return conversation
+        .filter(m => m.role === "assistant")
+        .flatMap(m => m.retrievalSteps);
+}
+
+// --- localStorage persistence (foundation for the logbook page) ---
+const STORAGE_KEY = "prime-radiant-logbook";
+
+function loadAllInquiries() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+    catch { return []; }
+}
+
+function formatInquiryTime(iso) {
+    try {
+        const d = new Date(iso);
+        const now = new Date();
+        if (d.toDateString() === now.toDateString()) {
+            return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+        return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    } catch { return ""; }
+}
+
+function renderPastInquiries() {
+    const all = loadAllInquiries();
+    if (!all.length) {
+        $pastInquiries.innerHTML = '<li class="poc-muted">None yet.</li>';
+        return;
+    }
+    // Sort most-recent first; show up to 12 in the side panel.
+    const sorted = [...all].sort((a, b) =>
+        String(b.updated_at).localeCompare(String(a.updated_at)));
+    $pastInquiries.innerHTML = "";
+    for (const inq of sorted.slice(0, 12)) {
+        const firstUser = inq.messages.find(m => m.role === "user");
+        if (!firstUser) continue;
+        const turns = inq.messages.filter(m => m.role === "user").length;
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "past-inquiry-btn";
+        if (inq.id === window.__convoId) btn.setAttribute("aria-current", "true");
+        btn.innerHTML = `
+            <span class="past-inquiry-head">
+                <span class="past-inquiry-time">${escapeHtml(formatInquiryTime(inq.updated_at))}</span>
+                <span class="past-inquiry-turns">${turns}T</span>
+            </span>
+            <span class="past-inquiry-preview"></span>
+        `;
+        btn.querySelector(".past-inquiry-preview").textContent =
+            firstUser.content.replace(/\s+/g, " ").slice(0, 95);
+        btn.addEventListener("click", () => loadInquiry(inq.id));
+        li.appendChild(btn);
+        $pastInquiries.appendChild(li);
+    }
+}
+
+function loadInquiry(id) {
+    const inq = loadAllInquiries().find(c => c.id === id);
+    if (!inq) return;
+    if (activeAbort) activeAbort.abort();
+    window.__convoId = inq.id;
+    window.__convoStarted = inq.started_at;
+    conversation = inq.messages.map(m => ({
+        role: m.role,
+        content: m.content,
+        mode: m.mode || "query",
+        iters: m.iters || 0,
+        retrievalSteps: [],   // card details aren't persisted; show empty
+    }));
+    $conversation.innerHTML = "";
+    for (const m of conversation) {
+        if (m.role === "user") {
+            renderUserTurn(m.content);
+        } else {
+            const li = renderAssistantTurn();
+            li.classList.remove("is-streaming");
+            updateAssistantBody(li, m.content);
+        }
+    }
+    $retrieval.innerHTML =
+        '<li class="poc-muted">Past inquiry loaded. Card details from prior turns aren\'t cached; continue the inquiry to fetch fresh ones.</li>';
+    updateTurnCounter();
+    renderPastInquiries();   // update active highlight
+    setStatus(`Loaded inquiry from ${formatInquiryTime(inq.updated_at)} — continue or start new.`, "ready");
+}
+
+function persistConversation() {
+    if (conversation.length === 0) return;
+    try {
+        const all = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        // Update or insert the current conversation by session id.
+        if (!window.__convoId) window.__convoId = String(Date.now());
+        const entry = {
+            id: window.__convoId,
+            started_at: window.__convoStarted || (window.__convoStarted = new Date().toISOString()),
+            updated_at: new Date().toISOString(),
+            messages: conversation.map(m => ({
+                role: m.role,
+                content: m.content,
+                mode: m.mode,
+                iters: m.iters,
+                retrievalSteps: (m.retrievalSteps || []).map(s => ({
+                    iter: s.iter, query: s.query, is_initial: s.is_initial,
+                    elapsed_ms: s.elapsed_ms,
+                    card_ids: s.cards.map(c => c.id),
+                })),
+            })),
+        };
+        const idx = all.findIndex(c => c.id === entry.id);
+        if (idx >= 0) all[idx] = entry; else all.push(entry);
+        // Cap stored conversations to last 50 so localStorage doesn't bloat.
+        while (all.length > 50) all.shift();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+        renderPastInquiries();
+    } catch (e) {
+        console.warn("persistConversation failed:", e);
     }
 }
 
@@ -535,10 +834,18 @@ $cancelBtn.addEventListener("click", () => {
     if (activeAbort) activeAbort.abort();
 });
 
+$resetBtn.addEventListener("click", () => {
+    resetConversation();
+});
+
 
 // --- boot ---
 async function main() {
     loadDraft();
+    renderPastInquiries();
+    updateTurnCounter();
+    refreshCostMeter();
+    refreshGlobalStats();
     try {
         await Promise.all([
             checkHealth(),

@@ -45,9 +45,16 @@ from dotenv import load_dotenv
 OPENAI_EMBED_MODEL = "text-embedding-3-small"
 OPENAI_CHAT_MODEL_DEFAULT = "gpt-4o-mini"
 
+# USD per 1M tokens. Source: OpenAI pricing page (verified late 2026).
+# When prices shift, update here — these are server-authoritative.
+PRICE_PER_M_INPUT_TOKENS  = 0.15    # gpt-4o-mini input
+PRICE_PER_M_OUTPUT_TOKENS = 0.60    # gpt-4o-mini output
+PRICE_PER_M_EMBED_TOKENS  = 0.02    # text-embedding-3-small
+
 AGENT_MAX_ITERS = 3
 AGENT_INITIAL_K = 10
 AGENT_FOLLOWUP_K = 6
+AGENT_MAX_TURNS = 5            # max user turns per conversation; client also enforces
 OPEN_TAG = "<|retrieve|>"
 CLOSE_TAG = "<|/retrieve|>"
 
@@ -142,6 +149,42 @@ ADDITIONAL RULES FOR STORY MODE:
 """
 
 
+def _compute_stats() -> dict:
+    """Sum cost from data/poc/query_log.jsonl for today + all-time. Used by
+    /api/stats. Robust to partial/malformed lines and empty file."""
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    out = {
+        "all_time_cost_usd": 0.0,
+        "today_cost_usd": 0.0,
+        "all_time_queries": 0,
+        "today_queries": 0,
+        "source": "jsonl",
+    }
+    if not QUERY_LOG_PATH.exists():
+        return out
+    try:
+        with QUERY_LOG_PATH.open("r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line: continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                cost = (rec.get("usage") or {}).get("cost_usd") or 0
+                out["all_time_cost_usd"] += cost
+                out["all_time_queries"] += 1
+                ts = rec.get("ts", "")
+                if ts.startswith(today):
+                    out["today_cost_usd"] += cost
+                    out["today_queries"] += 1
+    except Exception as e:
+        out["error"] = str(e)
+    out["all_time_cost_usd"] = round(out["all_time_cost_usd"], 6)
+    out["today_cost_usd"] = round(out["today_cost_usd"], 6)
+    return out
+
+
 def _append_query_log(entry: dict) -> None:
     """Best-effort write of one query record to data/poc/query_log.jsonl.
     Failures (disk full, dir missing, race) must never bubble up — logging
@@ -186,12 +229,16 @@ def _build_user_prompt(query: str, mode: str, cards: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def _stream_until_retrieve(api_key: str, messages: list[dict], send_event, can_retrieve: bool):
+def _stream_until_retrieve(api_key: str, messages: list[dict], send_event, can_retrieve: bool,
+                           usage: dict | None = None):
     """Stream OpenAI chat-completion until we either see <|/retrieve|> or
     finish naturally. Returns (text_emitted, subquery_or_None).
 
     Emits "delta" SSE events for content we want the browser to render; does
     NOT emit anything for the <|retrieve|>...<|/retrieve|> control block.
+
+    If `usage` is a dict, prompt_tokens/completion_tokens get accumulated into
+    it from the OpenAI usage SSE chunk (enabled via stream_options).
     """
     import urllib.request as _ur
     req = _ur.Request(
@@ -204,6 +251,7 @@ def _stream_until_retrieve(api_key: str, messages: list[dict], send_event, can_r
             "messages": messages,
             "temperature": 0.4,
             "stream": True,
+            "stream_options": {"include_usage": True},
         }).encode(),
     )
     upstream = _ur.urlopen(req, timeout=60)
@@ -250,7 +298,16 @@ def _stream_until_retrieve(api_key: str, messages: list[dict], send_event, can_r
                     j = json.loads(payload)
                 except json.JSONDecodeError:
                     continue
-                delta = j.get("choices", [{}])[0].get("delta", {}).get("content") or ""
+                # OpenAI emits a final SSE event with empty choices but a
+                # `usage` field when stream_options.include_usage is set.
+                u = j.get("usage")
+                if u and isinstance(usage, dict):
+                    usage["prompt_tokens"] += u.get("prompt_tokens", 0)
+                    usage["completion_tokens"] += u.get("completion_tokens", 0)
+                delta = ""
+                choices = j.get("choices") or []
+                if choices:
+                    delta = choices[0].get("delta", {}).get("content") or ""
                 if not delta:
                     continue
                 accumulated += delta
@@ -373,6 +430,9 @@ class Handler(BaseHTTPRequestHandler):
                 n = _con.execute("SELECT count(*) FROM cards").fetchone()[0]
             self._send_json(200, {"ok": True, "cards": n})
             return
+        if path == "/api/stats":
+            self._send_json(200, _compute_stats())
+            return
         if path == "/":
             path = "/poc/"  # send people to the PoC by default
         self._send_static(path)
@@ -480,14 +540,30 @@ class Handler(BaseHTTPRequestHandler):
             query = payload.get("query", "").strip()
             mode = payload.get("mode", "query")
             k = int(payload.get("k", AGENT_INITIAL_K))
+            history = payload.get("history") or []
             if not query:
                 raise ValueError("missing 'query'")
+            if not isinstance(history, list):
+                raise ValueError("'history' must be a list")
+            # Validate history shape: [{role: 'user'|'assistant', content: str}, ...]
+            history = [
+                {"role": str(m.get("role", "user")),
+                 "content": str(m.get("content", ""))[:8000]}
+                for m in history if isinstance(m, dict)
+            ]
+            # Enforce turn cap server-side (count user messages in history).
+            user_turns_so_far = sum(1 for m in history if m["role"] == "user")
+            if user_turns_so_far >= AGENT_MAX_TURNS:
+                raise ValueError(f"conversation already at the {AGENT_MAX_TURNS}-turn limit")
         except Exception as e:
             self._send_json(400, {"error": f"bad request: {e}"})
             return
 
         # Lazy import to keep top-level light.
         from urllib.request import Request as _Req, urlopen as _open
+
+        # Usage accumulator (mutated across nested closures).
+        usage = {"embed_tokens": 0, "prompt_tokens": 0, "completion_tokens": 0}
 
         # Embed + initial retrieve helpers (in-process; faster than HTTP).
         def embed(text: str) -> list[float]:
@@ -498,7 +574,10 @@ class Handler(BaseHTTPRequestHandler):
                      data=json.dumps({"model": OPENAI_EMBED_MODEL, "input": text}).encode()),
                 timeout=30,
             )
-            return json.loads(r.read())["data"][0]["embedding"]
+            body = json.loads(r.read())
+            tok = (body.get("usage") or {}).get("total_tokens") or (body.get("usage") or {}).get("prompt_tokens") or 0
+            usage["embed_tokens"] += tok
+            return body["data"][0]["embedding"]
 
         def retrieve_cards(qtext: str, kk: int = AGENT_FOLLOWUP_K) -> list[dict]:
             qvec = embed(qtext)
@@ -561,10 +640,14 @@ class Handler(BaseHTTPRequestHandler):
                 "elapsed_ms": round((time.perf_counter() - t0) * 1000),
             })
 
-            messages = [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": _build_user_prompt(query, mode, initial_cards)},
-            ]
+            # Multi-turn: prepend prior turns between system and the new user
+            # message. Retrieval is fresh for the new turn; prior assistant
+            # responses are included verbatim as conversational context.
+            messages = [{"role": "system", "content": system_prompt}]
+            messages.extend(history)
+            messages.append({"role": "user",
+                             "content": _build_user_prompt(query, mode, initial_cards)})
+            log_entry["turn"] = user_turns_so_far + 1
 
             while True:
                 is_last_iter = iters >= AGENT_MAX_ITERS
@@ -576,7 +659,8 @@ class Handler(BaseHTTPRequestHandler):
                     )
 
                 iter_text, subquery = _stream_until_retrieve(
-                    api_key, messages, send_event, can_retrieve=not is_last_iter,
+                    api_key, messages, send_event,
+                    can_retrieve=not is_last_iter, usage=usage,
                 )
                 final_text += iter_text
 
@@ -614,10 +698,18 @@ class Handler(BaseHTTPRequestHandler):
                     ),
                 })
 
-            send_event({"type": "done", "iters": iters})
+            # Cost calculation from token counts (USD, full precision).
+            cost = (
+                usage["prompt_tokens"]     * PRICE_PER_M_INPUT_TOKENS  / 1_000_000 +
+                usage["completion_tokens"] * PRICE_PER_M_OUTPUT_TOKENS / 1_000_000 +
+                usage["embed_tokens"]      * PRICE_PER_M_EMBED_TOKENS  / 1_000_000
+            )
+            usage_event = {**usage, "cost_usd": round(cost, 8)}
+            send_event({"type": "done", "iters": iters, "usage": usage_event})
             log_entry["iters"] = iters
             log_entry["response_chars"] = len(final_text)
             log_entry["total_ms"] = round((time.perf_counter() - wall_start) * 1000)
+            log_entry["usage"] = usage_event
             _append_query_log(log_entry)
         except (BrokenPipeError, ConnectionResetError):
             log_entry["error"] = "client_disconnected"
