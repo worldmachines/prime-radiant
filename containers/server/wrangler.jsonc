@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prime-radiant-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-02-01",
+
+  // Container that hosts the Python + DuckDB retrieval server (port 8000).
+  // The .duckdb file is baked into the image by scripts/deploy_container.sh.
+  "containers": [
+    {
+      "class_name": "RetrieveServer",
+      "image": "./Dockerfile",
+      // basic = 1/4 vCPU, 1 GiB RAM, 4 GB disk — comfortable for 234 cards.
+      "instance_type": "basic",
+      "max_instances": 3
+    }
+  ],
+
+  // Container = Durable Object under the hood; bind it so the Worker can
+  // route to it via env.RETRIEVE.getByName(...).
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "RETRIEVE",
+        "class_name": "RetrieveServer"
+      }
+    ]
+  },
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["RetrieveServer"]
+    }
+  ],
+
+  // Custom domain: api.primeradiant.aneeshsathe.com
+  // INITIAL DEPLOY: commented out — user is creating the DNS record manually.
+  // After the CNAME is in CF DNS, uncomment and re-run `wrangler deploy` to
+  // bind the Worker to the custom domain. Until then, the Worker is reachable
+  // at the default `prime-radiant-server.<account-subdomain>.workers.dev` URL.
+  // "routes": [
+  //   {
+  //     "pattern": "api.primeradiant.aneeshsathe.com",
+  //     "custom_domain": true
+  //   }
+  // ],
+
+  "observability": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prime Radiant PoC — primitive-grammar retrieval demo</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+          <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="masthead__text">
+        <span class="masthead__project">Prime Radiant</span>
+        <span class="masthead__page">PoC</span>
+      </div>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../index.html">Home</a>
+        <a href="../phase-1/cards/index.html">Cards</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="poc-main">
+
+    <section class="poc-intro container">
+      <p class="kicker kicker--accent">Demo · POC_PLAN Stage 1</p>
+      <h1 class="poc-title">Reasoning with civilizational machine primitives</h1>
+      <p class="lede">
+        Ask the system a question about how machines couple, succeed, or
+        decay across the Modernity Machine, Divergence Machine, and Liveness
+        Machine eras. Retrieval pulls the relevant cards from a 234-card
+        corpus; <code>gpt-4o-mini</code> reasons over them, citing each
+        machine inline via the typed primitive grammar:
+        <code>&lt;|machine|&gt;</code>, <code>&lt;|coupling|&gt;</code>,
+        <code>&lt;|stress|&gt;</code>, <code>&lt;|transition|&gt;</code>,
+        <code>&lt;|signal|&gt;</code>, <code>&lt;|trace|&gt;</code>,
+        <code>&lt;|new_machine|&gt;</code>.
+      </p>
+      <p class="poc-status" id="status">Initializing DuckDB-Wasm and connecting to local Quack…</p>
+    </section>
+
+    <section class="poc-grid container">
+      <aside class="poc-scenarios" aria-labelledby="scenarios-title">
+        <h2 id="scenarios-title" class="poc-section-title">Try a scenario</h2>
+        <p class="poc-section-sub">Hand-curated examples that exercise each
+          reasoning mode. Click one to load and run.</p>
+        <div id="scenarios" class="scenarios-list" aria-live="polite">
+          <p class="poc-muted">Loading scenarios…</p>
+        </div>
+      </aside>
+
+      <section class="poc-workbench" aria-labelledby="query-title">
+        <h2 id="query-title" class="poc-section-title">Query</h2>
+        <form id="query-form" class="query-form">
+          <textarea
+            id="query"
+            name="query"
+            rows="5"
+            placeholder="e.g. How does Amsterdam 1650 couple to AWS 2006?"
+            autocomplete="off"
+            spellcheck="true"></textarea>
+          <div class="query-controls">
+            <label class="mode-toggle">
+              Mode:
+              <select id="mode" name="mode">
+                <option value="query" selected>Query — explain / analyze</option>
+                <option value="story">Story — Calvino narrative</option>
+              </select>
+            </label>
+            <button type="submit" id="run" class="btn btn--accent" disabled>
+              Run
+            </button>
+            <button type="button" id="cancel" class="btn" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <h2 class="poc-section-title">Response</h2>
+        <div id="response" class="response-panel" aria-live="polite">
+          <p class="poc-muted">Submit a query above or click a scenario.</p>
+        </div>
+      </section>
+
+      <aside class="poc-retrieval" aria-labelledby="retrieval-title">
+        <h2 id="retrieval-title" class="poc-section-title">Retrieved cards</h2>
+        <p class="poc-section-sub">Ranked top-10 from a hybrid VSS+FTS+1-hop-graph
+          pipeline. Each row shows which signal surfaced it.</p>
+        <ol id="retrieval" class="retrieval-list">
+          <li class="poc-muted">No query run yet.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <footer class="poc-footer container">
+      <p class="poc-muted">
+        New to Prime Radiant? Start with the scenarios on the left — the system
+        reasons in inline primitives referencing the curated card corpus. See
+        <a href="../phase-1/cards/index.html">Cards</a> for the underlying data.
+      </p>
+    </footer>
+
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
