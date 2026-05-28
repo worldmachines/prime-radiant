@@ -1,0 +1,58 @@
+# Kedro catalog for the ingest_cards_to_kg pipeline.
+# Spec: docs/CARD_TO_KG.md §12.
+#
+# The custom DuckDB dataset class is at prime_radiant.kg.kedro_datasets.DuckDBTableDataset.
+
+# --- Source YAML cards ---------------------------------------------------- #
+# Loaded as a partitioned set; each partition key is the card slug.
+cards:
+  type: partitions.PartitionedDataset
+  path: data/cards
+  dataset:
+    type: yaml.YAMLDataset
+  filename_suffix: ".yaml"
+
+# --- Canonicalization alias maps ----------------------------------------- #
+aliases_authors:
+  type: yaml.YAMLDataset
+  filepath: kg/aliases/authors.yaml
+
+aliases_tools:
+  type: yaml.YAMLDataset
+  filepath: kg/aliases/tools.yaml
+
+aliases_commodities:
+  type: yaml.YAMLDataset
+  filepath: kg/aliases/commodities.yaml
+
+# --- DuckDB-backed tables ------------------------------------------------ #
+# These all point at the same .duckdb file; the custom dataset class
+# performs READ/WRITE against the named table within that file.
+db_cards:
+  type: prime_radiant.kg.kedro_datasets.DuckDBTableDataset
+  filepath: data/prime_radiant.duckdb
+  table: cards
+
+db_snapshots:
+  type: prime_radiant.kg.kedro_datasets.DuckDBTableDataset
+  filepath: data/prime_radiant.duckdb
+  table: snapshots
+
+db_edges:
+  type: prime_radiant.kg.kedro_datasets.DuckDBTableDataset
+  filepath: data/prime_radiant.duckdb
+  table: edges
+
+db_nodes:
+  type: prime_radiant.kg.kedro_datasets.DuckDBTableDataset
+  filepath: data/prime_radiant.duckdb
+  table: nodes
+
+# --- Run artefacts ------------------------------------------------------- #
+embeddings_manifest:
+  type: json.JSONDataset
+  filepath: data/embeddings_manifest.json
+
+ingest_errors:
+  type: json.JSONDataset
+  filepath: data/ingest_errors.json

@@ -1,0 +1,23 @@
+# Kedro parameters for the ingest_cards_to_kg pipeline.
+# Spec: docs/CARD_TO_KG.md §12.
+
+ref_year: 2026
+currency_index_window_years: 200
+
+graph_emb:
+  walks_per_node: 20
+  walk_length: 40
+  embedding_dim: 64
+  context_window: 5
+  idf_high_df_threshold: 0.6
+
+triple_emb:
+  dim: 128
+
+state_emb:
+  include_currency_index: true
+
+cloudflare:
+  embedding_model: "@cf/google/embeddinggemma-300m"
+  reasoning_model: "@cf/google/gemma-4-26b-a4b-it"
+  embedding_batch_size: 16
