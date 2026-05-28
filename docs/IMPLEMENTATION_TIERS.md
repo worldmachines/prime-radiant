@@ -1,8 +1,19 @@
 # Implementation Tiers — what each `kedro run` needs
 
-**Status**: roadmap for the next implementation passes after the 2026-05-27 Kedro restructure.
+**Status**: Tiers 1–3 LANDED as of 2026-05-28; only Tier 4 (autoresearch) remains, gated on the user-owned Opus judge rubric.
 **Companion to**: `docs/CARD_TO_KG.md` (the authoritative spec — every implementation detail cites a section there).
-**Last updated**: 2026-05-27.
+**Last updated**: 2026-05-28.
+
+## Quick status (2026-05-28)
+
+| Tier | Branch | Status | Notes |
+|---|---|---|---|
+| Tier 1 — ingest_cards | `feat/tier1-ingest` (merged `1a8a7e8`) | ✓ **DONE** | 234 cards / 610 snapshots / 1057 couplings loaded. 9-node Kedro pipeline. 357 §8.1 violations recorded — see Q7. |
+| Tier 2 — embeddings | `feat/tier2-embeddings` (merged `857de9c`) | ✓ **DONE** | All four embedding channels populated. Two open questions: Q8 (which 23 of 51 state vars) + Q9 (5-value Phase enum vs 3 one-hot dims). |
+| Tier 3 — query tools | `feat/tier3-query-tools` (merged `05752fd`) | ✓ **DONE** | All 7 query_* tools live. 28 new tests against the seeded_duckdb fixture. |
+| Tier 4 — autoresearch | not started | **BLOCKED on user-owned judge rubric** | Per MVP_PLAN §4 the rubric is user-owned; do not invent it. |
+
+**Test suite as of last full run**: 205 passed, 1 xfailed (Fed 1913 / Q5/Q6). CF integration tests pass live.
 
 This document tells the next agent which files to fill in, in which order, and what `kedro run …` becomes possible after each tier lands. It assumes you have read `docs/CARD_TO_KG.md` end-to-end and have the Kedro restructure (commit `9fcbe30`) checked out.
 

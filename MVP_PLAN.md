@@ -22,19 +22,26 @@
 
 **If you are an agent picking this project up, read this section first, then `docs/IMPLEMENTATION_TIERS.md`. That doc is the implementation roadmap. This MVP plan is the conceptual frame and history.**
 
-### What is done
+### What is done (updated 2026-05-28)
 
-- **Phase 0 — Schema pin** ✓. `src/prime_radiant/schema.py` is committed (1489 lines, full Pydantic MachineCard model with all 13 enums, snapshot trajectories, lineage fields, cross-era coupling typology). Three worked examples (JSC lineage chain, Venice 1500, Wikipedia) round-trip cleanly.
-- **Phase 1 — Cards bootstrapped** ✓ (target met). 209 cards in `data/01_raw/cards/` covering MM-Day, MM-Dusk, DM-Dawn, DM-Day, and a speculative LM-Dawn slice. Mix of class cards and singularly-load-bearing instances (Wikipedia, Federal Reserve, etc.).
-- **Phase 2 — Storage + Kedro structure** scaffolded ✓; pipeline bodies pending. DuckDB schema (`src/prime_radiant/kg/init_db.py`) and the four-channel embedding column layout are committed. The three Kedro pipelines (`ingest_cards`, `embeddings`, `autoresearch`) are wired with node DAGs visible in `kedro viz`. Library primitives implemented: `kg/{currency,validate,init_db}.py`. **Implementation of the remaining primitives is the work IMPLEMENTATION_TIERS.md Tier 1 + Tier 2 describes.**
-- **Phase 4 — Reasoning runtime** partially done. `src/prime_radiant/cf_workers.py` (Cloudflare Workers AI client, contract live-verified 2026-05-27), `src/prime_radiant/tools/{schemas,dispatcher,citation,construction}.py` (17 tool family schemas + dispatcher + citation + machine-proposal tools), `src/prime_radiant/drafter/{spawn,registry}.py` (supacode-spawned drafter subagents). Query tools (`tools/query.py`) are stubbed — IMPLEMENTATION_TIERS Tier 3.
-- **Authoritative spec doc**: `docs/CARD_TO_KG.md` (KG topology, embeddings, tool-call protocol, machine-proposal lifecycle). Loaded with v0.1 and v0.1.1 entries — the latter locks the CF Workers AI wire contract (OpenAI Chat Completions via vLLM).
-- **86 tests passing**, 1 xfailed (Fed 1913 lineage-data gap, documented in `docs/CARD_TO_KG_QUESTIONS.md` Q5/Q6). CF integration tests live-pass when `CF_AI_TOKEN` has `Workers AI: Run` scope.
+- **Phase 0 — Schema pin** ✓. `src/prime_radiant/schema.py` is committed (1489 lines, full Pydantic MachineCard model with all 13 enums, snapshot trajectories, lineage fields, cross-era coupling typology).
+- **Phase 1 — Cards bootstrapped** ✓. 209 cards in `data/01_raw/cards/`.
+- **Phase 2 — Ingest + four-channel embeddings** ✓. Tiers 1 + 2 of IMPLEMENTATION_TIERS.md landed (commits `1a8a7e8` and `857de9c`). DuckDB at `data/08_reporting/prime_radiant.duckdb` carries 234 cards / 610 snapshots / 1057 couplings with all five embedding columns populated (semantic 768d / state 53d / triple 128d / graph_now 64d / graph_causal 64d). Six HNSW indices populated. 357 §8.1 arrow-of-time violations recorded to `ingest_errors.json` — open question Q7.
+- **Phase 3 — Reasoning runtime** ✓. CF Workers AI client (`cf_workers.py`, contract live-verified), 17 tool schemas + dispatcher + citation + construction + query tools (Tier 3, commit `05752fd`), drafter spawn + registry. CF integration tests pass live.
+- **Authoritative spec doc**: `docs/CARD_TO_KG.md` (KG topology, embeddings, tool-call protocol, machine-proposal lifecycle). v0.1 + v0.1.1.
+- **205 tests passing**, 1 xfailed (Fed 1913 lineage-data gap, documented in `docs/CARD_TO_KG_QUESTIONS.md` Q5/Q6).
 
-### What is in flight (2026-05-27)
+### What remains
 
-- **Tier 1 ingest subagent** (worktree `pr-tier1-ingest`, branch `feat/tier1-ingest`, supacode tab `14D34025…`). Implementing `kg/{shred,canonicalize,nodes,edges,kedro_datasets}.py` + `pipelines/ingest_cards/nodes.py` + alias bootstrap + e2e test. Sentinel: `/tmp/pr-tier1-ingest-DONE.txt`.
-- **Site-explainer subagent** (worktree `pr-site-update`, branch `site/card-to-graph-explanation`, supacode tab `FCD4B686…`). Updating `site/` with how Machine Cards become a graph, focused on time + topology. Sentinel: `/tmp/pr-site-update-DONE.txt`.
+- **Phase 4 — Autoresearch loop** (Tier 4 in IMPLEMENTATION_TIERS.md). **Blocked on the user-owned Opus judge rubric** per the MVP_PLAN §4 design. Do not invent the rubric.
+- **Phase 5 — Cross-era smoke test**. Depends on Tier 4 + a working reasoning loop wired through the full tool layer end-to-end.
+
+### Open questions worth a glance
+
+- **Q5/Q6** — Fed 1913 lineage gap (xfailed test pinned to this).
+- **Q7** — 357 §8.1 violations; pick "loosen spec" vs "add strict toggle" (recommended: skim 20 violations first to determine root cause).
+- **Q8** — which 23 of the 51 canonical state vars; Tier 2 froze a working choice in `embeddings/state.py::CANONICAL_23`.
+- **Q9** — `Phase` enum has 5 values but `state_emb` allocates 3 one-hot dims; Tier 2 zeros the non-canonical phases.
 
 ### Where to start next (the live agent decision tree)
 
