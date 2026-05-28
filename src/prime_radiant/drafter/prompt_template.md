@@ -43,7 +43,7 @@ constraints={constraints_json}.
 - Match the Pydantic schema exactly. Unknown / misspelled keys fail closed.
 - Cite primary sources in `sources[]` — no hand-waving secondary citations.
 - `couplings[]` and `cross_era_couplings[]` must target real card IDs that
-  exist in `data/cards/` (check `ls data/cards/`). If you need to reference
+  exist in `data/01_raw/cards/` (check `ls data/01_raw/cards/`). If you need to reference
   a machine that doesn't have a card yet, leave a `# TODO(draft_id):` YAML
   comment instead of inventing an id.
 - Constraints from the caller (`{constraints_json}`) override schema

@@ -28,7 +28,7 @@ import yaml
 from .dispatcher import ToolContext
 from ..drafter import registry, spawn
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]  # src/prime_radiant/tools/construction.py → repo root
 PROPOSALS_DIR = REPO_ROOT / "proposals"
 STUBS_DIR = PROPOSALS_DIR / "stubs"
 DRAFTS_DIR = PROPOSALS_DIR / "drafts"

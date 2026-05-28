@@ -224,10 +224,14 @@ def chat_with_tools(
     for turn in range(1, max_turns + 1):
         payload: dict[str, Any] = {
             "messages": running,
-            "tools": tool_schemas,
-            "tool_choice": tool_choice,
             "max_tokens": max_tokens,
         }
+        # CF Workers AI rejects an empty `tools` array — omit the field
+        # entirely when there are no tools, but pass it (with tool_choice)
+        # when there are.
+        if tool_schemas:
+            payload["tools"] = tool_schemas
+            payload["tool_choice"] = tool_choice
         data = _post_with_retry(model, payload)
         result = data.get("result") or {}
         content, calls, _reasoning = _parse_chat_response(result)

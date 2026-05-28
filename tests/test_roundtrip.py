@@ -23,7 +23,7 @@ from prime_radiant import (
 )
 
 
-CARDS_DIR = Path(__file__).resolve().parent.parent / "data" / "cards"
+CARDS_DIR = Path(__file__).resolve().parent.parent / "data" / "01_raw" / "cards"
 
 CARD_IDS = [
     "venice-1500-maritime-trade",

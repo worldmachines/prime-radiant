@@ -24,7 +24,7 @@ The visual-primitives paper (DeepSeek, 2026) demonstrates that interleaving type
 
 Prime Radiant defines its own primitive grammar drawn from the chat-transcript ontology (Machine, Coupling, Signal, Stress, Transition, Failure mode) plus a Trace primitive for cross-era reasoning, a Property primitive for structural-RDF assertions, and a Diffusion primitive for temporally-monotone influence paths. The model reasons by emitting these tagged tokens inline.
 
-> **Implementation note (2026-05-27, locked)**: the conceptual grammar below is realized through Gemma 4's tool-call protocol. CF Workers AI exposes Gemma 4 via vLLM's OpenAI Chat Completions wire format — verified live. Three tool families (citation / query / construction, 17 tools total). See `docs/CARD_TO_KG.md` §13 for the exhaustive spec and `prime_radiant/cf_workers.py` for the wire-level details. The token table below is preserved as the conceptual frame.
+> **Implementation note (2026-05-27, locked)**: the conceptual grammar below is realized through Gemma 4's tool-call protocol. CF Workers AI exposes Gemma 4 via vLLM's OpenAI Chat Completions wire format — verified live. Three tool families (citation / query / construction, 17 tools total). See `docs/CARD_TO_KG.md` §13 for the exhaustive spec and `src/prime_radiant/cf_workers.py` for the wire-level details. The token table below is preserved as the conceptual frame.
 
 | Token | Purpose | Example |
 |---|---|---|
@@ -315,7 +315,7 @@ The autoresearch judge rubric design is **user-owned** and not committed in this
 - **Story mode** (Calvino layer): user picks `(era, year, city, POV)`; system retrieves cards active in that cell via `cards_active_at(...)`; model generates story constrained by retrieved context; narrator chosen by era.
 - **Cross-era prediction mode** (headline): user picks an MM-Day or DM-Day card-set; dispatcher retrieves surrounding subgraph; model emits `propose_machine_stub` and/or `request_card_draft` calls for predicted successors, each accompanied by `cite_trace` + `cite_diffusion` justifications. Opus judge scores per RESEARCH_AUDIT_BRIEF.md §6.4 tasks (a) + (b).
 
-Parser / dispatcher (`prime_radiant/tools/dispatcher.py`) handles Gemma 4's native tool-call envelope, validates against the per-tool JSON Schema (`prime_radiant/tools/schemas.py`), routes to citation / query / construction implementations, formats responses. Validation rules per `docs/CARD_TO_KG.md` §13: unresolved card refs in `cite_machine` flagged as hallucination; `cite_diffusion` paths checked for temporal monotonicity; `propose_machine_stub` payloads validated against the schema's stub-validity subset and appended to `proposals/stubs/` with `stub_lifecycle="proposed"`.
+Parser / dispatcher (`src/prime_radiant/tools/dispatcher.py`) handles Gemma 4's native tool-call envelope, validates against the per-tool JSON Schema (`src/prime_radiant/tools/schemas.py`), routes to citation / query / construction implementations, formats responses. Validation rules per `docs/CARD_TO_KG.md` §13: unresolved card refs in `cite_machine` flagged as hallucination; `cite_diffusion` paths checked for temporal monotonicity; `propose_machine_stub` payloads validated against the schema's stub-validity subset and appended to `proposals/stubs/` with `stub_lifecycle="proposed"`.
 
 ### Phase 5 — Cross-era smoke test
 
@@ -377,24 +377,36 @@ prime-radiant/
 │   ├── aliases/                      # authors.yaml, tools.yaml, commodities.yaml
 │   └── blocklist_predicates.yaml
 ├── conf/                             # Kedro config (base/parameters.yml, base/catalog.yml)
-├── data/
-│   ├── prime_radiant.duckdb
-│   ├── cards/                        # source YAML cards
-│   ├── embeddings_manifest.json      # CF model version stamp per ingest run
+├── conf/                             # Kedro config (Kedro convention)
+│   ├── base/
+│   │   ├── catalog.yml + parameters.yml + blocklist_predicates.yaml
+│   │   └── aliases/{authors,tools,commodities}.yaml
+│   └── local/credentials.yml.example
+├── data/                             # Kedro layered convention
+│   ├── 01_raw/cards/                 # source YAML Machine Cards
+│   ├── 02_intermediate/ … 07_model_output/   # pipeline-stage outputs
+│   ├── 08_reporting/                 # prime_radiant.duckdb + embeddings_manifest.json
+│   ├── manual_review/                # operator queues
 │   └── reasoning_traces/             # one JSONL per response (cite_* claims)
-├── prime_radiant/
-│   ├── kg/                           # shred, canonicalize, nodes, edges, temporal_walks, currency, validate, init_db
-│   ├── embeddings/                   # semantic, state, triple, graph (per-channel pipelines)
-│   ├── cf_workers.py                 # Cloudflare Workers AI client (OpenAI-format chat + embed)
-│   ├── tools/                        # schemas (17 tools), dispatcher, citation, query, construction
-│   ├── drafter/                      # spawn.py + prompt_template.md + registry.py
-│   ├── autoresearch/                 # assemble_training_data (holdout → predict → score → rank)
-│   └── generate.py                   # Phase 1: bulk card gen via Sonnet
+├── src/                              # Kedro src/ layout
+│   └── prime_radiant/
+│       ├── __main__.py + settings.py + pipeline_registry.py    # Kedro entry points
+│       ├── pipelines/                # 3 Kedro pipelines (find_pipelines auto-discovery)
+│       │   ├── ingest_cards/{nodes.py, pipeline.py}
+│       │   ├── embeddings/{nodes.py, pipeline.py}
+│       │   └── autoresearch/{nodes.py, pipeline.py, assemble_training_data.py}
+│       ├── kg/                       # library: shred, canonicalize, edges, temporal_walks, currency, validate, init_db
+│       ├── embeddings/               # library: semantic, state, triple, graph
+│       ├── cf_workers.py             # Cloudflare Workers AI client (OpenAI Chat Completions)
+│       ├── tools/                    # runtime: schemas (17 tools), dispatcher, citation, query, construction
+│       ├── drafter/                  # runtime: spawn + registry + prompt_template
+│       ├── schema.py + validators.py
+│       └── generate.py               # Phase 1: bulk card gen via Sonnet
 ├── proposals/                        # stubs/ + drafts/ + reviewed/ + draft_registry.jsonl
 └── research/                         # populated by background agents
 ```
 
-Detailed layout + module contracts in `docs/CARD_TO_KG.md` §15.
+Detailed layout + module contracts in `docs/CARD_TO_KG.md` §15. Visualise the pipeline DAG with `uv run kedro viz` (web UI at http://127.0.0.1:4141).
 
 ---
 

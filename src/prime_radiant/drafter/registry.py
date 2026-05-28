@@ -21,7 +21,7 @@ from typing import Any, Literal
 
 DraftStatus = Literal["drafting", "drafted", "failed"]
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]  # src/prime_radiant/drafter/registry.py → repo root
 REGISTRY_PATH = REPO_ROOT / "proposals" / "draft_registry.jsonl"
 
 

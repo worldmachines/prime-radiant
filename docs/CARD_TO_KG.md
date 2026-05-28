@@ -542,69 +542,101 @@ Output: `data/autoresearch/{run_id}/`:
 
 Future SFT/RFT signal: the top-quartile (prompt, prediction, ground_truth) triples become training data once we have ~2k of them (per MVP_PLAN.md §"What's deferred").
 
-## 15. Project layout consequences
+## 15. Project layout
 
-Repo layout additions to MVP_PLAN.md §3 layout:
+Standard Kedro layout (https://docs.kedro.org/en/stable/create/minimal_kedro_project/) — `src/` package + layered `data/` + `conf/{base,local}/` + Kedro entry points. Restructured 2026-05-27.
 
 ```
 prime-radiant/
 ├── docs/
-│   └── CARD_TO_KG.md                    # this file
-├── kg/
-│   ├── aliases/
-│   │   ├── authors.yaml
-│   │   ├── tools.yaml
-│   │   └── commodities.yaml
-│   ├── blocklist_predicates.yaml
-│   └── manual_review/
-│       └── tools.csv                    # ambiguous fuzzy matches
-├── prime_radiant/
-│   ├── kg/
-│   │   ├── shred.py                     # YAML → triples
-│   │   ├── canonicalize.py              # alias resolution + fuzzy match
-│   │   ├── nodes.py                     # node taxonomy
-│   │   ├── edges.py                     # edge taxonomy + strength_samples merge
-│   │   ├── temporal_walks.py            # custom temporal node2vec
-│   │   ├── currency.py                  # currency_index + is_currently_active
-│   │   └── validate.py                  # arrow-of-time invariants
-│   ├── embeddings/
-│   │   ├── semantic.py                  # CF batch wrapper
-│   │   ├── state.py                     # deterministic
-│   │   ├── triple.py                    # TF-IDF + SVD
-│   │   └── graph.py                     # temporal walks → gensim Word2Vec
-│   ├── cf_workers.py                    # Cloudflare Workers AI client
-│   ├── tools/
-│   │   ├── schemas.py                   # JSON Schema per tool
-│   │   ├── dispatcher.py                # tool-call parser + router
-│   │   ├── citation.py                  # cite_* implementations
-│   │   ├── query.py                     # query_* implementations
-│   │   └── construction.py              # propose_*, request_*, check_*
-│   ├── drafter/
-│   │   ├── spawn.py                     # request_card_draft → supacode tab
-│   │   └── prompt_template.md           # drafter subagent's prompt
-│   └── autoresearch/
-│       └── assemble_training_data.py    # holdout → predict → score → rank
+│   ├── CARD_TO_KG.md                    # this file (authoritative spec)
+│   └── CARD_TO_KG_QUESTIONS.md          # append-only ambiguity log
 ├── conf/
 │   ├── base/
-│   │   ├── parameters.yml
-│   │   └── catalog.yml
+│   │   ├── catalog.yml                  # Kedro datasets (cards, db_*, aliases_*)
+│   │   ├── parameters.yml               # ref_year, graph_emb knobs, idf threshold, …
+│   │   ├── blocklist_predicates.yaml    # predicates excluded from graph_emb
+│   │   └── aliases/
+│   │       ├── authors.yaml             # author → canonical slug
+│   │       ├── tools.yaml               # tool name → canonical slug
+│   │       └── commodities.yaml         # commodity → canonical slug
 │   └── local/
-│       └── credentials.yml              # CF tokens; gitignored
+│       └── credentials.yml.example      # CF tokens template; gitignored
+├── data/                                # Kedro layered convention
+│   ├── 01_raw/cards/                    # source YAML Machine Cards
+│   ├── 02_intermediate/                 # parsed cards, triples
+│   ├── 03_primary/                      # canonicalized nodes/edges
+│   ├── 04_feature/                      # state_emb, triple_emb (deterministic)
+│   ├── 05_model_input/                  # graph used by node2vec
+│   ├── 06_models/                       # gensim Word2Vec model files
+│   ├── 07_model_output/                 # semantic_emb, graph_emb_* outputs
+│   ├── 08_reporting/                    # final consumable artefacts
+│   │   ├── prime_radiant.duckdb         # the database
+│   │   ├── embeddings_manifest.json     # CF model version stamp per ingest
+│   │   └── ingest_errors.json
+│   ├── manual_review/                   # operator queues (ambiguous fuzzy matches)
+│   ├── reasoning_traces/                # one JSONL per response (cite_* claims)
+│   └── poc/                             # POC site artefacts (untouched by Kedro)
+├── src/
+│   └── prime_radiant/
+│       ├── __init__.py
+│       ├── __main__.py                  # CLI entry: `python -m prime_radiant`
+│       ├── settings.py                  # Kedro project settings
+│       ├── pipeline_registry.py         # auto-discovers pipelines/*/
+│       ├── pipelines/                   # Kedro-managed pipelines
+│       │   ├── ingest_cards/{nodes.py, pipeline.py}    # YAML → triples → DuckDB
+│       │   ├── embeddings/{nodes.py, pipeline.py}      # 4 channels per card
+│       │   └── autoresearch/{nodes.py, pipeline.py,    # holdout → predict → score → rank
+│       │       assemble_training_data.py}              # (legacy orchestrator)
+│       ├── kg/                          # library: KG primitives
+│       │   ├── shred.py                 # YAML → triples
+│       │   ├── canonicalize.py          # alias resolution + fuzzy match
+│       │   ├── nodes.py                 # node taxonomy
+│       │   ├── edges.py                 # edge taxonomy + strength_samples merge
+│       │   ├── temporal_walks.py        # custom temporal node2vec
+│       │   ├── currency.py              # currency_index + is_currently_active
+│       │   ├── validate.py              # arrow-of-time invariants
+│       │   ├── init_db.py               # DuckDB schema bootstrap
+│       │   └── kedro_datasets.py        # DuckDBTableDataset
+│       ├── embeddings/                  # library: embedding primitives
+│       │   ├── semantic.py              # CF batch wrapper
+│       │   ├── state.py                 # deterministic
+│       │   ├── triple.py                # TF-IDF + SVD
+│       │   └── graph.py                 # temporal walks → gensim Word2Vec
+│       ├── tools/                       # runtime: tool dispatcher for reasoning loop
+│       │   ├── schemas.py               # JSON Schema per tool (17 total)
+│       │   ├── dispatcher.py            # tool-call parser + router
+│       │   ├── citation.py              # cite_* implementations
+│       │   ├── query.py                 # query_* implementations
+│       │   └── construction.py          # propose_*, request_*, check_*
+│       ├── drafter/                     # runtime: drafter subagent spawning
+│       │   ├── spawn.py                 # request_card_draft → supacode tab
+│       │   ├── registry.py              # proposals/draft_registry.jsonl I/O
+│       │   └── prompt_template.md       # drafter subagent's prompt
+│       ├── cf_workers.py                # Cloudflare Workers AI client
+│       ├── schema.py                    # Pydantic MachineCard schema
+│       └── validators.py                # arrow-of-time validators
 ├── proposals/
-│   ├── stubs/
-│   ├── drafts/
-│   ├── reviewed/
-│   └── review_log.jsonl
-└── data/
-    ├── cards/                           # existing
-    ├── prime_radiant.duckdb
-    ├── embeddings_manifest.json
-    ├── ingest_errors.json
-    ├── reasoning_traces/
-    │   └── {trace_id}.jsonl
-    └── autoresearch/
-        └── {run_id}/...
+│   ├── stubs/                           # propose_machine_stub outputs
+│   ├── drafts/                          # request_card_draft outputs
+│   ├── reviewed/                        # operator-reviewed drafts
+│   ├── draft_registry.jsonl             # spawn registry
+│   └── README.md
+├── tests/                               # mirrors src/prime_radiant structure
+├── notebooks/                           # (empty for now)
+├── pyproject.toml                       # includes [tool.kedro], [tool.hatch.build]
+└── uv.lock
 ```
+
+### Visualising the pipeline DAG
+
+```sh
+uv run kedro viz                 # interactive web UI at http://127.0.0.1:4141
+uv run kedro registry list       # text list of registered pipelines
+uv run kedro registry describe ingest_cards   # node/dataset breakdown
+```
+
+`kedro viz` auto-discovers the three pipelines (`ingest_cards`, `embeddings`, `autoresearch`) via `pipeline_registry.py` and renders a clickable graph. v0.1 nodes are unimplemented (raise `NotImplementedError`) — the graph structure is real, the bodies are stubs awaiting Phase 0/1.
 
 ## 16. Deferred
 

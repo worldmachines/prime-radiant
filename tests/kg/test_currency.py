@@ -1,6 +1,6 @@
 """Tests for currency_index and is_currently_active.
 
-Six representative cards from data/cards/ exercise the §8.2 / §8.3
+Six representative cards from data/01_raw/cards/ exercise the §8.2 / §8.3
 spec. Cards are loaded from absolute paths so the suite is robust to
 the test runner's CWD.
 """
@@ -15,7 +15,7 @@ import yaml
 from prime_radiant.kg.currency import currency_index, is_currently_active
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CARDS_DIR = REPO_ROOT / "data" / "cards"
+CARDS_DIR = REPO_ROOT / "data" / "01_raw" / "cards"
 
 REF_YEAR = 2026
 

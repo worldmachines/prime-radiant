@@ -10,41 +10,65 @@ The repo currently has only research outputs and verification plumbing. The simu
 
 ## Tech stack
 
-- Python 3.13+, managed with **uv** (`pyproject.toml`, `uv.lock` committed). Never invoke pip directly — use `uv run`, `uv sync`, `uv add`.
-- **DuckDB + VSS** for storage / vector index (one `.duckdb` file under `data/`).
-- **gemma3-embedding** via llama.cpp for local 768-dim embeddings (`LLAMA_EMBEDDING_BIN`, `EMBEDDING_MODEL_PATH` in `.env`).
-- **Gemma 3 4B** via llama.cpp for local reasoning (`LLAMA_CPP_BIN`, `GEMMA_MODEL_PATH`).
+- Python 3.13+, managed with **uv** (`pyproject.toml`, `uv.lock` committed). Never invoke pip directly — use `uv run`, `uv sync`, `uv add`. Hatchling build backend; **`src/` layout per Kedro convention** (package at `src/prime_radiant/`).
+- **Kedro 1.4+** for declarative pipelines (`uv run kedro run`, `uv run kedro viz`). Three pipelines registered: `ingest_cards`, `embeddings`, `autoresearch`. See `docs/CARD_TO_KG.md` §12 + §15.
+- **DuckDB + VSS** for storage / vector index (single `.duckdb` file at `data/08_reporting/prime_radiant.duckdb`).
+- **Cloudflare Workers AI** for inference — no local llama.cpp:
+  - `@cf/google/embeddinggemma-300m` for 768d embeddings
+  - `@cf/google/gemma-4-26b-a4b-it` for reasoning (OpenAI Chat Completions wire format)
+  - `.env`: `CLOUDFLARE_ACCOUNT_ID` + `CF_AI_TOKEN` (CF API token with `Workers AI: Run` scope)
 - **Claude Sonnet via the Anthropic SDK** for one-shot bulk card generation only (Phase 1).
-- networkx for the in-memory graph (PageRank-based retrieval), pydantic v2 for the card schema.
+- **Claude Opus via the Anthropic SDK** for autoresearch judge scoring.
+- networkx for in-memory graph (custom temporal random walks), gensim for node2vec training, pydantic v2 for card schema.
 
 ## Commands
 
 ```sh
 uv sync                                  # install deps from uv.lock
-cp .env.example .env                     # then fill in ANTHROPIC_API_KEY and model paths
-uv run python scripts/verify_stack.py    # smoke-test DuckDB+VSS plumbing (creates data/prime_radiant.duckdb)
+cp .env.example .env                     # then fill in ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID, CF_AI_TOKEN
+
+# Tests
+uv run pytest                            # full suite (86 passed, 1 xfailed as of 2026-05-27)
+
+# Kedro pipeline operations
+uv run kedro registry list               # show registered pipelines
+uv run kedro registry describe <name>    # node / dataset breakdown for one pipeline
+uv run kedro viz                         # interactive pipeline graph at http://127.0.0.1:4141
+uv run kedro run --pipeline=ingest_cards # run a specific pipeline (nodes are stubs in v0.1)
 ```
 
-No test suite, linter, or build step is configured yet — don't invent one unless asked.
+Linter is not configured. Build backend is hatchling.
 
-## Architecture (planned, per MVP_PLAN.md)
+## Architecture (per MVP_PLAN.md + docs/CARD_TO_KG.md)
 
 ```
-research/ findings.md  →  schema.py (Pydantic)
-                              ↓
-Sonnet API  ──────────►  ~485 Machine Cards as JSON (data/cards/)  [target revised 2026-05-27 from ~360 → ~485; MVP_PLAN.md §1.6 range 200-500]
-                              ↓
-                       DuckDB + VSS  ──HNSW index over gemma3-embedding(description)──
-                              ↓
-              HippoRAG-lite: vector seed → networkx PageRank expand
-                              ↓
-   Gemma 3 4B local, emits inline primitive grammar tokens:
-   <|machine|>, <|coupling|>, <|signal|>, <|stress|>, <|transition|>, <|new_machine|>
-                              ↓
-   prime_radiant/parse.py → validated card refs + proposals/ queue
+research/findings.md  →  src/prime_radiant/schema.py (Pydantic)
+                                ↓
+Sonnet API  ──────────►  ~485 Machine Cards as YAML (data/01_raw/cards/)
+                                ↓
+[Kedro] ingest_cards pipeline: shred YAML → triples → nodes/edges → DuckDB
+                                ↓
+[Kedro] embeddings pipeline: four channels per card
+        semantic_emb (768d) via @cf/google/embeddinggemma-300m
+        state_emb (53d) deterministic + currency_index
+        triple_emb (128d) TF-IDF → SVD
+        graph_emb_now / graph_emb_causal (64d each) — temporal node2vec
+                                ↓
+        DuckDB + VSS (data/08_reporting/prime_radiant.duckdb) with 6 HNSW indices
+                                ↓
+@cf/google/gemma-4-26b-a4b-it via Cloudflare Workers AI — multi-turn tool-call loop
+   emits OpenAI-format function calls dispatched to 17 tools:
+     cite_*    — log claims (7 tools)
+     query_*   — retrieve from KG mid-reasoning (7 tools)
+     propose_*/request_*/check_* — proposal lifecycle (3 tools)
+                                ↓
+src/prime_radiant/tools/dispatcher.py validates + routes
+src/prime_radiant/drafter/spawn.py spawns supacode subagents for card drafting
+                                ↓
+[Kedro] autoresearch pipeline: holdout-set training-data assembly
 ```
 
-Two interaction modes: **query** (explain how X coupled to Y) and **story** (Calvino-layer narrative constrained by retrieved subgraph). See MVP_PLAN.md §1 for the primitive-grammar table and §4 for the system prompt.
+Three interaction modes: **query**, **story** (Calvino layer), **cross-era prediction**. See `docs/CARD_TO_KG.md` §13 for the tool families and §14 for the proposal lifecycle.
 
 ## Critical gating: schema pinning blocks on research
 

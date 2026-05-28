@@ -157,9 +157,9 @@ def test_spawn_drafter_handles_null_parent(
 def test_resolve_card_path_strips_machine_prefix() -> None:
     p = spawn._resolve_card_path("machine:venice-1500-maritime-trade")
     assert p is not None
-    assert p.endswith("data/cards/venice-1500-maritime-trade.yaml")
+    assert p.endswith("data/01_raw/cards/venice-1500-maritime-trade.yaml")
     assert spawn._resolve_card_path(None) is None
     # Plain slug also works
     p2 = spawn._resolve_card_path("amsterdam-bourse-1602")
     assert p2 is not None
-    assert p2.endswith("data/cards/amsterdam-bourse-1602.yaml")
+    assert p2.endswith("data/01_raw/cards/amsterdam-bourse-1602.yaml")

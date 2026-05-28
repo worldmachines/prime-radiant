@@ -30,7 +30,7 @@ from typing import Any
 
 from . import registry
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]  # src/prime_radiant/drafter/spawn.py → repo root
 PROMPT_TEMPLATE_PATH = Path(__file__).parent / "prompt_template.md"
 SPAWN_LOG_PATH = REPO_ROOT / "proposals" / ".spawn_commands.log"
 TMP_DIR = Path("/tmp")
@@ -38,12 +38,12 @@ TMP_DIR = Path("/tmp")
 
 def _resolve_card_path(card_id: str | None) -> str | None:
     """Map a Machine Card id (e.g. `machine:venice-1500-maritime-trade`) to its
-    YAML path under `data/cards/`. Returns None for a null parent. Does not
-    check existence — the spawned drafter will surface a missing file."""
+    YAML path under `data/01_raw/cards/`. Returns None for a null parent. Does
+    not check existence — the spawned drafter will surface a missing file."""
     if card_id is None:
         return None
     slug = card_id.removeprefix("machine:") if card_id.startswith("machine:") else card_id
-    return str(REPO_ROOT / "data" / "cards" / f"{slug}.yaml")
+    return str(REPO_ROOT / "data" / "01_raw" / "cards" / f"{slug}.yaml")
 
 
 def _render_prompt(
