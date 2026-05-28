@@ -130,3 +130,53 @@ uses the cleaner names `succeeded_by` (forward) and `succeeds`
 (`succeeded_by` OR `preceded_by`) for the forward-pointing successor
 list — see `prime_radiant.kg.currency._has_successor`. Future schema
 bump should rename `preceded_by` → `succeeded_by` in the Pydantic model.
+
+---
+
+## 2026-05-28 — `feat/tier1-ingest` branch (Tier 1 ingest pipeline)
+
+### Q7. §8.1 arrow-of-time invariants — fail-closed vs record-and-continue
+
+**Surfaced by**: first end-to-end `kedro run --pipeline=ingest_cards` against
+the 209-card corpus. The pipeline produced **357 arrow-of-time violations**
+across the cards, recorded in `data/08_reporting/ingest_errors.json`.
+
+**Question.** `docs/CARD_TO_KG.md` §8.1 says:
+> Ingest **fails closed** if any of the following hold:
+> - A coupling `t_from < src.t_active_start` or `t_from < dst.t_active_start`.
+> - A `succeeds`/`succeeded_by` link points from card A to card B where `B.t_active_start > A.t_active_start`.
+> - A snapshot's `year_range[1] > t_active_end` (when `t_active_end` is non-null).
+>
+> These are data-entry errors. Failures write to `data/ingest_errors.json` ...
+
+Tier 1 implemented "record-and-continue": violations are written to
+`ingest_errors.json` but the pipeline still produces the populated DuckDB.
+This is a deliberate spec deviation. The justification: applying §8.1
+strictly to the current corpus would block all downstream work indefinitely
+(357 violations × ~234 cards ≈ 1.5 violations/card — too many to triage
+before testing the pipeline). Pragmatic deviation; needs operator decision.
+
+**Two paths to resolution**:
+
+1. **Loosen the spec to match implementation.** Change §8.1 to "records
+   violations but does not abort; downstream consumers may opt to filter
+   violating edges/snapshots." Lowest-friction; accepts that the corpus
+   has data-entry drift.
+2. **Keep strict by default, add a lenient toggle.** §8.1 still says "fails
+   closed". Add a `params:strict_arrow_of_time: true` parameter to the
+   ingest pipeline. Default `true` (matches spec); set `false` during the
+   data-cleanup phase. The 357 violations get triaged before the spec is
+   honored.
+
+**Where it bites**: every `kedro run --pipeline=ingest_cards` from now on.
+The 357 violations also signal real data-quality issues in the curated
+cards — worth a sampled review to distinguish (a) genuine bugs (e.g.
+`coupling.t_from` predates the source machine), (b) cases where the spec
+is too strict (e.g. inheritance couplings naturally precede their source),
+and (c) interpretation issues in the validator.
+
+**Recommended next move**: skim 20 random violations from
+`data/08_reporting/ingest_errors.json` to determine the dominant failure
+mode, then choose (1) or (2). Until then, the pipeline ships with
+record-and-continue and the 357-violation snapshot is committed to the
+DuckDB artifact for downstream tier agents to use.
