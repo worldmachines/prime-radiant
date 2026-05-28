@@ -89,7 +89,29 @@ When launching parallel `claude` subagents (research, implementation, drafter, e
 - **ALWAYS use worktrees, NEVER tabs in the shared working tree.** Pattern: `supacode repo worktree-new --branch <name> --base main` first, then `supacode tab new -i 'claude --dangerously-skip-permissions "<prompt>"'` inside that worktree. Reason: agents in a shared worktree clobber each other's branch state via `git checkout`, silently overwriting uncommitted work. Incident: 2026-05-27 — Foundation, AI Interfaces, and Drafter all reported HEAD shifting mid-session when launched as tabs sharing a worktree; MVP_PLAN.md edits were lost when Foundation's branch operations reverted the working tree.
 - **Always interactive `claude`, never `claude --print`.** The user prefers to attach to any tab and intervene mid-run. Headless removes that affordance and is explicitly disallowed.
 - **Always pass `--dangerously-skip-permissions`** to subagents. The user has pre-authorized this for parallel dispatching workflows; without it agents block on every tool call.
-- **Completion detection via sentinel file** (e.g. `/tmp/pr-<name>-DONE.txt`). Don't poll tab buffers. The orchestrator closes the tab via `supacode tab close -t <tab-id>` after observing the sentinel.
+- **Completion detection via sentinel file** (e.g. `/tmp/pr-<name>-DONE.txt`) **watched with the `Monitor` tool**. Don't poll tab buffers. Supacode-tab subagents run as independent claude processes outside your harness — there is **no auto-notification**. Unless you arm a watcher, you'll only know the agent finished when the user tells you. **Arm a `Monitor` for every worktree subagent you dispatch.** Pattern (load-bearing — copy verbatim and edit the two `<name>` / `<branch>` placeholders):
+
+  ```python
+  Monitor(
+      description="<name> subagent sentinel — fires when /tmp/pr-<name>-DONE.txt appears",
+      persistent=True,           # session-long; no 1-hour cap
+      timeout_ms=3_600_000,      # ignored when persistent=True
+      command="""SENTINEL=/tmp/pr-<name>-DONE.txt
+  until [ -f "$SENTINEL" ]; do sleep 30; done
+  SENTINEL_BODY=$(cat "$SENTINEL")
+  BRANCH_TIP=$(git -C /Users/aneeshsathe/Code/prime-radiant log <branch> --oneline -1 2>/dev/null || echo "branch not visible")
+  AHEAD=$(git -C /Users/aneeshsathe/Code/prime-radiant rev-list --count main..<branch> 2>/dev/null || echo "?")
+  DIFFSTAT=$(git -C /Users/aneeshsathe/Code/prime-radiant diff --shortstat main..<branch> 2>/dev/null || echo "n/a")
+  echo "SENTINEL_FOUND <name> | body=\\"$SENTINEL_BODY\\" | tip=$BRANCH_TIP | ahead=$AHEAD | diffstat=$DIFFSTAT"
+  """,
+  )
+  ```
+
+  Why this exact shape: the `until` loop is **bounded** (it exits the moment the file appears), so Monitor sees one stdout line and ends — that's the single notification you act on. The echo line carries branch state in the notification so you can decide whether to ff-merge or rebase without an extra `Bash` round-trip. Arm one Monitor per dispatched subagent; multiple Monitors run in parallel and notifications arrive in completion order.
+
+  Don't substitute `tail -f` or `inotifywait -m` — they're unbounded and stay armed after the event fires (Monitor's own docs flag this anti-pattern). Don't use `Bash(run_in_background=True)` with the same loop either — Monitor's persistent mode removes the 1-hour cap that Bash backgrounding inherits; Tier-scale implementation can take longer than that.
+
+- **After the notification fires, the orchestrator:** (1) inspects the branch (`git log main..<branch>`, `git diff --stat main..<branch>`), (2) runs the test suite locally, (3) rebases or merges to main, (4) pushes to origin, (5) closes the worktree tab with `supacode tab close -t <tab-id>`, (6) marks the task complete. All steps can happen without the user being present.
 - **Scope each agent to a non-overlapping subtree** of the codebase to minimize merge conflicts when the worktrees rebase. Especially: only one agent owns `pyproject.toml` per dispatch cohort.
 
 ## Research phase rules
