@@ -58,6 +58,16 @@ Before writing `schema.py`:
 
 If those briefs aren't accepted yet, use the wait window for schema-independent prep (seed concept lists in `seeds/`, DuckDB skeleton, llama.cpp pipeline validation against synthetic vectors — already partially done by `scripts/verify_stack.py`).
 
+## Subagent dispatching (load-bearing — read before launching anything)
+
+When launching parallel `claude` subagents (research, implementation, drafter, etc.):
+
+- **ALWAYS use worktrees, NEVER tabs in the shared working tree.** Pattern: `supacode repo worktree-new --branch <name> --base main` first, then `supacode tab new -i 'claude --dangerously-skip-permissions "<prompt>"'` inside that worktree. Reason: agents in a shared worktree clobber each other's branch state via `git checkout`, silently overwriting uncommitted work. Incident: 2026-05-27 — Foundation, AI Interfaces, and Drafter all reported HEAD shifting mid-session when launched as tabs sharing a worktree; MVP_PLAN.md edits were lost when Foundation's branch operations reverted the working tree.
+- **Always interactive `claude`, never `claude --print`.** The user prefers to attach to any tab and intervene mid-run. Headless removes that affordance and is explicitly disallowed.
+- **Always pass `--dangerously-skip-permissions`** to subagents. The user has pre-authorized this for parallel dispatching workflows; without it agents block on every tool call.
+- **Completion detection via sentinel file** (e.g. `/tmp/pr-<name>-DONE.txt`). Don't poll tab buffers. The orchestrator closes the tab via `supacode tab close -t <tab-id>` after observing the sentinel.
+- **Scope each agent to a non-overlapping subtree** of the codebase to minimize merge conflicts when the worktrees rebase. Especially: only one agent owns `pyproject.toml` per dispatch cohort.
+
 ## Research phase rules
 
 The research/ tree is run by a supervisor agent (`research/SUPERVISOR_PROMPT.md`) that dispatches per-brief subagents in supacode worktrees. If you're working on research content:
