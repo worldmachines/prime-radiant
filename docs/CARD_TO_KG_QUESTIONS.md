@@ -180,3 +180,48 @@ and (c) interpretation issues in the validator.
 mode, then choose (1) or (2). Until then, the pipeline ships with
 record-and-continue and the 357-violation snapshot is committed to the
 DuckDB artifact for downstream tier agents to use.
+
+---
+
+## 2026-05-28 — `feat/tier2-embeddings` branch (Tier 2 embedding pipeline)
+
+### Q8. Which 23 of the 51 canonical state variables go into `state_emb`?
+
+**Question.** `docs/CARD_TO_KG.md` §7 specifies a 53-dim `state_emb`
+made of `23 sv values + 3 era + 3 phase + 1 currency + 23 mask = 53`.
+But `prime_radiant/schema.py::CANONICAL_STATE_VARIABLE_NAMES` is a
+51-entry closed registry. The spec does not nominate which 23.
+
+**Working assumption (`prime_radiant/embeddings/state.py::CANONICAL_23`).**
+Freeze a 23-entry ordered tuple:
+- MM core (7): `legibility_coverage`, `cadastral_coverage`,
+  `print_titles_per_capita`, `fiat_progress_credibility`,
+  `mm_byproduct_load`, `narrative_coherence`,
+  `excess_complexity_index`
+- DM core (7): `pluralism_index`, `argument_of_progress_adoption`,
+  `push_fragmentation_count`, `ontological_doubt_prevalence`,
+  `zombie_persistence_index`, `plasticity_demand`, `heretic_density`
+- LM core (6): `capture_resistance_index`,
+  `generative_ai_soc_proximity`, `new_nature_density`,
+  `liveness_temporal_coupling`, `rewilding_fraction`,
+  `self_organized_criticality_proximity`
+- Cross-cutting (3): `opp_strength`, `gravitational_weight`,
+  `delanda_territorialization`
+
+The choice prioritises the per-era cores (so an MM/DM/LM card's
+diagnostic vars are always represented) plus three cross-era indicators
+that appear in nearly every authored card. Storage is `FLOAT[53]` in
+`init_db.py::_CARDS_DDL`, so this ordering is load-bearing: a future
+re-pick must accompany a fresh DuckDB file + manifest bump (per the
+no-silent-vector-drift rule in §10).
+
+### Q9. `Phase` enum has 5 values; spec allocates 3 one-hot dims
+
+**Question.** `docs/CARD_TO_KG.md` §7 reserves 3 one-hot dims for the
+phase block, but `schema.py::Phase` defines `{dawn, day, dusk,
+gramsci_gap, periphery_irruption}`.
+
+**Working assumption.** Only the three canonical phases (`dawn`,
+`day`, `dusk`) get a dedicated dim. `gramsci_gap` and
+`periphery_irruption` produce an all-zeros phase block. This mirrors
+how the spec is written and keeps the 53-dim invariant.
