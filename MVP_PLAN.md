@@ -12,9 +12,43 @@
 2. **No time or budget cap.** The original "built in one day" envelope was an artifact of an underspecified MVP. Scope is allowed to expand to fit the right design.
 3. The system is **"Thinking with Machine Primitives"** — the civilizational analogue of DeepSeek's *Thinking with Visual Primitives*. The Machine Card (a *class* of civilizational machine, with phase-snapshot trajectories) is the minimal unit of thought; the LLM cites and composes cards inline while it reasons. A new `<|trace|>` primitive carries cross-phase / cross-era transition reasoning.
 4. The deliverable is a **retrieval-augmented reasoning stack** over hand-curated Machine Cards, augmented with **multi-view embeddings** (semantic + state + graph) and an **autoresearch-style optimization loop** for the reasoning system prompt. A trained dynamics model (ROLAND-style snapshot GNN over the populated graph) is no longer a separate "next session" — it's the natural extension once the prediction signal is strong enough.
-5. Stack: **DuckDB + VSS** (storage + three HNSW indices over multi-view embeddings), **embeddinggemma-300M** (semantic), deterministic derivation for **state_emb** (~50d), **node2vec** for **graph_emb** (~64d), **Gemma 3 4B** (local reasoning), **Claude Sonnet** (bulk card generation), **Claude Opus** (autoresearch judge).
-6. Data target: **200–500 Machine Cards** (revised from 360), **classes-first** (joint-stock company as the class; VOC / BlackRock as `notable_instances`), with **phase-indexed snapshot trajectories** within cards and **lineage links** (`identity_lineage_id` + `succession_type`) between cards when typology breaks. ~80 of the cards come from `research/09-atlas/dm-mm-industrial-stubs/findings.md` (Wave 6, in flight); the remainder are hand-curated.
-7. **⚠️ Phase 0 is BLOCKED on Wave 6 research.** Specifically: `cross-era-coupling-typology`, `machine-substitution-lineage`, `framework-native-generators`, `dm-mm-industrial-stubs` (incl. its schema-stress report §3.1 / §3.2). Wave 7 (cross-era-validation-scorecard, phase-overlap-mechanics, mesa-boundary-renegotiation) extends Phase 5 and gates a SYNTHESIS v2. See `research/PROGRESS.md` for live status and §2 "Phase −1" below.
+5. Stack: **Cloudflare Workers AI** (embeddinggemma-300m + gemma-4-26b-a4b-it via OpenAI Chat Completions wire format) + **DuckDB + VSS** (storage + 6 HNSW indices over four embedding channels) + **Kedro** (declarative pipelines) + **Claude Sonnet** (bulk card generation) + **Claude Opus** (autoresearch judge). Full details in §3 and `docs/CARD_TO_KG.md` §10.
+6. Data target: **200–500 Machine Cards**, **classes-first** (joint-stock company as the class; VOC / BlackRock as `notable_instances`), with **phase-indexed snapshot trajectories** and **lineage links** (`identity_lineage_id` + `succession_type`). **209 cards currently live in `data/01_raw/cards/`** as of 2026-05-27.
+7. The Kedro project structure is **scaffolded and the DAG renders in `kedro viz`** as of 2026-05-27. Pipeline node *bodies* are partially implemented — see the "Current state" section below and `docs/IMPLEMENTATION_TIERS.md` for the roadmap from "DAG with stubs" to "fully runnable kedro runs".
+
+---
+
+## Current state (2026-05-27) — for fresh agents landing here
+
+**If you are an agent picking this project up, read this section first, then `docs/IMPLEMENTATION_TIERS.md`. That doc is the implementation roadmap. This MVP plan is the conceptual frame and history.**
+
+### What is done
+
+- **Phase 0 — Schema pin** ✓. `src/prime_radiant/schema.py` is committed (1489 lines, full Pydantic MachineCard model with all 13 enums, snapshot trajectories, lineage fields, cross-era coupling typology). Three worked examples (JSC lineage chain, Venice 1500, Wikipedia) round-trip cleanly.
+- **Phase 1 — Cards bootstrapped** ✓ (target met). 209 cards in `data/01_raw/cards/` covering MM-Day, MM-Dusk, DM-Dawn, DM-Day, and a speculative LM-Dawn slice. Mix of class cards and singularly-load-bearing instances (Wikipedia, Federal Reserve, etc.).
+- **Phase 2 — Storage + Kedro structure** scaffolded ✓; pipeline bodies pending. DuckDB schema (`src/prime_radiant/kg/init_db.py`) and the four-channel embedding column layout are committed. The three Kedro pipelines (`ingest_cards`, `embeddings`, `autoresearch`) are wired with node DAGs visible in `kedro viz`. Library primitives implemented: `kg/{currency,validate,init_db}.py`. **Implementation of the remaining primitives is the work IMPLEMENTATION_TIERS.md Tier 1 + Tier 2 describes.**
+- **Phase 4 — Reasoning runtime** partially done. `src/prime_radiant/cf_workers.py` (Cloudflare Workers AI client, contract live-verified 2026-05-27), `src/prime_radiant/tools/{schemas,dispatcher,citation,construction}.py` (17 tool family schemas + dispatcher + citation + machine-proposal tools), `src/prime_radiant/drafter/{spawn,registry}.py` (supacode-spawned drafter subagents). Query tools (`tools/query.py`) are stubbed — IMPLEMENTATION_TIERS Tier 3.
+- **Authoritative spec doc**: `docs/CARD_TO_KG.md` (KG topology, embeddings, tool-call protocol, machine-proposal lifecycle). Loaded with v0.1 and v0.1.1 entries — the latter locks the CF Workers AI wire contract (OpenAI Chat Completions via vLLM).
+- **86 tests passing**, 1 xfailed (Fed 1913 lineage-data gap, documented in `docs/CARD_TO_KG_QUESTIONS.md` Q5/Q6). CF integration tests live-pass when `CF_AI_TOKEN` has `Workers AI: Run` scope.
+
+### What is in flight (2026-05-27)
+
+- **Tier 1 ingest subagent** (worktree `pr-tier1-ingest`, branch `feat/tier1-ingest`, supacode tab `14D34025…`). Implementing `kg/{shred,canonicalize,nodes,edges,kedro_datasets}.py` + `pipelines/ingest_cards/nodes.py` + alias bootstrap + e2e test. Sentinel: `/tmp/pr-tier1-ingest-DONE.txt`.
+- **Site-explainer subagent** (worktree `pr-site-update`, branch `site/card-to-graph-explanation`, supacode tab `FCD4B686…`). Updating `site/` with how Machine Cards become a graph, focused on time + topology. Sentinel: `/tmp/pr-site-update-DONE.txt`.
+
+### Where to start next (the live agent decision tree)
+
+| If you want to … | Go here |
+|---|---|
+| Understand what each `kedro run` needs and pick up the next implementation tier | `docs/IMPLEMENTATION_TIERS.md` |
+| Understand the KG design (ingest pipeline + tool protocol + machine-proposal lifecycle) | `docs/CARD_TO_KG.md` (**authoritative**) |
+| See what open spec ambiguities are tracked | `docs/CARD_TO_KG_QUESTIONS.md` |
+| Understand the project vision (non-technical) | `WHAT_THIS_IS.md` |
+| Inspect the live pipeline DAG | `uv run kedro viz` |
+| Visually inspect a card | `data/01_raw/cards/venice-1500-maritime-trade.yaml` or `joint-stock-company-mercantile-1602.yaml` |
+| Check research wave status | `research/PROGRESS.md` |
+
+**Tier 1 (Cloudflare-only ingest pipeline) is the most-current implementation focus.** Tier 2 (embeddings) is the next runnable target. Tier 3 (query tools for the reasoning loop) can run in parallel with Tier 2 if dispatched separately. Tier 4 (autoresearch) waits for the user-owned judge rubric.
 
 ---
 
@@ -55,7 +89,7 @@ For the current build phase we cannot run full SFT+RL+RFT. We **simulate** the p
 
 Phase numbering preserved from v1 for continuity. Time budgets dropped throughout — phases gate on artifact quality, not wall-clock.
 
-### Phase −1 — Consume background research [GATE on Phase 0]
+### Phase −1 — Consume background research [GATE on Phase 0 — DONE]
 
 Research runs in waves dispatched by a supervisor agent (`research/PROGRESS.md` for live status). Each wave's findings extend the schema, the validation scorecard, or the generators.
 
@@ -105,7 +139,11 @@ Research runs in waves dispatched by a supervisor agent (`research/PROGRESS.md` 
 - Stub `seeds/mm_dawn_day.txt`, `seeds/lm_dawn.txt`, `seeds/instances.txt` with hand-curated concepts per the Phase 1 list.
 - Read `RESEARCH_AUDIT_BRIEF.md` §6 (clarification axes) cover-to-cover to internalize classes-first / snapshot-vs-lineage / cross-era-coupling typology.
 
-### Phase 0 — Pin the schema [BLOCKING on Phase −1]
+### Phase 0 — Pin the schema [BLOCKING on Phase −1 — DONE]
+
+**Status**: schema committed to `src/prime_radiant/schema.py` (1489 lines). Three worked examples (JSC lineage chain, Venice 1500, Wikipedia) validate every field. The text below describes the design intent for historical context. If you are picking this project up, you do not need to re-do Phase 0.
+
+
 
 Single Pydantic file `schema.py`. The schema **extends** `research/SYNTHESIS.md` §2 (the Wave 0–5 consolidated baseline) with the Wave 6 additions: cross-era coupling typology, identity-lineage machinery, phase-snapshot trajectories, multi-embedding columns, stub-validity gradient.
 
@@ -182,7 +220,11 @@ Secondary types — existing in SYNTHESIS: `Path` (hyperedge), `Throughput` (com
 
 Every field on every example populated honestly. If a field cannot be filled, drop it OR add a sentinel ("didn't exist for this machine"). Schema commits only after all three worked examples pass Pydantic validation round-trip.
 
-### Phase 1 — Bootstrap 200–500 cards [BLOCKING on Phase 0]
+### Phase 1 — Bootstrap 200–500 cards [BLOCKING on Phase 0 — DONE (209 cards live)]
+
+**Status**: 209 cards in `data/01_raw/cards/`. Bulk gen used a mix of Sonnet authoring + hand-curation per the original plan. The text below preserves the design intent and prompt-template guidance for any future card additions (or for the autoresearch loop's drafter subagent in Phase 4 / Tier 4).
+
+
 
 Use **Claude Sonnet via API** for high-throughput generation. Local inference is too slow at this card count.
 
@@ -239,7 +281,18 @@ Run in batches of 20 cards with deduplication on `id`. After generation:
 3. **Lineage-link audit** — every card with `succeeds` or `succeeded_by` must have its counterpart in the set (or in the stub queue). Lineage chains must close.
 4. **Cross-era coupling audit** — every LM card must declare ≥3 couplings to still-active MM (or DM) machines per RESEARCH_AUDIT_BRIEF.md §2. Cards failing this gate go back for regeneration.
 
-### Phase 2 — DuckDB + VSS + four-channel embeddings
+### Phase 2 — DuckDB + VSS + four-channel embeddings [SCAFFOLDED — Tier 1 + Tier 2 implementation in flight]
+
+**Status (2026-05-27)**: Kedro project structure, DuckDB schema, three pipeline DAGs (`ingest_cards`, `embeddings`, `autoresearch`) all committed and visible in `kedro viz`. Library primitives split:
+
+- ✓ `kg/init_db.py`, `kg/validate.py`, `kg/currency.py` implemented
+- ✗ `kg/{shred, canonicalize, nodes, edges, kedro_datasets}.py` — **Tier 1, in flight as `feat/tier1-ingest`**
+- ✗ `kg/temporal_walks.py` + `embeddings/{semantic, state, triple, graph}.py` — **Tier 2, next after Tier 1 merges**
+- ✗ `pipelines/{ingest_cards, embeddings}/nodes.py` — wrappers, owned by their respective tiers
+
+**See `docs/IMPLEMENTATION_TIERS.md` for the file-by-file implementation roadmap and acceptance criteria.** The design intent below is preserved for context.
+
+
 
 **Storage schema**: see `docs/CARD_TO_KG.md` §11 for the full DuckDB schema (cards / snapshots / edges / nodes tables + six HNSW indices). Extends v1 with four embedding channels, time-varying coupling strengths via `strength_samples`, a separate `nodes` table for properties / places / snapshots / era-phase landmarks, and per-snapshot `state_emb`.
 
@@ -261,7 +314,11 @@ Once cards are loaded, compute empirical covariance of the 23 Wave 0 state varia
 
 Persist DuckDB file to `data/prime_radiant.duckdb`. Done.
 
-### Phase 3 — HippoRAG-lite retrieval (multi-view)
+### Phase 3 — HippoRAG-lite retrieval (multi-view) [DEPENDS ON Tier 2 + Tier 3]
+
+**Status (2026-05-27)**: deferred until the four embedding channels are populated (Tier 2). The retrieval layer ALSO depends on `tools/query.py` being implemented (Tier 3 — the 8 query tools the Gemma 4 reasoning loop calls). The design below was the v1 sketch using NetworkX PageRank; the actual implementation will use DuckDB VSS `array_cosine_distance` against the per-channel HNSW indices, with optional NetworkX expansion for path queries (`causal_path` tool). See `docs/CARD_TO_KG.md` §13.2.
+
+
 
 The retrieval pattern is unchanged from v1; the novelty is the seed-selection layer. With three embedding spaces the retriever can either *blend* or *stage*.
 
@@ -287,7 +344,19 @@ Multi-view blending modes are a Phase 4 autoresearch optimization target — dif
 - Task (c) classify era/phase: state_emb-only retrieval (state-trajectory neighbors).
 - Task (d) predict transition timing: state_emb trajectory match (similar phase-progressions).
 
-### Phase 4 — Reasoning with primitive grammar
+### Phase 4 — Reasoning with primitive grammar [RUNTIME PARTIALLY IMPLEMENTED — see Tier 3 + Tier 4]
+
+**Status (2026-05-27)**:
+- ✓ Cloudflare Workers AI client (`cf_workers.py`, contract live-verified)
+- ✓ Tool schemas (`tools/schemas.py`, 17 tools)
+- ✓ Tool dispatcher (`tools/dispatcher.py`)
+- ✓ Citation tools (`tools/citation.py`, all 7 `cite_*` implemented)
+- ✓ Construction tools (`tools/construction.py`, propose / request / check)
+- ✓ Drafter spawning infrastructure (`drafter/{spawn,registry}.py`)
+- ✗ Query tools (`tools/query.py`, 8 stubs) — **Tier 3**
+- ✗ Autoresearch loop (`pipelines/autoresearch/`) — **Tier 4 + user-owned judge rubric**
+
+
 
 In this section the system prompt will need to be iterated on using the autoresearch methodlogy: https://github.com/karpathy/autoresearch
 
@@ -317,7 +386,11 @@ The autoresearch judge rubric design is **user-owned** and not committed in this
 
 Parser / dispatcher (`src/prime_radiant/tools/dispatcher.py`) handles Gemma 4's native tool-call envelope, validates against the per-tool JSON Schema (`src/prime_radiant/tools/schemas.py`), routes to citation / query / construction implementations, formats responses. Validation rules per `docs/CARD_TO_KG.md` §13: unresolved card refs in `cite_machine` flagged as hallucination; `cite_diffusion` paths checked for temporal monotonicity; `propose_machine_stub` payloads validated against the schema's stub-validity subset and appended to `proposals/stubs/` with `stub_lifecycle="proposed"`.
 
-### Phase 5 — Cross-era smoke test
+### Phase 5 — Cross-era smoke test [NOT STARTED]
+
+**Status (2026-05-27)**: depends on Phases 2, 3, 4 completing. The three scripted runs below are the v1 spike specification; Phase 5 will reuse them once Tier 1 + Tier 2 + Tier 3 land.
+
+
 
 Three scripted runs replace the original Venice/Delhi pair:
 
@@ -442,34 +515,39 @@ Detailed layout + module contracts in `docs/CARD_TO_KG.md` §15. Visualise the p
 
 ---
 
-## 6. First concrete action (right now)
+## 6. First concrete action (where the next agent picks up)
 
-**Wave 6 is in flight** (supervisor dispatched 4 briefs; expected wall-clock 60–120 min). Current state per `research/PROGRESS.md`:
-- Waves 0–5 closed and merged (23 findings).
-- Wave 6 running (`cross-era-coupling-typology`, `machine-substitution-lineage`, `framework-native-generators`, `dm-mm-industrial-stubs`).
-- Wave 7 drafted-but-deferred until Wave 6 lands.
+**As of 2026-05-27 the project is past Phases 0 and 1.** Schema is pinned, 209 cards live, Kedro structure committed, runtime layer ~80% done. The next concrete action depends on what you want to ship:
 
-**What to do while Wave 6 runs (Phase 0-independent prep):**
+### If you want to get a `kedro run` working end-to-end (most likely)
 
-1. Bring up DuckDB+VSS skeleton with the four-channel embedding column schema per `docs/CARD_TO_KG.md` §11. Confirm `INSTALL vss; LOAD vss;` + HNSW on synthetic 53d/64d/128d/768d vectors works.
-2. Validate `@cf/google/embeddinggemma-300m` via Cloudflare Workers AI end-to-end on dummy text → 768d round-trip through DuckDB.
-3. Validate `@cf/google/gemma-4-26b-a4b-it` tool-call protocol with a single-turn `cite_machine` call against a mock dispatcher.
-4. Stub `seeds/mm_dawn_day.txt`, `seeds/lm_dawn.txt`, `seeds/instances.txt` with hand-curated concepts per Phase 1.
-5. Read `RESEARCH_AUDIT_BRIEF.md` §6 (clarification axes) and `docs/CARD_TO_KG.md` end-to-end.
+**Start at `docs/IMPLEMENTATION_TIERS.md`.** It is the file-by-file roadmap. Implement tiers in this order:
 
-**When Wave 6 lands** (all four briefs `accepted-merged`):
+1. **Tier 1** — gates `kedro run --pipeline=ingest_cards`. Implementation is in flight on branch `feat/tier1-ingest` (worktree `pr-tier1-ingest`); check `/tmp/pr-tier1-ingest-DONE.txt` for completion. If that branch has landed on main, jump to Tier 2.
+2. **Tier 2** — gates `kedro run --pipeline=embeddings`. ~500 LOC across `kg/temporal_walks.py` + `embeddings/{semantic,state,triple,graph}.py` + the pipeline wrapper. After this tier, every card has all 5 embedding channels populated and the KG is queryable.
+3. **Tier 3** — gates the multi-turn Gemma 4 reasoning loop. Implements `tools/query.py` (8 stubs). Can run in parallel with Tier 2 since it touches only one file.
+4. **Tier 4** — gates `kedro run --pipeline=autoresearch`. **Blocked on the user-owned judge rubric** per §4 below — do not invent it.
 
-1. Read `dm-mm-industrial-stubs/findings.md` §3.1 (field-level failures) and §3.2 (enum gaps) FIRST. Schema must absorb any flagged gaps.
-2. Read `cross-era-coupling-typology/findings.md` + `machine-substitution-lineage/findings.md` for the Coupling enum and `succession_type` enum to bake into Phase 0.
-3. Compile updated `field_name → research_source → constraint` table extending SYNTHESIS §2.
-4. Hand-author the three worked examples (JSC lineage, Venice, Wikipedia) per Phase 0 decision gate.
-5. Commit `schema.py` with message: *"Pin Machine Card schema v0.1 against Wave 0–6 findings; three hand-authored reference cards."*
+Each tier in `IMPLEMENTATION_TIERS.md` carries acceptance criteria; a tier is done when those pass.
 
-**When Wave 7 lands** (after supervisor follow-up):
+### If you want to refine the doc / fix a Q5/Q6-style spec gap
 
-- SYNTHESIS v2 rewrite (supervisor task, not yours).
-- Phase 5 smoke-test scorecard absorbs `cross-era-validation-scorecard` items.
-- Phase 4 mesa-boundary clarification absorbed.
+`docs/CARD_TO_KG_QUESTIONS.md` is the append-only ambiguity log. Q5/Q6 (Fed 1913 lineage data gap + `preceded_by` naming) are open and have two possible resolutions (data fix vs. spec extension). Either is acceptable; pick one and execute, then mark the question resolved.
+
+### If you want to extend the card corpus
+
+The Phase 1 prompt template (further down) is still the reference. Drafter subagent infrastructure (`src/prime_radiant/drafter/`) lets the reasoning loop spawn supacode subagents to draft new cards; this is also the autoresearch training-data assembly mechanism (see Tier 4).
+
+### Dispatching parallel work
+
+Always use **worktrees, not tabs in the shared working tree** (the rule codified in CLAUDE.md after the 2026-05-27 contention incident). Pattern:
+
+```sh
+supacode repo worktree-new --branch feat/<name> --base main --name pr-<name>
+supacode tab new -w "<worktree-id>" -i 'claude --dangerously-skip-permissions "$(cat /tmp/pr-<name>-prompt.txt)"'
+```
+
+Each agent writes `DONE` to `/tmp/pr-<name>-DONE.txt` when complete; the orchestrator closes the tab.
 
 ---
 
@@ -503,13 +581,14 @@ The current composite generator policy (`framework-native-generators §4`) uses 
 
 If you're picking this up in a fresh session, read in this order:
 
-1. This file (especially TL;DR, Phase −1, §6).
-2. `docs/CARD_TO_KG.md` — **authoritative for ingest pipeline + KG topology + tool-call protocol + machine-proposal lifecycle**. Supersedes the inline schema/embedding/grammar specs that used to live in this file's §1, §2, §4. (Added 2026-05-27.)
-3. `docs/CARD_TO_KG_QUESTIONS.md` — append-only ambiguity log; resolutions to Q1+Q3 (CF wire contract) recorded 2026-05-27.
-4. `WHAT_THIS_IS.md` — project vision in non-technical prose.
-5. `RESEARCH_AUDIT_BRIEF.md` — live spec for the cross-era reframe; §6 clarification axes are load-bearing.
-6. `research/PROGRESS.md` — **mandatory before any build action.** Live wave status.
-7. `research/SYNTHESIS.md` — schema baseline (§2); validation scorecard (§5, Venice-only, superseded by Wave 7).
+1. This file — especially **TL;DR + the "Current state" block + §6**. The "Current state" block tells you exactly where the project stands today and which doc owns "what to do next".
+2. `docs/IMPLEMENTATION_TIERS.md` — **the implementation roadmap** (Tiers 1–4). If you're picking up to make `kedro run` work end-to-end, this is your starting point.
+3. `docs/CARD_TO_KG.md` — **authoritative for ingest pipeline + KG topology + tool-call protocol + machine-proposal lifecycle**. Supersedes the inline schema/embedding/grammar specs that used to live in this file's §1, §2, §4. (Added 2026-05-27.)
+4. `docs/CARD_TO_KG_QUESTIONS.md` — append-only ambiguity log; Q1+Q3 resolved 2026-05-27.
+5. `WHAT_THIS_IS.md` — project vision in non-technical prose.
+6. `RESEARCH_AUDIT_BRIEF.md` — live spec for the cross-era reframe; §6 clarification axes are load-bearing.
+7. `research/PROGRESS.md` — live wave status.
+8. `research/SYNTHESIS.md` — schema baseline (§2); validation scorecard (§5, Venice-only, superseded by Wave 7).
 8. Wave 6 findings (when accepted):
    - `research/01-ontology/cross-era-coupling-typology/findings.md`
    - `research/01-ontology/machine-substitution-lineage/findings.md`
@@ -523,4 +602,4 @@ If you're picking this up in a fresh session, read in this order:
 14. `research/papers/jiang_2024_hipporag.pdf` — retrieval pattern for Phase 3.
 15. `research/papers/gkountouras_2024_language-agents-meet-causality.pdf` — blueprint for the trained-dynamics extension (Phase 4.5).
 
-Do **not** start pinning the schema before Wave 6's `cross-era-coupling-typology`, `machine-substitution-lineage`, and `dm-mm-industrial-stubs` land. Use the wait window for the Phase 0-independent prep work in §6.
+**Note (2026-05-27)**: Phase 0 (schema pin) and Phase 1 (card bootstrap) are complete. Wave 6 closed; schema lives in `src/prime_radiant/schema.py`. If you are picking this up, your next concrete action is in **§6 "First concrete action"** above — which points at `docs/IMPLEMENTATION_TIERS.md` as the implementation roadmap.
