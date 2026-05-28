@@ -1,8 +1,8 @@
 # Prime Radiant — Plan (cross-era prediction reframe, v2)
 
-**Date**: 2026-05-23 (v2 rewrite, supersedes 2026-05-22 Venice-MVP draft).
-**Author**: planning pass after project reframe. Reads `WHAT_THIS_IS.md` (vision), `RESEARCH_AUDIT_BRIEF.md` (live spec), `research/SYNTHESIS.md` §2 (schema baseline, being extended not replaced), `research/PROGRESS.md` (wave status). Pending Wave 6 / Wave 7 outputs are gating dependencies.
-**Status**: technical plan v2. Supersedes the original Venice-MVP draft (2026-05-22) and the spike spec in `2026-04-27.md`. The "one day" time-cap and the $5–$15 budget caps are dropped per user direction — build to fit the right design.
+**Date**: 2026-05-23 (v2 rewrite), refined 2026-05-27 (Cloudflare-only inference stack, Gemma 4 native tool-call protocol via vLLM/OpenAI Chat Completions wire format, four-channel embeddings with temporal random walks — see `docs/CARD_TO_KG.md`).
+**Author**: planning pass after project reframe. Reads `docs/CARD_TO_KG.md` (ingest pipeline + KG topology + tool-call protocol — authoritative), `WHAT_THIS_IS.md` (vision), `RESEARCH_AUDIT_BRIEF.md` (live spec), `research/SYNTHESIS.md` §2 (schema baseline), `research/PROGRESS.md` (wave status).
+**Status**: technical plan v2. Supersedes the original Venice-MVP draft (2026-05-22) and the spike spec in `2026-04-27.md`. The "one day" time-cap and the $5–$15 budget caps are dropped — build to fit the right design.
 
 ---
 
@@ -22,28 +22,32 @@
 
 The visual-primitives paper (DeepSeek, 2026) demonstrates that interleaving typed structural markers *inside* the chain-of-thought — rather than post-hoc — produces frontier-competitive reasoning at a fraction of the token budget. The model learns to *cite the world while it reasons about it*. We inherit the pattern but swap the domain entirely: we are not pointing at pixels, we are citing civilizational machines.
 
-Prime Radiant defines its own primitive grammar drawn from the chat-transcript ontology (Machine, Coupling, Signal, Stress, Transition, Failure mode) plus a Trace primitive for cross-era reasoning. The model reasons by emitting these tagged tokens inline:
+Prime Radiant defines its own primitive grammar drawn from the chat-transcript ontology (Machine, Coupling, Signal, Stress, Transition, Failure mode) plus a Trace primitive for cross-era reasoning, a Property primitive for structural-RDF assertions, and a Diffusion primitive for temporally-monotone influence paths. The model reasons by emitting these tagged tokens inline.
+
+> **Implementation note (2026-05-27, locked)**: the conceptual grammar below is realized through Gemma 4's tool-call protocol. CF Workers AI exposes Gemma 4 via vLLM's OpenAI Chat Completions wire format — verified live. Three tool families (citation / query / construction, 17 tools total). See `docs/CARD_TO_KG.md` §13 for the exhaustive spec and `prime_radiant/cf_workers.py` for the wire-level details. The token table below is preserved as the conceptual frame.
 
 | Token | Purpose | Example |
 |---|---|---|
-| `<\|machine\|>CARD-ID<\|/machine\|>` | cite an existing machine card | `<\|machine\|>JSC-MERCANTILE<\|/machine\|>` |
+| `<\|machine\|>CARD-ID@YEAR?<\|/machine\|>` | cite an existing machine card, optionally at a specific time | `<\|machine\|>JSC-MERCANTILE@1750<\|/machine\|>` |
 | `<\|coupling\|>SRC→DST:KIND<\|/coupling\|>` | assert a relation between two machines | `<\|coupling\|>VOC→DUTCH-STATE:supplies<\|/coupling\|>` |
 | `<\|signal\|>METRIC@CARD-ID:VALUE<\|/signal\|>` | cite a measurable trace from a machine | `<\|signal\|>print_titles_per_capita@PRINTING-PRESS:0.2@1600<\|/signal\|>` |
 | `<\|stress\|>KIND@CARD-ID<\|/stress\|>` | name a pressure on a machine | `<\|stress\|>ottoman_trade_disruption@VENICE-MARITIME<\|/stress\|>` |
 | `<\|transition\|>SRC→DST@YEAR<\|/transition\|>` | assert a regime change between machines | `<\|transition\|>MM-DAY→MM-DUSK@2000<\|/transition\|>` |
-| `<\|trace\|>CARD-ID:phase1@year1→phase2@year2→...<\|/trace\|>` | assert a phase / cross-era trajectory for a machine; can predict next snapshot or next-in-lineage successor | `<\|trace\|>JSC-MERCANTILE:mm-day@1700→mm-dusk@1850→succeeded-by:JSC-INDUSTRIAL@1850<\|/trace\|>` |
-| `<\|new_machine\|>{...JSON...}<\|/new_machine\|>` | propose a card stub for a machine not yet in the graph | (JSON matching the `MachineCard` stub-validity subset from Phase 0) |
+| `<\|trace\|>CARD-ID:phase1@year1→phase2@year2→...<\|/trace\|>` | assert a phase / cross-era trajectory for a machine | `<\|trace\|>JSC-MERCANTILE:mm-day@1700→mm-dusk@1850→succeeded-by:JSC-INDUSTRIAL@1850<\|/trace\|>` |
+| `<\|property\|>CARD-ID:predicate=object<\|/property\|>` | cite that a card holds a typed property (RDF assertion) | `<\|property\|>VENICE-1500:hasMotor=pull<\|/property\|>` |
+| `<\|diffusion\|>SRC→...→TGT@y1→...→yN<\|/diffusion\|>` | cite a temporally-monotone influence path; constraint: each step's year ≥ prior step's year | `<\|diffusion\|>HINDU-NUMERALS→ISLAMIC-MATH→IBERIAN-TRANSLATION→EUROPEAN-MATH@600→825→1100→1200<\|/diffusion\|>` |
+| `<\|new_machine\|>{...JSON...}<\|/new_machine\|>` | propose a card stub inline (cheap, sync). For full async card drafts via spawned subagent, use `request_card_draft` from §13.3 of the doc. | (JSON matching the schema's stub-validity subset from Phase 0) |
 
-Mapping back to the source paper: their `<|box|>` localizes objects in pixel space; our `<|machine|>` localizes operations in civilizational space; our `<|trace|>` localizes *operations through time* (the visual paper has no direct equivalent because pixels don't evolve along a phase lifecycle). The seven primitives mirror the load-bearing kinds in the chat-transcript ontology plus the Wave 6 phase-trajectory machinery.
+Mapping back to the source paper: their `<|box|>` localizes objects in pixel space; our `<|machine|>` localizes operations in civilizational space; our `<|trace|>` localizes *operations through time*; our `<|diffusion|>` localizes *paths of influence* across time and intermediate machines (the visual paper has no analogue — pixels neither evolve along a phase lifecycle nor diffuse through topology). The nine primitives mirror the load-bearing kinds in the chat-transcript ontology + Wave 6 phase-trajectory machinery + the topology-aware extensions from `docs/CARD_TO_KG.md` §8–9.
 
 | Visual paper element | Prime Radiant element |
 |---|---|
-| ViT extracts spatial features | Frozen `embeddinggemma-300M` extracts card semantics (`semantic_emb`) |
-| Spatial coords normalized 0–999 | (era, phase, year, place, motor) coordinates + `state_emb` (~50d typed vector) + `graph_emb` (~64d topological) |
+| ViT extracts spatial features | `@cf/google/embeddinggemma-300m` via Cloudflare Workers AI (768d) |
+| Spatial coords normalized 0–999 | Five embedding columns per card (semantic 768d + state 53d + triple 128d + graph_now 64d + graph_causal 64d) — see `docs/CARD_TO_KG.md` §9 |
 | Cold-start tasks: counting, spatial reasoning, maze nav | Cold-start tasks (per RESEARCH_AUDIT_BRIEF.md §6.4): (a) generate-stubs for cross-era emergences (primary); (b) score plausibility of candidate cards (primary eval); (c) era/phase classification; (d) transition-timing prediction |
 | Post-training: SFT → RL → RFT → distillation | Same pipeline once enough cold-start traces exist. The autoresearch loop in Phase 4 is our closest pre-RL approximation (prompt-variant search against an Opus judge). |
 
-For the current build phase we cannot run full SFT+RL+RFT. We **simulate** the pattern with prompting + retrieval + autoresearch: the LLM is instructed to use the primitive grammar, we parse emitted primitive spans back into structured artifacts, and an Opus judge scores outputs against the four prediction tasks. Real token-level fine-tuning lands once we have ~2k high-quality cold-start traces from the autoresearch loop.
+For the current build phase we cannot run full SFT+RL+RFT. We **simulate** the pattern with prompting + retrieval + multi-turn tool-call loops + autoresearch: the LLM emits citation / query / construction tool calls inline, the dispatcher routes them to KG queries, and the multi-turn loop iterates up to ~10 turns per response. An Opus judge scores outputs against the four prediction tasks. Real token-level fine-tuning lands once we have ~2k high-quality cold-start traces from the autoresearch loop.
 
 ---
 
@@ -235,62 +239,25 @@ Run in batches of 20 cards with deduplication on `id`. After generation:
 3. **Lineage-link audit** — every card with `succeeds` or `succeeded_by` must have its counterpart in the set (or in the stub queue). Lineage chains must close.
 4. **Cross-era coupling audit** — every LM card must declare ≥3 couplings to still-active MM (or DM) machines per RESEARCH_AUDIT_BRIEF.md §2. Cards failing this gate go back for regeneration.
 
-### Phase 2 — DuckDB + VSS + multi-view embeddings
+### Phase 2 — DuckDB + VSS + four-channel embeddings
 
-The DuckDB schema below replaces v1's single-embedding column with three (semantic + state + graph) and adds a per-snapshot table:
+**Storage schema**: see `docs/CARD_TO_KG.md` §11 for the full DuckDB schema (cards / snapshots / edges / nodes tables + six HNSW indices). Extends v1 with four embedding channels, time-varying coupling strengths via `strength_samples`, a separate `nodes` table for properties / places / snapshots / era-phase landmarks, and per-snapshot `state_emb`.
 
-```python
-duckdb.sql("INSTALL vss; LOAD vss;")
-duckdb.sql("SET hnsw_enable_experimental_persistence = true;")
+**Embedding pipelines (four channels; order matters — `graph_emb_*` depend on populated edges):**
 
-duckdb.sql("""
-CREATE TABLE cards (
-  id                  VARCHAR PRIMARY KEY,
-  class_or_instance   VARCHAR,
-  parent_machine      VARCHAR,
-  name                VARCHAR,
-  description         VARCHAR,
-  identity_lineage_id VARCHAR,
-  succession_type     VARCHAR,
-  succeeds            VARCHAR,
-  succeeded_by        VARCHAR,
-  payload             JSON,            -- full Pydantic dump for round-trip
-  semantic_emb        FLOAT[768],
-  state_emb           FLOAT[50],       -- normalized state_variables + phase one-hot
-  graph_emb           FLOAT[64]        -- node2vec over coupling graph
-);
-CREATE TABLE snapshots (
-  card_id             VARCHAR REFERENCES cards(id),
-  era                 VARCHAR,
-  phase               VARCHAR,
-  year_from           INTEGER,
-  year_to             INTEGER,
-  state               JSON,            -- full MachineState dump
-  PRIMARY KEY (card_id, era, phase, year_from)
-);
-CREATE TABLE edges (
-  src                 VARCHAR REFERENCES cards(id),
-  dst                 VARCHAR REFERENCES cards(id),
-  kind                VARCHAR,
-  coupling_type       VARCHAR,         -- includes cross-era enum
-  strength            FLOAT,
-  t_from              INTEGER,
-  t_to                INTEGER
-);
-CREATE INDEX cards_sem_hnsw   ON cards USING HNSW (semantic_emb);
-CREATE INDEX cards_state_hnsw ON cards USING HNSW (state_emb);
-CREATE INDEX cards_graph_hnsw ON cards USING HNSW (graph_emb);
-""")
-```
+Full spec in `docs/CARD_TO_KG.md` §9. Summary:
 
-**Embedding pipelines (order matters — graph_emb depends on populated edges):**
+1. **`semantic_emb`** (768d) — `@cf/google/embeddinggemma-300m` via Cloudflare Workers AI over each card's `description` + concatenated coupling `observable_signal` + organizational_history notes (prose only). Batch size 16. ~pennies for 500 cards.
+2. **`state_emb`** (53d) — deterministic per-snapshot vector: 23 normalized state vars + era one-hot + phase one-hot + `currency_index` + 23 mask bits. Lossless; **no bucketing of continuous values**. Stored per-snapshot AND on cards (latest snapshot).
+3. **`triple_emb`** (128d) — TF-IDF over `(predicate, object)` bag → TruncatedSVD. Captures property-bundle signature.
+4. **`graph_emb_now`** (64d) and **`graph_emb_causal`** (64d) — temporal random walks (CTDNE-style) over the unified RDF graph (cards + property nodes + snapshots + place nodes + era-phase landmarks). `now` uses only edges active at `ref_year=2026` and only starts walks from `is_currently_active` nodes (defunct machines appear as terminal destinations only). `causal` walks the full history with arrow-of-time monotonicity. Edge weights carry continuous state-var values losslessly. See `docs/CARD_TO_KG.md` §8.4.
 
-1. **`semantic_emb`** — embeddinggemma-300M via `llama-cpp-python` over each card's `description`. Local-only. ~300 cards × ~250 tokens → <10 min on Apple Silicon.
-2. **`state_emb`** — deterministic: normalize each of the 23 Wave 0 state variables to [0,1] (per-variable ranges from SYNTHESIS §3); concatenate with a 3-element era one-hot + 3-element phase one-hot (+ optional substrate one-hot). Result ~50d. Computed per card from the *latest* snapshot. Per-snapshot state_emb stored inside `snapshots.state`.
-3. **`graph_emb`** — node2vec over the populated coupling graph (use the `node2vec` Python package). ~64d. Recompute after all cards generated and edges resolved.
+Total per card: ~1077 floats ≈ 4.3 KB. For 500 cards: 2.1 MB. Five HNSW indices.
 
-**Build-time analysis (audit gap 5 — state-variable orthogonality):**
-Once cards are loaded, compute empirical covariance of the 23 Wave 0 state variables across cards. Variables that always co-move add noise to state_emb without signal — candidates for PCA reduction OR dropping from state_emb (still kept in schema for human readability). Run this analysis BEFORE finalizing state_emb dimensionality.
+**Build-time analysis (audit gap 5 — state-variable orthogonality + property IDF):**
+Once cards are loaded, compute empirical covariance of the 23 Wave 0 state variables across cards. Variables that always co-move add noise to state_emb without signal — candidates for PCA reduction OR dropping from state_emb (still kept in schema for human readability). The same per-predicate frequency distribution also feeds the IDF weighting and df-cutoff threshold for `graph_emb_*` construction (see `docs/CARD_TO_KG.md` §6) — one analysis serves both.
+
+**Arrow-of-time as ingest invariant**: see `docs/CARD_TO_KG.md` §8.1. Ingest fails closed on temporal-causality violations (coupling t_from < src/dst t_active_start, etc.).
 
 Persist DuckDB file to `data/prime_radiant.duckdb`. Done.
 
@@ -330,47 +297,25 @@ This needs further thinking and validation: The system prompt should include the
 
 The rest of this section will need to be updated once we identify the best approach. The best approach itself may need autoresearch style optimization where we try many different ideas and see what works the best. 
 
-**Convergence note (post-RESEARCH_AUDIT_BRIEF.md).** Several open questions from the paragraphs above have since resolved:
+**Convergence note (post-RESEARCH_AUDIT_BRIEF.md, refined 2026-05-27).** Open questions from the early paragraphs have resolved as follows:
 
-- The bounding-box equivalent for civilizational reasoning is **the transition trace** — a sequence of phase-snapshot points (or lineage-linked card transitions) through state-embedding space. A new `<|trace|>` primitive carries this reasoning move (added to the grammar block below).
-- Topological reasoning is now first-class via three embedding spaces (semantic + state + graph, Phase 2). The model can be prompted to reason in any combination by varying retrieval mode (Phase 3).
-- The four prediction-task modes are fixed in RESEARCH_AUDIT_BRIEF.md §6.4: (a) generate stubs (primary capability), (b) score plausibility (primary eval), (c) classify era/phase (sub-eval), (d) predict transition timing (sub-eval). The autoresearch loop optimizes a weighted aggregate over these.
-- "Generate machine cards during thinking using sub-agents" concretizes as: the LLM emits `<|new_machine|>` stubs inline (cheap, minimum-fields-only per the Phase 0 stub-validity gradient); a separate downstream pass (or a Sonnet sub-call) optionally expands a stub into a full card if it passes plausibility scoring.
-- Framework-native generators (heretic-finder, bug→feature, Hidalgo-lifted machine adjacency) from Wave 6 `framework-native-generators` provide the **causal kernel** for stub generation — the LLM doesn't free-associate stubs; it runs typed generation procedures grounded in the schema.
+- **Bounding-box equivalent**: the **transition trace** plus the **diffusion path** — `<|trace|>` localizes a single machine's evolution through state-embedding space; `<|diffusion|>` localizes a propagation chain through time and intermediate machines (the zero-from-India-to-Europe pattern). Together they replace the visual paper's static spatial reasoning with civilizational *space-time* reasoning.
+- **Topological reasoning is first-class via four embedding channels** (semantic + state + triple + graph_now + graph_causal — see `docs/CARD_TO_KG.md` §9). Each channel surfaces a different signal; retrieval mode picks per task. Temporal random walks (CTDNE-style) respect arrow-of-time; place nodes capture geographic clustering.
+- **Prediction-task modes** are fixed in RESEARCH_AUDIT_BRIEF.md §6.4: (a) generate stubs, (b) score plausibility, (c) classify era/phase, (d) predict transition timing. Autoresearch optimizes a weighted aggregate.
+- **Machine generation during thinking** concretizes as a two-tier construction tool family (`docs/CARD_TO_KG.md` §13.3 + §14): `propose_machine_stub` (sync, inline, minimum-fields-only) for mid-reasoning gap filling; `request_card_draft` (async, spawns a `supacode tab new -i 'claude --dangerously-skip-permissions ...'` drafter subagent) for fully-grounded candidate cards. The same infrastructure feeds autoresearch training data: hold out post-pivot cards as ground truth, predict from pre-pivot subgraph, score by semantic + structural + capability similarity.
+- **Framework-native generators** (heretic-finder, bug→feature, Hidalgo-lifted machine adjacency) from Wave 6 provide the **causal kernel** for stub generation — the LLM doesn't free-associate; it runs typed generation procedures grounded in the schema.
 
 The autoresearch judge rubric design is **user-owned** and not committed in this plan.
 
-We need to pick the better outcome from either the latest sonnet model or Local Gemma 4 via `llama-cpp-python`. System prompt teaches the full Prime Radiant primitive grammar from §1:
+**Reasoning runtime** (committed 2026-05-27, contract live-verified): `@cf/google/gemma-4-26b-a4b-it` via Cloudflare Workers AI. Picked over local Gemma 3 4B for multi-turn agentic loops: τ2-bench 86.4% (Gemma 4 family) vs 6.6% (Gemma 3 family); native tool-call protocol exposed by CF as OpenAI Chat Completions (vLLM); Apache 2.0. Latency ~1-2 min per 5-turn query at $0.002/query.
 
-```
-You are the Prime Radiant. You reason about civilizational machines by citing
-them inline using a typed primitive grammar.
+**System prompt** instructs the model to use the tool-call protocol (citation / query / construction families, 17 tools total) from `docs/CARD_TO_KG.md` §13. Three interaction modes route to different prompt scaffolds:
 
-- Cite an existing machine card:        <|machine|>CARD-ID<|/machine|>
-- Assert a relation between machines:   <|coupling|>SRC→DST:KIND<|/coupling|>
-- Cite a measurable trace:              <|signal|>METRIC@CARD-ID:VALUE<|/signal|>
-- Name a pressure on a machine:         <|stress|>KIND@CARD-ID<|/stress|>
-- Assert a regime change:               <|transition|>SRC→DST@YEAR<|/transition|>
-- Assert a phase / cross-era trajectory:<|trace|>CARD-ID:phase1@year1→phase2@year2→...<|/trace|>
-- Propose a machine not in the graph:   <|new_machine|>{...JSON...}<|/new_machine|>
+- **Query mode**: user asks "explain how Venice 1500 became dusk by 1700"; dispatcher retrieves initial subgraph; model iteratively calls `query_neighbors`, `causal_path`, `retrieve_similar` while reasoning with `cite_*` calls.
+- **Story mode** (Calvino layer): user picks `(era, year, city, POV)`; system retrieves cards active in that cell via `cards_active_at(...)`; model generates story constrained by retrieved context; narrator chosen by era.
+- **Cross-era prediction mode** (headline): user picks an MM-Day or DM-Day card-set; dispatcher retrieves surrounding subgraph; model emits `propose_machine_stub` and/or `request_card_draft` calls for predicted successors, each accompanied by `cite_trace` + `cite_diffusion` justifications. Opus judge scores per RESEARCH_AUDIT_BRIEF.md §6.4 tasks (a) + (b).
 
-Stay grounded in the context cards provided. Do not invent couplings, signals,
-or transitions that contradict the provided context. If a sub-machine is needed
-that does not exist in the context, you MUST introduce it via <|new_machine|>
-with a JSON stub matching the schema's stub-validity gradient.
-```
-
-Three interaction modes:
-
-- **Query mode**: user asks "explain how the Venice 1500 maritime machine became dusk by 1700"; system retrieves the subgraph, passes it as structured context, AI model reasons with inline card refs.
-- **Story mode** (Calvino layer): user picks `(era, year, city, POV)`; system retrieves the cards active in that cell; Gemma generates a story constrained by the subgraph, narrator chosen by era (see `2026-04-27.md` succession table).
-- **Cross-era prediction mode** (the headline capability): user picks an MM-Day or DM-Day card-set; system retrieves the surrounding subgraph; LLM emits `<|new_machine|>` stubs for predicted successor / emergent machines in the next era, each with a `<|trace|>` justifying the prediction by reference to source-machine snapshots. The Opus judge scores per RESEARCH_AUDIT_BRIEF.md §6.4 tasks (a) and (b).
-
-Parser (`prime_radiant/parse.py`) extracts all seven primitive tag types into structured artifacts:
-- `<|machine|>` refs are validated against the existing card set (hallucination if unresolved).
-- `<|coupling|>`, `<|signal|>`, `<|stress|>`, `<|transition|>` spans are logged as *claims* on cards, attached to the response trace.
-- `<|trace|>` spans are validated against the `snapshots` table (each declared phase-snapshot must exist on the card OR be the predicted endpoint; lineage-step references must match `succeeds` / `succeeded_by`).
-- `<|new_machine|>` payloads are JSON-validated against `schema.py`'s stub-validity subset and appended to a `proposals/` queue with `stub_lifecycle="proposed"` (not auto-merged).
+Parser / dispatcher (`prime_radiant/tools/dispatcher.py`) handles Gemma 4's native tool-call envelope, validates against the per-tool JSON Schema (`prime_radiant/tools/schemas.py`), routes to citation / query / construction implementations, formats responses. Validation rules per `docs/CARD_TO_KG.md` §13: unresolved card refs in `cite_machine` flagged as hallucination; `cite_diffusion` paths checked for temporal monotonicity; `propose_machine_stub` payloads validated against the schema's stub-validity subset and appended to `proposals/stubs/` with `stub_lifecycle="proposed"`.
 
 ### Phase 5 — Cross-era smoke test
 
@@ -388,12 +333,12 @@ Three scripted runs replace the original Venice/Delhi pair:
    - **Pass criterion**: story is recognizably constrained by the retrieved subgraph (3+ machine-states reflected in prose); ≤1 unresolvable `<|machine|>` reference per response.
 
 **Fail criteria** (any of):
-- Hallucination rate >25% (unresolvable card refs).
-- Generation latency >60s per response on the local stack.
+- Hallucination rate >25% (unresolvable card refs from `cite_machine`).
+- Generation latency >5 min per 5-turn response.
 - Test 1: <2/5 stubs pass plausibility gate.
 - Test 2: <5/10 classification accuracy.
 
-Failures route to: model upgrade (Gemma 3 4B → 12B), retrieval-mode change (blended vs staged in Phase 3), or stub-generation prompt iteration (autoresearch loop in Phase 4).
+Failures route to: tool-call schema tightening (`docs/CARD_TO_KG.md` §13), retrieval-mode change (channel weights in Phase 3), or prompt-variant iteration (autoresearch loop in Phase 4 — see `docs/CARD_TO_KG.md` §14.3).
 
 **Venice 1500→1600 as schema-instantiation test** (kept from the original spike, demoted from primary validation): one worked-example card per the Phase 0 decision gate, plus a single `<|trace|>` test that the model can emit Venice's MM-Day → MM-Dusk transition. This is a smoke test for the schema, not validation of cross-era prediction.
 
@@ -403,15 +348,18 @@ Failures route to: model upgrade (Gemma 3 4B → 12B), retrieval-mode change (bl
 
 | Concern | Choice | Why |
 |---|---|---|
-| Storage | DuckDB + VSS | One file; vectors + relational + JSON in one engine. Local-first. |
-| Semantic embeddings | `embeddinggemma-300M` via llama.cpp | Local, 768-dim, Apple-Silicon-friendly. |
-| State embeddings | Deterministic normalized + concatenated 23 Wave 0 state vars + era + phase one-hot | ~50d; no model needed; **load-bearing for cross-era prediction**. |
-| Graph embeddings | `node2vec` over populated coupling graph | ~64d; recompute after card-gen + edge resolution. |
-| Bulk card gen | Claude Sonnet via API | High-throughput needed for 200–500 cards × multi-snapshot. |
-| Reasoning (LLM) | Gemma 3 4B (escalate to 12B if 4B fails) via llama.cpp | Local; matches stated final-model target. |
-| Autoresearch judge | Claude Opus via API | High capability needed for plausibility scoring across 4 tasks. |
-| Graph | NetworkX (in-memory) | 200–500 nodes is trivial; PageRank is a one-liner. |
-| Schema | Pydantic v2 | JSON-schema export feeds straight into the card-gen prompt. |
+| Storage | DuckDB + VSS | One file; vectors + relational + JSON in one engine. Local. |
+| Semantic embeddings | `@cf/google/embeddinggemma-300m` via Cloudflare Workers AI | 768d, MRL-truncatable, ~pennies for 500-card ingest. **Cloudflare-only stack since 2026-05-27.** |
+| State embeddings | Deterministic 53d vector: 23 normalized state vars + era + phase one-hot + currency_index + mask bits | No model; lossless; per-snapshot. See `docs/CARD_TO_KG.md` §7. |
+| Triple embedding | TF-IDF over (predicate, object) bag → TruncatedSVD to 128d | Pure structural signature; cheap; easier to drop than retrofit. |
+| Graph embeddings | Temporal node2vec walks (CTDNE-style) × 2 channels (`now` + `causal`), 64d each | Respects arrow-of-time. See `docs/CARD_TO_KG.md` §8.4. |
+| Bulk card gen | Claude Sonnet via API | High-throughput for 200–500 cards × multi-snapshot. |
+| Reasoning (LLM) | `@cf/google/gemma-4-26b-a4b-it` (MoE, 3.8B active, Apache 2.0) via Cloudflare Workers AI | OpenAI Chat Completions wire format (vLLM); native tool-call protocol; τ2-bench 86.4% vs 6.6% Gemma 3 family; ~$0.002 per 5-turn query. Live-verified 2026-05-27. |
+| Autoresearch judge | Claude Opus via API | High capability for plausibility scoring across 4 tasks. |
+| Card drafter | Spawned `claude --dangerously-skip-permissions` subagents via `supacode tab new` in dedicated worktrees | Async deep card generation. See `docs/CARD_TO_KG.md` §14.2. |
+| Graph | NetworkX (in-memory) + custom temporal-walk generator (~150 LOC) | 200–500 nodes is trivial; vanilla node2vec libs don't support temporal walks. |
+| Pipeline | Kedro | Declarative DAG; nodes per `docs/CARD_TO_KG.md` §12. |
+| Schema | Pydantic v2 | JSON-schema export feeds card-gen prompt. |
 | Language | Python 3.13+ via uv | Per CLAUDE.md. |
 
 Repo layout (revised):
@@ -422,25 +370,31 @@ prime-radiant/
 │   ├── mm_dawn_day.txt               # hand-curated seed concept lists
 │   ├── lm_dawn.txt
 │   └── instances.txt                 # singularly-load-bearing instances (Wikipedia, …)
+├── docs/
+│   ├── CARD_TO_KG.md                 # authoritative spec for ingest pipeline + tool layer
+│   └── CARD_TO_KG_QUESTIONS.md       # append-only ambiguity log
+├── kg/                               # alias files + blocklist + manual-review queues
+│   ├── aliases/                      # authors.yaml, tools.yaml, commodities.yaml
+│   └── blocklist_predicates.yaml
+├── conf/                             # Kedro config (base/parameters.yml, base/catalog.yml)
 ├── data/
-│   ├── prime_radiant.duckdb          # the database
-│   └── cards/                        # generated JSON per card (audit trail)
+│   ├── prime_radiant.duckdb
+│   ├── cards/                        # source YAML cards
+│   ├── embeddings_manifest.json      # CF model version stamp per ingest run
+│   └── reasoning_traces/             # one JSONL per response (cite_* claims)
 ├── prime_radiant/
-│   ├── generate.py                   # Phase 1: bulk card gen
-│   ├── load.py                       # Phase 2: DuckDB ingest + semantic_emb
-│   ├── state_emb.py                  # Phase 2: deterministic state_emb
-│   ├── graph_emb.py                  # Phase 2: node2vec graph_emb
-│   ├── retrieve.py                   # Phase 3: HippoRAG-lite multi-view
-│   ├── reason.py                     # Phase 4: Gemma / Sonnet reasoning loop
-│   ├── parse.py                      # Phase 4: parse primitive grammar (incl. <|trace|>)
-│   ├── judge.py                      # Phase 4: Opus judge harness
-│   ├── autoresearch.py               # Phase 4: prompt-variant search
-│   ├── predict_emergences.py         # Phase 5: cross-era prediction task (a)
-│   ├── classify_artifact.py          # Phase 5: zombie/ghost classification
-│   └── cli.py                        # smoke-test entrypoints
-├── proposals/                        # <|new_machine|> stubs awaiting review
+│   ├── kg/                           # shred, canonicalize, nodes, edges, temporal_walks, currency, validate, init_db
+│   ├── embeddings/                   # semantic, state, triple, graph (per-channel pipelines)
+│   ├── cf_workers.py                 # Cloudflare Workers AI client (OpenAI-format chat + embed)
+│   ├── tools/                        # schemas (17 tools), dispatcher, citation, query, construction
+│   ├── drafter/                      # spawn.py + prompt_template.md + registry.py
+│   ├── autoresearch/                 # assemble_training_data (holdout → predict → score → rank)
+│   └── generate.py                   # Phase 1: bulk card gen via Sonnet
+├── proposals/                        # stubs/ + drafts/ + reviewed/ + draft_registry.jsonl
 └── research/                         # populated by background agents
 ```
+
+Detailed layout + module contracts in `docs/CARD_TO_KG.md` §15.
 
 ---
 
@@ -448,12 +402,16 @@ prime-radiant/
 
 | Deferred | Why | When |
 |---|---|---|
-| ROLAND-style snapshot GNN training | Needs ~5k+ labeled transition pairs; we'll have 200–500 cards × ~3 snapshots ≈ 600–1500 snapshots — *closer than v1 assumed*. The autoresearch loop may surface learnable signal sooner. | Promote to **Phase 4.5** if Phase 5 cross-era smoke tests pass marginally but plausibility scores cluster around chance. |
-| Full SFT / RL / RFT on primitive grammar | Needs cold-start traces we don't yet have. | After Phase 4 autoresearch yields ~2k high-quality traces. |
+| ROLAND-style snapshot GNN training | Needs ~5k+ labeled transition pairs; we'll have 200–500 cards × ~3 snapshots ≈ 600–1500 snapshots. The autoresearch loop may surface learnable signal sooner. | Promote to **Phase 4.5** if Phase 5 cross-era smoke tests pass marginally but plausibility scores cluster around chance. |
+| metapath2vec / heterogeneous-graph embeddings (HIN2Vec) | Standard weighted temporal node2vec (`docs/CARD_TO_KG.md` §8.4) is the v0.1 choice; upgrade only if `graph_emb_*` underperforms property-similarity queries. | Phase 4.5 if needed |
+| Full CTDNE with Hawkes-process intensity | Monotone-time random walks give most of the signal at v0.1 fidelity. | Phase 4.5 |
+| Full SFT / RL / RFT on tool-call protocol | Needs cold-start traces we don't yet have. Autoresearch (`docs/CARD_TO_KG.md` §14.3) is the v0.1 substitute. | After Phase 4 autoresearch yields ~2k high-quality traces. |
 | Multi-agent debate for edit validation | Not needed for current scope. | When stepping the simulator forward in time. |
-| Backward simulation validation (1500→1600 Italy) | Demoted to schema-instantiation test (Phase 0 worked example + Phase 5 trace test); full backward sim is its own day. | After cross-era prediction validates. |
+| Backward simulation validation (1500→1600 Italy) | Demoted to schema-instantiation test (Phase 0 worked example + Phase 5 trace test). | After cross-era prediction validates. |
 | Visualization UI (stratigraphic atlas, mappamundi, etc.) | Backend first. | Next sprint. |
-| Real primitive tokens added to Gemma's tokenizer | Needs cold-start SFT data. | Once Phase 4 yields ~2k example traces. |
+| Custom tokenizer additions for tool-call tokens | Gemma 4's native protocol already has trained logit bias — no custom tokens needed for v0.1. | Only if benchmarks show emission-token cost is binding. |
+| Explicit `adaptation_events[]` backfill across cards | `currency_index` derives signal from existing fields (`tool_set_generations`, `organizational_history`, `notable_instances`); backfill is nice-to-have, not blocking. | Phase 1.5 if Phase 5 currency discrimination is weak. |
+| Drafter subagent self-refinement loop | v0.1 drafters output once and exit; operator-reviewed. | After autoresearch matures. |
 | `Agent`, `HistoryMachine` types | Not on critical path. | When needed. |
 
 ---
@@ -462,13 +420,13 @@ prime-radiant/
 
 1. **Schema instability** — if we don't pin before card-gen, every batch will diverge. Mitigation: Phase 0 ends with *three* hand-validated worked cards (was one); schema is frozen before Phase 1.
 2. **Card-gen LLM hallucinating couplings (especially cross-era)** — Sonnet will gladly invent. Mitigation: two-pass generation (cards first, then resolve+validate); cross-era couplings audited specifically (every LM card ≥3 to MM/DM).
-3. **Embedding-space disagreement** — semantic vs state vs graph may rank neighbors differently. Mitigation: spot-check by clustering each space (semantic → ~3 era clusters; state → ~9 era×phase clusters; graph → topological communities, not necessarily era-aligned). If state_emb fails era purity, the state-variable normalization needs rework.
-4. **Reasoning model drift from primitive grammar** — small models drift, especially with 7 tag types (was 6). Mitigation: few-shot prime; escalate to Gemma 12B; fallback to 3 core tags (`<|machine|>`, `<|trace|>`, `<|new_machine|>`).
+3. **Channel disagreement across four embedding spaces** — semantic / state / triple / graph_now / graph_causal may rank neighbors differently. Each is *intended* to surface a different signal (narrative similarity, state-trajectory similarity, property-bundle signature, current relational position, diffusion-respecting historical position). Mitigation: spot-check by clustering each (semantic → ~3 era clusters; state → ~9 era×phase clusters; graph_now should concentrate active-2026 cards; graph_causal should tighten lineage families; triple should split on property bundles). If clusters look wrong, tune IDF cutoff or temporal-walk parameters before any architectural change. See `docs/CARD_TO_KG.md` §9.
+4. **Reasoning model drift from tool-call protocol** — Gemma 4 has trained logit bias for its native `<|tool_call|>` envelope and CF wraps it in OpenAI shape, but the model can still emit malformed JSON-string arguments mid-loop. Mitigation: dispatcher returns structured errors that the multi-turn loop can recover from (the model sees the error in the next `tool` message and self-corrects). Fallback: tighter system-prompt few-shot priming via the autoresearch loop.
 5. **Classes-vs-instances granularity wrong** — too-coarse classes obscure prediction signal; too-fine instances explode the catalog. Mitigation: start with ~60 classes + ~20 instances; review after the first Phase 1 batch (80 cards); revise granularity rule if cards feel redundant or under-specified.
 6. **Phase-snapshot generation expensive** — every card carries multiple snapshots, each with full state. Mitigation: snapshots can be sparse (phase boundaries + 1 mid-phase point); LLM generates 2–4 snapshots per card by default.
-7. **Cross-era coupling graph too dense** — if every LM card has 5+ MM couplings, PageRank dynamics degrade. Mitigation: per-card upper bound (≤8 cross_era couplings) + edge-pruning pass.
-8. **Multi-embedding overhead / overfit** — three embeddings × ~400 cards = ~3.5M floats; storage trivial but retrieval-mode tuning has search space. Mitigation: start with blended mode + uniform weights; only invest in stage-mode tuning if blended underperforms.
-9. **Cost overrun on card-gen** — at Sonnet rates, 500 cards × ~3k output tokens × multi-snapshot ≈ $20–40. Hard cap removed but worth tracking; switch to Haiku if it balloons.
+7. **Cross-era coupling graph too dense** — if every LM card has 5+ MM couplings, temporal random walks lose focus. Mitigation: per-card upper bound (≤8 cross_era couplings) + IDF edge-pruning pass at graph_emb construction.
+8. **Time-topology edge cases** — defunct-but-influential machines (e.g., French Revolutionary State 1799 with adapted_inheritance to GDPR 2018+) currently appear as terminal-only destinations in `graph_emb_now` per the walk-start asymmetry rule (`docs/CARD_TO_KG.md` §8.4). Mitigation: monitor Phase 5 — if these machines cluster incorrectly, refine the rule. Tracked as open question in CARD_TO_KG §17.
+9. **Cost overrun on card-gen** — at Sonnet rates, 500 cards × ~3k output tokens × multi-snapshot ≈ $20–40. Hard cap removed but worth tracking; switch to Haiku if it balloons. Cloudflare inference (embedding + reasoning) is pennies — not a meaningful cost line.
 
 ---
 
@@ -481,11 +439,11 @@ prime-radiant/
 
 **What to do while Wave 6 runs (Phase 0-independent prep):**
 
-1. Bring up DuckDB+VSS skeleton (Phase 2) with placeholder 3-embedding-column schema. Confirm `INSTALL vss; LOAD vss;` + HNSW on synthetic 50d/64d/768d vectors works.
-2. Validate llama.cpp + embeddinggemma-300M end-to-end on dummy text → 768d round-trip through DuckDB.
-3. Validate Gemma 3 4B via llama.cpp on a no-context primitive-grammar prompt.
+1. Bring up DuckDB+VSS skeleton with the four-channel embedding column schema per `docs/CARD_TO_KG.md` §11. Confirm `INSTALL vss; LOAD vss;` + HNSW on synthetic 53d/64d/128d/768d vectors works.
+2. Validate `@cf/google/embeddinggemma-300m` via Cloudflare Workers AI end-to-end on dummy text → 768d round-trip through DuckDB.
+3. Validate `@cf/google/gemma-4-26b-a4b-it` tool-call protocol with a single-turn `cite_machine` call against a mock dispatcher.
 4. Stub `seeds/mm_dawn_day.txt`, `seeds/lm_dawn.txt`, `seeds/instances.txt` with hand-curated concepts per Phase 1.
-5. Read `RESEARCH_AUDIT_BRIEF.md` §6 (clarification axes) cover-to-cover to internalize classes-first / snapshot-vs-lineage / cross-era-coupling typology.
+5. Read `RESEARCH_AUDIT_BRIEF.md` §6 (clarification axes) and `docs/CARD_TO_KG.md` end-to-end.
 
 **When Wave 6 lands** (all four briefs `accepted-merged`):
 
@@ -534,21 +492,23 @@ The current composite generator policy (`framework-native-generators §4`) uses 
 If you're picking this up in a fresh session, read in this order:
 
 1. This file (especially TL;DR, Phase −1, §6).
-2. `WHAT_THIS_IS.md` — project vision in non-technical prose; explains why anyone should care.
-3. `RESEARCH_AUDIT_BRIEF.md` — live spec for the cross-era reframe; §6 clarification axes are load-bearing.
-4. `research/PROGRESS.md` — **mandatory before any build action.** Live wave status.
-5. `research/SYNTHESIS.md` — schema baseline (§2); validation scorecard (§5, Venice-only, superseded by Wave 7).
-6. Wave 6 findings (when accepted):
+2. `docs/CARD_TO_KG.md` — **authoritative for ingest pipeline + KG topology + tool-call protocol + machine-proposal lifecycle**. Supersedes the inline schema/embedding/grammar specs that used to live in this file's §1, §2, §4. (Added 2026-05-27.)
+3. `docs/CARD_TO_KG_QUESTIONS.md` — append-only ambiguity log; resolutions to Q1+Q3 (CF wire contract) recorded 2026-05-27.
+4. `WHAT_THIS_IS.md` — project vision in non-technical prose.
+5. `RESEARCH_AUDIT_BRIEF.md` — live spec for the cross-era reframe; §6 clarification axes are load-bearing.
+6. `research/PROGRESS.md` — **mandatory before any build action.** Live wave status.
+7. `research/SYNTHESIS.md` — schema baseline (§2); validation scorecard (§5, Venice-only, superseded by Wave 7).
+8. Wave 6 findings (when accepted):
    - `research/01-ontology/cross-era-coupling-typology/findings.md`
    - `research/01-ontology/machine-substitution-lineage/findings.md`
    - `research/02-causal-substrate/framework-native-generators/findings.md`
    - `research/09-atlas/dm-mm-industrial-stubs/findings.md` (esp. §3.1 + §3.2)
-7. `research/00-world-machines-eras/findings.md` — parent frame; 23 canonical state variables.
-8. `research/01-ontology/bryant-onto-cartography/findings.md` (v2) — Machine/Place/Path/Throughput substrate.
-9. `Prime Radiant.md` — 2-minute Asimov-frame essay.
-10. ~~`chat_transcript.md`~~ — **archived as superseded 2026-05-24** (now at `archive/chat_transcript.md`); the Machine-Card ontology now lives in Wave 6 findings. Do not seed schema design from this file.
-11. `2026-04-27.md` — long PRD; **journal exception**; only the **Gap Analysis** section is still current (the spike spec is fully superseded).
-12. `research/papers/jiang_2024_hipporag.pdf` — retrieval pattern for Phase 3.
-13. `research/papers/gkountouras_2024_language-agents-meet-causality.pdf` — blueprint for the trained-dynamics extension (Phase 4.5).
+9. `research/00-world-machines-eras/findings.md` — parent frame; 23 canonical state variables.
+10. `research/01-ontology/bryant-onto-cartography/findings.md` (v2) — Machine/Place/Path/Throughput substrate.
+11. `Prime Radiant.md` — 2-minute Asimov-frame essay.
+12. ~~`chat_transcript.md`~~ — **archived as superseded 2026-05-24** (now at `archive/chat_transcript.md`). Do not seed schema design from this file.
+13. `2026-04-27.md` — long PRD; **journal exception**; only the **Gap Analysis** section is still current.
+14. `research/papers/jiang_2024_hipporag.pdf` — retrieval pattern for Phase 3.
+15. `research/papers/gkountouras_2024_language-agents-meet-causality.pdf` — blueprint for the trained-dynamics extension (Phase 4.5).
 
 Do **not** start pinning the schema before Wave 6's `cross-era-coupling-typology`, `machine-substitution-lineage`, and `dm-mm-industrial-stubs` land. Use the wait window for the Phase 0-independent prep work in §6.
