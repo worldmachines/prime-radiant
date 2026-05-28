@@ -1,6 +1,15 @@
 # Predicates that are never produced as graph edges, regardless of df.
 # See docs/CARD_TO_KG.md §6.
+#
+# Two classes of blocklist entries:
+#   * literals — long-text or metadata fields that exist on cards but have no
+#     entity object to link to (description, name, ...);
+#   * provenance / metadata — wave_source, canon_flag, confidence, schema_version
+#     describe the card's authoring rather than the world it represents.
 blocklist:
-  - ":hasDescription"     # long-text literal, not an entity
   - ":hasName"            # literal
-  - ":schema_version"     # metadata
+  - ":hasDescription"     # long-text literal
+  - ":schema_version"     # authoring metadata
+  - ":wave_source"        # provenance
+  - ":canon_flag"         # provenance
+  - ":confidence"         # provenance
