@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cards into a Graph — Time and Topology · Prime Radiant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    /* Page-local: light additions for the explainer figures. */
+    .explainer-fig {
+      background: var(--bg-card);
+      border: 1px solid var(--rule-soft);
+      border-radius: 3px;
+      padding: clamp(1rem, 3vw, 2rem);
+      margin: 1.75rem 0 1.25rem 0;
+      overflow-x: auto;
+    }
+    .explainer-fig svg { width: 100%; height: auto; }
+    .figcaption {
+      font-family: var(--ff-sans);
+      font-size: 0.84rem;
+      color: var(--ink-mute);
+      line-height: 1.5;
+      margin: 0.75rem 0 0 0;
+      max-width: 48em;
+    }
+    .prose {
+      max-width: 38em;
+      color: var(--ink-soft);
+    }
+    .prose p { margin: 0 0 1.1rem 0; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose h3 {
+      font-family: var(--ff-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 2.2rem 0 0.6rem 0;
+    }
+    .prose h3:first-child { margin-top: 0; }
+    .prose ul {
+      margin: 0 0 1.1rem 1.1rem;
+      padding: 0;
+      color: var(--ink-soft);
+    }
+    .prose li { margin-bottom: 0.4rem; line-height: 1.55; }
+    .key-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1.25rem 0 1.5rem 0;
+    }
+    .key-pair__cell {
+      background: var(--bg-card);
+      border: 1px solid var(--rule-soft);
+      border-left: 3px solid var(--rule);
+      border-radius: 2px;
+      padding: 1rem 1.15rem;
+    }
+    .key-pair__cell--mm { border-left-color: var(--mm); }
+    .key-pair__cell--dm { border-left-color: var(--dm); }
+    .key-pair__cell--lm { border-left-color: var(--lm); }
+    .key-pair__label {
+      font-family: var(--ff-sans);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin: 0 0 0.55rem 0;
+    }
+    .key-pair__body {
+      font-size: 0.97rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .key-pair__body code { font-size: 0.86em; }
+    .affordance {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      padding: 0.95rem 1.1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--rule-soft);
+      border-radius: 2px;
+      margin-bottom: 0.85rem;
+    }
+    .affordance__q {
+      font-family: var(--ff-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--ink);
+      margin: 0;
+    }
+    .affordance__a {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .pull {
+      border-left: 3px solid var(--accent);
+      padding: 0.25rem 0 0.25rem 1.1rem;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      color: var(--ink);
+      font-size: 1.05rem;
+      max-width: 36em;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="masthead__home" href="../../">
+        <div class="masthead__mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+            <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="masthead__text">
+          <span class="masthead__project">Prime Radiant</span>
+          <span class="masthead__sep">/</span>
+          <span class="masthead__phase">Cards into a Graph</span>
+        </div>
+      </a>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../../index.html">Home</a>
+        <a href="../../phase-1/cards/index.html">Cards</a>
+        <a href="../index.html">Phase 2</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <div class="container" style="padding-top:1.25rem;padding-bottom:0.25rem;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <a href="../index.html">Phase 2</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Cards into a Graph</span>
+      </nav>
+    </div>
+
+    <!-- Intro -->
+    <section class="section" style="padding-top:1.5rem;">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker kicker--accent">From cards to a queryable graph</p>
+          <h1 class="display" style="max-width:24ch;">A graph that respects when things happened, and where.</h1>
+          <p class="lede">
+            A Machine Card is a long-form description of one civilizational machine — its inputs, its outputs, the other machines it couples to, where it lives, when it was active, how it evolved. The corpus of ~485 such cards is the project's source of truth. This page explains how that corpus is turned into a graph the reasoning model can walk through — and, more importantly, what the graph refuses to do.
+          </p>
+          <p class="lede lede--small">
+            The two refusals are the load-bearing ones. The graph refuses to let later events influence earlier ones. And it refuses to treat geographically and temporally distant machines as if they were neighbours just because their descriptions sound similar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What a card is -->
+    <section class="section section--ruled" style="padding-top:3rem;padding-bottom:3rem;">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">1 · The unit of curation</p>
+          <h2 class="h-display">What a Machine Card is</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Each card is a richly-typed document describing one machine as a class, not as a particular instance. <em>Joint-Stock Company (Mercantile form, 1602)</em> is a card; the VOC and the EIC are noted on it as historical instances. <em>Venice as Maritime-Trade Republic (1500)</em> is a card; the lagoon city's Arsenal and Rialto banking circuit are its constitutive sub-machines.
+          </p>
+          <p>
+            A card carries five families of typed fields. The first describes <em>what kind of thing</em> the machine is — its substrate, its plasticity, its motor, its position in the world-system. The second is <em>throughput</em>: what flows in (silver, charters, attention, labour), what flows out (spice, dividends, narratives, software). The third is <em>coupling</em>: an explicit list of other machines this one depends on, supplies, competes with, or supersedes. The fourth is <em>phase snapshots</em>: a series of dated observations capturing how the machine looked at Dawn, Day, and Dusk of its parent era. The fifth is <em>provenance</em>: every claim is tagged with its source and a confidence class.
+          </p>
+          <p>
+            None of that is unusual on its own. What matters is that every typed field becomes a relationship the system can reason over — and continuous values stay continuous all the way through.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How a card becomes graph -->
+    <section class="section" style="padding-top:3rem;padding-bottom:3rem;">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">2 · The conversion</p>
+          <h2 class="h-display">How a card becomes part of the graph</h2>
+        </div>
+        <div class="prose">
+          <p>
+            A card is itself a node. So is every property the card holds: the places it touches, the sources it cites, the commodities that pass through it, the tool generations it uses, the era-phase landmarks it sits inside. A coupling between two cards is an edge — and so is a card's link to its lineage, its successor, its location.
+          </p>
+          <p>
+            Two cards that share a property are joined through that shared node. The Amsterdam Bourse and the Joint-Stock Company both cite the Dutch Republic as a chartering polity; the Republic is one node, with both cards attaching to it. Venice and Genoa both hold <code>:wallerstein_position=core</code>; that property is one node, not two. Every shared property quietly stitches the graph together along a meaningful seam.
+          </p>
+          <p>
+            Continuous values are preserved exactly as edge weights. A card holding <code>opp_strength: 0.88</code> generates an edge to the <em>opp_strength</em> state-variable node carrying <code>weight = 0.88</code>. Coupling strengths between machines work the same way. Nothing is bucketed into "low / medium / high"; the numbers stay numbers, and the graph's walks use them directly as the probability of stepping across each edge.
+          </p>
+        </div>
+
+        <figure class="explainer-fig">
+          <svg viewBox="0 0 820 360" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" aria-labelledby="fig1-title">
+            <title id="fig1-title">A Machine Card with its typed fields, becoming a node connected through shared property nodes to other cards.</title>
+            <!-- Card box -->
+            <rect x="20" y="40" width="220" height="280" rx="3" fill="#fbf8f1" stroke="#c8bfae" stroke-width="1.4"/>
+            <text x="36" y="64" font-size="11" font-weight="700" letter-spacing="0.08em" fill="#7a7268">MACHINE CARD</text>
+            <text x="36" y="84" font-size="13" font-weight="600" fill="#181613">Venice as Maritime-</text>
+            <text x="36" y="100" font-size="13" font-weight="600" fill="#181613">Trade Republic (1500)</text>
+            <line x1="36" y1="112" x2="224" y2="112" stroke="#dbd4c4" stroke-width="1"/>
+            <text x="36" y="132" font-size="11" fill="#4a443c">place_id: venice</text>
+            <text x="36" y="150" font-size="11" fill="#4a443c">wallerstein_geo: core</text>
+            <text x="36" y="168" font-size="11" fill="#4a443c">motor: pull</text>
+            <text x="36" y="186" font-size="11" fill="#4a443c">pace_layer: commerce</text>
+            <text x="36" y="204" font-size="11" fill="#4a443c">opp_strength: 0.88</text>
+            <text x="36" y="222" font-size="11" fill="#4a443c">couplings:</text>
+            <text x="48" y="240" font-size="11" fill="#4a443c">→ levantine-trade-circuit</text>
+            <text x="48" y="256" font-size="11" fill="#4a443c">→ rialto-banking</text>
+            <text x="36" y="280" font-size="11" fill="#4a443c">sources: Braudel, Lane</text>
+            <text x="36" y="300" font-size="11" fill="#4a443c">t_active: 1000–1797</text>
+
+            <!-- Arrow -->
+            <line x1="252" y1="180" x2="316" y2="180" stroke="#a04e2a" stroke-width="1.5" marker-end="url(#arrowR)"/>
+            <text x="270" y="172" font-size="10" fill="#a04e2a" font-style="italic">shred</text>
+
+            <!-- Property nodes column -->
+            <g font-size="11" fill="#181613">
+              <rect x="330" y="50" width="170" height="32" rx="16" fill="#d9e6e7" stroke="#356470" stroke-width="1"/>
+              <text x="415" y="70" text-anchor="middle">place:venice</text>
+
+              <rect x="330" y="90" width="170" height="32" rx="16" fill="#d6dce7" stroke="#354969" stroke-width="1"/>
+              <text x="415" y="110" text-anchor="middle">wallerstein:core</text>
+
+              <rect x="330" y="130" width="170" height="32" rx="16" fill="#ecdcc4" stroke="#885a30" stroke-width="1"/>
+              <text x="415" y="150" text-anchor="middle">motor:pull</text>
+
+              <rect x="330" y="170" width="170" height="32" rx="16" fill="#f1e6c8" stroke="#a07a36" stroke-width="1"/>
+              <text x="415" y="190" text-anchor="middle">pace:commerce</text>
+
+              <rect x="330" y="210" width="170" height="32" rx="16" fill="#e9d9e6" stroke="#6a3c64" stroke-width="1"/>
+              <text x="415" y="230" text-anchor="middle">statevar:opp_strength</text>
+
+              <rect x="330" y="250" width="170" height="32" rx="16" fill="#ede2bf" stroke="#8b6f27" stroke-width="1"/>
+              <text x="415" y="270" text-anchor="middle">author:braudel</text>
+
+              <rect x="330" y="290" width="170" height="32" rx="16" fill="#f1d9c7" stroke="#a04e2a" stroke-width="1"/>
+              <text x="415" y="310" text-anchor="middle">card:levantine-trade</text>
+            </g>
+
+            <!-- weight tag on opp_strength edge -->
+            <text x="304" y="232" font-size="9" fill="#7a7268" font-family="JetBrains Mono, monospace">w=0.88</text>
+
+            <!-- Other cards -->
+            <rect x="600" y="35" width="180" height="46" rx="3" fill="#fbf8f1" stroke="#c8bfae" stroke-width="1.2"/>
+            <text x="690" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">Genoa as Maritime</text>
+            <text x="690" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">Trade Republic (1450)</text>
+
+            <rect x="600" y="98" width="180" height="46" rx="3" fill="#fbf8f1" stroke="#c8bfae" stroke-width="1.2"/>
+            <text x="690" y="117" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">Hanseatic League</text>
+            <text x="690" y="133" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">(1356)</text>
+
+            <rect x="600" y="161" width="180" height="46" rx="3" fill="#fbf8f1" stroke="#c8bfae" stroke-width="1.2"/>
+            <text x="690" y="180" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">Joint-Stock Company</text>
+            <text x="690" y="196" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">(Mercantile, 1602)</text>
+
+            <rect x="600" y="224" width="180" height="46" rx="3" fill="#fbf8f1" stroke="#c8bfae" stroke-width="1.2"/>
+            <text x="690" y="243" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">Amsterdam Bourse</text>
+            <text x="690" y="259" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">(1602)</text>
+
+            <rect x="600" y="287" width="180" height="46" rx="3" fill="#fbf8f1" stroke="#c8bfae" stroke-width="1.2"/>
+            <text x="690" y="306" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">Levantine Trade Circuit</text>
+            <text x="690" y="322" text-anchor="middle" font-size="11" font-weight="600" fill="#181613">(1400)</text>
+
+            <!-- Edges from property nodes to other cards -->
+            <g stroke="#a07a36" stroke-width="1" fill="none" opacity="0.7">
+              <path d="M500 106 C 550 106, 560 60, 600 58"/>
+              <path d="M500 106 C 550 106, 560 120, 600 121"/>
+              <path d="M500 146 C 550 146, 560 184, 600 184"/>
+              <path d="M500 186 C 550 186, 560 247, 600 247"/>
+              <path d="M500 226 C 550 226, 560 184, 600 184"/>
+              <path d="M500 306 C 550 306, 560 310, 600 310"/>
+            </g>
+
+            <defs>
+              <marker id="arrowR" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#a04e2a"/>
+              </marker>
+            </defs>
+          </svg>
+          <figcaption class="figcaption">
+            One Venice card on the left becomes a hub of property nodes in the middle; those property nodes attach to other cards on the right. The graph isn't a list of cards with descriptions — it's a fabric where every typed field is a thread, and shared threads connect cards across centuries and continents.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- TIME TOPOLOGY -->
+    <section class="section section--soft" style="padding-top:3rem;padding-bottom:3.5rem;">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">3 · The centrepiece</p>
+          <h2 class="h-display">Time topology</h2>
+          <p class="lede lede--small">
+            Most knowledge graphs treat time as metadata — a year tag on an edge. Prime Radiant treats it as a hard constraint on which edges can be traversed at all. Four rules, each load-bearing.
+          </p>
+        </div>
+
+        <!-- 3.1 Arrow of time -->
+        <div class="prose">
+          <h3>3.1 &nbsp; Arrow of time as a hard invariant</h3>
+          <p>
+            An edge from machine A to machine B carries an active window — the years during which the coupling was actually in effect. A walk through the graph can only step across an edge if its current time is inside that window. There is no path that travels backwards. The graph refuses to load data that would create one: if a card declares a coupling that pre-dates either endpoint's existence, ingest fails closed with the violation written to an error log.
+          </p>
+          <p>
+            This is not a guard-rail bolted on after the fact. It is the only way a graph of civilizational machinery can be coherent. The Roman Catholic Church cannot, in any reasonable sense, have influenced the Roman Republic. Stating otherwise is not a controversial interpretation; it is a typo.
+          </p>
+        </div>
+
+        <!-- 3.2 Diffusion -->
+        <div class="prose">
+          <h3>3.2 &nbsp; Diffusion takes time</h3>
+          <p>
+            Ideas don't teleport. Zero was discovered in India in the 6th century, but it didn't reach European mathematics until the late 12th — six hundred years later — because the intermediate machines had to exist first. The Islamic mathematical tradition had to receive and extend the Indian work. The Iberian translation movement had to render the Arabic into Latin. The medieval European universities had to incorporate the new notation into their curricula. Each of those is a card. The path from Aryabhata to Fibonacci runs through them.
+          </p>
+          <p>
+            The graph's walks reproduce this. They can only step forward in time, and only through intermediate machines that were actually present when the step was taken. A walk that tries to skip from 6th-century India to 12th-century Italy without passing through a contemporaneous intermediary simply has no edge to traverse. The history of diffusion is built into the topology, not described in narrative around it.
+          </p>
+        </div>
+
+        <!-- 3.3 Time-varying coupling -->
+        <div class="prose">
+          <h3>3.3 &nbsp; Coupling strength varies over time</h3>
+          <p>
+            The Venetian spice trade's coupling to the Levantine markets was overwhelming around 1450 and substantially weaker by 1700. A single coupling edge carries not one strength but a series of <code>(year, strength)</code> samples; queries that ask "how strong was this coupling in 1583?" interpolate between the nearest known points. The same edge can therefore be active across centuries while its weight migrates from 0.9 to 0.2 without anyone needing to declare separate "early" and "late" couplings.
+          </p>
+        </div>
+
+        <figure class="explainer-fig">
+          <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" aria-labelledby="fig2-title">
+            <title id="fig2-title">A coupling edge between Venice and the Levantine trade circuit, with strength samples plotted from 1450 to 1700, showing piecewise-linear decay.</title>
+            <!-- axes -->
+            <line x1="80" y1="170" x2="780" y2="170" stroke="#c8bfae" stroke-width="1.2"/>
+            <line x1="80" y1="40" x2="80" y2="170" stroke="#c8bfae" stroke-width="1.2"/>
+            <!-- Y labels -->
+            <text x="68" y="44" font-size="10" text-anchor="end" fill="#7a7268">1.0</text>
+            <text x="68" y="108" font-size="10" text-anchor="end" fill="#7a7268">0.5</text>
+            <text x="68" y="173" font-size="10" text-anchor="end" fill="#7a7268">0</text>
+            <text x="40" y="108" font-size="10" text-anchor="middle" fill="#7a7268" transform="rotate(-90 40 108)">coupling strength</text>
+            <!-- X ticks -->
+            <text x="120" y="188" font-size="10" text-anchor="middle" fill="#7a7268">1450</text>
+            <text x="260" y="188" font-size="10" text-anchor="middle" fill="#7a7268">1500</text>
+            <text x="400" y="188" font-size="10" text-anchor="middle" fill="#7a7268">1550</text>
+            <text x="540" y="188" font-size="10" text-anchor="middle" fill="#7a7268">1600</text>
+            <text x="680" y="188" font-size="10" text-anchor="middle" fill="#7a7268">1700</text>
+            <!-- piecewise line -->
+            <polyline points="120,50 260,60 400,95 540,130 680,148" fill="none" stroke="#a04e2a" stroke-width="2"/>
+            <!-- samples -->
+            <g fill="#a04e2a" stroke="#fbf8f1" stroke-width="1.5">
+              <circle cx="120" cy="50" r="4.5"/>
+              <circle cx="260" cy="60" r="4.5"/>
+              <circle cx="400" cy="95" r="4.5"/>
+              <circle cx="540" cy="130" r="4.5"/>
+              <circle cx="680" cy="148" r="4.5"/>
+            </g>
+            <!-- sample labels -->
+            <text x="120" y="38" font-size="10" text-anchor="middle" fill="#4a443c">0.92</text>
+            <text x="260" y="48" font-size="10" text-anchor="middle" fill="#4a443c">0.88</text>
+            <text x="400" y="83" font-size="10" text-anchor="middle" fill="#4a443c">0.62</text>
+            <text x="540" y="118" font-size="10" text-anchor="middle" fill="#4a443c">0.34</text>
+            <text x="680" y="136" font-size="10" text-anchor="middle" fill="#4a443c">0.20</text>
+            <!-- interpolation marker at 1583 -->
+            <line x1="478" y1="170" x2="478" y2="108" stroke="#356470" stroke-width="1" stroke-dasharray="3,3"/>
+            <circle cx="478" cy="108" r="4" fill="#356470" stroke="#fbf8f1" stroke-width="1.5"/>
+            <text x="478" y="208" font-size="10" text-anchor="middle" fill="#356470" font-style="italic">1583 → 0.48 (interpolated)</text>
+            <!-- title -->
+            <text x="430" y="22" font-size="11" font-weight="600" text-anchor="middle" fill="#181613">venice-1500 &nbsp; → &nbsp; levantine-trade-circuit &nbsp; (kind: <tspan font-family="JetBrains Mono, monospace">:depends_on</tspan>)</text>
+          </svg>
+          <figcaption class="figcaption">
+            One coupling edge, five samples, two and a half centuries of decay. A query that needs the strength at 1583 reads off the interpolated point; the original samples remain visible as the spine of the curve.
+          </figcaption>
+        </figure>
+
+        <!-- 3.4 Currency index + defunct-but-influential -->
+        <div class="prose">
+          <h3>3.4 &nbsp; "Stayed current" is detectable</h3>
+          <p>
+            The Roman Catholic Church and Romanticism were both transformative forces of the second millennium. One still wields enormous influence in 2026; the other does not. The graph distinguishes them through a <em>currency index</em> derived from four signals: how recently each machine introduced a new tool generation, how recently it underwent an organisational reform, how many of its instances are still operating, and how recent its catalogued adaptation events are. A high currency index marks a machine that has kept reorganising itself into the present. A low one marks a machine whose internal clock effectively stopped.
+          </p>
+        </div>
+
+        <div class="key-pair">
+          <div class="key-pair__cell key-pair__cell--mm">
+            <p class="key-pair__label">High currency · still adapting</p>
+            <p class="key-pair__body">
+              <strong>Roman Catholic Church (Tridentine, 1545)</strong> — a successor card (the post-Vatican II form) inherits the lineage and continues to register new tool generations, organisational reforms, and a dense field of active instances. The 1545 card is a historical backbone; the live form attaches to 2026 actors.
+            </p>
+          </div>
+          <div class="key-pair__cell key-pair__cell--mm">
+            <p class="key-pair__label">Low currency · energetic only as residue</p>
+            <p class="key-pair__body">
+              <strong>Romanticism</strong> — no new generations of constitutive tools, no reforming organisational form, no contemporary instances reorganising under its name. The energy survives in cultural inheritance, but the machine itself does not.
+            </p>
+          </div>
+        </div>
+
+        <div class="prose">
+          <p>
+            From this index, two views of the same graph emerge naturally. A <em>current-influence</em> view walks only edges that are active right now and only starts walks from machines that are themselves currently active — useful for asking who is shaping the present. A <em>historical-causal</em> view walks the full history with the arrow-of-time constraint still in force — useful for asking how the present came to be.
+          </p>
+
+          <h3>3.5 &nbsp; Defunct-but-influential machines</h3>
+          <p>
+            The French Revolutionary State dissolved in 1799, but its legal templates — codified rights, written constitutions, secular administrative structures — still propagate into modern law. The General Data Protection Regulation and the governance protocols of ICANN both inherit, transitively, from the Napoleonic civil-code template. The graph handles this asymmetrically. Walks can land on the French Revolutionary State as a destination, arriving via the inverse-inheritance edges that modern cards declare back toward it. But fresh walks cannot originate there, because it is not a 2026 actor. The card is reachable; it is not a starting point.
+          </p>
+          <p>
+            This asymmetry matters. It is the difference between "what is this modern institution standing on?" and "what is this 18th-century state currently doing?". Only the first question has a useful answer.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPATIAL TOPOLOGY -->
+    <section class="section section--ruled" style="padding-top:3rem;padding-bottom:3rem;">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">4 · The other axis</p>
+          <h2 class="h-display">Spatial topology</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Places are first-class nodes too. Venice, Amsterdam, Toledo — these are not just text labels attached to cards. They are nodes that every geographically-co-located machine attaches to. A card with a <code>place_id</code> generates an edge to that place node; a card with only latitude and longitude is snapped to a coarse one-tenth-degree grid and joins whatever else lives in that cell.
+          </p>
+          <p>
+            This matters because diffusion is geographic as much as it is temporal. The Iberian translation movement is a card; Toledo is a place node; Gerard of Cremona, the Andalusi mathematical tradition, the Castilian crown's chartered <em>Schola Traductorum</em> are all cards that attach to that place. When the graph asks how mathematical knowledge moved from the Arabic world into Latin Europe, the answer is not <em>via a vague cultural diffusion</em>; the answer is <em>through this specific node</em>, reachable in walks that pass through it.
+          </p>
+          <p>
+            The graph does not auto-derive place hierarchies (Toledo is not automatically a child of Iberia is not automatically a child of Europe). Those relations exist only when curators put them there. The point is to surface real geographic seams, not to fabricate them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AFFORDANCES -->
+    <section class="section" style="padding-top:3rem;padding-bottom:3rem;">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">5 · What this enables</p>
+          <h2 class="h-display">Questions the graph can answer</h2>
+          <p class="lede lede--small">
+            The whole point of the time and topology rules is that they make certain queries cheap and certain false answers impossible. A few examples.
+          </p>
+        </div>
+
+        <div class="affordance">
+          <p class="affordance__q">"What should we expect to emerge from the current Divergence-Day machines as the Liveness Machine moves into Dawn?"</p>
+          <p class="affordance__a">Walk the graph forward from the present DM-Day cards in time-respecting steps, restricted to edges that have been active in the last few decades. Then, for each emergent neighbourhood, search the historical-causal view for structurally similar precedents in the MM→DM transition of roughly 1650–1800. Precedent is not prediction, but it is a strong signal of what to look for.</p>
+        </div>
+
+        <div class="affordance">
+          <p class="affordance__q">"Which historical machine is most structurally similar to Wikipedia?"</p>
+          <p class="affordance__a">Search by property bundle — the configuration of inputs, outputs, couplings, and state-variable readings — rather than by description text. The match returned is not whichever card uses the most overlapping words; it is whichever card occupies a similar position in the property graph. The encyclopaedic projects of the 18th century, the open-content licensing of 20th-century scientific commons, and the medieval scriptoria all surface as candidates with different signatures.</p>
+        </div>
+
+        <div class="affordance">
+          <p class="affordance__q">"Is the Roman Catholic Church still influential in 2026, and to whom?"</p>
+          <p class="affordance__a">Query the current-influence view; list the contemporary cards with inbound couplings from the live successor of the Tridentine card. The answer is concrete: a set of named modern institutions and the kind of coupling each one declares.</p>
+        </div>
+
+        <div class="affordance">
+          <p class="affordance__q">"What diffusion path connects double-entry bookkeeping in 14th-century Italy to modern accounting software?"</p>
+          <p class="affordance__a">Traverse temporally-monotone edges from the Pacioli-1494 card forward — through the Dutch mercantile circuit, the chartered-company audit practices, the late-19th-century professional accountancy guilds, the post-war ERP form — to current-day software platforms. The path is constructive; each link is an edge the curators authored, with its own active window and its own provenance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT THIS IS NOT -->
+    <section class="section section--soft" style="padding-top:3rem;padding-bottom:3.5rem;">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">6 · Honest limits</p>
+          <h2 class="h-display">What this is not</h2>
+        </div>
+        <div class="prose">
+          <p>
+            It is not a forecasting oracle. The graph is hand-curated; its predictions are bounded by what the curators chose to include, how they typed it, and which historical work they relied on. Confidence flags are attached at the field level, but no amount of structural reasoning will rescue a card that mischaracterises its sources.
+          </p>
+          <p>
+            It is not a full historical simulation. Each card is a class-or-instance abstraction at phase-snapshot granularity. The resolution is coarse on purpose. A card is good for asking <em>what kind of machine</em> the Venetian Republic was; it is not the right place to ask what the Council of Ten voted on in March 1583.
+          </p>
+          <p>
+            The reasoning model reads the graph through four different lenses simultaneously: a semantic lens over the prose, a structural lens over the state variables, a property-signature lens over the typed fields, and two positional lenses over the time-respecting graph itself. The four lenses surface different signals on purpose. When they agree, the signal is strong. When they disagree, that disagreement is information — usually the most interesting information available — not noise to be averaged away.
+          </p>
+        </div>
+
+        <p class="pull">
+          The graph's refusals are the work. What it will not do is what makes what it does do trustworthy.
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer link to deep doc -->
+    <section class="section" style="padding-top:2.5rem;padding-bottom:3rem;">
+      <div class="container">
+        <div class="prose">
+          <p style="font-family:var(--ff-sans);font-size:0.92rem;color:var(--ink-mute);">
+            For the full technical design — predicate vocabulary, node taxonomy, edge attributes, the walk algorithms, the embedding channels, the canonicalisation rules, and the query interface — see <code>docs/CARD_TO_KG.md</code> in the project repository.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p class="page-footer__line">
+        Prime Radiant
+        <span class="page-footer__dot">·</span>
+        Cross-era prediction simulator
+        <span class="page-footer__dot">·</span>
+        Cards into a graph
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
