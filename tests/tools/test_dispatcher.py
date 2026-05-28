@@ -74,13 +74,41 @@ def test_cite_machine_routes_to_citation(ctx) -> None:
     assert called["id"] == "machine:venice"
 
 
-def test_query_routing_when_not_implemented(ctx) -> None:
-    # query.* stubs raise NotImplementedError on this branch.
-    out = dispatch(
-        {"name": "query_neighbors", "arguments": {"card_id": "machine:x"}},
-        ctx,
+def test_query_routes_to_query_module(ctx) -> None:
+    # query.* tools are now implemented. Mock the impl so this test stays
+    # decoupled from the DuckDB-backed query suite (covered in test_query.py)
+    # and only proves the routing path.
+    sentinel = [{"id": "machine:venice", "name": "Venice"}]
+
+    def fake_impl(context, *, card_id, hops=1, kind=None):
+        return sentinel
+
+    with patch.object(dispatcher.query, "query_neighbors", fake_impl):
+        out = dispatch(
+            {"name": "query_neighbors", "arguments": {"card_id": "machine:venice"}},
+            ctx,
+        )
+    assert "result" in out
+    assert out["result"] == sentinel
+
+
+def test_query_end_to_end_through_dispatcher(seeded_duckdb) -> None:
+    # Real query.* implementation against the seeded DB, end-to-end through
+    # dispatch (validation + routing + execution).
+    real_ctx = ToolContext(
+        duckdb_conn=seeded_duckdb, trace_id="dispatcher-e2e", ref_year=2026
     )
-    assert out["error"]["code"] == "not_implemented"
+    out = dispatch(
+        {
+            "name": "query_neighbors",
+            "arguments": {"card_id": "machine:venice-1500-maritime-trade"},
+        },
+        real_ctx,
+    )
+    assert "result" in out
+    ids = {c["id"] for c in out["result"]}
+    assert "machine:joint-stock-co-1602" in ids
+    assert "machine:catholic-church" in ids
 
 
 def test_construction_routing_when_present(ctx) -> None:
