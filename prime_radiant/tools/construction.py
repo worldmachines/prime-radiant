@@ -25,12 +25,7 @@ from typing import Any
 
 import yaml
 
-try:
-    from .dispatcher import ToolContext
-except ImportError:  # pragma: no cover - cross-branch coordination shim
-    # TODO(feat/drafter): remove once feat/ai-interfaces has merged.
-    ToolContext = "Any"  # type: ignore[misc,assignment]
-
+from .dispatcher import ToolContext
 from ..drafter import registry, spawn
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
