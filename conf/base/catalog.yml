@@ -61,3 +61,32 @@ embeddings_manifest:
 ingest_errors:
   type: json.JSONDataset
   filepath: data/08_reporting/ingest_errors.json
+
+# --- Tier 2 (embeddings) intermediate datasets ---------------------------- #
+# Per-channel parquet outputs of the embeddings pipeline. Each carries a
+# `card_id` column plus a list-typed embedding column. write_embeddings
+# folds them into the DuckDB cards / snapshots tables.
+
+semantic_emb:
+  type: pandas.ParquetDataset
+  filepath: data/07_model_output/semantic_emb.parquet
+
+state_emb:
+  type: pandas.ParquetDataset
+  filepath: data/04_feature/state_emb.parquet
+
+triple_emb:
+  type: pandas.ParquetDataset
+  filepath: data/04_feature/triple_emb.parquet
+
+graph_emb_now:
+  type: pandas.ParquetDataset
+  filepath: data/07_model_output/graph_emb_now.parquet
+
+graph_emb_causal:
+  type: pandas.ParquetDataset
+  filepath: data/07_model_output/graph_emb_causal.parquet
+
+triple_svd_model:
+  type: pickle.PickleDataset
+  filepath: data/06_models/triple_svd.pkl

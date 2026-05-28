@@ -21,3 +21,21 @@ cloudflare:
   embedding_model: "@cf/google/embeddinggemma-300m"
   reasoning_model: "@cf/google/gemma-4-26b-a4b-it"
   embedding_batch_size: 16
+
+# --- Tier 2 (embeddings) parameters --------------------------------------- #
+# Defaults per docs/CARD_TO_KG.md §12. graph_emb.* are already declared
+# above; embedding-specific knobs needed by the pipeline:
+
+# DuckDB file the embeddings pipeline writes back into. Override at
+# runtime with `kedro run --pipeline=embeddings --params=db_filepath=...`.
+db_filepath: data/08_reporting/prime_radiant.duckdb
+
+# Walk + Word2Vec random seed (used for both `now` and `causal` passes).
+graph_emb_random_seed: 42
+
+# Triple-emb output dim (mirrors the storage shape FLOAT[128] in
+# init_db.py). Keep in sync with `triple_emb.dim` above.
+triple_emb_dim: 128
+
+# Reference year for `is_currently_active` + currency_index.
+# (`ref_year` is already declared above; this anchors the comment.)

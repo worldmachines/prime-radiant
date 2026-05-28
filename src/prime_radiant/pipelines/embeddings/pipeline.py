@@ -54,6 +54,7 @@ def create_pipeline(**kwargs) -> Pipeline:
                     "triple_emb",
                     "graph_emb_now",
                     "graph_emb_causal",
+                    "params:db_filepath",
                 ],
                 outputs="embeddings_manifest",
                 name="write_embeddings",
