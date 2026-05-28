@@ -8,23 +8,32 @@ section, the question, and the working assumption made in code.
 
 ## 2026-05-27 — `feat/ai-interfaces` branch
 
-### Q1. CF Workers AI wrapper around Gemma 4 tool-call protocol (§17 open item)
+### Q1. CF Workers AI wrapper around Gemma 4 tool-call protocol — **RESOLVED 2026-05-27**
 
 **Question.** Does CF Workers AI expose Gemma 4's tool calls as a
 structured `result.tool_calls` array, or pass through the inline
 `<|tool_call|>{...}<|tool_call|>` envelope embedded in the response text?
 
-**Working assumption in `prime_radiant/cf_workers.py`.** Parse both shapes
-defensively on every turn. If `result.tool_calls` is present in the CF
-response, use it; otherwise scan `result.response` for inline
-`<|tool_call|>` markers and parse the JSON between them. Structured wins
-on conflict, and inline blocks are stripped from the visible-text portion
-that ends up in conversation history.
+**Resolution (verified against live endpoint 2026-05-27).** Neither — CF
+exposes Gemma 4 through **vLLM's OpenAI-compatible Chat Completions
+endpoint**. Tool schemas must use the OpenAI envelope:
+```json
+{"type": "function", "function": {"name", "description", "parameters"}}
+```
+Tool calls come back **structured**, never inline:
+```json
+result.choices[0].message.tool_calls = [
+  {"id": "chatcmpl-tool-...", "type": "function",
+   "function": {"name": "cite_machine", "arguments": "{\"id\": \"...\"}"}}
+]
+```
+`message.content` is `null` when only tool calls are emitted.
+`function.arguments` arrives as a **JSON string**, not a parsed dict.
+`finish_reason: "tool_calls"` signals the model wants tools.
 
-**To verify.** Issue a single CF call with a trivial tool schema (e.g.
-the `cite_machine` schema only) and a system prompt that nudges a tool
-call, then record whichever shape comes back here. Update §17 of
-`docs/CARD_TO_KG.md` to lock the contract once observed.
+The defensive inline-tag scanner originally in `cf_workers.py` was
+**dead code** — there are no `<|tool_call|>` or `<|channel|>` markers in
+CF's responses. Removed in the same commit as this resolution.
 
 ---
 
@@ -40,21 +49,30 @@ asserts `len(TOOL_SCHEMAS) == 17` so a future contraction fails loudly.
 
 ---
 
-### Q3. Thinking-channel marker syntax for Gemma 4
+### Q3. Thinking-channel marker syntax for Gemma 4 — **RESOLVED 2026-05-27**
 
 **Question.** Gemma 4's prompt-formatting doc shows
 `<|channel|>analysis...<|channel|>final` for separating chain-of-thought
-from user-visible output. The brief uses the form
-`<|channel|>thought...<|channel|>`. Which exact tokens does CF emit?
+from user-visible output. Which exact tokens does CF emit?
 
-**Working assumption in `strip_thinking_channel`.** Regex matches any of
-`analysis | thought | thinking` between `<|channel|>` markers,
-case-insensitive, terminated by the next `<|channel|>` or end-of-string.
-Final-channel marker is also stripped so the assistant content is plain
-prose when handed back to the next turn.
+**Resolution.** CF doesn't emit `<|channel|>` markers at all. The
+thinking chain is surfaced as a **separate field** on the assistant
+message: `result.choices[0].message.reasoning`. Live response sample:
 
-**To verify.** Capture one real Gemma 4 multi-turn response from CF and
-inspect the markers. Tighten the regex once observed.
+```json
+{
+  "message": {
+    "role": "assistant",
+    "content": null,
+    "tool_calls": [...],
+    "reasoning": "The user is asking about 'Venice in the year 1500'...\nI need to determine the kebab-case slug..."
+  }
+}
+```
+
+`strip_thinking_channel` (regex over inline markers) was replaced by
+`strip_reasoning(message)` (drops the `reasoning` field from history
+before the next turn). KV-cache hygiene per Google's recommendation.
 
 ---
 

@@ -7,35 +7,42 @@ Two entry points:
 - :func:`chat_with_tools` — runs the Gemma 4 multi-turn tool-call loop
   against ``@cf/google/gemma-4-26b-a4b-it``.
 
-CF Workers AI wraps the Gemma 4 native tool-call protocol. The exact
-wrapper is the open item in ``docs/CARD_TO_KG.md`` §17. This module
-parses two response shapes defensively:
+Wire contract (verified 2026-05-27 against the live endpoint):
 
-1.  CF "structured" output — ``result.tool_calls = [{name, arguments}, ...]``.
-    This is what CF returns when the model is hosted with their function-call
-    middleware on top.
-2.  Gemma 4 native — tool calls embedded inline inside ``result.response``
-    as ``<|tool_call|>{"name": "...", "arguments": {...}}<|tool_call|>``
-    blocks plus channel separators ``<|channel|>thought...<|channel|>final``.
+CF Workers AI exposes Gemma 4 via vLLM's OpenAI Chat Completions API. Tool
+schemas must use the OpenAI envelope::
 
-If a single response carries both, the structured list wins; the inline
-fragments are stripped from the assistant message before it's appended to
-the running ``messages`` history.
+    {"type": "function", "function": {"name", "description", "parameters"}}
 
-History pruning: :func:`strip_thinking_channel` removes the
-``<|channel|>thought...`` segments from each assistant message *before*
-it goes back to CF on the next turn, so the KV cache only retains the
-visible-channel content and the tool-call envelope.
+Tool calls come back **structured**, never inline. The thinking chain
+(``message.reasoning``) is a separate field — there are no
+``<|tool_call|>`` or ``<|channel|>`` markers embedded in ``content``.
 
-Auth: ``CLOUDFLARE_ACCOUNT_ID`` and ``CLOUDFLARE_API_TOKEN`` are loaded
-from ``.env`` via python-dotenv.
+Response shape::
+
+    result.choices[0].message = {
+        "role": "assistant",
+        "content": str | None,         # null when only tool_calls
+        "tool_calls": [
+            {"id": str, "type": "function",
+             "function": {"name": str, "arguments": str /* JSON */}},
+            ...
+        ] | None,
+        "reasoning": str | None,       # Gemma 4 thinking chain
+    }
+
+The ``reasoning`` field is stripped from history between turns (Google
+recommends this; it would inflate KV cache without benefit).
+
+Auth: ``CLOUDFLARE_ACCOUNT_ID`` and ``CF_AI_TOKEN`` are loaded from
+``.env`` via python-dotenv. (``CLOUDFLARE_API_TOKEN`` is accepted as a
+legacy alias.)
 """
 
 from __future__ import annotations
 
 import json
 import os
-import re
 from typing import Any, Callable
 
 import requests
@@ -54,15 +61,6 @@ DEFAULT_EMBEDDING_MODEL = "@cf/google/embeddinggemma-300m"
 DEFAULT_REASONING_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 EXPECTED_EMBED_DIM = 768
 
-_TOOL_CALL_RE = re.compile(
-    r"<\|tool_call\|>\s*(\{.*?\})\s*<\|tool_call\|>",
-    re.DOTALL,
-)
-_THINKING_CHANNEL_RE = re.compile(
-    r"<\|channel\|>\s*(?:analysis|thought|thinking)\b.*?(?=<\|channel\|>|$)",
-    re.DOTALL | re.IGNORECASE,
-)
-
 
 class CFAPIError(RuntimeError):
     """Raised on non-recoverable CF responses (4xx other than 429)."""
@@ -74,10 +72,10 @@ class CFRetryableError(RuntimeError):
 
 def _creds() -> tuple[str, str]:
     account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID")
-    token = os.environ.get("CLOUDFLARE_API_TOKEN")
+    token = os.environ.get("CF_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN")
     if not account_id or not token:
         raise CFAPIError(
-            "CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN must be set in env"
+            "CLOUDFLARE_ACCOUNT_ID and CF_AI_TOKEN must be set in env"
         )
     return account_id, token
 
@@ -145,55 +143,49 @@ def embed_batch(
     return out
 
 
-def strip_thinking_channel(message: str) -> str:
-    """Strip Gemma 4 ``<|channel|>thought...`` blocks from ``message``.
+def strip_reasoning(message: dict) -> dict:
+    """Drop the ``reasoning`` field from an assistant message.
 
-    The model's visible-channel content is preserved. Tool-call envelopes
-    are preserved. Used between turns to keep KV cache from inflating with
-    accumulated chain-of-thought.
+    Used between turns of the agentic loop: Gemma 4's reasoning chain is
+    internal state, not history. Passing it back to the model on the next
+    turn would inflate KV cache without benefit (Google's prompt-formatting
+    doc recommends stripping it).
     """
-    if not message:
+    if not isinstance(message, dict):
         return message
-    cleaned = _THINKING_CHANNEL_RE.sub("", message)
-    cleaned = re.sub(r"<\|channel\|>\s*(?:final|response)\s*", "", cleaned, flags=re.IGNORECASE)
-    return cleaned.strip()
+    return {k: v for k, v in message.items() if k != "reasoning"}
 
 
-def _parse_tool_calls(result: dict) -> tuple[str, list[dict]]:
-    """Extract (visible_text, tool_calls) from a CF chat result.
+def _parse_chat_response(result: dict) -> tuple[str | None, list[dict], str | None]:
+    """Extract ``(content, tool_calls, reasoning)`` from a CF chat completion.
 
-    Handles both CF structured output (``result.tool_calls``) and Gemma 4
-    inline ``<|tool_call|>`` blocks. Inline calls are stripped from the
-    visible text in the returned tuple.
+    See module docstring for the verified wire contract. ``tool_calls`` is
+    a normalized list of ``{"id", "name", "arguments"}`` dicts with
+    ``arguments`` already JSON-decoded from the raw string form CF returns.
     """
-    text = (result.get("response") or "").strip()
-    structured = result.get("tool_calls") or []
+    choices = result.get("choices") or []
+    if not choices:
+        return None, [], None
+    msg = choices[0].get("message") or {}
+    content = msg.get("content")
+    reasoning = msg.get("reasoning")
+    raw_calls = msg.get("tool_calls") or []
     calls: list[dict] = []
-    for c in structured:
-        if "name" in c:
-            args = c.get("arguments")
-            if isinstance(args, str):
-                try:
-                    args = json.loads(args)
-                except json.JSONDecodeError:
-                    args = {}
-            calls.append({"name": c["name"], "arguments": args or {}})
-
-    inline_text = text
-    for m in _TOOL_CALL_RE.finditer(text):
-        try:
-            payload = json.loads(m.group(1))
-            if isinstance(payload, dict) and "name" in payload:
-                calls.append(
-                    {
-                        "name": payload["name"],
-                        "arguments": payload.get("arguments") or {},
-                    }
-                )
-        except json.JSONDecodeError:
+    for c in raw_calls:
+        fn = c.get("function") or {}
+        name = fn.get("name")
+        if not name:
             continue
-    inline_text = _TOOL_CALL_RE.sub("", inline_text).strip()
-    return inline_text, calls
+        args_raw = fn.get("arguments") or "{}"
+        if isinstance(args_raw, str):
+            try:
+                args = json.loads(args_raw)
+            except json.JSONDecodeError:
+                args = {}
+        else:
+            args = args_raw or {}
+        calls.append({"id": c.get("id"), "name": name, "arguments": args})
+    return content, calls, reasoning
 
 
 def chat_with_tools(
@@ -202,20 +194,23 @@ def chat_with_tools(
     model: str = DEFAULT_REASONING_MODEL,
     max_turns: int = 10,
     on_tool_call: Callable[[dict], dict] | None = None,
+    tool_choice: str = "auto",
+    max_tokens: int = 2048,
 ) -> dict:
     """Run the multi-turn Gemma 4 tool-call loop.
 
-    Each turn POSTs the running ``messages`` and ``tool_schemas`` to CF.
-    Any tool calls in the response are dispatched via ``on_tool_call``;
-    the response is appended as a ``role="tool"`` message and the loop
-    continues. Termination: ``max_turns`` reached, or the model emits a
-    turn with no tool calls.
+    Each turn POSTs the running ``messages`` and ``tool_schemas`` (OpenAI
+    envelope) to CF. Tool calls in the response are dispatched via
+    ``on_tool_call``; each response is appended as a ``role="tool"``
+    message keyed by ``tool_call_id`` (OpenAI convention) and the loop
+    continues. Termination: ``max_turns`` reached or a turn with no tool
+    calls (``finish_reason != "tool_calls"``).
 
     Returns::
 
         {
-            "final_message": str,   # last assistant text (no tool-call markup)
-            "tool_call_log": list,  # each: {"turn": int, "call": dict, "response": dict}
+            "final_message": str | None,  # last assistant content (no reasoning)
+            "tool_call_log": list,        # each: {"turn", "call", "response"}
             "turn_count": int,
         }
     """
@@ -224,18 +219,34 @@ def chat_with_tools(
 
     running: list[dict] = list(messages)
     log: list[dict] = []
-    final_text = ""
+    final_text: str | None = None
     turn = 0
     for turn in range(1, max_turns + 1):
-        payload = {"messages": running, "tools": tool_schemas}
+        payload: dict[str, Any] = {
+            "messages": running,
+            "tools": tool_schemas,
+            "tool_choice": tool_choice,
+            "max_tokens": max_tokens,
+        }
         data = _post_with_retry(model, payload)
         result = data.get("result") or {}
-        visible, calls = _parse_tool_calls(result)
-        final_text = visible
+        content, calls, _reasoning = _parse_chat_response(result)
+        final_text = content
 
-        assistant_msg = {"role": "assistant", "content": visible}
+        # Append the assistant turn WITHOUT the reasoning field — KV cache hygiene.
+        assistant_msg: dict[str, Any] = {"role": "assistant", "content": content}
         if calls:
-            assistant_msg["tool_calls"] = calls
+            assistant_msg["tool_calls"] = [
+                {
+                    "id": c["id"],
+                    "type": "function",
+                    "function": {
+                        "name": c["name"],
+                        "arguments": json.dumps(c["arguments"]),
+                    },
+                }
+                for c in calls
+            ]
         running.append(assistant_msg)
 
         if not calls:
@@ -247,13 +258,10 @@ def chat_with_tools(
             running.append(
                 {
                     "role": "tool",
-                    "name": call["name"],
+                    "tool_call_id": call["id"],
                     "content": json.dumps(response),
                 }
             )
-
-        # KV cache hygiene — prune thinking from the assistant turn we just appended.
-        assistant_msg["content"] = strip_thinking_channel(assistant_msg["content"])
 
     return {
         "final_message": final_text,

@@ -13,7 +13,7 @@ from prime_radiant.cf_workers import chat_with_tools
 
 
 pytestmark = pytest.mark.skipif(
-    not (os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN")),
+    not (os.environ.get("CLOUDFLARE_ACCOUNT_ID") and (os.environ.get("CF_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN"))),
     reason="CF credentials not configured",
 )
 

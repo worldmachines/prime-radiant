@@ -619,7 +619,7 @@ Items explicitly out of v0.1 scope:
 
 ## 17. Open questions (tracked, not blocking)
 
-- **CF Workers AI tool-call protocol exact contract**: confirm request/response JSON shape for `<|tool_call|>` / `<|tool_response|>` round-trips when writing `cf_workers.py`. If CF wraps the protocol non-standardly, document the wrapper here.
+- **CF Workers AI tool-call contract** — **RESOLVED 2026-05-27**. CF exposes Gemma 4 via vLLM's OpenAI-compatible Chat Completions endpoint. Tool schemas use `{"type": "function", "function": {name, description, parameters}}`; tool calls come back structured as `result.choices[0].message.tool_calls[]` (OpenAI shape) with `function.arguments` as a JSON string; thinking chain is `message.reasoning` (separate field, not inline `<|channel|>` markers). See `prime_radiant/cf_workers.py` docstring + `docs/CARD_TO_KG_QUESTIONS.md` Q1/Q3 for full contract.
 - **Defunct-machine cross-era couplings semantics**: §8.4 says defunct nodes appear in `graph_emb_now` only as terminal destinations. The French Revolutionary State case (defunct 1799 but with adapted_inheritance couplings to GDPR 2018+) tests this. Re-evaluate after Phase 5 smoke tests — if defunct-but-influential machines cluster incorrectly, refine the walk-start asymmetry rule.
 - **Stub validation vs full validation**: `proposals/stubs/*.yaml` are validated against the minimum-required subset; `proposals/drafts/*.yaml` against full schema. Clarify whether the partial-schema validator lives in `schema.py` or a separate `stub_schema.py`.
 
@@ -628,3 +628,4 @@ Items explicitly out of v0.1 scope:
 **Change log**:
 
 - v0.1 (2026-05-27) — Initial design, frozen for first Kedro implementation pass.
+- v0.1.1 (2026-05-27) — Q1/Q3 resolved: CF Workers AI uses OpenAI Chat Completions wire format; tool calls structured (not inline); thinking chain in `message.reasoning` field. `cf_workers.py` rewritten. `CF_AI_TOKEN` accepted alongside legacy `CLOUDFLARE_API_TOKEN`.
