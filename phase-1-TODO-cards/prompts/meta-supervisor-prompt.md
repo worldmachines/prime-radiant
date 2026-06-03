@@ -349,10 +349,17 @@ go to ONE agent, authored in lineage order). Each dispatch prompt MUST contain:
    via Edit; re-validate. A [STUB-target] soft warning for a sibling being authored in a SIBLING
    worktree is admissible (resolves at merge).
 4. Grep sanity on new cards: `motor:` + `parent_machine:` present.
-5. SKIP Opus-judge + structured 10-card manual (meta-supervisor runs those at batch-close).
+5. REGISTER NEW ALIASES (load-bearing — new cards routinely bring authors/tools absent from the
+   alias maps; canonicalize fails CLOSED on unknown objects, which breaks the full `ingest_cards`
+   pipeline + its e2e tests even though Pydantic + cross-card validators pass):
+     uv run python scripts/bootstrap_aliases.py    # idempotent, merge-safe (preserves groupings)
+   Then confirm the corpus actually ingests:
+     uv run pytest tests/pipelines/test_ingest_e2e.py -q
+   If ingest still fails, fix it before committing — do NOT hand off a corpus that won't ingest.
+6. SKIP Opus-judge + structured 10-card manual (meta-supervisor runs those at batch-close).
 
 # Commit to YOUR branch + sentinel (do NOT touch main, do NOT push)
-1. git add data/01_raw/cards/ phase-1-TODO-cards/STATUS.md phase-1-TODO-cards/outputs/ research/PROGRESS.md
+1. git add data/01_raw/cards/ conf/base/aliases/ phase-1-TODO-cards/STATUS.md phase-1-TODO-cards/outputs/ research/PROGRESS.md
 2. git commit -m "Phase 1 batch <sub>: <count> cards merged (cumulative <total>/500)"
 3. Append a research/PROGRESS.md row (Wave-7 style); tick phase-1-TODO-cards/STATUS.md boxes;
    update outputs/v0.2-surfaces.md if anything new surfaced.
