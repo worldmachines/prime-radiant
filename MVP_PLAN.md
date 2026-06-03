@@ -54,6 +54,7 @@
 | Inspect the live pipeline DAG | `uv run kedro viz` |
 | Visually inspect a card | `data/01_raw/cards/venice-1500-maritime-trade.yaml` or `joint-stock-company-mercantile-1602.yaml` |
 | Check research wave status | `research/PROGRESS.md` |
+| Understand the exploratory JEPA approach (proposed Phase 4.5 alternative) | `docs/JEPA_APPROACH.md` |
 
 **Tier 1 (Cloudflare-only ingest pipeline) is the most-current implementation focus.** Tier 2 (embeddings) is the next runnable target. Tier 3 (query tools for the reasoning loop) can run in parallel with Tier 2 if dispatched separately. Tier 4 (autoresearch) waits for the user-owned judge rubric.
 
@@ -494,7 +495,7 @@ Detailed layout + module contracts in `docs/CARD_TO_KG.md` §15. Visualise the p
 
 | Deferred | Why | When |
 |---|---|---|
-| ROLAND-style snapshot GNN training | Needs ~5k+ labeled transition pairs; we'll have 200–500 cards × ~3 snapshots ≈ 600–1500 snapshots. The autoresearch loop may surface learnable signal sooner. | Promote to **Phase 4.5** if Phase 5 cross-era smoke tests pass marginally but plausibility scores cluster around chance. |
+| ROLAND-style snapshot GNN training | Needs ~5k+ labeled transition pairs; we'll have 200–500 cards × ~3 snapshots ≈ 600–1500 snapshots. The autoresearch loop may surface learnable signal sooner. **JEPA-style latent prediction over the existing five embedding channels is the proposed lighter-weight alternative — see `docs/JEPA_APPROACH.md` for tiered approach + reading list.** | Promote to **Phase 4.5** if Phase 5 cross-era smoke tests pass marginally but plausibility scores cluster around chance. |
 | metapath2vec / heterogeneous-graph embeddings (HIN2Vec) | Standard weighted temporal node2vec (`docs/CARD_TO_KG.md` §8.4) is the v0.1 choice; upgrade only if `graph_emb_*` underperforms property-similarity queries. | Phase 4.5 if needed |
 | Full CTDNE with Hawkes-process intensity | Monotone-time random walks give most of the signal at v0.1 fidelity. | Phase 4.5 |
 | Full SFT / RL / RFT on tool-call protocol | Needs cold-start traces we don't yet have. Autoresearch (`docs/CARD_TO_KG.md` §14.3) is the v0.1 substitute. | After Phase 4 autoresearch yields ~2k high-quality traces. |
