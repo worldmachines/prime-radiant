@@ -1,0 +1,860 @@
+# Machine Card — Song Paper Money / Jiaozi (1023)
+# Authored: 2026-06-02
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Role: MM-Dawn monetary-substrate card; first sovereign fiat-adjacent paper-currency machine.
+#       Class card spanning jiaozi (state-issued from 1023) through huizi (Southern Song, 1160s)
+#       and later Mongol-Yuan paper currency (chao). Standalone; no on-disk Song precursor.
+#       Forward-precursor to machine:central-bank-wisselbank-merchant-1609 (ON DISK).
+# Scholarly anchors: von Glahn "Fountain of Fortune" (1996); Elvin "The Pattern of the Chinese
+#   Past" (1973); von Glahn "The Economic History of China" (2016).
+
+id: machine:song-paper-money-jiaozi-1023
+name: "Song Paper-Money Substrate: Jiaozi and Huizi (1023–1279)"
+
+description: >-
+  Class card for the Song-dynasty sovereign paper-currency machine — the world's first
+  state-issued fiat-adjacent paper money, predating European banknotes by more than six
+  centuries. The class spans the jiaozi issued by the Chengdu Bureau of Exchange Medium
+  (交子務, Jiaozi Wu) from 1023 CE through the huizi (會子) notes of the Southern Song
+  (1160s–1279 CE) and the overlapping Yuan-dynasty chao (鈔) that succeeded them.
+
+  STRUCTURAL ORIGIN: Sichuan province, late 10th century, suffered a chronic shortage
+  of copper cash (qian) because iron coinage — the regional substitute — was heavy,
+  low-value, and difficult to transport. Merchant syndicates (sixteen wealthy iron-money
+  brokers) issued private certificates of deposit (early jiaozi) against iron-coin
+  reserves deposited at their houses, ca. 960–994 CE. The Song court recognised the
+  systemic risk of private note issue (a crisis erupted ca. 1005 when issuers over-extended)
+  and in 1023 monopolised issuance via the Chengdu Bureau — the first sovereign paper-
+  currency monopoly in history. [CANON — von Glahn 1996 ch. 1–2]
+
+  MECHANICS: Jiaozi were issued in fixed denominations (initially 1, 5, 10 min bundles
+  of iron cash), with a three-year circulation term and redemption requirement. The Bureau
+  held a reserve (zhunbei, 準備) nominally equal to 28.17% of outstanding notes (iron-cash
+  and later copper). Convertibility was formal but intermittently honoured; the reserve
+  ratio was a constraint in theory, systematically eroded in wartime. The Southern Song
+  huizi (from 1160) was far larger in scale — by 1232 outstanding huizi exceeded 600
+  million strings, with severe inflation (exchange rate vs. copper deteriorated from
+  parity in 1160 to 1:70+ by 1240s). [CANON — von Glahn 1996 chs. 3–4; Elvin 1973 pp.
+  146–178]
+
+  THROUGHPUT NOTE: "paper-currency" / "fiat-money" are not in the Commodity enum.
+  commodity: null + [STUB-commodity-enum-gap] applied to paper-note throughputs.
+
+  SUBSTRATE NOTE: [STUB-substrate-enum-gap] — 'institutional' substrate absent from
+  SubstrateType enum; proxy triple [social, semiotic, cognitive] used per §B authoring
+  patch.
+
+  MONETARY MECHANISM:
+  - Copper/iron coin scarcity (jiaozi as commodity-substitute) → 1023 state monopoly
+  - Three-year denomination cycles managed by Bureau; reserve ratio constraint
+  - Convertibility windows (merchants could redeem notes within term at 3% conversion fee)
+  - Wartime: Jurchen Jin wars (1115–1234) and Mongol pressure forced massive over-issuance
+  - Southern Song huizi inflation spiral: over-issuance → debasement → loss of confidence
+  - Yuan chao (from 1260 under Kublai Khan) adopted the Song template with full
+    inconvertibility — the first fully fiat paper currency, without commodity backing
+
+  The machine's operational grammar is monetary intermediation through semiotic instruments
+  (printed paper notes with official seals) backed by a fiscal-sovereign guarantee, not
+  a commodity reserve sufficient to sustain convertibility under fiscal stress. This is
+  proto-fiat logic: the note derives value from sovereign compulsion (legal tender for tax
+  payments) rather than intrinsic commodity content. [CANON — von Glahn 2016 ch. 5]
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "wave9-1.7a-song-money"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "von Glahn, Richard"
+    work: "Fountain of Fortune: Money and Monetary Policy in China, 1000–1700"
+    year: 1996
+    confidence_class: High
+    confidence: 0.92
+  - author: "Elvin, Mark"
+    work: "The Pattern of the Chinese Past"
+    year: 1973
+    confidence_class: High
+    confidence: 0.87
+  - author: "von Glahn, Richard"
+    work: "The Economic History of China: From Antiquity to the Nineteenth Century"
+    year: 2016
+    confidence_class: High
+    confidence: 0.90
+  - author: "Hartwell, Robert M."
+    work: "Markets, Technology, and the Structure of Enterprise in the Development of the Eleventh-Century Chinese Iron and Steel Industry"
+    year: 1966
+    confidence_class: Medium-High
+    confidence: 0.78
+    notes: "Iron-cash context for Sichuan jiaozi origins"
+  - author: "Gernet, Jacques"
+    work: "Daily Life in China on the Eve of the Mongol Invasion, 1250–1276"
+    year: 1962
+    confidence_class: Medium-High
+    confidence: 0.75
+
+# --- discriminators ---
+is_place: false
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: incorporeal
+  # The note IS a semiotic instrument; the machine's identity is the inscription system
+  # (Bureau monopoly + printed notes + state-seal guarantee), not the iron-coin reserves.
+substrate:
+  - social                # merchant-state trust networks; Bureau staff; note-user communities
+  - semiotic              # printed paper notes with official seals as monetary instruments;
+                          # denomination-system; accounting registers of the Bureau
+  - cognitive             # monetary confidence as the operative substrate: collective belief
+                          # in note redeemability; [STUB-substrate-enum-gap] proxy for institutional
+plasticity: rigid
+  # The Bureau's operating rules (reserve ratios, term periods, redemption windows) were
+  # legally codified; changing them required imperial edict. The machine was rigidly
+  # structured in its peak Renzong-era (1022–1063) form.
+has_interiority: true
+  # The Bureau maintained accounting ledgers of outstanding jiaozi by denomination and
+  # issue batch; reserve audits; the three-year redemption cycle provided systematic
+  # self-monitoring. The state tracked over-issuance risk internally (when it chose to).
+actant_type: organization
+mode_set:
+  - ORG                   # Bureau of Exchange Medium as administrative organization
+  - LAW                   # legal-tender statutes; anti-counterfeiting penalties (capital)
+  - ATT                   # monetary confidence as attentional resource; belief infrastructure
+gravitational_weight: 0.75
+  # High for the MM monetary sub-graph: first sovereign paper-money machine shapes all
+  # subsequent monetary-substrate design. Lower absolute centrality than e.g. British
+  # Empire because geographically bounded to East Asia in MM-Dawn.
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: commerce
+regime: complicated
+machine_lifespan: 300
+  # The jiaozi-huizi-chao template operated ca. 1023–1368 (Yuan dissolution of paper money
+  # after hyperinflation); 345 years. Ming initially tried paper money (Da Ming Baochao,
+  # 1375) then abandoned it; the class effectively ended ~1450 before European contact.
+motor: pull
+  # MM motor: the telos of the Bureau is fiscal extraction + commercial facilitation —
+  # a pull motor organising coin-scarce Sichuan commerce toward the imperial fiscal centre.
+  # Sub-type in prose: appropriative-fiscal pull (revenue from conversion fees + seigniorage).
+heavy_or_light: light
+  # Incorporeal machine; paper notes are low-weight semiotic instruments. The heavy
+  # infrastructure (iron-coin reserves, Bureau buildings) is substrate, not identity.
+
+# --- stress / pressure ---
+landscape_pressure:
+  - name: "Sichuan iron-coin scarcity — chronic shortage of portable low-denomination currency"
+    target_regimes: ["barter-exchange", "iron-coin-circulation", "commodity-money"]
+    intensity: 0.85
+    pace_layer: commerce
+    polity_scope: regional
+    wave_source: "wave9-1.7a-song-money"
+  - name: "Jurchen Jin wars (1115–1234) and Mongol military pressure — wartime fiscal stress forcing over-issuance"
+    target_regimes: ["convertible-note-reserve-discipline", "Bureau-reserve-ratio"]
+    intensity: 0.88
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: "wave9-1.7a-song-money"
+  - name: "Southern Song inflation spiral (huizi debasement 1160s–1270s) — hyperinflationary collapse"
+    target_regimes: ["monetary-confidence", "huizi-convertibility"]
+    intensity: 0.90
+    pace_layer: commerce
+    polity_scope: regional
+    wave_source: "wave9-1.7a-song-money"
+
+pressure_response: collapse
+  # Terminal failure mode: over-issuance → inflation → loss of convertibility → huizi
+  # becomes worthless paper. Yuan eventually managed with strict inconvertibility + coercive
+  # legal-tender laws, but the Southern Song machine collapsed under fiscal pressure.
+transition_pathway: de_alignment_re_alignment
+  # Southern Song paper-money machine de-aligns (hyperinflation) and the Yuan re-aligns
+  # with inconvertible chao — a restructuring of the same institutional template.
+geels_level: regime
+
+# --- cyclical / structural position ---
+tep_paradigm_primary: pre_tep_commercial
+  # 1023–1279: pre-Atlantic-TEP; Song commercial revolution is the most sophisticated
+  # pre-modern commercial economy but pre-dates the Atlantic-commercial TEP.
+tep_paradigm_contested: false
+secular_cycle_phase: integrative
+  # Northern Song integrative phase (Taizu → Renzong): demographic expansion, commercial
+  # growth, Confucian-meritocratic administration peak. Disintegrative under Southern Song
+  # and Jurchen pressure.
+wallerstein_position_geographic: core
+  # Song China: the largest economy in the world ca. 1100 (Maddison estimates); demographic
+  # and commercial core of the East Asian world-system.
+wallerstein_position_functional: core
+  # Functionally core: the Bureau is the monetary-infrastructure node for the entire
+  # East Asian commercial belt (Silk Road, Grand Canal, maritime trade routes).
+artifact_type_in_2026: historical
+  # Song paper-money machine dissolved by 1450; the Yuan chao hyperinflation (1350s)
+  # ended Chinese state paper money until modern times.
+
+# --- temporal ---
+t_emerge: 994
+  # Merchant syndicates issue first private jiaozi deposit certificates ca. 994 CE
+  # (Sichuan iron-coin crisis origin).
+t_active_start: 1023
+  # Chengdu Bureau of Exchange Medium (Jiaozi Wu) institutionalised: sovereign monopoly
+  # paper-money issuance begins. [CANON — von Glahn 1996 ch. 2]
+t_active_end: 1279
+  # Southern Song falls to Mongol conquest 1279. Yuan chao succeeds as different machine
+  # class (fully inconvertible); Song paper-money machine ends with the dynasty.
+
+# --- lineage (standalone) ---
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.55
+  # MODERATE: Bureau is place-bound (Chengdu, later Hangzhou for huizi) but notes circulate
+  # across regional trade networks; imperial sovereignty claim covers the whole empire but
+  # enforcement is regionally bounded. Iron-coin reserve stored in fixed treasury locations.
+delanda_coding: 0.72
+  # HIGH: denomination system, three-year term rule, reserve ratio (nominally 28.17%),
+  # anti-counterfeiting statutes (capital punishment), and redemption window procedures
+  # are extensively codified. The codification erodes under wartime fiscal pressure but
+  # the formal code is explicit and dense.
+black_box_depth: 3
+  # Merchant-user sees only note value; Bureau staff see reserve accounting; imperial
+  # officials see aggregate fiscal balance. Three layers of opacity.
+purification_index: 0.40
+  # MODERATE-LOW: the machine blurs state fiscal extraction (seigniorage) with commercial
+  # facilitation (note as medium of exchange) and symbolic-monetary trust (legal tender).
+  # The purification between 'money' and 'state-debt' is consciously maintained in theory
+  # but eroded in practice under huizi over-issuance.
+opp_strength: 0.70
+  # HIGH in 1023–1120 (Northern Song peak): Bureau monopoly on note issuance; merchants
+  # must use jiaozi for large transactions in Sichuan. Declining to ~0.30 as huizi
+  # debases; card-level average 0.60.
+dynamics_model: hybrid
+
+# --- inputs ---
+inputs:
+  - name: "Iron-coin reserves held at Chengdu Bureau (zhunbei reserve fund)"
+    flow_type: capital
+    commodity: null       # [STUB-commodity-enum-gap]: iron-coin not in Commodity enum
+    quantity: null        # aggregate reserve totals not fully reconstructed
+    unit: null
+    year: 1050
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+        notes: "von Glahn reconstructs reserve ratios from Song Huiyao fiscal compendium; iron-coin reserve at Bureau ca. 360,000 min at founding."
+
+  - name: "Fiscal sovereignty mandate — imperial edict authorising Bureau monopoly and legal-tender status"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+        notes: "Renzong-era (1023) edict: state monopoly, legal penalties for counterfeiting, and three-year term formally instituted."
+
+  - name: "Copper-cash conversion demand from merchants (merchants depositing coins for notes)"
+    flow_type: capital
+    commodity: null       # [STUB-commodity-enum-gap]: copper-cash not in Commodity enum
+    quantity: null
+    unit: null
+    year: 1050
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+      - author: "Elvin, Mark"
+        work: "The Pattern of the Chinese Past"
+        year: 1973
+
+  - name: "Printing expertise and paper technology (Sichuan paper industry, woodblock printing)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "von Glahn, Richard"
+        work: "The Economic History of China"
+        year: 2016
+        notes: "Sichuan was the centre of Chinese paper production; anti-counterfeiting complexity (multi-colour woodblock printing) required sophisticated printing infrastructure."
+
+# --- outputs ---
+outputs:
+  - name: "Printed paper-note denominations (jiaozi / huizi) as circulating medium of exchange"
+    flow_type: capital
+    commodity: null       # [STUB-commodity-enum-gap]: paper-currency not in Commodity enum
+    quantity: null
+    unit: null
+    year: 1050
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+
+  - name: "Seigniorage revenue to the imperial fiscal system (conversion fee + reserve spread)"
+    flow_type: capital
+    commodity: null       # [STUB-commodity-enum-gap]
+    quantity: null
+    unit: null
+    year: 1080
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+        notes: "3% conversion fee on redemption; seigniorage from outstanding unredeemed notes. von Glahn estimates Bureau was a net fiscal positive in Northern Song era."
+
+  - name: "Proto-fiat monetary-institutional template (sovereign paper-money grammar)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "von Glahn, Richard"
+        work: "The Economic History of China"
+        year: 2016
+        notes: "Song Bureau template directly adopted by Yuan chao system; indirectly shaped later European experiments via Mongol-era knowledge diffusion (Marco Polo report of paper money, 1299)."
+
+  - name: "Inflation as over-issuance failure mode (huizi spiral: 600M strings outstanding by 1232)"
+    flow_type: capital
+    commodity: null       # [STUB-commodity-enum-gap]: inflationary-note-debasement flow
+    quantity: 600000000
+    unit: strings (outstanding notes equivalent)
+    year: 1232
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+        notes: "Huizi outstanding in 1232: >600 million strings. Exchange rate vs. copper: 1:1 (1160) → 1:70+ (1240s). Classical over-issuance inflation spiral documented."
+
+target: >-
+  Facilitate large-denomination commercial transactions in coin-scarce Sichuan (and later all
+  Song territories) via printed paper notes backed by sovereign guarantee; extract seigniorage
+  to the imperial fiscal system; provide monetary infrastructure for the Song commercial
+  revolution — the most complex pre-modern market economy.
+
+# --- state variables (card-level; representative of Northern Song peak ca. 1050–1120) ---
+state_variables:
+  - name: legibility_coverage
+    value: 0.50
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    confidence: 0.68
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+        notes: >-
+          Bureau maintained ledgers of outstanding jiaozi by denomination and batch;
+          reserve audit capability existed. But note circulation in hands of millions of
+          merchants was untracked — partial legibility only. [EXTRAP] on scalar.
+    wave_source: "wave0-mm"
+
+  - name: fiat_progress_credibility
+    value: 0.32
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.52
+    sources:
+      - author: "Rao"
+        work: "MM canon (00-world-machines-eras brief findings)"
+        year: 2026
+        notes: "[EXTRAP] — MM-Dawn low fiat-progress credibility; Progress narrative not yet consolidated in Song frame."
+    wave_source: "wave0-mm"
+
+  - name: narrative_coherence
+    value: 0.68
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+        notes: >-
+          Northern Song Bureau operated under strong Confucian-fiscal narrative:
+          state management of money as imperial prerogative; merchant use of notes
+          as a civic contribution. High internal narrative coherence in Renzong era;
+          eroding under Jin war fiscal stress.
+    wave_source: "wave0-mm"
+
+  - name: opp_strength
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    confidence: 0.68
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+      - author: "Latour"
+        work: "Science in Action"
+        year: 1987
+    wave_source: "wave1-latour"
+
+  - name: delanda_territorialization
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    confidence: 0.65
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+      - author: "DeLanda"
+        work: "Assemblage Theory"
+        year: 2016
+    wave_source: "wave1-delanda"
+
+  - name: gravitational_weight
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Bryant"
+        work: "Onto-Cartography"
+        year: 2014
+      - author: "von Glahn, Richard"
+        work: "The Economic History of China"
+        year: 2016
+    wave_source: "wave1-bryant"
+
+  - name: coordination_yield_index
+    value: 0.70
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    confidence: 0.65
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+        notes: "Northern Song Bureau reduced transaction costs significantly: merchants could transport high-value paper notes vs. iron-cash carts; coordination yield high in peak era."
+    wave_source: "wave0-mm"
+
+  - name: excess_complexity_index
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    confidence: 0.60
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+        notes: >-
+          Managing denomination cycles, reserve accounting, counterfeiting detection
+          (multi-colour woodblock printing), and regional convertibility windows was
+          complex. [EXTRAP] scalar at 0.55 for Northern Song peak; rising toward 0.85
+          under Southern Song over-issuance.
+    wave_source: "wave0-mm"
+
+# --- phase snapshots ---
+phase_snapshots:
+  - id: snapshot-jiaozi-northern-song-1023-1127
+    era: MM
+    phase: dawn
+    year_range: [1023, 1127]
+    year_uncertainty: 15
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.55
+        canon_flag: "[CANON-framing; EXTRAP-threshold]"
+        confidence: 0.68
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.75
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.75
+        canon_flag: "[CANON-framing; EXTRAP-threshold]"
+        confidence: 0.72
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+        wave_source: "wave1-latour"
+      - name: coordination_yield_index
+        value: 0.78
+        canon_flag: "[CANON-framing; EXTRAP-threshold]"
+        confidence: 0.68
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+        wave_source: "wave0-mm"
+      - name: delanda_coding
+        value: 0.78
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+        wave_source: "wave1-delanda"
+    throughputs:
+      - name: "Jiaozi Bureau reserves and note issuance (Renzong era, ca. 1023–1063)"
+        flow_type: capital
+        commodity: null       # [STUB-commodity-enum-gap]
+        quantity: null
+        unit: null
+        year: 1050
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+            notes: "Bureau ledgers partially reconstructed via Song Huiyao. Outstanding jiaozi ca. 1,256,340 min in peak early years."
+    coupling_strengths:
+      coupling:song-money-precedes-wisselbank: 0.82
+      coupling:song-money-parallel-bills-of-exchange: 0.60
+    class_agency_delta:
+      Bureau-MerchantClass: -0.45
+        # Bureau holds monopoly issuance; merchants dependent on jiaozi for large transactions
+        # in iron-coin-scarce Sichuan. State captures seigniorage asymmetrically.
+      ImperialFiscal-ProvincialMerchants: -0.30
+        # Imperial fiscal centre (Kaifeng) extracts seigniorage from Sichuan merchants;
+        # merchants have limited alternative outside barter.
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+      - author: "Elvin, Mark"
+        work: "The Pattern of the Chinese Past"
+        year: 1973
+    wave_source: "wave9-1.7a-song-money"
+
+  - id: snapshot-huizi-southern-song-1127-1279
+    era: MM
+    phase: dawn
+    year_range: [1127, 1279]
+    year_uncertainty: 20
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.38
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+        wave_source: "wave0-mm"
+      - name: narrative_coherence
+        value: 0.42
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+            notes: >-
+              Huizi inflation spiral (from 1160s) eroded monetary credibility. By 1240s
+              exchange rate vs. copper at 1:70+; widespread merchant refusal of notes;
+              narrative coherence collapsed in terminal phase.
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.38
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+        wave_source: "wave1-latour"
+      - name: coordination_yield_index
+        value: 0.35
+        canon_flag: "[EXTRAP]"
+        confidence: 0.58
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+            notes: "Declining coordination yield as notes lost exchange-value; merchants reverted to silver and barter for large transactions."
+        wave_source: "wave0-mm"
+      - name: excess_complexity_index
+        value: 0.82
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+        wave_source: "wave0-mm"
+    throughputs:
+      - name: "Huizi over-issuance (Southern Song war finance; 600M+ strings by 1232)"
+        flow_type: capital
+        commodity: null       # [STUB-commodity-enum-gap]
+        quantity: 600000000
+        unit: strings outstanding
+        year: 1232
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "von Glahn, Richard"
+            work: "Fountain of Fortune"
+            year: 1996
+            notes: "Huizi volume reconstructed from Song financial records. Inflation documented by contemporary officials as exchange-rate collapse."
+    coupling_strengths:
+      coupling:song-money-precedes-wisselbank: 0.65
+      coupling:song-money-parallel-bills-of-exchange: 0.55
+    class_agency_delta:
+      Bureau-MerchantClass: -0.20
+        # Merchants increasingly circumvent devalued notes; Bureau loses coercive leverage
+        # as notes debase; silver and barter fill the gap.
+      ImperialFiscal-ProvincialMerchants: 0.55
+        # Net flow reverses: inflation effectively taxes merchants holding notes;
+        # over-issuance transfers real resources to the fiscal-military machine.
+    pace_layer_mismatch_stress: true
+      # Commerce-pace monetary machine cannot absorb governance-pace wartime fiscal demands
+      # (Jurchen/Mongol military pressure) — classic pace-layer mismatch accelerating collapse.
+    regime_fragility_counter: 5
+    archetype_distribution:
+      continuation: 0.08
+      collapse: 0.65
+      disciplined: 0.05
+      transformation: 0.22
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "von Glahn, Richard"
+        work: "Fountain of Fortune"
+        year: 1996
+      - author: "Elvin, Mark"
+        work: "The Pattern of the Chinese Past"
+        year: 1973
+    wave_source: "wave9-1.7a-song-money"
+
+# --- intra-era couplings (MM ↔ MM; all targets verified on disk) ---
+couplings:
+  - id: coupling:song-money-precedes-wisselbank
+    target_id: machine:central-bank-wisselbank-merchant-1609
+    kind: precedes
+    strength: 0.60
+    canon_flag: "[EXTRAP]"
+    confidence: 0.48
+    causal_kind: associational
+    temporal_window: [1609, 1609]
+      # temporal_window[0] = max(1023, 1609) = 1609 — Wisselbank founding date;
+      # coupling is the moment of structural comparison, not a causal channel.
+    wave_source: "wave9-1.7a-song-money"
+
+  - id: coupling:song-money-parallel-bills-of-exchange
+    target_id: machine:bills-of-exchange-1300s
+    kind: parallel_class
+    strength: 0.58
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    causal_kind: associational
+    temporal_window: [1300, 1279]
+      # temporal_window[0] = max(1023, 1300) = 1300 — bills-of-exchange class t_active_start;
+      # temporal_window[1] = 1279 = this card's t_active_end (Song ends 1279).
+    wave_source: "wave9-1.7a-song-money"
+
+  - id: coupling:song-money-instrument-of-silk-spice-route
+    target_id: machine:silk-spice-route-eastward-1500
+    kind: instrument_of
+    strength: 0.55
+    canon_flag: "[CANON]"
+    confidence: 0.62
+    causal_kind: structural
+    temporal_window: [1300, 1279]
+      # temporal_window[0] = max(1023, 1300) = 1300 (silk-spice-route t_active_start);
+      # temporal_window[1] = 1279 (this card's t_active_end).
+    wave_source: "wave9-1.7a-song-money"
+
+  - id: coupling:song-money-precedes-double-entry
+    target_id: machine:double-entry-bookkeeping-1494
+    kind: precedes
+    strength: 0.45
+    canon_flag: "[EXTRAP]"
+    confidence: 0.42
+    causal_kind: associational
+    temporal_window: [1494, 1494]
+      # temporal_window[0] = max(1023, 1494) = 1494 — double-entry-bookkeeping t_active_start.
+    wave_source: "wave9-1.7a-song-money"
+
+# --- cross-era couplings (MM → DM) ---
+# MM card: cross-era couplings are optional (required only for DM/LM); 0–4 well-justified.
+# We include one high-quality DM coupling: the central-bank-fiat-post-nixon machine.
+cross_era_couplings:
+  - id: cross-era:song-money-substrate-provision-fiat
+    target_id: machine:central-bank-fiat-post-nixon-1971
+    kind: substrate_provision
+    path_type: semiotic
+      # Semiotic path: the institutional grammar of sovereign paper money (state-issued notes,
+      # reserve ratios, legal-tender compulsion, convertibility as optional sovereign choice)
+      # was inscribed in the Song template and transmitted through European monetary history.
+    temporal_window: [1971, null]
+      # temporal_window[0] = max(1023, 1971) = 1971 (DM target t_active_start).
+    strength: 0.40
+    severity_scalar: 0.30
+    confidence: 0.45
+    observable_signal: >-
+      The Song Bureau operationalised the core grammar of fiat-adjacent paper money:
+      sovereign monopoly issuance, reserve-ratio discipline (honoured in theory, violated
+      in fiscal stress), legal-tender compulsion, seigniorage extraction, and convertibility
+      as a policy variable rather than a fixed metallic constraint. Nixon's 1971 gold-window
+      closure enacted the same institutional logic: sovereign decision to make convertibility
+      optional and trust the state's creditworthiness as the sole backing. The path is
+      semiotic: direct causal transmission runs through Yuan chao → Marco Polo's Travels
+      (1299, describing Song/Yuan paper money for European audiences) → early European
+      paper-money experiments (Swedish Riksbank notes, 1661; BoE notes, 1694), not a
+      direct institutional channel. Confidence < 0.5; [EXTRAP] required per §B.4.
+    programmer_machine_id: null
+    causal_kind: associational
+    canon_flag: "[EXTRAP]"
+    wave_source: "wave1-cross-era-coupling-typology"
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: instance:chengdu-bureau-jiaozi-wu-1023
+    name: "Chengdu Bureau of Exchange Medium (Jiaozi Wu, 1023–1127)"
+    t_active_start: 1023
+    t_active_end: 1127
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Founded by imperial edict under Emperor Renzong (r. 1022–1063). Located in Chengdu,
+      Sichuan — the commercial centre of the iron-coin deficit region. Issued jiaozi in
+      three denominations (1, 5, 10 min) with three-year circulation terms and a 3%
+      redemption fee. Reserve ratio nominally 28.17% (iron-coin and later copper). The
+      Bureau was the world's first sovereign paper-money institution. Jürgen von Glahn
+      (1996) reconstructs peak outstanding at ca. 1.26 million min (ca. 1023–1063).
+
+  - instance_id: instance:huizi-bureau-southern-song-1160
+    name: "Huizi Bureau (Southern Song, 1160–1279)"
+    t_active_start: 1160
+    t_active_end: 1279
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Southern Song (capital Hangzhou) issued huizi from the 1160s initially as
+      interchangeable with copper at par. War finance against the Jurchen Jin
+      (1115–1234) and then Mongol pressure required massive over-issuance; by 1232
+      outstanding huizi exceeded 600 million strings. Exchange rate vs. copper collapsed
+      from 1:1 (1160) to 1:70+ (1240s). Terminal hyperinflation; Southern Song fell to
+      Mongol conquest 1279.
+
+  - instance_id: instance:yuan-chao-kublai-1260
+    name: "Yuan-dynasty Chao (1260–1368) — succeeding machine"
+    t_active_start: 1260
+    t_active_end: 1368
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Yuan chao system under Kublai Khan (from 1260) adopted the Song institutional
+      template but made it fully inconvertible: no commodity reserve, compulsory
+      acceptance, and capital punishment for refusal. Initially successful due to
+      Mongol military coercion; later collapsed in hyperinflation (1350s) driving the
+      Red Turban Rebellion and Yuan collapse. The fully inconvertible chao is the
+      successor machine to the Song proto-fiat jiaozi; its institutional logic is
+      preserved via Marco Polo's Travels and later European monetary experiments.
+      Note: Yuan chao would warrant its own card at full treatment; encoded here as
+      instance for completeness.
+
+# --- organizational history ---
+organizational_history:
+  - form_id: org-form-jiaozi-wu-1023-1127
+    legal_form: "Imperial Bureau monopoly (Jiaozi Wu); convertible paper notes with three-year term; iron-coin reserve at Bureau; capital punishment for counterfeiting; Sichuan regional scope"
+    year_start: 1023
+    year_end: 1127
+    notes: "Northern Song form. Founded by Renzong edict. Three-year denomination cycle: batch issued, batch redeemed at 3% fee, new batch issued. Merchant-accessible with controlled reserve. Bureau profit via seigniorage and conversion fees."
+
+  - form_id: org-form-huizi-1160-1279
+    legal_form: "Expanded huizi Bureau; empire-wide issuance; nominal convertibility at par; denominations expanded; reserve ratios nominally maintained but systematically violated under Jin-war fiscal pressure"
+    year_start: 1160
+    year_end: 1279
+    notes: "Southern Song form. Scale expanded enormously. Convertibility preserved in theory but impossible in practice at 600M+ strings outstanding. Accelerating inflation from 1220s; terminal collapse with Mongol invasion 1279."
+
+# --- tool-set generations ---
+tool_set_generations:
+  - generation_id: tools-jiaozi-private-994-1023
+    year_range: [994, 1023]
+    era: MM
+    tools:
+      - "Private merchant deposit certificates (early jiaozi; sixteen iron-money broker syndicates)"
+      - "Iron-coin reserve vaulting (Sichuan iron-cash deposits)"
+      - "Woodblock-printed paper certificates (Sichuan paper industry)"
+
+  - generation_id: tools-jiaozi-state-1023-1127
+    year_range: [1023, 1127]
+    era: MM
+    tools:
+      - "Chengdu Bureau of Exchange Medium (sovereign monopoly institution)"
+      - "Multi-colour woodblock anti-counterfeiting printing (complex seal designs)"
+      - "Three-year denomination-cycle redemption system (outstanding note management)"
+      - "Reserve-ratio accounting (zhunbei reserve ledgers; Song Huiyao fiscal compendium)"
+      - "Legal-tender statutes and capital-punishment anti-counterfeiting enforcement"
+      - "3% conversion-fee seigniorage extraction mechanism"
+
+  - generation_id: tools-huizi-southern-song-1160-1279
+    year_range: [1160, 1279]
+    era: MM
+    tools:
+      - "Huizi bureau (empire-wide note issuance; Hangzhou-based)"
+      - "Denomination diversification (huizi in multiple face-values)"
+      - "Convertibility windows (nominally maintained; practically suspended)"
+      - "War-finance over-issuance mechanism (imperial edict expanding outstanding)"
+      - "Anti-inflation decrees (repeated; largely ineffective)"

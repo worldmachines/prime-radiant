@@ -1,0 +1,790 @@
+# Machine Card — Tokyo Stock Exchange (1878)
+# Atlas MM economic cluster. Securities venue for Meiji-era government bonds + zaibatsu equity;
+# reorganized 1943 (wartime consolidation); reopened 1949 post-SCAP zaibatsu dissolution.
+# Classical floor-traded form before electronification (1999+).
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authored: 2026-06-02
+# Sources: Hugh Patrick & Henry Rosovsky "Asia's New Giant" (1976); Takafusa Nakamura
+#   "The Postwar Japanese Economy" (1981); Takeshi Abe "Finance in Japan" in Cambridge
+#   Economic History of Modern Britain; Koichi Hamada & Munehisa Kasuya "The Reconstruction
+#   and Stabilization of the Postwar Japanese Economy" (1992); Stock Exchange Ordinance 1878.
+
+id: machine:tokyo-stock-exchange-1878
+name: "Tokyo Stock Exchange (1878) — Meiji Securities Venue"
+
+description: >-
+  Class card for the Tokyo Stock Exchange (Kabushiki-Torisho — Tokyo Kabu Torihikijo),
+  founded 1 June 1878 under the Stock Exchange Ordinance (Kabushiki-Torisho Jorei) promulgated
+  by Finance Minister Okuma Shigenobu. The TSE was modelled in part on European bourse
+  precedents, expressly designed as a MM-state instrument for mobilising capital to fund Meiji
+  industrialisation — government bonds (national bonds issued to compensate samurai stipends
+  under the 1876 Kinroku Kosai, and infrastructure/railway bonds) were the primary instrument
+  in the founding decade [CANON]. Equity in the early zaibatsu conglomerates (Mitsui, Mitsubishi,
+  Sumitomo, Yasuda) and in nationally chartered banks (National Banks Ordinance 1872) also
+  traded on the TSE from the 1880s–1890s as zaibatsu formally incorporated shareholding
+  structures [CANON].
+  Intermediation structure: a two-tier system of saitori (floor intermediaries who matched
+  orders between shogunin — commissioned brokers) operated analogously to the Amsterdam Bourse
+  clerk-broker system; the saitori acted as price-discovery node rather than dealers. The system
+  was deliberately non-market-maker: saitori matched bids and offers but did not take inventory
+  positions [CANON; Patrick & Rosovsky 1976].
+  Key institutional inflections: 1937–1943 wartime mobilisation reduced TSE autonomy under
+  state direction; the 1943 Kabushiki-Torihikijo-Ho (Stock Exchange Act) consolidated Japan's
+  eleven regional exchanges into a single state-directed wartime structure [CANON; Nakamura
+  1981]. Post-surrender: TSE (and all regional exchanges) closed Aug 1945 on SCAP order.
+  Reopened 16 May 1949 under Securities and Exchange Law (promulgated 13 April 1949; modelled
+  on US Securities Exchange Act 1934), concurrent with SCAP-directed zaibatsu dissolution and
+  redistribution of zaibatsu equity to public shareholders — the 1949 reopening created Japan's
+  first genuine public equity market [CANON; Nakamura 1981]. Self-regulatory status under
+  Japan Securities Dealers Association (JSDA) from 1949; supervised by Ministry of Finance
+  under Securities Exchange Law. Post-1999 TSE electronified order-matching; 2013 TSE merged
+  with Osaka Securities Exchange → Japan Exchange Group (JPX) — a DM-Day successor form,
+  not this card.
+  This card covers the classical floor-traded form (1878–1999/2013) in two major phases:
+  (1) Meiji founding + prewar zaibatsu-equity era (1878–1943) and
+  (2) postwar SCAP-reopened public equity era (1949–1999).
+  Sources: Patrick & Rosovsky, Asia's New Giant (1976); Nakamura, The Postwar Japanese Economy
+  (1981); Hamada & Kasuya, "Reconstruction and Stabilization" in Japanese Monetary Policy
+  (1992); Stock Exchange Ordinance 1878 (Kabushiki-Torisho Jorei); Securities and Exchange Law
+  1949 (Japan).
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "wave7-1.7a"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+    work: "Asia's New Giant: How the Japanese Economy Works"
+    year: 1976
+    confidence_class: High
+    confidence: 0.88
+  - author: "Nakamura, Takafusa"
+    work: "The Postwar Japanese Economy: Its Development and Structure"
+    year: 1981
+    confidence_class: High
+    confidence: 0.88
+  - author: "Hamada, Koichi and Kasuya, Munehisa"
+    work: "The Reconstruction and Stabilization of the Postwar Japanese Economy: Possible Lessons for Eastern Europe"
+    year: 1992
+    confidence_class: High
+    confidence: 0.82
+  - author: "Japanese Government"
+    work: "Kabushiki-Torisho Jorei (Stock Exchange Ordinance 1878)"
+    year: 1878
+    confidence_class: High
+    confidence: 0.92
+    notes: "Primary source; founding legal instrument for Tokyo and Osaka bourses."
+  - author: "Japanese Government"
+    work: "Securities and Exchange Law (Shoken Torihiki Ho), 1949"
+    year: 1949
+    confidence_class: High
+    confidence: 0.90
+    notes: "Post-SCAP reopening legal framework; modelled on US SEA 1934."
+
+# --- discriminators ---
+is_place: false
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: corporeal           # TSE trading floor (Nihonbashi 1878; Kayabacho 1931 building); floor-based specialist-saitori infrastructure; corporeal dominant
+substrate:
+  - corporeal                     # TSE building (Nihonbashi → Kayabacho); trading floor; saitori booths; ticker/board infrastructure
+  - social                        # shogunin broker community; zaibatsu finance network; MOF-supervised membership; JSDA post-1949
+  - semiotic                      # bond certificates; share certificates; listing requirements; MOF securities disclosure regime; trading rules
+  # [STUB-substrate-enum-gap]: no Substrate.institutional enum value; using [social, semiotic, cognitive] triple + this note
+plasticity: rigid                 # exchange rules strongly coded (saitori assignment; fixed-session format; government bond price floors in wartime); limited restructuring capacity within Meiji and wartime eras
+has_interiority: true             # TSE published price lists and trading bulletins; MOF received exchange-level market data; market surveillance via exchange self-regulation (pre-SCAP) and JSDA (post-1949)
+actant_type: organization
+mode_set:
+  - ORG                           # organizational form: saitori-shogunin hierarchy; membership corporation; SRO governance
+  - LAW                           # Stock Exchange Ordinance 1878 + 1943 Act + 1949 Securities and Exchange Law
+gravitational_weight: 0.72        # HIGH in Japan; below Amsterdam/NYSE in global terms; primary capital market for Meiji industrialisation economy
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: day              # MM-Day: TSE is a fully operational securities exchange within the mature Modernity Machine industrial-capital era
+world_machine_phase: day
+pace_layer: commerce              # securities exchange at commerce pace layer; capital allocation for industrial production
+regime: complicated               # Cynefin-complicated: causal chains in bond/equity pricing knowable to expert brokers and MOF officials; expert-tractable
+machine_lifespan: 400             # MM exchange institutional-form lifespan estimate; TSE classical form ~135 years (1878–2013 JPX merger)
+motor: pull                       # MM canonical: pull toward Meiji Progress telos; TSE pulled capital formation toward national industrialisation
+heavy_or_light: heavy             # heavy: floor building + saitori infrastructure + clearing systems + MOF regulatory apparatus
+
+# --- stress / pressure ---
+landscape_pressure:
+  - name: "1943 wartime consolidation (Kabushiki-Torihikijo-Ho) — eleven exchanges merged into single state-directed entity"
+    target_regimes: ["exchange-autonomy", "private-capital-market"]
+    intensity: 0.88
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave7-1.7a"
+  - name: "SCAP 1945 closure + zaibatsu dissolution — zaibatsu equity dissolved; exchange reconstituted as public equity market"
+    target_regimes: ["zaibatsu-equity-trading", "prewar-capital-allocation"]
+    intensity: 0.92
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave7-1.7a"
+  - name: "1999+ electronification (Zaraba system) — floor-based saitori system displaced by electronic matching"
+    target_regimes: ["saitori-floor-intermediation", "shogunin-commission-system"]
+    intensity: 0.80
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: "wave7-1.7a"
+
+pressure_response: reform         # 1949 reopening was structural reform (new legal framework); electronification also reform
+transition_pathway: transformation
+geels_level: regime               # TSE is regime-level; not niche (foundational capital-market infrastructure); not landscape (below world-system)
+
+# --- cyclical / structural ---
+tep_paradigm_primary: tep3_steel_electricity    # Meiji industrialisation era: steel-railway-electricity paradigm is the telos TSE finances
+tep_paradigm_secondary: tep4_oil_auto           # post-1949 era: Toyota/Sony/NEC heavy industry and consumer electronics capital formation
+tep_paradigm_contested: false
+secular_cycle_phase: integrative               # 1878–1930s integrative Meiji/Taisho expansion; disintegrative in wartime/occupation; reintegrative 1949–1990s
+wallerstein_position_geographic: semi_periphery # Japan 1878–1945: Meiji catch-up; semi-periphery relative to British/American core
+wallerstein_position_functional: core           # functional core within East Asian circuit; primary capital-allocation node for Meiji modernisation
+artifact_type_in_2026: historical              # Classical TSE floor-form ended with JPX merger 2013; JPX is a distinct DM-Day successor form
+
+# --- temporal ---
+t_emerge: 1878                    # Stock Exchange Ordinance 1 June 1878; Osaka Bourse opened same day
+t_active_start: 1878
+t_active_end: 2013                # JPX (Japan Exchange Group) merger 2013; classical form ends; DM successor form begins
+
+# --- lineage: standalone (no prior Japanese exchange of same type) ---
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.82  # strongly territorialized: TSE building + Tokyo geography; saitori assignment geographically fixed; capital flows routed through Nihonbashi
+delanda_coding: 0.75              # high coding: exchange rules, MOF-set disclosure requirements, saitori assignment rules; wartime era = near-total state coding
+black_box_depth: 2                # public sees price lists and news; brokers see order flow; MOF/finance ministry see clearing data
+purification_index: 0.50          # moderate: TSE blurred state/commerce (Meiji state used TSE for bond financing; MOF supervision = state-constitutive); pure commerce-vs-state boundary unclear
+opp_strength: 0.85                # STRONG 1878–1943: mandatory passage point for government bond trading + zaibatsu equity; only organized exchange in Japan (alongside Osaka)
+double_click_error: false
+dynamics_model: hybrid
+
+# --- inputs ---
+inputs:
+  - name: "Government bond flotation (Kinroku Kosai 1876 samurai-stipend bonds; national infrastructure bonds 1880s+)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+
+  - name: "Zaibatsu equity (Mitsui, Mitsubishi, Sumitomo, Yasuda sharecapital — listed 1880s–1910s)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+
+  - name: "MOF-backed legal charter and regulatory framework (Stock Exchange Ordinance 1878; Securities Exchange Law 1949)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Japanese Government"
+        work: "Kabushiki-Torisho Jorei (Stock Exchange Ordinance 1878)"
+        year: 1878
+
+  - name: "Shogunin broker order flow (buy/sell orders routed through saitori floor intermediaries)"
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+
+  - name: "Post-1949 public equity (zaibatsu-dissolution redistribution; new corporate listings under Securities Exchange Law)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Nakamura, Takafusa"
+        work: "The Postwar Japanese Economy: Its Development and Structure"
+        year: 1981
+
+# --- outputs ---
+outputs:
+  - name: "Government bond price discovery (secondary-market quotation of national and railway bonds)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+
+  - name: "Capital formation for Meiji industrialisation (equity + bond issuance mechanism)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+
+  - name: "Securities market legibility (price lists; trading bulletins; post-1949 standardized disclosure)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Nakamura, Takafusa"
+        work: "The Postwar Japanese Economy: Its Development and Structure"
+        year: 1981
+
+  - name: "Post-SCAP public equity ownership diffusion (zaibatsu shares redistributed to 4.5M individual holders 1949)"
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Nakamura, Takafusa"
+        work: "The Postwar Japanese Economy: Its Development and Structure"
+        year: 1981
+
+target: "Price discovery and capital formation for Japanese government bonds and zaibatsu/corporate equities; primary securities mobilisation node for Meiji and postwar industrialisation"
+
+# --- intra-era couplings (MM ↔ MM; all targets verified on disk as MM) ---
+couplings:
+  - id: coupling:tse-equity-venue-for-zaibatsu
+    target_id: machine:japanese-zaibatsu-1880
+    kind: instruments
+    strength: 0.88
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [1880, 1945]   # max(1878, 1880)=1880; zaibatsu dissolved by SCAP 1945
+    wave_source: "wave7-1.7a"
+    # note: TSE was the primary secondary-market venue for zaibatsu equity from formal incorporation 1880s; Patrick & Rosovsky confirm
+
+  - id: coupling:tse-chartered-by-meiji-state
+    target_id: machine:meiji-japanese-state-1868
+    kind: chartered_by
+    strength: 0.90
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1878, 1912]   # max(1878,1868)=1878; Meiji state ends 1912 (Meiji era)
+    wave_source: "wave7-1.7a"
+    # note: Stock Exchange Ordinance promulgated by Meiji Finance Ministry; TSE constitutively chartered by the Meiji state project
+
+  - id: coupling:tse-parallel-class-nyse
+    target_id: machine:nyse-market-maker-1792
+    kind: parallel_class
+    strength: 0.60
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: associational
+    temporal_window: [1878, null]   # max(1878,1792)=1878; both still active (NYSE t_active_end null)
+    wave_source: "wave7-1.7a"
+    # note: TSE and NYSE are parallel instantiations of the organized-exchange class; post-1949 TSE explicitly modelled on NYSE/SEC framework
+
+  - id: coupling:tse-parallel-class-amsterdam-bourse
+    target_id: machine:amsterdam-bourse-1602
+    kind: precedes
+    strength: 0.40
+    canon_flag: "[CANON]"
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [1878, 1795]   # amsterdam-bourse t_active_end=1795; temporal_window[1] capped at 1795 (before TSE)
+    wave_source: "wave7-1.7a"
+    # note: Amsterdam Bourse t_active_end=1795 predates TSE founding; historical-template coupling only; weak associational
+
+# --- cross-era couplings (MM → DM; 1 required; this card is MM so these are optional but useful) ---
+# TSE is MM; DM-Day targets needed. Note: no confirmed DM exchange/financial cards on disk from search.
+# Using a weak [EXTRAP] coupling to the stablecoin-issuer (on disk via amsterdam-bourse cross-era chain).
+# [STUB]: no DM-era Japan-specific financial card on disk to couple to; flagging for later authoring.
+cross_era_couplings:
+  - id: cross-era:tse-substrate-provision-japan-exchange-group
+    target_id: machine:stablecoin-issuer-class
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2014, null]
+    strength: 0.35
+    confidence: 0.40
+    canon_flag: "[EXTRAP]"
+    observable_signal: >-
+      The TSE institutional form (1878–2013) and its regulatory successor (JPX) established the
+      semiotic-legal template for Japanese securities market oversight; TSE-era MOF supervision
+      and JSX listing rules became the substrate for Japan FSA's digital-asset/stablecoin
+      oversight framework (2017+). Connection is weak and mediated through several successors;
+      [EXTRAP] confidence < 0.5. Note: [STUB] — a machine:japan-exchange-group-2013 DM-Day card
+      would be a stronger cross-era target; not on disk as of 2026-06-02.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: "wave7-1.7a"
+
+# --- card-level state variables (dominant-phase values ca. 1900–1930 Meiji/Taisho peak) ---
+state_variables:
+  - name: legibility_coverage
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+    wave_source: "wave7-1.7a"
+    # note: TSE published price lists; Meiji MOF had disclosure requirements but limited by pre-1934 standards; moderate legibility vs. SEC-era markets
+
+  - name: opp_strength
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+    wave_source: "wave1-latour"
+    # note: STRONG 1878–1943: mandatory passage point for government bond trading and zaibatsu equity; only organized exchange in eastern Japan
+
+  - name: fiat_progress_credibility
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+    wave_source: "wave0-mm"
+    # note: HIGH during Meiji-Taisho era (TSE embodied confidence in catch-up industrialisation); declining through wartime mobilisation
+
+  - name: narrative_coherence
+    value: 0.68
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Nakamura, Takafusa"
+        work: "The Postwar Japanese Economy: Its Development and Structure"
+        year: 1981
+    wave_source: "wave0-mm"
+
+  - name: delanda_territorialization
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+    wave_source: "wave1-delanda"
+
+  - name: delanda_coding
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Japanese Government"
+        work: "Kabushiki-Torisho Jorei (Stock Exchange Ordinance 1878)"
+        year: 1878
+    wave_source: "wave1-delanda"
+
+  - name: gravitational_weight
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+    wave_source: "wave1-bryant"
+
+  - name: coordination_yield_index
+    value: 0.70
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+    wave_source: "wave9-atlas-mm17-economic"
+    # note: saitori system provided multilateral order-matching; lower than Amsterdam Bourse peak due to fewer instrument types in founding era
+
+  - name: mm_byproduct_load
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Nakamura, Takafusa"
+        work: "The Postwar Japanese Economy: Its Development and Structure"
+        year: 1981
+    wave_source: "wave9-atlas-mm17-economic"
+    # note: MODERATE: rice-commodity speculation bubbles in 1880s; wartime price controls reduced market crashes; post-1949 bubble cycle byproduct deferred to later period
+
+# --- phase snapshots ---
+phase_snapshots:
+  - id: snapshot-mm-day-meiji-tse-1878-1943
+    era: MM
+    phase: day
+    year_range: [1878, 1943]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.50
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+            work: "Asia's New Giant: How the Japanese Economy Works"
+            year: 1976
+        wave_source: "wave7-1.7a"
+      - name: opp_strength
+        value: 0.88
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+            work: "Asia's New Giant: How the Japanese Economy Works"
+            year: 1976
+        wave_source: "wave1-latour"
+      - name: fiat_progress_credibility
+        value: 0.75
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+            work: "Asia's New Giant: How the Japanese Economy Works"
+            year: 1976
+        wave_source: "wave0-mm"
+      - name: coordination_yield_index
+        value: 0.72
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+            work: "Asia's New Giant: How the Japanese Economy Works"
+            year: 1976
+        wave_source: "wave9-atlas-mm17-economic"
+    throughputs:
+      - name: "Kinroku Kosai government bonds (samurai-stipend 1876 → TSE secondary market)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: null
+        unit: null
+        year: 1878
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+            work: "Asia's New Giant: How the Japanese Economy Works"
+            year: 1976
+      - name: "Zaibatsu equity flotation (Mitsui/Mitsubishi shareholding structures 1880s–1900s)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: null
+        unit: null
+        year: 1895
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+            work: "Asia's New Giant: How the Japanese Economy Works"
+            year: 1976
+    class_agency_delta:
+      Zaibatsu-vs-Small-Investors: 0.55     # zaibatsu holding companies controlled equity; insider advantage; limited public participation
+      Meiji-State-vs-Market: 0.40           # MOF used TSE to price-discover on government bonds; state priority over market autonomy
+    coupling_strengths:
+      coupling:tse-equity-venue-for-zaibatsu: 0.88
+      coupling:tse-chartered-by-meiji-state: 0.90
+    pace_layer_mismatch_stress: false    # Meiji era: commerce-layer TSE aligned with governance-layer (MOF = both governance and commerce patron)
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Patrick, Hugh and Rosovsky, Henry (eds.)"
+        work: "Asia's New Giant: How the Japanese Economy Works"
+        year: 1976
+    wave_source: "wave7-1.7a"
+
+  - id: snapshot-mm-dusk-postwar-tse-1949-1999
+    era: MM
+    phase: dusk
+    year_range: [1949, 1999]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.80
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Nakamura, Takafusa"
+            work: "The Postwar Japanese Economy: Its Development and Structure"
+            year: 1981
+        wave_source: "wave7-1.7a"
+        # note: HIGH post-1949 Securities Exchange Law: US-style disclosure requirements substantially increased legibility
+      - name: fiat_progress_credibility
+        value: 0.65
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Nakamura, Takafusa"
+            work: "The Postwar Japanese Economy: Its Development and Structure"
+            year: 1981
+        wave_source: "wave0-mm"
+        # note: MEDIUM-HIGH during postwar miracle era (1955-1990); declining post-bubble collapse 1990
+      - name: opp_strength
+        value: 0.78
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Nakamura, Takafusa"
+            work: "The Postwar Japanese Economy: Its Development and Structure"
+            year: 1981
+        wave_source: "wave1-latour"
+        # note: strong but somewhat reduced vs. prewar era; Osaka Securities Exchange a parallel venue; main boards dominated by TSE
+      - name: mm_byproduct_load
+        value: 0.65
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Hamada, Koichi and Kasuya, Munehisa"
+            work: "The Reconstruction and Stabilization of the Postwar Japanese Economy"
+            year: 1992
+        wave_source: "wave9-atlas-mm17-economic"
+        # note: HIGH: 1990 bubble collapse (Nikkei peak 38,915 Dec 1989 → ~15,000 by 1992); cross-shareholding keiretsu system created opacity
+      - name: zombie_persistence_index
+        value: 0.58
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Hamada, Koichi and Kasuya, Munehisa"
+            work: "The Reconstruction and Stabilization of the Postwar Japanese Economy"
+            year: 1992
+        wave_source: "wave9-atlas-mm17-economic"
+        # note: MODERATE: post-1990 bubble TSE retains institutional form but floor-based saitori system increasingly archaic vs. electronic exchanges
+    throughputs:
+      - name: "Nikkei 225 post-miracle-era equity peak (Dec 1989 — 38,915)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 38915.0
+        unit: Nikkei index (index points)
+        year: 1989
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.92
+        sources:
+          - author: "Hamada, Koichi and Kasuya, Munehisa"
+            work: "The Reconstruction and Stabilization of the Postwar Japanese Economy"
+            year: 1992
+      - name: "Post-SCAP public equity redistribution (4.5M individual shareholders 1949)"
+        flow_type: information
+        delanda_flow: material
+        quantity: 4.5
+        unit: million individual shareholders (1949)
+        year: 1949
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Nakamura, Takafusa"
+            work: "The Postwar Japanese Economy: Its Development and Structure"
+            year: 1981
+    class_agency_delta:
+      Keiretsu-Cross-Shareholding-vs-Public: 0.50    # keiretsu system (stable cross-holding) reduced public price-discovery signal; insider-stability vs. market-efficiency tradeoff
+      Corporate-vs-Retail-Investor: 0.40             # institutional/corporate shareholding dominant post-1960s; retail relegated
+      Post-bubble-credibility-collapse: -0.55        # 1990 bubble collapse sharply reduced TSE fiat-progress narrative credibility
+    coupling_strengths:
+      coupling:tse-parallel-class-nyse: 0.60
+    pace_layer_mismatch_stress: true    # MM-Dusk: commerce-pace market dynamics vs. governance-pace MOF reform and keiretsu management
+    regime_fragility_counter: 3
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.10
+      disciplined: 0.30
+      transformation: 0.15
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Nakamura, Takafusa"
+        work: "The Postwar Japanese Economy: Its Development and Structure"
+        year: 1981
+      - author: "Hamada, Koichi and Kasuya, Munehisa"
+        work: "The Reconstruction and Stabilization of the Postwar Japanese Economy"
+        year: 1992
+    wave_source: "wave7-1.7a"
+
+# --- organizational history ---
+organizational_history:
+  - form_id: org-form-tse-founding-1878
+    legal_form: "Tokyo Kabushiki-Torisho (Tokyo Stock Exchange Company 1878 — private exchange company under Ordinance)"
+    year_start: 1878
+    year_end: 1943
+    notes: >-
+      Founded 1 June 1878 under Finance Ministry Ordinance. Private company form (stock exchange company
+      shareholders ≠ members; unlike NYSE mutual model). Saitori-shogunin two-tier intermediation.
+      Building at Nihonbashi 1878; moved to Kayabacho 1931 (current Kabuto-cho financial district).
+  - form_id: org-form-tse-wartime-1943
+    legal_form: "Consolidated wartime exchange under Kabushiki-Torihikijo-Ho 1943 — state-directed single national exchange"
+    year_start: 1943
+    year_end: 1945
+    notes: "1943 Act merged 11 regional exchanges. Exchange operations ended 10 Aug 1945 on SCAP orders."
+  - form_id: org-form-tse-scap-reopened-1949
+    legal_form: "TSE reopened 16 May 1949 under Securities and Exchange Law (Shoken Torihiki Ho 1949); membership corporation; supervised by MOF and JSDA"
+    year_start: 1949
+    year_end: 2001
+    notes: >-
+      Post-SCAP form modelled on US Securities Exchange Act 1934. Zaibatsu dissolution redistributed
+      equity to ~4.5M individual shareholders. Saitori system retained but under JSDA self-regulation.
+      Nikkei 225 index introduced 1950.
+  - form_id: org-form-tse-corporate-2001
+    legal_form: "TSE demutualized as joint-stock company 2001; Mothers market for growth stocks launched 1999"
+    year_start: 2001
+    year_end: 2013
+    notes: "Corporatization of TSE 2001. Merged with Osaka Securities Exchange Jan 2013 → Japan Exchange Group (JPX). JPX = distinct DM-Day successor form."
+
+# --- tool-set generations ---
+tool_set_generations:
+  - generation_id: tools-tse-1878-1943-meiji-prewar
+    year_range: [1878, 1943]
+    tools:
+      - stock_exchange_ordinance_1878
+      - saitori_floor_intermediation
+      - shogunin_commission_brokers
+      - nihonbashi_trading_hall
+      - kinroku_kosai_bond_certificates
+      - zaibatsu_equity_certificates
+      - price_list_publication
+    era: MM
+    notes: "Founding classical form: saitori matching system; government bond + zaibatsu equity; price-list bulletins. Meiji state-sponsored capital mobilisation."
+  - generation_id: tools-tse-1949-1999-postwar
+    year_range: [1949, 1999]
+    tools:
+      - securities_exchange_law_1949
+      - jsda_self_regulation
+      - nikkei_225_index_1950
+      - kayabacho_trading_floor
+      - computerised_clearing_1974
+      - zaraba_electronic_auction_1999
+    era: MM
+    notes: "SCAP-reopened form: US-style disclosure; JSDA SRO; Nikkei index; progressive computerisation leading to Zaraba electronic matching 1999."
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: null
+    name: "Tokyo Stock Exchange founding (1 June 1878)"
+    t_active_start: 1878
+    t_active_end: 1943
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: core
+    artifact_type_in_2026: historical
+    notes: >-
+      Concurrent with Osaka Bourse founding. First session 1 June 1878.
+      Primary exchange for government Kinroku Kosai bonds and early zaibatsu equity.
+      Saitori floor intermediation system established. [CANON; Stock Exchange Ordinance 1878]
+
+  - instance_id: null
+    name: "Kinroku Kosai (1876 samurai-stipend bonds) — founding instrument"
+    t_active_start: 1876
+    t_active_end: 1895
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: semi_periphery
+    artifact_type_in_2026: historical
+    notes: >-
+      Government bonds issued to compensate former samurai for abolished hereditary stipends
+      (1876 Kinroku Kosai Act); these bonds were the primary traded instrument at TSE founding
+      and motivated the exchange's creation. [CANON; Patrick & Rosovsky 1976]
+
+  - instance_id: null
+    name: "TSE 1943 wartime consolidation"
+    t_active_start: 1943
+    t_active_end: 1945
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: semi_periphery
+    artifact_type_in_2026: historical
+    notes: "Kabushiki-Torihikijo-Ho 1943 merged 11 exchanges. SCAP ordered closure 10 Aug 1945."
+
+  - instance_id: null
+    name: "TSE SCAP reopening (16 May 1949)"
+    t_active_start: 1949
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: historical
+    notes: >-
+      Post-occupation reopening under Securities Exchange Law 1949. SCAP zaibatsu dissolution
+      redistributed equity to approximately 4.5 million individual shareholders, creating
+      Japan's first genuine public equity market. US-style disclosure regime imposed.
+      [CANON; Nakamura 1981]
+
+  - instance_id: null
+    name: "Nikkei 225 bubble peak (December 1989 — 38,915)"
+    t_active_start: 1950
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: >-
+      Nikkei 225 index introduced 1950; peak December 29 1989 at 38,915.
+      Asset-price bubble collapse 1990–1992 reduced TSE market cap by ~60%.
+      Post-bubble zombie-bank + keiretsu fragility persisted through 1990s.
+      [CANON; Hamada & Kasuya 1992]
+
+  - instance_id: null
+    name: "Japan Exchange Group (JPX) merger (2013) — DM-Day successor form"
+    t_active_start: 2013
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: >-
+      TSE + Osaka Securities Exchange merged January 2013 → Japan Exchange Group (JPX).
+      Electronic order-matching fully dominant; saitori system formally abolished 2013.
+      JPX is a distinct DM-Day capital-market form — separate machine:japan-exchange-group-2013
+      card warranted in DM batch. [CANON]

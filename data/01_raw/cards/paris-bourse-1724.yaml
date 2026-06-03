@@ -1,0 +1,934 @@
+# Machine Card — Paris Bourse (1724)
+# Atlas MM financial — Continental European exchange archetype. State-licensed, quote-driven, agents-de-change monopoly.
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authored: 2026-06-02
+# Sources: Hautcoeur (ed.) Le marché financier français au XIXe siècle (2007); Le Bris & Hautcoeur, "Was there a Bubble in the French Stock Market in the 1840s?" (2011);
+#          Carlos, Neal & Wandschneider (2006) on law-crash aftermath; Lüthy (1959) on French public debt;
+#          Murphy (1997) Law biography; Velde (2003) on Law system; Plessis (1994) French banking history.
+
+id: machine:paris-bourse-1724
+name: "Paris Bourse (1724) — Agents de Change Monopoly Exchange"
+
+description: >-
+  Class card for the Paris Bourse, established by royal edict of Louis XV on 24 September 1724
+  in the wake of John Law's Mississippi Scheme collapse (1720). The edict created the Compagnie
+  des Agents de Change — a state-licensed monopoly of 60 (later 70) sworn royal brokers (agents
+  de change) with exclusive right to trade rentes (French perpetual government bonds),
+  lettres de change (bills of exchange), and subsequently company shares. Sessions held
+  on the Rue Quincampoix and later purpose-built venues; the Palais Brongniart (designed by
+  Alexandre-Théodore Brongniart, begun 1808, opened 1826) became the canonical Continental
+  exchange building and seat until electronic trading 1986-2000. [CANON: founding edict
+  24 Sept 1724; Carlos, Neal & Wandschneider 2006; Murphy 1997]
+
+  The 1724 founding was explicitly a post-bubble reform: the Mississippi Scheme collapse
+  had revealed the dangers of unregulated paper-credit speculation (ca. 600,000 shares
+  issued by Law's Compagnie d'Occident → Compagnie des Indes; total asset-price inflation
+  ~20x peak from 1719-1720; collapse left state finances devastated). The 1724 edict
+  responded by instituting the agents de change as obligatory passage point: all secondary
+  trading of rentes and registered shares must route through an official sworn broker.
+  The coulisse (unofficial curb market) coexisted throughout — trading securities the parquet
+  rejected, handling forward contracts, arbitrage. The parquet/coulisse tension persisted
+  until the coulisse was definitively suppressed 1962 and the distinction became moot with
+  computerization post-1986. [CANON: Hautcoeur 2007 §1; Le Bris & Hautcoeur 2011]
+
+  Primary instruments: (1) rentes — French perpetual government bonds (the 3% and 5% rente
+  are the backbone of the Bourse's volume throughout the 19th century); (2) railway and canal
+  company shares (mid-19th century expansion); (3) foreign government bonds (especially
+  Russian, Ottoman, Austro-Hungarian rentes by 1880s). The Bourse's state-licensing model
+  produced a quote-driven, parquet-organized market with fixed commissions — fundamentally
+  distinct from the open-auction, market-maker-centred Anglo-American model (Amsterdam Bourse,
+  NYSE specialist system). This Continental model influenced German, Italian, Spanish, and
+  Belgian exchanges; Euronext NV (2000) ultimately merged Paris, Amsterdam, Brussels, and
+  Lisbon, ending the parquet form. [CANON: Hautcoeur 2007; EXTRAP for comparative typology]
+
+  Snapshot 1 (MM-Day 1724-1815): founding form; rente-monopoly; Rue Quincampoix; Napoleonic
+  reorganization and Commission de Bourse rules; primary function state-debt trading.
+  Snapshot 2 (MM-Day 1815-1914): Palais Brongniart (1826); railway financing peak 1840s-1870s;
+  Haute Banque (Rothschild, Pereire) as primary issuers; coulisse growth alongside; Republican
+  era reform debates.
+  Snapshot 3 (MM-Dusk 1914-1986): war disruptions; nationalization pressures; post-WWII
+  state-directed capital; computerization (CAC system 1986); energetic-zombie parquet.
+  Sources: Hautcoeur (ed.) 2007; Le Bris & Hautcoeur 2011; Lüthy 1959; Murphy 1997; Velde 2003;
+  Plessis 1994.
+
+lifecycle_status: proposed
+class_card: true
+wave_source: "wave7-1.7a"
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+    work: "Le marché financier français au XIXe siècle (2 vols.)"
+    year: 2007
+    confidence_class: High
+    confidence: 0.90
+  - author: "Le Bris, David and Hautcoeur, Pierre-Cyrille"
+    work: "Was there a Bubble in the French Stock Market in the 1840s?"
+    year: 2011
+    confidence_class: High
+    confidence: 0.87
+  - author: "Carlos, Ann M., Neal, Larry, and Wandschneider, Kirsten"
+    work: "Markets and Government: The Mississippi and South Sea Bubbles Revisited"
+    year: 2006
+    confidence_class: High
+    confidence: 0.85
+  - author: "Murphy, Antoin E."
+    work: "John Law: Economic Theorist and Policy-Maker"
+    year: 1997
+    confidence_class: High
+    confidence: 0.85
+  - author: "Velde, François R."
+    work: "Government Equity and Money: John Law's System in 1720 France"
+    year: 2003
+    confidence_class: High
+    confidence: 0.83
+  - author: "Lüthy, Herbert"
+    work: "La banque protestante en France de la Révocation de l'Édit de Nantes à la Révolution"
+    year: 1959
+    confidence_class: High
+    confidence: 0.80
+  - author: "Plessis, Alain"
+    work: "The History of Banks in France (in Handbook of the History of European Banks)"
+    year: 1994
+    confidence_class: Medium
+    confidence: 0.75
+
+# --- discriminators ---
+is_place: false
+is_path: false
+
+# --- Bryant primitives ---
+machine_type: corporeal           # Palais Brongniart (1826) physical hall + parquet trading floor; corporeal dominant
+substrate:
+  - corporeal                     # Palais Brongniart; physical parquet; trading ring; clearing infrastructure
+  - social                        # agents de change as sworn royal officers; Compagnie des Agents de Change; Haute Banque networks
+  - semiotic                      # royal edict/charter; cote officielle (official price list); rente certificates; commission tariff schedules
+  # [STUB-substrate-enum-gap] institutional substrate (state licensing, agents de change legal status, notarial
+  # chain for share transfer) is load-bearing but 'institutional' is not in Substrate enum; encoded via
+  # [social, semiotic] + this note per live-patches guidance.
+plasticity: rigid                 # parquet rules were state-codified; fixed commission tariffs; agents de change monopoly was legally protected 1724-1962
+has_interiority: true             # cote officielle published daily price list; Commission de Bourse monitored sessions; state supervision via Ministry of Finance
+actant_type: organization
+mode_set:
+  - ORG                           # agents de change Compagnie as sworn corporate body; parquet session governance
+  - LAW                           # royal edict 1724; notarial share-transfer obligations; Napoleonic Code commercial law; state licensing chain
+  - POL                           # French state as constitutive sovereign over rente market; exchange status = political prize (Haute Banque access)
+gravitational_weight: 0.75        # high 1724-1914; principal Continental European exchange; moderate Dusk (Paris financial center secondary to London/NYC)
+
+# --- era / phase / pace ---
+parent_machine: MM
+phase_in_parent: day              # MM-Day: Bourse is mature institutional form of state-licensed capital market; 1724-1986 operative span
+world_machine_phase: day
+pace_layer: commerce              # securities exchange operates at commerce pace layer
+regime: complicated               # Cynefin-complicated: rente pricing, state-budget dynamics, coulisse/parquet arbitrage — tractable to expert brokers and analysts
+machine_lifespan: 400             # exchange-as-institution class lifespan; original parquet form ~262 years (1724-1986); class form extends
+motor: pull                       # MM canonical: pull toward Progress; Bourse pulled capital toward French state debt and industrial railway investment
+heavy_or_light: heavy             # heavy: Palais Brongniart stone building; parquet floor; agents de change office infrastructure; settlement clearing
+
+# --- stress / pressure / pathway ---
+landscape_pressure:
+  - name: "John Law Mississippi Bubble collapse (1720) — founding trauma; anti-speculation imperative"
+    target_regimes: ["unregulated-paper-credit", "informal-share-trading"]
+    intensity: 0.92
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave7-1.7a"
+  - name: "French Revolutionary and Napoleonic debt crises — rente restructuring; assignat collapse"
+    target_regimes: ["state-debt-market", "rente-yield-stability"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave7-1.7a"
+  - name: "London capital-market competition (City of London post-1815) — drain of international issuance"
+    target_regimes: ["paris-bourse-international-primacy", "foreign-government-bond-issuance"]
+    intensity: 0.65
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: "wave7-1.7a"
+  - name: "Computerization + Euronext merger (1986-2000) — parquet form obsoleted"
+    target_regimes: ["agents-de-change-monopoly", "parquet-floor-trading"]
+    intensity: 0.88
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: "wave7-1.7a"
+
+pressure_response: reform         # repeated reform cycles (1724 founding, Napoleonic reorganization, 1860s liberalization, 1962 coulisse suppression); no fundamental restructuring until 1986
+transition_pathway: reconfiguration  # parquet → electronic → Euronext merger 1999-2000
+geels_level: regime               # Paris Bourse is a regime-level machine; not niche; not world-system level
+
+# --- cyclical / structural ---
+tep_paradigm_primary: tep2_steam_railways   # 1815-1880 peak: railway financing and industrial capital formation on Bourse
+tep_paradigm_secondary: pre_tep_atlantic   # 1724-1815 founding era: mercantile-rente paradigm
+tep_paradigm_contested: true              # spans pre-TEP mercantile (1724-1815) through tep2 (1815-1880) through tep3/tep4 (1880-1986)
+secular_cycle_phase: integrative          # 1724-1870 French integrative phase (Bourbon/Orléanist growth); disintegrative begins post-1870 (Commune, belle époque, WWI)
+wallerstein_position_geographic: core     # France = Wallerstein core 1724-2026
+wallerstein_position_functional: core     # Paris Bourse = primary Continental European exchange + French state-debt market
+artifact_type_in_2026: energetic_zombie   # Euronext Paris (2000+) carries the building and name; the agents-de-change parquet form is defunct; original machine is zombie
+
+# --- temporal ---
+t_emerge: 1724                    # royal edict of Louis XV, 24 September 1724
+t_active_start: 1724
+t_active_end: null                # institutional continuity via Euronext Paris; parquet form ended ~1986-2000 but lineage persists
+
+# --- lineage: standalone (founding form; no MM predecessor card on disk) ---
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# --- DeLanda / Latour per-machine indices ---
+delanda_territorialization: 0.88  # strongly territorialized: Palais Brongniart on Place de la Bourse; agents de change as geographically fixed officers
+delanda_coding: 0.85              # very high coding: royal edict rules; Napoleonic Code commercial law; fixed commission tariffs; session times; cote officielle format
+black_box_depth: 3               # public sees cote officielle; agents de change see order flow; Haute Banque sees pre-market issuance
+purification_index: 0.55          # moderate: Bourse purifies state-finance from commerce but agents de change are simultaneously state officials and private entrepreneurs; insider access endemic
+opp_strength: 0.90                # VERY STRONG 1724-1962: agents de change monopoly = obligatory passage point for all official secondary trading; coulisse officially suppressed 1962
+double_click_error: false
+dynamics_model: hybrid
+
+# --- inputs ---
+inputs:
+  - name: "French rentes (royal/imperial/republican perpetual government bonds — primary traded instrument)"
+    flow_type: capital
+    commodity: null                # [STUB-commodity-enum-gap] 'rente' / perpetual bond not in Smil Commodity enum; use null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+
+  - name: "Agents de change sworn commissions (royal/state licensing; annual patents)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+
+  - name: "Investor buy/sell order flow (routed via agents de change; coulisse parallel stream)"
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Le Bris, David and Hautcoeur, Pierre-Cyrille"
+        work: "Was there a Bubble in the French Stock Market in the 1840s?"
+        year: 2011
+
+  - name: "Railway and canal company share issuances (1840s-1870s boom)"
+    flow_type: capital
+    commodity: capital_florin      # [EXTRAP-commodity] no French franc commodity in enum; capital_florin used as closest capital proxy
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.78
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+
+  - name: "French state budget and treasury legitimacy (determines rente yield and demand)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Lüthy, Herbert"
+        work: "La banque protestante en France de la Révocation de l'Édit de Nantes à la Révolution"
+        year: 1959
+
+# --- outputs ---
+outputs:
+  - name: "Rente price discovery (cote officielle — official daily price list; state debt market"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+
+  - name: "Capital formation for French state (rente issuance mechanism — 19th c. primary function)"
+    flow_type: capital
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Lüthy, Herbert"
+        work: "La banque protestante en France de la Révocation de l'Édit de Nantes à la Révolution"
+        year: 1959
+
+  - name: "Continental-European exchange template (state-licensed, quote-driven, fixed-commission parquet)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-diffusion-claim]"
+    confidence: 0.72
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+
+  - name: "Agents de change brokerage commissions (fixed tariff; primary revenue mechanism)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Le Bris, David and Hautcoeur, Pierre-Cyrille"
+        work: "Was there a Bubble in the French Stock Market in the 1840s?"
+        year: 2011
+
+target: "Price discovery and liquidity provision for French rentes; capital formation for French state; quote-driven exchange template for Continental Europe; anti-speculative state-discipline of capital markets post-Law crash"
+
+# --- intra-era couplings (MM ↔ MM; all targets verified on disk as MM) ---
+couplings:
+  # amsterdam-bourse-1602: MM, t_active_start 1602 → temporal_window[0] = max(1724, 1602) = 1724
+  - id: coupling:paris-bourse-precedes-amsterdam-bourse
+    target_id: machine:amsterdam-bourse-1602
+    kind: parallel_class
+    strength: 0.72
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: associational
+    temporal_window: [1724, 1795]   # Amsterdam Bourse closes 1795; window is Bourse overlap period
+    wave_source: "wave7-1.7a"
+    # note: Amsterdam Bourse (1602) is the prototype formal exchange; Paris Bourse (1724) is the state-licensed Continental variant.
+    # 'parallel_class' captures the institutional-sibling relation; Amsterdam closes 1795, so window ends there.
+
+  # nyse-market-maker-1792: MM, t_active_start 1792 → temporal_window[0] = max(1724, 1792) = 1792
+  - id: coupling:paris-bourse-parallel-class-nyse
+    target_id: machine:nyse-market-maker-1792
+    kind: parallel_class
+    strength: 0.60
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: associational
+    temporal_window: [1792, null]   # NYSE founded 1792; both extant from that point
+    wave_source: "wave7-1.7a"
+    # note: Parallel exchange class — Continental state-licensed (Paris) vs. Anglo-American open-market-maker (NYSE).
+    # The contrast between these two models is the canonical MM exchange typology distinction.
+
+  # joint-stock-company-mercantile-1602: MM, t_active_start 1602 → temporal_window[0] = max(1724, 1602) = 1724
+  - id: coupling:paris-bourse-customer-of-jsc-mercantile
+    target_id: machine:joint-stock-company-mercantile-1602
+    kind: customer_of
+    strength: 0.55
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    causal_kind: structural
+    temporal_window: [1724, 1850]   # JSC-Mercantile ends 1850; Bourse lists Compagnie des Indes successors
+    wave_source: "wave7-1.7a"
+    # note: Paris Bourse listed shares of reconstituted Compagnies (Law's wreck → various Indies companies);
+    # eventually JSC-Industrial form takes over after 1850.
+
+  # bank-of-amsterdam-1609: MM, t_active_start 1609 → temporal_window[0] = max(1724, 1609) = 1724
+  - id: coupling:paris-bourse-complementary-bank-amsterdam
+    target_id: machine:bank-of-amsterdam-1609
+    kind: complements
+    strength: 0.40
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [1724, 1819]   # Bank of Amsterdam ends 1819
+    wave_source: "wave7-1.7a"
+    # note: Paris Bourse and Amsterdam Wisselbank operated in the same Atlantic commercial circuit;
+    # the Bourse cleared bills of exchange partially through Amsterdam banking channels. Weak coupling;
+    # [EXTRAP] due to limited direct evidence of operational integration.
+
+# --- cross-era couplings (MM → DM; stablecoin-issuer-class verified DM t_active_start 2014) ---
+cross_era_couplings:
+  # stablecoin-issuer-class: DM, t_active_start 2014 → temporal_window[0] = max(1724, 2014) = 2014
+  - id: cross-era:paris-bourse-substrate-provision-stablecoin
+    target_id: machine:stablecoin-issuer-class
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2014, null]
+    strength: 0.35
+    confidence: 0.42
+    canon_flag: "[EXTRAP]"
+    observable_signal: >-
+      The Paris Bourse 1724 institutionalized the state-licensed regulated-exchange model —
+      mandatory broker intermediation, official price list, fixed commissions — as the
+      Continental-European template for all subsequent securities regulation. EU regulatory
+      frameworks for crypto-assets (MiCA 2023; AMF supervision of stablecoin issuers in France)
+      route through the French securities law tradition that the agents-de-change system
+      established. Weak, mediated coupling; [EXTRAP] because the causal chain runs through
+      two centuries of code civil / French securities law evolution, not direct institutional continuity.
+    programmer_machine_id: null    # substrate_provision → null per Castells rule
+    causal_kind: associational
+    wave_source: "wave7-1.7a"
+
+# --- card-level state variables (dominant-phase values ca. 1815-1870 peak) ---
+state_variables:
+  - name: legibility_coverage
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+    wave_source: "wave0-mm"
+    # note: cote officielle provided systematic daily price publication; high for 19th-c standard;
+    # but coulisse transactions unrecorded and disclosure requirements weak pre-1900
+
+  - name: opp_strength
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+    wave_source: "wave1-latour"
+    # note: agents de change monopoly = obligatory passage point for all official rente and share trading 1724-1962;
+    # the strongest OPP in European exchange history; coulisse was tolerated but legally subordinate
+
+  - name: fiat_progress_credibility
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Lüthy, Herbert"
+        work: "La banque protestante en France de la Révocation de l'Édit de Nantes à la Révolution"
+        year: 1959
+    wave_source: "wave0-mm"
+    # note: French state-debt credibility fluctuated enormously (Law crash 1720; assignat hyper-inflation 1795-1797;
+    # Napoleonic debt; 1848 revolutions); 0.65 represents 19th-c Orléanist/Third Republic peak
+
+  - name: narrative_coherence
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+    wave_source: "wave0-mm"
+
+  - name: delanda_territorialization
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+    wave_source: "wave1-delanda"
+    # note: Palais Brongniart on Place de la Bourse (Paris 2nd arr.); agents de change geographically fixed;
+    # very high territorialization — higher than Amsterdam Bourse because of physical purpose-built palace
+
+  - name: delanda_coding
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+    wave_source: "wave1-delanda"
+    # note: highest delanda_coding among MM exchange cards — royal edict, Napoleonic Code, fixed tariff,
+    # notarial transfer obligations, session times, cote officielle format all codified in law
+
+  - name: gravitational_weight
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+    wave_source: "wave1-bryant"
+
+  - name: coordination_yield_index
+    value: 0.70
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Le Bris, David and Hautcoeur, Pierre-Cyrille"
+        work: "Was there a Bubble in the French Stock Market in the 1840s?"
+        year: 2011
+    wave_source: "wave9-atlas-mm17-economic"
+    # note: high for Continental exchange; below Amsterdam Bourse or NYSE because state-licensing
+    # created rigidities (agents de change quota, fixed commissions) that reduced throughput flexibility
+
+  - name: mm_byproduct_load
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Murphy, Antoin E."
+        work: "John Law: Economic Theorist and Policy-Maker"
+        year: 1997
+    wave_source: "wave9-atlas-mm17-economic"
+    # note: the 1720 Mississippi Bubble collapse is the founding trauma; the 1724 parquet was the
+    # post-byproduct institutional response. Within-Bourse era: periodic crises (1847-48, 1882 crash,
+    # WWI disruption) but state backing limited severity vs. unregulated Anglo-American markets
+
+# --- phase snapshots ---
+phase_snapshots:
+  - id: snapshot-mm-day-paris-bourse-1724-1815
+    era: MM
+    phase: dawn
+    year_range: [1724, 1815]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.50
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+        wave_source: "wave0-mm"
+        # note: founding era: cote officielle established but disclosure embryonic; coulisse trading opaque
+      - name: opp_strength
+        value: 0.88
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+        wave_source: "wave1-latour"
+      - name: fiat_progress_credibility
+        value: 0.45
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Lüthy, Herbert"
+            work: "La banque protestante en France de la Révocation de l'Édit de Nantes à la Révolution"
+            year: 1959
+        wave_source: "wave0-mm"
+        # note: low: post-Law crash trauma; assignat hyperinflation 1795-97; Napoleonic debt restructuring; state credibility rebuilding
+      - name: mm_byproduct_load
+        value: 0.70
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Murphy, Antoin E."
+            work: "John Law: Economic Theorist and Policy-Maker"
+            year: 1997
+        wave_source: "wave9-atlas-mm17-economic"
+        # note: foundational period inherits massive Mississippi Bubble legacy; assignat inflation; Revolutionary forced loans
+    throughputs:
+      - name: "Rentes (perpetual French government bonds — primary traded instrument 1724-1815)"
+        flow_type: capital
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1750
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Lüthy, Herbert"
+            work: "La banque protestante en France de la Révocation de l'Édit de Nantes à la Révolution"
+            year: 1959
+    class_agency_delta:
+      Agents-de-Change-vs-Coulisse: 0.80      # monopoly agents vs. extralegal curb market; strong agent advantage
+      Haute-Banque-vs-Small-Investors: 0.60   # Haute Banque (Protestants + Genevans) has privileged pre-market access
+    coupling_strengths:
+      coupling:paris-bourse-complementary-bank-amsterdam: 0.40
+    pace_layer_mismatch_stress: true    # commerce-pace Bourse chronically misaligned with governance-pace French state (frequent regime changes destabilize rente)
+    regime_fragility_counter: 4         # Revolution, Terror, Directory, Consulate/Empire transitions all stress rente market
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Lüthy, Herbert"
+        work: "La banque protestante en France de la Révocation de l'Édit de Nantes à la Révolution"
+        year: 1959
+      - author: "Murphy, Antoin E."
+        work: "John Law: Economic Theorist and Policy-Maker"
+        year: 1997
+    wave_source: "wave7-1.7a"
+
+  - id: snapshot-mm-day-paris-bourse-1815-1914
+    era: MM
+    phase: day
+    year_range: [1815, 1914]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.75
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.92
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+        wave_source: "wave1-latour"
+      - name: fiat_progress_credibility
+        value: 0.72
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+        wave_source: "wave0-mm"
+        # note: Orléanist/Third Republic peak: 3% rente widely held; railway boom; French rentier class expansion
+      - name: coordination_yield_index
+        value: 0.75
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Le Bris, David and Hautcoeur, Pierre-Cyrille"
+            work: "Was there a Bubble in the French Stock Market in the 1840s?"
+            year: 2011
+        wave_source: "wave9-atlas-mm17-economic"
+    throughputs:
+      - name: "Railway company share issuances (1840s boom — Chemin de fer du Nord, PLM, etc.)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: null
+        unit: null
+        year: 1850
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+      - name: "Foreign government bonds (Russian, Ottoman, Austro-Hungarian rentes — 1860s-1890s)"
+        flow_type: capital
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1875
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+    class_agency_delta:
+      Rothschild-Haute-Banque-vs-Retail-Rentier: 0.50  # Haute Banque controls issuance; rentier class buys secondary
+      Parquet-vs-Coulisse: 0.70                         # parquet agents dominant; coulisse legally tolerated but inferior
+      Paris-vs-London-Exchange: -0.30                   # London City remains primary for international issuance; Paris secondary
+    coupling_strengths:
+      coupling:paris-bourse-parallel-class-nyse: 0.60
+      coupling:paris-bourse-customer-of-jsc-mercantile: 0.45
+    pace_layer_mismatch_stress: false   # MM-Day peak: commerce-layer Bourse and governance-layer Third Republic in stable equilibrium
+    regime_fragility_counter: 1
+    archetype_distribution:
+      continuation: 0.65
+      collapse: 0.05
+      disciplined: 0.25
+      transformation: 0.05
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+      - author: "Le Bris, David and Hautcoeur, Pierre-Cyrille"
+        work: "Was there a Bubble in the French Stock Market in the 1840s?"
+        year: 2011
+    wave_source: "wave7-1.7a"
+
+  - id: snapshot-mm-dusk-paris-bourse-1914-2000
+    era: MM
+    phase: dusk
+    year_range: [1914, 2000]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+        wave_source: "wave0-mm"
+      - name: opp_strength
+        value: 0.40
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+        wave_source: "wave1-latour"
+        # note: agents de change monopoly suppressed for coulisse 1962; then CAC electronic system 1986;
+        # agents de change status abolished 1988; Euronext merger 1999-2000; OPP collapses
+      - name: fiat_progress_credibility
+        value: 0.38
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Plessis, Alain"
+            work: "The History of Banks in France (in Handbook of the History of European Banks)"
+            year: 1994
+        wave_source: "wave0-mm"
+      - name: zombie_persistence_index
+        value: 0.72
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+        wave_source: "wave9-atlas-mm17-economic"
+        # note: Palais Brongniart retained (converted to event space post-2000); Euronext Paris = legal successor; original parquet form dissolved
+      - name: divergence_index
+        value: 0.60
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Plessis, Alain"
+            work: "The History of Banks in France (in Handbook of the History of European Banks)"
+            year: 1994
+        wave_source: "wave9-atlas-mm17-economic"
+    throughputs:
+      - name: "CAC electronic continuous trading system (1986) — parquet floor sessions abolished"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1986
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.88
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+      - name: "Euronext Paris merger (1999-2000) — agents de change status abolished 1988; Euronext NV"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2000
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.92
+        sources:
+          - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+            work: "Le marché financier français au XIXe siècle (2 vols.)"
+            year: 2007
+    class_agency_delta:
+      Parquet-vs-Electronic-Traders: -0.75     # CAC system + Euronext abolishes parquet advantage
+      French-State-vs-Private-Shareholders: -0.40  # post-nationalization (1981) + re-privatization (1986+) capital-market liberalization
+    coupling_strengths:
+      coupling:paris-bourse-parallel-class-nyse: 0.50
+    pace_layer_mismatch_stress: true  # electronic/global pace vs. state-licensing governance pace
+    regime_fragility_counter: 5
+    archetype_distribution:
+      continuation: 0.30
+      collapse: 0.10
+      disciplined: 0.35
+      transformation: 0.25
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Hautcoeur, Pierre-Cyrille (ed.)"
+        work: "Le marché financier français au XIXe siècle (2 vols.)"
+        year: 2007
+    wave_source: "wave7-1.7a"
+
+# --- organizational history ---
+organizational_history:
+  - form_id: org-form-founding-edict-1724
+    legal_form: "Royal edict of Louis XV (24 September 1724) — Compagnie des Agents de Change; 60 sworn royal brokers; Rue Quincampoix sessions"
+    year_start: 1724
+    year_end: 1807
+    notes: >-
+      Founded as direct response to Law/Mississippi Bubble collapse. Agents de change are royal
+      officers with purchased charges (venal offices). Sessions initially on Rue Quincampoix
+      (site of Law bubble mania), then Place de la Bourse. 60 agents (later 70+). Fixed commission
+      tariff. Monopoly on official rente and share trading.
+  - form_id: org-form-napoleonic-1807
+    legal_form: "Napoleonic reorganization (1807 Code de Commerce) — Commission de Bourse; formal session rules; Palais Brongniart begun 1808"
+    year_start: 1807
+    year_end: 1826
+    notes: >-
+      Code de Commerce 1807 codified Bourse governance. Commission de Bourse established.
+      Alexandre-Théodore Brongniart commissioned to design permanent exchange building; construction
+      began 1808 (death of Brongniart 1813; completed by Éloi Labarre; opened 1826).
+  - form_id: org-form-palais-brongniart-1826
+    legal_form: "Palais Brongniart era (1826-1987) — neoclassical corinthian exchange building; parquet floor sessions; cote officielle"
+    year_start: 1826
+    year_end: 1987
+    notes: >-
+      The canonical Continental exchange building: Corinthian colonnaded neoclassical palace at
+      Place de la Bourse, Paris 2nd arrondissement. Parquet floor: corbeille (circular trading
+      ring) where agents de change traded by open outcry. Cote officielle published daily. Extended
+      1902-1907 (lateral wings). Operational until CAC electronic system 1986-1987.
+  - form_id: org-form-cac-electronic-1986
+    legal_form: "CAC (Cotation Assistée en Continu) system 1986 — electronic continuous trading; agents de change status abolished 1988"
+    year_start: 1986
+    year_end: 1999
+    notes: >-
+      CAC electronic system installed 1986; floor sessions progressively eliminated. Agents de
+      change legal status abolished by financial modernization law 1988; replaced by sociétés
+      de bourse (investment firms). Palais Brongniart trading floor closed. Building became event
+      space + museum exhibit.
+  - form_id: org-form-euronext-paris-1999
+    legal_form: "Euronext Paris (1999-2000 — merger of Paris, Amsterdam, Brussels, Lisbon bourses; Euronext NV)"
+    year_start: 1999
+    year_end: null
+    notes: >-
+      [STUB] Euronext Paris is a distinct DM-Day successor form. Merged with Amsterdam, Brussels,
+      Lisbon (2000); merged with NYSE to form NYSE-Euronext (2007); acquired by ICE (2013).
+      Promotion candidate for separate machine:euronext-paris-2000 DM card.
+
+# --- tool-set generations ---
+tool_set_generations:
+  - generation_id: tools-paris-bourse-1724-1826-founding
+    year_range: [1724, 1826]
+    tools:
+      - royal_edict_1724_agents_de_change
+      - venal_office_system_broker_patents
+      - rue_quincampoix_open_sessions
+      - cote_officielle_daily_price_list
+      - fixed_commission_tariff_schedule
+      - notarial_share_transfer_obligation
+    era: MM
+    notes: "Founding form. Agents de change as venal royal officers. Open sessions on Rue Quincampoix and Place de la Bourse. Cote officielle as legibility tool. Coulisse tolerated as parallel informal market."
+  - generation_id: tools-paris-bourse-1826-1986-palais-brongniart
+    year_range: [1826, 1986]
+    tools:
+      - palais_brongniart_trading_floor
+      - corbeille_open_outcry_ring
+      - cote_officielle_expanded_format
+      - napoleon_code_de_commerce_1807
+      - rente_certificate_system
+      - railway_share_issuance_1840s
+      - foreign_bond_listing_1860s
+      - telegraph_order_routing_1860s
+    era: MM
+    notes: "Classic parquet era. Corbeille (circular ring) open-outcry sessions. Rentes backbone; railway shares boom 1840s-1870s; foreign bonds 1860s-1900s. Telegraph enables remote orders by 1860s."
+  - generation_id: tools-paris-bourse-1986-2000-electronic
+    year_range: [1986, 2000]
+    tools:
+      - cac_electronic_trading_system_1986
+      - societes_de_bourse_1988
+      - electronic_cote_officielle
+      - euronext_merger_protocol_1999
+    era: MM
+    notes: "Electronic transition: CAC system 1986; agents de change status abolished 1988; floor sessions eliminated; Euronext merger 1999-2000 closes original institutional form."
+
+# --- notable instances ---
+notable_instances:
+  - instance_id: null
+    name: "Royal edict founding (24 September 1724) — Compagnie des Agents de Change, Louis XV"
+    t_active_start: 1724
+    t_active_end: 1807
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: historical
+    notes: "Post-Mississippi-Bubble institutional reform. 60 sworn royal brokers. Venal office system. First Continental state-licensed exchange monopoly. [CANON; Murphy 1997; Carlos et al. 2006]"
+
+  - instance_id: null
+    name: "Palais Brongniart (designed 1808, opened 1826) — canonical Continental exchange building"
+    t_active_start: 1826
+    t_active_end: 1987
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: historical
+    notes: >-
+      Alexandre-Théodore Brongniart's neoclassical design (Corinthian colonnade); Place de la Bourse,
+      Paris 2nd arrondissement. Corbeille trading ring. Extended 1902-07. Trading floor closed 1987.
+      Building still extant as event venue. The physical form of the Continental state-licensed exchange.
+
+  - instance_id: null
+    name: "Haute Banque era (Rothschild, Péreire brothers) — 1815-1880 peak issuance control"
+    t_active_start: 1815
+    t_active_end: 1880
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: historical
+    notes: >-
+      James de Rothschild (Paris) and the Péreire brothers (Crédit Mobilier 1852) were the primary
+      issuers on the Bourse during its 19th-century peak. Haute Banque Protestant networks
+      (Lüthy 1959) had privileged pre-market access to rente and railway share issuances.
+      Represents the Bourse's role as coordination mechanism for French industrial finance.
+
+  - instance_id: null
+    name: "Coulisse suppression (1962) — extralegal curb market finally dissolved"
+    t_active_start: 1962
+    t_active_end: 1988
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: historical
+    notes: "French legislation 1962 officially suppressed the coulisse (informal parallel market). Completed agents de change monopoly — but only 24 years before CAC electronic system made both parquet and coulisse obsolete."
+
+  - instance_id: null
+    name: "CAC index and electronic trading (1986-1988) — electronic transition"
+    t_active_start: 1986
+    t_active_end: 2000
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: historical
+    notes: "CAC (Cotation Assistée en Continu) electronic system 1986. CAC 40 index launched 1987. Agents de change status abolished by financial modernization law 1988. Last floor session 1987. Marks the institutional end of the original parquet machine."
+
+  - instance_id: null
+    name: "Euronext Paris (1999-2000) — DM-Day successor form"
+    t_active_start: 1999
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: >-
+      Euronext NV pan-European exchange merger: Paris + Amsterdam + Brussels + Lisbon (2000);
+      NYSE-Euronext (2007); acquired by ICE (2013). Functionally a distinct DM-Day capital-market
+      machine, NOT a continuation of the 1724 Bourse-as-machine. Promotion candidate for
+      separate machine:euronext-paris-2000 DM card (parallel to machine:euronext-amsterdam-2000).

@@ -58,17 +58,13 @@ uv run python -c "import yaml; from prime_radiant.schema import Machine; \
 
 ## Current state (verify against disk before launching anything)
 
-- **234 cards** on `main` in `data/01_raw/cards/`. Target **500** (MVP_PLAN §1.6 ceiling; floor 200 long cleared).
-- Last completed session was **3.m** (10 MM pre-modern empires + religious institutions). **Next is 3.n.**
-- Active cluster: **§1.7.a MM fill** (~21 cards remaining). Seed list: `phase-1-TODO-cards/outputs/batch-3-plan.md` §1.7.
-  Candidate ids for 3.n: `tokugawa-bakuhan-shogunate-1603`, `song-paper-money-jiaozi-1023`,
-  `buddhist-sangha-monastic-economy-500bce`, `second-temple-judaism-rabbinic-70`,
-  `us-steel-1901`, `ge-edison-1892`, `westinghouse-electric-1886`, `siemens-halske-1847`,
-  `krupp-essen-1811`, `ici-1926`. **Skip any already on disk** (`ls data/01_raw/cards/`).
-- After §1.7.a is logically complete, advance through §1.7.b … §1.7.r in alphabetical order.
-
-**FIRST WORK ITEM IS NOT 3.n.** Phase 0 remediation (below) runs to completion before any new
-card is authored. Do not start §1.7 authoring while §8.1 violations remain on `main`.
+- **255 cards** on branch **`create-cards`** in `data/01_raw/cards/` (NOT yet on `main`). Target **500** (MVP_PLAN §1.6 ceiling; floor 200 long cleared).
+- **Branch / merge model (set 2026-06-02)**: all Phase-0 + Phase-1 work lands on the long-lived integration branch **`create-cards`** (LOCAL, **no push**). Merge to `main` is performed SEPARATELY by another agent on user request — the meta-supervisor does **NOT** merge to main and does **NOT** push. If you use supacode worktrees, base them off and merge them back to `create-cards`, never `main`.
+- **Phase 0 §8.1 remediation: COMPLETE (357 → 0)** — done 2026-06-02 (339 mechanical `temporal_window[0]` fixes + 10 judgment couplings + 5 snapshot, across 155 cards; 0 false-positive escalations). Re-check anytime with `uv run kedro run --pipeline=ingest_cards` then count `data/08_reporting/ingest_errors.json`. Do not re-run remediation unless the count regresses.
+- Last completed session was **3.n** (21 §1.7.a cards, 2026-06-02). **Next is 3.o.**
+- **§1.7.a MM CORE cluster: COMPLETE.** Its non-Western expansion (+20) is **3/20 done** (mali, inca, mongol-yuan); **~17 remain** (songhai, aksum, kongo, zulu, aztec, vijayanagara, khmer-angkor, srivijaya, majapahit, mamluk, safavid, cossack, tibetan-ganden, korean-joseon, mongol-yam-relay, potosi, bantu). Seed list: `phase-1-TODO-cards/outputs/batch-3-plan.md` §1.7.a expansion (lines ~395-416).
+- **3.o options**: continue §1.7.a non-Western expansion (~17 left) OR advance to §1.7.b DM cluster fill, then §1.7.c … §1.7.r alphabetically. **Skip any id already on disk** (`ls data/01_raw/cards/`) — 3.n found 3 plan candidates were already-covered duplicates (krupp-thyssen≡krupp-armaments-1811, mm-34-bbc≡broadcast-media-bbc-rca-1922, nyse-1817≡nyse-market-maker-1792).
+- **Dispatch pattern that worked (2026-06-02)**: Phase-0 + 3.n were executed by the meta-supervisor dispatching Sonnet sub-subagents **directly via the Agent tool** (`model: sonnet`), one card each, working on `create-cards`, **not** via per-session supacode worktrees. Rationale: Agent-tool subagents run in the meta-supervisor's own cwd (= the `create-cards` worktree), so work lands directly on the integration branch with **one gate + one commit per session**. supacode worktrees were verified to work from here (`worktree-new` + `tab new -i 'claude…'`, teardown needs `git worktree remove -f -f`) if true parallel-session isolation is ever needed — but for a single accumulating branch, direct Agent dispatch was clean (§12.1.6 sweep = 0). Each dispatch reads shared instructions from a `/tmp/pr-author-common.md`-style file + the on-disk `card-authoring-guide.md` rather than pasting the 722-line guide inline.
 
 ---
 
@@ -487,18 +483,16 @@ ls /tmp/pr-cards-*-DONE.txt 2>/dev/null                   # unconsumed sentinels
 
 ### 4. Latest pause-point state (OVERWRITE on every pause; do not append)
 
-**Pause timestamp**: 2026-06-02 (prompt rewritten for worktree topology + Kedro-src path fixes).
-**Cumulative**: 234/500 on `main`. Phase 1 paused after 3.m; project advanced to Tier 1–3 (ingest /
-embeddings / query tools) in the interim, so `main` is many commits past the 3.m card work but the
-card corpus is unchanged at 234.
-**Next work**: **Phase 0 remediation FIRST** — fix the 357 §8.1 arrow-of-time violations across 155 cards
-(MODE=REMEDIATE worktree sessions `feat/cards-fix-NN`) until the corpus-wide count is 0. ONLY THEN
-resume new-card authoring at 3.n — §1.7.a MM cluster fill (~21 left). Candidate ids in "Current state" above.
-**Topology change (this rewrite)**: meta-supervisor now launches per-session supervisors in supacode
-**worktrees** (not direct Agent dispatch), each of which fans out Sonnet sub-subagents. Merge sequentially.
-**Path migration applied**: all `data/cards/` → `data/01_raw/cards/`; `prime_radiant/schema.py` →
-`src/prime_radiant/schema.py`; class `Machine` (not `MachineCard`).
+**Pause timestamp**: 2026-06-02 (Phase 0 §8.1 remediation + session 3.n authoring both COMPLETE; branch left ready to merge).
+**Branch**: all work is on **`create-cards`** (LOCAL, **not pushed**, **not yet merged to `main`**). A SEPARATE agent performs the merge to `main` on user request — do NOT merge or push yourself.
+**Cumulative**: **255/500** on `create-cards` (was 234 at last pause).
+**Done since last pause** (both committed on `create-cards`):
+  1. **Phase 0 §8.1 remediation — DONE (357 → 0)**, commit `7cc4f77`: 339 mechanical `temporal_window[0]:=max(endpoint t_active_start)` fixes (surgical ruamel line-edit, byte-preserving) + 10 judgment couplings via Sonnet (4 dropped as anachronistic, 4 widened to legacy windows, 1 re-targeted scribal→papal-states-administration-756) + 5 snapshot (amsterdam-bourse clamp; us-railway t_active_end 1872→2026). 0 false-positive escalations needed (Q7 "loosen §8.1 to ≤" did NOT arise). Plus commit `7f72df5`: removed a duplicate `schema_version` key in `bretton-woods-system-1944.yaml`.
+  2. **Session 3.n — DONE (21 cards)**: §1.7.a MM CORE cluster COMPLETE + 3 non-Western expansion cards. See the PROGRESS 3.n row + STATUS §1.7.a for the full id list. Gate: `validate_card_collection` PASS 255, ingest §8.1 = 0, §12.1.6 sweep = 0.
+**Next work**: session **3.o** — continue §1.7.a non-Western expansion (~17 left; see "Current state" above) OR advance to §1.7.b DM cluster fill. Phase 0 is closed; do NOT re-run remediation unless §8.1 regresses.
+**Dispatch pattern (what worked)**: meta-supervisor dispatches Sonnet sub-subagents **directly via the Agent tool** (`model: sonnet`), one card each, on `create-cards` — see the "Dispatch pattern that worked" bullet under Current state. supacode worktrees verified functional from here but not needed for a single accumulating branch.
+**Path facts (unchanged)**: `data/01_raw/cards/`; `src/prime_radiant/schema.py`; class `Machine`. Cards store coupling windows as `temporal_window: [start, end]`; the schema exposes `t_from`/`t_to` as derived over `[0]`/`[1]` (the §8.1 validator reports `couplings[i].t_from`).
 **Carry-forward patches**: see "Live patches" above — all still load-bearing.
-**Known wrapper drift**: `orchestrator.sh` defaults `COUNT_GLOB=data/cards/*.yaml` + `CLAUDE_MODEL=claude-opus-4-7`;
-override per the Wrapper section until the script itself is patched.
+**Helper scripts (in /tmp, not committed)**: `/tmp/check_81.py <id>` re-checks §8.1 for one card; `/tmp/phase0_mech_fix.py` is the mechanical remediation pass; `/tmp/pr-author-common.md` is the shared Sonnet authoring brief. Recreate if a fresh session needs them.
+**Known wrapper drift**: `orchestrator.sh` defaults `COUNT_GLOB=data/cards/*.yaml` + `CLAUDE_MODEL=claude-opus-4-7`; override per the Wrapper section until the script itself is patched.
 ```
