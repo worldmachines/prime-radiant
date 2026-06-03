@@ -10,10 +10,18 @@ worktrees are cleaned up.
 
 ## TL;DR
 
-Three streams of work are running in parallel supacode worktrees. None should be merged until
-its completion signal fires and its validation gate passes. **Merge order: card work first
-(`create-cards`), then `feat/jepa`.** The DuckDB is git-tracked and **will conflict on every
-merge** — resolve it by *regenerating from the YAML cards*, never by hand-merging the binary.
+Parallel work runs in supacode worktrees. None should be merged until its completion signal fires
+and its validation gate passes. The DuckDB is git-tracked and **can conflict on merges that touch
+it** — resolve by *regenerating from the YAML cards*, never by hand-merging the binary.
+
+**Progress:**
+- ✅ **`feat/jepa` MERGED** 2026-06-02 (merge commit `e15ad32`). Stopped at the Tier-0 gate by
+  decision: Tier 1 not built. Finding — the intended target `graph_emb_causal` is already
+  kNN-recoverable at 0.047 cosine (<< 0.3 "worth building" threshold); only `semantic` (0.43) and
+  `triple` (0.41) carry real residual. If JEPA is revisited after more cards land, re-target
+  semantic/triple and re-run Tier 0 first. Full suite green (213 passed). **Do not re-merge.**
+- ⏳ **`create-cards` (+ `feat/cards-*` sub-sessions)** — card authoring still in flight. This is
+  the only remaining merge. See section B.
 
 ---
 
@@ -24,7 +32,7 @@ merge** — resolve it by *regenerating from the YAML cards*, never by hand-merg
 | `main` (local) | `/Users/aneeshsathe/Code/prime-radiant` | integration target | — | at `0093439`; **1 ahead of `origin/main`** (unpushed JEPA-doc commit) |
 | `create-cards` | `.supacode/repos/prime-radiant/create-cards` | Phase 1 card meta-supervisor (authors toward 500 cards; runs §8.1 remediation first) | `origin/main` (`4996757`) + meta-supervisor prompt (`9d30b27`) | ahead 1 / behind 1 vs main; card sessions add commits on top |
 | `feat/cards-fix-01` | `.supacode/repos/prime-radiant/pr-cards-fix-01` | one Phase-0 remediation session (fixes §8.1 arrow-of-time violations) | `create-cards` | same tip as `create-cards`; session in progress (no commit yet at handoff) |
-| `feat/jepa` | `.supacode/repos/prime-radiant/pr-jepa` | JEPA Tier 0 (kNN baseline) → Tier 1 (cross-channel predictor) | `main` (`0093439`, has the JEPA doc) | at base; agent just started; **stops at the Tier-0 gate** for human review before Tier 1 |
+| `feat/jepa` | `.supacode/repos/prime-radiant/pr-jepa` | JEPA Tier 0 kNN baseline (Tier 1 deferred) | `main` (`0093439`) | ✅ **MERGED `e15ad32`**. Worktree/tab/branch can be cleaned up (section D). |
 
 The meta-supervisor may spawn further card sessions: `feat/cards-fix-NN` (more remediation) and
 `feat/cards-3n`, `feat/cards-3o`, … (new-card authoring). Its design (see
