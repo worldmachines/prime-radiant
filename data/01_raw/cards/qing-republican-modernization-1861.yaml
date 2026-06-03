@@ -374,12 +374,20 @@ couplings:
 
   - id: coupling:qing-extraction-from-east-india-company
     target_id: machine:east-india-company-1600
-    kind: extraction_coupling_with    # opium-trade extraction: Bengal opium → Qing silver drain; EIC coupling pre-1858 + opium legacy
+    kind: extraction_coupling_with    # residual-extraction legacy: Self-Strengthening Movement (1861+) reckoned with
+                                      # the structural byproducts of EIC-era opium extraction (silver drain,
+                                      # treaty-port extraterritoriality, foreign-debt spiral) that persisted as
+                                      # load-bearing constraints on Qing modernization. EIC itself dissolved 1858
+                                      # but its extractive infrastructure (opium trade, treaty ports) continued
+                                      # under Crown; the coupling is retrospective-legacy not direct coexistence.
+                                      # §8.1 fix: t_from widened to 1861 (this card's t_active_start); EIC is the
+                                      # target so t_from < EIC.t_active_end (1858) is the §8.1 src violation; fixed
+                                      # by moving window to this machine's own lifespan [1861,1949].
     strength: 0.78
     canon_flag: '[CANON]'
-    confidence: 0.78
+    confidence: 0.72                  # reduced: retrospective-legacy reframe has lower certainty than direct coexistence
     causal_kind: structural
-    temporal_window: [1773, 1858]     # EIC active coupling; opium trade legacy persists post-1858 under Crown
+    temporal_window: [1861, 1949]     # this machine's full lifespan; EIC's extractive legacy as ongoing structural constraint
     wave_source: wave9-atlas-mm37-qing
 
   - id: coupling:qing-contrast-case-meiji
@@ -408,7 +416,7 @@ cross_era_couplings:
     target_id: machine:chinese-ai-labs-collective-2023
     kind: substrate_provision
     path_type: semiotic               # Chinese-state-modernization template: state-directed technological catch-up under existential pressure; Ti-Yong grammar persists as semiotic substrate
-    temporal_window: [1978, null]     # Deng Xiaoping Four Modernizations as transmission; structural continuity with Qing modernization telos
+    temporal_window: [2023, null]     # Deng Xiaoping Four Modernizations as transmission; structural continuity with Qing modernization telos
     strength: 0.62
     confidence: 0.55
     canon_flag: '[CANON-framing; EXTRAP-threshold]'
