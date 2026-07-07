@@ -103,11 +103,15 @@ def test_summary_keys_and_verdict():
     reason="embeddings not populated (regenerable Step-0 artifact, uncommitted)",
 )
 def test_run_baseline_on_real_db():
+    # expected count = the source-of-truth card corpus, not a frozen snapshot
+    from pathlib import Path
+
+    n_corpus = len(list(Path("data/01_raw/cards").glob("*.yaml")))
     rep = b.run_baseline(DB_PATH, k=5)
-    assert rep["n_cards"] == 234
+    assert rep["n_cards"] == n_corpus
     assert set(rep["per_channel"]) == set(b.CHANNELS)
     for ch, s in rep["per_channel"].items():
         assert 0.0 <= s["mean"] <= 2.0, ch
-        assert s["n"] == 234, ch
+        assert s["n"] == n_corpus, ch
     assert rep["snapshot_state_emb"]["n"] == rep["n_snapshots"]
     assert rep["verdict"] in {"signal", "weak", "mixed"}

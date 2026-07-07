@@ -18,28 +18,32 @@
 
 ---
 
-## Current state (2026-05-27) — for fresh agents landing here
+## Current state (2026-07-06) — for fresh agents landing here
 
-**If you are an agent picking this project up, read this section first, then `docs/IMPLEMENTATION_TIERS.md`. That doc is the implementation roadmap. This MVP plan is the conceptual frame and history.**
+**If you are an agent picking this project up, read the latest `docs/HANDOFF_*.md` first (authoritative session-to-session state), then this section, then `docs/IMPLEMENTATION_TIERS.md`. That doc is the implementation roadmap. This MVP plan is the conceptual frame and history.**
 
-### What is done (updated 2026-05-28)
+### What is done (updated 2026-07-06)
 
 - **Phase 0 — Schema pin** ✓. `src/prime_radiant/schema.py` is committed (1489 lines, full Pydantic MachineCard model with all 13 enums, snapshot trajectories, lineage fields, cross-era coupling typology).
-- **Phase 1 — Cards bootstrapped** ✓. 209 cards in `data/01_raw/cards/`.
-- **Phase 2 — Ingest + four-channel embeddings** ✓. Tiers 1 + 2 of IMPLEMENTATION_TIERS.md landed (commits `1a8a7e8` and `857de9c`). DuckDB at `data/08_reporting/prime_radiant.duckdb` carries 234 cards / 610 snapshots / 1057 couplings with all five embedding columns populated (semantic 768d / state 53d / triple 128d / graph_now 64d / graph_causal 64d). Six HNSW indices populated. 357 §8.1 arrow-of-time violations recorded to `ingest_errors.json` — open question Q7.
-- **Phase 3 — Reasoning runtime** ✓. CF Workers AI client (`cf_workers.py`, contract live-verified), 17 tool schemas + dispatcher + citation + construction + query tools (Tier 3, commit `05752fd`), drafter spawn + registry. CF integration tests pass live.
+- **Phase 1 — Cards** IN PROGRESS: **255/500** in `data/01_raw/cards/` (target revised up from ~360 on 2026-05-27; capped at 500). Resumes at meta-supervisor session 3.o — see `phase-1-TODO-cards/STATUS.md`.
+- **Phase 2 — Ingest + four-channel embeddings** ✓. Tiers 1 + 2 of IMPLEMENTATION_TIERS.md landed (commits `1a8a7e8` and `857de9c`). DuckDB at `data/08_reporting/prime_radiant.duckdb` (derived, gitignored — regenerate locally) carries all 255 cards with all five embedding columns populated (semantic 768d / state 53d / triple 128d / graph_now 64d / graph_causal 64d). §8.1 arrow-of-time violations remediated to **0** (Phase 0 remediation, 2026-06-02).
+- **Phase 3 — Reasoning runtime primitives** ✓. CF Workers AI client (`cf_workers.py`, contract live-verified), 17 tool schemas + dispatcher + citation + construction + query tools (Tier 3, commit `05752fd`), drafter spawn + registry. CF integration tests pass live. **Caveat**: these are primitives — no assembled end-to-end "ask a question" entrypoint exists yet (see What remains).
 - **Authoritative spec doc**: `docs/CARD_TO_KG.md` (KG topology, embeddings, tool-call protocol, machine-proposal lifecycle). v0.1 + v0.1.1.
-- **205 tests passing**, 1 xfailed (Fed 1913 lineage-data gap, documented in `docs/CARD_TO_KG_QUESTIONS.md` Q5/Q6).
+- **214 tests passing**, 1 xfailed (Fed 1913 lineage-data gap, documented in `docs/CARD_TO_KG_QUESTIONS.md` Q5/Q6).
+- **JEPA (Phase 4.5, exploratory)** — Tier 0 kNN baseline done; Tier 1 deliberately deferred (see `docs/JEPA_APPROACH.md` + latest handoff). At 255 cards: semantic residual 0.431, triple 0.378 — the only channels with structure a JEPA could add.
 
 ### What remains
 
-- **Phase 4 — Autoresearch loop** (Tier 4 in IMPLEMENTATION_TIERS.md). **Blocked on the user-owned Opus judge rubric** per the MVP_PLAN §4 design. Do not invent the rubric.
-- **Phase 5 — Cross-era smoke test**. Depends on Tier 4 + a working reasoning loop wired through the full tool layer end-to-end.
+- **Phase 1 completion** — 255 → ~500 cards (the bulk of remaining wall-clock), then the Phase-1 close gate in `phase-1-TODO-cards/STATUS.md`.
+- **Phase 4 — Autoresearch loop** (Tier 4 in IMPLEMENTATION_TIERS.md). Judge rubric **drafted 2026-07-06** (`phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`, v0.1, user-authorized) — implementation to that spec is now unblocked.
+- **Reasoning entrypoint** — wire `cf_workers.chat_with_tools` + `tools.dispatcher` into a runnable app for the three interaction modes (query / story / cross-era prediction). Story mode has zero code; prediction mode needs the construction-tool loop assembled. Scope decision pending (see latest handoff).
+- **Phase 5 — Cross-era smoke test**. Depends on the above.
+- **Website reconnect** — live site intentionally serves the stale POC DB until all cards are created (user decision 2026-06-02).
 
 ### Open questions worth a glance
 
 - **Q5/Q6** — Fed 1913 lineage gap (xfailed test pinned to this).
-- **Q7** — 357 §8.1 violations; pick "loosen spec" vs "add strict toggle" (recommended: skim 20 violations first to determine root cause).
+- **Q7** — §8.1 arrow-of-time: data remediated to 0 violations; whether to loosen the validator (`<` → `≤`) vs keep strict is still a user-owned spec decision.
 - **Q8** — which 23 of the 51 canonical state vars; Tier 2 froze a working choice in `embeddings/state.py::CANONICAL_23`.
 - **Q9** — `Phase` enum has 5 values but `state_emb` allocates 3 one-hot dims; Tier 2 zeros the non-canonical phases.
 
@@ -228,7 +232,7 @@ Secondary types — existing in SYNTHESIS: `Path` (hyperedge), `Throughput` (com
 
 Every field on every example populated honestly. If a field cannot be filled, drop it OR add a sentinel ("didn't exist for this machine"). Schema commits only after all three worked examples pass Pydantic validation round-trip.
 
-### Phase 1 — Bootstrap 200–500 cards [BLOCKING on Phase 0 — DONE (209 cards live)]
+### Phase 1 — Bootstrap 200–500 cards [IN PROGRESS — 255/500, resumes at session 3.o]
 
 **Status**: 209 cards in `data/01_raw/cards/`. Bulk gen used a mix of Sonnet authoring + hand-curation per the original plan. The text below preserves the design intent and prompt-template guidance for any future card additions (or for the autoresearch loop's drafter subagent in Phase 4 / Tier 4).
 
@@ -361,8 +365,8 @@ Multi-view blending modes are a Phase 4 autoresearch optimization target — dif
 - ✓ Citation tools (`tools/citation.py`, all 7 `cite_*` implemented)
 - ✓ Construction tools (`tools/construction.py`, propose / request / check)
 - ✓ Drafter spawning infrastructure (`drafter/{spawn,registry}.py`)
-- ✗ Query tools (`tools/query.py`, 8 stubs) — **Tier 3**
-- ✗ Autoresearch loop (`pipelines/autoresearch/`) — **Tier 4 + user-owned judge rubric**
+- ✓ Query tools (`tools/query.py`) — Tier 3, landed `05752fd`
+- ✗ Autoresearch loop (`pipelines/autoresearch/`) — **Tier 4**; judge rubric drafted 2026-07-06 (`phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`), implementation unblocked
 
 
 
@@ -382,7 +386,7 @@ The rest of this section will need to be updated once we identify the best appro
 - **Machine generation during thinking** concretizes as a two-tier construction tool family (`docs/CARD_TO_KG.md` §13.3 + §14): `propose_machine_stub` (sync, inline, minimum-fields-only) for mid-reasoning gap filling; `request_card_draft` (async, spawns a `supacode tab new -i 'claude --dangerously-skip-permissions ...'` drafter subagent) for fully-grounded candidate cards. The same infrastructure feeds autoresearch training data: hold out post-pivot cards as ground truth, predict from pre-pivot subgraph, score by semantic + structural + capability similarity.
 - **Framework-native generators** (heretic-finder, bug→feature, Hidalgo-lifted machine adjacency) from Wave 6 provide the **causal kernel** for stub generation — the LLM doesn't free-associate; it runs typed generation procedures grounded in the schema.
 
-The autoresearch judge rubric design is **user-owned** and not committed in this plan.
+The autoresearch judge rubric was user-owned until 2026-07-06, when the user authorized Claude (Fable 5) to draft it. **v0.1 lives at `phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`** — pending user review of its §9 decision points, but Tier 4 implementation may proceed to that spec.
 
 **Reasoning runtime** (committed 2026-05-27, contract live-verified): `@cf/google/gemma-4-26b-a4b-it` via Cloudflare Workers AI. Picked over local Gemma 3 4B for multi-turn agentic loops: τ2-bench 86.4% (Gemma 4 family) vs 6.6% (Gemma 3 family); native tool-call protocol exposed by CF as OpenAI Chat Completions (vLLM); Apache 2.0. Latency ~1-2 min per 5-turn query at $0.002/query.
 

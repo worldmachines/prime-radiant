@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Prime Radiant is a planned **civilizational machine simulator** for Rao's three world-machine eras — Modernity (Dusk), Divergence (Day), Liveness (Dawn). The MVP is a **retrieval-augmented reasoning stack over hand-curated Machine Cards**, not a trained dynamics model. See `MVP_PLAN.md` for the day-of build plan; `2026-04-27.md` is the longer-horizon PRD (kept as a journal exception until the Northern Italy 1500→1600 spike succeeds — do **not** migrate it).
 
-The repo currently has only research outputs and verification plumbing. The simulator modules under `prime_radiant/` are intentionally empty pending Phase 0 (see "Critical gating" below).
+**Current state (2026-07-06)**: research (Phase −1), schema pin (Phase 0), ingest + embeddings (Tiers 1–2), and the 17-tool layer (Tier 3) are **built and tested**. Card authoring (Phase 1) is the active workstream at **255/500 cards**. Autoresearch (Tier 4) is stubbed; its judge rubric is drafted (`phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`). **Read `docs/HANDOFF_<latest-date>.md` first** — it is the authoritative session-to-session state document and where-to-pick-up guide.
 
 ## Tech stack
 
@@ -28,14 +28,16 @@ uv sync                                  # install deps from uv.lock
 cp .env.example .env                     # then fill in ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID, CF_AI_TOKEN
 
 # Tests
-uv run pytest                            # full suite (86 passed, 1 xfailed as of 2026-05-27)
+uv run pytest                            # full suite (214 passed, 1 xfailed as of 2026-07-06)
 
 # Kedro pipeline operations
 uv run kedro registry list               # show registered pipelines
 uv run kedro registry describe <name>    # node / dataset breakdown for one pipeline
 uv run kedro viz                         # interactive pipeline graph at http://127.0.0.1:4141
-uv run kedro run --pipeline=ingest_cards # run a specific pipeline (nodes are stubs in v0.1)
+uv run kedro run --pipeline=ingest_cards # ingest + embeddings have real nodes; autoresearch is stubbed
 ```
+
+The DuckDB and embedding parquets are **derived, gitignored artifacts** — regenerate them after card changes (exact commands in the latest `docs/HANDOFF_*.md`; the embeddings run needs `CF_AI_TOKEN` in `.env`). If `uv run kedro`/`uv run pytest` fail with "Failed to spawn" or "bad interpreter", the venv's shebangs are stale (this repo was moved once): `rm -rf .venv && uv sync`.
 
 Linter is not configured. Build backend is hatchling.
 
@@ -70,17 +72,15 @@ src/prime_radiant/drafter/spawn.py spawns supacode subagents for card drafting
 
 Three interaction modes: **query**, **story** (Calvino layer), **cross-era prediction**. See `docs/CARD_TO_KG.md` §13 for the tool families and §14 for the proposal lifecycle.
 
-## Critical gating: schema pinning blocks on research
+## Where things stand (what's built vs not)
 
-`prime_radiant/schema.py` does not exist yet **by design**. The schema's typed fields (e.g., `parent_machine`, `motor`, `heavy_or_light`, `Coupling.kind`, `Throughput`) are downstream of research findings in `research/<NN-topic>/<brief>/findings.md`.
+The gating that used to live here is resolved: all 30 research briefs are accepted (`research/PROGRESS.md`), and the schema is pinned at `src/prime_radiant/schema.py` (1,489 lines, Pydantic v2) with cross-card rules in `validators.py`.
 
-Before writing `schema.py`:
-1. Read `research/PROGRESS.md` to see which briefs are `accepted`.
-2. Wave 0 (`00-world-machines-eras/`) is required — defines the era frame and required schema fields (`regime`, `pace_layer`, `machine_lifespan`, `[CANON]`/`[EXTRAP]` flags).
-3. Wave 1 ontology briefs (`01-ontology/bryant-onto-cartography`, `01-ontology/delanda-assemblage`) are required — define the load-bearing Machine/Path/Place distinction.
-4. Compile a `field_name → research_source → constraint` table from accepted `findings.md` files, then pin the schema. Hand-author the "Venice 1500 Maritime Trade" reference card to validate every field.
+**Built and tested** (`src/prime_radiant/`): `kg/` (shred → canonicalize → nodes/edges → temporal walks → DuckDB), `embeddings/` (all four channels), `tools/` (17 tools: 7 `cite_*`, 7 `query_*`, 3 construction; dispatcher validates + routes), `drafter/` (spawn + registry), `cf_workers.py` (live-verified CF client), `jepa/baseline.py` (Tier 0 kNN). Kedro pipelines `ingest_cards` and `embeddings` have real node bodies.
 
-If those briefs aren't accepted yet, use the wait window for schema-independent prep (seed concept lists in `seeds/`, DuckDB skeleton, llama.cpp pipeline validation against synthetic vectors — already partially done by `scripts/verify_stack.py`).
+**Not built**: the `autoresearch` pipeline bodies (all 6 nodes raise `NotImplementedError` — judge rubric now drafted, see `phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`); an assembled end-to-end reasoning entrypoint (the `chat_with_tools` ↔ dispatcher primitives exist but nothing wires them into a runnable "ask a question" app); the story/Calvino mode (zero code); Phase 5 smoke-test scripts.
+
+**Active workstream**: Phase 1 card authoring, 255/500. Resume via `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md` (next session: 3.o). After each batch, run `uv run python scripts/bootstrap_aliases.py` before commit — `canonicalize` fails closed on unknown authors/tools and new cards break ingest otherwise.
 
 ## Subagent dispatching (load-bearing — read before launching anything)
 
@@ -99,9 +99,9 @@ When launching parallel `claude` subagents (research, implementation, drafter, e
       command="""SENTINEL=/tmp/pr-<name>-DONE.txt
   until [ -f "$SENTINEL" ]; do sleep 30; done
   SENTINEL_BODY=$(cat "$SENTINEL")
-  BRANCH_TIP=$(git -C /Users/aneeshsathe/Code/prime-radiant log <branch> --oneline -1 2>/dev/null || echo "branch not visible")
-  AHEAD=$(git -C /Users/aneeshsathe/Code/prime-radiant rev-list --count main..<branch> 2>/dev/null || echo "?")
-  DIFFSTAT=$(git -C /Users/aneeshsathe/Code/prime-radiant diff --shortstat main..<branch> 2>/dev/null || echo "n/a")
+  BRANCH_TIP=$(git -C /Users/aneeshsathe/Code/worldmachines-related/prime-radiant log <branch> --oneline -1 2>/dev/null || echo "branch not visible")
+  AHEAD=$(git -C /Users/aneeshsathe/Code/worldmachines-related/prime-radiant rev-list --count main..<branch> 2>/dev/null || echo "?")
+  DIFFSTAT=$(git -C /Users/aneeshsathe/Code/worldmachines-related/prime-radiant diff --shortstat main..<branch> 2>/dev/null || echo "n/a")
   echo "SENTINEL_FOUND <name> | body=\\"$SENTINEL_BODY\\" | tip=$BRANCH_TIP | ahead=$AHEAD | diffstat=$DIFFSTAT"
   """,
   )

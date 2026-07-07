@@ -1,19 +1,19 @@
 # Implementation Tiers — what each `kedro run` needs
 
-**Status**: Tiers 1–3 LANDED as of 2026-05-28; only Tier 4 (autoresearch) remains, gated on the user-owned Opus judge rubric.
+**Status**: Tiers 1–3 LANDED; only Tier 4 (autoresearch) remains. Its judge rubric was drafted 2026-07-06 (`phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`, user-authorized) — **Tier 4 implementation is unblocked**.
 **Companion to**: `docs/CARD_TO_KG.md` (the authoritative spec — every implementation detail cites a section there).
-**Last updated**: 2026-05-28.
+**Last updated**: 2026-07-06.
 
-## Quick status (2026-05-28)
+## Quick status (2026-07-06)
 
 | Tier | Branch | Status | Notes |
 |---|---|---|---|
 | Tier 1 — ingest_cards | `feat/tier1-ingest` (merged `1a8a7e8`) | ✓ **DONE** | 234 cards / 610 snapshots / 1057 couplings loaded. 9-node Kedro pipeline. 357 §8.1 violations recorded — see Q7. |
 | Tier 2 — embeddings | `feat/tier2-embeddings` (merged `857de9c`) | ✓ **DONE** | All four embedding channels populated. Two open questions: Q8 (which 23 of 51 state vars) + Q9 (5-value Phase enum vs 3 one-hot dims). |
 | Tier 3 — query tools | `feat/tier3-query-tools` (merged `05752fd`) | ✓ **DONE** | All 7 query_* tools live. 28 new tests against the seeded_duckdb fixture. |
-| Tier 4 — autoresearch | not started | **BLOCKED on user-owned judge rubric** | Per MVP_PLAN §4 the rubric is user-owned; do not invent it. |
+| Tier 4 — autoresearch | not started | **UNBLOCKED — rubric v0.1 drafted 2026-07-06** | Implement to `phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`; user review of its §9 decision points pending but not blocking. |
 
-**Test suite as of last full run**: 205 passed, 1 xfailed (Fed 1913 / Q5/Q6). CF integration tests pass live.
+**Test suite as of last full run (2026-07-06)**: 214 passed, 1 xfailed (Fed 1913 / Q5/Q6). CF integration tests pass live.
 
 This document tells the next agent which files to fill in, in which order, and what `kedro run …` becomes possible after each tier lands. It assumes you have read `docs/CARD_TO_KG.md` end-to-end and have the Kedro restructure (commit `9fcbe30`) checked out.
 
@@ -28,16 +28,16 @@ This document tells the next agent which files to fill in, in which order, and w
 | `src/prime_radiant/cf_workers.py` (CF Workers AI client) | ✓ implemented (live-verified contract) |
 | `src/prime_radiant/tools/{schemas,dispatcher,citation,construction}.py` | ✓ implemented |
 | `src/prime_radiant/drafter/{spawn,registry,prompt_template}` | ✓ implemented |
-| Three Kedro pipelines wired in `pipeline.py` (DAG visible in `kedro viz`) | ✓ scaffolded |
-| Pipeline node *bodies* (`nodes.py` files) | ✗ `NotImplementedError` |
-| KG primitives (`shred`, `canonicalize`, `nodes`, `edges`, `temporal_walks`) | ✗ stubbed |
-| Embedding primitives (`semantic`, `state`, `triple`, `graph`) | ✗ stubbed |
-| Query tools (`tools/query.py`) | ✗ 8 stubs |
-| Autoresearch pipeline | ✗ deeply stubbed |
-| Alias YAML files (`conf/base/aliases/`) | ✗ empty `{}` |
-| Blocklist | ✗ empty header |
-| Cards | ✓ 209 YAMLs in `data/01_raw/cards/` |
-| Tests (current) | 86 passed, 1 xfailed (Fed 1913 — see CARD_TO_KG_QUESTIONS Q5) |
+| KG primitives (`shred`, `canonicalize`, `nodes`, `edges`, `temporal_walks`) | ✓ implemented (Tier 1) |
+| Embedding primitives (`semantic`, `state`, `triple`, `graph`) | ✓ implemented (Tier 2) |
+| Query tools (`tools/query.py`) | ✓ implemented (Tier 3) |
+| `ingest_cards` + `embeddings` pipeline node bodies | ✓ implemented |
+| Autoresearch pipeline | ✗ wired but all 6 node bodies raise `NotImplementedError` (Tier 4) |
+| JEPA Tier 0 baseline (`jepa/baseline.py`) | ✓ implemented (exploratory; Tier 1+ deferred) |
+| Alias YAML files (`conf/base/aliases/`) | ✓ populated; self-heals via `scripts/bootstrap_aliases.py` per card batch |
+| Cards | ✓ 255 YAMLs in `data/01_raw/cards/` (authoring in progress toward 500) |
+| Assembled reasoning entrypoint (query/story/prediction modes) | ✗ not built — primitives only |
+| Tests (current) | 214 passed, 1 xfailed (Fed 1913 — see CARD_TO_KG_QUESTIONS Q5) |
 
 CF integration tests require `CLOUDFLARE_ACCOUNT_ID` + `CF_AI_TOKEN` (token must have `Workers AI: Run` scope). Without those they skip cleanly.
 
@@ -171,7 +171,7 @@ Per-function detail:
 |---|---|---|
 | `src/prime_radiant/pipelines/autoresearch/nodes.py` (6 stubs) | `CARD_TO_KG.md` §14.3 | The six pipeline-step bodies: `select_holdout`, `render_prompt_variants`, `run_inference_batch`, `expand_drafts`, `score_predictions`, `rank_variants`. |
 | `src/prime_radiant/pipelines/autoresearch/assemble_training_data.py` (7 stubs) | Same | Legacy orchestrator from feat/drafter — re-evaluate whether to keep as a standalone Python entry point or fully merge into the Kedro nodes. |
-| **Opus judge rubric** | MVP_PLAN.md §4 | **User-owned per the MVP plan.** Subagents must not invent the scoring criteria. |
+| **Opus judge rubric** | `phase-4-TODO-reasoning/prompts/opus-prediction-judge.md` | **Drafted 2026-07-06 (v0.1, user-authorized).** Implement `score_predictions` to its §4 output contract; do not change weights/bands without a version bump (its §7). |
 | Prompt variant mutator | §14.3 step 2 | LLM-edit pass (Claude Sonnet via Anthropic SDK) that takes a seed prompt and produces N variants. |
 | `data/autoresearch/{run_id}/` artefact layout | §14.3 final block | Output JSONL files and the `best_prompt.txt` winner. |
 | Conf entry for `params:autoresearch.*` (already referenced in `pipelines/autoresearch/pipeline.py`) | §14.3 | Add `pivot_year`, `k_variants`, `k_runs`, `seed_prompts`, `score_weights` to `conf/base/parameters.yml`. |
@@ -183,9 +183,9 @@ Per-function detail:
 - Top-quartile prompt outperforms baseline on the same held-out set when re-tested.
 - Cost report: each full run is bounded (Sonnet for mutator + drafters, Opus for judge, CF for Gemma 4 inference).
 
-### Open question to settle before starting Tier 4
+### Rubric status (resolved 2026-07-06)
 
-The autoresearch judge rubric is *user-owned* per MVP_PLAN.md §4. Subagents must not invent the scoring criteria — they wait for the user to draft the rubric, then implement to spec. Flag this loudly to whoever picks up Tier 4.
+The judge rubric was user-owned and blocking; on 2026-07-06 the user authorized Claude (Fable 5) to draft it. v0.1 is at `phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`. Its §9 lists decision points awaiting user sign-off (dimension weights, timing bands, pivot year) — implement to the v0.1 spec now and absorb any §9 answers as a v0.2 bump. Its §6 calibration protocol MUST be executed at the first `select_holdout` run.
 
 ---
 
@@ -212,7 +212,7 @@ Suggested parallelism:
 ## Anti-patterns to avoid
 
 - **Don't** launch implementation subagents as tabs in the shared worktree. See the 2026-05-27 incident in `CLAUDE.md` and the `feedback-supacode-interactive-agents` memory.
-- **Don't** invent the autoresearch judge rubric. It is user-owned.
+- **Don't** modify the judge rubric's weights, bands, or hard-fails without a version bump (`opus-prediction-judge.md §7`) — autoresearch trajectory comparisons depend on judge stability.
 - **Don't** bucket continuous values anywhere — preserve them losslessly as edge weights (§7).
 - **Don't** silently auto-accept new authors/tools/commodities in `canonicalize.py`. Fail closed; require the operator to update the alias file.
 - **Don't** modify `docs/CARD_TO_KG.md` to make implementation easier. The doc is the contract. If you find an ambiguity, append to `docs/CARD_TO_KG_QUESTIONS.md` and ask before changing the spec.

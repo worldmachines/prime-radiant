@@ -1,6 +1,6 @@
 # Fresh-session kickoff prompt
 
-Copy the block below into a new Claude Code session at the repo root (`~/Code/prime-radiant/`). It is self-contained: it does not assume you remember anything from prior conversations.
+Copy the block below into a new Claude Code session at the repo root (`~/Code/worldmachines-related/prime-radiant/`). It is self-contained: it does not assume you remember anything from prior conversations.
 
 ---
 

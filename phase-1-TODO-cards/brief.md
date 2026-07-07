@@ -18,19 +18,19 @@ You orchestrate; you do not author. Card authoring is delegated to **Sonnet sub-
 
 Read before any dispatch:
 
-1. `/Users/aneeshsathe/Code/prime-radiant/MVP_PLAN.md` — §3 Phase 1 (authoritative); §5 risks 1–9; §7 open design questions (7.1 reverse substrate_jump, 7.2 adjacency peripheral-trap).
-2. `/Users/aneeshsathe/Code/prime-radiant/WHAT_THIS_IS.md` — cross-era prediction framing.
-3. `/Users/aneeshsathe/Code/prime-radiant/research/SYNTHESIS.md` — **v2** (post-Wave-7); §2 pinned schema, §3 three generators, §4 snapshot-vs-lineage, §5 cross-era coupling typology, §6 80-stub atlas, §10.2 v0.2 patch surface to triage against.
-4. `/Users/aneeshsathe/Code/prime-radiant/phase-1-TODO-cards/brief.md` — **this file**.
-5. `/Users/aneeshsathe/Code/prime-radiant/phase-1-TODO-cards/prompts/card-authoring-guide.md` — **the sub-subagent system prompt** (722 lines; 29-pitfall reference; ready-to-paste). Sub-subagents read this; you cite sections of it when correcting authoring errors.
-6. `/Users/aneeshsathe/Code/prime-radiant/prime_radiant/schema.py` + `prime_radiant/validators.py` — schema law. Spot-check §12.1 hard invariants + the P29 anti-pitfall (`SuccessionType` ↔ `CrossEraCouplingKind` confusion).
-7. `/Users/aneeshsathe/Code/prime-radiant/phase-0-DONE-schema/outputs/schema_v0.1.md` — canonical data-dictionary; cite section numbers when correcting cards.
-8. `/Users/aneeshsathe/Code/prime-radiant/data/cards/` — the 6 Phase 0 worked-example cards: `venice-1500-maritime-trade.yaml` (Place), 3-card JSC lineage chain (`joint-stock-company-mercantile-1602.yaml` + `-industrial-1850.yaml` + `-platform-1980.yaml`), `wikipedia-2001.yaml` (classes-first instance), `bioregional-rewilding-2020.yaml` (LM `motor=null` gauntlet). These are the exemplars for sub-subagents.
-9. `/Users/aneeshsathe/Code/prime-radiant/phase-4-TODO-reasoning/prompts/opus-card-quality-judge.md` — Opus judge rubric (7 dimensions, 14 hard-fails, 16 soft-warnings). Spot-check tool for per-batch sample.
-10. `/Users/aneeshsathe/Code/prime-radiant/research/09-atlas/dm-mm-industrial-stubs/findings.md` — 80-stub seed list (MM-01–MM-40 + DM-01–DM-40). Each stub block becomes a full card.
-11. `/Users/aneeshsathe/Code/prime-radiant/research/01-ontology/cross-era-coupling-typology/findings.md` — 5 Wave-6 LM stubs (open-source-ecosystem, decentralized-identity-protocol, llm-inference-platform, rewilding-project-network, mutual-aid-network-at-scale).
-12. `/Users/aneeshsathe/Code/prime-radiant/research/01-ontology/machine-substitution-lineage/findings.md` — 5 canonical lineage chains (JSC, University, CentralBank, Military, InfoSubstrate) and the `succession_type` enum semantics.
-13. `/Users/aneeshsathe/Code/prime-radiant/research/PROGRESS.md` — live phase log; append rows at every batch event.
+1. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/MVP_PLAN.md` — §3 Phase 1 (authoritative); §5 risks 1–9; §7 open design questions (7.1 reverse substrate_jump, 7.2 adjacency peripheral-trap).
+2. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/WHAT_THIS_IS.md` — cross-era prediction framing.
+3. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/research/SYNTHESIS.md` — **v2** (post-Wave-7); §2 pinned schema, §3 three generators, §4 snapshot-vs-lineage, §5 cross-era coupling typology, §6 80-stub atlas, §10.2 v0.2 patch surface to triage against.
+4. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/phase-1-TODO-cards/brief.md` — **this file**.
+5. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/phase-1-TODO-cards/prompts/card-authoring-guide.md` — **the sub-subagent system prompt** (722 lines; 29-pitfall reference; ready-to-paste). Sub-subagents read this; you cite sections of it when correcting authoring errors.
+6. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/prime_radiant/schema.py` + `prime_radiant/validators.py` — schema law. Spot-check §12.1 hard invariants + the P29 anti-pitfall (`SuccessionType` ↔ `CrossEraCouplingKind` confusion).
+7. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/phase-0-DONE-schema/outputs/schema_v0.1.md` — canonical data-dictionary; cite section numbers when correcting cards.
+8. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/data/01_raw/cards/` — the 6 Phase 0 worked-example cards: `venice-1500-maritime-trade.yaml` (Place), 3-card JSC lineage chain (`joint-stock-company-mercantile-1602.yaml` + `-industrial-1850.yaml` + `-platform-1980.yaml`), `wikipedia-2001.yaml` (classes-first instance), `bioregional-rewilding-2020.yaml` (LM `motor=null` gauntlet). These are the exemplars for sub-subagents.
+9. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/phase-4-TODO-reasoning/prompts/opus-card-quality-judge.md` — Opus judge rubric (7 dimensions, 14 hard-fails, 16 soft-warnings). Spot-check tool for per-batch sample.
+10. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/research/09-atlas/dm-mm-industrial-stubs/findings.md` — 80-stub seed list (MM-01–MM-40 + DM-01–DM-40). Each stub block becomes a full card.
+11. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/research/01-ontology/cross-era-coupling-typology/findings.md` — 5 Wave-6 LM stubs (open-source-ecosystem, decentralized-identity-protocol, llm-inference-platform, rewilding-project-network, mutual-aid-network-at-scale).
+12. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/research/01-ontology/machine-substitution-lineage/findings.md` — 5 canonical lineage chains (JSC, University, CentralBank, Military, InfoSubstrate) and the `succession_type` enum semantics.
+13. `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/research/PROGRESS.md` — live phase log; append rows at every batch event.
 
 You do NOT need to read every Wave 0–7 finding. SYNTHESIS v2 is the distilled orientation. Pull individual findings only when a sub-subagent flags a research-silent question.
 

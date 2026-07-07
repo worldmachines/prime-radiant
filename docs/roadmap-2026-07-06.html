@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Radiant — Path to Completion (2026-07-06)</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1c1b18; --muted: #6b675e;
+    --line: #e3e0d8; --accent: #7c4a1e; --accent-soft: #f3e8dc;
+    --done: #1c6b3a; --done-bg: #e2f0e6; --active: #8a5a00; --active-bg: #fdf0d2;
+    --blocked: #a02c2c; --blocked-bg: #f9e3e3; --todo: #55524a; --todo-bg: #ecebe5;
+    --code-bg: #14130f; --code-ink: #e8e4d8; --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14130f; --panel: #1e1c17; --ink: #e8e4d8; --muted: #a29c8e;
+      --line: #33302a; --accent: #d9a06b; --accent-soft: #2c2118;
+      --done: #7fd39e; --done-bg: #17301f; --active: #ecc767; --active-bg: #33290f;
+      --blocked: #f09a9a; --blocked-bg: #3a1c1c; --todo: #b6b1a4; --todo-bg: #262420;
+      --code-bg: #0c0b08; --code-ink: #ddd8ca;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, "Segoe UI", sans-serif; padding: 2.5rem 1.25rem 14rem; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 1.9rem; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); margin: .4rem 0 2rem; font-size: .95rem; }
+  h2 { font-size: 1.25rem; margin-bottom: .75rem; letter-spacing: -0.01em; }
+  h3 { font-size: 1rem; margin: 1.1rem 0 .35rem; }
+  section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem 1.6rem 1.25rem; margin-bottom: .9rem; }
+  .badge { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: .14rem .55rem; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
+  .b-done { color: var(--done); background: var(--done-bg); }
+  .b-active { color: var(--active); background: var(--active-bg); }
+  .b-blocked { color: var(--blocked); background: var(--blocked-bg); }
+  .b-todo { color: var(--todo); background: var(--todo-bg); }
+  .b-verified { color: var(--done); background: transparent; border: 1px solid var(--done); }
+  .b-inference { color: var(--active); background: transparent; border: 1px solid var(--active); }
+  table { border-collapse: collapse; width: 100%; margin: .6rem 0 1rem; font-size: .92rem; }
+  th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  code { font-family: var(--mono); font-size: .85em; background: var(--accent-soft); padding: .08em .35em; border-radius: 4px; }
+  pre { background: var(--code-bg); color: var(--code-ink); padding: 1rem 1.2rem; border-radius: 10px; overflow-x: auto; font-size: .82rem; line-height: 1.5; margin: .6rem 0 1rem; }
+  pre code { background: none; padding: 0; color: inherit; }
+  ul, ol { padding-left: 1.4rem; margin: .4rem 0 .9rem; }
+  li { margin: .3rem 0; }
+  .muted { color: var(--muted); }
+  .src { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+  .reply { margin-top: 1.1rem; border-top: 1px dashed var(--line); padding-top: .8rem; }
+  .reply label { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); margin-bottom: .3rem; text-transform: uppercase; letter-spacing: .05em; }
+  textarea { width: 100%; min-height: 64px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: .6rem .7rem; font: .9rem/1.5 inherit; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .float-box { position: fixed; bottom: 0; left: 0; right: 0; background: var(--panel); border-top: 1px solid var(--line); padding: .8rem 1.25rem 1rem; box-shadow: 0 -6px 24px rgba(0,0,0,.12); }
+  .float-inner { max-width: 960px; margin: 0 auto; display: flex; gap: .8rem; align-items: flex-end; }
+  .float-inner .col { flex: 1; }
+  .float-inner textarea { min-height: 46px; }
+  button.copy { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .7rem 1.1rem; font-weight: 700; font-size: .9rem; cursor: pointer; white-space: nowrap; }
+  button.copy:hover { filter: brightness(1.1); }
+  .copied { font-size: .8rem; color: var(--done); margin-top: .3rem; height: 1rem; text-align: right; }
+  .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: .7rem .9rem; border-radius: 0 8px 8px 0; margin: .7rem 0 1rem; font-size: .92rem; }
+  .num { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: .8rem; font-weight: 700; margin-right: .5rem; flex-shrink: 0; }
+  .num.done { background: var(--done); }
+  .pathitem { display: flex; gap: .3rem; align-items: baseline; margin: .8rem 0 .2rem; }
+  .pathitem h3 { margin: 0; }
+  .strike { text-decoration: line-through; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Prime Radiant — Path to Completion</h1>
+<p class="sub">Committed at <code>docs/roadmap-2026-07-06.html</code> · state as of the 2026-07-06 clean-up session (see <code>docs/HANDOFF_2026-07-06.md</code>). Everything here is verified against code and a fresh test run unless badged otherwise.</p>
+
+<!-- ============ SECTION 1 ============ -->
+<section class="card" data-section="1 · Where things stand (post 2026-07-06 session)">
+  <h2>1 · Where things stand <span class="badge b-verified">VERIFIED 2026-07-06</span></h2>
+  <table>
+    <tr><th>Phase / workstream</th><th>Status</th><th>Detail</th></tr>
+    <tr><td>Phase −1 · Research</td><td><span class="badge b-done">DONE</span></td><td>All 30 briefs accepted-merged (Waves 0–7), <code>research/SYNTHESIS.md</code> written</td></tr>
+    <tr><td>Phase 0 · Schema pin</td><td><span class="badge b-done">DONE</span></td><td><code>src/prime_radiant/schema.py</code> — 1,489 lines, Pydantic v2 + <code>validators.py</code></td></tr>
+    <tr><td><b>Phase 1 · Machine Cards</b></td><td><span class="badge b-active">255 / 500 · 51%</span></td><td><b>The single active workstream.</b> Resumes at meta-supervisor session <b>3.o</b>; ~17 §1.7.a cards + clusters §1.7.b–r remain (<code>phase-1-TODO-cards/STATUS.md</code>)</td></tr>
+    <tr><td>Phase 2 · Ingest + embeddings (Tiers 1–2)</td><td><span class="badge b-done">DONE</span></td><td>Real pipelines; derived DB + parquets <b>rebuilt at 255 cards this session</b>, all 5 channels (768/53/128/64/64)</td></tr>
+    <tr><td>Phase 3 · Query tools (Tier 3)</td><td><span class="badge b-done">DONE</span></td><td>All 17 tools real (7 <code>cite_*</code>, 7 <code>query_*</code>, 3 construction) + dispatcher</td></tr>
+    <tr><td>Tier 4 · Autoresearch</td><td><span class="badge b-active">UNBLOCKED — impl not started</span></td><td>Judge rubric <b>v0.1 drafted this session</b> (<code>phase-4-TODO-reasoning/prompts/opus-prediction-judge.md</code>). 6 node bodies still <code>NotImplementedError</code></td></tr>
+    <tr><td>Reasoning entrypoint</td><td><span class="badge b-todo">NOT BUILT</span></td><td>Primitives (<code>chat_with_tools</code> ↔ dispatcher) tested; no assembled "ask a question" app. Story mode: zero code. Prediction mode: no runnable path</td></tr>
+    <tr><td>Phase 4.5 · JEPA</td><td><span class="badge b-todo">PARKED</span></td><td>Tier 0 re-run at 255 cards this session: semantic 0.431 / triple 0.378 / graph_now 0.319 / graph_causal 0.038 / state 0.015 — conclusion unchanged (only semantic/triple worth a JEPA)</td></tr>
+    <tr><td>Phase 5 · Cross-era smoke test</td><td><span class="badge b-todo">NOT STARTED</span></td><td>Spec written (<code>MVP_PLAN.md</code> §Phase 5); its Opus gate uses the new rubric's unpaired mode</td></tr>
+    <tr><td>Website</td><td><span class="badge b-todo">STALE BY DESIGN</span></td><td>POC DB (May 26) baked into CF Container image; reconnect deferred until all cards land (user decision 2026-06-02)</td></tr>
+  </table>
+  <p>Test suite (fresh run, 2026-07-06): <b>214 passed, 1 xfailed</b> — the xfail is the known Fed-1913 Q5/Q6 lineage gap. The venv had dead shebangs from the repo move (<code>~/Code/prime-radiant</code> → <code>~/Code/worldmachines-related/prime-radiant</code>); fixed with <code>rm -rf .venv &amp;&amp; uv sync</code>, documented in CLAUDE.md.</p>
+  <div class="reply"><label>Your response to §1</label><textarea placeholder="Questions or corrections about the current state…"></textarea></div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section class="card" data-section="2 · Critical path to completion">
+  <h2>2 · Critical path to completion</h2>
+
+  <div class="pathitem"><span class="num">1</span><h3>Finish the card corpus — 255 → ~500 (bulk of remaining effort)</h3></div>
+  <ul>
+    <li>Resume the meta-supervisor at <b>session 3.o</b> (<code>phase-1-TODO-cards/prompts/meta-supervisor-prompt.md</code>): ≤10 cards per Tier-1 session, Sonnet sub-subagents per card, landing on <code>create-cards</code>.</li>
+    <li>Remaining: ~17 §1.7.a non-Western MM, then §1.7.b–§1.7.r untouched (largest: paths-as-corridors ~45, instances ~40). Capped at 500.</li>
+    <li><span class="badge b-inference">ESTIMATE</span> ~12–25 supervisor sessions; up to 3 concurrent worktrees.</li>
+    <li>Gate step 5 each session: <code>uv run python scripts/bootstrap_aliases.py</code> (skipping it breaks ingest).</li>
+  </ul>
+
+  <div class="pathitem"><span class="num">2</span><h3>Phase-1 close gate (session ~3.y)</h3></div>
+  <ul><li>Lineage-link audit, 10-card random manual review, load into DuckDB, consolidated handoff, rename → <code>phase-1-DONE-cards/</code> (<code>STATUS.md</code>).</li></ul>
+
+  <div class="pathitem"><span class="num done">✓</span><h3 class="strike">Rebuild derived artifacts at 255 cards</h3></div>
+  <ul><li class="muted">Done 2026-07-06 (DB + 5 parquets + JEPA report). Re-run after each card batch — runbook in §5.</li></ul>
+
+  <div class="pathitem"><span class="num">3</span><h3>Implement Tier 4 autoresearch (now unblocked)</h3></div>
+  <ul>
+    <li>Rubric done: <code>opus-prediction-judge.md</code> v0.1 (paired/unpaired modes, 6 dimensions, 7 hard-fails with leakage first, anchors matching the Phase-5 ≥0.5 gate, JSON contract for <code>score_predictions</code>, anti-reward-hacking measures).</li>
+    <li>To build: 6 node bodies in <code>pipelines/autoresearch/nodes.py</code>, fate of <code>assemble_training_data.py</code>, Sonnet prompt mutator, <code>params:autoresearch.*</code>, <code>data/autoresearch/{run_id}/</code> layout. Execute the rubric's §6 calibration protocol at the first holdout run.</li>
+  </ul>
+
+  <div class="pathitem"><span class="num">4</span><h3>Assemble the reasoning entrypoint</h3></div>
+  <div class="callout">Nothing in <code>src/</code> wires the tested primitives into a runnable app. Modes: <b>query</b> = tools exist; <b>story/Calvino</b> = zero code; <b>cross-era prediction</b> = no runnable path. Needs the scope decision in §3 before building story mode.</div>
+
+  <div class="pathitem"><span class="num">5</span><h3>Phase 5 cross-era smoke test — the MVP finish line</h3></div>
+  <ul><li>Three scripted runs + pass/fail gates, spec at <code>MVP_PLAN.md</code> §Phase 5. Depends on 1–4.</li></ul>
+
+  <div class="pathitem"><span class="num">6</span><h3>Reconnect the website to the real corpus</h3></div>
+  <ul><li>Deferred by user decision until cards complete. Container image rebuild via <code>scripts/deploy_container.sh</code>; no R2 — data ships only inside the Docker image. POC-era <code>scripts/</code> kept until then (the live site depends on that data path).</li></ul>
+
+  <div class="reply"><label>Your response to §2</label><textarea placeholder="Reorder, drop, or challenge any step…"></textarea></div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section class="card" data-section="3 · Decisions only you can make">
+  <h2>3 · Decisions only you can make <span class="muted" style="font-size:.85rem">(none block steps 1–3)</span></h2>
+  <table>
+    <tr><th>Decision</th><th>Affects</th><th>Notes</th></tr>
+    <tr><td><b>Rubric §9 sign-off</b></td><td>Judge v0.1 → v1.0</td><td>Dimension weights, timing bands, Phase-5 threshold (0.5 vs 0.6), aggregate score_weights, discrimination-test sampling, pivot year(s). Implementation proceeds on v0.1 meanwhile.</td></tr>
+    <tr><td><b>Interaction-mode scope</b></td><td>What "completion" means</td><td>Ship query + cross-era prediction only, or does the MVP include story/Calvino mode (currently zero code)?</td></tr>
+    <tr><td>Q7 — §8.1 validator strictness</td><td>Nothing (data at 0 violations)</td><td>Loosen <code>&lt;</code> → <code>≤</code> on shared birth years vs keep strict.</td></tr>
+    <tr><td>Q5/Q6 — Fed-1913 lineage gap</td><td>The 1 xfailed test</td><td>Data-fix vs spec-extension; single card.</td></tr>
+    <tr><td>JEPA — revisit or drop?</td><td>Nothing (exploratory)</td><td>Fresh Tier-0 at 255 cards confirms: re-target <b>semantic</b> (0.431) or <b>triple</b> (0.378) if ever revisited; re-run Tier 0 again after corpus growth.</td></tr>
+  </table>
+  <div class="reply"><label>Your response to §3 — answers here unblock/scope work directly</label><textarea placeholder="e.g. rubric calls, mode scope, Q7…"></textarea></div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section class="card" data-section="4 · What the 2026-07-06 session changed">
+  <h2>4 · What the 2026-07-06 session changed <span class="badge b-verified">VERIFIED</span></h2>
+  <ul>
+    <li><b>Venv repaired</b> after the repo move (dead shebangs → <code>rm -rf .venv &amp;&amp; uv sync</code>).</li>
+    <li><b>Derived artifacts rebuilt at 255 cards</b>; JEPA Tier-0 report regenerated.</li>
+    <li><b>Brittle test fixed</b>: <code>tests/jepa/test_baseline.py</code> hardcoded 234 cards; now derives the count from the corpus. Suite: 214 passed, 1 xfailed.</li>
+    <li><b>Prediction-judge rubric drafted</b> (v0.1, user-authorized) — Tier 4 unblocked.</li>
+    <li><b>Docs de-staled</b>: CLAUDE.md (claimed empty repo / no schema / 86 tests), MVP_PLAN status blocks (claimed Phase 1 done at 209), IMPLEMENTATION_TIERS tables, old-path references in KICKOFF_PROMPT + phase-1 files, STATUS.md legacy <code>data/cards/</code> paths.</li>
+    <li><b>Handoff rotated</b>: <code>docs/HANDOFF_2026-07-06.md</code> written; <code>HANDOFF_2026-06-02.md</code> deleted (content folded in; recoverable via git).</li>
+    <li><b>This page committed</b> at <code>docs/roadmap-2026-07-06.html</code> so future sessions reopen it.</li>
+  </ul>
+  <div class="reply"><label>Your response to §4</label><textarea placeholder="Anything to revert or adjust…"></textarea></div>
+</section>
+
+<!-- ============ SECTION 5 ============ -->
+<section class="card" data-section="5 · Runbooks">
+  <h2>5 · Runbooks</h2>
+  <h3>A — Regenerate derived artifacts after card changes (needs CF_AI_TOKEN in .env)</h3>
+<pre><code>rm -f data/08_reporting/prime_radiant.duckdb
+uv run kedro run --pipeline=ingest_cards
+uv run kedro run --nodes=parse_card_yamls,validate_cards,build_alias_maps,shred_to_triples,\
+compute_semantic_emb,compute_state_emb,compute_triple_emb,compute_graph_embs,write_embeddings
+uv run python -m prime_radiant.jepa.baseline   # refresh Tier-0 report
+uv run pytest                                   # expect 214 passed, 1 xfailed</code></pre>
+  <h3>B — Resume card authoring at session 3.o</h3>
+<pre><code>supacode repo worktree-new --branch create-cards --base main
+# inside that worktree:
+supacode tab new -i 'claude --dangerously-skip-permissions \
+  "Read phase-1-TODO-cards/prompts/meta-supervisor-prompt.md and act as the meta-supervisor. Resume at session 3.o."'</code></pre>
+  <p class="muted">If <code>uv run</code> ever fails with "Failed to spawn" / "bad interpreter": <code>rm -rf .venv &amp;&amp; uv sync</code> (stale shebangs from the repo move).</p>
+  <div class="reply"><label>Your response to §5</label><textarea placeholder="e.g. 'dispatch 3.o now', 'start Tier 4'…"></textarea></div>
+</section>
+
+</div>
+
+<!-- floating general comment + copy -->
+<div class="float-box">
+  <div class="float-inner">
+    <div class="col">
+      <label style="font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;">General comments</label>
+      <textarea id="general" placeholder="Anything not tied to a section…"></textarea>
+    </div>
+    <div>
+      <button class="copy" onclick="copyAll()">Copy all responses</button>
+      <div class="copied" id="copiedMsg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function copyAll() {
+  const parts = [];
+  document.querySelectorAll('section.card').forEach(sec => {
+    const ta = sec.querySelector('textarea');
+    if (ta && ta.value.trim()) parts.push('## ' + sec.dataset.section + '\n' + ta.value.trim());
+  });
+  const gen = document.getElementById('general');
+  if (gen.value.trim()) parts.push('## General comments\n' + gen.value.trim());
+  const text = parts.length ? 'Responses to the Prime Radiant completion roadmap (2026-07-06):\n\n' + parts.join('\n\n') : '(no responses entered)';
+  const done = () => {
+    const m = document.getElementById('copiedMsg');
+    m.textContent = 'Copied ✓';
+    setTimeout(() => m.textContent = '', 2500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done);
+  } else {
+    const t = document.createElement('textarea');
+    t.value = text; document.body.appendChild(t); t.select();
+    document.execCommand('copy'); document.body.removeChild(t); done();
+  }
+}
+</script>
+</body>
+</html>

@@ -192,9 +192,9 @@ Monitor(
     command="""SENTINEL=/tmp/pr-cards-<sub>-DONE.txt
 until [ -f "$SENTINEL" ]; do sleep 30; done
 BODY=$(cat "$SENTINEL")
-TIP=$(git -C /Users/aneeshsathe/Code/prime-radiant log feat/cards-<sub> --oneline -1 2>/dev/null || echo "n/a")
-AHEAD=$(git -C /Users/aneeshsathe/Code/prime-radiant rev-list --count main..feat/cards-<sub> 2>/dev/null || echo "?")
-DIFF=$(git -C /Users/aneeshsathe/Code/prime-radiant diff --shortstat main..feat/cards-<sub> 2>/dev/null || echo "n/a")
+TIP=$(git -C /Users/aneeshsathe/Code/worldmachines-related/prime-radiant log feat/cards-<sub> --oneline -1 2>/dev/null || echo "n/a")
+AHEAD=$(git -C /Users/aneeshsathe/Code/worldmachines-related/prime-radiant rev-list --count main..feat/cards-<sub> 2>/dev/null || echo "?")
+DIFF=$(git -C /Users/aneeshsathe/Code/worldmachines-related/prime-radiant diff --shortstat main..feat/cards-<sub> 2>/dev/null || echo "n/a")
 echo "SENTINEL_FOUND cards-<sub> | body=\\"$BODY\\" | tip=$TIP | ahead=$AHEAD | diff=$DIFF"
 """,
 )
@@ -449,8 +449,8 @@ MUST ride in every dispatch prompt's constraints block:
 `COUNT_GLOB` defaults to `data/cards/*.yaml` and `CLAUDE_MODEL` to `claude-opus-4-7`. Run with:
 
 ```sh
-PROMPT_FILE=/Users/aneeshsathe/Code/prime-radiant/phase-1-TODO-cards/prompts/meta-supervisor-prompt.md \
-REPO=/Users/aneeshsathe/Code/prime-radiant \
+PROMPT_FILE=/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/phase-1-TODO-cards/prompts/meta-supervisor-prompt.md \
+REPO=/Users/aneeshsathe/Code/worldmachines-related/prime-radiant \
 COUNT_GLOB='data/01_raw/cards/*.yaml' TARGET=500 CLAUDE_MODEL=claude-opus-4-8 \
 stdbuf -oL bash scripts/meta-supervisor/orchestrator.sh
 ```
