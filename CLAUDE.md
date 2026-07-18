@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project is
 
-Prime Radiant is a planned **civilizational machine simulator** for Rao's three world-machine eras — Modernity (Dusk), Divergence (Day), Liveness (Dawn). The MVP is a **retrieval-augmented reasoning stack over hand-curated Machine Cards**, not a trained dynamics model. See `MVP_PLAN.md` for the day-of build plan; `2026-04-27.md` is the longer-horizon PRD (kept as a journal exception until the Northern Italy 1500→1600 spike succeeds — do **not** migrate it).
+Prime Radiant is a planned **civilizational machine simulator** for Rao's three world-machine eras — Modernity (Dusk), Divergence (Day), Liveness (Dawn). Since 2026-07-18 the target architecture is **trunk and heads**: a deterministic, citable model trunk (cards → KG → embeddings → 17 tools → potentials/tension ledgers) with interchangeable output heads — **query**, **prediction**, **prophecy** (six registers), and **story** (Calvino). `docs/PLAN_TRUNK_AND_HEADS.md` is the authoritative plan for this scope, including the six adopted workstreams (Trunk API, tension headings, potentials/tension ledger, Salience Observatory, Divergence Ledger, Atlas, prophecy head, panels). See `MVP_PLAN.md` for the original trunk build plan; `2026-04-27.md` is the longer-horizon PRD (journal exception — do **not** migrate it).
 
-**Current state (2026-07-06)**: research (Phase −1), schema pin (Phase 0), ingest + embeddings (Tiers 1–2), and the 17-tool layer (Tier 3) are **built and tested**. Card authoring (Phase 1) is the active workstream at **255/500 cards**. Autoresearch (Tier 4) is stubbed; its judge rubric is drafted (`phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`). **Read `docs/HANDOFF_<latest-date>.md` first** — it is the authoritative session-to-session state document and where-to-pick-up guide.
+**Current state (2026-07-18)**: research (Phase −1), schema pin (Phase 0), ingest + embeddings (Tiers 1–2), and the 17-tool layer (Tier 3) are **built and tested**. Card authoring (Phase 1) is at **255/500 cards** (paused at session 3.o; resume only after the tension-heading prompt update — see the plan §5). The autoresearch nodes are stubbed and are now specced as **per-head tournament/eval infrastructure**, not prediction-only; judge rubrics: `phase-4-TODO-reasoning/prompts/opus-prediction-judge.md` (prediction) and `opus-prophecy-judge.md` (prophecy, new). JEPA is **retired** (user decision F). **Read `docs/HANDOFF_<latest-date>.md` first** — it is the authoritative session-to-session state document and where-to-pick-up guide.
 
 ## Tech stack
 
@@ -70,7 +70,7 @@ src/prime_radiant/drafter/spawn.py spawns supacode subagents for card drafting
 [Kedro] autoresearch pipeline: holdout-set training-data assembly
 ```
 
-Three interaction modes: **query**, **story** (Calvino layer), **cross-era prediction**. See `docs/CARD_TO_KG.md` §13 for the tool families and §14 for the proposal lifecycle.
+The diagram above is the **trunk**. On top of it sit four **heads** (each = prompt + judge rubric + eval harness): **query**, **prediction** (`opus-prediction-judge.md`), **prophecy** (`prophecy-composer.md` + `opus-prophecy-judge.md`; registers: Seldon, Delphic, visionary, quatrain, McLuhan, Toffler), and **story** (Calvino; narrator succession = the register menu). Planned trunk extensions: corpus digest + trunk API (`ask(question, head, …)`), `ledger` pipeline (prime movers + tensions), `salience` pipeline (Observatory). Full plan: `docs/PLAN_TRUNK_AND_HEADS.md`. See `docs/CARD_TO_KG.md` §13 for the tool families and §14 for the proposal lifecycle. The reasoning loop is model-agnostic by design — Gemma today, behind an adapter seam; never hardcode a provider in trunk or head logic.
 
 ## Where things stand (what's built vs not)
 
@@ -78,9 +78,9 @@ The gating that used to live here is resolved: all 30 research briefs are accept
 
 **Built and tested** (`src/prime_radiant/`): `kg/` (shred → canonicalize → nodes/edges → temporal walks → DuckDB), `embeddings/` (all four channels), `tools/` (17 tools: 7 `cite_*`, 7 `query_*`, 3 construction; dispatcher validates + routes), `drafter/` (spawn + registry), `cf_workers.py` (live-verified CF client), `jepa/baseline.py` (Tier 0 kNN). Kedro pipelines `ingest_cards` and `embeddings` have real node bodies.
 
-**Not built**: the `autoresearch` pipeline bodies (all 6 nodes raise `NotImplementedError` — judge rubric now drafted, see `phase-4-TODO-reasoning/prompts/opus-prediction-judge.md`); an assembled end-to-end reasoning entrypoint (the `chat_with_tools` ↔ dispatcher primitives exist but nothing wires them into a runnable "ask a question" app); the story/Calvino mode (zero code); Phase 5 smoke-test scripts.
+**Not built**: the trunk API / runnable entrypoint (WS0 — the top priority; `chat_with_tools` ↔ dispatcher primitives exist but nothing wires them into a runnable "ask a question" app); the `autoresearch` pipeline bodies (all 6 nodes raise `NotImplementedError` — now specced as the per-head tournament harness, plan §10); the `ledger` and `salience` pipelines (WS1/WS2); the Divergence Ledger (WS3); the Atlas (WS4); the prophecy and story heads (prompts drafted, no code); Phase 5 smoke-test scripts. **Retired**: JEPA (decision F, 2026-07-18) — `jepa/baseline.py` stays as a yardstick only.
 
-**Active workstream**: Phase 1 card authoring, 255/500. Resume via `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md` (next session: 3.o). After each batch, run `uv run python scripts/bootstrap_aliases.py` before commit — `canonicalize` fails closed on unknown authors/tools and new cards break ingest otherwise.
+**Active workstreams** (see `docs/PLAN_TRUNK_AND_HEADS.md` §3 for phasing): (1) WS0 trunk API; (2) Phase 1 card authoring, 255/500 — **before resuming session 3.o**, update the authoring prompts with the Tensions-heading requirement (plan §5), then resume via `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md`; (3) `scripts/augment_tensions.py` batch pass over the existing 255. After each card batch, run `uv run python scripts/bootstrap_aliases.py` before commit — `canonicalize` fails closed on unknown authors/tools and new cards break ingest otherwise.
 
 ## Subagent dispatching (load-bearing — read before launching anything)
 
@@ -126,9 +126,10 @@ The research/ tree is run by a supervisor agent (`research/SUPERVISOR_PROMPT.md`
 
 ## Document hierarchy (which doc owns what)
 
-- `Prime Radiant.md` — conceptual frame (2-minute read; what the Prime Radiant is per Asimov).
-- `2026-04-27.md` — long-horizon PRD; **Gap Analysis** + **Spike** sections are still current, the rest is being superseded by MVP_PLAN.md. Stays in-place as a journal exception.
-- `MVP_PLAN.md` — today's build plan; supersedes the spike spec in `2026-04-27.md` for the current session.
+- `Prime Radiant.md` — conceptual frame (2-minute read; what the Prime Radiant is per Asimov; includes the 2026-07-18 trunk-and-heads addition).
+- `docs/PLAN_TRUNK_AND_HEADS.md` — **authoritative plan for current scope** (trunk + four heads + six workstreams + decision log A–G). Supersedes the "three interaction modes" framing wherever older docs use it.
+- `2026-04-27.md` — long-horizon PRD; **Gap Analysis** + **Spike** sections are still current, the rest is being superseded by MVP_PLAN.md. Stays in-place as a journal exception. (The Calvino-layer design §193–246 is the story head's spec.)
+- `MVP_PLAN.md` — the original trunk build plan; still authoritative for Tiers 1–4 / Phases 0–5 execution detail; its interaction-mode framing is superseded by PLAN_TRUNK_AND_HEADS.md.
 - `research/README.md` — world-machines lens, folder map.
 - `research/PROGRESS.md` — live status of dispatched research agents (the user's primary visibility).
 - `research/SUPERVISOR_PROMPT.md` — the supervisor's operating manual; treat as authoritative for research dispatch mechanics.

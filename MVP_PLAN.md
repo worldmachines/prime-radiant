@@ -4,6 +4,12 @@
 **Author**: planning pass after project reframe. Reads `docs/CARD_TO_KG.md` (ingest pipeline + KG topology + tool-call protocol — authoritative), `WHAT_THIS_IS.md` (vision), `RESEARCH_AUDIT_BRIEF.md` (live spec), `research/SYNTHESIS.md` §2 (schema baseline), `research/PROGRESS.md` (wave status).
 **Status**: technical plan v2. Supersedes the original Venice-MVP draft (2026-05-22) and the spike spec in `2026-04-27.md`. The "one day" time-cap and the $5–$15 budget caps are dropped — build to fit the right design.
 
+> **Scope update 2026-07-18**: this document remains authoritative for the **trunk** build detail
+> (Tiers 1–4, Phases 0–5), but its "interaction modes" framing and the autoresearch
+> prompt-variant-search intent are superseded by `docs/PLAN_TRUNK_AND_HEADS.md` (trunk + four
+> heads — query / prediction / prophecy / story — plus six new workstreams; autoresearch nodes are
+> now per-head tournament infrastructure; JEPA retired). Read that plan first.
+
 ---
 
 ## TL;DR

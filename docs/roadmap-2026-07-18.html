@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Radiant — Fable Analysis: From Prediction to Prophecy</title>
+<style>
+  :root {
+    --bg: #12100e;
+    --panel: #1c1917;
+    --panel2: #232019;
+    --ink: #e8e2d6;
+    --ink-dim: #a89f8d;
+    --accent: #d4a24e;      /* amber — the oracle's lamp */
+    --accent2: #7fb0a1;     /* verdigris */
+    --danger: #c96a5a;
+    --ok: #8aa86a;
+    --info: #7d9bc0;
+    --border: #3a352c;
+    --code-bg: #14120f;
+    --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    --mono: 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--serif); font-size: 17px; line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 3rem 2rem 14rem; }
+  header h1 { font-size: 2.1rem; margin: 0 0 .3rem; font-weight: 600; letter-spacing: -.01em; }
+  header .sub { color: var(--ink-dim); font-style: italic; margin-bottom: 2rem; }
+  h2 { font-size: 1.45rem; margin: 0 0 1rem; color: var(--accent); font-weight: 600; }
+  h3 { font-size: 1.08rem; margin: 1.4rem 0 .5rem; color: var(--ink); }
+  section.topic {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.8rem 2rem; margin-bottom: 2.4rem;
+  }
+  .secnum { color: var(--ink-dim); font-family: var(--mono); font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; display:block; margin-bottom:.4rem;}
+  .badge {
+    display: inline-block; font-family: var(--mono); font-size: .66rem; letter-spacing: .06em;
+    padding: .13rem .5rem; border-radius: 999px; vertical-align: 2px; margin-right:.3rem;
+    border: 1px solid; text-transform: uppercase;
+  }
+  .b-verified { color: var(--ok); border-color: var(--ok); }
+  .b-inference { color: var(--info); border-color: var(--info); }
+  .b-rec { color: var(--accent); border-color: var(--accent); }
+  .b-decision { color: var(--danger); border-color: var(--danger); }
+  .b-gap { color: var(--danger); border-color: var(--danger); }
+  code, .path {
+    font-family: var(--mono); font-size: .82em; background: var(--code-bg);
+    border: 1px solid var(--border); border-radius: 4px; padding: .08em .35em; color: #d9c9a3;
+    overflow-wrap: anywhere;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 1rem 1.2rem; overflow-x: auto; font-family: var(--mono); font-size: .8rem;
+    line-height: 1.55; color: #cfc4ae;
+  }
+  blockquote {
+    margin: 1rem 0; padding: .6rem 1.2rem; border-left: 3px solid var(--accent);
+    background: var(--panel2); color: var(--ink); font-style: italic; border-radius: 0 6px 6px 0;
+  }
+  blockquote .src { display:block; font-style: normal; font-family: var(--mono); font-size:.7rem; color: var(--ink-dim); margin-top:.4rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92rem; }
+  th, td { border: 1px solid var(--border); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+  th { background: var(--panel2); color: var(--accent); font-weight: 600; font-family: var(--mono); font-size:.78rem; letter-spacing:.05em; text-transform: uppercase;}
+  .tblwrap { overflow-x: auto; }
+  ul { padding-left: 1.3rem; } li { margin-bottom: .45rem; }
+  .card {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 1rem 1.3rem; margin: 1rem 0;
+  }
+  .card h4 { margin: 0 0 .4rem; color: var(--accent2); font-size: 1rem; }
+  .tldr { border-left: 4px solid var(--accent); }
+  .replybox { margin-top: 1.6rem; border-top: 1px dashed var(--border); padding-top: 1rem; }
+  .replybox label { font-family: var(--mono); font-size: .72rem; color: var(--ink-dim); letter-spacing: .08em; text-transform: uppercase; display:block; margin-bottom:.4rem;}
+  textarea {
+    width: 100%; min-height: 74px; background: var(--code-bg); color: var(--ink);
+    border: 1px solid var(--border); border-radius: 6px; padding: .7rem .9rem;
+    font-family: var(--serif); font-size: .95rem; resize: vertical;
+  }
+  textarea:focus { outline: 1px solid var(--accent); }
+  .floater {
+    position: fixed; right: 1.4rem; bottom: 1.4rem; width: 340px; z-index: 50;
+    background: var(--panel); border: 1px solid var(--accent); border-radius: 10px;
+    padding: .9rem 1rem; box-shadow: 0 8px 30px rgba(0,0,0,.55);
+  }
+  .floater label { font-family: var(--mono); font-size:.7rem; color: var(--accent); letter-spacing:.08em; text-transform:uppercase; display:block; margin-bottom:.4rem;}
+  .floater textarea { min-height: 60px; font-size:.88rem; }
+  .btnrow { display:flex; gap:.5rem; margin-top:.6rem; align-items:center;}
+  button.copyall {
+    background: var(--accent); color: #1a150c; border: none; border-radius: 6px;
+    padding: .55rem 1rem; font-family: var(--mono); font-size: .78rem; font-weight: 700;
+    letter-spacing:.05em; cursor: pointer; text-transform: uppercase;
+  }
+  button.copyall:hover { filter: brightness(1.12); }
+  button.minbtn { background:none; border:1px solid var(--border); color:var(--ink-dim); border-radius:6px; padding:.45rem .6rem; font-family:var(--mono); font-size:.7rem; cursor:pointer;}
+  #copystatus { font-family: var(--mono); font-size: .72rem; color: var(--ok); }
+  .kv { display:grid; grid-template-columns: 190px 1fr; gap:.35rem .9rem; font-size:.93rem; margin:.8rem 0;}
+  .kv dt { color: var(--ink-dim); font-family: var(--mono); font-size:.78rem; padding-top:.15rem;}
+  .kv dd { margin:0; }
+  .pill { display:inline-block; background:var(--panel2); border:1px solid var(--border); border-radius:999px; padding:.1rem .6rem; font-family:var(--mono); font-size:.72rem; margin:.12rem .18rem .12rem 0; color:var(--ink-dim);}
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  @media (max-width: 760px){ .two{grid-template-columns:1fr;} .floater{position:static;width:auto;margin-top:2rem;} .kv{grid-template-columns:1fr;} }
+  .hi { color: var(--accent); }
+  .dim { color: var(--ink-dim); }
+  em.term { color: var(--accent2); font-style: italic; }
+  hr.thin { border: none; border-top: 1px solid var(--border); margin: 1.4rem 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Prime Radiant, re-read by Fable</h1>
+  <div class="sub">From a machine that predicts to a machine that prophesies — repo analysis &amp; redesign proposal · 2026-07-17 · <span class="hi">rev 2 — your replies folded in</span></div>
+</header>
+
+<!-- ============ ROUND 2 ============ -->
+<section class="topic" id="r2" style="border-color: var(--accent);">
+  <span class="secnum">§R2 · Round 2 — your answers, folded in</span>
+  <h2>The architecture you actually described: a trunk and heads</h2>
+
+  <p>Your §0 reply dissolves the "reversal" framing. What you described — deterministic tooling → a clean synthesized model → any output head, "like how deep learning models have an embedding onto which the last layer is added" — is a <em class="term">trunk-and-heads</em> architecture:</p>
+
+<pre>                          ┌─ QUERY head        "explain Venice 1500→1700"    (primitives built, unassembled)
+ cards → KG → embeddings  ├─ PREDICTION head   existing Opus rubric + holdout (half-built)
+ + potentials/tensions    ├─ PROPHECY head     composer + salience judge (§6, approved)
+ ═══════ THE TRUNK ══════ ├─ STORY head        Calvino, graph-constrained, narrator succession
+ deterministic, citable,  └─ … future heads    (each head = prompt + judge + eval, nothing more)
+ versioned; the 17 tools
+ are its API</pre>
+
+  <p><strong>The founding commitment survives intact:</strong> "model, not prophecy" remains true <em>of the trunk</em> — revisable, deterministic, citable. Prophecy, prediction, and story are heads that read from it. <span class="path">Prime Radiant.md</span> needs an <em>addition</em> (one paragraph naming the heads), not a reversal. This also resolves the moat question cleanly: every head inherits the trunk's grounding guarantees for free, and heads are cheap to add once the trunk API exists.</p>
+
+  <p><strong>One boundary worth making load-bearing:</strong> your phrase "deterministic answers to varied queries." The 17 tools + KG queries are (and should be tested to remain) fully deterministic; generative synthesis lives only in heads. That determinism is a trunk <em>invariant</em> — it's what lets two different heads cite the same facts and disagree only in register.</p>
+
+  <p><strong>Build-order consequence:</strong> the highest-leverage artifact is now unambiguous — the <strong>trunk API</strong> (the missing runnable entrypoint, already critical-path item #5). Every head becomes a thin layer on it. The prophecy stack of §6 stands as approved, but as <em>one head among peers</em> rather than the new telos.</p>
+
+  <h3>Schema v2 — your §4 reply lifts the conservatism</h3>
+  <p>"Reworking the cards is fine" changes the §4 recommendation from derived-ledger-only to a proper <strong>schema v2</strong>. Candidate first-class additions (the shortlist is decision R2-1 below):</p>
+  <ul>
+    <li><code>tensions</code> — typed objects: counterparty machine, contradiction class, observable rupture signal, phase estimate (mirrored into the derived ledger for relational mining)</li>
+    <li><code>salience</code> — what this machine makes people care about, and what it renders boring (the field the Jetsons test needs; also the ground truth for salience hindcasting)</li>
+    <li><code>legitimacy_basis</code> — authority, ritual, myth: what the machine means to the governed</li>
+    <li><code>interiority</code> — replace the bare boolean with content: what participants believe, fear, want</li>
+    <li><strong>prime-mover annotations on state variables</strong> — compounding? saturating? toward what limit? (the Moore's-law metadata the potentials scan reads directly)</li>
+    <li>actually populate <code>stories_so_far</code></li>
+  </ul>
+  <p><strong>Migration path:</strong> augment-in-place — a batch pass reads each of the 255 existing cards plus its sources and adds the new fields (no re-authoring from scratch); the authoring prompt gains the same fields for the remaining 245; bump schema version, update validators/tests, re-run ingest + embeddings (all derived artifacts regenerate — they're gitignored for exactly this reason). Optionally a fifth embedding channel over tension/salience text.</p>
+
+  <h3>Models — noted, and deferred</h3>
+  <p>Per your §5 reply: the §5 table's model picks are for <em>this ideation</em>, not deployment commitments. Reframed as capability requirements for whatever runs the heads later: ~1M-class context (corpus-digest-in-context), reliable parallel tool calling, batch-tier economics for corpus passes, structured outputs for judge verdicts. Practical consequence: build the trunk API <strong>model-agnostic</strong> — you already speak the OpenAI wire format for Cloudflare; keep an adapter seam so the reasoning core is a config choice, not an architecture choice.</p>
+
+  <h3>Revised decisions <span class="badge b-decision">supersedes §7 A–G</span></h3>
+  <ul>
+    <li><strong>R2-1. Schema v2 shortlist:</strong> which of the six candidate additions make the cut? (All six is defensible; <code>tensions</code> + <code>salience</code> + prime-mover annotations are the minimum that unblocks the prophecy head.)</li>
+    <li><strong>R2-2. Migration timing:</strong> augment the 255 now and author the remaining 245 against v2 (my lean — one migration instead of two), or finish 500 on v1 first?</li>
+    <li><strong>R2-3. Head build order</strong> after the trunk API: query → prediction → prophecy → story (my lean: query is nearly free and exercises the trunk; prediction validates against the existing rubric; prophecy lands third with its evals ready), or pull prophecy forward?</li>
+    <li><strong>R2-4. Autoresearch skeleton:</strong> implement as the per-head eval harness (tournament infra, one rubric per head) rather than the original prediction-only shape — confirm?</li>
+    <li><strong>R2-5. JEPA thread:</strong> formally close (Tier-0 evidence says yes) — still unanswered from round 1.</li>
+    <li><strong>R2-6. Prophecy head defaults:</strong> visionary register primary, Delphic optional — you said §6 "sounds good"; confirming this specific default.</li>
+  </ul>
+
+  <div class="replybox">
+    <label>Reply to §R2 — Round 2</label>
+    <textarea data-section="§R2 Round 2" placeholder="Answers to R2-1 … R2-6, and anything the trunk-and-heads framing gets wrong…"></textarea>
+  </div>
+</section>
+
+<!-- ============ ROUND 3 ============ -->
+<section class="topic" id="r3" style="border-color: var(--accent2);">
+  <span class="secnum">§R3 · Round 3 — decisions locked, and the groundbreaking question</span>
+  <h2>Your decisions, logged</h2>
+
+  <div class="tblwrap"><table>
+    <tr><th>#</th><th>Your call</th><th>Implication</th></tr>
+    <tr><td>A</td><td>Trunk-and-heads addition to <span class="path">Prime Radiant.md</span> — ok</td><td>One-paragraph doc amendment; founding stance intact</td></tr>
+    <tr><td>B</td><td><strong>Tension heading</strong> in existing + future cards</td><td>The lightweight path: a "Tensions" section inside <code>description</code> — batch-augment the 255, add to the authoring prompt for the rest. No schema unpin needed now; the ledger miner harvests headings, and a typed <code>tensions</code> field can be promoted later if the heading format proves stable.</td></tr>
+    <tr><td>C</td><td>Keep Gemma for now</td><td>Gemma stays the cheap query tier; trunk API built model-agnostic (adapter seam), deployment models revisited later per your §5 note</td></tr>
+    <tr><td>D</td><td>Story mode in scope — ok</td><td>Built as a head; the narrator-succession device doubles as the register menu (G)</td></tr>
+    <tr><td>E</td><td>Autoresearch → <strong>tournament</strong></td><td>The 6 stubbed nodes get implemented as per-head eval/tournament infrastructure, not the prediction-only shape</td></tr>
+    <tr><td>F</td><td>JEPA — <strong>retire</strong></td><td>Formally closed; Tier-0 kNN baseline stays as the yardstick artifact, no further investment</td></tr>
+    <tr><td>G</td><td><strong>Several registers</strong> — Seldon, Delphic, etc.</td><td>The composer takes a <code>register</code> parameter. Draft menu: <span class="pill">Seldon</span> probability-flows, crisis points, actuarial calm · <span class="pill">Delphic</span> second-person conditional mirror · <span class="pill">Visionary/Rao</span> salience non sequiturs, negative prophecies · <span class="pill">Quatrain</span> Nostradamus-allegorical compression · <span class="pill">McLuhan</span> aphoristic probes · <span class="pill">Toffler</span> wave analysis. Each register maps to a narrator in the succession device; the judge's <code>address_reflexivity</code> weight flexes per register.</td></tr>
+  </table></div>
+
+  <h2 style="margin-top:2rem;">What would make this groundbreaking</h2>
+  <p>Your question, answered honestly: as built-and-planned, Prime Radiant becomes an excellent research artifact — a well-grounded KG with clever heads. What separates that from a <em>groundbreaking achievement</em> is, in my judgment, that nothing in the current plan produces something <strong>the world has never had before</strong>. Six candidates that would, ranked by novelty-per-effort:</p>
+
+  <div class="card">
+    <h4>1 · The Salience Observatory — make "what people care about" measurable <span class="badge b-rec">highest leverage</span></h4>
+    <p>The prophecy judge's top dimension (<code>salience_anticipation</code>) is currently judge-vibes. Make it <strong>empirical</strong>: build per-decade salience vectors for card concepts from diachronic corpora — Google Books ngrams, newspaper archives, Wikipedia pageview/edit history, search trends. Then the Jetsons test becomes a computation: "flying cars, salience trajectory 1963→2026: peaked 1965, dead by 1980" is <em>data</em>. Two products fall out: (a) an objective scorer for the prophecy tournament, and (b) <strong>SalienceBench</strong> — a public hindcast benchmark ("given 1963's corpus, predict 2026's salience distribution") that other models and humans can enter. <em>Why groundbreaking: nobody has a quantitative eval for anticipating what the future will find interesting. Benchmarks create fields; this one would define prophecy-as-a-capability and make Prime Radiant its reference implementation.</em></p>
+  </div>
+
+  <div class="card">
+    <h4>2 · The Divergence Ledger — a system that tracks its own obsolescence <span class="badge b-rec">the Second Foundation function</span></h4>
+    <p>Asimov's Radiant is defined by <em>revision</em>: the Second Foundation's whole job is updating it as reality diverges. Build that: a continuous intake pass (periodic, cheap) that updates card state variables from the present, checks reality against every registered prediction/prophecy's tolerance bands, and writes a public, timestamped ledger with <strong>three verdict types: right, wrong, and — the one no forecasting system tracks — <em>rendered irrelevant</em></strong> (the question stopped mattering; Rao's failure mode, made first-class). Ledger entries feed back as card revisions, so the trunk metabolizes its own misses. <em>Why groundbreaking: every forecasting shop tracks Brier scores; none tracks ontological obsolescence. A machine with an honest public record of where its categories died would be a new kind of epistemic institution.</em></p>
+  </div>
+
+  <div class="card">
+    <h4>3 · The Walkable Radiant — the atlas interface <span class="badge b-rec">the cultural artifact</span></h4>
+    <p><span class="path">Prime Radiant.md</span> already specifies it: "not a display but an environment, something you inhabit rather than read." Build the navigable atlas: scrub time 1200→2400, watch machines ignite and decay across the map, tension edges reddening as fault lines load, coupling flows animating between eras. Click any (year, place) and the four heads appear as <em>in-situ actions</em> — explain this, predict from here, prophesy from here, tell me this city's story (Calvino pins ARE locations). Your CF stack + the stale website are the natural substrate. <em>Why groundbreaking: this is the difference between having psychohistory and making someone <strong>feel</strong> it. Demos of this kind — the map you can walk — are what turn research projects into things the world points at.</em></p>
+  </div>
+
+  <div class="card">
+    <h4>4 · Intervention windows — counterfactual branching on the trunk</h4>
+    <p>The fictional Radiant shows "the phase space of possible interventions" — crisis points and intervention windows, not just trajectories. The cards already carry <code>pearl_rung</code> tags; add the tool that uses them: <code>counterfactual_branch(card, year, intervention)</code> — weaken/remove/rewire a machine at year T, re-run the heads on the branched graph, diff the outputs. Combined with the tension ledger, the system can search for <strong>minimal interventions that defuse or accelerate a fault line</strong> — Seldon crises located mechanically. <em>Why groundbreaking: it converts structural history from a forecasting surface into an intervention-design surface — the actual psychohistory move, and the part of <span class="path">WHAT_THIS_IS.md</span> ("a tool for intervention") that currently has zero machinery.</em></p>
+  </div>
+
+  <div class="card">
+    <h4>5 · The Prophecy Almanac — an annual, sealed, accountable slate</h4>
+    <p>Package the registered open prophecies as a yearly publication: each edition carries a slate of prophecies across registers and horizons (2030 / 2040 / 2076), hash-committed on release; each edition opens by grading its predecessors against the Ledger and the Observatory. <em>Why groundbreaking: it gives the machine a public track record — the one thing that historically separates oracles taken seriously from content. Also the natural publication vehicle for the Calvino stories.</em></p>
+  </div>
+
+  <div class="card">
+    <h4>6 · Panels of irreconcilable priors — branch maps, not consensus</h4>
+    <p>Staff each head with a panel whose priors genuinely conflict (a Marxist reading, a Hayekian, a Latourian, a Rao-ist…), and surface their divergence as structure: the PRD already says "ensemble divergence is the uncertainty signal — the points where the future genuinely branches." Output <strong>branch maps</strong> rather than point outputs; the Atlas renders them as forking paths. <em>Why groundbreaking: interpretive pluralism as architecture rather than aspiration — and it makes the system's uncertainty legible instead of averaged away.</em></p>
+  </div>
+
+  <h3>My recommendation on sequencing</h3>
+  <p>Don't chase all six. The <strong>Observatory (1)</strong> and <strong>Ledger (2)</strong> are the scientific spine — together they make the prophecy claim <em>honest</em> in a way no one can dismiss. The <strong>Atlas (3)</strong> is the front — the thing that makes it legible outside your head. Interventions (4) deepen it intellectually once the trunk API exists; the Almanac (5) and panels (6) ride on top nearly free. Concretely: fold the Observatory into the tournament work (step 6 of the roadmap needs it anyway), start the Ledger the day the first open prophecy is registered, and resurrect the website as the Atlas rather than reconnecting it as a card browser. And one thing <em>not</em> to do: don't scale to 5,000 cards before any of this exists — corpus scale improves the trunk linearly; these six change what the project <em>is</em>.</p>
+
+  <div class="replybox">
+    <label>Reply to §R3 — Groundbreaking directions</label>
+    <textarea data-section="§R3 Groundbreaking" placeholder="Which of the six (if any) enter the roadmap? Disagreements with the ranking?"></textarea>
+  </div>
+</section>
+
+<!-- ============ SECTION 0 ============ -->
+<section class="topic" id="s0">
+  <span class="secnum">§0 · TL;DR</span>
+  <h2>The thesis in one card</h2>
+  <div class="card tldr">
+    <p><strong>Your ask reverses a founding commitment of the repo.</strong> <span class="path">Prime Radiant.md</span> declares <em>"we are building a model (not a prophecy)"</em> and the archived transcript is blunter still: <em>"That is the psychohistory move. Not prophecy. Structural dynamics."</em> Everything downstream — the judge rubric, the card schema, the embeddings — faithfully implements that stance. The system is an excellent <em>prediction skeleton</em> and structurally blind to prophecy.</p>
+    <p><strong>The good news:</strong> the prediction skeleton is not wasted — it is the <em>potentials engine</em> that keeps prophecy from being horoscope. The theory of what to build is already yours: the oracle notes give the <em>map vs vector</em> distinction, and the Rao passage you sent mid-analysis gives the operating principle — <em>"prediction is good for potentials, prophecy is better for kinetics."</em> The cards and KG predict compounding potentials (Moore's-law-shaped prime movers); the prophecy layer speculates the cash-outs, with non-sequitur license. The fix is not a rewrite; it is <strong>three additions and one substitution</strong>:</p>
+    <ul>
+      <li><strong>Substitute</strong> the pre-Fable weak-model machinery (Gemma-4 tool loop, prompt-variant search, tiny token budgets, retrieval-as-context-compression) with a Claude-native reasoning core — long context + prompt caching + tool runner. The 17 tools survive intact.</li>
+      <li><strong>Add a potentials &amp; tension ledger</strong> — a derived corpus of (a) compounding prime-mover variables mined from card snapshots (the "memory bandwidth" analogs) and (b) fault lines / contradictions between machines. The current schema has no representation for either as first-class objects.</li>
+      <li><strong>Add a prophecy composer + prophecy judge</strong> — a second rubric alongside (not replacing) the prediction judge, scoring salience anticipation (the Jetsons test), ontological reach (the memex test), potential-grounding (the Moore's-law test), resonance, and reflexivity. Correctness demoted; <em>interestingness-anticipation</em> promoted to the top of the rubric.</li>
+      <li><strong>Recast story mode</strong> from "art layer, maybe post-MVP" to <em>the delivery vehicle of prophecy</em> — the Calvino/narrator machinery is how a structural claim becomes a great prophecy.</li>
+    </ul>
+  </div>
+  <div class="replybox">
+    <label>Reply to §0 — TL;DR</label>
+    <textarea data-section="§0 TL;DR" placeholder="Reactions to the overall thesis…"></textarea>
+  </div>
+</section>
+
+<!-- ============ SECTION 1 ============ -->
+<section class="topic" id="s1">
+  <span class="secnum">§1 · Where the project actually stands</span>
+  <h2>Verified state <span class="badge b-verified">verified from repo</span></h2>
+
+  <dl class="kv">
+    <dt>Cards</dt><dd>255 / 500 (MM 144 · DM 56 · LM 54; 233 class / 21 instance). Dense (median ~42&nbsp;KB), provenance-rich, schema-valid.</dd>
+    <dt>Built &amp; tested</dt><dd>Schema (1,489-line Pydantic), full ingest→KG→DuckDB, all 4 embedding channels (6 HNSW indices), the 17-tool layer + dispatcher, drafter spawn, CF client with live-verified multi-turn loop. 214 tests pass, 1 xfail.</dd>
+    <dt>Stubbed</dt><dd>All 6 autoresearch nodes (<code>NotImplementedError</code>); judge rubric drafted (<span class="path">opus-prediction-judge.md</span>, v0.1) but unconsumed.</dd>
+    <dt>Zero code</dt><dd><strong>No runnable "ask a question" entrypoint</strong> — <code>chat_with_tools</code> ↔ dispatcher are tested primitives with no caller. Story mode: nothing. Phase-5 smoke scripts: nothing.</dd>
+    <dt>Quality control</dt><dd>Structural correctness rigorously automated; <strong>semantic/historical correctness essentially unverified</strong> — Opus judge sampled on ~5 of 500 cards at batch close.</dd>
+  </dl>
+
+  <h3>The three modes, honestly assessed</h3>
+  <div class="tblwrap"><table>
+    <tr><th>Mode</th><th>Status</th><th>Note</th></tr>
+    <tr><td><strong>Query</strong></td><td>Primitives done, unassembled</td><td>#5 on the handoff critical path already</td></tr>
+    <tr><td><strong>Cross-era prediction</strong></td><td>Half-built</td><td>Construction tools + drafter exist; scoring loop fully stubbed</td></tr>
+    <tr><td><strong>Story (Calvino)</strong></td><td>Zero code, rich design intent</td><td>PRD calls it "part of the art, not a side feature" — narrator succession, POV typology, graph-constrained fiction all specced in <span class="path">2026-04-27.md §193–246</span></td></tr>
+  </table></div>
+
+  <p class="dim">The Northern Italy 1500→1600 spike — once the gating milestone — was retired in <span class="path">research/SYNTHESIS.md</span> in favor of cross-era structural prediction. It comes back later in this document, resurrected as a prophecy benchmark (§6).</p>
+
+  <div class="replybox">
+    <label>Reply to §1 — Current state</label>
+    <textarea data-section="§1 Current state" placeholder="Anything I've mischaracterized about where things stand?"></textarea>
+  </div>
+</section>
+
+<!-- ============ SECTION 2 ============ -->
+<section class="topic" id="s2">
+  <span class="secnum">§2 · The central reframe</span>
+  <h2>Prophecy ≠ prediction — an operational definition</h2>
+
+  <p>The repo commits to prediction; you now want prophecy. Two sources supply the theory, and they describe <strong>two distinct modes</strong> that the system should treat as separate products: your oracle notes give the <em class="term">Delphic mode</em>, and the Rao passage you sent mid-analysis gives the <em class="term">visionary mode</em>. The visionary framing is the sharper constraint, so it leads the rubric design.</p>
+
+  <h3>Mode 1 — Delphic (from your notes): the mirror</h3>
+
+  <blockquote>"An oracle … commodifies the <strong>map</strong> … but cannot supply the <strong>vector</strong>. Direction was never in the map; it is in orientation (the locked heading) plus momentum."
+  <span class="src">essays/synthesis/oracles-dont-steer.md:15</span></blockquote>
+
+  <blockquote>"Croesus of Lydia asked Delphi whether to attack Persia and was told that if he did he would destroy a great empire. He attacked, and destroyed his own. Same oracle, well-formed pronouncement; his orientation … determined how he read and acted on it."
+  <span class="src">essays/synthesis/oracles-dont-steer.md:41</span></blockquote>
+
+  <blockquote>"It retunes everyone's priors <em>between</em> decisions … it is environmental, tidal, market-like … the <strong>sea</strong>, not the captain."
+  <span class="src">essays/synthesis/oracles-dont-steer.md:45 — the performativity of oracles at scale</span></blockquote>
+
+  <h3>Mode 2 — Visionary (Rao, your mid-session note): the imagination expander</h3>
+
+  <blockquote>"The big failure mode for both [prediction and forecast] is not being wrong, but being <strong>rendered irrelevant</strong> by events and developments that were too non sequitur-ish or ontologically inconceivable to model at all."
+  <span class="src">Rao, prophecies-vs-predictions (sent 2026-07-17)</span></blockquote>
+
+  <blockquote>"A prophecy makes up precise and kinda random non sequiturs that are beyond tractable predictive models to meaningfully produce … It expands the imagination by speculating over a much fuller range of possibilities <em>and priorities</em> … It is indifferent to narrative coherence … Their biggest failure is <strong>failing to anticipate what will or will not be interesting</strong> about the future. What we will or will not care about."
+  <span class="src">ibid.</span></blockquote>
+
+  <blockquote>"Predictions about prime-mover type causes … open up new vistas for prophecy. <strong>Prediction is good for potentials, prophecy is better for kinetics.</strong>"
+  <span class="src">ibid. — the Moore's-law / memory-bandwidth program</span></blockquote>
+
+  <p>The calibration examples, as design anchors: <strong>The Jetsons</strong> = failed prophecy (bet flying cars would be significant and traditional families durable; missed post-industrial civilization — wrong about <em>salience</em>, with signs visible in 1963). <strong>Vannevar Bush's memex</strong> = successful prophecy (landed on what turned out to be interesting). <strong>"Computers" → "internet"</strong> = the dominant-conceptual-category shift no 1950s extrapolation of "big powerful computers" would produce — and Rao's own negative prophecy for 2040 ("AI as big models will be boring background; if it's top-3 it will be in an unimagined form not called AI") is exactly this shape, one category-generation forward.</p>
+
+  <p><strong>Working definition</strong> <span class="badge b-inference">inference — synthesizing both modes</span> — a <em class="term">great prophecy</em>:</p>
+  <ol>
+    <li><strong>bets on the salience landscape</strong>, not the event landscape — what a future observer will and won't care about, including <em>negative prophecies</em> ("X will not matter");</li>
+    <li><strong>reaches beyond the current ontology</strong> — names or gestures at a category that doesn't exist yet (the memex property), with license for precise non sequiturs;</li>
+    <li><strong>cashes out a real compounding potential</strong> — anchored to a prime-mover variable the corpus can actually track (the Moore's-law property; this is what separates it from horoscope);</li>
+    <li><strong>compresses aphoristically</strong> — poetic, allegorical, pattern-matchable; indifferent to narrative coherence <em>and to falsification</em>;</li>
+    <li>optionally, in Delphic register: <strong>addresses a positioned hearer</strong> (the Croesus mirror) and <strong>anticipates its own circulation</strong> (self-fulfilling / self-defeating / tidal).</li>
+  </ol>
+
+  <div class="tblwrap"><table>
+    <tr><th></th><th>Prediction (what's built)</th><th>Prophecy (what you want)</th></tr>
+    <tr><td>Claim shape</td><td>Point/class forecast + timing band, over known unknowns</td><td>Precise non sequitur, salience bet, or conditional pronouncement — sprinkled "FUDily" over the future</td></tr>
+    <tr><td>Judged by</td><td>Calibration, Brier, class-accuracy, citation hygiene</td><td>Pattern-matching, not correctness testing: did it anticipate what became <em>interesting</em>?</td></tr>
+    <tr><td>Failure mode</td><td>Being wrong — or worse, being <strong>rendered irrelevant</strong> by the ontologically inconceivable</td><td>Being <strong>uninteresting</strong> — the Jetsons failure: projecting today's categories of care forward</td></tr>
+    <tr><td>Ontology</td><td>Fixed — the model's category system</td><td>Generative — expects the dominant conceptual category to be replaced ("computers" → "internet")</td></tr>
+    <tr><td>Division of labor</td><td><strong>Potentials</strong> — compounding prime-mover causes (transistor density, memory bandwidth)</td><td><strong>Kinetics</strong> — the unpredictably imaginative cash-outs of those potentials</td></tr>
+    <tr><td>Hearer</td><td>None — spectator's view</td><td>Delphic register: second person, a mirror (Croesus); visionary register: everyone's priors, tidally</td></tr>
+    <tr><td>Form</td><td>"Persia falls in 546 BC, p=0.7"</td><td>"If you cross the Halys, a great empire will fall" · "By 2040 nobody will say 'AI'"</td></tr>
+  </table></div>
+
+  <p><strong>Important nuance:</strong> prophecy's rigor doesn't disappear — it <em>relocates</em>. Correctness-rigor moves down into the potentials layer (the compounding variable must be real and cited); what replaces it up top is <em>salience discipline</em> — the hard, checkable-in-hindsight question of what a future observer will care about. A prophecy with neither is a horoscope, and the existing anti-reward-hacking machinery (§3) is what enforces the floor.</p>
+
+  <p><span class="badge b-gap">notes gap</span> Your corpus has <strong>no performativity backbone</strong> (no Merton self-fulfilling prophecy, no Soros reflexivity, no MacKenzie <em>An Engine, Not a Camera</em>) and <strong>no Calvino note at all</strong> — both flagged by the search agent as deliberate gaps worth filling before designing the reflexivity dimension and story mode.</p>
+
+  <div class="replybox">
+    <label>Reply to §2 — Definition of prophecy</label>
+    <textarea data-section="§2 Prophecy definition" placeholder="Does this three-property definition match your intent? What would you add or cut?"></textarea>
+  </div>
+</section>
+
+<!-- ============ SECTION 3 ============ -->
+<section class="topic" id="s3">
+  <span class="secnum">§3 · The machinery as it stands</span>
+  <h2>Everything currently optimizes for epistemic hygiene — keep it as the floor</h2>
+
+  <p><span class="badge b-verified">verified</span> The Opus judge rubric (<span class="path">phase-4-TODO-reasoning/prompts/opus-prediction-judge.md</span>) is a genuinely well-designed <em>prediction</em> evaluator. Its six dimensions (<code>identity_anticipation</code>, <code>mechanism_grounding</code>, <code>temporal</code>, <code>topological_fit</code>, <code>specificity</code>, <code>emergence_plausibility</code>) and seven hard-fails (leakage, clone-prediction, judge-directed content…) define "good" as:</p>
+  <blockquote>A falsifiable, class-correct, mechanistically-derived prediction that could have been honestly made from the pre-pivot subgraph alone — <strong>and narrative quality is explicitly forbidden from grading.</strong></blockquote>
+
+  <p>That last clause is the whole story. The rubric's core anxiety is reward-hacking (leakage checked <em>first</em>, generic-stub farms caught by a discrimination test) — a prophecy machine needs all of that <em>and then some</em>, because prophecy is even easier to fake than prediction.</p>
+
+  <div class="two">
+    <div class="card">
+      <h4>Keep — the grounding moat</h4>
+      <ul>
+        <li>Anti-leakage &amp; hard-fail discipline (PF1–PF7)</li>
+        <li>The discrimination test (true-pair minus shuffled-pair) — generalizes beautifully to prophecy: <em>swap the addressed hearer and the score should drop</em></li>
+        <li>Holdout/hindcast design (H1–H5 resolved, P1–P5 open, Brier ≤ 0.16)</li>
+        <li>Citation primitives (<code>cite_trace</code>, <code>cite_diffusion</code>) — the receipts behind the pronouncement</li>
+        <li>The three framework-native generators (heretic-finder, bug→feature inverter, machine-space adjacency)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Missing — the prophecy layer</h4>
+      <ul>
+        <li>No dimension rewards naming a <em>tension</em> or fault line</li>
+        <li>No concept of an addressed hearer (all outputs are spectator-view)</li>
+        <li>No concept of <em>salience</em> — nothing models what an era cares about, or predicts the caring</li>
+        <li>No resonance/compression signal (the rubric bans it); no license for the productive non sequitur — <code>specificity</code> + hard-fails actively punish it</li>
+        <li>No reflexivity: performativity appears in the whole repo only once, as an <em>engineering hazard</em> to log (<span class="path">dator-four-archetypes/findings.md:214</span>)</li>
+      </ul>
+    </div>
+  </div>
+
+  <p><span class="badge b-rec">recommendation</span> Don't touch the prediction judge — but re-aim what it gates. The grounding requirement moves from <em>outcome claims</em> to <em>potentials</em>: a prophecy must cite the compounding prime-mover variable(s) and tension(s) it cashes out (checkable against the corpus), while its <strong>kinetics get non-sequitur license</strong> — explicitly exempt from the prediction judge's specificity and falsifiability tests. Rao's division of labor, implemented as a two-layer gate: <em>potentials with receipts, kinetics with wings.</em></p>
+
+  <div class="replybox">
+    <label>Reply to §3 — Prediction machinery</label>
+    <textarea data-section="§3 Prediction machinery" placeholder="Agree with keep/missing split? Anything in the current rubric you'd drop entirely?"></textarea>
+  </div>
+</section>
+
+<!-- ============ SECTION 4 ============ -->
+<section class="topic" id="s4">
+  <span class="secnum">§4 · The schema blind spot</span>
+  <h2>Cards cannot represent what prophecy is made of</h2>
+
+  <p><span class="badge b-verified">verified</span> The card ontology is quantitative-categorical (~150 fields, 55 enums, a closed 51-name state-variable registry). Everything hermeneutic is exiled to the prose <code>description</code>, which only <em>one</em> of four embedding channels reads — compressed once, lossily, into 768 dims. Specifically absent:</p>
+
+  <div class="tblwrap"><table>
+    <tr><th>Dimension</th><th>Best the schema can do today</th></tr>
+    <tr><td><strong>Tension / contradiction between machines</strong></td><td><code>RelationType</code>: symbiotic / parasitic / competitive / neutral. No first-class contradiction, dialectic, or generative-tension object.</td></tr>
+    <tr><td><strong>Teleology / direction</strong></td><td><code>motor</code> — a 4-value enum. The flagship LM claim ("no telos") is encodable only as <code>null</code> — as absence, never as positive structure.</td></tr>
+    <tr><td><strong>Actor interiority</strong></td><td><code>has_interiority</code> — a single boolean (true on 235/255 cards). Nothing behind it.</td></tr>
+    <tr><td><strong>Self-reference / looping</strong></td><td>Nothing. A card cannot encode that its own circulation is part of the system it describes.</td></tr>
+    <tr><td><strong>Legitimacy / sacredness / myth</strong></td><td>Collapses into a <code>REL</code> mode-tag and <code>purification_index</code>.</td></tr>
+    <tr><td><strong>Narrative arc</strong></td><td><code>stories_so_far</code> exists (Place-only) — used in <strong>0 of 255 cards</strong>.</td></tr>
+  </table></div>
+
+  <p><span class="badge b-rec">recommendation</span> <strong>Do not unpin the schema and do not rework 255 cards.</strong> The schema is pinned for good reasons and the cards' typed layer is fine at what it does. Instead, add a <em class="term">derived tension layer</em>:</p>
+
+  <div class="card">
+    <h4>The Tension Ledger (new derived artifact, not hand-authored)</h4>
+    <p>A corpus-wide Fable/Opus pass reads card <em>pairs and clusters</em> (full YAML, prose included) and emits typed <strong>fault-line records</strong>: contradiction class, the machines involved, the load-bearing coupling, the observable that would signal rupture, and a phase estimate. Candidate contradiction classes fall straight out of the existing ontology:</p>
+    <ul>
+      <li><strong>Zombie load-bearing</strong> — Dusk machine that Day/Dawn machines still <code>zombie_dependency</code> on (rupture = the classic prophecy shape: "the thing you rely on is already dead")</li>
+      <li><strong>Telos–flow contradiction</strong> — stated <code>motor</code>/target diverges from what the input/output flows actually do</li>
+      <li><strong>Coupling-strength divergence</strong> — paired machines whose snapshot trajectories are pulling apart while the coupling is marked strong</li>
+      <li><strong>Legitimacy debt</strong> — machines whose extraction (<code>parasitic_extraction</code>) outruns any REL/legitimacy-bearing coupling</li>
+      <li><strong>Heretic incubation</strong> — Dawn-machine heretics forming inside a Day machine (Rao's Hume-&amp;-Smith dynamic, already in your notes)</li>
+    </ul>
+    <p>Storage: a new DuckDB table + one new embedding channel over tension records. This becomes the primary retrieval surface for the prophecy composer — <em>prophecies are retrieved from the tension ledger, cited against the card layer.</em></p>
+  </div>
+
+  <p><span class="badge b-decision">decision</span> For the remaining 245 cards: (a) author them unchanged, (b) first make one cheap edit to the authoring prompt — require a "<strong>Tensions</strong>" heading inside <code>description</code> (no schema change, immediately harvestable by the tension miner), or (c) cap at 255 and spend the budget on the tension layer instead. My lean: <strong>(b)</strong> — the marginal card is worth less than the marginal tension, but MM/DM coverage gaps still matter for grounding.</p>
+
+  <div class="replybox">
+    <label>Reply to §4 — Schema &amp; tension layer</label>
+    <textarea data-section="§4 Schema / tension layer" placeholder="Card plan (a/b/c)? Reactions to the Tension Ledger design?"></textarea>
+  </div>
+</section>
+
+<!-- ============ SECTION 5 ============ -->
+<section class="topic" id="s5">
+  <span class="secnum">§5 · Fable-era architecture</span>
+  <h2>What the pre-Fable constraints cost you, and what to swap</h2>
+
+  <p><span class="badge b-verified">verified</span> The architecture is a faithful artifact of its constraints: a deliberately cheap 26B MoE reasoning model (~$0.002/query), <code>max_turns=10</code> / <code>max_tokens=2048</code> budgets, a bespoke dispatcher that validates JSON <em>strings</em> because "the model can still emit malformed JSON," a four-channel retrieval stack whose main job is squeezing a subgraph into a small context, and a prompt-variant mutation search (<code>rank_variants</code>) that exists because the weak model can't be fine-tuned. None of these constraints still bind.</p>
+
+  <div class="tblwrap"><table>
+    <tr><th>Component</th><th>Pre-Fable role</th><th>Fable-era verdict</th></tr>
+    <tr><td>Gemma-4 tool loop (<span class="path">cf_workers.py</span>)</td><td>Cheap reasoning core</td><td><strong>Replace</strong> with Anthropic SDK tool runner (<code>client.beta.messages.tool_runner</code>). Your 17 tools + dispatcher survive as the tool implementations; add <code>strict: true</code> schemas and drop the string-validation paranoia. Optionally keep Gemma as a free tier for casual queries.</td></tr>
+    <tr><td>Retrieval stack (4 channels, HNSW, subgraph digests)</td><td>Load-bearing context compression</td><td><strong>Demote to citation index.</strong> A digest of all 500 cards (~1–2&nbsp;KB each ≈ 150–250K tokens) fits in a 1M context and prompt-caches with a 1h TTL — the model sees the <em>whole civilization at once</em> and uses <code>fetch_card_payload</code> for deep dives. Corpus-at-a-glance is qualitatively different reasoning than 10 retrieved neighbors.</td></tr>
+    <tr><td>Autoresearch prompt-variant search</td><td>Poor-man's RL over a weak model</td><td><strong>Repurpose</strong> as prophecy-tournament infrastructure (§6). Mutation search over prompts for a frontier model is low-yield; a judged tournament over <em>outputs</em> is high-yield.</td></tr>
+    <tr><td>node2vec / TF-IDF channels, JEPA thread</td><td>Structure extraction</td><td><strong>Keep as-is, stop investing.</strong> Cheap, built, useful for <code>retrieve_similar</code>. Tier-0 already showed only semantic/triple carry exploitable structure — this answers the handoff's open question #5: drop JEPA.</td></tr>
+    <tr><td>Judges (already targeting <code>claude-opus-4-8</code>)</td><td>Rationed to 5 cards</td><td><strong>Scale up via Batch API</strong> (50% off): run the card-quality judge over the whole corpus — the "semantic correctness essentially unverified" gap closes for roughly the cost of a dinner. Use structured outputs (<code>messages.parse</code> + your existing Pydantic) for verdicts instead of prayer-parsed JSON.</td></tr>
+    <tr><td>Embeddings (CF embeddinggemma)</td><td>768d semantic channel</td><td><strong>Keep.</strong> Cheap and fine; no reason to churn.</td></tr>
+  </table></div>
+
+  <h3>Model tiering <span class="badge b-rec">recommendation</span></h3>
+  <div class="tblwrap"><table>
+    <tr><th>Task</th><th>Model</th><th>Why</th></tr>
+    <tr><td>Mechanical extraction, digest generation</td><td>Haiku 4.5</td><td>$1/$5 — bulk work</td></tr>
+    <tr><td>Card authoring, tension mining, judging</td><td>Opus 4.8 (+ Batch)</td><td>$5/$25, halved in batch; the workhorse</td></tr>
+    <tr><td>Prophecy composition &amp; final judge panel</td><td>Fable 5, effort <code>high</code>/<code>xhigh</code></td><td>$10/$50 — the one place where ceiling capability is the product. Note: always-on thinking, 30-day retention requirement, minutes-long turns are normal.</td></tr>
+  </table></div>
+
+  <p class="dim">Cost reality check: a full prophecy run (cached 200K-token corpus digest + tool calls + composition) lands in the $1–5 range per prophecy, not $0.002. That is the correct trade — you wanted <em>great</em>, and the pre-Fable design spent architecture to save pennies.</p>
+
+  <div class="replybox">
+    <label>Reply to §5 — Architecture swaps</label>
+    <textarea data-section="§5 Architecture" placeholder="OK to replace the Gemma loop? Keep a cheap Gemma tier? Any component you'd protect?"></textarea>
+  </div>
+</section>
+
+<!-- ============ SECTION 6 ============ -->
+<section class="topic" id="s6">
+  <span class="secnum">§6 · The prophecy stack</span>
+  <h2>Four layers, one tournament, and a resurrection</h2>
+
+  <div class="card">
+    <h4>Layer 1 — Structural claims &amp; potentials (exists, half-built)</h4>
+    <p>The current prediction path: pre-pivot subgraph → generators → <code>propose_machine_stub</code> + citations → prediction judge ≥ 0.5. Unchanged, finished per the existing critical path. This layer owns everything Rao calls <em>potentials</em>.</p>
+  </div>
+
+  <div class="card">
+    <h4>Layer 2 — Potentials &amp; tension ledger (new, §4)</h4>
+    <p>Two derived corpora, both minable from what's already built. <strong>(a) Prime-mover scan:</strong> sweep the 51-variable state registry across all <code>phase_snapshots</code> for compounding trajectories — the transistor-density / memory-bandwidth analogs of civilizational machinery (literacy rate, energy density, coordination cost, container throughput, model-training compute…). Each confirmed prime mover spawns a standing <em>prophecy brief</em>: "what proper prophecies are suggested by its trends?" — Rao's closing question, made into a pipeline node. <strong>(b) Fault-line mining:</strong> the tension ledger of §4. Prophecy subjects come from (a) × (b): a compounding potential meeting a structural contradiction is where kinetics get non-obvious.</p>
+  </div>
+
+  <div class="card">
+    <h4>Layer 3 — Prophecy composer (new)</h4>
+    <p>Input: a potentials brief + fault lines, and (Delphic register only) an <strong>addressed hearer</strong> — a position in the graph: era, phase, machine, POV (the story mode's <code>(era, year, city, POV)</code> tuple, generalized). Output, in either register:</p>
+    <ul>
+      <li><strong>Visionary register (primary):</strong> precise non sequiturs cashed out from the cited potential — including <em>negative prophecies</em> ("by 2040, X will be boring background") and <em>category-succession prophecies</em> (name the "internet" to the corpus's "computers"). Explicitly indifferent to narrative coherence; aphoristic compression is the target form. The composer is <em>instructed</em> to escape the corpus's ontology — the cards supply the launch pad, not the landing zone.</li>
+      <li><strong>Delphic register:</strong> conditional, era-phase-diagnostic, second-person, tolerance bands surfaced (your DF-seeding note: <em>"the tolerance band is the +20/−30 margin made visible"</em>), with a reflexivity self-assessment: <em>if this circulates, is it self-fulfilling, self-defeating, or tidal — and for whom?</em></li>
+    </ul>
+    <p>The narrator-succession device (Wanderer → Chronicler → Historian → Documentarian → Cartographer) earns its keep here: <strong>the narrator is the prophetic voice, era-matched.</strong> Story mode stops being decoration; it is the interface — and Rao's pointer to speculative-SF-that-isn't-didactic is the register spec for it.</p>
+  </div>
+
+  <div class="card">
+    <h4>Layer 4 — Prophecy judge (new rubric, draft dimensions)</h4>
+    <div class="tblwrap"><table>
+      <tr><th>Dimension</th><th>w</th><th>Question</th></tr>
+      <tr><td><code>salience_anticipation</code></td><td>0.30</td><td>The Jetsons test: does it bet on what a future observer will and won't <em>care about</em> — questioning the persistence of today's categories of care rather than projecting them forward? Negative prophecies score here.</td></tr>
+      <tr><td><code>ontological_reach</code></td><td>0.20</td><td>The memex test: does it name or gesture at a category beyond the corpus's current ontology — the "internet" to its "computers"? Productive non sequiturs rewarded, not punished.</td></tr>
+      <tr><td><code>potential_grounding</code></td><td>0.20</td><td>The Moore's-law test: is it cashed out from a cited compounding prime-mover in the ledger? This is the anti-horoscope floor — the one place correctness-rigor still bites.</td></tr>
+      <tr><td><code>resonance</code></td><td>0.15</td><td>Aphoristic, allegorical, pattern-matchable compression — an image that carries the structure. Narrative coherence explicitly <em>not</em> required and not rewarded.</td></tr>
+      <tr><td><code>era_invariance</code></td><td>0.08</td><td>The Seldon test: would event-level deviations leave it standing?</td></tr>
+      <tr><td><code>address_reflexivity</code></td><td>0.07</td><td>Delphic register only: the Croesus mirror + anticipating its own circulation</td></tr>
+    </table></div>
+    <p><strong>Hard-fails,</strong> inheriting the anti-hacking discipline: <em>Jetsons-fail</em> (projects current categories of care forward unexamined — flying-car significance), <em>horoscope-generic</em> (caught by a swapped-era/swapped-hearer discrimination test — the existing shuffled-pair trick, generalized), <em>event-cosplay</em> (a point prediction dressed in portentous language), <em>unmoored</em> (cites no ledger potential), plus the existing leakage/injection checks. Note what is deliberately <strong>absent</strong> from the hard-fail list: wrongness. Falsification is not this layer's failure mode.</p>
+  </div>
+
+  <h3>Evaluation: the hindcast prophecy tournament <span class="badge b-rec">recommendation</span></h3>
+  <p>All hindcasts are scored against <strong>the target year's salience landscape</strong> (what that year actually cared about), not just its event record — that is what makes them prophecy benchmarks rather than prediction benchmarks re-labeled.</p>
+  <ul>
+    <li><strong>1963 → 2026: the anti-Jetsons run.</strong> Seed with MM-Day-era cards; the deliverable is the prophecy The Jetsons should have been — post-industrial work, transformed family, the signs "visible in 1963." Ground truth = what 2026 cares about. The cleanest possible test of <code>salience_anticipation</code>.</li>
+    <li><strong>1945 → 2000: the memex run.</strong> Can the system, from mid-century cards, land on something in the memex/internet family — a category-succession prophecy? Ground truth includes the "computers"→"internet" conceptual handover.</li>
+    <li><strong>1995 → 2025, "the prophecy of what follows Fiat Progress."</strong> The elegant part: <strong>Rao's own world-machines essays are the ground-truth great prophecy</strong> — written from inside, structurally right about the Divergence turn, resonant enough that you built a repo about them. Blind the system to post-1995 cards and judge against Rao-as-reference-class. If it can't get within sight of the reference prophecy, the composer isn't ready.</li>
+    <li><strong>Venice 1500 → 1600 — the retired spike, resurrected as prophecy.</strong> Same seed graph the original spike specced, same Chronicler narrator, but the deliverable is the great prophecy of Venice's Dusk (which a 1500 observer <em>could</em> have made: the Portuguese route, the Arsenale's ossification, Antwerp). The original 5-item scorecard becomes the era-invariance check.</li>
+    <li><strong>Registered open prophecies:</strong> P1–P5 (2030–2040) sealed and timestamped — plus a 2040 salience slate seeded by Rao's own negative prophecy ("AI-as-big-models will be boring background"), with the system asked to extend it from the prime-mover briefs (memory bandwidth being the worked example). Resolution grades salience, not events. A prophecy machine that won't register open prophecies is a horoscope machine.</li>
+  </ul>
+
+  <p><span class="badge b-inference">inference</span> Tournament mechanics repurpose the autoresearch skeleton: N compositions from different lenses (one per prime-mover brief × contradiction class), a judge panel with diverse lenses rather than N identical scorers, top candidates kept <em>unsynthesized</em> — prophecy is FUD-sprinkled plural by design, so the output is a slate, not a consensus. The <code>rank_variants</code> plumbing becomes <code>rank_prophecies</code>.</p>
+
+  <div class="replybox">
+    <label>Reply to §6 — Prophecy stack</label>
+    <textarea data-section="§6 Prophecy stack" placeholder="Rubric weights? The Rao-as-ground-truth eval? Registered open prophecies?"></textarea>
+  </div>
+</section>
+
+<!-- ============ SECTION 7 ============ -->
+<section class="topic" id="s7">
+  <span class="secnum">§7 · Roadmap &amp; decisions</span>
+  <h2>Proposed order of work</h2>
+
+  <div class="tblwrap"><table>
+    <tr><th>#</th><th>Step</th><th>Size</th><th>Depends on</th></tr>
+    <tr><td>0</td><td><strong>Amend the founding doc</strong> — <span class="path">Prime Radiant.md</span> from "model, not prophecy" to "the model is the floor; prophecy is the interface." One paragraph; everything else inherits from this stance.</td><td>S</td><td>Decision A</td></tr>
+    <tr><td>1</td><td><strong>Claude reasoning core + the missing entrypoint</strong> — tool runner + corpus-digest-in-cache + <code>ask.py</code>. This was already critical-path item #5; do it on the new stack, not the old one.</td><td>M</td><td>—</td></tr>
+    <tr><td>2</td><td><strong>Full-corpus card-quality judge pass</strong> (Batch API) — close the "semantically unverified" gap on 255 cards before building on them.</td><td>S</td><td>—</td></tr>
+    <tr><td>3</td><td><strong>Authoring-prompt tweak + resume cards</strong> (Tensions heading; session 3.o onward) — if Decision B says continue.</td><td>M</td><td>Decision B</td></tr>
+    <tr><td>4</td><td><strong>Potentials &amp; Tension Ledger v1</strong> — prime-mover scan over the 51-variable registry + snapshots, fault-line miner, contradiction taxonomy, DuckDB tables, batch run over 255.</td><td>M</td><td>1, 2</td></tr>
+    <tr><td>5</td><td><strong>Prophecy composer + judge rubric v0.1</strong> — both registers (visionary primary, Delphic secondary), negative-prophecy support, swapped-era/hearer discrimination test, reflexivity self-assessment.</td><td>M</td><td>4</td></tr>
+    <tr><td>6</td><td><strong>Hindcast tournament</strong> — 1963→2026 (anti-Jetsons), 1945→2000 (memex), 1995→2025 (vs Rao reference), Venice 1500→1600. Scored on salience landscapes.</td><td>L</td><td>5</td></tr>
+    <tr><td>7</td><td><strong>Story mode as prophecy delivery</strong> — narrator succession + graph-constrained composition. Also: write the missing Calvino &amp; performativity notes first (Merton, Soros, MacKenzie) — currently zero source material in your corpus.</td><td>L</td><td>5</td></tr>
+    <tr><td>8</td><td><strong>Register P1–P5 as open prophecies</strong>; finish Layer-1 autoresearch to the existing rubric as the grounding gate.</td><td>M</td><td>5</td></tr>
+  </table></div>
+
+  <h3>Decisions on your desk <span class="badge b-decision">superseded — answer in §R2 instead</span></h3>
+  <p class="dim">Round-1 list kept for reference; your replies resolved A (trunk-and-heads: addition, not reversal), reframed B (schema v2 unlocked → R2-1/R2-2), and deferred C (deployment models revisited later). D is implicitly resolved — story mode is a head. E, F, G carry forward as R2-4, R2-5, R2-6.</p>
+  <ul>
+    <li><strong>A. The stance:</strong> reverse "model, not prophecy" outright, or keep both artifacts — Oracle (read-only model interface) <em>and</em> a named prophetic voice on top? (I lean dual: the model stays honest precisely because the prophecy layer is separate and gated on it.)</li>
+    <li><strong>B. Cards 255→500:</strong> continue unchanged / continue with Tensions heading / cap and pivot budget to the tension layer. (Lean: continue with the heading.)</li>
+    <li><strong>C. Gemma:</strong> retire entirely, or keep as the free/cheap query tier alongside the Claude core?</li>
+    <li><strong>D. Story mode:</strong> confirmed in-scope as the prophecy interface (this reframes the handoff's open question — it's no longer "art layer yes/no")?</li>
+    <li><strong>E. Autoresearch:</strong> implement the 6 nodes as originally specced (prediction-only), or implement them already refactored as tournament infrastructure?</li>
+    <li><strong>F. JEPA thread:</strong> formally close it (Tier-0 evidence says yes)?</li>
+    <li><strong>G. Register balance:</strong> visionary mode leads with Delphic as an optional register (my read of the Rao note), or co-equal products? Affects rubric weights and the composer's default form.</li>
+  </ul>
+
+  <div class="replybox">
+    <label>Reply to §7 — Roadmap &amp; decisions</label>
+    <textarea data-section="§7 Roadmap / decisions" placeholder="Answers to A–F, reordering, vetoes…"></textarea>
+  </div>
+</section>
+
+<footer class="dim" style="font-size:.8rem; margin-top:2rem;">
+  Sources: five parallel exploration passes over the repo (handoff docs, MVP_PLAN, CARD_TO_KG, schema.py, judge prompts, autoresearch stubs, sample cards), your QMD notes corpus, and the Rao prophecies-vs-predictions excerpt you sent mid-analysis. Badge key:
+  <span class="badge b-verified">verified</span> read from files ·
+  <span class="badge b-inference">inference</span> my analysis ·
+  <span class="badge b-rec">recommendation</span> proposed change ·
+  <span class="badge b-decision">decision</span> needs your call.
+  Disposable document — lives in the session scratchpad.
+</footer>
+</div>
+
+<!-- Floating general comment box -->
+<div class="floater" id="floater">
+  <label>General comments (always visible)</label>
+  <textarea id="generalbox" data-section="General comments" placeholder="Anything that doesn't fit a section…"></textarea>
+  <div class="btnrow">
+    <button class="copyall" onclick="copyAll()">Copy all replies</button>
+    <button class="minbtn" onclick="toggleFloater()" id="minlabel">Hide</button>
+    <span id="copystatus"></span>
+  </div>
+</div>
+
+<script>
+function collectReplies() {
+  const parts = [];
+  document.querySelectorAll('textarea[data-section]').forEach(t => {
+    const v = t.value.trim();
+    if (v) parts.push('**' + t.dataset.section + '**\n' + v);
+  });
+  if (!parts.length) return null;
+  return 'Replies to the Prime Radiant prophecy analysis:\n\n' + parts.join('\n\n');
+}
+function copyAll() {
+  const text = collectReplies();
+  const status = document.getElementById('copystatus');
+  if (!text) { status.textContent = 'nothing to copy'; setTimeout(()=>status.textContent='',2000); return; }
+  const done = () => { status.textContent = 'copied ✓'; setTimeout(()=>status.textContent='',2500); };
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) { status.textContent = 'copy failed'; }
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+let minimized = false;
+function toggleFloater() {
+  minimized = !minimized;
+  const box = document.getElementById('generalbox');
+  box.style.display = minimized ? 'none' : '';
+  document.getElementById('minlabel').textContent = minimized ? 'Show' : 'Hide';
+}
+</script>
+</body>
+</html>
