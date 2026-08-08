@@ -246,6 +246,10 @@ def default_model_call(card_id: str, prompt: str, *, retry_note: str | None = No
         tool_schemas=[],
         on_tool_call=_reject_tool_call,
         max_turns=1,
+        # Gemma 4 spends completion budget in its reasoning channel before
+        # emitting content; at the 2048 default it regularly hits
+        # finish_reason=length with empty content on full-card prompts.
+        max_tokens=6144,
     )
     return (result.get("final_message") or "").strip()
 
