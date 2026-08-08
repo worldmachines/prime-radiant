@@ -1,0 +1,200 @@
+"""Head registry — name → prompt source + sidecar expectations.
+
+Plan §2: *every head = a thin layer: prompt + judge rubric + eval harness.*
+The trunk stays the same for all of them; a head contributes (a) a system
+prompt, (b) which of ``register`` / ``pivot_year`` / ``hearer`` / ``panel``
+are meaningful, and (c) the sidecar keys its output is expected to carry.
+
+Only the **query** head is implemented (WS0). The other three are registered
+with the dependency they are waiting on, so ``ask(head="prophecy")`` fails
+with a message that names the missing workstream instead of a bare KeyError.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from .config import project_root
+
+# Registers offered by the prophecy head (decision G, plan §10). Declared here
+# so the CLI can validate ``--register`` before the head itself exists.
+PROPHECY_REGISTERS = (
+    "seldon",
+    "delphic",
+    "visionary",
+    "quatrain",
+    "mcluhan",
+    "toffler",
+)
+
+
+QUERY_SYSTEM_PROMPT = """\
+You are the QUERY head of the Prime Radiant — a civilizational machine \
+simulator. Below the instructions you are given the run context and a view of \
+the knowledge graph assembled for this question: usually one line per Machine \
+Card (id, era/phase, active window, one-line function, recorded tensions), \
+sometimes excerpts of the cards themselves. Treat it as a **partial** view — \
+it is a starting point for the tools, never the whole corpus.
+
+Your job: answer the user's question **from the knowledge graph**, and cite \
+every claim.
+
+How to work:
+1. Locate relevant cards in the context you were given, then confirm and \
+expand with tools before asserting anything. `query_neighbors`, \
+`cards_active_at`, `query_by_property`, `causal_path` and `retrieve_similar` \
+find cards; `fetch_card_payload` and `fetch_snapshot` give you the detail \
+behind a single line.
+2. Cite as you go. Every substantive claim in your final answer must be \
+backed by a `cite_*` call made *before* you write it: `cite_machine` for a \
+card, `cite_coupling` for a link between two cards, `cite_signal` for a \
+numeric state variable, `cite_stress`, `cite_transition`, `cite_trace`, \
+`cite_diffusion` for the corresponding claim shapes.
+3. Use exact card ids as they appear in the index (`machine:...`, \
+`place:...`). Never invent an id; if a card you want does not exist, say so \
+plainly — an honest gap is a valid answer and is more useful than a guess.
+4. Do not speculate about the future. Prediction and prophecy are other \
+heads. You explain what the corpus records.
+
+When you have cited what you need, reply with the answer in prose and make no \
+further tool calls — a turn with no tool calls ends the run. Name the card ids \
+you relied on inline so a reader can follow the citations.
+"""
+
+
+@dataclass(frozen=True)
+class HeadSpec:
+    """One output head's contract with the trunk."""
+
+    name: str
+    summary: str
+    #: Built-in system prompt, or ``None`` when the prompt lives on disk.
+    system_prompt: str | None = None
+    #: Repo-relative path to the head's prompt file (drafted or planned).
+    prompt_source: str | None = None
+    #: Keys the head's ``HeadResult.sidecar`` is expected to carry.
+    sidecar_fields: tuple[str, ...] = ()
+    #: Optional ``ask()`` parameters this head actually reads.
+    accepts: tuple[str, ...] = ()
+    #: ``None`` when implemented; otherwise the blocking dependency, quoted in
+    #: the NotImplementedError.
+    missing_dependency: str | None = None
+    #: Registers this head accepts, if it is register-conditioned.
+    registers: tuple[str, ...] = field(default_factory=tuple)
+
+    @property
+    def implemented(self) -> bool:
+        return self.missing_dependency is None
+
+    def load_prompt(self) -> str:
+        """The head's system prompt (built-in, or read from disk)."""
+        if self.system_prompt is not None:
+            return self.system_prompt
+        if self.prompt_source:
+            path = project_root() / self.prompt_source
+            if path.is_file():
+                return path.read_text(encoding="utf-8")
+            raise NotImplementedError(
+                f"head {self.name!r}: prompt file {self.prompt_source} is missing"
+            )
+        raise NotImplementedError(f"head {self.name!r} has no system prompt")
+
+
+HEADS: dict[str, HeadSpec] = {
+    "query": HeadSpec(
+        name="query",
+        summary="Explain from the KG, cited (WS0).",
+        system_prompt=QUERY_SYSTEM_PROMPT,
+        sidecar_fields=("citations", "queries"),
+        accepts=("pivot_year",),
+    ),
+    "prediction": HeadSpec(
+        name="prediction",
+        summary="Falsifiable forecast scored by the Opus prediction rubric.",
+        prompt_source="phase-4-TODO-reasoning/prompts/opus-prediction-judge.md",
+        sidecar_fields=("claims", "tolerance_bands", "resolution_criteria"),
+        accepts=("pivot_year", "panel"),
+        missing_dependency=(
+            "the WS5 tournament harness — the six autoresearch node bodies "
+            "(src/prime_radiant/pipelines/autoresearch/nodes.py) still raise "
+            "NotImplementedError, and there is no composer prompt beside "
+            "phase-4-TODO-reasoning/prompts/opus-prediction-judge.md (plan §10)"
+        ),
+    ),
+    "prophecy": HeadSpec(
+        name="prophecy",
+        summary="Conditional prophecy slate over six registers (decision G).",
+        prompt_source="phase-4-TODO-reasoning/prompts/prophecy-composer.md",
+        sidecar_fields=(
+            "prime_movers",
+            "tensions",
+            "trigger_set",
+            "armed_fraction",
+            "window",
+            "reflexivity",
+        ),
+        accepts=("register", "pivot_year", "hearer", "panel"),
+        registers=PROPHECY_REGISTERS,
+        missing_dependency=(
+            "WS1 ledger briefs — the prophecy composer takes a brief "
+            "(prime movers × tensions × era context) as input, and "
+            "src/prime_radiant/ledger/ plus the `ledger` Kedro pipeline do not "
+            "exist yet (plan §6, §10)"
+        ),
+    ),
+    "story": HeadSpec(
+        name="story",
+        summary="Calvino layer: (era, year, place, POV) → narrated constraint pack.",
+        prompt_source=None,
+        sidecar_fields=("constraints", "narrator", "cited_cards"),
+        accepts=("register", "pivot_year", "hearer"),
+        missing_dependency=(
+            "WS-S story-head prompts — the narrator-succession register menu "
+            "(Wanderer → Chronicler → Historian → Documentarian → Cartographer) "
+            "has a PRD design (2026-04-27.md §193–246) but no prompt file and no "
+            "code (plan §12)"
+        ),
+    ),
+}
+
+#: Heads that can actually run today.
+IMPLEMENTED_HEADS: tuple[str, ...] = tuple(
+    name for name, spec in HEADS.items() if spec.implemented
+)
+
+
+def get_head(name: str) -> HeadSpec:
+    """Look up a head by name, or raise ``ValueError`` listing the registry."""
+    spec = HEADS.get((name or "").strip().lower())
+    if spec is None:
+        raise ValueError(
+            f"unknown head {name!r}; registered heads: {sorted(HEADS)}"
+        )
+    return spec
+
+
+def resolve_head(name: str) -> HeadSpec:
+    """:func:`get_head`, but refuse heads whose dependencies aren't built.
+
+    Raises ``NotImplementedError`` naming the missing workstream — the plan's
+    phasing is the error message.
+    """
+    spec = get_head(name)
+    if not spec.implemented:
+        raise NotImplementedError(
+            f"the {spec.name!r} head is not built yet: it depends on "
+            f"{spec.missing_dependency}. Implemented heads: "
+            f"{list(IMPLEMENTED_HEADS)}."
+        )
+    return spec
+
+
+__all__ = [
+    "HEADS",
+    "IMPLEMENTED_HEADS",
+    "PROPHECY_REGISTERS",
+    "QUERY_SYSTEM_PROMPT",
+    "HeadSpec",
+    "get_head",
+    "resolve_head",
+]

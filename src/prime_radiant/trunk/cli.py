@@ -1,0 +1,186 @@
+"""``python -m prime_radiant ask "…"`` — the trunk's command line.
+
+Plan §4: *CLI: ``uv run python -m prime_radiant ask "…" --head query``.*
+Prints the answer plus its citations and writes the run's trace JSONL under
+``data/08_reporting/traces/``.
+
+``--dry-run`` swaps in a scripted :class:`~prime_radiant.reasoning.adapter.FakeAdapter`
+that queries the corpus and cites one card without any provider call — an
+offline check that prompt assembly, dispatch, citation extraction and trace
+writing are wired end to end. The live path (Gemma via CF Workers AI) needs
+``CLOUDFLARE_ACCOUNT_ID`` + ``CF_AI_TOKEN`` in ``.env``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from typing import Any, Sequence
+
+from ..reasoning.adapter import (
+    AssistantTurn,
+    FakeAdapter,
+    ReasoningAdapter,
+    build_adapter,
+    final_turn,
+    tool_turn,
+)
+from . import config as trunk_config
+from .api import HeadResult, TrunkError, ask
+from .heads import HEADS, IMPLEMENTED_HEADS
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="python -m prime_radiant ask",
+        description="Ask the Prime Radiant trunk a question through one of its heads.",
+        epilog="heads: "
+        + ", ".join(
+            f"{name} ({'built' if spec.implemented else 'not built'})"
+            for name, spec in HEADS.items()
+        ),
+    )
+    parser.add_argument("question", help="the question, quoted")
+    parser.add_argument(
+        "--head",
+        default="query",
+        choices=sorted(HEADS),
+        help=f"output head (default: query; built: {', '.join(IMPLEMENTED_HEADS)})",
+    )
+    parser.add_argument("--register", default=None, help="prophecy/story register")
+    parser.add_argument(
+        "--pivot-year", type=int, default=None, help="reason as of this year"
+    )
+    parser.add_argument("--hearer", default=None, help="who the output addresses")
+    parser.add_argument(
+        "--panel",
+        default=None,
+        help="comma-separated lens names (WS6; not built yet)",
+    )
+    parser.add_argument("--db", default=None, help="corpus DuckDB path override")
+    parser.add_argument(
+        "--max-turns", type=int, default=None, help="cap on reasoning turns"
+    )
+    parser.add_argument("--trace-dir", default=None, help="where to write the trace JSONL")
+    parser.add_argument("--provider", default=None, help="reasoning provider override")
+    parser.add_argument("--model", default=None, help="reasoning model override")
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="offline wiring check with a scripted adapter (no provider call)",
+    )
+    parser.add_argument(
+        "--json", action="store_true", help="print the HeadResult as JSON"
+    )
+    return parser
+
+
+def _dry_run_adapter(year: int) -> FakeAdapter:
+    """A three-turn script: query the corpus, cite what it found, answer.
+
+    Turn 2 and 3 are callables so they can read the tool response the trunk
+    fed back — that is what makes the dry run a real end-to-end check rather
+    than a fixed transcript.
+    """
+
+    def _first_card_id(messages: Sequence[dict[str, Any]]) -> str | None:
+        for message in reversed(list(messages)):
+            if message.get("role") != "tool":
+                continue
+            try:
+                payload = json.loads(message.get("content") or "{}")
+            except json.JSONDecodeError:
+                continue
+            result = payload.get("result")
+            if isinstance(result, list) and result:
+                first = result[0]
+                if isinstance(first, dict) and first.get("id"):
+                    return str(first["id"])
+        return None
+
+    def cite_turn(messages: Sequence[dict[str, Any]]) -> AssistantTurn:
+        card_id = _first_card_id(messages)
+        if card_id is None:
+            return final_turn(
+                f"[dry run] No cards are active at {year} in this corpus, so there "
+                "was nothing to cite. Tool dispatch and trace writing still ran."
+            )
+        return tool_turn("cite_machine", {"id": card_id, "year": year})
+
+    def answer_turn(messages: Sequence[dict[str, Any]]) -> AssistantTurn:
+        card_id = _first_card_id(messages) or "(none)"
+        return final_turn(
+            f"[dry run] Wiring check passed: the loop queried cards_active_at("
+            f"{year}), cited {card_id}, and reached a final turn without calling "
+            "any model provider. Run without --dry-run for a real answer."
+        )
+
+    return FakeAdapter([tool_turn("cards_active_at", {"year": year}), cite_turn, answer_turn])
+
+
+def _resolve_adapter(args: argparse.Namespace) -> ReasoningAdapter | None:
+    if args.dry_run:
+        return _dry_run_adapter(args.pivot_year or trunk_config.ref_year())
+    if args.provider or args.model:
+        cfg = trunk_config.reasoning_config()
+        return build_adapter(
+            provider=args.provider or str(cfg["provider"]),
+            model=args.model or str(cfg["model"]),
+            max_tokens=int(cfg["max_tokens"]),
+        )
+    return None  # ask() resolves from conf/base/parameters.yml
+
+
+def render(result: HeadResult) -> str:
+    """Human-readable rendering of a head result."""
+    lines = [result.text.strip(), ""]
+    if result.cited_card_ids:
+        lines.append(f"Citations ({len(result.cited_card_ids)}):")
+        lines.extend(f"  - {card_id}" for card_id in result.cited_card_ids)
+    else:
+        lines.append("Citations: none — this answer is uncited (trunk invariant 2).")
+    lines.append("")
+    lines.append(
+        f"head={result.head} turns={result.turn_count} "
+        f"tool_calls={len(result.trace)} stop={result.stop_reason} "
+        f"model={result.provider}:{result.model}"
+    )
+    if result.trace_path:
+        lines.append(f"trace: {result.trace_path}")
+    return "\n".join(lines)
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """Entry point for the ``ask`` subcommand. Returns a process exit code."""
+    args = build_parser().parse_args(list(argv) if argv is not None else None)
+    panel = [p.strip() for p in args.panel.split(",") if p.strip()] if args.panel else None
+
+    try:
+        result = ask(
+            args.question,
+            head=args.head,
+            register=args.register,
+            pivot_year=args.pivot_year,
+            hearer=args.hearer,
+            panel=panel,
+            adapter=_resolve_adapter(args),
+            db_path=args.db,
+            max_turns=args.max_turns,
+            trace_dir=args.trace_dir,
+        )
+    except NotImplementedError as exc:
+        print(f"not built yet: {exc}", file=sys.stderr)
+        return 3
+    except TrunkError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(json.dumps(result.model_dump(mode="json"), indent=2, ensure_ascii=False))
+    else:
+        print(render(result))
+    return 0
+
+
+__all__ = ["build_parser", "main", "render"]

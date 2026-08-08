@@ -41,6 +41,12 @@ from prime_radiant.embeddings.triple import (
     compute_triple_emb as _compute_triple_emb,
 )
 from prime_radiant.cf_workers import DEFAULT_EMBEDDING_MODEL, DEFAULT_REASONING_MODEL
+from prime_radiant.trunk.digest import (
+    build_corpus_digest as build_digest,
+    corpus_manifest_hash,
+    render_jsonl as render_digest_jsonl,
+    render_markdown as render_digest_markdown,
+)
 
 log = logging.getLogger(__name__)
 
@@ -359,7 +365,35 @@ def write_embeddings(
     return manifest
 
 
+def build_corpus_digest(cards: Any) -> tuple[str, str]:
+    """Per-card corpus digest — ``corpus_digest.md`` + its JSONL twin.
+
+    Plan §4 (WS0). Deterministic and **offline**: it needs nothing but the
+    parsed cards, so it runs without ``CF_AI_TOKEN`` alongside the embedding
+    channels (``kedro run --pipeline=embeddings --nodes=build_corpus_digest``
+    produces just this artifact).
+
+    Returns ``(markdown, jsonl)``; both carry the corpus manifest hash
+    (invariant 3), and neither carries a timestamp — an unchanged corpus
+    re-renders byte-identically.
+    """
+    rows = _coerce_card_rows(cards)
+    digests = build_digest(rows)
+    manifest_hash = corpus_manifest_hash(digests)
+    log.info(
+        "corpus digest: %d cards, %d with tensions, manifest sha256:%s",
+        len(digests),
+        sum(1 for d in digests if d.tensions),
+        manifest_hash[:16],
+    )
+    return (
+        render_digest_markdown(digests, manifest_hash),
+        render_digest_jsonl(digests, manifest_hash),
+    )
+
+
 __all__ = [
+    "build_corpus_digest",
     "compute_semantic_emb",
     "compute_state_emb",
     "compute_triple_emb",

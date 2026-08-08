@@ -62,6 +62,19 @@ ingest_errors:
   type: json.JSONDataset
   filepath: data/08_reporting/ingest_errors.json
 
+# --- Corpus digest (WS0 / trunk API — plan §4) ---------------------------- #
+# Written by the `build_corpus_digest` node of the embeddings pipeline. The
+# markdown is the human artefact; the JSONL twin is what `trunk.api.ask`
+# loads to build the in-context corpus index. Both are deterministic and
+# offline (no Cloudflare calls) and carry the corpus manifest hash.
+corpus_digest_md:
+  type: text.TextDataset
+  filepath: data/08_reporting/corpus_digest.md
+
+corpus_digest_jsonl:
+  type: text.TextDataset
+  filepath: data/08_reporting/corpus_digest.jsonl
+
 # --- Tier 2 (embeddings) intermediate datasets ---------------------------- #
 # Per-channel parquet outputs of the embeddings pipeline. Each carries a
 # `card_id` column plus a list-typed embedding column. write_embeddings
