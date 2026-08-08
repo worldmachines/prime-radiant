@@ -15,6 +15,10 @@ def create_pipeline(**kwargs) -> Pipeline:
 
     Order matters — graph_emb_* depend on populated edges, so this pipeline
     must run after ingest_cards. semantic + state + triple are parallelizable.
+
+    ``build_corpus_digest`` (WS0, plan §4) rides along here: it needs only the
+    parsed cards, makes no Cloudflare calls, and produces the trunk's
+    in-context corpus summary.
     """
     return pipeline(
         [
@@ -45,6 +49,13 @@ def create_pipeline(**kwargs) -> Pipeline:
                 outputs=["graph_emb_now", "graph_emb_causal"],
                 name="compute_graph_embs",
                 tags=["embed", "graph", "node2vec"],
+            ),
+            node(
+                func=nodes.build_corpus_digest,
+                inputs="db_cards",
+                outputs=["corpus_digest_md", "corpus_digest_jsonl"],
+                name="build_corpus_digest",
+                tags=["digest", "trunk", "deterministic"],
             ),
             node(
                 func=nodes.write_embeddings,

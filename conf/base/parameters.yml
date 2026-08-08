@@ -25,6 +25,31 @@ cloudflare:
   reasoning_model: "@cf/google/gemma-4-26b-a4b-it"
   embedding_batch_size: 16
 
+# --- Trunk API / reasoning seam (WS0 — plan §4, invariant 4) --------------- #
+# The ONLY place a reasoning provider is named. `trunk.api.ask` builds its
+# adapter from this block via prime_radiant.reasoning.adapter.build_adapter;
+# no trunk or head code may reference a provider directly. Swapping models is
+# a two-line edit here (decision C keeps Gemma for now).
+#   provider: registered adapter name — cf_workers | fake
+#   model: provider-specific model id
+#   max_turns: cap on reasoning turns per ask() call
+#   max_tokens: per-turn completion budget
+#   digest_char_budget: how much of the corpus index travels in the system
+#     prompt; the rest of the corpus stays reachable through the query_* tools
+reasoning:
+  provider: cf_workers
+  model: "@cf/google/gemma-4-26b-a4b-it"
+  max_turns: 8
+  max_tokens: 2048
+  digest_char_budget: 60000
+
+# Where `python -m prime_radiant ask` writes its per-run trace JSONL.
+trace_dir: data/08_reporting/traces
+
+# Corpus digest artefacts (see conf/base/catalog.yml for the Kedro entries).
+corpus_digest_md_path: data/08_reporting/corpus_digest.md
+corpus_digest_jsonl_path: data/08_reporting/corpus_digest.jsonl
+
 # --- Tier 2 (embeddings) parameters --------------------------------------- #
 # Defaults per docs/CARD_TO_KG.md §12. graph_emb.* are already declared
 # above; embedding-specific knobs needed by the pipeline:
