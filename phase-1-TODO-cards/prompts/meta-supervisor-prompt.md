@@ -251,7 +251,9 @@ When the Monitor fires:
   Opus-judge spot-check on 5 (`phase-4-TODO-reasoning/prompts/opus-card-quality-judge.md`) +
   v0.2 systematic-gap escalation check.
 - Whole-corpus audits (`brief.md` §10): lineage-link (zero dangling `successor_of`/`preceded_by`);
-  cross-era (every LM card ≥3 on-disk MM/DM `cross_era_couplings`).
+  cross-era (every LM card ≥3 on-disk MM/DM `cross_era_couplings`); Tensions coverage
+  (`grep -L '## Tensions' data/01_raw/cards/*.yaml` returns empty — every card on disk carries
+  the heading, whether authored with it or batch-augmented by `scripts/augment_tensions.py`).
 - Raw-load all cards into `data/08_reporting/prime_radiant.duckdb` (sanity that the schema round-trips
   through the DB) — or run `uv run kedro run --pipeline=ingest_cards`.
 - Produce `phase-1-DONE-cards/HANDOFF_REPORT.md` (`brief.md` §9); append a "Phase 1 complete" PROGRESS row;
@@ -282,7 +284,9 @@ The meta-supervisor will merge your branch to main — you do NOT touch main, yo
 # Orientation (read in order, in THIS worktree)
 1. phase-1-TODO-cards/brief.md — Phase 1 contract (target 500, floor 200).
 2. phase-1-TODO-cards/prompts/card-authoring-guide.md — the Sonnet sub-subagent SYSTEM PROMPT
-   (722 lines, 29-pitfall reference). Immutable — patches ride in the Live patches block below.
+   (30-pitfall reference, incl. §B.14 Tensions-heading requirement added 2026-08-08 — every new
+   card's `description` must end with a `## Tensions` section). Immutable — patches ride in the
+   Live patches block below.
 3. src/prime_radiant/schema.py — §12.1 invariants; `CrossEraCouplingKind`; `SuccessionType`;
    P29 (do NOT confuse SuccessionType with TransitionPathway — `substrate_jump` is a TransitionPathway).
 4. data/01_raw/cards/ — closest exemplars to imitate (pick by shape: Place / lineage-member /
@@ -348,7 +352,11 @@ go to ONE agent, authored in lineage order). Each dispatch prompt MUST contain:
 3. On HARD-FAIL: sweep §12.1.6 (same-era CrossEraCoupling → intra-era couplings) or fix id-drift
    via Edit; re-validate. A [STUB-target] soft warning for a sibling being authored in a SIBLING
    worktree is admissible (resolves at merge).
-4. Grep sanity on new cards: `motor:` + `parent_machine:` present.
+4. Grep sanity on new cards: `motor:` + `parent_machine:` present + `## Tensions` heading present
+   in `description` (`grep -L '## Tensions' <new-card-paths>` must return EMPTY). A new card
+   missing the Tensions heading is a gate FAIL — fix it (card-authoring-guide.md §B.14: 2–4
+   items, `kind` from the closed enum, non-empty `claim`, observable `rupture_signal`) before
+   commit. Do not commit a card without one.
 5. REGISTER NEW ALIASES (load-bearing — new cards routinely bring authors/tools absent from the
    alias maps; canonicalize fails CLOSED on unknown objects, which breaks the full `ingest_cards`
    pipeline + its e2e tests even though Pydantic + cross-card validators pass):
