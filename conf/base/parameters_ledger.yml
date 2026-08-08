@@ -1,0 +1,63 @@
+# Kedro parameters for the `ledger` pipeline (WS1).
+# Spec: docs/PLAN_TRUNK_AND_HEADS.md §6 + §15.
+#
+# Everything here is deterministic. The ONE exception is ledger.miner, which is
+# shipped disabled — see the note on it below.
+
+ledger:
+  # Keep only names in the canonical state-variable registry (schema.py §10).
+  # Aliases are rewritten to their canonical name before this check.
+  restrict_to_registry: true
+
+  # --- trajectory classifier thresholds --------------------------------- #
+  # The decision rule is documented in full in ledger/prime_movers.py. In brief:
+  # net decline -> decaying; flat -> saturating at the ceiling, else linear;
+  # rising -> saturating if at the declared ceiling, else curvature (n>=3) or a
+  # conservative doubling proxy (n=2).
+  trajectory:
+    # Below this fraction of the variable's range, a net change counts as flat.
+    flat_fraction: 0.02
+    # A value at/above this fraction of its declared bound reads as saturated.
+    # Also used to set the prime-mover threshold trigger in briefs.
+    ceiling_fraction: 0.85
+    # Second-half slope >= accel_ratio x first-half slope -> compounding.
+    accel_ratio: 1.25
+    # Second-half slope <= decel_ratio x first-half slope -> saturating.
+    decel_ratio: 0.75
+    # Two-point series only: curvature is unobservable, so compounding requires
+    # at least this much relative growth across the interval. Deliberately
+    # conservative (a full doubling) — two-point series are also confidence-
+    # discounted, so a proxy call never outranks a measured one.
+    n2_compounding_ratio: 2.0
+    # Used when a state variable declares no confidence of its own.
+    default_point_confidence: 0.5
+
+  # --- brief assembly ---------------------------------------------------- #
+  briefs:
+    # Cap per era, applied after the §15.3 ranking — integrable prime movers
+    # paired with loading-phase tensions survive the cut first.
+    max_briefs_per_era: 12
+    # Mirrors trajectory.ceiling_fraction; sets the prime-mover threshold in
+    # trigger_conditions and the window's fallback opening_signal.
+    ceiling_fraction: 0.85
+    # Size of the decline (as a fraction of range, within one snapshot
+    # interval) that counts as a discharge for an integrable prime mover.
+    discharge_fraction: 0.1
+    # Horizon menus in years, per era. Slow machines get long horizons.
+    horizon_options:
+      MM: [25, 60, 150]
+      DM: [10, 30, 75]
+      LM: [5, 15, 40]
+
+  # --- model-pass tension miner (plan §6) -------------------------------- #
+  # DISABLED BY DEFAULT. This is the pipeline's only non-deterministic node: a
+  # model pass over coupled card pairs that carry no `## Tensions` heading,
+  # proposing candidates marked provenance=mined for review like proposals.
+  #
+  # Enabling it requires a reasoning adapter (WS0) to be wired; the miner never
+  # names a provider itself (trunk invariant 4 — model-agnosticism). With
+  # enabled: false the node is a pure no-op needing no credentials.
+  miner:
+    enabled: false
+    # Cap on coupled pairs sent to the model per run (null = no cap).
+    max_pairs: 200

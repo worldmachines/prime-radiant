@@ -1,0 +1,61 @@
+# Kedro catalog for the `ledger` pipeline (WS1 — Potentials & Tension Ledger).
+# Spec: docs/PLAN_TRUNK_AND_HEADS.md §6 + §15.
+#
+# Kept in a separate file from catalog.yml on purpose: the ledger is a derived
+# corpus layered on the KG, and the split keeps the two workstreams' config from
+# colliding. Kedro's default `catalog*` config pattern picks this up
+# automatically — no settings change needed.
+#
+# The dataset class is prime_radiant.ledger.duckdb_io.LedgerTableDataset. It
+# writes into the SAME corpus DuckDB file as the KG tables, but REPLACES the
+# table contents on every save (the ledger is fully derived, so stale rows from
+# a previous corpus state would be wrong rows).
+
+# --- DuckDB-backed ledger tables ----------------------------------------- #
+ledger_prime_movers:
+  type: prime_radiant.ledger.duckdb_io.LedgerTableDataset
+  filepath: data/08_reporting/prime_radiant.duckdb
+  table: prime_movers
+
+ledger_tensions:
+  type: prime_radiant.ledger.duckdb_io.LedgerTableDataset
+  filepath: data/08_reporting/prime_radiant.duckdb
+  table: tensions
+
+ledger_briefs:
+  type: prime_radiant.ledger.duckdb_io.LedgerTableDataset
+  filepath: data/08_reporting/prime_radiant.duckdb
+  table: briefs
+
+# --- Parquet twins -------------------------------------------------------- #
+# Portable mirrors of the three tables. List/dict columns are JSON-encoded
+# strings so any reader can round-trip them.
+ledger_prime_movers_parquet:
+  type: pandas.ParquetDataset
+  filepath: data/08_reporting/ledger_prime_movers.parquet
+
+ledger_tensions_parquet:
+  type: pandas.ParquetDataset
+  filepath: data/08_reporting/ledger_tensions.parquet
+
+ledger_briefs_parquet:
+  type: pandas.ParquetDataset
+  filepath: data/08_reporting/ledger_briefs.parquet
+
+# --- Run artefacts -------------------------------------------------------- #
+# Parse failures carry card id + reason + severity. This file is the evidence
+# for plan §14.4 (whether the Tensions heading gets promoted to a typed schema
+# field) — keep it after every run.
+tension_parse_failures:
+  type: json.JSONDataset
+  filepath: data/08_reporting/tension_parse_failures.json
+
+# (machine, variable) pairs that could not be fitted, and why.
+prime_mover_skips:
+  type: json.JSONDataset
+  filepath: data/08_reporting/prime_mover_skips.json
+
+# Row counts, trajectory-class mix and per-era brief coverage for the run.
+ledger_manifest:
+  type: json.JSONDataset
+  filepath: data/08_reporting/ledger_manifest.json
