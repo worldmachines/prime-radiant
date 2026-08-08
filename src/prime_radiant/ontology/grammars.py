@@ -273,10 +273,26 @@ class Grammar:
         return f"{self.id}@{self.version}"
 
     def hop_by_binding(self, name: str) -> Hop | None:
+        """The hop that *produces* ``name``.
+
+        Deliberately matches ``binds`` only, not ``binds_edge``: an edge
+        binding is a by-product of its node hop, and callers that render one
+        hop's worth of output per binding must not fire twice for it.
+        """
         for hop in self.hops:
             if hop.binds == name:
                 return hop
         return None
+
+    @property
+    def binding_names(self) -> tuple[str, ...]:
+        """Every name this grammar can bind, in hop order (edges included)."""
+        names: list[str] = []
+        for hop in self.hops:
+            names.append(hop.binds)
+            if hop.binds_edge:
+                names.append(hop.binds_edge)
+        return tuple(names)
 
 
 # --------------------------------------------------------------------------- #

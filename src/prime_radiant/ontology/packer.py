@@ -96,6 +96,11 @@ _MAX_FACTS_PER_CARD = 8
 #: Most path chains rendered in the ``paths`` section.
 _MAX_RENDERED_PATHS = 12
 
+#: Characters :meth:`ContextBundle.render` inserts between two sections. Every
+#: item is charged for it, so a section rendered to exactly its allowance must
+#: reserve it too — otherwise it overflows by two characters and is dropped.
+_SECTION_SEPARATOR = 2
+
 
 @dataclass
 class _Item:
@@ -189,7 +194,10 @@ class PathContextAssembler:
             self.grammar,
             result,
             cards,
-            paths_allowance=int(remaining * self.allocation.get("paths", 0.0)),
+            paths_allowance=max(
+                int(remaining * self.allocation.get("paths", 0.0)) - _SECTION_SEPARATOR,
+                0,
+            ),
         )
         kept, omitted = _apply_budget(
             items, budget=remaining, allocation=self.allocation
@@ -384,34 +392,54 @@ def _facts_for(
 def _render_paths(grammar: Grammar, result: WalkResult, *, allowance: int) -> str:
     """The walked chains, rendered to fit ``allowance``.
 
-    Chains are added highest-rank-first until the allowance is reached, then a
-    count of the remainder. Rendering fewer chains is always preferable to
-    omitting the section: without it the card slices below have no stated
-    reason for being in the window.
+    This section is never dropped whole — without it the card slices below
+    have no stated reason for being in the window — so it degrades in three
+    stages instead: the prose header (description + ranking rule) is dropped
+    first, then chains are added highest-rank-first only while they fit, and
+    the whole thing is hard-truncated as a last resort.
     """
-    header = [
+    essential = [
         f"ONTOLOGICAL PATH — {grammar.key}",
-        _wrap(grammar.description),
-        f"Ranking: {grammar.ranking_note}",
-        "",
         f"{len(result.paths)} bound path(s); the context below is exactly what "
         "these paths touch, not the whole corpus:",
     ]
-    footer = [f"  note: {note}" for note in result.notes]
-    budget = max(allowance - len("\n".join(header + footer)) - 64, 0)
+    prose = [_wrap(grammar.description), f"Ranking: {grammar.ranking_note}", ""]
+    notes = [f"  note: {note}" for note in result.notes]
+
+    head = essential
+    if len(("\n".join(essential + prose))) + 160 <= allowance:
+        head = [essential[0], *prose, essential[1]]
+    used = len("\n".join(head))
+
+    # Reserve room for the "N further paths" line up front, so a single long
+    # chain cannot crowd out the fact that the view is partial.
+    hidden_line = lambda n: f"  … {n} further bound path(s) not shown"  # noqa: E731
+    reserved = len(hidden_line(len(result.paths))) + 1
 
     chains: list[str] = []
-    used = 0
     for index, path in enumerate(result.paths[:_MAX_RENDERED_PATHS]):
         line = f"  {index}. {path.chain()}"
-        if used + len(line) + 1 > budget and chains:
-            break
+        room = allowance - used - reserved - 1
+        if len(line) > room:
+            # One chain can be longer than the entire allowance. Elide that
+            # first chain rather than let it truncate the section out from
+            # under the "N further paths" line.
+            if chains or room < 24:
+                break
+            line = line[: room - 1] + "…"
         chains.append(line)
         used += len(line) + 1
+
     hidden = len(result.paths) - len(chains)
+    tail: list[str] = []
     if hidden > 0:
-        chains.append(f"  … {hidden} further bound path(s) not shown")
-    return "\n".join(header + chains + footer)
+        tail.append(hidden_line(hidden))
+    for note in notes:
+        if used + len(note) + 1 > allowance:
+            break
+        tail.append(note)
+        used += len(note) + 1
+    return "\n".join(head + chains + tail)[:allowance]
 
 
 def _render_card_slice(card: Mapping[str, Any], facts: Sequence[str]) -> str:
@@ -582,8 +610,7 @@ def _apply_budget(
         allowance = int(budget * allocation.get(category, 0.0)) + carry
         spent = 0
         for item in by_category.get(category, []):
-            # +2 for the blank line the bundle joins sections with.
-            cost = item.size + 2
+            cost = item.size + _SECTION_SEPARATOR
             if spent + cost <= allowance and spent_total + cost <= budget:
                 kept.append(item)
                 spent += cost
@@ -608,18 +635,12 @@ def _enforce_hard_cap(bundle: ContextBundle, budget: int) -> ContextBundle:
     if bundle.char_count <= budget:
         return bundle
     sections = list(bundle.sections)
-    while sections and _rendered_size(sections) > budget:
+    # Never pop below one section: at a pathological budget the run context is
+    # truncated rather than the bundle going empty, so the model always learns
+    # the reference year and which grammar produced its window.
+    while len(sections) > 1 and _rendered_size(sections) > budget:
         sections.pop()
-    if not sections:
-        return ContextBundle(
-            sections=(),
-            corpus_manifest_hash=bundle.corpus_manifest_hash,
-            stats={**bundle.stats, "hard_cap_emptied": True},
-            sidecar=bundle.sidecar,
-        )
-    # If even the first section overflows, truncate its content rather than
-    # returning an empty bundle — the run context must survive.
-    if sections[0].char_count > budget:
+    if sections and sections[0].char_count > budget:
         first = sections[0]
         sections = [
             ContextSection(
