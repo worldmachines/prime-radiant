@@ -48,6 +48,11 @@ orchestrator merges.
 4. **WS3 register module** — `divergence/register.py` sealing (content hash + corpus manifest
    hash + trigger set + armed fraction); seal P1–P5 and the first slate immediately. The vault
    rule (§15.2) gates *publication* on armed-fraction threshold (user decision pending).
+5. **WS7 ontological paths** (plan §16, added 2026-08-08) — `src/prime_radiant/ontology/`:
+   ≥3 declarative path grammars + deterministic walker + budget-aware context packer behind
+   WS0's `ContextAssembler` seam; grammar becomes a tournament axis; A/B preference page
+   captures which path "feels best" per register. This is the neurosymbolic answer to Gemma's
+   limited context: the ontology decides which card slices enter the window.
 
 ### Wave 3 — completion arc
 

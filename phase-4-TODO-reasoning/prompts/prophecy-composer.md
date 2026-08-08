@@ -2,7 +2,8 @@
 
 > v0.2 change: prophecies default to **conditional shape** with a trigger set, armed fraction,
 > and window block, per `docs/PLAN_TRUNK_AND_HEADS.md` §15 (conditional prophecy / windows of
-> leverage / the vault rule).
+> leverage / the vault rule). The sidecar also records the **ontological path** (grammar +
+> bound nodes) that assembled the composer's context, per §16 (WS7 neurosymbolic guidance).
 
 The prophecy head's generation prompt. Consumes a **prophecy brief** from the WS1 ledger
 (`docs/PLAN_TRUNK_AND_HEADS.md` §6, §10) and a **register**; emits a prophecy + structured
@@ -77,6 +78,8 @@ Historian → Documentarian → Cartographer); the story head reuses this table.
     "cited_prime_movers": ["…"], "cited_tensions": ["…"],
     "trigger_conditions": [{"signal": "…", "threshold": "…", "currently_armed": false}],
     "armed_fraction": 0.0,
+    "ontological_path": {"grammar": "causal_chain | tension_dialectic | era_succession | topography",
+                         "bound_nodes": ["…"]},
     "window": {"opening_signal": "…", "matched_intervention": "…",
                "closing_condition": "…", "counterfactual_discriminator": "…"},
     "tolerance_bands": "…",

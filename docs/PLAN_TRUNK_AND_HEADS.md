@@ -81,6 +81,7 @@ compounding prime-mover potentials; prophecy speculates their cash-outs.
 | WS6 | Panels of priors / branch maps | WS0 | III–IV |
 | WS4 | Walkable Radiant (Atlas) | WS0 exports; heads for phase B | IV |
 | WS-S | Story head | WS0; register menu | IV |
+| WS7 | Ontological paths (neurosymbolic context guidance, §16) | WS0 seam; WS1 anchors | II–III |
 
 Phase I is the gate for everything: **build WS0 before any head work**. WS1+WS2 are independent
 of each other and parallelizable. WS3 *registration* (sealing P1–P5) should happen the moment the
@@ -392,3 +393,76 @@ human-readable outputs. (Venkatesh endorsed; consistent with trigger-based proph
 project*. Phase A must include **topography views** — prime-mover trajectory fields, tension
 phase-fields, coupling flows — not just a card timeline. The map itself, browsed, is a way the
 system answers "what might the world hold?" without composing a single prophecy.
+
+---
+
+## 16. WS7 — Ontological paths: neurosymbolic context guidance (2026-08-08 addendum 2)
+
+User direction (2026-08-08): use **neurosymbolic AI** — ontologies guiding prophecy creation.
+Several candidate **ontological paths** should exist, with user feedback deciding which "feels
+best." Motivation is practical as well as principled: Gemma's context is limited and machine
+cards are long, so the ontology must constrain *what the model picks up into its context*.
+
+### 16.1 Framing (what the literature calls this)
+
+In Kautz's neurosymbolic taxonomy the trunk is **already** a hybrid: a neural reasoner (Gemma)
+invoking deterministic symbolic tools mid-loop over a typed KG (`Symbolic[Neuro]` /
+`Neuro|Symbolic`), with citability as symbolic verification of neural output. WS7 adds the
+missing direction of control: the **symbolic side steering the neural side's input** — the
+GraphRAG family's move of retrieving *typed subgraphs and reasoning paths* rather than text
+chunks, so relational structure survives retrieval and the context window carries only what the
+ontology says is relevant.
+
+### 16.2 Components (new module `src/prime_radiant/ontology/`)
+
+1. **Path grammars** — declarative, versioned traversal templates over the KG's type system
+   (node kinds: machine, era, state variable, tension, coupling; edge kinds per the schema).
+   A grammar is a sequence of typed hops with binding constraints. Initial menu (the "several
+   ontological paths" to be compared):
+   - `causal_chain`: prime mover → machines where it compounds → couplings → downstream
+     machine → tension in `loading` phase → rupture signal. (The §15.3 intersection, as a path.)
+   - `tension_dialectic`: tension → counterparty machine → its own tensions → shared era phase —
+     the dialectical neighborhood of a contradiction.
+   - `era_succession`: machine → lineage/succession edges → category-succession candidates
+     (feeds the composer's highest form).
+   - `topography`: embedding-neighborhood (semantic/graph channels) → shared state variables →
+     cross-era analogs. (§15.5's Humboldt move, as a path — the one non-purely-symbolic grammar;
+     the neural map proposes, the symbolic walk disposes.)
+2. **Path walker** (`ontology/walker.py`) — executes a grammar against DuckDB. Fully
+   deterministic (trunk invariant §2.1): identical DB + grammar → identical bound paths, with a
+   deterministic ranking rule per grammar.
+3. **Context packer** (`ontology/packer.py`) — budget-aware assembly: from bound paths, pull
+   card *slices* (digest line + only the fields the path actually binds: the relevant snapshot
+   rows, the specific tension items, the coupling records), never whole cards; hard token budget
+   with per-section allocation; emits a provenance map (context item → binding path) that flows
+   into citations. This replaces naive digest-stuffing for path-aware heads and is the concrete
+   answer to Gemma's context limit.
+4. **Path-conditioned prophecy** — the composer receives brief + path trace; its sidecar gains
+   `ontological_path` (grammar id + bound node ids) so every prophecy records *which ontology
+   produced its worldview*. Registered outputs (WS3) seal the grammar id too.
+
+### 16.3 Feedback loop (which path "feels best")
+
+Grammar choice is an empirical, user-judged question, run through existing machinery:
+
+- **Tournament axis (WS5):** the harness gains a `path_grammar` factor alongside `register` —
+  same brief × k grammars × registers → slates, judged as usual. Judge scores answer "which
+  grammar produces *better* prophecies"; they do not answer "feels best."
+- **Preference capture:** a lightweight A/B review page (same rich-HTML pattern as the roadmap
+  pages; later, Atlas phase B in situ) presents grammar-anonymous slates side by side; the
+  user's picks append to `data/ledger/grammar_preferences.jsonl`. Per-register default grammars
+  are set from accumulated preferences, not hardcoded.
+
+### 16.4 Seams and phasing
+
+- **WS0 dependency:** context assembly in the trunk API must sit behind a small
+  `ContextAssembler` seam (digest-based default now; the packer becomes a second implementation).
+  Requested of the WS0 agent in-flight, 2026-08-08.
+- **WS1 anchors:** grammars start from ledger rows (prime movers, tensions, briefs) — build
+  after WS1 lands; Phase II–III.
+- Grammars are data (YAML/py-declarative), not code forks — adding a grammar must not touch
+  walker or packer logic.
+
+**Done when:** ≥3 grammars run deterministically over the real corpus; the query head can answer
+with packer-assembled context under a stated token budget; one tournament round has compared
+grammars on a single brief; the preference page has captured at least one user session.
