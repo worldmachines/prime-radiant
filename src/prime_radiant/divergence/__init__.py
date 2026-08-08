@@ -21,6 +21,12 @@ Re-exports are lazy (PEP 562). Both submodules are runnable with ``python -m``,
 and eagerly importing them here would make the interpreter load each one twice
 — once as ``prime_radiant.divergence.register``, once as ``__main__`` — which
 Python warns about and which would give the two copies separate module state.
+
+The ``review()`` and ``seal()`` *functions* are deliberately not both re-exported
+here: ``review`` is also a submodule name, so ``from prime_radiant.divergence
+import review`` would mean the function or the module depending on whether
+anything had imported the submodule first. Import the pass as
+``from prime_radiant.divergence.review import review``.
 """
 
 from __future__ import annotations
@@ -47,7 +53,6 @@ _EXPORTS: dict[str, str] = {
     "SalienceReading": "review",
     "VerdictRecord": "review",
     "judge": "review",
-    "review": "review",
 }
 
 if TYPE_CHECKING:  # pragma: no cover - import-time typing only
@@ -71,7 +76,6 @@ if TYPE_CHECKING:  # pragma: no cover - import-time typing only
         SalienceReading,
         VerdictRecord,
         judge,
-        review,
     )
 
 
