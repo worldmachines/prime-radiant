@@ -195,6 +195,23 @@ def validate_tensions_response(text: str) -> TensionsValidationResult:
         return TensionsValidationResult(
             False, "no item has both a valid 'kind:' and a non-empty 'claim:'"
         )
+
+    # Placeholder counterparties: the model sometimes parrots the format
+    # spec's own words ("free text", "<card_id ...>") instead of naming the
+    # counterparty. Observed in 44/255 cards on the 2026-08-08 batch run.
+    placeholder = re.search(
+        r"counterparty:\s*(free text|<[^>\n]*>|card_id[^\n]*)\s*$",
+        text,
+        re.MULTILINE | re.IGNORECASE,
+    )
+    if placeholder:
+        return TensionsValidationResult(
+            False,
+            "placeholder counterparty "
+            f"({placeholder.group(1)!r}) — name the actual counterparty "
+            "(an on-disk card id, or a short free-text NAME like "
+            "'Westphalian sovereign states')",
+        )
     return TensionsValidationResult(True, item_count=valid_items)
 
 
