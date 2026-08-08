@@ -53,6 +53,9 @@ orchestrator merges.
    WS0's `ContextAssembler` seam; grammar becomes a tournament axis; A/B preference page
    captures which path "feels best" per register. This is the neurosymbolic answer to Gemma's
    limited context: the ontology decides which card slices enter the window.
+6. **Trace viewer v0** (plan §17, added 2026-08-08) — static HTML renderer over a trace JSONL:
+   the four stepped-disclosure levels (pronouncement → path → material → raw). Developer-facing
+   proof of the provenance-UI contract; design rehearsal for Atlas phase B.
 
 ### Wave 3 — completion arc
 

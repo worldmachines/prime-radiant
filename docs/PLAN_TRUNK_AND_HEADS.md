@@ -466,3 +466,33 @@ Grammar choice is an empirical, user-judged question, run through existing machi
 **Done when:** ≥3 grammars run deterministically over the real corpus; the query head can answer
 with packer-assembled context under a stated token budget; one tournament round has compared
 grammars on a single brief; the preference page has captured at least one user session.
+
+---
+
+## 17. Prophecy provenance UI — stepped disclosure (2026-08-08 addendum 3)
+
+User requirement (2026-08-08, verbatim intent): the web UI must show **the prophecy, the path
+the system took to arrive at it (cards read, new ones generated, …), and let the reader click
+into details or stay at the big picture** — progressive disclosure, big picture first.
+
+### 17.1 The four disclosure levels
+
+| Level | Shows | Backing data (already in `HeadResult` / planned) |
+|---|---|---|
+| 0 — pronouncement | The prophecy/answer itself; register badge; armed fraction; one-line "why now" | `text`, `sidecar.register`, `sidecar.armed_fraction` |
+| 1 — the path | The ontological path walked (grammar + bound nodes as a readable chain); the brief (prime movers, tensions, window) | `sidecar.ontological_path` (§16), the WS1 brief |
+| 2 — the material | Cards read (digest slices, linked); tool calls in order; citations (verified + rejected); anything *generated* (mined tensions, proposals) | `trace`, `context_provenance`, `sidecar.inline_citations`, proposal records |
+| 3 — the raw | Full trace JSONL, citation log, sidecar | `trace_path`, `sidecar.citation_log` |
+
+### 17.2 Contract and phasing
+
+- **Contract (binding on every head, now):** a `HeadResult` must carry enough structured
+  provenance to render all four levels **without re-running anything**. WS0 already satisfies
+  this for the query head (trace + context provenance + verified citations); WS5/WS7 extend it
+  (brief + path). Any future head field that a level needs goes in the sidecar, not in prose.
+- **Trace viewer v0 (Wave 2, small):** a static HTML renderer over a trace JSONL — one file in,
+  one self-contained page out, the four levels as nested disclosure. No server. This is the
+  developer-facing proof of §17.1 and the design rehearsal for the Atlas.
+- **Atlas phase B (Wave 3):** the same four levels rendered in situ — click a prophecy pin →
+  level 0, expand to path → material → raw. The stepped-disclosure pattern is the Atlas's
+  default idiom for *every* head output, not just prophecy.
