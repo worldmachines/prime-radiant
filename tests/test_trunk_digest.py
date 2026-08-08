@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 
 import pytest
+import yaml
 
 from prime_radiant.pipelines.embeddings.nodes import build_corpus_digest as digest_node
 from prime_radiant.trunk import digest as D
@@ -149,6 +150,46 @@ def test_tensions_parsed_from_a_yaml_folded_block() -> None:
     assert len(tensions) == 2
     assert [t.kind for t in tensions] == ["zombie_load_bearing", "coupling_divergence"]
     assert tensions[1].counterparty == "Ottoman customs regime"
+
+
+def test_tensions_survive_the_augment_script_splice() -> None:
+    """WS-C → WS0 integration: the shape `scripts/augment_tensions.py` writes.
+
+    That script appends the block as *extra-indented* lines inside the card's
+    existing `>-` folded scalar. YAML then produces a hybrid — some line
+    breaks folded to spaces, some preserved — which is precisely why the
+    parser is lenient rather than line-oriented.
+    """
+    raw = (
+        "id: machine:test\n"
+        "description: >-\n"
+        "  Venice ran a state galley system that outlived its escort rationale.\n"
+        "  A second folded sentence.\n"
+        "\n"
+        "  ## Tensions\n"
+        "  - kind: zombie_load_bearing\n"
+        "    counterparty: machine:catholic-church\n"
+        "    claim: The galley system persists after its escort rationale has gone.\n"
+        "    rupture_signal: Convoy subsidies exceed cargo margin for three seasons.\n"
+        "    phase: loading\n"
+        "  - kind: coupling_divergence\n"
+        "    counterparty: Ottoman customs regime\n"
+        "    claim: Trade routes and tax authority drift apart.\n"
+        "    rupture_signal: Levant tariff renegotiation fails.\n"
+        "    phase: latent\n"
+    )
+    card = yaml.safe_load(raw)
+    digest = D.card_digest(card)
+
+    assert [t.kind for t in digest.tensions] == [
+        "zombie_load_bearing",
+        "coupling_divergence",
+    ]
+    assert digest.tensions[0].phase == "loading"
+    assert digest.tensions[0].counterparty == "machine:catholic-church"
+    assert digest.tensions[1].rupture_signal == "Levant tariff renegotiation fails."
+    # The one-line function must not leak the tensions block.
+    assert digest.function == "Venice ran a state galley system that outlived its escort rationale."
 
 
 def test_tensions_tolerate_missing_fields() -> None:
