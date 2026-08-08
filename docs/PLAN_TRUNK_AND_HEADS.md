@@ -294,3 +294,101 @@ per PRD: Sebald, Galeano, Tsing, Le Guin, Chiang.
 3. Almanac cadence + venue (repo-only vs public site).
 4. Whether the Tensions heading gets promoted to a typed schema field after the miner has run
    (revisit at Phase-1 close gate with real parse-failure data).
+5. **(2026-08-08)** The armed-fraction publication threshold (§15.2 — what fraction of a
+   prophecy's trigger set must hold before it is sealed in the Divergence Ledger; strawman 0.8).
+6. **(2026-08-08)** Whether the prophecy judge gains a `conditionality_precision` dimension in
+   rubric v0.2 (§15.3 — "precise enough to be precisely wrong").
+
+---
+
+## 15. Conditional prophecy, windows of leverage, the Atlas turn (2026-08-08 addendum)
+
+Source: user's discussion notes (Florian, Andre, Venkatesh), brought in 2026-08-08. These
+refine — do not replace — the prophecy head's design. Five ideas, each with a concrete
+consequence for a workstream.
+
+### 15.1 The window model (bounded perturbation)
+
+A system normally **absorbs, resists, or attenuates** an intervention. A bounded perturbation
+temporarily changes constraints, couplings, sensitivities, or accessible pathways so that a
+specific intervention becomes *temporarily more effective*. The operator's problem is fourfold:
+**detect** the altered state early enough, **match** an intervention to it, **act** before the
+window closes, and later **discriminate** causal effect from change that would have happened
+anyway.
+
+**Consequence (WS1, WS3):** tensions' `rupture_signal`s are window-opening detectors. Prophecy
+briefs gain a window block:
+
+```
+window:
+  opening_signal: <observable that marks the altered state>
+  matched_intervention: <class of action the window makes unusually effective>
+  closing_condition: <what re-normalizes the system>
+  counterfactual_discriminator: <observable that separates "the intervention worked"
+                                 from "it would have happened anyway">
+```
+
+The WS3 review pass asks the counterfactual-discriminator question at verdict time.
+
+### 15.2 Prophecy as remembered causality → conditional shape (the vault rule)
+
+Small-scope prophecies are **causalities packaged to transfer over time via memory** — "if the
+waters retreat, run for the hills." Most real prophecies (Excalibur, sword-in-the-stone) are
+**conditional ("if X, then Y"), not dated**. Venkatesh's vault: "if these 100 variables reach a
+state, and 80 are already in place, open the vault and make the prophecy" — use causality to
+carve out **islands of physics-like predictability** inside generally unpredictable history.
+
+**Consequence (WS5, WS3):** the canonical prophecy sidecar becomes conditional — a **trigger
+set** over state variables / rupture signals, an **armed fraction** (how many trigger conditions
+already hold at composition time), a consequent, and the §15.1 window block. Dated bands remain
+allowed where the register demands them (Seldon); conditional is the default shape. The vault
+rule gives the head a *publication* policy: compose freely from briefs, but **seal in the
+Divergence Ledger when the armed fraction crosses a threshold** (threshold = open question 5).
+`prophecy-composer.md` updated accordingly (2026-08-08).
+
+### 15.3 The cyclical × eventful intersection (what to aim at, and guardrails)
+
+Reject **principle cyclical thinking** — detecting a cycle and inventing a just-so narrative
+(Elliott-wave crackpottery, Popper's pseudoscience test). True cycles have **integrable
+quantities** with underlying physics: tectonic pressure must discharge; aging populations
+generate and absorb fewer ideas. **Eventful phenomena** (revolutions, pandemics, tsunamis) are
+self-contained billiard-ball impulses. The valuable prophecy target is the **intersection**: a
+cyclical integrable quantity crossing a threshold *triggers* an event — elite overproduction →
+revolution. Turchin's full program is unworkable (no database is rich enough; the mule always
+arrives), but this narrower version is.
+
+**Consequences (WS1, WS5):**
+- Prime-mover classification gains an `integrable` flag: does the variable *accumulate* such
+  that it must eventually discharge or saturate?
+- Brief assembly preferentially pairs integrable prime movers with tensions in `loading` phase —
+  those pairs are the cycle-crosses-threshold-triggers-event candidates.
+- **Precision requirement:** a prophecy must be focused enough to be **"precisely wrong"** if
+  wrong ("a particular kind of revolution in China within 20 years"), never a vague hedge.
+- **Do-not-do:** no long-range cycle fitting without a stated integrable mechanism; no arbitrary
+  space-time queries ("what happens in Poland in 2067?"). The head answers *briefs*, not
+  coordinates.
+
+### 15.4 Failure as material (the climate-model stance)
+
+Prophecies and predictions are **material**; being wrong is not just tolerable but *the point* —
+a failed prediction localizes exactly where reality diverges from the model, the way climate-model
+misses do. Learn from quantitative-but-uncertain sciences (astronomy, climatology). Modern
+tooling can bridge the 1980s quantifiers-vs-hermeneuts split.
+
+**Consequence (WS3):** already structurally present (WRONG verdicts feed card revisions); elevate
+it — Divergence Ledger misses are the project's **primary learning input**, and the Almanac's
+self-grading preface is the designated quantifier–hermeneut bridge. Never delete or bury a WRONG
+entry; the miss analysis is the artifact.
+
+### 15.5 The Atlas turn (taxonomy → topography)
+
+Even if mathematical analysis of history isn't predictive, **taxonomy can reveal a topography**
+— as pre-existing lineage taxonomy enabled Humboldt's discovery that *geography*, not lineage,
+was the organizing variable. The best use of an LLM-like model of history may not be prediction
+but an **Atlas we read**: mapping in a non-human-readable way (embeddings, ledgers) that yields
+human-readable outputs. (Venkatesh endorsed; consistent with trigger-based prophecy.)
+
+**Consequence (WS4):** raises the Atlas's standing from interface to *co-equal output of the
+project*. Phase A must include **topography views** — prime-mover trajectory fields, tension
+phase-fields, coupling flows — not just a card timeline. The map itself, browsed, is a way the
+system answers "what might the world hold?" without composing a single prophecy.
