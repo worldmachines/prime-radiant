@@ -256,6 +256,7 @@ def ask(
             hearer=hearer,
             trace_id=trace_id,
             inline_citations=inline_report.sidecar_entry(),
+            context_sidecar=bundle.sidecar,
         ),
         trace_id=trace_id,
         turn_count=turn_count,
@@ -381,12 +382,18 @@ def _build_sidecar(
     hearer: str | None,
     trace_id: str,
     inline_citations: dict[str, Any] | None = None,
+    context_sidecar: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Head-shaped structured output beside the prose.
 
     The query head's sidecar is its citation log plus the retrieval calls it
     made; later heads fill their own ``sidecar_fields`` (trigger sets, armed
     fractions, tolerance bands).
+
+    ``context_sidecar`` carries whatever the context assembler contributed
+    (:attr:`prime_radiant.trunk.context.ContextBundle.sidecar`) — WS7's path
+    packer uses it to record ``ontological_path`` (plan §16.2.4). It is merged
+    before the head-level keys so an explicit head parameter always wins.
     """
     citations = [
         {
@@ -410,6 +417,8 @@ def _build_sidecar(
         "citation_log": str(citation.TRACE_DIR / f"{trace_id}.jsonl"),
         "expected_fields": list(spec.sidecar_fields),
     }
+    if context_sidecar:
+        sidecar.update(context_sidecar)
     if inline_citations is not None:
         sidecar["inline_citations"] = inline_citations
     if register:
