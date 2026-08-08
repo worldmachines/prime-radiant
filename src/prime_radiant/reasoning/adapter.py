@@ -37,7 +37,10 @@ from typing import Any, Callable, Iterable, Protocol, Sequence, runtime_checkabl
 
 from ..cf_workers import DEFAULT_REASONING_MODEL, chat_with_tools
 
-DEFAULT_MAX_TOKENS = 2048
+# Gemma 4 emits a reasoning channel before content and hits
+# finish_reason=length with truncated (or empty) content at 2048 on real
+# corpus questions — observed live 2026-08-08 on the first CLI smoke.
+DEFAULT_MAX_TOKENS = 6144
 
 
 class AdapterError(RuntimeError):

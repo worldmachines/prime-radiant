@@ -28,7 +28,9 @@ DEFAULT_REASONING: dict[str, Any] = {
     "provider": "cf_workers",
     "model": "@cf/google/gemma-4-26b-a4b-it",
     "max_turns": 8,
-    "max_tokens": 2048,
+    # Matches reasoning.adapter.DEFAULT_MAX_TOKENS — Gemma 4's reasoning
+    # channel truncates content at 2048 on real corpus questions.
+    "max_tokens": 6144,
     "digest_char_budget": 60_000,
 }
 

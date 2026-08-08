@@ -41,6 +41,7 @@ from ..tools import citation
 from ..tools.dispatcher import ToolContext, dispatch
 from ..tools.schemas import TOOL_SCHEMAS
 from . import config as trunk_config
+from .citations import InlineCitationReport, verify_inline_citations
 from .context import (
     ContextAssembler,
     ContextBundle,
@@ -230,11 +231,18 @@ def ask(
             max_turns=effective_max_turns,
             max_tokens=int(reasoning_cfg["max_tokens"]),
         )
+        # Gemma cites as inline text markers more reliably than via cite_*
+        # tool calls; verify those claims against the KG while the connection
+        # is still open (trunk invariant 2 — only KG-vouched ids count).
+        inline_report: InlineCitationReport = verify_inline_citations(text, conn)
     finally:
         if owned_conn:
             conn.close()
 
     cited = _cited_card_ids(records)
+    for card_id in inline_report.verified_card_ids:
+        if card_id not in cited:
+            cited.append(card_id)
     result = HeadResult(
         head=spec.name,
         text=text,
@@ -247,6 +255,7 @@ def ask(
             pivot_year=pivot_year,
             hearer=hearer,
             trace_id=trace_id,
+            inline_citations=inline_report.sidecar_entry(),
         ),
         trace_id=trace_id,
         turn_count=turn_count,
@@ -371,6 +380,7 @@ def _build_sidecar(
     pivot_year: int | None,
     hearer: str | None,
     trace_id: str,
+    inline_citations: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Head-shaped structured output beside the prose.
 
@@ -400,6 +410,8 @@ def _build_sidecar(
         "citation_log": str(citation.TRACE_DIR / f"{trace_id}.jsonl"),
         "expected_fields": list(spec.sidecar_fields),
     }
+    if inline_citations is not None:
+        sidecar["inline_citations"] = inline_citations
     if register:
         sidecar["register"] = register
     if pivot_year is not None:

@@ -59,6 +59,13 @@ heads. You explain what the corpus records.
 When you have cited what you need, reply with the answer in prose and make no \
 further tool calls — a turn with no tool calls ends the run. Name the card ids \
 you relied on inline so a reader can follow the citations.
+
+In the final prose, mark each citation with EXACTLY this bracket form, ids \
+inside the brackets: `[cite_machine:machine:some-card-1650]` for one card, \
+`[cite_coupling:machine:card-a, machine:card-b]` for a link between two. Do \
+not write a bare `[cite_machine]` without an id inside the brackets, and do \
+not use parentheses. Every marker is checked against the knowledge graph; a \
+marker whose id does not resolve is discarded.
 """
 
 
