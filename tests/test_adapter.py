@@ -181,3 +181,50 @@ def test_cf_adapter_returns_final_content(monkeypatch) -> None:
     )
     turn = CFWorkersAdapter().complete([{"role": "user", "content": "q"}])
     assert turn.is_final and turn.content == "the answer"
+
+
+# --------------------------------------------------------------------------- #
+# get_completer — the single-shot seam (WS1 miner et al.)                     #
+# --------------------------------------------------------------------------- #
+
+
+def test_get_completer_runs_prompt_through_configured_adapter() -> None:
+    from prime_radiant.reasoning.adapter import final_turn, get_completer
+
+    complete = get_completer(
+        {"provider": "fake", "turns": [final_turn("  mined tensions  ")]}
+    )
+    assert complete("propose tensions for A x B") == "mined tensions"
+
+
+def test_get_completer_ignores_unknown_cfg_keys() -> None:
+    # build_miner passes its whole `miner` config block (enabled, max_pairs…);
+    # get_completer must tolerate the extra keys.
+    from prime_radiant.reasoning.adapter import final_turn, get_completer
+
+    complete = get_completer(
+        {
+            "provider": "fake",
+            "turns": [final_turn("ok")],
+            "enabled": True,
+            "max_pairs": 200,
+        }
+    )
+    assert complete("p") == "ok"
+
+
+def test_build_miner_wires_through_get_completer() -> None:
+    from prime_radiant.ledger.tensions import build_miner
+    from prime_radiant.reasoning.adapter import final_turn
+
+    miner = build_miner(
+        {
+            "miner": {
+                "enabled": True,
+                "provider": "fake",
+                "turns": [final_turn("[]")],
+            }
+        }
+    )
+    assert miner is not None
+    assert miner.propose({"id": "a", "name": "A"}, {"id": "b", "name": "B"}) == []

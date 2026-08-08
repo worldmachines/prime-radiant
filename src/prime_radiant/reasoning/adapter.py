@@ -33,7 +33,7 @@ from __future__ import annotations
 import copy
 import json
 from dataclasses import dataclass, field
-from typing import Any, Iterable, Protocol, Sequence, runtime_checkable
+from typing import Any, Callable, Iterable, Protocol, Sequence, runtime_checkable
 
 from ..cf_workers import DEFAULT_REASONING_MODEL, chat_with_tools
 
@@ -307,15 +307,54 @@ def build_adapter(
     return factory(model=model, **kwargs)
 
 
+# Single-shot prose completions get a higher ceiling than the loop default:
+# Gemma 4 spends completion budget in its reasoning channel first, and at 2048
+# it regularly hits finish_reason=length with EMPTY content on long prompts
+# (observed live 2026-08-08 on full-card augmentation prompts).
+COMPLETER_MAX_TOKENS = 6144
+
+
+def get_completer(cfg: dict[str, Any] | None = None) -> Callable[[str], str]:
+    """A plain ``complete(prompt) -> str`` callable over the configured adapter.
+
+    The seam single-shot consumers use — notably the WS1 tension miner
+    (:func:`prime_radiant.ledger.tensions.build_miner`) — so they can run a
+    prompt without knowing about providers, messages, or tool plumbing.
+
+    ``cfg`` keys honoured: ``provider`` (default ``cf_workers``), ``model``,
+    ``max_tokens`` (default :data:`COMPLETER_MAX_TOKENS`), ``turns`` (fake
+    provider only). Unknown keys are ignored so a caller may pass its whole
+    config block (e.g. the ledger's ``miner`` section).
+    """
+    cfg = cfg or {}
+    adapter_kwargs: dict[str, Any] = {}
+    if "turns" in cfg:
+        adapter_kwargs["turns"] = cfg["turns"]
+    adapter = build_adapter(
+        cfg.get("provider", "cf_workers"), model=cfg.get("model"), **adapter_kwargs
+    )
+    max_tokens = cfg.get("max_tokens", COMPLETER_MAX_TOKENS)
+
+    def complete(prompt: str) -> str:
+        turn = adapter.complete(
+            [{"role": "user", "content": prompt}], max_tokens=max_tokens
+        )
+        return (turn.content or "").strip()
+
+    return complete
+
+
 __all__ = [
     "AdapterError",
     "AssistantTurn",
     "CFWorkersAdapter",
+    "COMPLETER_MAX_TOKENS",
     "DEFAULT_MAX_TOKENS",
     "FakeAdapter",
     "ReasoningAdapter",
     "ToolCall",
     "build_adapter",
     "final_turn",
+    "get_completer",
     "tool_turn",
 ]
