@@ -53,6 +53,13 @@ class ContextBundle:
     corpus_manifest_hash: str | None = None
     #: Assembler-specific counters (card counts, budgets, omissions).
     stats: dict[str, Any] = field(default_factory=dict)
+    #: Structured provenance the assembler contributes to the head's sidecar.
+    #: Merged into ``HeadResult.sidecar`` by :func:`prime_radiant.trunk.api.ask`
+    #: before head-level keys are set, so a head parameter always wins. WS7's
+    #: path packer puts ``ontological_path`` here (plan §16.2.4) — that is how
+    #: an answer records *which ontology produced its worldview* without the
+    #: loop or any head knowing that ontological paths exist.
+    sidecar: dict[str, Any] = field(default_factory=dict)
 
     @property
     def provenance(self) -> dict[str, str]:
