@@ -465,16 +465,29 @@ def iter_card_paths(cards_dir: Path) -> list[Path]:
     return sorted(cards_dir.glob("*.yaml"))
 
 
+def hash_shard(name: str, total: int) -> int:
+    """Stable shard index for ``name`` (md5, not ``hash()`` — PYTHONHASHSEED)."""
+    import hashlib
+
+    return int(hashlib.md5(name.encode()).hexdigest(), 16) % total
+
+
 def run(
     cards_dir: Path = CARDS_DIR,
     *,
     dry_run: bool = False,
     limit: int | None = None,
+    shard: tuple[int, int] | None = None,
     model_call: ModelCall = default_model_call,
 ) -> list[AugmentOutcome]:
     outcomes: list[AugmentOutcome] = []
     processed = 0
     paths = iter_card_paths(cards_dir)
+    if shard is not None:
+        index, total = shard
+        # Deterministic filename-based sharding so N concurrent processes
+        # each own a disjoint subset — no two workers ever touch one file.
+        paths = [p for p in paths if hash_shard(p.name, total) == index]
     for path in paths:
         if limit is not None and processed >= limit:
             break
@@ -506,8 +519,20 @@ def main() -> None:
         default=CARDS_DIR,
         help="override the cards directory (default: data/01_raw/cards)",
     )
+    parser.add_argument(
+        "--shard",
+        type=str,
+        default=None,
+        metavar="I/N",
+        help="process only the I-th of N filename-hash shards (e.g. 0/4) — "
+        "lets N concurrent workers cover disjoint card subsets",
+    )
     args = parser.parse_args()
-    run(args.cards_dir, dry_run=args.dry_run, limit=args.limit)
+    shard = None
+    if args.shard:
+        index_s, total_s = args.shard.split("/", 1)
+        shard = (int(index_s), int(total_s))
+    run(args.cards_dir, dry_run=args.dry_run, limit=args.limit, shard=shard)
 
 
 if __name__ == "__main__":
