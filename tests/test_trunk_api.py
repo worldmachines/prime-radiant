@@ -198,9 +198,11 @@ def test_digest_assembler_satisfies_the_protocol() -> None:
     assert isinstance(DigestContextAssembler(), ContextAssembler)
 
 
-def test_bundle_renders_sections_and_maps_provenance(seeded_duckdb) -> None:
+def test_bundle_renders_sections_and_maps_provenance(sandbox, seeded_duckdb) -> None:
+    # `root` is pinned so the assembler builds from the fixture DB rather than
+    # picking up a corpus_digest.jsonl that happens to exist in the real tree.
     bundle = DigestContextAssembler(char_budget=5_000).assemble(
-        "q", get_head("query"), seeded_duckdb, ref_year=2026
+        "q", get_head("query"), seeded_duckdb, ref_year=2026, root=sandbox
     )
     assert [s.name for s in bundle.sections] == ["run_context", "corpus_index"]
     assert bundle.stats["card_count"] == 5
