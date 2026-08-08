@@ -171,6 +171,109 @@ When `successor_of` is non-empty, set `lineage_substrate`:
 
 LM-Dawn cards often `technical_memory` or `hybrid`. Set `proletarianization_risk: float [0,1]` on the card to flag re-internalization-loop fragility.
 
+### B.14 — Tensions heading in `description` (decision B, 2026-07-18 — WS-C)
+
+Every card — existing and newly authored — carries a `## Tensions` section at the end of its
+`description` field. This is free prose (the schema is not touched; `description: str` stays a
+single field), but its format is fixed so the WS1 tension miner can parse it leniently. Copy this
+format verbatim (`docs/PLAN_TRUNK_AND_HEADS.md` §5):
+
+```markdown
+## Tensions
+- kind: zombie_load_bearing | telos_flow_contradiction | coupling_divergence |
+        legitimacy_debt | heretic_incubation
+  counterparty: <card_id, or free text if the counterparty has no card yet>
+  claim: <one sentence stating the contradiction>
+  rupture_signal: <observable that would indicate the tension loading or resolving>
+  phase: latent | loading | rupturing | resolved
+```
+
+- **2–4 tensions per card**, grounded in the card's actual couplings, cross-era couplings, or
+  state-variable trajectory — don't invent a tension that isn't traceable to something else on
+  the card.
+- **`kind`** (informal gloss; pick the closest fit):
+  - `zombie_load_bearing` — something the machine depends on (or that depends on it) is already
+    functionally hollow, but the dependency persists anyway.
+  - `telos_flow_contradiction` — the machine's stated purpose and the actual direction of its
+    throughputs/flows are pulling apart.
+  - `coupling_divergence` — an existing coupling's founding premise no longer matches what the
+    two sides are actually doing to each other.
+  - `legitimacy_debt` — the machine draws authority/legitimacy from a source it is simultaneously
+    undermining or resisting.
+  - `heretic_incubation` — a latent successor or defection path is forming inside or adjacent to
+    the machine, positioned to supplant it.
+- **`counterparty`** should be an on-disk card id when one exists (`machine:...`, `place:...`);
+  free text is fine for a counterparty that hasn't been authored yet — don't invent an id that
+  looks on-disk but isn't (same discipline as cross-era coupling `target_id`, §B.3).
+- **`rupture_signal` must be an *observable*** — something a reader (or an automated miner) could
+  in principle check against the record, not a mood or a prediction. "Euronext Amsterdam
+  discontinuing the Rokin-lineage trading floor charter" is an observable; "the tension gets
+  worse" is not. This is load-bearing: `rupture_signal` is what lets a later pass detect that a
+  tension has started loading or has resolved, without re-reading the whole card.
+- **`phase`** is your best-effort read of where the tension sits *now* (as of the card's most
+  recent snapshot), not a prediction of where it's going.
+
+**Worked example 1** (from `amsterdam-bourse-1602.yaml` — grounded in its `chartered_by` coupling
+to `machine:dutch-republic-1581`, its `precedes` coupling to `machine:nyse-market-maker-1792`, and
+its `zombie_persistence_index` state variable):
+
+```markdown
+## Tensions
+- kind: zombie_load_bearing
+  counterparty: machine:nyse-market-maker-1792
+  claim: The Bourse's institutional shell (charter, price-list publication, physical trading
+    floor) persisted through the 1795 Dutch Republic dissolution and into successor
+    administrations even after London and then New York had captured its primary
+    equity-price-discovery function circa 1750-1792 — the form outlived the function.
+  rupture_signal: Euronext Amsterdam formally discontinuing the Rokin-lineage trading-floor
+    charter, or a scholarly/institutional acknowledgment that continuity claims back to 1602
+    are nominal rather than operational.
+  phase: resolved
+- kind: coupling_divergence
+  counterparty: machine:dutch-republic-1581
+  claim: The Bourse's founding charter (chartered_by the Dutch Republic, 1602) presumed a
+    durable chartering authority, but the Republic itself dissolved in 1795 while
+    Bourse-descended trading institutions persisted under entirely different sovereigns —
+    the coupling's legitimating source disappeared before the coupled machine did.
+  rupture_signal: A successor bourse continuing to cite 1602-vintage Dutch Republic charter
+    language in its own governing documents after 1795.
+  phase: resolved
+```
+
+**Worked example 2** (from `amazon-commerce-platform-1994.yaml` — grounded in its `dm_current:
+late_modernity` diagnosis, its 15–45% 3P-seller commission rates, its FTC/EU DMA antitrust
+exposure, and its `rival_of` coupling to `machine:walmart-logistics-complex-1962`):
+
+```markdown
+## Tensions
+- kind: legitimacy_debt
+  counterparty: machine:us-new-deal-admin-state-1933
+  claim: Amazon's flywheel runs on a cross-era zombie_dependency on MM administrative-state
+    infrastructure (antitrust law, contract enforcement) while actively resisting that same
+    state's antitrust authority (FTC v. Amazon 2023) — it draws enforcement capacity from an
+    institution it is simultaneously working to constrain.
+  rupture_signal: A structural remedy (breakup, marketplace/logistics separation) imposed
+    through the FTC suit or EU DMA enforcement, rather than a settlement preserving the
+    current corporate structure.
+  phase: loading
+- kind: heretic_incubation
+  counterparty: machine:walmart-logistics-complex-1962
+  claim: Third-party sellers absorbing 15-45% commission under Amazon's rent-extraction regime
+    have a standing incentive to defect to a lower-take-rate channel the moment one reaches
+    comparable reach — the flywheel's own price-compression logic makes seller capture
+    increasingly visible and contestable.
+  rupture_signal: A measurable, sustained shift of 3P GMV share away from Amazon Marketplace
+    toward a rival aggregator, reported independently of Amazon's own investor disclosures.
+  phase: latent
+```
+
+- **Existing 255 cards**: batch-augmented by `scripts/augment_tensions.py` (a model pass that
+  appends the section; round-trips every card through Pydantic before writing). You don't need to
+  backfill these by hand.
+- **New cards** (this guide, from today forward): author the `## Tensions` section yourself as
+  part of the card, same pass as everything else in `description`. Add it to your own §F
+  pre-flight check before declaring the card `proposed`.
+
 ---
 
 ## §C — Per-entity authoring guidance
@@ -621,6 +724,12 @@ Author Machine Cards for: <SEED CONCEPT LIST>. Each card class-first (classes by
 10. PATCHED FIELDS (added 2026-05-24): mode_set (list[ModeCode]) — AIME modes the machine instantiates;
     proletarianization_risk (float [0,1]) — LM-relevant; double_click_error (bool) — formerly purification_error;
     dm_current (DMFourCurrent enum) — DM-Day post-modernity current. See schema §3 and §11.
+11. TENSIONS HEADING (added 2026-08-08, decision B / WS-C): `description` must end with a
+    `## Tensions` section — kinds: zombie_load_bearing | telos_flow_contradiction |
+    coupling_divergence | legitimacy_debt | heretic_incubation; fields per item: kind,
+    counterparty, claim, rupture_signal (must be an OBSERVABLE, not a mood), phase: latent |
+    loading | rupturing | resolved. 2–4 items, grounded in the card's own couplings/state
+    variables. See card-authoring-guide.md §B.14 for the full spec and two worked examples.
 
 # Output format
 For each card, emit a JSON object matching the schema. Per-batch: emit 5–10 cards. Use the primitive grammar
@@ -658,6 +767,7 @@ Run through this for every card. The list is short on purpose — these are the 
 10. **Ritchey CCA**: no `X` incompatibilities across the 5 Ritchey dimensions (`world_machine_phase`, `regime`, `energy_regime`, `wallerstein_position_geographic`, `secular_cycle_phase`). ≤1 `K` warning allowed.
 11. **Sanity check**: does this card make sense to a domain expert reading only the inputs/outputs/couplings (no name)? If they can identify the machine, the card is well-typed.
 12. **Round-trip**: serialize to JSON, load, re-serialize. Must be byte-identical.
+13. **Tensions heading** (§B.14): `description` ends with a `## Tensions` section, 2–4 items, each with `kind` from the closed enum and a non-empty `claim`. `rupture_signal` is phrased as something checkable against the record, not a vibe.
 
 ---
 
@@ -694,6 +804,7 @@ Run through this for every card. The list is short on purpose — these are the 
 | P27 | Setting `proletarianization_risk` on a non-LM card | Field is LM-relevant per oq-6-14 patch. MM/DM cards generally leave it null. High value (>0.5) signals re-internalization-loop failure (the artifact persists but no living competence reproduces it). |
 | P28 | Using SuccessionType `proletarianization_terminus` for ordinary obsolescence | Reserved for the Stiegler-specific case: lineage terminates while artifact persists, because no living competence re-internalizes (LM-distinctive). Use `vestigial` for plain Dusk persistence; `proletarianization_terminus` only when the mechanism is inscribed-technical-memory failing to re-enter living practice. |
 | P29 | Using a `SuccessionType` value as a `CrossEraCouplingKind` (or vice versa) | These are distinct closed enums living on different schema slots. **`SuccessionType` (`schema_v0.1.md §11.20`, 9 values: substitution, adaptation, hostile_takeover, branching, merger, vestigial, crypto_continuation, de_alignment_reconfig, proletarianization_terminus) goes on a `successor_of` lineage edge between cards in a lineage cluster.** **`CrossEraCouplingKind` (`schema_v0.1.md §11.19`, 10 values: zombie_dependency, adapted_inheritance, hostile_inheritance, parasitic_extraction, substrate_provision, sublimation_coupling, black_hole_dependency, withholds_from, tool_set_evolution_of, mutualistic_coupling) goes on a CrossEraCoupling.kind field describing a typed era-spanning edge.** Common confusion: when a newer machine renders an older one passively obsolete (newer doesn't depend on or extract from older; older becomes irrelevant) the CROSS-ERA COUPLING KIND is `sublimation_coupling`, NOT `substitution`. `substitution` would apply only if the two are in the same lineage cluster and the newer replaces the older as a successor. **Empirical observation 2026-05-24**: even Opus has been observed making this slip on Wikipedia → Encyclopaedia Britannica; double-check by asking "is the target in my lineage cluster?" — if no, it's a CrossEraCouplingKind, not a SuccessionType. |
+| P30 | Missing or malformed `## Tensions` heading in `description` | Every card needs 2–4 items in the exact §B.14 format (`kind` from the 5-value enum, `counterparty`, `claim`, `rupture_signal`, `phase`). `rupture_signal` must be phrased as an observable that could be checked against the record — not a vague trend statement. |
 
 ---
 
