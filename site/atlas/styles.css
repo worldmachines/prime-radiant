@@ -115,6 +115,21 @@ body {
 .tgl:hover { color: var(--ink); border-color: var(--ink-3); }
 .tgl.is-on { color: var(--bg); background: var(--ink-2); border-color: var(--ink-2); }
 
+.linkbtn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--ff-sans); font-size: 11px; letter-spacing: 0.05em;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1px solid var(--rule-2);
+  border-radius: 2px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.linkbtn:hover { color: var(--lm); border-color: var(--dm); }
+.linkbtn__glyph { color: var(--dm); }
+.linkbtn.linkbtn--ok { color: var(--bg); background: var(--lm); border-color: var(--lm); }
+.linkbtn.linkbtn--ok .linkbtn__glyph { color: var(--bg); }
+
 /* --------------------------------------------------------------- banner */
 
 .banner {
@@ -126,6 +141,24 @@ body {
   font-size: 12px;
 }
 .banner code { color: #ffd9a8; }
+
+/* constellation banner — "how this view was arrived at" (plan §18.2) */
+.cbanner {
+  display: flex; align-items: baseline; gap: 9px;
+  padding: 8px 16px;
+  background: #0c2129;
+  border-bottom: 1px solid #1c4552;
+  color: var(--ink);
+  font-family: var(--ff-mono);
+  font-size: 12px;
+}
+.cbanner__glyph { color: var(--lm); flex: none; }
+.cbanner__text { flex: 1; }
+.cbanner__close {
+  background: none; border: 0; color: var(--ink-3); cursor: pointer;
+  font-size: 15px; line-height: 1; padding: 0 2px; flex: none;
+}
+.cbanner__close:hover { color: var(--lm); }
 
 /* -------------------------------------------------------------- readout */
 
@@ -224,6 +257,12 @@ body {
 }
 .ledger-note__text { font-family: var(--ff-serif); color: var(--ink); max-width: 70ch; }
 .ledger-note--vaulted .ledger-note__text { color: var(--ink-2); font-style: italic; }
+.ledger-note__view {
+  display: inline-block; margin-top: 6px;
+  font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.02em;
+  color: var(--lm); text-decoration: none; border-bottom: 1px dotted var(--lm);
+}
+.ledger-note__view:hover { color: #fff; border-bottom-style: solid; }
 .ledger-note__close {
   position: absolute; top: 6px; right: 10px;
   background: none; border: 0; color: var(--ink-3); cursor: pointer; font-size: 15px; line-height: 1;
@@ -563,6 +602,19 @@ details.pane[open] > summary.pane__h::before { content: "▾"; }
 .m--DM .m-place { stroke: var(--dm); }
 .m--LM .m-place { stroke: var(--lm); }
 
+/* constellation highlight (plan §18.2) — a deep link names exactly these
+   machines; the rest of the map recedes so the named path reads at a glance.
+   .m--constdim sits after the life-state block so it wins that tie, but
+   before hot/sel so hovering or selecting a dimmed machine still lifts it;
+   .m--consel sits last so the glow always wins on its own properties. */
+.m--constdim { opacity: 0.14; }
+.m--consel .m-bar {
+  stroke: var(--lm); stroke-width: 1.4;
+  filter: drop-shadow(0 0 3px var(--lm));
+}
+.m--consel .m-lab { fill: #fff; font-weight: 700; }
+.m--consel.m--constdim { opacity: 1; }
+
 /* tension edges in the map reuse the .tn / .tg classes from the legend */
 .tedge { pointer-events: none; }
 .tnotch { pointer-events: none; }
@@ -577,6 +629,24 @@ details.pane[open] > summary.pane__h::before { content: "▾"; }
   font-family: var(--ff-mono); font-size: 8.5px; fill: var(--cp); pointer-events: none;
 }
 .clab--x { fill: var(--cp-x); }
+
+/* constellation arcs — the path a prophecy/deep-link walked, drawn between
+   consecutive bound nodes regardless of whether a coupling record exists.
+   Two-layer glow (wide+faint under, narrow+bright over) rather than an SVG
+   blur filter, to stay crisp and cheap at any zoom. */
+.cons-glow { fill: none; stroke: var(--lm); stroke-width: 5; opacity: 0.22; pointer-events: none; }
+.cons-arc  { fill: none; stroke: var(--lm); stroke-width: 1.5; opacity: 0.95; pointer-events: none; }
+
+/* future region — years past meta.generated; unsurveyed, never cropped
+   (plan §18.3). Subtle tint + diagonal hatch, drawn under everything else
+   so ledger pins, horizons and life-bars stay fully prominent on top. */
+.future-tint { fill: var(--ink); opacity: 0.028; pointer-events: none; }
+.future-hatch { fill: url(#future-hatch-pattern); opacity: 0.55; pointer-events: none; }
+.future-hatch-line { stroke: var(--rule-2); stroke-width: 1; }
+.future-lab {
+  font-family: var(--ff-mono); font-size: 9px; font-style: italic;
+  letter-spacing: 0.03em; fill: var(--ink-3); pointer-events: none;
+}
 
 /* axis */
 .ax-rule { stroke: var(--rule-2); stroke-width: 1; }

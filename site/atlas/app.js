@@ -57,9 +57,19 @@
   var bars = Object.create(null);   // machine id -> geometry record
   var lanes = [];
   var selected = null, hovered = null, openLedger = null;
-  var showTensions = true, showHorizons = true;
+  var showTensions = true, showHorizons = true, showPanel = true;
   var walkTimer = null;
   var SCALE = [];
+
+  /* Deep-link state (plan §18.2). `constellation` is the highlighted path a
+     prophecy/deep-link arrived by: { grammar: string, nodes: [id, …] } in
+     traversal order, or null. `pendingSelect` carries a `sel` param across
+     from parse time (before loadAll) to the point after drawMap where
+     `bars` exists and selection can actually be validated. */
+  var constellation = null;
+  var constellationDismissed = false;
+  var pendingSelect = null;
+  var urlUpdateTimer = null;
 
   // --------------------------------------------------------------- helpers
 
@@ -201,11 +211,103 @@
       byId = Object.create(null);
       (D.machines || []).forEach(function (m) { if (m && m.id) byId[m.id] = m; });
 
-      var qy = parseInt(params.get('year'), 10);
-      year = isFinite(qy) ? clamp(qy, YMIN, YMAX) : clamp(1650, YMIN, YMAX);
+      applyURLParams(params);
 
       chromeLine(useFixture);
     });
+  }
+
+  // ------------------------------------------------------------ URL state
+
+  /* Atlas view state ↔ URL query params (plan §18.2):
+       y        scrub year                         (legacy alias: year)
+       sel      selected machine id
+       layers   comma list of active toggles, of {tensions,horizons,panel};
+                omitted entirely when it equals the default (all three on)
+       grammar  ontological path grammar id (plan §16.2) — opaque string,
+                grammars are data, not a fixed enum
+       nodes    comma list of bound node ids, in traversal order
+     `?fixture=1` is untouched by any of this — it keeps working exactly as
+     before and is carried forward verbatim by the serializer. */
+  function applyURLParams(params) {
+    var qy = parseInt(params.get('y'), 10);
+    if (!isFinite(qy)) qy = parseInt(params.get('year'), 10);
+    year = isFinite(qy) ? clamp(qy, YMIN, YMAX) : clamp(1650, YMIN, YMAX);
+
+    var layersParam = params.get('layers');
+    if (layersParam !== null) {
+      var active = layersParam.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      showTensions = active.indexOf('tensions') >= 0;
+      showHorizons = active.indexOf('horizons') >= 0;
+      showPanel = active.indexOf('panel') >= 0;
+    }
+
+    pendingSelect = params.get('sel') || null;
+
+    var grammar = params.get('grammar');
+    var nodesParam = params.get('nodes');
+    if (grammar && nodesParam) {
+      var ids = nodesParam.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (ids.length) constellation = { grammar: grammar, nodes: ids };
+    }
+  }
+
+  function setToggleBtn(id, on) {
+    var b = $(id);
+    if (!b) return;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  /* Reconcile toggle-button chrome with whatever `layers` supplied — must
+     run before the first `fit()` so `measure()` sees the right panel
+     visibility (it reads #stage's layout, which .no-panel changes). */
+  function syncToggleUI() {
+    setToggleBtn('tgl-tensions', showTensions);
+    setToggleBtn('tgl-horizons', showHorizons);
+    setToggleBtn('tgl-panel', showPanel);
+    $('stage').classList.toggle('no-panel', !showPanel);
+  }
+
+  function serializeState() {
+    var sp = new URLSearchParams();
+    var cur = new URLSearchParams(location.search);
+    if (cur.get('fixture')) sp.set('fixture', cur.get('fixture'));
+    sp.set('y', String(Math.round(year)));
+    if (selected) sp.set('sel', selected);
+    if (!(showTensions && showHorizons && showPanel)) {
+      var active = [];
+      if (showTensions) active.push('tensions');
+      if (showHorizons) active.push('horizons');
+      if (showPanel) active.push('panel');
+      sp.set('layers', active.join(','));
+    }
+    if (constellation && constellation.nodes && constellation.nodes.length) {
+      sp.set('grammar', constellation.grammar);
+      sp.set('nodes', constellation.nodes.join(','));
+    }
+    return sp;
+  }
+
+  function viewURL() {
+    var qs = serializeState().toString();
+    return location.pathname + (qs ? '?' + qs : '');
+  }
+
+  function updateURLNow() {
+    var url = viewURL();
+    if (url !== (location.pathname + location.search)) {
+      history.replaceState(null, '', url);
+    }
+  }
+
+  /* Debounced: setYear() fires on every scrub-drag tick and every Walk step
+     (~60ms), so a naive replaceState-per-change would spam session history
+     updates. The trailing 350ms means Walk settles the URL once it stops
+     rather than continuously — the map itself is always live either way. */
+  function scheduleURLUpdate() {
+    clearTimeout(urlUpdateTimer);
+    urlUpdateTimer = setTimeout(updateURLNow, 350);
   }
 
   function banner(html) {
@@ -383,7 +485,10 @@
     svg.setAttribute('viewBox', '0 0 ' + mapW + ' ' + r2(H));
     svg.setAttribute('height', r2(H));
 
-    // --- defs: coupling arrowheads
+    // --- defs: coupling arrowheads + the future-region hatch pattern.
+    // The pattern is defined once here and referenced by id from both this
+    // svg and #axis's — a fragment url(#id) resolves against the whole HTML
+    // document, not just the svg root it's written in.
     var defs = S('defs', null, [
       S('marker', {
         id: 'ah', viewBox: '0 0 8 8', refX: 7.5, refY: 4,
@@ -392,18 +497,24 @@
       S('marker', {
         id: 'ahx', viewBox: '0 0 8 8', refX: 7.5, refY: 4,
         markerWidth: 8, markerHeight: 8, orient: 'auto', markerUnits: 'userSpaceOnUse'
-      }, S('path', { class: 'ah ah--x', d: 'M0 0L8 4L0 8Z' }))
+      }, S('path', { class: 'ah ah--x', d: 'M0 0L8 4L0 8Z' })),
+      S('pattern', {
+        id: 'future-hatch-pattern', width: 7, height: 7,
+        patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)'
+      }, S('line', { class: 'future-hatch-line', x1: 0, y1: 0, x2: 0, y2: 7 }))
     ]);
     svg.appendChild(defs);
 
     var gLanes = S('g', { class: 'g-lanes' });
     var gGrid = S('g', { class: 'g-grid' });
+    var gFuture = S('g', { id: 'g-future' });
     var gHorizon = S('g', { id: 'g-horizons' });
     var gBars = S('g', { class: 'g-bars' });
     var gTension = S('g', { id: 'g-tensions' });
     var gCoup = S('g', { id: 'g-couplings' });
+    var gConst = S('g', { id: 'g-constellation' });
     var gPlay = S('g', { id: 'g-play' });
-    [gLanes, gGrid, gHorizon, gBars, gTension, gCoup, gPlay].forEach(function (g) { svg.appendChild(g); });
+    [gLanes, gGrid, gFuture, gHorizon, gBars, gTension, gCoup, gConst, gPlay].forEach(function (g) { svg.appendChild(g); });
 
     // --- lane bands + labels
     lanes.forEach(function (L, i) {
@@ -437,6 +548,9 @@
         class: 'now-line', x1: r2(X(PRESENT)) + 0.5, y1: 0, x2: r2(X(PRESENT)) + 0.5, y2: r2(H)
       }));
     }
+
+    // --- future region: unsurveyed territory past meta.generated (§18.3)
+    drawFutureRegion(gFuture, H);
 
     // --- ledger horizon lines
     drawHorizons(gHorizon, H);
@@ -523,6 +637,23 @@
     });
   }
 
+  /* Years beyond meta.generated (PRESENT) are unsurveyed — the prophecy
+     zone. Style shift only: never crop, never dim ledger pins or horizons,
+     both of which are drawn in their own groups on top of this one. */
+  function drawFutureRegion(g, H) {
+    clear(g);
+    if (!(PRESENT > YMIN && PRESENT < YMAX)) return;
+    var x0 = r2(X(PRESENT));
+    var x1 = r2(GUTTER + plotW);
+    if (x1 <= x0) return;
+    var w = r2(x1 - x0);
+    g.appendChild(S('rect', { class: 'future-tint', x: x0, y: 0, width: w, height: r2(H) }));
+    g.appendChild(S('rect', { class: 'future-hatch', x: x0, y: 0, width: w, height: r2(H) }));
+    g.appendChild(S('text', {
+      class: 'future-lab halo', x: x0 + 6, y: 12
+    }, 'unsurveyed — the prophecy zone'));
+  }
+
   // ------------------------------------------------------------- draw axis
 
   function drawAxis() {
@@ -532,6 +663,20 @@
     svg.setAttribute('height', AXIS_H);
 
     var RULE_Y = 28;
+
+    // future region (§18.3) — drawn first so ticks, the now-line, pins and
+    // the playhead all layer on top of it. Same pattern id as #map's defs;
+    // url(#id) resolves document-wide, so no need to redefine it here.
+    if (PRESENT > YMIN && PRESENT < YMAX) {
+      var fx0 = r2(X(PRESENT));
+      var fx1 = r2(GUTTER + plotW);
+      if (fx1 > fx0) {
+        var fw = r2(fx1 - fx0);
+        svg.appendChild(S('rect', { class: 'future-tint', x: fx0, y: 0, width: fw, height: AXIS_H }));
+        svg.appendChild(S('rect', { class: 'future-hatch', x: fx0, y: 0, width: fw, height: AXIS_H }));
+      }
+    }
+
     svg.appendChild(S('line', { class: 'ax-rule', x1: GUTTER, y1: RULE_Y + 0.5, x2: GUTTER + plotW, y2: RULE_Y + 0.5 }));
 
     var majors = SCALE.map(function (s) { return s.a; }).concat([SCALE[SCALE.length - 1].b]);
@@ -559,6 +704,11 @@
       svg.appendChild(S('text', {
         class: 'ax-now', x: r2(X(PRESENT)), y: 17, 'text-anchor': 'middle'
       }, 'now'));
+      if (GUTTER + plotW - X(PRESENT) > 60) {
+        svg.appendChild(S('text', {
+          class: 'future-lab', x: r2(X(PRESENT)) + 16, y: 9
+        }, 'unsurveyed →'));
+      }
     }
 
     // ledger pins on the rail above the rule
@@ -604,6 +754,12 @@
     var counts = { alive: 0, gestating: 0, dead: 0, unborn: 0 };
     var eraWeight = { MM: 0, DM: 0, LM: 0 };
 
+    var constNodes = null;
+    if (constellation && constellation.nodes.length) {
+      constNodes = Object.create(null);
+      constellation.nodes.forEach(function (id) { constNodes[id] = true; });
+    }
+
     (D.machines || []).forEach(function (m) {
       var st = stateOf(m, year);
       counts[st] = (counts[st] || 0) + 1;
@@ -612,6 +768,7 @@
         var cls = 'm m--' + (m.era || 'XX') + ' m--' + st;
         if (hovered === m.id) cls += ' m--hot';
         if (selected === m.id) cls += ' m--sel';
+        if (constNodes) cls += constNodes[m.id] ? ' m--consel' : ' m--constdim';
         rec.node.setAttribute('class', cls);
       }
       if (st === 'alive' && eraWeight[m.era] !== undefined) eraWeight[m.era] += num(m.weight, 0.3);
@@ -657,6 +814,7 @@
 
     drawTensions();
     drawCouplings(selected || hovered);
+    drawConstellation();
     paintSparklines();
   }
 
@@ -1137,7 +1295,11 @@
       (L.review ? '<span>review ' + esc(L.review) + '</span>' : '') +
       (L.verdict ? '<span>verdict ' + esc(L.verdict) + '</span>' : '<span>no verdict yet</span>') +
       '</div>' +
-      '<div class="ledger-note__text">' + esc(L.text || '') + '</div>';
+      '<div class="ledger-note__text">' + esc(L.text || '') + '</div>' +
+      (L.atlas_view
+        ? '<a class="ledger-note__view" href="' + esc(L.atlas_view) +
+          '">open the view this entry links to — how it was arrived at ↗</a>'
+        : '');
     note.hidden = false;
     note.querySelector('.ledger-note__close').addEventListener('click', function () {
       note.hidden = true;
@@ -1156,23 +1318,28 @@
 
   // ------------------------------------------------------------ selection
 
+  function scrollSelectedIntoView() {
+    if (!selected || !bars[selected]) return;
+    var host = $('mapscroll');
+    var cy = bars[selected].cy;
+    if (cy < host.scrollTop + 20 || cy > host.scrollTop + host.clientHeight - 20) {
+      host.scrollTop = Math.max(0, cy - host.clientHeight / 2);
+    }
+  }
+
   function select(id, scrollTo) {
     selected = (id && bars[id]) ? id : null;
     renderDetail();
     paint();
-    if (selected && scrollTo && bars[selected]) {
-      var host = $('mapscroll');
-      var cy = bars[selected].cy;
-      if (cy < host.scrollTop + 20 || cy > host.scrollTop + host.clientHeight - 20) {
-        host.scrollTop = Math.max(0, cy - host.clientHeight / 2);
-      }
-    }
+    if (selected && scrollTo) scrollSelectedIntoView();
+    scheduleURLUpdate();
   }
 
   function setYear(y) {
     year = clamp(Math.round(y), YMIN, YMAX);
     paint();
     if (selected) renderDetail();
+    scheduleURLUpdate();
   }
 
   // ---------------------------------------------------------------- events
@@ -1242,16 +1409,18 @@
       } else if (e.key === 'Escape') {
         select(null, false);
         $('ledger-note').hidden = true; openLedger = null; markPins();
+        clearConstellation();
       }
     });
 
-    toggle('tgl-tensions', function (on) { showTensions = on; drawTensions(); });
+    toggle('tgl-tensions', function (on) { showTensions = on; drawTensions(); scheduleURLUpdate(); });
     toggle('tgl-horizons', function (on) {
       showHorizons = on;
       var g = $('g-horizons');
       if (g) drawHorizons(g, parseFloat($('map').getAttribute('height')) || 200);
+      scheduleURLUpdate();
     });
-    toggle('tgl-panel', function (on) { $('stage').classList.toggle('no-panel', !on); relayout(); });
+    toggle('tgl-panel', function (on) { showPanel = on; $('stage').classList.toggle('no-panel', !on); relayout(); scheduleURLUpdate(); });
 
     $('tgl-walk').addEventListener('click', function () {
       if (walkTimer) stopWalk(); else startWalk();
@@ -1262,16 +1431,121 @@
       clearTimeout(t);
       t = setTimeout(relayout, 160);
     });
+
+    wireCopyLink();
+
+    var cbClose = $('constellation-banner-close');
+    if (cbClose) cbClose.addEventListener('click', function () {
+      constellationDismissed = true;
+      $('constellation-banner').hidden = true;
+    });
   }
 
   function toggle(id, fn) {
     var b = $(id);
     b.addEventListener('click', function () {
       var on = !b.classList.contains('is-on');
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      setToggleBtn(id, on);
       fn(on);
     });
+  }
+
+  // ------------------------------------------------------------ copy link
+
+  function wireCopyLink() {
+    var btn = $('btn-copy-link');
+    var lab = $('btn-copy-link-lab');
+    if (!btn || !lab) return;
+    var baseText = lab.textContent;
+
+    btn.addEventListener('click', function () {
+      updateURLNow();
+      var origin = (location.origin && location.origin !== 'null') ? location.origin : '';
+      var full = origin + viewURL();
+      var report = function (ok) {
+        lab.textContent = ok ? 'Copied!' : 'Copy failed';
+        btn.classList.toggle('linkbtn--ok', ok);
+        setTimeout(function () {
+          lab.textContent = baseText;
+          btn.classList.remove('linkbtn--ok');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(function () { report(true); }, function () { fallbackCopy(full, report); });
+      } else {
+        fallbackCopy(full, report);
+      }
+    });
+  }
+
+  function fallbackCopy(text, report) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand && document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) { report(true); return; }
+    } catch (e) { /* fall through to the prompt */ }
+    window.prompt('Copy this view link:', text);
+    report(true);
+  }
+
+  // ------------------------------------------------------- constellation
+
+  function clearConstellation() {
+    if (!constellation) return;
+    constellation = null;
+    constellationDismissed = false;
+    applyConstellationUI();
+    paint();
+    scheduleURLUpdate();
+  }
+
+  function applyConstellationUI() {
+    var host = $('constellation-banner');
+    var text = $('constellation-banner-text');
+    if (!host) return;
+    if (!constellation || !constellation.nodes.length) {
+      host.hidden = true;
+      return;
+    }
+    var found = constellation.nodes.filter(function (id) { return byId[id]; });
+    var n = found.length;
+    var missing_ = constellation.nodes.length - n;
+    if (text) {
+      text.textContent = 'view arrived via ' + constellation.grammar + ' — ' +
+        n + ' bound machine' + (n === 1 ? '' : 's') +
+        (missing_ ? ' (' + missing_ + ' not in this corpus)' : '');
+    }
+    host.hidden = constellationDismissed;
+  }
+
+  function drawConstellation() {
+    var g = $('g-constellation');
+    if (!g) return;
+    clear(g);
+    if (!constellation || constellation.nodes.length < 2) return;
+    var ids = constellation.nodes;
+    for (var i = 0; i < ids.length - 1; i++) {
+      var a = bars[ids[i]], b = bars[ids[i + 1]];
+      if (!a || !b || a === b) continue;
+      var ax = clamp(X(year), a.xs, Math.max(a.xs + 2, a.xRight));
+      var bx = clamp(X(year), b.xs, Math.max(b.xs + 2, b.xRight));
+      var ay = a.cy, by = b.cy;
+      var dx = bx - ax, dy = by - ay;
+      var len = Math.hypot(dx, dy) || 1;
+      var bow = Math.min(46, Math.max(14, len * 0.22));
+      var mx = (ax + bx) / 2 + (-dy / len) * bow;
+      var my = (ay + by) / 2 + (dx / len) * bow;
+      var d = 'M' + r2(ax) + ' ' + r2(ay) + 'Q' + r2(mx) + ' ' + r2(my) + ' ' + r2(bx) + ' ' + r2(by);
+      g.appendChild(S('path', { class: 'cons-glow', d: d }));
+      g.appendChild(S('path', { class: 'cons-arc', d: d }));
+    }
   }
 
   function startWalk() {
@@ -1323,12 +1597,16 @@
       renderLayerStatus();
       $('year-input').min = YMIN;
       $('year-input').max = YMAX;
+      syncToggleUI();               // apply `layers` param before measure() sees the layout
       fit();
+      if (pendingSelect && bars[pendingSelect]) selected = pendingSelect;
       renderTopography();
       renderBriefs();
       renderDetail();
       paint();
+      applyConstellationUI();       // banner for `grammar` + `nodes`, if present
       wire();
+      if (selected) scrollSelectedIntoView();
       if (window.innerWidth >= 1100) $('legend').open = true;
     }).catch(function (e) {
       banner('The Atlas failed to start: <code>' + esc(e && e.message ? e.message : e) + '</code>');

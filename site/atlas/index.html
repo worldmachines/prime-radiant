@@ -23,6 +23,9 @@
   <h1 class="chrome__title">The Walkable Radiant</h1>
   <span class="chrome__corpus" id="corpus-line">loading…</span>
   <div class="chrome__controls">
+    <button type="button" class="linkbtn" id="btn-copy-link" title="Copy a link to this exact view — year, selection, layers">
+      <span class="linkbtn__glyph" aria-hidden="true">⛓</span><span id="btn-copy-link-lab">Copy view link</span>
+    </button>
     <button type="button" class="tgl is-on" id="tgl-tensions" aria-pressed="true">Tensions</button>
     <button type="button" class="tgl is-on" id="tgl-horizons" aria-pressed="true">Horizons</button>
     <button type="button" class="tgl" id="tgl-walk" aria-pressed="false">Walk</button>
@@ -31,6 +34,11 @@
 </header>
 
 <div class="banner" id="banner" hidden></div>
+<div class="cbanner" id="constellation-banner" hidden>
+  <span class="cbanner__glyph" aria-hidden="true">◈</span>
+  <span class="cbanner__text" id="constellation-banner-text"></span>
+  <button type="button" class="cbanner__close" id="constellation-banner-close" aria-label="Dismiss this notice">×</button>
+</div>
 
 <section class="readout" aria-label="Current reading">
   <div class="readout__year">
@@ -127,7 +135,28 @@
         <div class="legend__col">
           <h3>The time scale is warped</h3>
           <p class="legend__note">1200–2400 is not drawn to a constant year-per-pixel. Density follows the corpus: the centuries around the present are given room, the deep past is compressed. Tick spacing on the axis shows the warp — read distances as <em>ordering</em>, never as duration.</p>
-          <p class="legend__note">Keys: <kbd>←</kbd> <kbd>→</kbd> step, <kbd>⇧</kbd>+arrow leap, <kbd>Home</kbd>/<kbd>End</kbd> ends, <kbd>Esc</kbd> clears the selection. Or type a year above.</p>
+          <p class="legend__note">Keys: <kbd>←</kbd> <kbd>→</kbd> step, <kbd>⇧</kbd>+arrow leap, <kbd>Home</kbd>/<kbd>End</kbd> ends, <kbd>Esc</kbd> clears the selection and any constellation link. Or type a year above.</p>
+        </div>
+
+        <div class="legend__col">
+          <h3>Deep links &amp; the horizon</h3>
+          <ul class="legend__list">
+            <li>
+              <svg class="gl" viewBox="0 0 46 14" aria-hidden="true">
+                <rect class="future-tint" x="2" y="1" width="42" height="12"/>
+                <line class="future-hatch-line" x1="6" y1="13" x2="14" y2="1"/>
+                <line class="future-hatch-line" x1="16" y1="13" x2="24" y2="1"/>
+                <line class="future-hatch-line" x1="26" y1="13" x2="34" y2="1"/>
+                <line class="future-hatch-line" x1="36" y1="13" x2="44" y2="1"/>
+              </svg>
+              <b>unsurveyed</b> — years past the corpus's generation date; the prophecy zone. Never cropped: ledger pins and horizons stay full-strength here.
+            </li>
+            <li>
+              <svg class="gl" viewBox="0 0 46 14" aria-hidden="true"><path class="cons-glow" d="M3 11 C 14 1, 32 1, 43 11"/><path class="cons-arc" d="M3 11 C 14 1, 32 1, 43 11"/></svg>
+              <b>constellation link</b> — machines bound by an ontological path (e.g. from a prophecy). Named ones glow; the rest of the map dims.
+            </li>
+            <li><b>Copy view link</b> in the masthead puts the year, selection and layers into the URL — paste it anywhere to reopen this exact view.</li>
+          </ul>
         </div>
 
       </div>

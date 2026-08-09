@@ -7,6 +7,19 @@ years, both ledger pins opened, every toggle cycled). The numbers quoted are
 the ones that run produced. What remains for a human is *visual* confirmation —
 that the instrument reads as a map.
 
+**2026-08-09 update (plan §18.2 URL-state + prophecy deep-links, §18.3 future
+region):** a second agent, also unable to open a browser, added URL-state
+serialization, constellation highlighting, the future-region style, and a
+"copy view link" control. That work was verified the same way — a hand-rolled
+headless DOM shim (no jsdom in this project; a fresh minimal one, since the
+first agent's shim wasn't committed) executing `app.js` end to end: three
+fresh "page loads" from different query strings, a real copy-link click, an
+Escape keypress, and a genuine round trip (load → click copy-link → reload
+from the exact URL produced). 42 of 42 checks passed, including three
+regression checks against numbers this file already documented (`n-alive` at
+1650, `n-gest` at 1786) to confirm nothing existing broke. New checks are
+§10–§11 below; the closing section names what still needs human eyes.
+
 ## 0. Serve it
 
 `fetch()` is blocked on `file://`, so the page must be served over HTTP:
@@ -239,11 +252,144 @@ own chip and their own in-panel notice; the tension tally read
 `tensions.json — not exported yet`. Re-run this by hand once the exporter lands
 partially — it is the state the repo will actually be in.
 
-**9c. Deep link.** `/atlas/?fixture=1&year=2040` opens already scrubbed to 2040.
+**9c. Deep link.** `/atlas/?fixture=1&y=2040` opens already scrubbed to 2040.
+`?year=2040` (no `y`) still works too — `y` is the canonical param as of
+§18.2, `year` is kept as a read-only legacy alias so no link anyone already
+shared breaks. See §10 for the full param schema.
 
 ---
 
-## 10. Layout and accessibility
+## 10. URL state, deep links, constellation highlight (plan §18.2)
+
+### Param schema, as shipped
+
+| Param | Meaning | Notes |
+|---|---|---|
+| `y` | scrub year | canonical; `year` still read as a legacy alias, never written |
+| `sel` | selected machine id | drives the panel's Selection pane, same as clicking a bar |
+| `layers` | comma list of active toggles, subset of `tensions,horizons,panel` | **omitted entirely** when it equals the default (all three on) — so a plain view keeps a short URL |
+| `grammar` | ontological path grammar id (plan §16.2), e.g. `causal_chain` | opaque string — grammars are data, the Atlas does not validate against a fixed enum |
+| `nodes` | comma list of bound node ids, in traversal order | paired with `grammar`; either alone does nothing |
+| `fixture` | unchanged from phase A | carried forward verbatim by the serializer, untouched by any of the above |
+
+`Walk` is deliberately **not** persisted — it is a live animation, not a view
+property; resuming it automatically on load would surprise whoever opens the
+link. Every other control funnels through `history.replaceState` on a 350ms
+debounce (so a scrub-drag or a running Walk doesn't spam session history —
+the map itself is always live regardless; only the address bar lags).
+
+**10a. Copy view link.** Masthead button, left of the layer toggles. Click
+it: label flips to `Copied!` for ~1.6s, `navigator.clipboard.writeText` if
+available, else a hidden-textarea `execCommand('copy')` fallback, else
+`window.prompt` with the URL pre-filled so it can be copied by hand — never a
+silent failure. **Verified headlessly:** the fallback path (no Clipboard API
+in the shim) fires, `execCommand` is invoked, the label flips. **Needs
+eyes:** the real Clipboard API path in an actual browser, and the paste.
+
+**10b. Constellation highlight.** Open `/atlas/?fixture=1&y=2040&sel=machine:capture-resistant-ai-infrastructure-class&grammar=causal_chain&nodes=machine:asml-euv-lithography-monopoly-2019,machine:aws-cloud-infrastructure-2006,machine:capture-resistant-ai-infrastructure-class`
+(this is the exact `atlas_view` now shipped on fixture ledger entry
+`ldg-2026-001` — see §10c). Expected:
+
+- A cyan banner under the masthead reading `view arrived via causal_chain — 3
+  bound machines`, with a `×` to dismiss it.
+- The three named machines (ASML, AWS, Capture-Resistant AI Infrastructure)
+  are drawn at full opacity with a bright glowing outline and a bold white
+  label; every other bar on the map dims to ~14% opacity.
+- Two glowing arcs connect ASML→AWS→Capture-Resistant in order, independent
+  of whether a coupling record exists between them (this is the *path*, not
+  a coupling — compare to the plain hover-coupling arcs, which are a
+  different, thinner, non-glowing style).
+- The selected machine (Capture-Resistant, from `sel`) shows both its normal
+  white selection outline *and* the constellation glow at once — the two are
+  independent and compose.
+- `Esc` clears the constellation entirely (banner, glow, dimming) and drops
+  `grammar`/`nodes` from the URL — separately from clearing the map
+  selection, which it also still does.
+- Dismissing the banner (`×`) hides the *notice* only; the highlight itself
+  stays, since it's what the view actually *is*, not a one-time toast.
+
+**Verified headlessly, exactly as described above:** banner text and
+visibility, per-machine `m--consel` vs `m--constdim` class assignment (spot
+checked: the three named machines get the glow class and never the dim
+class; an unrelated machine — Amsterdam Bourse — gets the dim class and
+never the glow class), arc count (2 segments × glow-layer + core-layer = 4
+path elements), Escape clearing all of the above, and a **full round
+trip**: load the page, click Copy view link, then load a *second, independent
+page* from the exact URL that produced — same year, same selection, same
+constellation, same layer state. **Needs eyes:** whether the glow (`filter:
+drop-shadow`) actually reads as a glow at real rendered size, whether 14%
+dimming is enough contrast against 100%, whether the two-layer arc (wide
+faint + narrow bright) is distinguishable from a normal coupling arc without
+a second's hesitation.
+
+**10c. The round trip via the ledger.** Both fixture ledger entries now carry
+an `atlas_view` field (plan §18.2's binding claim: every sealed ledger entry
+gets one). Click either axis pin (§6) — the ledger note now ends with a link:
+`open the view this entry links to — how it was arrived at ↗`. It's a plain
+`<a href>` (real navigation, not a JS-only handler — right-click / open in
+new tab both work). For `ldg-2026-001` it points at the causal-chain example
+in §10b; for `ldg-2026-002` (the vaulted Delphic prophecy) it points at
+`?fixture=1&y=2087&sel=machine:civic-cred-protocol-class&grammar=tension_dialectic&nodes=machine:bytedance-tiktok-algorithm-2012,machine:civic-cred-protocol-class`
+— TikTok and Civic Credential Protocol, the real `heretic_incubation` tension
+pair from `fixture/tensions.json`, so the label is honest even though the
+ledger text itself is sealed. **Verified headlessly:** the link renders with
+the exact href from `ledger.json`, for the published entry. **Needs eyes:**
+following it and confirming the note itself doesn't visually clash with the
+just-opened constellation banner (both can be open at once — this was not
+designed against, worth a look).
+
+*Note on scope:* the `atlas_view` field is only in `site/atlas/fixture/`,
+which this agent owns. `docs/ATLAS_DATA_CONTRACT.md` documents `ledger.json`
+without this field — whoever owns the real exporter (`scripts/export_atlas.py`,
+WS3 Divergence Ledger) needs to add it there and start emitting it for real
+sealed entries. The UI already degrades correctly if it's absent (no link
+renders; everything else in the ledger note is unchanged).
+
+---
+
+## 11. The future region — unsurveyed territory (plan §18.3)
+
+Years past `meta.generated` (computed the same way as the existing `now`
+line — first 4 digits of `meta.generated`, so 2026 in the fixture) get a
+subtle full-height tint plus a 45°-diagonal hatch pattern across every lane,
+on both the map and the axis strip, plus a small italic label — `unsurveyed
+— the prophecy zone` on the map, `unsurveyed →` on the axis next to `now`.
+The region is **never cropped**: it already spans to `year_max` (2400 in the
+fixture — 374 years past generation, comfortably over the "≥100y" bar from
+the task, so no fixture change was needed here beyond what commit `47f9ad1`
+already shipped). Ledger pins, horizon lines and life-bars all draw in their
+own SVG groups *after* the future-region group, so they render on top and
+stay exactly as prominent as before — confirm this by opening a ledger pin
+that sits in the future (both fixture entries do, 2040 and 2087) and checking
+its pin, dotted horizon line and glow-on-hover are unchanged from before this
+work.
+
+**Verified headlessly:** the future-region group draws exactly 3 children
+(tint rect, hatch rect, label) on both the map and axis whenever
+`YMIN < PRESENT < YMAX`, at every year checked, independent of scrub
+position (it depends only on `meta.generated` vs `meta.year_max`, not the
+playhead). **Needs eyes, specifically:**
+
+- Whether the tint + hatch actually reads as "unsurveyed" rather than as a
+  rendering artifact — this is the part a screenshot can't self-certify.
+- The constellation glow (§10b) uses the same `filter: drop-shadow` technique
+  and shares no code with anything visually reviewed before this update —
+  worth checking both together.
+- Whether the axis's `unsurveyed →` label collides with the playhead's year
+  plaque (`ax-play-box`) at some scrub positions — they occupy nearby space
+  and this was not exhaustively checked pixel-by-pixel; the label is only
+  drawn when there's ≥60px of room, which reduces but doesn't eliminate risk
+  at narrow viewports.
+- The pattern is defined once in `#map`'s `<defs>` and referenced by the
+  same `url(#future-hatch-pattern)` fill from `#axis`, a *different* inline
+  `<svg>` root in the same document — this is standard, well-supported
+  behavior for fragment references within one HTML document, but it's worth
+  a real-browser look since it's the one piece of this update that depends
+  on cross-root SVG resolution rather than something fully self-contained.
+
+---
+
+## 12. Layout and accessibility
 
 - **Resize** the window. The map re-lays out (row packing is recomputed, so
   bars may re-shuffle between rows — that is expected). Nothing should overflow
@@ -252,29 +398,64 @@ partially — it is the state the repo will actually be in.
   narrows. No horizontal page scrollbar at any width.
 - **Panel** toggle in the masthead hides the side panel and gives the map the
   full width.
-- Tab through the page: skip-link, masthead controls, the map (each life-bar is
-  focusable and `Enter`/`Space` selects it), the axis pins, the slider.
+- Tab through the page: skip-link, masthead controls (now including **Copy
+  view link**), the map (each life-bar is focusable and `Enter`/`Space`
+  selects it), the axis pins, the slider.
 - The slider carries `aria-valuetext` with the year, so a screen reader
   announces `1650 CE` rather than `190`.
+- The constellation banner (§10b) and the ledger note's `atlas_view` link
+  (§10c) are both regular focusable elements (`button`, `a`) — tab to them,
+  confirm the banner's `×` is reachable and announces as a dismiss control.
 
 ---
 
 ## What is fixture-verified vs. not
 
-**Verified headlessly, end to end:** boot with all eight files; boot with none;
-boot with three; the full scrub sweep (every counter, edge and notch count in
-§2 and §4 above is a measured value, not an estimate); selecting all 14
-machines at 1650 / 2026 / 2120 with the detail panel rendering 2.2–5.1 KB of
-markup each time; both ledger pins; every toggle; walk start/stop. `node
---check` passes on `app.js`; all eight fixture files parse.
+**Verified headlessly, end to end (phase A, original pass):** boot with all
+eight files; boot with none; boot with three; the full scrub sweep (every
+counter, edge and notch count in §2 and §4 above is a measured value, not an
+estimate); selecting all 14 machines at 1650 / 2026 / 2120 with the detail
+panel rendering 2.2–5.1 KB of markup each time; both ledger pins; every
+toggle; walk start/stop.
 
-**Not verified — needs your eyes:** anything about *appearance*. Specifically:
-whether the era lightness ramp actually reads as dusk/day/dawn; whether the
-four tension phases are distinguishable at real rendered size; whether label
-haloes keep names legible where bars are dense; whether the warped time axis
-reads as intended rather than as a bug; and whether the whole thing feels like
-an instrument.
+**Verified headlessly, end to end (2026-08-09, URL-state + deep-links pass,
+§10–§11):** three independent page loads from different query strings (plain
+fixture boot; a full deep link with `y`+`sel`+`grammar`+`nodes`+partial
+`layers`; a legacy `year=` link); every `layers` combination reflected in
+both the toggle buttons' visual state and the panel's actual visibility;
+per-machine constellation class assignment (glow vs. dim) checked against
+all four relevant machines by id, not just counted; the constellation arc
+count; the future-region child count on both the map and the axis; the
+copy-link button's fallback-copy path and label feedback; `Escape` clearing
+the constellation and its URL params while leaving the map selection logic
+it already had untouched; the ledger note's new `atlas_view` link rendering
+with the exact href from `ledger.json`; and — the one that matters most for
+"no reload, stays live" — a genuine **round trip**: load, click copy-link,
+load a second independent page from the produced URL, confirm year,
+selection, constellation and layers all survived. 42 of 42 checks passed. 2
+of those were regression checks re-running numbers this file already
+documented (`n-alive` at 1650, `n-gest` at 1786), to catch anything the new
+code might have broken in the old flow.
 
-**Not implemented — out of phase A scope:** clicking through to head actions
-(explain / predict / prophesy / tell this city's story) is Atlas phase B;
-branch maps are phase C.
+`node --check` passes on `app.js`; all eight fixture files parse (now
+including `atlas_view` on both `ledger.json` entries).
+
+**Not verified — needs your eyes:** anything about *appearance*, old or new.
+Specifically: whether the era lightness ramp actually reads as dusk/day/dawn;
+whether the four tension phases are distinguishable at real rendered size;
+whether label haloes keep names legible where bars are dense; whether the
+warped time axis reads as intended rather than as a bug; whether the whole
+thing feels like an instrument — **plus, new in this pass:** whether the
+constellation glow and the future-region hatch read as intended (§10b, §11);
+whether 14% opacity is enough dimming; whether the axis's `unsurveyed →`
+label ever collides with the playhead plaque; and the real (non-fallback)
+Clipboard API path for Copy view link in an actual browser.
+
+**Not implemented — out of phase A/§18.2 scope:** clicking through to head
+actions (explain / predict / prophesy / tell this city's story) is Atlas
+phase B; branch maps are phase C; live in-place navigation when following an
+`atlas_view` link (it's a real page reload today, which is simple and
+correct but not seamless); `docs/ATLAS_DATA_CONTRACT.md` does not yet
+document `atlas_view` on `ledger.json` — that's the real exporter's contract
+to extend, out of this agent's `site/atlas/`-only scope (see the note at the
+end of §10c).
