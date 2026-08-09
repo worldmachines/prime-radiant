@@ -1,0 +1,618 @@
+"""Atlas Phase A data exporter — DuckDB corpus → static JSON for the Atlas UI.
+
+Implements the exporter side of ``docs/ATLAS_DATA_CONTRACT.md`` (binding
+interface; read it before touching this file). The UI (``site/atlas/``) is
+built by a separate agent against the same contract — neither side imports
+the other.
+
+Sources, all read-only:
+
+* the corpus DuckDB (``cards``, ``snapshots`` tables — always present; the
+  ``prime_movers`` / ``tensions`` / ``briefs`` ledger tables — present only
+  after ``uv run kedro run --pipeline=ledger`` has run at least once);
+* ``data/ledger/registry.jsonl`` (sealed Divergence Ledger entries; absent
+  before WS3's first seal).
+
+CLI:    uv run python scripts/export_atlas.py [--db PATH] [--out DIR]
+Import: from scripts.export_atlas import export_atlas
+
+Determinism (plan invariant, restated in the contract): identical DB +
+registry in -> byte-identical JSON out. Every array is explicitly sorted
+before serialization (DB row order is not a guarantee); every object is
+written with ``sort_keys=True``; floats are NaN/Infinity-sanitized to
+``null`` before ``json.dump(..., allow_nan=False)`` so a bad value fails
+loudly instead of emitting non-standard JSON. The one intentionally
+wall-clock field is ``meta.json["generated"]`` (a UTC date stamp, day
+granularity) — every other byte is a pure function of the DB + registry
+content.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import duckdb
+
+from prime_radiant.trunk.digest import (
+    build_corpus_digest,
+    corpus_manifest_hash,
+    one_line_function,
+)
+
+DEFAULT_DB_PATH = "data/08_reporting/prime_radiant.duckdb"
+DEFAULT_OUT_DIR = "site/atlas/data"
+DEFAULT_REGISTRY_PATH = "data/ledger/registry.jsonl"
+
+MAX_LINE_CHARS = 140
+MAX_TENSION_TEXT_CHARS = 240
+MAX_TENSION_CLAIM_IN_BRIEF_CHARS = 160
+MAX_LEDGER_TEXT_CHARS = 200
+DEFAULT_GRAVITATIONAL_WEIGHT = 0.3
+
+_LEDGER_TABLES = ("prime_movers", "tensions", "briefs")
+
+
+# --------------------------------------------------------------------------- #
+# Small coercion helpers (mirrors the coercion style used throughout
+# prime_radiant.ledger / prime_radiant.trunk.digest — no surprises here)
+# --------------------------------------------------------------------------- #
+
+
+def _enum_value(v: Any) -> Any:
+    """Unwrap a StrEnum-ish value. DB JSON payloads are already plain
+    strings, but this stays defensive/consistent with the rest of the
+    codebase (e.g. ``prime_radiant.trunk.digest._enum_value``)."""
+    if v is None:
+        return None
+    return v.value if hasattr(v, "value") else v
+
+
+def _to_int(v: Any) -> int | None:
+    if v is None:
+        return None
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _to_float(v: Any) -> float | None:
+    if v is None:
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) else None
+
+
+def _truncate(text: Any, max_chars: int) -> str | None:
+    if text is None:
+        return None
+    s = str(text)
+    if len(s) <= max_chars:
+        return s
+    return s[: max_chars - 1].rstrip() + "…"
+
+
+def _clean(obj: Any) -> Any:
+    """Recursively replace NaN/Infinity floats with ``None`` (JSON has no
+    such literals; the contract requires ``null`` instead)."""
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: _clean(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_clean(v) for v in obj]
+    return obj
+
+
+def _load_json_col(value: Any) -> Any:
+    """DuckDB JSON columns come back as raw JSON text via this codebase's
+    duckdb client version (see ``prime_radiant.ledger.duckdb_io.LedgerTableDataset._load``,
+    which does the same ``json.loads`` on a string). Handle both that and an
+    already-materialized dict defensively."""
+    if isinstance(value, str) and value:
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            return None
+    return value
+
+
+# --------------------------------------------------------------------------- #
+# DuckDB access                                                               #
+# --------------------------------------------------------------------------- #
+
+
+def _table_exists(conn: "duckdb.DuckDBPyConnection", name: str) -> bool:
+    row = conn.execute(
+        "SELECT 1 FROM information_schema.tables WHERE table_name = ? LIMIT 1",
+        [name],
+    ).fetchone()
+    return row is not None
+
+
+def load_cards(conn: "duckdb.DuckDBPyConnection") -> list[dict[str, Any]]:
+    """One dict per on-disk card: the full card JSON, keyed by its DB ``id``.
+
+    The ``cards`` table is the ingest pipeline's canonical one-row-per-card
+    table (``prime_radiant.pipelines.ingest_cards.nodes.extract_card_rows``);
+    unlike the ``nodes`` table's ``kind='card'`` rows it never contains
+    synthetic stub rows for unresolved forward references, so membership in
+    this list is exactly "on-disk card" — the set the contract's STUB-drop
+    rule needs.
+    """
+    rows = conn.execute("SELECT id, payload FROM cards").fetchall()
+    cards: list[dict[str, Any]] = []
+    for db_id, payload in rows:
+        body = _load_json_col(payload)
+        if not isinstance(body, dict):
+            body = {}
+        body = dict(body)
+        body["id"] = db_id  # DB row id wins over whatever the payload carries
+        cards.append(body)
+    return cards
+
+
+def load_snapshots(conn: "duckdb.DuckDBPyConnection") -> list[dict[str, Any]]:
+    rows = conn.execute(
+        "SELECT card_id, era, phase, year_from, year_to, state FROM snapshots"
+    ).fetchall()
+    out: list[dict[str, Any]] = []
+    for card_id, era, phase, year_from, year_to, state in rows:
+        state_dict = _load_json_col(state)
+        out.append(
+            {
+                "card_id": card_id,
+                "era": era,
+                "phase": phase,
+                "year_from": year_from,
+                "year_to": year_to,
+                "state": state_dict if isinstance(state_dict, dict) else {},
+            }
+        )
+    return out
+
+
+def load_ledger_table(conn: "duckdb.DuckDBPyConnection", table: str) -> list[dict[str, Any]]:
+    """Rows of a WS1 ledger table, JSON columns parsed. ``[]`` if the table
+    doesn't exist yet (the ``ledger`` Kedro pipeline hasn't run on this DB)."""
+    if not _table_exists(conn, table):
+        return []
+    from prime_radiant.ledger.duckdb_io import LEDGER_JSON_COLS
+
+    cols_rows = conn.execute(f'PRAGMA table_info("{table}")').fetchall()
+    cols = [r[1] for r in cols_rows]
+    json_cols = LEDGER_JSON_COLS.get(table, set())
+    rows = conn.execute(f'SELECT * FROM "{table}"').fetchall()
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        d = dict(zip(cols, row))
+        for jc in json_cols:
+            d[jc] = _load_json_col(d.get(jc))
+        out.append(d)
+    return out
+
+
+def load_registry(registry_path: Path) -> list[dict[str, Any]]:
+    """Sealed Divergence Ledger entries from ``data/ledger/registry.jsonl``.
+
+    ``[]`` if the file doesn't exist (WS3 hasn't sealed anything against this
+    corpus checkout yet) — matches the contract's "absent registry.jsonl"
+    clause. A line that fails to parse is skipped rather than crashing the
+    export; malformed hash-chain entries are WS3's problem to surface, not
+    this exporter's to choke on.
+    """
+    if not registry_path.exists():
+        return []
+    entries: list[dict[str, Any]] = []
+    for line in registry_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(record, dict):
+            entries.append(record)
+    return entries
+
+
+# --------------------------------------------------------------------------- #
+# machines.json                                                               #
+# --------------------------------------------------------------------------- #
+
+
+def build_machines(cards: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for card in cards:
+        card_id = card.get("id")
+        if not card_id:
+            continue
+        weight = _to_float(card.get("gravitational_weight"))
+        out.append(
+            {
+                "id": card_id,
+                "name": card.get("name"),
+                "era": _enum_value(card.get("parent_machine")),
+                "phase": _enum_value(card.get("phase_in_parent")),
+                "t0": _to_int(card.get("t_active_start")),
+                "t1": _to_int(card.get("t_active_end")),
+                "emerge": _to_int(card.get("t_emerge")),
+                "pace_layer": _enum_value(card.get("pace_layer")),
+                "motor": _enum_value(card.get("motor")),
+                "weight": weight if weight is not None else DEFAULT_GRAVITATIONAL_WEIGHT,
+                "place": bool(card.get("is_place", False)),
+                "geo": _enum_value(card.get("wallerstein_position_geographic")),
+                "type": _enum_value(card.get("machine_type")),
+                "line": one_line_function(card, max_chars=MAX_LINE_CHARS),
+            }
+        )
+    out.sort(key=lambda m: m["id"])
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# couplings.json                                                              #
+# --------------------------------------------------------------------------- #
+
+
+def build_couplings(
+    cards: list[dict[str, Any]], known_ids: set[str]
+) -> tuple[list[dict[str, Any]], int]:
+    """Returns ``(rows, dropped_count)``."""
+    rows: list[dict[str, Any]] = []
+    dropped = 0
+    for card in cards:
+        src = card.get("id")
+        if not src:
+            continue
+        for key, xera in (("couplings", False), ("cross_era_couplings", True)):
+            for entry in card.get(key) or []:
+                if not isinstance(entry, dict):
+                    continue
+                dst = entry.get("target_id")
+                if not dst:
+                    continue
+                if dst not in known_ids:
+                    dropped += 1
+                    continue
+                window = entry.get("temporal_window")
+                t0 = t1 = None
+                if isinstance(window, (list, tuple)):
+                    if len(window) >= 1:
+                        t0 = _to_int(window[0])
+                    if len(window) >= 2:
+                        t1 = _to_int(window[1])
+                rows.append(
+                    {
+                        "src": src,
+                        "dst": dst,
+                        "kind": _enum_value(entry.get("kind")),
+                        "xera": xera,
+                        "strength": _to_float(entry.get("strength")),
+                        "t0": t0,
+                        "t1": t1,
+                    }
+                )
+    rows.sort(
+        key=lambda c: (
+            c["src"],
+            c["dst"],
+            c["kind"] or "",
+            c["t0"] if c["t0"] is not None else -(10**9),
+            c["t1"] if c["t1"] is not None else -(10**9),
+        )
+    )
+    return rows, dropped
+
+
+# --------------------------------------------------------------------------- #
+# tensions.json                                                               #
+# --------------------------------------------------------------------------- #
+
+
+def build_tensions_export(tension_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """From the ledger ``tensions`` table — already the output of
+    ``prime_radiant.ledger.tensions.build_tensions`` (parser reused via its
+    result, not re-run here; the ledger pipeline is the parser's one caller
+    of record so this is the single source of truth for parsed tensions)."""
+    out: list[dict[str, Any]] = []
+    for row in tension_rows:
+        machines = row.get("machines") or []
+        counterparty = machines[1] if len(machines) >= 2 else None
+        out.append(
+            {
+                "_id": row.get("id") or "",  # sort key only, stripped below
+                "card": row.get("source_card"),
+                "counterparty": counterparty,
+                "kind": row.get("kind"),
+                "phase": row.get("phase"),
+                "claim": _truncate(row.get("claim"), MAX_TENSION_TEXT_CHARS),
+                "signal": _truncate(row.get("rupture_signal"), MAX_TENSION_TEXT_CHARS),
+            }
+        )
+    out.sort(key=lambda t: t["_id"])
+    for row in out:
+        del row["_id"]
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# movers.json                                                                 #
+# --------------------------------------------------------------------------- #
+
+
+def build_movers(prime_mover_rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in prime_mover_rows:
+        out.append(
+            {
+                "var": row.get("var"),
+                "cls": row.get("trajectory_class"),
+                "integrable": bool(row.get("integrable")),
+                "machines": sorted(row.get("machine_ids") or []),
+                "conf": _to_float(row.get("confidence")),
+            }
+        )
+    out.sort(key=lambda m: (m["var"] or "", m["cls"] or ""))
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# series.json                                                                 #
+# --------------------------------------------------------------------------- #
+
+
+def build_series(snapshots: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Topography raw material: per-(machine, variable) snapshot trajectories.
+
+    Reuses ``prime_radiant.ledger.prime_movers.extract_series`` for point
+    extraction/dedup/sort (same canonical-registry restriction the movers
+    pipeline applies, so series.json's variable set lines up with
+    movers.json's) rather than re-implementing snapshot walking here.
+    """
+    from prime_radiant.ledger.prime_movers import extract_series
+
+    series = extract_series(snapshots, restrict_to_registry=True)
+    out: list[dict[str, Any]] = []
+    for (machine_id, var), points in series.items():
+        if len(points) < 2:
+            continue
+        rendered: list[list[Any]] = []
+        for p in points:
+            norm: float | None = None
+            if p.normalization_range is not None:
+                lo, hi = p.normalization_range
+                if hi > lo:
+                    norm = max(0.0, min(1.0, (p.value - lo) / (hi - lo)))
+            rendered.append([round(p.year), p.value, norm])
+        out.append({"var": var, "machine": machine_id, "points": rendered})
+    out.sort(key=lambda s: (s["var"], s["machine"]))
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# briefs.json                                                                 #
+# --------------------------------------------------------------------------- #
+
+
+def build_briefs_export(
+    brief_rows: list[dict[str, Any]], tension_claim_by_id: dict[str, str]
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for row in brief_rows:
+        era_phase = row.get("era_phase") or ""
+        era = era_phase.split(":", 1)[0] if era_phase else None
+        movers = []
+        for pm_id in row.get("prime_movers") or []:
+            parts = str(pm_id).split(":", 2)
+            movers.append(parts[1] if len(parts) >= 2 else pm_id)
+        claims = []
+        for tid in row.get("tensions") or []:
+            claim = tension_claim_by_id.get(tid)
+            if claim:
+                claims.append(_truncate(claim, MAX_TENSION_CLAIM_IN_BRIEF_CHARS))
+        out.append(
+            {
+                "id": row.get("id"),
+                "era": era,
+                "question": row.get("question"),
+                "movers": movers,
+                "tension_claims": claims,
+                "armed": _to_float(row.get("armed_fraction")) or 0.0,
+                "rank": _to_int(row.get("rank")),
+            }
+        )
+    out.sort(key=lambda b: (b["rank"] if b["rank"] is not None else 10**9, b["id"] or ""))
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# ledger.json                                                                 #
+# --------------------------------------------------------------------------- #
+
+
+def build_ledger_export(registry_entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    for entry in registry_entries:
+        out.append(
+            {
+                "_seq": _to_int(entry.get("seq")) or 0,  # sort key only
+                "id": entry.get("entry_id"),
+                "kind": entry.get("kind"),
+                "status": entry.get("status"),
+                "horizon": _to_int(entry.get("horizon_year")),
+                "review": entry.get("review_date"),
+                "text": _truncate(entry.get("text"), MAX_LEDGER_TEXT_CHARS),
+                # Phase A ships no verdict wiring (verdicts live in the
+                # separate WS3 verdicts.jsonl, out of this contract's scope
+                # per docs/ATLAS_DATA_CONTRACT.md's own example) — always null.
+                "verdict": None,
+            }
+        )
+    out.sort(key=lambda e: (e["_seq"], e["id"] or ""))
+    for row in out:
+        del row["_seq"]
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# meta.json                                                                   #
+# --------------------------------------------------------------------------- #
+
+
+def build_meta(
+    cards: list[dict[str, Any]],
+    machines: list[dict[str, Any]],
+    counts: dict[str, int],
+    *,
+    generated: str | None = None,
+) -> dict[str, Any]:
+    years: list[int] = []
+    for m in machines:
+        for key in ("t0", "t1", "emerge"):
+            v = m.get(key)
+            if v is not None:
+                years.append(v)
+    manifest_hash: str | None = None
+    if cards:
+        digests = build_corpus_digest(cards)
+        manifest_hash = corpus_manifest_hash(digests) if digests else None
+    return {
+        "generated": generated or datetime.now(timezone.utc).date().isoformat(),
+        "corpus_cards": len(cards),
+        "year_min": min(years) if years else None,
+        "year_max": max(years) if years else None,
+        "manifest_hash": manifest_hash,
+        "counts": counts,
+    }
+
+
+# --------------------------------------------------------------------------- #
+# Orchestration                                                               #
+# --------------------------------------------------------------------------- #
+
+
+def export_atlas(
+    db_path: str | Path = DEFAULT_DB_PATH,
+    out_dir: str | Path = DEFAULT_OUT_DIR,
+    *,
+    registry_path: str | Path = DEFAULT_REGISTRY_PATH,
+    generated: str | None = None,
+) -> dict[str, Any]:
+    """Run the full export. Returns the ``meta.json`` dict (also written to
+    disk) so callers/tests can inspect counts without re-reading files."""
+    db_path = Path(db_path)
+    out_dir = Path(out_dir)
+    registry_path = Path(registry_path)
+
+    if not db_path.exists():
+        raise FileNotFoundError(
+            f"Corpus DuckDB not found at {db_path} — run "
+            "`uv run kedro run --pipeline=ingest_cards` first."
+        )
+
+    conn = duckdb.connect(str(db_path), read_only=True)
+    try:
+        cards = load_cards(conn)
+        snapshots = load_snapshots(conn)
+        known_ids = {c["id"] for c in cards if c.get("id")}
+
+        prime_mover_rows = load_ledger_table(conn, "prime_movers")
+        tension_rows = load_ledger_table(conn, "tensions")
+        brief_rows = load_ledger_table(conn, "briefs")
+    finally:
+        conn.close()
+
+    registry_entries = load_registry(registry_path)
+
+    machines = build_machines(cards)
+    couplings, dropped_couplings = build_couplings(cards, known_ids)
+    tensions = build_tensions_export(tension_rows)
+    movers = build_movers(prime_mover_rows)
+    series = build_series(snapshots)
+    tension_claim_by_id = {
+        row.get("id"): row.get("claim") for row in tension_rows if row.get("id")
+    }
+    briefs = build_briefs_export(brief_rows, tension_claim_by_id)
+    ledger = build_ledger_export(registry_entries)
+
+    counts = {
+        "machines": len(machines),
+        "couplings": len(couplings),
+        "dropped_couplings": dropped_couplings,
+        "tensions": len(tensions),
+        "movers": len(movers),
+        "series": len(series),
+        "briefs": len(briefs),
+        "ledger": len(ledger),
+    }
+    meta = build_meta(cards, machines, counts, generated=generated)
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    _write_compact(out_dir / "machines.json", machines)
+    _write_compact(out_dir / "couplings.json", couplings)
+    _write_compact(out_dir / "tensions.json", tensions)
+    _write_compact(out_dir / "movers.json", movers)
+    _write_compact(out_dir / "series.json", series)
+    _write_compact(out_dir / "briefs.json", briefs)
+    _write_compact(out_dir / "ledger.json", ledger)
+    _write_pretty(out_dir / "meta.json", meta)
+
+    return meta
+
+
+def _write_compact(path: Path, data: Any) -> None:
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(
+            _clean(data), f,
+            sort_keys=True, ensure_ascii=False, allow_nan=False,
+            separators=(",", ":"),
+        )
+
+
+def _write_pretty(path: Path, data: Any) -> None:
+    with path.open("w", encoding="utf-8") as f:
+        json.dump(
+            _clean(data), f,
+            sort_keys=True, ensure_ascii=False, allow_nan=False,
+            indent=2,
+        )
+        f.write("\n")
+
+
+# --------------------------------------------------------------------------- #
+# CLI                                                                         #
+# --------------------------------------------------------------------------- #
+
+
+def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Export the Atlas Phase A static JSON data from the corpus DuckDB.",
+    )
+    parser.add_argument("--db", default=DEFAULT_DB_PATH, help=f"corpus DuckDB path (default: {DEFAULT_DB_PATH})")
+    parser.add_argument("--out", default=DEFAULT_OUT_DIR, help=f"output directory (default: {DEFAULT_OUT_DIR})")
+    parser.add_argument(
+        "--registry", default=DEFAULT_REGISTRY_PATH,
+        help=f"Divergence Ledger registry.jsonl path (default: {DEFAULT_REGISTRY_PATH})",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = _parse_args(argv)
+    meta = export_atlas(args.db, args.out, registry_path=args.registry)
+    print(f"Atlas export written to {args.out}")
+    print(json.dumps(meta, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
