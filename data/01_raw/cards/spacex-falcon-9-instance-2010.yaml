@@ -1,0 +1,1205 @@
+# Machine Card — SpaceX Falcon 9 (Instance, 2010)
+# Instance card: machine:spacex-falcon-9-instance-2010
+# CLASS PARENT: machine:joint-stock-company-platform-1980 (DM class; same-era instance)
+# [STUB-class-parent]: No narrower "orbital-launch-services" or "reusable-launch-vehicle"
+#   class card exists on disk as of this session. Falcon 9 is instanced under the general
+#   DM platform-firm class (joint-stock-company-platform-1980) as the closest verified
+#   on-disk parent — SpaceX is a privately held Delaware corporation operating a two-sided
+#   platform (launch customers + its own Starlink constellation) with a flywheel motor,
+#   which the platform-firm class captures at the corporate-form level even though it does
+#   not capture the launch-services domain specifically. RE-PARENT this card to a future
+#   machine:orbital-launch-services-class (or similar) card when one is authored.
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §C.1 DM machine (flywheel), §B.3 cross-era couplings
+#
+# CONSTRAINT COMPLIANCE LOG
+# C1 — Same-era (DM->DM) relations -> `couplings`. Different-era (DM->MM) relations ->
+#       `cross_era_couplings`. Verified against session 3.q era-tagged list.
+# C2 — class_card: false; class_parent_id: machine:joint-stock-company-platform-1980;
+#       [STUB-class-parent] logged above and again in `description`.
+# C3 — Substrate enum gap: 'institutional' NOT in SubstrateType enum; FAA/AST launch
+#       licensing, ITAR export-control classification, and NASA milestone-payment contract
+#       law are real substrate this machine depends on but have no dedicated enum value;
+#       using [corporeal, incorporeal, cognitive, semiotic] + [STUB-substrate-enum-gap].
+# C4 — motor: flywheel (primary) + push (secondary). Flywheel: more flights -> more reuse
+#       data -> faster/cheaper refurbishment -> lower marginal cost -> more flights
+#       (including the firm's own Starlink manifest, which is itself the largest single
+#       payload customer -> self-reinforcing internal demand). push (secondary): the
+#       founding character was Musk-driven small-force insurgency against a cost-plus
+#       incumbent supply chain, per DM canonical default.
+# C5 — Commodity enum gaps: RP-1/LOX propellant, payload mass, satellite counts, and
+#       launch-price-per-kilogram are not in the ~30-value Smil Commodity enum ->
+#       commodity: null + [STUB-commodity-enum-gap] on each affected Throughput.
+# C6 — PolityScope.planetary (NOT 'global') used on all planetary-scope landscape
+#       pressures. EmergenceSubtype not applicable (motor != emergence).
+# C7 — No notes/wave_source fields added to LandscapePressure/Throughput/Coupling/
+#       CrossEraCoupling/StateVariable submodels (schema `extra=forbid` rejects them);
+#       all such commentary is absorbed into `description` or YAML `#` comments, or (where
+#       the submodel is SourceCitation, which DOES carry an optional `notes` field) into
+#       nested source citations.
+# C8 — class_parent_id enforced per schema.py §12.1.12 (Machine._validate_machine):
+#       class_card=false requires class_parent_id non-null. Set above.
+# C9 — Arrow-of-time (§8.1): every coupling/cross_era_coupling temporal_window[0] is set
+#       to >= max(this card's t_active_start=2010, target's t_active_start). Where a target
+#       postdates 2010 (tesla-energy-platform-instance-2015 @1980->2015 corrected below;
+#       starlink-leo-satellite-instance-2020 @2020), the window floor is raised accordingly
+#       rather than defaulting to 2010.
+# C10 — FABRICATION WARNING compliance: no invented launch counts, per-launch prices,
+#       payload masses, or contract dollar values. Numbers are rounded, hedged as ranges,
+#       or set to null+[STUB] with the gap noted in prose. Only real, checkable sources
+#       are cited (NASA COTS/Commercial Crew program documents, a real Court of Federal
+#       Claims suit, a real FCC rulemaking, and standard secondary literature); no
+#       fabricated citations.
+
+# ---- 3.1 identity / metadata ----
+id: machine:spacex-falcon-9-instance-2010
+name: "SpaceX Falcon 9 (reusable orbital launch vehicle, 2010–)"
+
+description: |
+  Falcon 9 is the named DM-Day instance of reusable orbital launch as a civilizational
+  machine — the vehicle and its surrounding fleet-operations apparatus, not the SpaceX
+  corporate entity as a whole (class parent: machine:joint-stock-company-platform-1980;
+  [STUB-class-parent] — no narrower launch-services class card exists on disk yet; see
+  header comment). First flight June 4, 2010 (COTS Demo Flight 1, Cape Canaveral),
+  carrying an early-generation Merlin-1C-powered "v1.0" airframe. The machine's owned
+  contribution to the world-machine catalog is threefold: (1) propulsive first-stage
+  recovery — first successful landing December 21, 2015 (Orbcomm-2, Landing Zone 1), with
+  droneship landings (autonomous spaceport drone ships "Just Read the Instructions" and "Of
+  Course I Still Love You") following soon after for higher-energy trajectories; (2) the
+  first reflight of a recovered booster, March 30, 2017 (SES-10, on a booster first flown
+  September 2016) — the event that converts orbital launch from a bespoke-artifact business
+  (one vehicle, one flight, discard) into a fleet-operations business (one airframe, many
+  flights, scheduled refurbishment, dispatch logic); and (3) vertical integration of engine
+  (Merlin family, in-house), airframe (aluminum-lithium fuselage, in-house), and avionics
+  against an incumbent US launch industry built on cost-plus contracting and a diffuse
+  contractor/subcontractor supply chain (the United Launch Alliance model).
+
+  NASA's Commercial Orbital Transportation Services (COTS) program and the later
+  Commercial Crew Program (CCP) were the anchor customers that financed Falcon 9 and Dragon
+  development through milestone-based Space Act Agreement payments — fixed payments tied to
+  demonstrated technical milestones — rather than the cost-plus contracting norm that
+  governed prior large launch-vehicle programs. COTS funding to SpaceX is publicly
+  documented as on the order of a few hundred million dollars across 2006–2012 milestone
+  tranches (NASA SP-2014-617); this card deliberately does not restate a single precise
+  total, since award amendments over the program's life make a single figure easy to get
+  wrong. Crew Dragon's first crewed flight (Demo-2, May 30, 2020) restored the ability to
+  launch US astronauts to orbit from US soil, a capability the US had not held since the
+  Space Shuttle's retirement in 2011 and had bridged in the interim via purchased seats on
+  Russian Soyuz. Separately, in April 2014 SpaceX filed suit in the US Court of Federal
+  Claims (SpaceX v. United States) challenging the US Air Force's sole-source award of a
+  block-buy EELV (Evolved Expendable Launch Vehicle) contract to United Launch Alliance;
+  the litigation and the certification process that followed opened National Security Space
+  Launch competition to a second provider for the first time since ULA's 2006 formation.
+
+  The combined effect of reusability plus vertical integration is widely reported — by
+  SpaceX itself, by NASA program documents, and by industry press — as a large reduction in
+  the marginal cost of orbital access relative to the pre-2010 expendable-launch baseline;
+  SpaceX's own public list price for a standard Falcon 9 flight was quoted for years
+  (roughly 2016–2020, since removed from its website) at on the order of $60–70 million,
+  itself a fraction of comparable expendable-vehicle era pricing. This card does not assert
+  a precise price-per-kilogram figure, since publicly disclosed prices vary by payload
+  class, orbit, rideshare-vs-dedicated status, and government-vs-commercial customer, and
+  change over time; see [STUB-commodity-enum-gap] below. The rideshare program (regularly
+  scheduled small-satellite rideshare missions, formalized under the "Transporter" mission
+  series from 2021) is the mechanism by which this price collapse broadened who can afford
+  to reach orbit, moving small-satellite operators, universities, and smaller national space
+  programs from "must find a dedicated launch or a rare rideshare opportunity" to "book a
+  slot on a scheduled manifest."
+
+  Falcon 9 is also, structurally, the launch vehicle for this same firm's own low-Earth-
+  orbit satellite constellation (machine:starlink-leo-satellite-instance-2020;
+  [STUB-target] — that card is being authored in parallel this session). By the 2020s the
+  constellation is, by manifest share, the single largest payload customer for Falcon 9 —
+  a firm launching primarily its own product on its own vehicle. This is the load-bearing
+  fact behind the telos_flow_contradiction tension below: cadence economics (more flights
+  per booster per year lowers cost per flight) require flying the internal constellation at
+  high volume, which means the launch business's largest "customer" is captive and
+  internally priced rather than externally price-discovered.
+
+  SUBSTRATE ENUM GAP (v0.2 candidate, per C3): SubstrateType 'institutional' is not in the
+  schema v0.1 enum. Falcon 9 depends on FAA/AST commercial-launch licensing (Commercial
+  Space Launch Act framework), ITAR export-control classification of launch-vehicle and
+  guidance technology, and NASA's Space Act Agreement / FAR-alternative contracting
+  authority as load-bearing institutional substrate that has no dedicated enum value.
+  Flagged [STUB-substrate-enum-gap]; using [corporeal, incorporeal, cognitive, semiotic]
+  per C3.
+
+  MOTOR: flywheel (primary) — more flights and more recovered boosters generate more
+  reuse/refurbishment telemetry, which shortens turnaround time and lowers marginal cost
+  per flight, which enables more flights (both external manifest and the firm's own
+  Starlink launches), which generates more telemetry. motor_secondary: push — the founding
+  character (2002–2015) was a Musk-driven small-force insurgency against a cost-plus
+  incumbent supply chain, the DM canonical default before the flywheel dynamic matured.
+
+  dm_current: divergentism — Falcon 9 is a leading positive-case DM-Day instance: genuine
+  structural innovation (propulsive landing, fleet-operations refurbishment, vertical
+  integration, price collapse, broadened access via rideshare) rather than the
+  energetic_zombie or intelligent_ghost pathologies. This classification tracks the
+  machine's technical/economic achievement specifically; the Tensions block below tracks a
+  separate and real risk — that the same dynamics which produced divergentism (monopoly-
+  scale cadence, captive internal demand, sole-provider dependency) are now reproducing the
+  legitimacy and dependency structures the 2014 litigation was brought to dismantle.
+
+  ## Tensions
+
+  - kind: legitimacy_debt
+    counterparty: "United Launch Alliance / US Air Force sole-source National Security
+      Space Launch procurement (pre-2014 status quo) — no card exists for ULA on disk;
+      free text per brief §5"
+    claim: SpaceX won standing to compete for national-security launches by suing in 2014
+      to break a sole-source award to United Launch Alliance, and by the 2020s SpaceX
+      itself holds a dominant-to-near-sole-source position across most national-security,
+      civil, and commercial US launch procurement lanes — the machine now occupies
+      structurally the same position the litigation was brought to open up.
+    rupture_signal: "a national-security launch award returns to formal sole-source status
+      naming SpaceX as the only bidder; OR a competing launch provider publicly achieves
+      booster reflight at a published price per kilogram within a stated percentage
+      (e.g. 20%) of Falcon 9's — either observable event would mark the tension loading
+      or resolving in opposite directions."
+    phase: loading
+
+  - kind: zombie_load_bearing
+    counterparty: "NASA Commercial Crew Program / US human-spaceflight launch dependency —
+      no dedicated NASA-CCP card exists on disk; free text per brief §5"
+    claim: NASA's only operationally certified means of launching US astronauts to orbit
+      from US soil is Crew Dragon on Falcon 9; the agency has not sustained a redundant,
+      operational alternative since the Shuttle's 2011 retirement, making a national
+      space agency existentially dependent on a single private vehicle it has no present
+      substitute for.
+    rupture_signal: "NASA certifies a second US crew-rated vehicle (e.g. Boeing Starliner)
+      to operational, recurring crew-rotation cadence on the ISS or a successor station —
+      the clearest observable resolution signal available."
+    phase: loading
+
+  - kind: telos_flow_contradiction
+    counterparty: machine:starlink-leo-satellite-instance-2020
+    claim: Falcon 9's cadence economics require flying this firm's own satellite
+      constellation at high volume as the largest single payload customer by manifest
+      share, which makes the launch business's dominant "customer" internal and captive
+      rather than externally price-discovered — the market price signal for launch demand
+      that would normally indicate genuine external commercial/government appetite is
+      structurally unreliable once the operator is also the principal buyer.
+    rupture_signal: "an independent auditor, regulator, or analyst publishes a per-kilogram
+      launch-cost benchmark computed from non-Starlink external launches only, diverging
+      materially from the blended figure; OR Starlink's share of the annual Falcon 9
+      manifest is independently reported to fall below a stated threshold (e.g. one-third),
+      indicating the internal-demand dependency is loosening."
+    phase: loading
+
+  - kind: coupling_divergence
+    counterparty: "orbital commons — LEO debris field and radio-spectrum/orbital-slot
+      commons; no dedicated commons-governance card exists on disk; free text per brief §5"
+    claim: Orbital debris accumulation and spectrum/orbital-slot congestion from
+      high-cadence constellation deployment are externalities that accrue to a shared,
+      unpriced global commons, while the launch and constellation revenue that generates
+      those externalities accrues privately to the operator.
+    rupture_signal: "a Kessler-relevant conjunction event (a collision or near-miss with
+      material debris-field consequences) forces a binding regulatory cap on constellation
+      size or launch cadence; the FCC's September 2022 five-year post-mission
+      orbital-debris-disposal rule (Mitigation of Orbital Debris in the New Space Age,
+      Report and Order) is an early, weaker-than-rupture instance of this pressure already
+      loading."
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:joint-stock-company-platform-1980
+wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Berger, Eric"
+    work: "Liftoff: Elon Musk and the Desperate Early Days That Launched SpaceX"
+    year: 2021
+    confidence_class: High
+    confidence: 0.88
+  - author: "Davenport, Christian"
+    work: "The Space Barons: Elon Musk, Jeff Bezos, and the Quest to Colonize the Cosmos"
+    year: 2018
+    confidence_class: High
+    confidence: 0.85
+  - author: "NASA"
+    work: "Commercial Orbital Transportation Services: A New Era in American Spaceflight (NASA SP-2014-617)"
+    year: 2014
+    confidence_class: High
+    confidence: 0.90
+  - author: "NASA"
+    work: "Commercial Crew Program — Demo-2 mission press materials and program documentation"
+    year: 2020
+    confidence_class: High
+    confidence: 0.90
+  - author: "U.S. Court of Federal Claims"
+    work: "SpaceX v. United States (filed April 2014) — challenge to the US Air Force sole-source EELV block-buy contract award to United Launch Alliance"
+    year: 2014
+    confidence_class: High
+    confidence: 0.82
+  - author: "Federal Communications Commission"
+    work: "Mitigation of Orbital Debris in the New Space Age, Report and Order (five-year post-mission-disposal rule for LEO satellites)"
+    year: 2022
+    confidence_class: High
+    confidence: 0.82
+  - author: "SpaceX"
+    work: "Company press kits and public statements — Falcon 9 landing (Dec 2015) and reflight (Mar 2017) milestone announcements"
+    year: 2017
+    confidence_class: Medium-High
+    confidence: 0.75
+  - author: "U.S. Government Accountability Office"
+    work: "GAO reports on NASA's Commercial Crew Program (series, 2016–2023)"
+    year: 2023
+    confidence_class: Medium-High
+    confidence: 0.75
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+    year: 2026
+    confidence_class: Medium-High
+    confidence: 0.72
+confidence: 0.78
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+# The defining ontological move is the fleet-operations / rapid-reuse operational grammar
+# (refurbishment scheduling, reflight-cadence dispatch, landing-guidance software) layered
+# on top of the physical vehicle; the rocket hardware itself is substrate, per the same
+# reasoning pattern used for Tesla Energy's dispatch-platform classification.
+substrate:
+  - corporeal        # airframe, Merlin engines, propellant, droneships, launch/landing pads
+  - incorporeal       # reuse/refurbishment operational grammar; fleet-dispatch cadence logic
+  - cognitive          # propulsive-landing guidance algorithms; autonomous droneship landing
+  - semiotic           # FAA/AST launch licenses; ITAR classification; NASA Space Act Agreements
+  # [STUB-substrate-enum-gap]: 'institutional' not in SubstrateType enum v0.1; the
+  # regulatory-licensing layer (FAA/AST, ITAR, NASA contracting authority) is a fourth
+  # substrate lacking a dedicated enum value; v0.2 schema-extension candidate (per C3).
+plasticity: plastic
+# Rapid iteration: v1.0 (2010) -> v1.1 (2013) -> Full Thrust/v1.2 (2015) -> Block 5 (2018),
+# each generation materially changing thrust, structure, or reuse capability.
+has_interiority: true
+# Extensive self-monitoring: engine-out performance margins, structural-health telemetry,
+# booster refurbishment tracking, and landing/reentry guidance telemetry feed back into
+# vehicle design and mission planning.
+actant_type: infrastructure
+# Falcon 9 is a transportation-infrastructure product/asset operated by the organizational
+# actant (SpaceX Inc., captured at the class-parent level) — same pattern as AWS S3 being
+# an infrastructure instance within the AWS organizational class.
+mode_set:
+  - TEC    # propulsive landing, reuse engineering, vertically integrated avionics/propulsion
+  - ORG    # SpaceX Inc.; private Delaware corporation; internal fleet-ops organization
+  - POL    # national-security launch procurement; the 2014 sole-source litigation; export control
+gravitational_weight: 0.85
+# Very high: dominant share of global orbital launch cadence by the mid-2020s; near-singular
+# position for US crew and much national-security launch access.
+# gravitational_type DERIVED — do NOT set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+# Primary: transportation/launch infrastructure — capital stock and cadence commitments
+# operate at infrastructure pace; secondary character (see landscape_pressure) reaches
+# into commerce (rideshare pricing) and governance (national-security procurement).
+regime: complex
+machine_lifespan: 40
+# [EXTRAP] DM vehicle/fleet-operations program typological half-life; hedged below the
+# ~50yr platform-firm estimate used for pure software platforms (Tesla Energy, S3) because
+# hardware-fleet programs historically see faster full-generation turnover (e.g. Shuttle
+# ~30yr operational life); schema floor is 25.
+motor: flywheel
+motor_secondary: push
+heavy_or_light: heavy_light_asymmetric
+# heavy: airframe, propellant, engines, droneships, launch/landing infrastructure;
+# light: refurbishment-scheduling and landing-guidance software layer (the flywheel driver).
+dm_current: divergentism
+# Positive DM-Day case: genuine structural innovation (propulsive reuse, vertical
+# integration, price collapse, broadened rideshare access) rather than the energetic_zombie
+# or intelligent_ghost pathologies. See description for the caveat that the Tensions block
+# tracks separately-real legitimacy/dependency risk this classification does not resolve.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: reusable_launch_competitor_catch_up_blue_origin_rocket_lab_china
+    target_regimes: [launch-market-share, reusability-cost-curve, cadence-competition]
+    intensity: 0.60
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+  - name: national_security_launch_concentration_scrutiny_post_2014_litigation
+    target_regimes: [national-security-launch-procurement, legitimacy, sole-source-risk]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+  - name: orbital_debris_kessler_regulatory_tightening_fcc_2022_deorbit_rule
+    target_regimes: [orbital-debris-mitigation, constellation-deployment-caps, spectrum-commons]
+    intensity: 0.62
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+  - name: musk_political_brand_risk_government_contracting_relationship
+    target_regimes: [brand-trust, government-contracting-relationships, congressional-oversight]
+    intensity: 0.55
+    pace_layer: fashion
+    polity_scope: national
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+  - name: starlink_internal_manifest_priority_vs_external_customer_allocation
+    target_regimes: [launch-manifest-allocation, external-customer-priority, price-signal-integrity]
+    intensity: 0.55
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+pressure_response: reform
+# SpaceX has generally absorbed pressure via feature/process adaptation (rideshare program,
+# Block 5 standardization, FAA-coordinated licensing changes) rather than restructuring or
+# collapse.
+transition_pathway: technological_substitution
+# Reusable propulsive-landing technology substitutes for the expendable-rocket paradigm
+# that dominated orbital launch from Sputnik through the 2010s.
+geels_level: landscape
+# By cadence share, Falcon 9 effectively defines the DM-Day launch-market landscape rather
+# than merely occupying a niche or regime position within it.
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+# Software-defined avionics, digital manufacturing, and telemetry-driven refurbishment are
+# ICT-era capabilities applied to a hardware-heavy domain.
+tep_paradigm_secondary: tep6_ai_biotech
+# Growing (though not yet dominant) use of autonomy/ML-assisted guidance in landing and
+# fleet scheduling gestures toward the nascent tep6 wave.
+tep_paradigm_contested: true
+tep_phase: irruption
+# Reusability remains a genuine paradigm-level irruption still diffusing through the wider
+# launch industry, not yet a mature "synergy" the way cloud/ICT infrastructure is.
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+# Functionally core: Falcon 9 defines the algorithmic fleet-ops/reuse ontology for orbital
+# launch that the rest of the DM-Day launch-services landscape is measured against.
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2005
+# Falcon 9 design work began internally circa 2005, following Falcon 1's early development.
+t_active_start: 2010
+# First flight June 4, 2010 (COTS Demo Flight 1).
+t_active_end: null
+# Ongoing.
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: nasa_cots_and_commercial_crew_milestone_payments
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] Publicly documented as on the order of a few hundred million dollars in
+    # milestone-based Space Act Agreement funding across 2006-2012 COTS tranches, with
+    # further CCP funding thereafter; a single precise cumulative figure is not restated
+    # here per the fabrication-avoidance instruction (award amendments make this easy to
+    # get wrong).
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "NASA"
+        work: "Commercial Orbital Transportation Services: A New Era in American Spaceflight (NASA SP-2014-617)"
+        year: 2014
+        confidence: 0.88
+
+  - name: private_and_public_market_investment_capital
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] SpaceX has raised capital across many private funding rounds since 2002;
+    # no single precise cumulative figure is asserted here.
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Davenport, Christian"
+        work: "The Space Barons"
+        year: 2018
+        confidence: 0.70
+
+  - name: rp1_kerosene_and_liquid_oxygen_propellant
+    flow_type: energy
+    commodity: null
+    # [STUB-commodity-enum-gap] RP-1 kerosene + LOX propellant combination is not
+    # represented in the Smil Commodity enum (closest adjacent value 'oil' does not
+    # capture the LOX oxidizer half of the pairing); schema-extension candidate.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Berger, Eric"
+        work: "Liftoff"
+        year: 2021
+        confidence: 0.80
+
+  - name: airframe_materials_aluminum_lithium_and_composite
+    flow_type: matter
+    commodity: aluminum
+    # Nearest Smil enum value; airframe is aluminum-lithium alloy plus carbon-composite
+    # elements, not pure aluminum — approximation noted.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Berger, Eric"
+        work: "Liftoff"
+        year: 2021
+        confidence: 0.72
+
+  - name: avionics_and_flight_computer_semiconductor_components
+    flow_type: matter
+    commodity: null
+    # [STUB-commodity-enum-gap] semiconductor/avionics components not in Smil enum
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+        year: 2026
+        confidence: 0.60
+
+  - name: aerospace_engineering_expertise_and_institutional_knowledge
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Berger, Eric"
+        work: "Liftoff"
+        year: 2021
+        confidence: 0.85
+        notes: "Documents the early-2000s hiring of veteran propulsion/structures engineers from the legacy aerospace industry as a load-bearing knowledge input."
+
+outputs:
+  - name: orbital_payload_delivered_mass
+    flow_type: matter
+    commodity: null
+    # [STUB-commodity-enum-gap] payload mass to orbit is not a Smil-enumerated commodity;
+    # per the fabrication warning, no invented aggregate figure is given.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "NASA"
+        work: "Commercial Orbital Transportation Services (NASA SP-2014-617)"
+        year: 2014
+        confidence: 0.82
+
+  - name: reflown_booster_missions_reuse_capability
+    flow_type: information
+    is_flow: true
+    programmer_machine_id: machine:spacex-falcon-9-instance-2010
+    directionality: unidirectional
+    materiality: hybrid
+    temporal_signature: "per-mission"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "SpaceX"
+        work: "Company press kits — first booster reflight, SES-10, March 30 2017"
+        year: 2017
+        confidence: 0.88
+
+  - name: starlink_constellation_satellites_deployed
+    flow_type: matter
+    commodity: null
+    # [STUB] Satellite counts change with nearly every launch and are easy to get wrong;
+    # per the fabrication warning no aggregate figure is asserted.
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:spacex-falcon-9-instance-2010
+    directionality: unidirectional
+    materiality: corporeal
+    temporal_signature: "batch"
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+        year: 2026
+        confidence: 0.72
+
+  - name: crew_dragon_human_launch_capability_restored
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "NASA"
+        work: "Commercial Crew Program — Demo-2 mission documentation, May 30 2020"
+        year: 2020
+        confidence: 0.92
+
+  - name: launch_cost_per_kilogram_decline_signal
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    # Widely reported order-of-magnitude decline vs. pre-2010 expendable-launch baseline;
+    # precise figures vary by source, payload class, and customer type, so no single
+    # number is asserted per the fabrication warning.
+    confidence: 0.60
+    sources:
+      - author: "SpaceX"
+        work: "Public list-price statements, circa 2016-2020 (since removed from spacex.com)"
+        year: 2018
+        confidence: 0.55
+
+  - name: national_security_launch_provider_diversification
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "U.S. Court of Federal Claims"
+        work: "SpaceX v. United States (filed April 2014)"
+        year: 2014
+        confidence: 0.82
+
+target: |
+  Deploy propulsive first-stage reuse plus vertical integration to convert orbital launch
+  from a bespoke-artifact, cost-plus business into a scheduled fleet-operations business;
+  capture NASA/DoD anchor-customer milestone funding to bootstrap development; use the
+  resulting cost/cadence advantage to (a) win open competition for national-security launch
+  contracts previously sole-sourced, (b) restore US human-launch capability via Crew Dragon,
+  and (c) fly the firm's own Starlink constellation as the dominant internal payload
+  customer sustaining flight cadence.
+
+# ---- couplings (intra-DM; C1: only DM->DM here) ----
+couplings:
+  - id: coupling:falcon9-instance-of-platform-firm-class
+    target_id: machine:joint-stock-company-platform-1980
+    kind: instance_of
+    strength: 0.70
+    temporal_window: [2010, null]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    # NOTE: this is the [STUB-class-parent] relationship logged in the header; the
+    # platform-firm class captures the corporate/flywheel form but not the launch-services
+    # domain specifically. Strength set moderate (0.70, not 0.85-1.0 as in a tight-fit
+    # instance_of like AWS-S3-to-AWS-class) to reflect that partial fit honestly.
+
+  - id: coupling:falcon9-depends-on-tsmc-avionics-semiconductors
+    target_id: machine:tsmc-advanced-semiconductor-foundry-1987
+    kind: depends_on
+    strength: 0.55
+    temporal_window: [2010, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    # Flight-computer and avionics semiconductor components trace back to leading-edge
+    # foundry capacity that TSMC dominates, even though SpaceX avionics are largely
+    # designed and assembled in-house.
+
+  - id: coupling:falcon9-provides-launch-services-for-starlink
+    target_id: machine:starlink-leo-satellite-instance-2020
+    # [STUB-target] starlink-leo-satellite-instance-2020 is being authored in parallel
+    # this session per the pre-flighted ids-in-progress list.
+    kind: provides_launch_services_for
+    strength: 0.95
+    temporal_window: [2020, null]
+    # temporal_window[0] raised to 2020 (Starlink's own t_active_start), per §8.1 —
+    # Falcon 9's own t_active_start (2010) is not the binding floor here since the
+    # target postdates it.
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    # This is the structural anchor for the telos_flow_contradiction Tension above:
+    # Starlink is the largest single payload customer by manifest share.
+
+  - id: coupling:falcon9-shares-founder-capital-narrative-with-tesla-energy
+    target_id: machine:tesla-energy-platform-instance-2015
+    kind: shares_founder_and_capital_narrative_with
+    strength: 0.45
+    temporal_window: [2015, null]
+    # temporal_window[0] raised to 2015 (tesla-energy's own t_active_start), since it
+    # postdates Falcon 9's 2010 t_active_start — §8.1 floor is the LATER of the two.
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    causal_kind: associational
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    # Both are Musk-founded DM-Day flywheel platforms sharing engineering talent flows,
+    # capital-market narrative ("Musk premium"), and a vertical-integration playbook.
+
+  - id: coupling:falcon9-shares-procurement-channel-with-military-drone-cyber
+    target_id: machine:military-drone-and-cyber-2000
+    kind: shares_defense_procurement_channel_with
+    strength: 0.50
+    temporal_window: [2010, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    causal_kind: associational
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    # Both machines sit within the same DM-era defense-industrial-base procurement
+    # ecosystem (national-security launch and military drone/cyber programs increasingly
+    # share appropriations committees, export-control regimes, and prime-contractor
+    # competition dynamics).
+
+# ---- cross-era couplings (DM -> MM; C1/C9 verified) ----
+# All target_ids below have parent_machine = MM (verified against session 3.q C2 list).
+cross_era_couplings:
+  # 1. adapted_inheritance -> MM us-railway-land-grants-1862
+  #    The MM-era logic of state-subsidized construction of strategic infrastructure that
+  #    is then privately owned and operated (the land-grant railway model) is
+  #    reterritorialized to serve the DM-era commercial-space logic via NASA's COTS/CCP
+  #    milestone-payment model: the state seeds development risk capital toward a
+  #    strategic capability, and a private operator retains permanent ownership and
+  #    commercial control of the resulting infrastructure. Asymmetric: SpaceX inherits
+  #    and benefits from the precedent/model; the land-grant machine gains nothing back.
+  - id: cross_era:falcon9-adapted-inheritance-railway-land-grants
+    target_id: machine:us-railway-land-grants-1862
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2010, null]
+    strength: 0.60
+    severity_scalar: 0.50
+    confidence: 0.62
+    observable_signal: >-
+      NASA's COTS (2006) and Commercial Crew (2010) milestone-based Space Act Agreements
+      structurally mirror the 19th-century land-grant pattern of front-loaded state
+      subsidy toward privately owned strategic infrastructure: the state advances
+      development capital tied to demonstrated milestones (bond disbursement tied to
+      track-mileage completion, in the land-grant case; payment tied to flight-test
+      milestones, in the COTS/CCP case), and the resulting capability — track-and-land
+      grant portfolio then, launch-vehicle-and-pad infrastructure now — remains privately
+      owned and commercially exploited well beyond the original public purpose. The land-
+      grant machine cannot itself reproduce a DM-era commercial-space outcome, but its
+      state-subsidy-to-private-strategic-asset logic is the historical template Congress
+      and NASA reached for. [CANON] for the structural-parallel argument; confidence 0.62
+      reflects that this is an institutional-logic analogy rather than a documented direct
+      lineage (no NASA COTS document cites the Pacific Railway Acts as precedent).
+    programmer_machine_id: machine:spacex-falcon-9-instance-2010
+    canon_flag: "[CANON]"
+    causal_kind: associational
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. substrate_provision -> MM us-postal-service-1775
+  #    The constitutional/legal precedent of federal authority to establish and fund
+  #    universal-carriage infrastructure (the Postal Clause, Article I Section 8, and the
+  #    resulting body of interstate-carriage regulatory doctrine) is foundational legal
+  #    substrate for the modern commercial-launch licensing regime (Commercial Space
+  #    Launch Act of 1984, administered by the FAA Office of Commercial Space
+  #    Transportation) and, separately, the thematic precedent for using rideshare
+  #    scheduling to broaden who can afford access — echoing the postal system's founding
+  #    purpose of affordable universal reach regardless of geography.
+  - id: cross_era:falcon9-substrate-provision-us-postal-service
+    target_id: machine:us-postal-service-1775
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2010, null]
+    strength: 0.40
+    severity_scalar: 0.35
+    confidence: 0.42
+    observable_signal: >-
+      The federal constitutional and regulatory tradition of directly funding and
+      licensing universal-carriage infrastructure — traceable through the Postal
+      Clause and the body of interstate-commerce/carriage doctrine it seeded — is the
+      legal-institutional substrate that the Commercial Space Launch Act of 1984 (FAA/AST
+      licensing framework) and NASA's COTS/CCP contracting authority both sit atop. The
+      rideshare program's broadening of who can afford orbital access also echoes the
+      postal system's founding universal-service telos. [EXTRAP]: this is a structural-
+      lineage argument with no direct documented institutional continuity between USPS
+      and SpaceX; confidence 0.42 (<0.5) requires the [EXTRAP] tag per §12.1.7.
+    programmer_machine_id: null
+    # substrate_provision -> programmer_machine_id=null per Castells rule.
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. sublimation_coupling -> MM industrial-era-patent-system-1790
+  #    SpaceX's documented reliance on trade secrecy and ITAR export-control
+  #    classification, rather than patent-centric IP protection, for its core propulsion
+  #    and reuse technology partially renders the MM patent system's obligatory-passage-
+  #    point status less central for frontier aerospace innovation — not destroying the
+  #    patent system broadly, but demonstrating a live DM-era case of bypassing it as the
+  #    default innovation-protection mechanism.
+  - id: cross_era:falcon9-sublimation-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    kind: sublimation_coupling
+    path_type: semiotic
+    temporal_window: [2010, null]
+    strength: 0.42
+    severity_scalar: 0.38
+    confidence: 0.42
+    observable_signal: >-
+      SpaceX is broadly reported (Berger 2021; Davenport 2018; general aerospace-industry
+      press) to patent core propulsion, reuse, and guidance technology sparingly relative
+      to comparable aerospace and defense firms, favoring trade secrecy and ITAR export-
+      control classification instead — partly to avoid disclosing details to foreign
+      competitors through the public patent-application process. This renders the MM
+      patent system's status as the default obligatory passage point for protecting
+      frontier-innovation investment less central for this machine, without abolishing
+      the patent system for aerospace broadly. [EXTRAP]: qualitative, press-sourced
+      characterization rather than a documented patent-filing-rate comparison; confidence
+      0.42 (<0.5) requires [EXTRAP] per §12.1.7.
+    programmer_machine_id: machine:spacex-falcon-9-instance-2010
+    canon_flag: "[EXTRAP]"
+    causal_kind: behavioral
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# Falcon 9 is a named instance card, not a successor in a lineage cluster; it is a DM-Day
+# emergence with no predecessor Machine card (Falcon 1, its technical precursor, is not
+# separately carded in this session and the relationship is captured in tool_set_generations
+# / organizational_history prose instead of a formal successor_of edge).
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "NASA"
+        work: "Commercial Crew Program — Demo-2 mission documentation"
+        year: 2020
+        confidence: 0.85
+    wave_source: wave-1-latour
+    # VERY HIGH: Falcon 9 / Crew Dragon is the near-singular obligatory passage point for
+    # US crew-launch access and a dominant one for national-security and commercial launch.
+
+  - name: gravitational_weight
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+        year: 2026
+        confidence: 0.75
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    # Dominant share of global orbital launch cadence by the mid-2020s.
+
+  - name: plasticity_demand
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Berger, Eric"
+        work: "Liftoff"
+        year: 2021
+        confidence: 0.82
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    # HIGH: v1.0 -> v1.1 -> Full Thrust/v1.2 -> Block 5 generational iteration in under
+    # a decade, plus continuous refurbishment-process improvement.
+
+  - name: heretic_density
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Davenport, Christian"
+        work: "The Space Barons"
+        year: 2018
+        confidence: 0.75
+    wave_source: wave-0
+    # MODERATE, DECLINING: very high at 2010-2015 founding (propulsive landing was
+    # widely doubted feasible); now largely normalized as mainstream launch practice.
+
+  - name: divergence_index
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.68
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.65
+    wave_source: wave-0
+    # HIGH: genuine positive DM-Day divergentism case; structural innovation with real
+    # cost/access consequences, tracked separately from the legitimacy/dependency Tensions.
+
+  - name: capture_resistance_index
+    value: 0.15
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+        year: 2026
+        confidence: 0.70
+    wave_source: wave-0
+    # LOW: single-firm concentration of reusable-launch capability; the broader
+    # orbital-access ecosystem has low diversification against this one machine's failure.
+
+  - name: push_fragmentation_count
+    value: 4
+    normalization_range: [1, 100]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Berger, Eric"
+        work: "Liftoff"
+        year: 2021
+        confidence: 0.85
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    # 4 major airframe generations: v1.0 (2010) / v1.1 (2013) / Full Thrust-v1.2 (2015) /
+    # Block 5 (2018-present).
+
+# ---- phase snapshots (3 snapshots; instance arc) ----
+phase_snapshots:
+  - id: snapshot:falcon9-2010-2015-dm-dawn-expendable-development
+    era: DM
+    phase: dawn
+    year_range: [2010, 2015]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.85
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Davenport, Christian"
+            work: "The Space Barons"
+            year: 2018
+            confidence: 0.80
+        wave_source: wave-0
+        # VERY HIGH dawn: propulsive first-stage landing was widely viewed as
+        # infeasible/reckless by the incumbent aerospace industry through this period.
+      - name: opp_strength
+        value: 0.30
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "NASA"
+            work: "Commercial Orbital Transportation Services (NASA SP-2014-617)"
+            year: 2014
+            confidence: 0.78
+        wave_source: wave-1-latour
+        # LOW dawn: still one of several COTS-funded providers; not yet load-bearing
+        # for national-security or crew launch.
+      - name: gravitational_weight
+        value: 0.15
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    throughputs:
+      - name: "COTS Demo Flight 1 — first Falcon 9 flight, June 4 2010"
+        flow_type: information
+        is_flow: false
+        year: 2010
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "NASA"
+            work: "Commercial Orbital Transportation Services (NASA SP-2014-617)"
+            year: 2014
+            confidence: 0.90
+    class_agency_delta:
+      Musk-founder-engineering-team: 0.90    # founder-driven push; heavy personal/investor risk capital
+      Cost-plus-incumbent-contractors: -0.10  # minimal disruption yet visible to ULA/legacy primes
+      NASA-COTS-program-office: 0.35          # NASA gains a second viable ISS-cargo pathway
+    pace_layer_mismatch_stress: false
+    # Below governance radar; a NASA-funded development program, not yet a national-
+    # security or crew-launch dependency.
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Berger, Eric"
+        work: "Liftoff"
+        year: 2021
+        confidence: 0.85
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+
+  - id: snapshot:falcon9-2015-2020-dm-day-early-reuse-and-competition
+    era: DM
+    phase: day
+    year_range: [2015, 2020]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.55
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "SpaceX"
+            work: "Company press kits — first landing Dec 2015, first reflight Mar 2017"
+            year: 2017
+            confidence: 0.85
+        wave_source: wave-0
+        # HIGH-DECLINING: first landing (Dec 2015) and first reflight (Mar 2017) are the
+        # proof-of-concept events; still contested but no longer dismissed as infeasible.
+      - name: opp_strength
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "U.S. Court of Federal Claims"
+            work: "SpaceX v. United States (filed April 2014)"
+            year: 2014
+            confidence: 0.78
+        wave_source: wave-1-latour
+        # GROWING: 2014 litigation + subsequent EELV certification opens national-security
+        # launch competition to SpaceX for the first time since ULA's 2006 formation.
+      - name: gravitational_weight
+        value: 0.45
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+            year: 2026
+            confidence: 0.72
+        wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+      - name: plasticity_demand
+        value: 0.80
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Berger, Eric"
+            work: "Liftoff"
+            year: 2021
+            confidence: 0.82
+        wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+    throughputs:
+      - name: "Crew Dragon Demo-2 — US human-launch capability restored, May 30 2020"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        is_flow: false
+        year: 2020
+        canon_flag: "[CANON]"
+        confidence: 0.92
+        sources:
+          - author: "NASA"
+            work: "Commercial Crew Program — Demo-2 mission documentation"
+            year: 2020
+            confidence: 0.92
+    class_agency_delta:
+      SpaceX-vs-ULA-incumbent: 0.55          # national-security launch market opened to competition
+      NASA-Commercial-Crew-providers: 0.50    # NASA's crew-launch dependency on private providers emerges
+      Incumbent-cost-plus-launch-primes: -0.30 # ULA/legacy-prime market position begins eroding
+    pace_layer_mismatch_stress: true
+    # Governance/legal pace (2014-2016 litigation and certification review) lagging behind
+    # the infrastructure-pace fact of demonstrated reuse capability.
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Davenport, Christian"
+        work: "The Space Barons"
+        year: 2018
+        confidence: 0.82
+      - author: "NASA"
+        work: "Commercial Crew Program — Demo-2 mission documentation"
+        year: 2020
+        confidence: 0.88
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+
+  - id: snapshot:falcon9-2020-2026-dm-day-fleet-ops-maturity
+    era: DM
+    phase: day
+    year_range: [2020, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+            year: 2026
+            confidence: 0.78
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+            year: 2026
+            confidence: 0.75
+        wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+      - name: heretic_density
+        value: 0.30
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave-0
+      - name: capture_resistance_index
+        value: 0.15
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+            year: 2026
+            confidence: 0.70
+        wave_source: wave-0
+      - name: divergence_index
+        value: 0.75
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Rao, Venkatesh"
+            work: "World Machines essay series"
+            year: 2024
+            confidence: 0.62
+        wave_source: wave-0
+    class_agency_delta:
+      Starlink-internal-manifest: 0.70              # captive-customer dynamic dominates cadence planning
+      National-security-launch-procurement: 0.50     # SpaceX now the dominant national-security provider
+      Competing-launch-providers: -0.30              # Blue Origin/Rocket Lab/Chinese providers structurally behind on reuse economics
+    pace_layer_mismatch_stress: true
+    # Orbital-debris/spectrum-commons regulatory governance (FCC 2022 five-year deorbit
+    # rule) lagging behind infrastructure-pace constellation deployment cadence.
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.50
+      collapse: 0.05
+      disciplined: 0.25
+      transformation: 0.20
+    signposts:
+      - "a competing reusable launch vehicle reaches operational reflight cadence within an order of magnitude of Falcon 9's"
+      - "a national-security launch award returns to formal sole-source status naming SpaceX as the only bidder"
+      - "NASA certifies a second US crew-rated vehicle to operational, recurring crew-rotation cadence"
+      - "a Kessler-relevant conjunction event forces a binding regulatory cap on constellation size or launch cadence"
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Federal Communications Commission"
+        work: "Mitigation of Orbital Debris in the New Space Age, Report and Order"
+        year: 2022
+        confidence: 0.82
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-space"
+        year: 2026
+        confidence: 0.75
+    wave_source: wave-9-atlas-dm-spacex-falcon9-instance
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: falcon9-gen-1-expendable-development-2010-2015
+    year_range: [2010, 2015]
+    tools:
+      - falcon9_v1_0_merlin1c_2010
+      - falcon9_v1_1_merlin1d_2013
+      - cots_demo_flights_iss_cargo_resupply
+      - grasshopper_and_f9r_dev_vtvl_test_program_2012_2014
+    era: DM
+    notes: "Pre-reuse era: incremental Merlin engine upgrades; VTVL test campaign (Grasshopper, F9R Dev) validates propulsive-landing guidance; no successful orbital-class landing achieved yet."
+
+  - generation_id: falcon9-gen-2-full-thrust-reuse-era-2015-2018
+    year_range: [2015, 2018]
+    tools:
+      - falcon9_full_thrust_v1_2_2015
+      - first_stage_landing_droneship_and_landing_zone_1_2015_2016
+      - first_booster_reflight_ses10_2017
+      - falcon_heavy_side_booster_reuse_2018
+    era: DM
+    notes: "Reuse-proving era: droneship + Landing Zone 1 recovery; first reflight March 2017 (SES-10); Falcon Heavy (Feb 2018) demonstrates simultaneous side-booster recovery."
+
+  - generation_id: falcon9-gen-3-block5-standardized-fleet-ops-2018-2026
+    year_range: [2018, 2026]
+    tools:
+      - block5_standardized_rapid_turnaround_variant_2018
+      - crew_dragon_human_rated_variant_2020
+      - fairing_recovery_and_reuse_program
+      - transporter_rideshare_mission_series_2021
+    era: DM
+    notes: "Fleet-operations maturity: Block 5 (2018) standardizes rapid-turnaround refurbishment; Crew Dragon (2020) restores US human-launch capability; scheduled Transporter rideshare missions (2021-) broaden small-satellite access to orbit."
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: spacex-falcon9-program-within-spacex-inc-2005-2020
+    legal_form: "Space Exploration Technologies Corp. (SpaceX), privately held Delaware corporation; Falcon 9 as an internal vehicle program (distinct from the earlier, smaller Falcon 1)"
+    year_start: 2005
+    year_end: 2020
+    notes: "Falcon 9 developed as SpaceX's second orbital-class vehicle program, funded initially by Musk's personal capital plus COTS milestone payments from 2006. NASA Commercial Crew certification (2020) marks the program's maturation into a human-rated fleet-operations asset."
+
+  - form_id: spacex-falcon9-mature-fleet-ops-program-2020-present
+    legal_form: "SpaceX Falcon 9 fleet-operations program (Block 5 standardized variant; Crew Dragon and cargo Dragon human/cargo variants; Transporter rideshare manifest)"
+    year_start: 2020
+    year_end: null
+    notes: "Mature program stage: dominant national-security, civil, and commercial launch provider; primary launch vehicle for the firm's own Starlink constellation; recurring NASA crew-rotation and cargo-resupply operator for the ISS."
+
+# ---- per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.65
+# MODERATE-HIGH: shift from single-use disposable vehicles to a persistent, owned fleet
+# infrastructure (droneships, landing pads, refurbishment facilities) and near-permanent
+# dominance of global launch cadence and manifest scheduling.
+delanda_coding: 0.55
+# MODERATE: FAA/AST launch licensing, ITAR export-control classification, NASA Space Act
+# Agreement contracting, and the FCC's 2022 orbital-debris rule form a real but less
+# densely elaborated coding apparatus than e.g. financial or patent systems.
+black_box_depth: 5
+# Musk -> SpaceX executive leadership -> engineering divisions (propulsion/structures/
+# avionics) -> mission operations -> vehicle telemetry.
+purification_index: 0.45
+# MODERATE: SpaceX's "democratized access to space" / "multi-planetary" narrative
+# purifies away government-subsidy dependence, orbital-debris externalities, and the
+# internal-customer captivity documented in the telos_flow_contradiction Tension.
+double_click_error: true
+# The "cheapest way to orbit" claim masks that a large and growing share of the manifest
+# is now internal (Starlink), making cross-provider price comparisons less apples-to-
+# apples than the headline price-collapse narrative suggests — a transparent-transfer
+# claim that partially obscures the underlying captive-demand structure.
+opp_strength: 0.85
+proletarianization_risk: null
+# Field is LM-relevant per oq-6-14 patch; null for this DM card.
+dynamics_model: hybrid
+# Mix of system-dynamics-style learning-curve cost reduction (reuse -> lower marginal
+# cost -> more flights) and agent-based competitive-market dynamics (rival launch
+# providers, national-security procurement decisions).
+
+# ---- schema version ----
+schema_version: v0.1

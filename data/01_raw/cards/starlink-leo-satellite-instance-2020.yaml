@@ -1,0 +1,1186 @@
+# Machine Card — Starlink (LEO Satellite Broadband, Instance, 2020)
+# Instance card: machine:starlink-leo-satellite-instance-2020
+# CLASS PARENT: machine:bell-system-att-1876 (MM class; DELIBERATE cross-class-era instance)
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §C.1 DM machine (flywheel), §B.3 cross-era couplings
+#
+# CROSS-CLASS-ERA RATIONALE (per session brief; schema §12.1.12 does not require era
+# match between class_parent_id and the instance). Starlink is filed under the Bell
+# System class card — NOT a DM platform class such as aws-cloud-infrastructure-2006 —
+# because Starlink is, functionally, the same MACHINE TYPE Bell System class-defines:
+# a vertically integrated telecommunications CARRIER building and operating its own
+# national/planetary transmission network, not a two-sided software marketplace or a
+# data-lake utility. The precedent for this pattern on disk is
+# tesla-energy-platform-instance-2015 (DM instance, MM class parent
+# national-electrical-grid-insull-1882) — a DM-era operating company instanced under
+# an MM utility/carrier class because the OPERATIONAL FORM (regulated-adjacent,
+# infrastructure-pace, network-topology carrier) is the MM archetype even though the
+# SUBSTRATE (LEO constellation vs. copper plant) and the REGULATORY POSITION (no
+# common-carrier or universal-service obligation vs. Bell's Kingsbury Commitment /
+# Communications Act 1934 mandate) are DM-era and diverge sharply from Bell. The card
+# makes this contrast explicit throughout: what the MM class parent OWNS (wireline
+# natural monopoly, common carriage, universal-service mandate, regulated rate of
+# return, territorial franchise) vs. what THIS INSTANCE owns (orbital substrate, no
+# common-carrier duty, terminal-subsidized consumer acquisition funded by cross-
+# subsidy from the same firm's launch business, extraterritorial / jurisdiction-
+# skipping routing via inter-satellite laser links). Because class parent (MM) and
+# card (DM) sit in different eras, a mandatory `cross_era_couplings` entry of
+# kind=adapted_inheritance targets machine:bell-system-att-1876 below (§B.3).
+#
+# CONSTRAINT COMPLIANCE LOG
+# C1 — Same-era discipline: DM→DM targets (spacex-falcon-9, cloudflare, icann-ietf-w3c,
+#       military-drone-and-cyber, aws-cloud-infrastructure) → intra-era `couplings`.
+#       MM targets (bell-system-att-1876 [class parent], broadcast-media-bbc-rca-1922,
+#       national-electrical-grid-insull-1882) → `cross_era_couplings` exclusively.
+# C2 — class_card: false; class_parent_id: machine:bell-system-att-1876 (§12.1.12)
+# C3 — Substrate enum gap: 'institutional' not in SubstrateType enum. Starlink's FCC/
+#       ITU licensing-and-filing substrate is real but has no enum slot; workaround
+#       [corporeal, semiotic, cognitive] + [STUB-substrate-enum-gap] note below.
+# C4 — motor: flywheel — more satellites/launches → lower per-kg launch cost (Falcon 9
+#       reuse cadence) → cheaper constellation replenishment → lower subscriber price /
+#       more capital → more satellites/launches. motor_secondary: push (Musk-driven
+#       early build-out independent of confirmed market-pull demand).
+# C5 — Commodity enum gaps: satellite units, dispatch-events, orbital debris mass,
+#       subscriber counts → commodity: null + [STUB-commodity-enum-gap].
+# C6 — PolityScope.planetary (NOT 'global'); EmergenceSubtype not used (motor is not
+#       emergence). No 'notes'/'wave_source' fields on submodels — absorbed into
+#       description or YAML comments per §9 of the session brief.
+# C7 — FABRICATION DISCIPLINE: no invented satellite counts, subscriber counts,
+#       terminal costs, revenue figures, or launch cadence numbers. Every Throughput
+#       with an uncertain magnitude is quantity: null + [STUB], with only well-attested,
+#       date-stable facts (e.g. the October 2020 "Better Than Nothing Beta" launch,
+#       the 2018 FCC constellation authorization, the 2022 IAU CPS founding) cited at
+#       coarse grain. No fabricated citation titles, DOIs, or filing numbers.
+# C8 — confidence range 0.55–0.85: high for well-documented dated events (beta launch,
+#       FCC authorization, IAU CPS founding); low-moderate for constellation-scale and
+#       economic claims that change constantly and are not independently verifiable
+#       (per Tensions entry #2 — the transfer-price-opacity problem applies to this
+#       card's own authoring, not just to the machine it describes).
+
+# ---- 3.1 identity / metadata ----
+id: machine:starlink-leo-satellite-instance-2020
+name: "Starlink (SpaceX LEO Satellite Broadband Constellation, 2020–)"
+description: |
+  Starlink is SpaceX's low-Earth-orbit (LEO) broadband satellite constellation,
+  publicly instanced from the "Better Than Nothing Beta" invitation program that
+  opened in October 2020. Filed here as a DM-Day instance under the MM class card
+  machine:bell-system-att-1876 — a deliberate cross-class-era placement, explained
+  in the header comment above — because Starlink is functionally the same MACHINE
+  TYPE the Bell System class defines: a vertically integrated telecommunications
+  carrier that builds, owns, and operates its own transmission network end to end,
+  rather than a software marketplace or a data-utility platform. What differs is
+  everything about the substrate and the regulatory position.
+
+  WHAT THE MM CLASS PARENT OWNS (Bell System, 1876–1984): a wireline natural
+  monopoly over a fixed national territory; common-carriage obligation (any lawful
+  customer must be served on published, non-discriminatory tariffs); a
+  Kingsbury-Commitment-then-Communications-Act-1934 universal-service mandate
+  enforced by the FCC; a regulated rate of return in exchange for the monopoly
+  grant. WHAT THIS INSTANCE OWNS: an orbital substrate (thousands of mass-produced
+  satellites in LEO, not a handful of bespoke, decades-lifespan geostationary
+  birds); no common-carrier or universal-service obligation of any kind — Starlink
+  serves whoever it chooses to serve, prices as it likes, and can decline or
+  degrade service unilaterally; phased-array user terminals sold and subsidized
+  well below their manufacturing cost as a customer-acquisition strategy funded by
+  cross-subsidy from the same corporate parent's launch business; and
+  extraterritorial, jurisdiction-skipping routing once inter-satellite laser links
+  matured (a terminal in one country can reach the internet via a ground gateway
+  in a different country entirely, bypassing any single state's network
+  chokepoint — the literal opposite of Bell's franchise-territory model).
+
+  THE CONSUMABLE-CONSTELLATION ECONOMICS. A geostationary communications
+  satellite is a bespoke, billion-dollar asset engineered for a 15-year service
+  life 35,786 km up. Starlink inverts this: satellites are mass-produced,
+  relatively short-lived (a few years of operational life before controlled
+  deorbit and atmospheric burn-up), and treated as a consumable input stream
+  rather than a durable capital asset — closer to a manufacturing supply chain
+  than to a traditional satellite-operator balance sheet. This inversion trades
+  satellite lifespan for two things a GEO bird cannot offer: dramatically lower
+  latency (LEO altitude of a few hundred km vs. GEO's ~36,000 km) and continuous
+  hardware replaceability, so each new launch batch can carry improved silicon,
+  improved phased-array electronics, or laser inter-satellite links without
+  waiting out a 15-year GEO asset's depreciation schedule. This economic model
+  ONLY closes because SpaceX, the constellation's owner, is also the owner of the
+  Falcon 9 launch vehicle that replenishes it — see coupling to
+  machine:spacex-falcon-9-instance-2010 [STUB-target] below, and Tensions entry #2.
+
+  THE SCARCE RESOURCE IS REGULATORY, NOT PHYSICAL. The bottleneck on Starlink's
+  growth is not manufacturing throughput but ITU radio-spectrum coordination and
+  national/FCC orbital-shell filings — a first-filer allocation regime for a
+  literal orbital and electromagnetic commons. SpaceX's FCC constellation
+  authorization dates to March 2018 (initial NGSO grant, later modified upward);
+  the underlying ITU coordination process is the same one that has governed
+  satellite spectrum since well before LEO mega-constellations existed. This is
+  the mechanism behind cross_era_couplings entry #2 below (substrate_provision
+  from the MM broadcast/spectrum-allocation regime) and Tensions entry #4
+  (coupling_divergence over the orbital/spectrum commons).
+
+  LASER LINKS AND THE SOVEREIGNTY PROBLEM. Early Starlink satellites required a
+  ground gateway station within radio range for every hop to the terrestrial
+  internet — a model still legible to national telecom regulators, since traffic
+  had to physically land somewhere inside (or near) their jurisdiction. Once
+  inter-satellite laser links matured (deployed progressively across later
+  satellite generations), a user terminal's traffic could be routed satellite-to-
+  satellite across an entire ocean or continent and land at a gateway in a
+  completely different country, with no local ground infrastructure required at
+  all. This is the technical basis for Starlink's use in politically sensitive or
+  contested territory without the consent of every state the signal effectively
+  traverses — the same capability that makes rural/maritime/aviation/disaster
+  coverage possible also makes any single government's ability to regulate,
+  block, or tax the service inside its own borders structurally weaker than it
+  was for any prior telecom carrier, including the Bell System class parent this
+  card inherits from.
+
+  UKRAINE, 2022–. Starlink terminals were deployed into Ukraine beginning in
+  early 2022 and became militarily significant battlefield-connectivity
+  infrastructure for a state actor's armed forces — a role no prior privately
+  owned telecommunications carrier has occupied at this scale. Reported episodes
+  in which SpaceX leadership made unilateral decisions affecting coverage
+  relevant to Ukrainian military operations (documented in Isaacson's 2023
+  biography of Musk, and widely reported in the general press) crystallized the
+  underlying structural problem this card's Tensions entry #1 names: connectivity
+  decisions with direct battlefield consequences were made by a private
+  commercial operator, answerable to no state, treaty body, or multilateral
+  command structure. This is qualitatively different from a Bell-System-era
+  common carrier, which was legally compelled to serve any lawful customer on
+  published terms and had no discretion to decide who got dial tone.
+
+  ASTRONOMY'S OBJECTION. Starlink satellites are bright enough, in large enough
+  numbers, to leave visible streaks across long-exposure astronomical images —
+  an externality that falls entirely on optical- and radio-astronomy
+  observatories worldwide, none of whom are Starlink's customers or
+  counterparties in any commercial sense. The International Astronomical Union
+  established its Centre for the Protection of the Dark and Quiet Sky from
+  Satellite Constellation Interference (IAU CPS) in 2022 specifically in
+  response to mega-constellation buildout, of which Starlink is the largest
+  instance; SpaceX has since made hardware mitigation attempts (sunshades,
+  darker coatings) on later satellite generations. This is the commons-
+  externality half of Tensions entry #4.
+
+  THE CONFLICT OF INTEREST. Falcon 9, SpaceX's launch vehicle, derives a very
+  large share of its launch manifest from carrying SpaceX's own Starlink
+  satellites — meaning the largest customer of the company's launch business is
+  the company's own constellation business, both owned by the same corporate
+  parent. Whatever internal transfer price SpaceX assigns to a Starlink launch is
+  not an arm's-length, externally observable market transaction; there is no
+  independent way to verify whether Starlink's much-cited unit-economics
+  advantage over legacy satellite operators reflects genuine cost efficiency or
+  an internally set price that could be set almost anywhere. This is Tensions
+  entry #2 (telos_flow_contradiction) and the reason quantitative launch-cost and
+  per-satellite figures are deliberately NOT asserted as fixed numbers anywhere
+  in this card (see Fabrication discipline in the header comment).
+
+  SCHEMA GAPS. SubstrateType has no 'institutional' value; Starlink's FCC/ITU
+  licensing-and-filing substrate is real operational substrate with no enum slot
+  — [STUB-substrate-enum-gap], worked around with [corporeal, semiotic,
+  cognitive]. Commodity has no slot for satellite units, dispatch/handoff events,
+  orbital debris mass, or subscriber counts — every Throughput touching these is
+  quantity: null, commodity: null, flagged [STUB-commodity-enum-gap].
+
+  MOTOR: flywheel — more satellites and launches lower Falcon 9's per-kg cost via
+  reuse cadence, which lowers constellation replenishment cost, which funds
+  terminal subsidies and lower subscriber pricing, which funds more satellites
+  and launches. motor_secondary: push, for the pre-flywheel 2015–2020 phase when
+  the constellation was a Musk-driven build-out ahead of any confirmed market
+  pull. dm_current: late_modernity — Starlink is a genuinely massive, continuous
+  material and energetic throughput machine (mass-produced hardware requiring
+  perpetual relaunch; see Tensions entry #3) whose institutional/legitimacy
+  apparatus (accountability for wartime connectivity decisions, orbital-commons
+  governance, astronomical-interference mitigation) has not evolved at anything
+  like the pace of its physical deployment — the energetic-zombie diagnostic,
+  not divergentism's positive case.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:military-drone-and-cyber-2000
+    claim: A private commercial operator with no state or treaty-body
+      accountability has made unilateral, materially consequential decisions
+      about battlefield connectivity in an active war (Ukraine, 2022–), a role
+      no prior privately owned carrier has occupied and no legal or diplomatic
+      framework currently governs.
+    rupture_signal: A national government, NATO, or another multilateral body
+      concludes a binding agreement subordinating a private LEO operator's
+      wartime connectivity decisions to state or alliance command authority.
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: machine:spacex-falcon-9-instance-2010
+    claim: The constellation's celebrated unit economics depend on an internal,
+      non-arm's-length transfer price for launches from the same firm's own
+      rocket business, so Starlink's claimed cost advantage over legacy
+      satellite operators is not independently falsifiable by any outside party.
+    rupture_signal: SpaceX publishes an audited, arm's-length Starlink launch
+      transfer price distinct from list price, OR an independent LEO competitor
+      (e.g. Amazon Kuiper via ULA/Blue Origin launches) discloses comparable
+      per-launch costs, enabling external benchmarking.
+    phase: latent
+  - kind: zombie_load_bearing
+    counterparty: machine:spacex-falcon-9-instance-2010
+    claim: Because satellites are short-lived consumables, the entire service
+      is permanently dependent on an uninterrupted Falcon 9 (or successor
+      vehicle) launch cadence continuing indefinitely; the constellation has no
+      steady-state — it must be perpetually rebuilt or it decays.
+    rupture_signal: Documented, measurable Starlink coverage or latency
+      degradation following a sustained (6+ month) pause in replenishment
+      launches, OR successful qualification of a second, independently
+      operated launch vehicle for Starlink replenishment.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:broadcast-media-bbc-rca-1922
+    claim: LEO orbital shells and radio spectrum are a shared commons being
+      allocated on a first-filer basis by ITU/national regulators, while
+      collision risk (all LEO operators and objects) and astronomical
+      interference (observatories worldwide) accrue to parties who are not
+      party to any Starlink filing or contract.
+    rupture_signal: An ITU or national regulatory ruling caps constellation
+      size or mandates brightness limits, OR a conjunction event in a Starlink
+      orbital shell triggers a formal debris-cascade advisory from a national
+      space-tracking authority.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:bell-system-att-1876
+wave_source: wave-9-atlas-dm-starlink-instance
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "SpaceX"
+    work: "Starlink 'Better Than Nothing Beta' public beta program announcement"
+    year: 2020
+    confidence_class: High
+    confidence: 0.90
+  - author: "Federal Communications Commission"
+    work: "Order and Authorization granting SpaceX's application to deploy and operate a non-geostationary (NGSO) satellite constellation, and subsequent modification proceedings"
+    year: 2018
+    confidence_class: High
+    confidence: 0.85
+  - author: "International Telecommunication Union"
+    work: "Radiocommunication Bureau satellite network coordination and filing process (ITU Radio Regulations Article 9/11), as applied to SpaceX Starlink filings"
+    year: 2021
+    confidence_class: Medium-High
+    confidence: 0.72
+  - author: "International Astronomical Union"
+    work: "Centre for the Protection of the Dark and Quiet Sky from Satellite Constellation Interference (IAU CPS) — founding statements on satellite-constellation brightness"
+    year: 2022
+    confidence_class: High
+    confidence: 0.85
+  - author: "Isaacson, Walter"
+    work: "Elon Musk"
+    year: 2023
+    confidence_class: High
+    confidence: 0.80
+  - author: "Berger, Eric"
+    work: "Reentry: SpaceX, Elon Musk, and the Reusable Rocket Revolution"
+    year: 2024
+    confidence_class: High
+    confidence: 0.78
+  - author: "McDowell, Jonathan"
+    work: "Planet4589 General Catalog of Artificial Space Objects (Starlink constellation tracking)"
+    year: 2024
+    confidence_class: Medium-High
+    confidence: 0.75
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+    year: 2026
+    confidence_class: Medium-High
+    confidence: 0.70
+confidence: 0.72
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+# The operational grammar (which satellite serves which cell, laser-mesh routing,
+# capacity handoff) is software-defined; the mass-produced satellite hardware and
+# launch cadence are substrate, not the core ontology — same pattern the sibling
+# DM instances (aws-s3-instance-2006, tesla-energy-platform-instance-2015) use.
+substrate:
+  - corporeal      # satellite hardware, phased-array terminals, launch vehicles, gateways
+  - semiotic        # FCC/ITU filings, spectrum-coordination grammar, terms-of-service
+  - cognitive       # dispatch/handoff optimization, laser-mesh routing, capacity allocation
+  # [STUB-substrate-enum-gap]: 'institutional' not in SubstrateType v0.1 enum. Starlink's
+  # FCC/ITU regulatory-filing substrate (constellation authorization, spectrum
+  # coordination, orbital-debris-mitigation compliance) is real operational substrate
+  # with no dedicated enum slot; closest available values used above per C3.
+plasticity: plastic
+# Rapid hardware iteration: v0.9 prototype (2019) → v1.0 (2020) → v1.5 with laser
+# inter-satellite links (2021+) → v2 mini (2023+) → Direct-to-Cell service (2024+).
+has_interiority: true
+# Extensive fleet telemetry, per-satellite health/orbit monitoring, dynamic capacity
+# and handoff management across the constellation and ground-gateway network.
+actant_type: organization
+mode_set:
+  - TEC    # satellite constellation engineering; phased-array/laser-link technology
+  - ORG    # business unit of SpaceX; corporate structure and capital allocation
+  - POL    # spectrum/orbital-slot diplomacy (FCC/ITU); wartime-connectivity decisions
+gravitational_weight: 0.60
+# Substantial and growing: dominant operator in the LEO mega-constellation segment;
+# not yet dominant across global telecommunications as a whole (fiber, wireless
+# carriers, and legacy satellite remain far larger by aggregate traffic).
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+regime: complex
+machine_lifespan: 45
+# [EXTRAP] DM platform/infrastructure typological half-life estimate for the
+# mega-constellation carrier FORM (not any individual satellite's lifespan, which
+# is measured in years, not decades — see zombie_load_bearing Tensions entry).
+motor: flywheel
+motor_secondary: push
+heavy_or_light: heavy_light_asymmetric
+# heavy: mass-produced satellite hardware, phased-array terminals, launch vehicles;
+# light: software-defined dispatch, laser-mesh routing, capacity-allocation logic.
+dm_current: late_modernity
+# energetic_zombie diagnostic: massive, continuous material/capital throughput
+# (perpetual satellite manufacturing and relaunch) with the machine's legitimacy
+# and accountability apparatus (wartime-connectivity governance, orbital-commons
+# management) lagging far behind its physical deployment pace. See description.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: astronomy_objection_satellite_brightness_iau_cps_2022
+    target_regimes: [dark-sky-preservation, optical-astronomy, radio-astronomy]
+    intensity: 0.68
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-starlink-instance
+  - name: itu_fcc_spectrum_and_orbital_slot_congestion
+    target_regimes: [spectrum-allocation, orbital-shell-capacity, first-filer-priority]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-starlink-instance
+  - name: competing_leo_constellations_kuiper_guowang_oneweb
+    target_regimes: [leo-broadband-market-share, orbital-shell-capacity]
+    intensity: 0.65
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-starlink-instance
+  - name: ukraine_battlefield_connectivity_governance_gap_2022_plus
+    target_regimes: [military-connectivity-governance, private-operator-wartime-discretion]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas-dm-starlink-instance
+  - name: orbital_debris_collision_risk_conjunction_advisories
+    target_regimes: [orbital-debris-management, collision-avoidance, space-traffic-coordination]
+    intensity: 0.60
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-starlink-instance
+pressure_response: reform
+# Hardware mitigation (sunshades, darker coatings) responds to astronomy pressure;
+# expanded FCC/ITU filing engagement responds to spectrum-congestion pressure —
+# reform of the existing model, not restructuring of the underlying no-common-
+# carriage, vertically-integrated business form.
+transition_pathway: substrate_jump
+# Same pattern as sibling DM instances: the MM→DM transition embodied as a literal
+# substrate jump — wireline copper/fiber carrier (Bell class parent) to orbital
+# LEO constellation carrier (this instance).
+geels_level: regime
+# No longer a fringe niche (rural/remote broadband is now a mainstream product
+# category it substantially defines) but not yet landscape-level incumbent across
+# global telecommunications as a whole.
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: tep6_ai_biotech
+# tep6 secondary: mass-manufactured satellite hardware at high cadence plus
+# algorithmic laser-mesh routing and capacity dispatch are a genuine tep6-adjacent
+# irruption riding on a tep5 telecommunications-infrastructure base.
+tep_paradigm_contested: true
+tep_phase: frenzy
+# Competitive frenzy: Starlink, Amazon Kuiper, China's Guowang/Qianfan, and OneWeb
+# are simultaneously racing to fill LEO orbital shells and capture the same
+# regulatory and market space.
+tep_period: installation
+# The constellation is still being actively built out, not yet in steady-state
+# mature deployment.
+kondratiev_wave: K6
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+# Functionally core: Starlink defines the operational template for LEO broadband
+# mega-constellations globally, even where its own service footprint is contested
+# or restricted by national regulators.
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2015
+# SpaceX publicly announced its satellite-internet ambitions in 2015; initial
+# prototype satellites (Tintin A/B) launched February 2018.
+t_active_start: 2020
+# October 2020: "Better Than Nothing Beta" public beta program opens — the point
+# at which Starlink becomes a named, operating instance rather than an internal
+# program.
+t_active_end: null
+# Ongoing.
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: fcc_itu_spectrum_and_orbital_slot_authorization
+    flow_type: semiotic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Federal Communications Commission"
+        work: "Order and Authorization for SpaceX NGSO satellite constellation and modification proceedings"
+        year: 2018
+        confidence: 0.85
+
+  - name: falcon_9_internal_launch_capacity_vertical_integration
+    flow_type: information
+    quantity: null
+    # [STUB] internal launch-services capacity from SpaceX's own Falcon 9 fleet;
+    # this is the vertical-integration input that makes the consumable-satellite
+    # economics viable — see Tensions entry #2 on why no cost figure is asserted.
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:starlink-leo-satellite-instance-2020
+    directionality: unidirectional
+    materiality: corporeal
+    temporal_signature: "batch"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Berger, Eric"
+        work: "Reentry: SpaceX, Elon Musk, and the Reusable Rocket Revolution"
+        year: 2024
+        confidence: 0.78
+
+  - name: phased_array_terminal_and_satellite_bus_electronics
+    flow_type: matter
+    commodity: null
+    # [STUB-commodity-enum-gap] semiconductor/phased-array electronics not in Smil
+    # commodity enum
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.65
+
+  - name: parent_company_capital_for_constellation_buildout
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] SpaceX does not separately disclose Starlink capex/opex from its
+    # launch business; combined-entity figures only, and the entity is private.
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.55
+
+  - name: gateway_and_terminal_grid_electricity
+    flow_type: energy
+    commodity: electricity
+    quantity: null
+    # [STUB] ground-gateway and user-terminal aggregate electricity draw not
+    # separately published.
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.55
+
+  - name: subscriber_and_enterprise_subscription_payments
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] Starlink subscription revenue not broken out in independent public
+    # disclosure (SpaceX is privately held); no figure asserted per fabrication
+    # discipline (see header comment C7).
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.50
+
+outputs:
+  - name: broadband_internet_connectivity_service
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:starlink-leo-satellite-instance-2020
+    directionality: bidirectional
+    materiality: hybrid
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "SpaceX"
+        work: "Starlink 'Better Than Nothing Beta' public beta program announcement"
+        year: 2020
+        confidence: 0.88
+
+  - name: remote_rural_maritime_aviation_underserved_area_coverage
+    flow_type: information
+    quantity: null
+    # [STUB] no independently verified coverage-area or served-household figure
+    # asserted; qualitative claim only, well attested in general reporting.
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.68
+
+  - name: battlefield_and_emergency_connectivity_ukraine_2022_plus
+    flow_type: information
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Isaacson, Walter"
+        work: "Elon Musk"
+        year: 2023
+        confidence: 0.78
+
+  - name: subscription_enterprise_and_government_contract_revenue
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] no independently verified revenue figure asserted (SpaceX is
+    # private); see header comment C7.
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.50
+
+  - name: deorbited_satellite_mass_and_orbital_debris_churn
+    flow_type: matter
+    commodity: null
+    # [STUB-commodity-enum-gap] deorbited-satellite mass / debris-risk not in
+    # Smil commodity enum.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "McDowell, Jonathan"
+        work: "Planet4589 General Catalog of Artificial Space Objects (Starlink constellation tracking)"
+        year: 2024
+        confidence: 0.75
+
+  - name: fcc_itu_spectrum_and_orbital_slot_claim_precedent
+    # The accumulated body of FCC/ITU filings is itself a semiotic output: a
+    # de facto precedent claim on orbital-shell and spectrum capacity that
+    # shapes what later filers (Kuiper, Guowang, OneWeb) can obtain.
+    flow_type: semiotic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "International Telecommunication Union"
+        work: "Radiocommunication Bureau satellite network coordination and filing process, as applied to SpaceX Starlink filings"
+        year: 2021
+        confidence: 0.72
+
+target: >-
+  Build and continuously replenish a mass-produced LEO satellite constellation,
+  funded and made economically viable by owning the launch vehicle that replenishes
+  it, to deliver broadband connectivity without common-carrier obligation —
+  capturing rural/remote/maritime/aviation/military markets legacy wireline and
+  geostationary-satellite carriers cannot economically or technically reach.
+
+# ---- couplings (intra-DM; C1: only DM→DM here) ----
+couplings:
+  - id: coupling:starlink-vertically-integrated-with-falcon9
+    # THE load-bearing coupling: Starlink's consumable-satellite economics only
+    # close because SpaceX owns Falcon 9, the launch vehicle that replenishes the
+    # constellation. Both DM — intra-era Coupling. spacex-falcon-9-instance-2010
+    # is being authored in parallel this session — [STUB-target].
+    target_id: machine:spacex-falcon-9-instance-2010
+    kind: vertically_integrated_with
+    strength: 0.95
+    severity_scalar: 0.85
+    temporal_window: [2020, null]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-starlink-instance
+
+  - id: coupling:starlink-instrumented-by-internet-governance-bodies
+    # Starlink is an IP-based network; BGP routing, IP-address allocation, and
+    # protocol standards it depends on are instrumented by the ICANN/IETF/W3C
+    # internet-governance-bodies machine. Both DM — intra-era.
+    target_id: machine:icann-ietf-w3c-internet-governance-1998
+    kind: instrumented_by
+    strength: 0.55
+    temporal_window: [2020, null]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-starlink-instance
+
+  - id: coupling:starlink-depends-on-internet-middleware
+    # Starlink's own customer-facing services (app, billing, network operations
+    # dashboards) run over general internet middleware infrastructure of the
+    # Cloudflare type. Both DM — intra-era. Deliberately hedged: this is a
+    # structural-category claim, not a verified vendor relationship.
+    target_id: machine:cloudflare-internet-middleware-2010
+    kind: depends_on
+    strength: 0.35
+    temporal_window: [2020, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-starlink-instance
+
+  - id: coupling:starlink-provides-substrate-for-military-drone-cyber
+    # Starlink terminals have provided connectivity substrate for military and
+    # drone/cyber operations, most visibly in Ukraine from 2022. Both DM —
+    # intra-era. This coupling is the structural basis for Tensions entry #1.
+    target_id: machine:military-drone-and-cyber-2000
+    kind: provides_substrate_for
+    strength: 0.65
+    severity_scalar: 0.72
+    temporal_window: [2022, null]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-starlink-instance
+
+  - id: coupling:starlink-depends-on-hyperscale-cloud-backend
+    # Ground-network operations, customer telemetry, and fleet-management
+    # systems are structurally similar to other DM platforms' reliance on
+    # hyperscale cloud compute (AWS/Azure/GCP-class infrastructure); no
+    # specific vendor relationship is asserted. Both DM — intra-era.
+    target_id: machine:aws-cloud-infrastructure-2006
+    kind: depends_on
+    strength: 0.30
+    temporal_window: [2020, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.45
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-starlink-instance
+
+# ---- cross-era couplings (DM → MM; C1 verified) ----
+# All target_ids below have parent_machine = MM (≠ DM). Verified against the
+# session brief's pre-flighted era-tagged list.
+cross_era_couplings:
+  # 1. adapted_inheritance → MM bell-system-att-1876 (CLASS PARENT — MANDATORY)
+  #    Bell System's carrier-form legal/regulatory category (nationwide,
+  #    vertically-integrated telecommunications network operator) and its FCC/
+  #    spectrum-licensing apparatus are the institutional template Starlink's
+  #    filings and legal existence as "a telecommunications carrier" depend on
+  #    and reterritorialize — asymmetrically: Starlink extracts the legal
+  #    category and licensing pathway while explicitly declining the common-
+  #    carriage and universal-service obligations that gave the category its
+  #    original legitimacy. The older machine serves the newer's logic; the
+  #    newer does not reciprocally sustain the older's regulatory compact.
+  - id: cross_era:starlink-adapted-inheritance-bell-system
+    target_id: machine:bell-system-att-1876
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2020, null]
+    strength: 0.75
+    severity_scalar: 0.70
+    confidence: 0.78
+    observable_signal: >-
+      Starlink operates as an FCC-licensed telecommunications carrier under a
+      legal category (common-carrier-adjacent satellite ISP) whose institutional
+      lineage runs directly to the Communications Act 1934 / Kingsbury-Commitment
+      regulatory apparatus Bell System operated under. SpaceX's FCC filings
+      invoke and rely on this licensing pathway while Starlink itself carries
+      none of the common-carriage or universal-service obligations that gave the
+      category its original legitimacy — the asymmetry that defines
+      adapted_inheritance rather than mutualistic_coupling. See description's
+      "what the MM class parent owns vs. what this instance owns" contrast.
+    programmer_machine_id: machine:starlink-leo-satellite-instance-2020
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. substrate_provision → MM broadcast-media-bbc-rca-1922
+  #    The ITU/national radio-spectrum allocation regime Starlink's spectrum
+  #    filings depend on is the direct institutional descendant of the
+  #    spectrum-allocation apparatus built for broadcast radio in the 1920s-30s
+  #    (the same regulatory grammar broadcast-media-bbc-rca-1922 class-defines).
+  #    No substitute spectrum-coordination path exists for a satellite operator
+  #    at Starlink's scale.
+  - id: cross_era:starlink-substrate-provision-spectrum-allocation-regime
+    target_id: machine:broadcast-media-bbc-rca-1922
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2020, null]
+    strength: 0.80
+    severity_scalar: 0.72
+    confidence: 0.72
+    observable_signal: >-
+      Starlink's FCC and ITU spectrum-coordination filings operate inside the
+      national/international radio-spectrum allocation regime whose foundational
+      regulatory grammar (national spectrum authorities, ITU coordination
+      process) was built out for broadcast radio and early commercial radio
+      services in the 1920s–1930s. No substitute spectrum-coordination
+      institution exists at the scale a mega-constellation operator requires;
+      Starlink's spectrum access is entirely mediated through this inherited
+      regime. [EXTRAP] on the precise institutional-continuity claim; [CANON]
+      on the fact that ITU/national spectrum coordination predates and
+      structurally governs Starlink's access.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. zombie_dependency → MM national-electrical-grid-insull-1882
+  #    Ground gateway stations, user terminals, satellite-manufacturing
+  #    facilities, and launch-site infrastructure all draw grid electricity;
+  #    no Starlink product can operate off-grid at commercial scale. The MM
+  #    grid cannot reproduce the conditions (software-defined satellite
+  #    dispatch, global gateway network) Starlink depends on, yet Starlink
+  #    existentially depends on it at every terminal and gateway.
+  - id: cross_era:starlink-zombie-dependency-electrical-grid
+    target_id: machine:national-electrical-grid-insull-1882
+    kind: zombie_dependency
+    path_type: energetic
+    temporal_window: [2020, null]
+    strength: 0.70
+    severity_scalar: 0.62
+    confidence: 0.75
+    observable_signal: >-
+      Ground gateway stations, satellite-manufacturing facilities, launch
+      infrastructure, and every powered user terminal draw grid electricity;
+      no Starlink service tier can function off-grid at commercial scale. The
+      MM electrical grid (Insull/Edison AC-grid heritage) is non-substitutable
+      energetic substrate for every physical node in the Starlink network
+      except the satellites themselves in orbit (which are solar-powered but
+      still depend on ground infrastructure to be useful).
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# Starlink is an instance card; not a successor in a lineage cluster. It is a
+# DM-Day emergence with no predecessor machine sharing an identity_lineage_id.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: gravitational_weight
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "McDowell, Jonathan"
+        work: "Planet4589 General Catalog of Artificial Space Objects (Starlink constellation tracking)"
+        year: 2024
+        confidence: 0.72
+    wave_source: wave-9-atlas-dm-starlink-instance
+    # SUBSTANTIAL: dominant operator in LEO mega-constellation segment; not yet
+    # dominant across global telecommunications traffic as a whole.
+
+  - name: opp_strength
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.60
+    wave_source: wave-1-latour
+    # MODERATE-HIGH: near-mandatory passage point for rural/remote/maritime/
+    # aviation/battlefield connectivity niches; not a global monopoly given
+    # fiber, terrestrial wireless, and competing constellations remain viable
+    # substitutes for most users.
+
+  - name: plasticity_demand
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Berger, Eric"
+        work: "Reentry: SpaceX, Elon Musk, and the Reusable Rocket Revolution"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-0
+    # HIGH: v0.9 prototype → v1.0 → v1.5 (laser links) → v2 mini → Direct-to-
+    # Cell, rapid hardware generations across only a few years.
+
+  - name: heretic_density
+    value: 0.50
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.62
+    wave_source: wave-0
+    # MODERATE: still a genuine break from the legacy GEO-satellite and
+    # wireline-carrier model, but normalizing rapidly as it becomes a
+    # mainstream product category and a geopolitical fact of life.
+
+  - name: capture_resistance_index
+    value: 0.12
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Isaacson, Walter"
+        work: "Elon Musk"
+        year: 2023
+        confidence: 0.78
+    wave_source: wave-0
+    # VERY LOW: single private owner with unilateral control over connectivity
+    # decisions with battlefield consequences; no common-carrier obligation;
+    # no treaty-body or multilateral accountability structure. The canonical
+    # low-capture-resistance case in this catalog.
+
+  - name: divergence_index
+    value: 0.58
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.60
+    wave_source: wave-0
+    # MODERATE: genuine structural/technical innovation (orbital substrate
+    # jump, vertical integration) offset by the unresolved legitimacy and
+    # governance-gap pathologies documented in the Tensions block.
+
+  - name: push_fragmentation_count
+    value: 4
+    normalization_range: [1, 100]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.65
+    wave_source: wave-9-atlas-dm-starlink-instance
+    # 4 hardware/service generations tracked: v0.9/v1.0 (2019-2020), v1.5 with
+    # laser links (2021-2023), v2 mini (2023+), Direct-to-Cell (2024+).
+
+# ---- phase snapshots (3 snapshots; instance arc) ----
+phase_snapshots:
+  - id: snapshot:starlink-2020-2022-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [2020, 2022]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.78
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "SpaceX"
+            work: "Starlink 'Better Than Nothing Beta' public beta program announcement"
+            year: 2020
+            confidence: 0.82
+        wave_source: wave-0
+        # VERY HIGH dawn: "Better Than Nothing" framing was itself a heretical,
+        # self-deprecating break from incumbent satellite-ISP marketing norms;
+        # rural/remote early adopters as heretical departure from legacy GEO
+        # satellite ISPs (HughesNet, Viasat) and wireline incumbents.
+      - name: opp_strength
+        value: 0.20
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+            year: 2026
+            confidence: 0.55
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.18
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+            year: 2026
+            confidence: 0.55
+        wave_source: wave-9-atlas-dm-starlink-instance
+    class_agency_delta:
+      Rural-remote-underserved-users: 0.60
+      Legacy-geostationary-satellite-ISPs: -0.35
+      Musk-founder: 0.85
+    pace_layer_mismatch_stress: false
+    # DM-Dawn: still below most governance radar; regulatory attention not yet
+    # acute.
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "SpaceX"
+        work: "Starlink 'Better Than Nothing Beta' public beta program announcement"
+        year: 2020
+        confidence: 0.85
+    wave_source: wave-9-atlas-dm-starlink-instance
+
+  - id: snapshot:starlink-2022-2024-dm-day-early
+    era: DM
+    phase: day
+    year_range: [2022, 2024]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.55
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+            year: 2026
+            confidence: 0.62
+        wave_source: wave-0
+      - name: opp_strength
+        value: 0.48
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Isaacson, Walter"
+            work: "Elon Musk"
+            year: 2023
+            confidence: 0.75
+        wave_source: wave-1-latour
+        # GROWING sharply: Ukraine deployment (2022) establishes Starlink as
+        # militarily load-bearing infrastructure with no ready substitute.
+      - name: gravitational_weight
+        value: 0.42
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "McDowell, Jonathan"
+            work: "Planet4589 General Catalog of Artificial Space Objects (Starlink constellation tracking)"
+            year: 2024
+            confidence: 0.68
+        wave_source: wave-9-atlas-dm-starlink-instance
+    class_agency_delta:
+      Ukrainian-military-command: 0.45
+      # Substantial but contingent/dependent agency — reliant on a private
+      # foreign operator's continued unilateral cooperation, not a treaty
+      # right.
+      Musk-SpaceX-leadership: 0.80
+      IAU-astronomers: -0.20
+      # Growing awareness but no enforceable leverage over constellation growth.
+    pace_layer_mismatch_stress: true
+    # TRUE: governance/regulatory pace (FCC/ITU proceedings, IAU CPS founding
+    # 2022) running far behind the infrastructure-pace deployment and the
+    # battlefield-use precedent set in Ukraine.
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Isaacson, Walter"
+        work: "Elon Musk"
+        year: 2023
+        confidence: 0.80
+      - author: "International Astronomical Union"
+        work: "Centre for the Protection of the Dark and Quiet Sky from Satellite Constellation Interference (IAU CPS) — founding statements"
+        year: 2022
+        confidence: 0.85
+    wave_source: wave-9-atlas-dm-starlink-instance
+
+  - id: snapshot:starlink-2024-2026-dm-day-mid
+    era: DM
+    phase: day
+    year_range: [2024, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.42
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave-0
+        # MODERATE-LOW: Direct-to-Cell and expanded laser mesh normalize the
+        # product; mainstream telecom incumbents now partner with or compete
+        # against it rather than dismiss it.
+      - name: opp_strength
+        value: 0.58
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+            year: 2026
+            confidence: 0.62
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.60
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "McDowell, Jonathan"
+            work: "Planet4589 General Catalog of Artificial Space Objects (Starlink constellation tracking)"
+            year: 2024
+            confidence: 0.70
+        wave_source: wave-9-atlas-dm-starlink-instance
+      - name: capture_resistance_index
+        value: 0.12
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Isaacson, Walter"
+            work: "Elon Musk"
+            year: 2023
+            confidence: 0.75
+        wave_source: wave-0
+    class_agency_delta:
+      Competing-LEO-operators-kuiper-guowang: 0.30
+      # Emerging competitive pressure begins to erode Starlink's structural
+      # near-monopoly in the mega-constellation segment.
+      Sovereign-regulators-itu-fcc: 0.35
+      # Growing but still asymmetric regulatory attention relative to
+      # deployment pace.
+      Rural-maritime-aviation-users: 0.55
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.05
+      disciplined: 0.30
+      transformation: 0.20
+    signposts:
+      - "a_regulator_imposes_common_carrier_or_must_serve_obligations_on_a_satellite_constellation"
+      - "an_itu_or_national_ruling_caps_constellation_size_or_brightness"
+      - "a_conjunction_event_in_a_starlink_shell_triggers_a_debris_cascade_advisory"
+      - "a_competing_leo_constellation_reaches_continuous_global_coverage"
+      - "spacex_publishes_an_arms_length_audited_starlink_launch_transfer_price"
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "McDowell, Jonathan"
+        work: "Planet4589 General Catalog of Artificial Space Objects (Starlink constellation tracking)"
+        year: 2024
+        confidence: 0.75
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-telecom"
+        year: 2026
+        confidence: 0.68
+    wave_source: wave-9-atlas-dm-starlink-instance
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: starlink-gen-1-prototype-v1-2019-2021
+    year_range: [2019, 2021]
+    tools:
+      - tintin_ab_prototype_satellites_2018
+      - v1_0_operational_satellites_2019
+      - better_than_nothing_beta_public_program_2020
+      - fcc_ngso_constellation_authorization_2018
+    era: DM
+    notes: "Prototype-to-operational era. FCC constellation authorization 2018. Public beta October 2020. No inter-satellite laser links yet — every hop requires a ground gateway."
+
+  - generation_id: starlink-gen-2-laser-mesh-v1-5-2021-2023
+    year_range: [2021, 2023]
+    tools:
+      - v1_5_satellites_with_laser_inter_satellite_links
+      - maritime_aviation_rv_service_tiers
+      - ukraine_terminal_deployment_2022
+      - iau_cps_founded_response_2022
+    era: DM
+    notes: "Laser inter-satellite link rollout begins — the technical basis for gateway-independent, extraterritorial routing. Ukraine deployment establishes battlefield-connectivity role. IAU CPS founded in direct response to constellation-brightness objections."
+
+  - generation_id: starlink-gen-3-v2-mini-direct-to-cell-2023-2026
+    year_range: [2023, 2026]
+    tools:
+      - v2_mini_larger_capacity_satellites_2023
+      - direct_to_cell_service_2024
+      - expanded_laser_mesh_network
+      - competing_constellations_enter_service_kuiper_guowang
+    era: DM
+    notes: "Larger-capacity v2 mini satellites; Direct-to-Cell service launches (no dedicated terminal required); competitive frenzy intensifies as Kuiper and Guowang begin reaching orbit."
+
+# ---- per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.55
+# MODERATE: FCC/ITU orbital-slot and spectrum filings are a real territorial
+# claim, but LEO's inherent mobility (satellites constantly moving, laser-mesh
+# rerouting around any single ground point) makes Starlink structurally less
+# territorially fixed than a wireline carrier like its MM class parent.
+delanda_coding: 0.50
+# MODERATE: FCC/ITU regulatory codes plus SpaceX's internal dispatch/handoff
+# software codify substantial structure, but the coding apparatus (especially
+# the governance layer) is still visibly incomplete relative to deployment pace.
+black_box_depth: 5
+# Musk → SpaceX Starlink division → satellite manufacturing/software →
+# ground-gateway network → user terminal. Five layers of opacity.
+purification_index: 0.40
+# LOW-MODERATE: presents as an apolitical connectivity utility ("just internet
+# from space") while being deeply entangled in interstate war, diplomacy, and
+# orbital-commons governance — the purification claim is thin.
+double_click_error: true
+# Starlink's "global connectivity independent of terrestrial politics" framing
+# masks its dependence on the same firm's launch monopoly (Tensions #2) and on
+# unilateral operator discretion over who gets served and how (Tensions #1) —
+# a transparent-transfer claim that hides real operational lock-in and
+# accountability gaps.
+opp_strength: 0.55
+proletarianization_risk: null
+# Field is LM-relevant per oq-6-14 patch; null for this DM card.
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- schema version (see top; not repeated) ----
