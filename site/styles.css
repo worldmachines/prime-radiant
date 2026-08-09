@@ -335,9 +335,104 @@ strong { font-weight: 600; }
   font-family: var(--ff-serif);
 }
 
+.masthead__nav .masthead__nav--primary { color: var(--ink); border-bottom-color: var(--dm); }
+.masthead__nav .masthead__nav--primary:hover,
+.masthead__nav .masthead__nav--primary:focus-visible { color: var(--dm-day); border-bottom-color: var(--dm-day); }
+
+/* P0-1: keep the primary nav item (Atlas) visible on mobile — the old rule
+   hid the whole nav under 780px, which on the new IA would hide the one
+   thing the site exists to reach. */
 @media (max-width: 780px) {
-  .masthead__nav { display: none; }
+  .masthead__nav { gap: var(--sp-4); }
+  .masthead__nav a:not(.masthead__nav--primary) { display: none; }
 }
+
+/* ---------- P0-1 landing hero: the Atlas door (review §6 P0-1) ---------- */
+.eyebrow {
+  font-family: var(--ff-ui);
+  font-size: var(--fs-tiny);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 0 0 var(--sp-5);
+}
+
+.hero__title {
+  font-family: var(--ff-voice);
+  font-size: var(--fs-h1);
+  font-weight: 300;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--sp-5);
+  max-width: 16ch;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.hero__chart {
+  margin: 0 0 var(--sp-6);
+  padding: var(--sp-5);
+  background: var(--ground-raised);
+  border: var(--hair) solid var(--rule);
+  border-radius: var(--r-sm);
+  overflow-x: auto;
+}
+.hero__chart svg { width: 100%; min-width: 640px; height: auto; display: block; }
+.hero__chart-cap {
+  font-family: var(--ff-ui);
+  font-size: var(--fs-tiny);
+  color: var(--ink-mute);
+  margin-top: var(--sp-4);
+  max-width: 62ch;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--ff-ui);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0.6rem 1.15rem;
+  border-radius: var(--r-sm);
+  border: var(--hair) solid transparent;
+  text-decoration: none;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.btn--primary { background: var(--signal); color: var(--on-signal); border-color: var(--signal); }
+.btn--primary:hover, .btn--primary:focus-visible { background: var(--signal-dim); border-color: var(--signal-dim); }
+.btn--ghost { color: var(--ink); border-color: var(--rule-strong); background: transparent; }
+.btn--ghost:hover, .btn--ghost:focus-visible { border-color: var(--ink-soft); color: var(--ink); }
+
+.hero__thesis {
+  font-family: var(--ff-voice);
+  font-size: var(--fs-read);
+  line-height: var(--lh-read);
+  color: var(--ink-soft);
+  max-width: 62ch;
+  margin: 0 0 var(--sp-7);
+  padding-left: var(--sp-5);
+  border-left: var(--hair) solid var(--rule-strong);
+}
+
+.readout-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: var(--sp-4) var(--sp-6);
+  margin: 0;
+  padding-top: var(--sp-5);
+  border-top: var(--hair) solid var(--rule);
+}
+.readout-strip > div { margin: 0; }
+.readout-strip dt {
+  font-family: var(--ff-ui);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: var(--sp-1);
+}
+.readout-strip dd { margin: 0; font-size: var(--fs-read); color: var(--ink); }
 
 /* ---------- Typographic atoms ---------- */
 .kicker {
@@ -403,6 +498,7 @@ h1, h2, h3, h4 {
   padding-top: clamp(3rem, 7vw, 6rem);
   padding-bottom: clamp(3rem, 7vw, 5.5rem);
   border-bottom: 1px solid var(--rule-soft);
+  background: var(--ground);
 }
 .hero .display { max-width: 22ch; }
 .hero__stats {
