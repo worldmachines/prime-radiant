@@ -486,11 +486,19 @@ def build_meta(
     if cards:
         digests = build_corpus_digest(cards)
         manifest_hash = corpus_manifest_hash(digests) if digests else None
+    generated_str = generated or datetime.now(timezone.utc).date().isoformat()
+    # The Atlas is a prophecy instrument, not a chronicle: the map must reach
+    # ≥100 years past the generation date (user direction 2026-08-09) so
+    # ledger horizon pins and prophecy views have somewhere to live. Data may
+    # push it further (LM cards / horizons beyond that window).
+    generated_year = int(generated_str[:4])
+    future_floor = generated_year + 100
+    data_max = max(years) if years else None
     return {
-        "generated": generated or datetime.now(timezone.utc).date().isoformat(),
+        "generated": generated_str,
         "corpus_cards": len(cards),
         "year_min": min(years) if years else None,
-        "year_max": max(years) if years else None,
+        "year_max": max(data_max, future_floor) if data_max is not None else future_floor,
         "manifest_hash": manifest_hash,
         "counts": counts,
     }

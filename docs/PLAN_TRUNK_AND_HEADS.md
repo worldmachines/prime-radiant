@@ -496,3 +496,23 @@ into details or stay at the big picture** — progressive disclosure, big pictur
 - **Atlas phase B (Wave 3):** the same four levels rendered in situ — click a prophecy pin →
   level 0, expand to path → material → raw. The stepped-disclosure pattern is the Atlas's
   default idiom for *every* head output, not just prophecy.
+
+---
+
+## 18. Atlas continuity commitments (2026-08-09, user direction)
+
+1. **Chat and Calvino storytelling are preserved surfaces, not casualties of the Atlas.**
+   Retiring the POC inquiry app retired a dead *backend*, never the *mode*. Atlas phase B
+   restores the conversational surface as trunk-API chat (`ask()` behind a CF Worker), and the
+   story head (WS-S — Calvino per the PRD §193–246) renders in situ: *tell this city's story*
+   stays a first-class Atlas action alongside explain/predict/prophesy. Any site IA change that
+   drops the chat or story affordance violates this section.
+2. **Prophecy → Atlas view deep-links.** Atlas view state — scrub year, selected machine(s),
+   active layers, highlighted ontological path (grammar + bound nodes) — must serialize to a
+   URL (query params on `/atlas/`). Every prophecy sidecar and every WS3 sealed entry gains an
+   `atlas_view` field: the link that shows **how the prophecy was arrived at**, rendered as a
+   highlighted constellation at the relevant year. §17 level-1 disclosure gains an "open in
+   Atlas" affordance pointing at the same URL. (The §16 `bound_nodes` are exactly the payload.)
+3. **The map reaches ≥100 years past its generation date** (implemented in `export_atlas.py`,
+   2026-08-09). The future region is the prophecy zone — horizons, ledger pins, and deep-linked
+   prophecy views live there; style it as unsurveyed territory, never crop it to the present.

@@ -55,7 +55,12 @@ orchestrator merges.
    limited context: the ontology decides which card slices enter the window.
 6. **Trace viewer v0** (plan §17, added 2026-08-08) — static HTML renderer over a trace JSONL:
    the four stepped-disclosure levels (pronouncement → path → material → raw). Developer-facing
-   proof of the provenance-UI contract; design rehearsal for Atlas phase B.
+   proof of the provenance-UI contract; design rehearsal for Atlas phase B. **DONE 2026-08-08.**
+7. **Atlas continuity work** (plan §18, added 2026-08-09): (a) Atlas URL-state serialization +
+   `atlas_view` deep-links in prophecy sidecars and WS3 seals — prophecies link to the exact
+   Atlas view that shows how they were arrived at; (b) chat + Calvino story surfaces return in
+   Atlas phase B (preserved modes, per user direction); (c) future range ≥ generation+100y
+   (exporter DONE; UI styles the future as unsurveyed prophecy territory).
 
 ### Wave 3 — completion arc
 
