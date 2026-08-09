@@ -3,6 +3,23 @@
 
 .poc-main { padding-bottom: 4rem; }
 
+/* P0-3: retired-PoC notice (docs/SITE_DESIGN_REVIEW_2026-08-08.md §6 P0-3) */
+.notice {
+  max-width: var(--maxw); margin: var(--sp-5) auto; padding: var(--sp-4) var(--sp-5);
+  border: var(--hair) solid var(--rule-strong); border-left: 3px solid var(--tension-loading);
+  border-radius: var(--r-sm); background: var(--ground-raised);
+}
+.notice__title { font-family: var(--ff-ui); font-size: var(--fs-base); font-weight: 600; margin: 0 0 var(--sp-2); color: var(--ink); }
+.notice__body  { font-size: var(--fs-read); line-height: var(--lh-read); color: var(--ink-soft); margin: 0; max-width: 62ch; }
+
+/* The backend is switched off, so the submit control must never become
+   clickable. app.js flips its `disabled` attribute back off once it
+   thinks it has "connected" (it never will, since the server is dead) —
+   rather than rewire that async connection-status logic, lock the
+   control out at the CSS layer so no code path can produce a submit
+   that then hangs forever. */
+#run { pointer-events: none !important; opacity: 0.5; cursor: not-allowed; }
+
 .masthead__page {
   font-family: var(--ff-mono);
   font-size: 0.78rem;
