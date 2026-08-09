@@ -1,0 +1,898 @@
+# Machine Card — NVIDIA H100 (Hopper Architecture GPU, Instance, 2022)
+# Instance card: machine:nvidia-h100-gpu-instance-2022
+# INSTANCE of class: machine:joint-stock-company-platform-1980
+#
+# [STUB-class-parent] The batch plan intended machine:nvidia-cuda-compute-platform-2006
+# (an accelerated-compute platform class card) as class parent. Supervisor-verified
+# 2026-08-08: that id is NOT on disk — an unfilled §1.7.b seed. This card is provisionally
+# re-parented to machine:joint-stock-company-platform-1980 (the nearest authored on-disk
+# DM platform-firm class), an honest but imperfect fit: H100 is a physical chokepoint
+# artifact, not a platform company. RE-PARENT when the accelerated-compute-platform class
+# card exists; the coupling to jsc-platform-1980 below should then be demoted from
+# class_parent_id to an ordinary same-era Coupling or dropped.
+#
+# Schema: schema.py (Pydantic v2 pin) | Guide: card-authoring-guide.md §C.1 DM machine
+# Session: 3.q §1.7.c Instance cluster fill (2026-08-08)
+#
+# CONSTRAINT LOG: C1 same-era discipline verified (couplings=DM→DM only; cross_era=DM→MM
+# only). C2 class_card:false + class_parent_id set per §12.1.12 ([STUB-class-parent]).
+# C3 notable_instances omitted — instance card, not class card (aws-s3 precedent). C4 all
+# targets verified: MM cross-era targets from the task-block era-tagged list; smic-china-
+# semiconductor-foundry-2000 verified DM by direct on-disk read (yaml.safe_load). C5
+# substrate [corporeal, cognitive, semiotic] — no enum gap encountered. C6 commodity gaps
+# (semiconductor die, HBM, CoWoS capacity) → null + [SCHEMA-EXTENSION] per TSMC/ASML
+# precedent. C7 FABRICATION DISCIPLINE: no invented per-unit prices, shipment counts,
+# margins, or allocation figures anywhere in this card — all such quantity fields are
+# null + [STUB]/[EXTRAP]. C8 Tensions block: 4 entries, literal block scalar (`|`).
+
+# ---- 3.1 identity / metadata ----
+id: machine:nvidia-h100-gpu-instance-2022
+name: "NVIDIA H100 (Hopper Architecture GPU, 2022)"
+description: |
+  The NVIDIA H100 is the named Hopper-architecture GPU instance — announced at GTC March
+  2022, volume-shipping from 2023 — that became the physical chokepoint artifact of the
+  generative-AI buildout. This is NOT NVIDIA the firm (a platform-form joint-stock company
+  covered generically by the class parent) and NOT CUDA in general (the software layer is
+  an owned property of this instance, not the whole of it). Hopper's Transformer Engine
+  and native FP8 support specialize the silicon to one model family (attention-based
+  transformers) rather than general-purpose acceleration — a bet that made H100 the
+  fastest available part for the 2022-2024 AI boom's exact workload, and that couples the
+  chip's value tightly to the transformer architecture's continued dominance.
+
+  The real supply constraint was never wafer starts. It was High-Bandwidth Memory (HBM3,
+  later HBM3e — sourced from SK Hynix, Samsung, Micron) and CoWoS (Chip-on-Wafer-on-
+  Substrate) advanced packaging, a TSMC-proprietary process bonding compute die and HBM
+  onto one interposer. CoWoS capacity, not logic-node capacity, bound H100 supply through
+  2023-2024: TSMC could cut wafers faster than it could package them into sellable units.
+  The bottleneck sits one process step downstream of the fab most coverage focuses on.
+
+  The salable unit is not a card. NVLink/NVSwitch (4th-gen in Hopper) fuse eight H100s
+  into one memory-coherent domain inside a DGX/HGX system; InfiniBand — owned via
+  NVIDIA's 2020 Mellanox acquisition — fuses many such systems into a training cluster.
+  Buyers purchase a NVIDIA-specified cluster topology, not a commodity chip, which is how
+  NVIDIA captures value beyond the die and why matching FLOPS/dollar on silicon alone does
+  not win the position.
+
+  Allocation during the 2023-2024 shortage was functionally political: NVIDIA set lead
+  times and prioritized large, repeat, strategically-important buyers, shaping who could
+  participate in the AI buildout. Separately, H100 units — fungible, appreciating, in
+  demand — were pledged as collateral by AI infrastructure firms raising debt for
+  datacenter buildouts, turning a depreciating capital good into a financial instrument
+  whose creditworthiness depends on resale value holding against the next generation
+  (Blackwell, 2024+).
+
+  US export controls (BIS rules effective October 7, 2022, tightened October 17, 2023)
+  restricted H100 sales to China on performance-threshold grounds. NVIDIA's response —
+  the A800 and H800 derated variants, interconnect bandwidth capped below the control
+  threshold — was itself later swept into the restricted list as rules tightened again.
+  Control round → derated workaround → workaround restricted → next workaround is ongoing
+  through 2026. CUDA is the switching cost that makes the hardware position defensible
+  even against competitive-on-paper silicon — simultaneously the machine's strongest moat
+  and, per the Tensions below, the exact dependency every well-resourced buyer is now
+  funding an escape from.
+
+  [STUB-class-parent]: class_parent_id points to joint-stock-company-platform-1980 because
+  the intended narrower class (nvidia-cuda-compute-platform-2006) is unauthored — see
+  header. motor=flywheel/push per task-block §8: the CUDA-ecosystem flywheel (more CUDA
+  software → more sales → more NVIDIA R&D capex → wider capability gap → more developers
+  on CUDA) dominates, with push (independent architecture-generation advancement) as the
+  DM-native secondary force.
+
+  ## Tensions
+  - kind: zombie_load_bearing
+    counterparty: machine:tsmc-advanced-semiconductor-foundry-1987
+    claim: The generative-AI buildout rests on H100 supply gated end to end by a single
+      vendor's part (NVIDIA), fabricated at a single foundry (TSMC) on a single island
+      (Taiwan), packaged by that foundry's proprietary CoWoS process, and patterned by a
+      single lithography vendor's machines (ASML EUV) — a five-deep single-point stack
+      with no substitute path at scale.
+    rupture_signal: CoWoS packaging capacity ceases to be the binding constraint on
+      H100/successor supply, OR a Taiwan-Strait incident measurably disrupts TSMC fab or
+      CoWoS operations.
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: machine:aws-cloud-infrastructure-2006
+    claim: The CUDA moat that makes H100 defensible is the exact dependency every
+      well-capitalized hyperscale buyer (AWS Trainium/Inferentia, Google TPU, Microsoft
+      Maia, Meta MTIA) is simultaneously funding an internal-silicon program to escape —
+      the machine's own success condition generates its principal buyer-side rupture
+      vector.
+    rupture_signal: a hyperscaler's internally designed accelerator serves a majority of
+      its own training compute for a full fiscal year, per that hyperscaler's own
+      capex/infrastructure disclosures.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:smic-china-semiconductor-foundry-2000
+    claim: US export controls meant to slow Chinese frontier-AI compute access instead
+      produced a derated-variant market (A800, H800) and reported reexport channels; each
+      BIS control round is followed by a new NVIDIA workaround SKU, itself later
+      restricted — the coupling between the control regime and its stated aim diverges
+      further with each iteration.
+    rupture_signal: a newly introduced derated H100-family variant is itself added to the
+      BIS restricted-destination list within 18 months of commercial introduction.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: "AI-infrastructure GPU-collateralized private-credit markets (2023-2025,
+      no dedicated Machine card yet)"
+    claim: H100 depreciation schedules assume multi-year useful life, but units have
+      simultaneously been pledged as loan collateral; NVIDIA's shortage-era allocation
+      practice concentrated who could access supply, and a faster-than-assumed successor
+      cycle (Blackwell+) that compresses H100 resale value would strand collateral value
+      faster than debt amortizes, converting a hardware refresh into a credit event.
+    rupture_signal: an antitrust authority (DOJ, FTC, or the European Commission) opens a
+      formal case into GPU allocation practices, OR a major AI infrastructure borrower
+      defaults on GPU-collateralized debt.
+    phase: latent
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:joint-stock-company-platform-1980
+wave_source: wave-9-atlas-nvidia-h100-instance
+canon_flag: "[CANON]"
+sources:
+  - author: "NVIDIA Corporation"
+    work: "H100 Tensor Core GPU Architecture Whitepaper; GTC keynote, March 2022"
+    year: 2022
+    confidence_class: High
+    confidence: 0.90
+  - author: "NVIDIA Corporation"
+    work: "Annual Report / Form 10-K filings (Data Center segment, FY2023-FY2025)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.88
+  - author: "US Department of Commerce, Bureau of Industry and Security"
+    work: "Export control rules on advanced computing items to the PRC (Oct 7 2022; tightened Oct 17 2023)"
+    year: 2023
+    confidence_class: High
+    confidence: 0.90
+  - author: "Patel, Dylan"
+    work: "SemiAnalysis: H100 supply chain, CoWoS, and HBM capacity-constraint analysis (2023-2024)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.82
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md (TSMC DM-14 entry references nvidia-gpu[serves])"
+    year: 2026
+    confidence_class: High
+    confidence: 0.78
+confidence: 0.82
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal
+# Load-bearing identity grammar is the physical die + HBM stack + CoWoS package +
+# NVLink/NVSwitch, not an API surface; CUDA is an owned property riding on top.
+substrate:
+  - corporeal    # die, HBM3/HBM3e stacks, CoWoS package, NVLink/NVSwitch, cluster hardware
+  - cognitive    # transformer-engine architecture; FP8 numerics; ML-workload specialization
+  - semiotic     # CUDA API grammar as the switching-cost moat
+plasticity: plastic
+# Fixed silicon per generation, but continuous software/firmware extension (CUDA
+# releases, TensorRT-LLM, MIG partitioning) extends capability without a new die.
+has_interiority: true
+# NVIDIA DCGM telemetry: per-GPU thermal/power/utilization; NVLink fabric health.
+actant_type: infrastructure
+# Functions as cluster infrastructure; the organizational actant is NVIDIA Corp
+# (covered by the class parent).
+mode_set:
+  - TEC   # transformer-engine silicon; NVLink/NVSwitch/InfiniBand fabric design
+  - ORG   # NVIDIA's allocation policy as a deliberate organizational lever
+gravitational_weight: 0.90
+# Very high: obligate physical substrate for frontier AI training/inference 2022-2026;
+# blast-radius chokepoint confirmed by the 2023-2024 shortage.
+# gravitational_type DERIVED — do NOT set.
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+regime: complex
+machine_lifespan: 30
+# [EXTRAP] Shorter than TSMC/ASML (80-100yr infrastructure-class) since H100 is one
+# architecture generation, not an enduring foundry model; deployed-base influence
+# persists past the ~2yr product-refresh cadence. 30yr = 2022-2052 residual-influence horizon.
+motor: flywheel
+# CUDA-ecosystem flywheel: more CUDA software → more sales → more R&D capex → wider
+# capability gap → more developers on CUDA. Distinct from the class parent's generic
+# user-data flywheel.
+motor_secondary: push
+# Architecture-generation push (Hopper → Blackwell) driven by NVIDIA's own roadmap.
+heavy_or_light: heavy
+# Multi-hundred-watt per-GPU draw, liquid-cooled datacenter buildouts, HBM/CoWoS
+# supply-chain mass — closer to TSMC/ASML than to AWS S3's incorporeal framing.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: cowos_hbm_advanced_packaging_capacity_ceiling
+    target_regimes: [cowos-packaging-capacity, hbm-supply, tsmc-capex-allocation]
+    intensity: 0.85
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave-9-atlas-nvidia-h100-instance
+  - name: us_export_control_and_derated_variant_arms_race
+    target_regimes: [china-ai-compute-access, bis-export-rules, derated-sku-workarounds]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas-nvidia-h100-instance
+  - name: hyperscaler_internal_silicon_substitution_pressure
+    target_regimes: [cuda-lock-in, custom-accelerator-programs, training-compute-diversification]
+    intensity: 0.72
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: wave-9-atlas-nvidia-h100-instance
+  - name: gpu_allocation_antitrust_and_collateral_debt_scrutiny
+    target_regimes: [allocation-practice-antitrust, gpu-collateralized-lending, ai-infra-credit-risk]
+    intensity: 0.62
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas-nvidia-h100-instance
+pressure_response: reform
+# CoWoS/HBM constraint → TSMC capacity co-investment + HBM multi-sourcing; export
+# control → derated SKUs (reform, not China-market exit); substitution pressure →
+# continued CUDA investment + cluster-scale bundling rather than FLOPS/dollar competition.
+transition_pathway: technological_substitution
+# Transformer-engine specialization substituted general-purpose-GPU training as the
+# dominant frontier-AI compute substrate 2022-2024.
+geels_level: landscape
+# H100 IS the DM-Day frontier-AI-training landscape for 2022-2024: its supply, pricing,
+# and cluster topology define the landscape foundation-model labs operate within.
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep6_ai_biotech
+# Transformer-engine specialization is a direct material commitment to the AI paradigm.
+tep_paradigm_secondary: tep5_ict
+tep_paradigm_contested: false
+tep_phase: frenzy
+# Perez frenzy: rapid, speculative, shortage/allocation-driven capital formation
+# preceding any settled synergy/deployment phase.
+tep_period: installation
+kondratiev_wave: K6
+# [EXTRAP] AI-paradigm onset plausibly marks early ascent of a sixth Kondratiev wave.
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+# NVIDIA HQ Santa Clara, CA (US core); design/architecture is core-geographic even
+# though fabrication (TSMC, Taiwan) is semi-periphery — that split belongs on the TSMC card.
+wallerstein_position_functional: core
+dm_current: late_modernity
+# Energetic-zombie diagnostic: massive/growing capital-energy commitment WITH
+# evolutionary intelligence increasingly channeled toward defending the CUDA moat and
+# managing allocation politics rather than open technical evolution.
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2020
+# Hopper development began circa 2020, building on Ampere (A100, 2020).
+t_active_start: 2022
+# GTC announcement March 2022; canonical t_start per task block.
+t_active_end: null
+# Deployed base remains in active use through 2026 even as Blackwell succeeds it.
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: tsmc_4n_wafer_fabrication_capacity
+    flow_type: matter
+    commodity: null
+    # [SCHEMA-EXTENSION] Semiconductor wafers/dies have no Smil-enum match (P15).
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "NVIDIA Corporation"
+        work: "H100 Tensor Core GPU Architecture Whitepaper"
+        year: 2022
+        confidence: 0.88
+
+  - name: hbm3_hbm3e_memory_stacks
+    flow_type: matter
+    commodity: null
+    # [SCHEMA-EXTENSION] HBM stacks (SK Hynix/Samsung/Micron) are the actual binding
+    # supply constraint per description above; no Commodity enum match.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis: HBM supply-chain analysis 2023-2024"
+        year: 2024
+        confidence: 0.80
+
+  - name: cowos_advanced_packaging_capacity
+    flow_type: matter
+    commodity: null
+    # [SCHEMA-EXTENSION] TSMC-proprietary packaging process/service, not a Smil commodity.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis: CoWoS packaging capacity-constraint analysis 2023-2024"
+        year: 2024
+        confidence: 0.82
+
+  - name: electricity_datacenter_cluster_operations
+    flow_type: energy
+    commodity: electricity
+    quantity: null
+    # [STUB] Per-GPU power draw is publicly rated but aggregate H100-fleet consumption
+    # is not separately published; no invented figure.
+    unit: GW
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "NVIDIA Corporation"
+        work: "H100 Tensor Core GPU Architecture Whitepaper (thermal/power specifications)"
+        year: 2022
+        confidence: 0.75
+
+  - name: rd_architecture_and_transformer_engine_design
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "NVIDIA Corporation"
+        work: "H100 Tensor Core GPU Architecture Whitepaper"
+        year: 2022
+        confidence: 0.88
+
+outputs:
+  - name: h100_gpu_units_and_dgx_hgx_cluster_systems
+    flow_type: matter
+    commodity: null
+    # [SCHEMA-EXTENSION] Finished units have no Smil-enum match. [STUB] No unit-shipment
+    # figure — widely quoted counts are estimates and often wrong; omitted per discipline.
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "NVIDIA Corporation"
+        work: "H100 Tensor Core GPU Architecture Whitepaper; GTC keynote March 2022"
+        year: 2022
+        confidence: 0.85
+
+  - name: frontier_ai_training_and_inference_compute_capacity
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:nvidia-h100-gpu-instance-2022
+    directionality: unidirectional
+    materiality: hybrid
+    temporal_signature: "batch"
+    origin_node: machine:nvidia-h100-gpu-instance-2022
+    control_actor: machine:nvidia-h100-gpu-instance-2022
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "NVIDIA Corporation"
+        work: "H100 Tensor Core GPU Architecture Whitepaper"
+        year: 2022
+        confidence: 0.88
+
+  - name: cuda_ecosystem_semiotic_lock_in
+    # The switching-cost moat itself as an emergent semiotic output.
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:nvidia-h100-gpu-instance-2022
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "batch"
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis: CUDA moat and switching-cost analysis"
+        year: 2024
+        confidence: 0.78
+
+  - name: nvidia_data_center_segment_revenue_contribution
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] Data Center segment revenue is reported in aggregate (10-K); H100-specific
+    # share is not broken out — no invented figure.
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "NVIDIA Corporation"
+        work: "Annual Report / Form 10-K (Data Center segment, FY2023-FY2025)"
+        year: 2024
+        confidence: 0.75
+
+target: "specialize accelerator silicon to transformer-model training/inference via the
+  Transformer Engine and FP8 support; sell networked cluster topology (NVLink/NVSwitch/
+  InfiniBand) rather than commodity chips; defend the position via CUDA switching costs
+  against direct silicon competitors and hyperscaler internal accelerator programs"
+
+# ---- couplings (intra-DM; only DM→DM here) ----
+couplings:
+  - id: coupling:h100-instance-of-jsc-platform-class
+    # [STUB-class-parent] See header note: provisional approximation.
+    target_id: machine:joint-stock-company-platform-1980
+    kind: instance_of
+    strength: 0.55
+    temporal_window: [2022, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    causal_kind: structural
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - id: coupling:h100-fabbed-by-tsmc
+    # Canonical single-node existential dependency: H100 is fabricated on TSMC's 4N
+    # process and packaged via CoWoS; no alternative foundry offers equivalent capacity.
+    target_id: machine:tsmc-advanced-semiconductor-foundry-1987
+    kind: fabbed_by
+    strength: 0.97
+    severity_scalar: 0.95
+    temporal_window: [2022, null]
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    causal_kind: structural
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - id: coupling:h100-black-hole-dependency-asml-euv
+    # Indirect but existential: mediated through TSMC's use of ASML EUV, not a direct
+    # commercial relationship — hence lower strength than the TSMC coupling.
+    target_id: machine:asml-euv-lithography-monopoly-2019
+    kind: black_hole_dependency
+    strength: 0.78
+    severity_scalar: 0.75
+    temporal_window: [2022, null]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - id: coupling:h100-serves-openai
+    target_id: machine:openai-foundation-model-lab-2015
+    # H100 clusters are the primary training/inference substrate for GPT-4-class models
+    # 2023-2024, per widely reported Azure infrastructure buildouts.
+    kind: serves
+    strength: 0.85
+    temporal_window: [2023, null]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - id: coupling:h100-hosted-by-azure
+    target_id: machine:microsoft-azure-cloud-2010
+    kind: nests_in
+    strength: 0.80
+    temporal_window: [2023, null]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    causal_kind: structural
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - id: coupling:h100-hosted-by-aws
+    target_id: machine:aws-cloud-infrastructure-2006
+    # AWS offers H100 (EC2 P5) alongside its own Trainium/Inferentia — coexisting with
+    # the telos_flow_contradiction tension above.
+    kind: nests_in
+    strength: 0.68
+    temporal_window: [2023, null]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - id: coupling:h100-withholds-from-smic-adjacent-china-ai-compute
+    # `withholds_from` open-vocabulary Coupling kind (§11.60), as in TSMC/ASML sibling
+    # cards. Both DM — intra-era. Policy-mediated denial, not a direct relationship: US
+    # export controls deny H100 (and successive derated variants) to the Chinese AI-
+    # compute ecosystem SMIC's advanced-node ambitions are meant to backstop.
+    target_id: machine:smic-china-semiconductor-foundry-2000
+    kind: withholds_from
+    strength: 0.80
+    temporal_window: [2022, null]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    causal_kind: structural
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+# ---- cross-era couplings (DM → MM; ≥1 required, verified) ----
+# P29 CHECK: all kind values are CrossEraCouplingKind (10 values), not SuccessionType.
+cross_era_couplings:
+  - id: cross_era:h100-substrate-provision-electrical-grid
+    target_id: machine:national-electrical-grid-insull-1882
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
+    kind: substrate_provision
+    path_type: energetic
+    temporal_window: [2022, null]
+    strength: 0.90
+    severity_scalar: 0.88
+    confidence: 0.85
+    observable_signal: >
+      H100 cluster deployments require continuous grid electricity for compute and
+      liquid cooling. The MM national-electrical-grid machine (Insull/Edison 1882
+      lineage) is the non-substitutable energetic substrate; disruption halts
+      training-cluster operation within minutes.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:h100-adapted-inheritance-industrial-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2022, null]
+    strength: 0.72
+    confidence: 0.72
+    observable_signal: >
+      NVIDIA's Hopper IP (Transformer Engine, FP8 numerics, NVLink/NVSwitch design) is
+      protected via patents within the MM patent system's enforcement apparatus. The
+      older machine reterritorializes its 1790 IP-protection logic to serve the DM-Day
+      silicon landscape; asymmetric — the patent system does not depend on H100.
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:h100-hostile-inheritance-progressive-era-antitrust
+    target_id: machine:mm-22-progressive-era-trust-busting-1890
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM. Window starts 2024: public reporting
+    # on DOJ/FTC/EU antitrust interest concentrated that year.
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2024, null]
+    strength: 0.55
+    severity_scalar: 0.50
+    confidence: 0.58
+    observable_signal: >
+      The MM antitrust apparatus (Sherman Act 1890 → FTC Act 1914) has begun examining
+      NVIDIA's dominant position and allocation practices (reported DOJ/EU interest,
+      2024) — the older chokepoint-scrutiny logic, built for railroad/oil-trust
+      concentration, applied to a DM-Day silicon chokepoint. Not a resolved enforcement
+      action; confidence penalized accordingly.
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: associational
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:h100-adapted-inheritance-standard-oil-chokepoint-template
+    target_id: machine:standard-oil-1870
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM. STRUCTURAL ANALOGY per task block —
+    # NOT a literal substrate-dependency chain; a semiotic/institutional-template
+    # inheritance, argued honestly and not overclaimed.
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2022, null]
+    strength: 0.50
+    confidence: 0.58
+    observable_signal: >
+      [EXTRAP-strength] Standard Oil's playbook — vertical control of a scarce input
+      during an industrial boom, disciplined via discriminatory allocation — is a
+      structural template NVIDIA's 2023-2024 shortage-era allocation (vendor-set lead
+      times, preference for large repeat buyers) resembles functionally, without literal
+      institutional continuity. Confidence capped at 0.58 to reflect the analogical,
+      non-causal nature of this coupling.
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: associational
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# Instance card; no formal typology-break lineage authored. Functionally succeeded by
+# Blackwell (B100/B200, 2024+) but that is a product-generation relationship, not a
+# discrimination-rule break (§B.2) — substrate/machine_type/coupling-typology unchanged.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required (successor_of empty; §12.1.11)
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.90
+    # Very high: obligatory passage point for frontier AI training through the
+    # 2023-2024 shortage; no substitute path at comparable scale.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis: H100 supply-constraint analysis 2023-2024"
+        year: 2024
+        confidence: 0.82
+    wave_source: wave-1-latour
+
+  - name: gravitational_weight
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 gravitational ranking 2024-2026"
+        year: 2026
+        confidence: 0.80
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - name: pluralism_index
+    value: 0.12
+    # [EXTRAP] Directional estimate of competitive plurality, NOT a market-share
+    # statistic — low value reflects widely reported near-absence of a comparable
+    # alternative 2022-2024.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 platform-concentration diagnostic"
+        year: 2026
+        confidence: 0.55
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - name: push_fragmentation_count
+    value: 6
+    # Named SKU/variant count, NOT a shipment figure: SXM5, PCIe, NVL, 80GB, A800, H800.
+    normalization_range: [0, 50]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "NVIDIA Corporation"
+        work: "H100 product family announcements 2022-2023"
+        year: 2023
+        confidence: 0.80
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - name: zombie_persistence_index
+    value: 0.08
+    # Very low: alive and in active use through 2026, not decaying; late_modernity
+    # dm_current concerns evolutionary-intelligence allocation, not decay.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 zombie diagnostic 2026"
+        year: 2026
+        confidence: 0.75
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - name: capture_resistance_index
+    value: 0.10
+    # Very low: CUDA switching costs are the canonical lock-in mechanism, echoing the
+    # aws-s3-instance sibling card's treatment of API-grammar lock-in.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis: CUDA moat and switching-cost analysis"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-0
+
+  - name: divergence_index
+    value: 0.75
+    # HIGH: founding physical artifact of the 2022-2024 generative-AI divergence spike.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.65
+    wave_source: wave-0
+
+  - name: pace_layer_mismatch_stress
+    value: true
+    # True from 2022: export-control governance pace (BIS rounds Oct 2022, Oct 2023+)
+    # runs ahead of the infrastructure pace of cluster procurement/deployment.
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "US Department of Commerce, Bureau of Industry and Security"
+        work: "Export control rules on advanced computing items to the PRC"
+        year: 2023
+        confidence: 0.88
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+# ---- phase snapshots (2 snapshots) ----
+phase_snapshots:
+  - id: snapshot:h100-2022-2023-dm-dawn-launch-shortage
+    era: DM
+    phase: dawn
+    year_range: [2022, 2023]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.55
+        # Rising through the window: pre-ChatGPT-spike launch (low OPP) collides with
+        # the CoWoS/HBM ceiling by end-2023 as the shortage becomes acute.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "NVIDIA Corporation"
+            work: "GTC keynote March 2022; H100 launch materials"
+            year: 2022
+            confidence: 0.75
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking, launch-shortage era"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-9-atlas-nvidia-h100-instance
+      - name: push_fragmentation_count
+        value: 4
+        # SXM5 + PCIe at launch; NVL/A800/H800 added through 2023.
+        normalization_range: [0, 50]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "NVIDIA Corporation"
+            work: "H100 product family; A800/H800 announcements 2022-2023"
+            year: 2023
+            confidence: 0.80
+        wave_source: wave-9-atlas-nvidia-h100-instance
+    class_agency_delta:
+      Frontier-AI-Labs: 0.55
+      # Rising agency for labs with early-allocation relationships as the shortage
+      # concentrates access among strategically-important buyers.
+      Smaller-AI-Startups: -0.40
+      # Lead times and allocation preference for large repeat buyers push smaller
+      # purchasers toward cloud rental or delayed access.
+      China-AI-Compute-Sector: -0.55
+      # Export controls plus derated-variant restrictions constrain access from launch.
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    signposts:
+      - "cowos_packaging_capacity_ceases_to_bind_h100_successor_supply"
+      - "a_derated_variant_added_to_bis_restricted_list_within_18_months_of_launch"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Patel, Dylan"
+        work: "SemiAnalysis: H100 supply-constraint analysis 2023-2024"
+        year: 2024
+        confidence: 0.80
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+  - id: snapshot:h100-2024-2026-dm-day-collateral-succession-pressure
+    era: DM
+    phase: day
+    year_range: [2024, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.78
+        # Still high but declining from peak as Blackwell succession begins and
+        # hyperscaler internal-silicon programs mature.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation, succession-pressure era"
+            year: 2026
+            confidence: 0.62
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking, succession-pressure era"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-9-atlas-nvidia-h100-instance
+      - name: divergence_index
+        value: 0.60
+        # Declining from launch-era spike as the paradigm settles and Blackwell begins
+        # carrying the frontier-divergence signal instead.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "Rao, Venkatesh"
+            work: "World Machines essay series"
+            year: 2024
+            confidence: 0.55
+        wave_source: wave-0
+    class_agency_delta:
+      AI-Infrastructure-Lenders: 0.40
+      # Rising agency as GPU-collateralized private-credit structures mature.
+      Antitrust-Regulators: 0.35
+      # Rising agency as DOJ/FTC/EU scrutiny becomes active investigatory posture.
+      Frontier-AI-Labs: 0.55
+      # Still strong but moderating as Blackwell allocation begins to replicate (and
+      # partially redistribute) H100-era allocation politics.
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.10
+      disciplined: 0.30
+      transformation: 0.15
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    signposts:
+      - "a_major_ai_borrower_defaults_on_gpu_collateralized_debt"
+      - "an_antitrust_authority_opens_formal_case_into_gpu_allocation_practices"
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "NVIDIA Corporation"
+        work: "Annual Report / Form 10-K (FY2025 outlook and risk disclosures)"
+        year: 2024
+        confidence: 0.72
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 Brander 2026 horizon, succession-pressure era"
+        year: 2026
+        confidence: 0.62
+    wave_source: wave-9-atlas-nvidia-h100-instance
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-h100-gen1-2022-2023-launch-scale
+    year_range: [2022, 2023]
+    tools:
+      - transformer_engine_v1_fp8_native
+      - h100_sxm5_pcie_nvl_modules
+      - nvlink4_nvswitch3_interconnect
+      - a800_h800_derated_china_variants
+      - tensorrt_llm
+      - infiniband_ndr_dgx_hgx_clusters
+    era: DM
+    notes: "GTC March 2022 launch (Transformer Engine + native FP8) through 2023 scale/shortage era: A800/H800 derated variants post-Oct-2022 export controls; TensorRT-LLM; DGX/HGX InfiniBand cluster fabric standardized."
+
+  - generation_id: tools-h100-gen2-2024-2026-tightening-succession
+    year_range: [2024, 2026]
+    tools:
+      - export_control_tightened_oct_2023_derated_variant_restriction
+      - h200_hbm3e_adjacent_sku
+      - mig_partitioning_maturation_inference_multi_tenancy
+      - blackwell_b100_b200_succession_pressure
+    era: DM
+    notes: "Tightening + succession era: derated-variant restrictions extended; H200 (HBM3e) as adjacent Hopper-family SKU; Blackwell succession begins eroding H100's frontier position while the deployed fleet remains in heavy use."
+
+# ---- per-Machine DeLanda / Latour indices ----
+delanda_territorialization: 0.85
+# High: cluster topology + CUDA toolchain integration create deep lock-in; migrating a
+# trained workload off the NVIDIA stack is a multi-month, multi-million-dollar effort.
+delanda_coding: 0.80
+# Strong coding: CUDA API + driver ABI + NVLink topology spec formalize customer design.
+black_box_depth: 7
+# Deep: transformer-engine microarchitecture, CoWoS internals, firmware power/thermal
+# management are opaque; customers receive a system and software stack, not the design.
+purification_index: 0.55
+# Moderate: "buy AI compute" framing masks CoWoS/HBM supply-chain complexity and
+# allocation politics behind a simple per-GPU product listing.
+double_click_error: true
+# "Buy a GPU" marketing masks a networked cluster topology with deep CUDA lock-in — a
+# double-click error in the S3/GitHub-Actions sibling-card sense.
+opp_strength: 0.90
+proletarianization_risk: null
+# Field LM-relevant per oq-6-14 patch; null for DM card.
+dynamics_model: hybrid
+
+# ---- schema version ----
+schema_version: v0.1

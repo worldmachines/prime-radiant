@@ -1,0 +1,956 @@
+# Machine Card — Tesla Full Self-Driving (Instance, 2020)
+# Instance card: machine:tesla-fsd-instance-2020
+# CLASS PARENT: machine:ford-motor-system-1908 (MM class; cross-class-era instance)
+#
+# CLASS-PARENT REASONING: the batch plan that seeded this session suggested parenting FSD to
+# machine:tesla-energy-platform-instance-2015, but that card is itself class_card:false (an
+# instance) and per §12.1.12 cannot serve as a class parent. Corrected decision: this DM-Day
+# card's class parent is machine:ford-motor-system-1908, the MM mass-production-automobile
+# class. §12.1.12 requires class_parent_id whenever class_card=false but does NOT require era
+# match, and this cross-class-era pattern is precedented twice on disk: tesla-energy-platform-
+# instance-2015 (DM) parents to the MM electrical-grid class, and singer-sewing-machine-co-1851
+# (MM) parents to this SAME Ford class card. What Ford (the class) owns vs. what this instance
+# owns: FORD OWNS the moving assembly line, worker-as-consumer wage compact, vertical
+# integration, and the automobile as a FINISHED ARTIFACT SOLD ONCE with a fixed feature set.
+# THIS INSTANCE OWNS the inversion of that last property — the mass-manufactured car as an
+# UPDATABLE SOFTWARE ENDPOINT whose central feature is sold repeatedly (option, then
+# subscription) AHEAD of its own delivery; the buyer converted into unpaid sensor/validator
+# generating the training corpus the product's own improvement depends on; capability as a
+# continuously-resold CLAIM ON THE FUTURE rather than a specification fulfilled at purchase.
+# The mandatory cross_era_couplings entry of kind adapted_inheritance (below) targets this same
+# class parent per §B.3 / brief §5.
+#
+# Schema: schema_v0.1.md (v0.1, 2026-05-24) | Guide: card-authoring-guide.md §B, §C.1
+# Session: 3.q (§1.7.c instance cluster fill) — Tensions heading REQUIRED (decision B, plan §5)
+# Authored: 2026-08-08
+#
+# CONSTRAINT COMPLIANCE LOG (abbreviated)
+# C1 DM targets (tesla-energy, tsmc, uber, openai-lab) → `couplings`; MM targets (ford [class
+#    parent], us-interstate-highway, general-motors-sloan, industrial-patent-system) →
+#    `cross_era_couplings`. Era tags trusted verbatim from session 3.q pre-flighted list.
+# C3 Substrate gap: no 'institutional' value for FSD's regulatory-legal substrate (NHTSA/DMV) →
+#    [incorporeal, cognitive, semiotic, social] + [STUB-substrate-enum-gap].
+# C4 motor: flywheel — miles → edge-case data → better model → more buyers → more miles.
+#    motor_secondary: push (Musk timeline commitments precede engineering readiness).
+# C5 Commodity: capital_florin for USD flows; no Smil commodity fits software/telemetry/data →
+#    commodity: null + [STUB] throughout.
+# C7 No notes/wave_source on submodels; absorbed into description or `#` comments.
+# C9 double_click_error: true — see DeLanda/Latour block; near-textbook transparent-transfer case.
+# C10 FABRICATION DISCIPLINE: no invented crash counts, disengagement rates, take-rate
+#    percentages, or precise deferred-revenue figures. Filings/proceedings cited at coarse grain.
+# C11 dm_current: late_modernity / energetic_zombie is a CONTESTED, [EXTRAP] critical framing —
+#    see field-level comment for the acknowledged counter-reading (metamodernity).
+
+# ---- 3.1 identity / metadata ----
+id: machine:tesla-fsd-instance-2020
+name: "Tesla Full Self-Driving (FSD Beta / FSD Supervised, 2016–)"
+description: |
+  Tesla Full Self-Driving (FSD) is the DM-Day instance of a driver-assistance program sold since
+  2016 on the representation that a still-forthcoming autonomy capability would be unlocked, by
+  software update, on hardware already installed at time of purchase. It is distinct from the
+  sibling Tesla Energy card (machine:tesla-energy-platform-instance-2015): where Tesla Energy is
+  a battery-dispatch platform reterritorializing the MM electrical grid, FSD is the
+  software-capability-sold-ahead-of-delivery machine — a mass-manufactured durable good (the car,
+  Ford-class production heritage) converted into a subscription software endpoint whose central
+  promise remains unfulfilled while being continuously resold.
+
+  ORIGIN AND OPTION STRUCTURE: Tesla began selling a "Full Self-Driving Capability" option in
+  October 2016, priced in the low-thousands-of-dollars range at introduction and repriced upward
+  repeatedly over the following years (never disclosed here as a precise figure — the pattern of
+  repeated repricing, not a specific number, is the load-bearing fact). Tesla represented at the
+  October 2016 announcement, and repeatedly afterward including at the April 2019 "Autonomy Day"
+  investor event, that the vehicle hardware being shipped (successively "Hardware 2," "Hardware
+  2.5," "Hardware 3") was already sufficient for full self-driving; software was framed as the
+  remaining, comparatively simple, step. From 2019 onward FSD was also offered as a monthly
+  subscription, decoupling the purchase decision from a single upfront payment and extending the
+  sold-ahead-of-delivery structure into a recurring one.
+
+  FSD BETA: a materially different, narrower product from the purchased "FSD" option — a
+  limited public release beginning October 2020 to a small group of vetted "early access"
+  owners, widening through 2021–2023 into a broad supervised-driving release (city-street
+  navigation, not just highway). FSD Beta and its 2023–2024 successor ("FSD Supervised," on the
+  "v12" end-to-end neural-network architecture) remain, as of this writing, SAE Level 2
+  driver-assistance systems requiring constant human supervision and hands-on liability — not
+  the unsupervised Level 4/5 capability the "Full Self-Driving" name and the 2016–2019 hardware
+  claims represented as imminent.
+
+  VISION-ONLY TRANSITION: Tesla removed radar from new vehicles in 2021 and ultrasonic sensors in
+  2022, moving to a vision-only sensor suite ("Tesla Vision") for cost and manufacturing-
+  complexity reasons, and framing the change as camera-only perception being sufficient given
+  neural-network progress. This moved directly against the trajectory of most competing
+  autonomous-driving programs (Waymo, Cruise) which added sensor redundancy (LIDAR, radar) as
+  they approached higher automation levels, and against the general direction of vehicle-safety
+  regulatory discussion, which has trended toward valuing redundant sensing modalities rather
+  than removing them.
+
+  V12 END-TO-END REARCHITECTURE (2023–2024): FSD was rebuilt around an end-to-end neural network
+  that maps camera input more directly to driving controls, replacing large amounts of
+  hand-written C++ heuristic code. Tesla presented this as a qualitative capability step; it also
+  represents a further instance of the DM-era shift toward large learned systems replacing
+  explicit rule-based engineering, paralleling (not directly borrowing from) the scaling
+  paradigm pursued contemporaneously by frontier AI labs.
+
+  THE FLEET AS DATA-COLLECTION APPARATUS: FSD's central competitive claim is that Tesla's large
+  deployed fleet generates a real-world miles corpus — including disengagements, near-misses, and
+  edge cases — that a smaller fleet cannot match, and that this corpus is what ultimately
+  improves the model. This structurally requires customers who purchased or subscribed to FSD as
+  a consumer product to also function as unpaid safety validators and data-labor generators for a
+  capability sold to them as a near-complete feature, without a separate consent or compensation
+  framework for that data-generating role.
+
+  REGULATORY AND LEGAL HISTORY: NHTSA has opened multiple investigations and defect
+  inquiries into Autopilot/FSD behavior since 2021 (including inquiries into stopped-vehicle
+  collisions and intersection behavior); Tesla addressed at least one resulting recall via an
+  over-the-air software update in early 2023 rather than a hardware fix or physical recall —
+  itself evidence of the sold-ahead-of-delivery structure, since a "recall" here means shipping
+  the not-yet-finished capability more cautiously. The California Department of Motor Vehicles
+  filed an administrative accusation against Tesla in 2022 alleging that "Autopilot" and "Full
+  Self-Driving" marketing misrepresented the vehicles' actual capabilities under state
+  false-advertising rules for automobile dealers; the proceeding remains a live, coarse-grained,
+  citable fact of this card without a specific docket resolution asserted here.
+
+  DEFERRED REVENUE: Tesla's own Form 10-K filings recognize FSD-related revenue on a deferred
+  basis precisely because the purchased capability has not been fully delivered at time of sale —
+  revenue is released to the income statement incrementally as features are shipped. This card
+  does not assert a specific deferred-revenue dollar figure (the balance has been disclosed at
+  various points across several 10-Ks and moves with feature releases); the STRUCTURE of deferred
+  recognition against an incompletely delivered promise is the load-bearing, citable fact.
+
+  SUBSTRATE ENUM GAP: FSD's regulatory-legal substrate (NHTSA rulemaking authority, state DMV
+  licensing regimes, evolving product-liability doctrine for partially-automated driving) has no
+  clean SubstrateType v0.1 value. Flagged [STUB-substrate-enum-gap]; using
+  [incorporeal, cognitive, semiotic, social] per C3.
+
+  MOTOR: flywheel (C4) — the same DM-canonical two-sided data-loop logic as the Tesla Energy
+  sibling card, but here the loop's output is contested: more deployed capability does not
+  straightforwardly convert into delivered autonomy the way more deployed batteries convert into
+  delivered grid services.
+
+  dm_current: late_modernity (artifact_type_in_2026: energetic_zombie) — CONTESTED, [EXTRAP],
+  see field-level comment. Where the Tesla Energy sibling card reads as the positive DM-Day case
+  (divergentism — genuine structural innovation, delivered), this card is deliberately read as
+  the critical case: massive deployed hardware, massive compute, massive marketing energy,
+  without the promised evolutionary-intelligence outcome (unsupervised autonomy) having arrived
+  as of this writing, nine-plus years after the capability was first sold under this name.
+
+  ## Tensions
+
+  - kind: legitimacy_debt
+    counterparty: "Tesla Inc. FSD option purchasers (2016–present) and FSD subscribers; Tesla's
+      own Form 10-K deferred-revenue disclosures"
+    claim: Tesla recognizes and has repeatedly deferred revenue against a "Full Self-Driving"
+      capability sold under that name since 2016 on a repeatedly missed delivery timeline, while
+      buyers hold a paid (or subscribed) claim on a capability that, as of this writing, has not
+      been delivered at the unsupervised level the name promises.
+    rupture_signal: "Tesla recognizes or reverses the remaining FSD deferred-revenue balance in a
+      10-K/10-Q filing in a way that closes the gap between sold and delivered capability; OR an
+      unsupervised, liability-bearing robotaxi service built on this stack operates without a
+      safety driver in a named market, resolving the claim by delivery rather than write-down."
+    phase: loading
+
+  - kind: telos_flow_contradiction
+    counterparty: "the human supervisor / driver required by FSD's own Level-2 design"
+    claim: FSD's safe operation depends on continuous driver supervision and hands-on
+      readiness to intervene, while the product's name and marketing narrative ("Full
+      Self-Driving," hardware "already capability-complete" since 2016) actively teach
+      customers that supervision is a temporary formality — so that the more capable the
+      system appears, the less vigilant its legally required supervisor becomes, undermining
+      the exact function the system's safety case depends on.
+    rupture_signal: "a regulator (NHTSA or a state DMV) compels a name change or a specific
+      marketing disclosure distinguishing supervised from unsupervised operation; OR a court
+      assigns product liability rather than driver liability in an FSD-involved collision,
+      formally recognizing that the marketing, not just the driver, shaped the outcome."
+    phase: loading
+
+  - kind: zombie_load_bearing
+    counterparty: "the Tesla FSD customer fleet, functioning as unpaid safety validators and
+      training-data generators"
+    claim: FSD's central competitive claim — that fleet-scale real-world miles are what improve
+      the model — depends structurally on customers who purchased FSD as a finished-or-near-
+      finished consumer product instead performing the load-bearing role of unpaid data-labor —
+      generating disengagement events, edge cases, and video telemetry without a separate
+      consent or compensation framework for that role.
+    rupture_signal: "a regulator or court requires informed-consent or compensation disclosure
+      specifically for FSD's data-collection function, as distinct from the vehicle-purchase
+      transaction; OR Tesla is compelled to offer an opt-out that measurably degrades the
+      training corpus, exposing the dependency."
+    phase: latent
+
+  - kind: coupling_divergence
+    counterparty: "NHTSA vehicle-safety rulemaking trajectory on automated-driving-system
+      sensing redundancy"
+    claim: Tesla removed radar (2021) and ultrasonic sensors (2022) to cut cost and
+      manufacturing complexity and commit to a vision-only architecture, precisely as
+      competing autonomous-driving programs added sensor redundancy and as the general
+      direction of vehicle-safety regulatory discussion has trended toward valuing redundant
+      sensing modalities for higher levels of automation — a widening divergence between
+      Tesla's sensor-reduction trajectory and the direction of the regulatory environment it
+      operates within.
+    rupture_signal: "NHTSA opens or expands an investigation explicitly citing sensor-modality
+      limitations in an FSD-involved incident; OR a regulator mandates reinstatement of
+      radar/ultrasonic hardware, or independent redundant sensing, for Level 2+ systems sold
+      in a given market."
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:ford-motor-system-1908
+wave_source: session-3q-instance-cluster
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Tesla, Inc."
+    work: "Annual Report 2023 (Form 10-K)"
+    year: 2023
+    confidence_class: High
+    confidence: 0.90
+  - author: "Tesla, Inc."
+    work: "Annual Report 2024 (Form 10-K)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.90
+  - author: "Musk, Elon (Tesla, Inc.)"
+    work: "Tesla Autonomy Investor Day presentation, Palo Alto CA (April 22 2019)"
+    year: 2019
+    confidence_class: High
+    confidence: 0.85
+  - author: "California Department of Motor Vehicles"
+    work: "Administrative accusation against Tesla, Inc. regarding Autopilot / Full Self-Driving advertising (filed 2022)"
+    year: 2022
+    confidence_class: Medium-High
+    confidence: 0.75
+  - author: "National Highway Traffic Safety Administration, Office of Defects Investigation"
+    work: "Investigation and recall records related to Tesla Autopilot / FSD Beta (2021–2024)"
+    year: 2023
+    confidence_class: Medium-High
+    confidence: 0.75
+  - author: "SAE International"
+    work: "J3016: Taxonomy and Definitions for Terms Related to Driving Automation Systems"
+    year: 2021
+    confidence_class: High
+    confidence: 0.88
+  - author: "Stilgoe, Jack"
+    work: "Who's Driving Innovation? New Technologies and the Collaborative State"
+    year: 2020
+    confidence_class: Medium-High
+    confidence: 0.75
+confidence: 0.72
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal    # dominant substrate: the software capability, not the vehicle hardware, is the core ontology
+substrate:
+  - incorporeal               # the neural-network model, OTA update pipeline, dispatched capability
+  - cognitive                 # end-to-end driving-policy network; telemetry-driven training loop
+  - semiotic                  # "Full Self-Driving" as a promissory name; marketing narrative as product feature
+  - social                    # customer-as-validator role; supervisory-driver labor the system depends on
+  # [STUB-substrate-enum-gap] (C3): FSD's regulatory-legal substrate (NHTSA rulemaking, state DMV
+  # licensing, evolving product-liability doctrine) has no clean SubstrateType v0.1 value; the
+  # closest available proxy set is used above, not a literal 'institutional' substrate.
+plasticity: plastic          # HW2→2.5→3→4 hardware churn; v12 full rearchitecture; continuous OTA
+has_interiority: true        # extensive internal telemetry, disengagement logging, shadow-mode evaluation
+actant_type: organization
+mode_set:
+  - TEC    # the neural-network driving-policy stack itself
+  - ORG    # Tesla Inc. product/engineering organization delivering it
+  - ATT    # customer attachment to the "Full Self-Driving" promise as identity/aspiration
+gravitational_weight: 0.55   # large deployed fleet and cultural salience; not yet dominant in miles-driven or robotaxi share
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure   # safety-critical driving-capability layer; secondary pace layer is commerce (option/subscription sale)
+regime: complex
+machine_lifespan: 30         # [EXTRAP] DM software-capability-instance half-life; genuinely uncertain — could resolve
+                              # (delivery, or formal abandonment of the name) well inside this window
+motor: flywheel               # C4: more customer miles → more edge-case data → better model → more buyers → more miles
+motor_secondary: push         # Musk-driven timeline commitments precede engineering readiness (DM small-force-push character)
+heavy_or_light: heavy_light_asymmetric   # heavy: fleet hardware, training compute; light: OTA-delivered software capability
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: nhtsa_investigation_and_defect_inquiry_pressure_2021_plus
+    target_regimes: [safety-case-legitimacy, recall-exposure, regulatory-trust]
+    intensity: 0.78
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3q-instance-cluster
+  - name: california_dmv_false_advertising_proceeding_2022
+    target_regimes: [marketing-claims, name-legitimacy, state-licensing]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3q-instance-cluster
+  - name: lidar_equipped_rival_robotaxi_programs_waymo_cruise_competitive_pressure
+    target_regimes: [autonomy-credibility, sensor-architecture-legitimacy, robotaxi-market-entry]
+    intensity: 0.70
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: session-3q-instance-cluster
+  - name: vision_only_cost_and_manufacturing_complexity_reduction_imperative
+    target_regimes: [bill-of-materials-cost, sensor-supply-chain, gross-margin]
+    intensity: 0.60
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: session-3q-instance-cluster
+  - name: elon_musk_political_toxicity_and_credibility_erosion_2024_plus
+    target_regimes: [brand-trust, timeline-credibility, consumer-sentiment]
+    intensity: 0.65
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: session-3q-instance-cluster
+
+pressure_response: reform     # Tesla reforms incrementally via OTA and hardware revisions rather than abandoning the program
+transition_pathway: reconfiguration
+geels_level: niche             # supervised-autonomy miles remain a small niche of total driving; not yet regime-displacing
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep6_ai_biotech      # TEP6: AI-driven capability as the core claimed innovation
+tep_paradigm_secondary: tep4_oil_auto      # substrate: the automobile as a mass-manufactured Fordist-lineage good
+tep_paradigm_contested: true               # contested: is this a tep6 irruption or a tep4 product wrapped in tep6 marketing?
+tep_phase: irruption          # 2020–2026 window is irruption phase for end-to-end learned driving capability
+tep_period: installation       # capability and its safety case are still being installed, not yet in mature deployment
+kondratiev_wave: K6            # K6: AI-driven wave (nascent)
+kondratiev_phase: K_A          # installation/irruption upswing
+secular_cycle_phase: disintegrative   # DM disintegrative phase; regulatory and credibility uncertainty unresolved
+wallerstein_position_geographic: core
+wallerstein_position_functional: core      # Tesla defines the vision-only end-to-end approach as a distinct ontology within AV development
+dm_current: late_modernity     # [EXTRAP] C11 — CONTESTED framing choice, not a neutral fact. Pathology: energetic_zombie
+                                # (massive energy — fleet scale, compute, marketing — with the promised evolutionary-
+                                # intelligence outcome, unsupervised autonomy, not yet delivered as of this writing).
+                                # Acknowledged counter-reading: v12's 2023–2024 rearchitecture is a live, good-faith
+                                # attempt to escape the pattern, which could equally support metamodernity
+                                # (ennervated_necromancy — synthesis-attempt, oscillation) as the more generous read.
+                                # This card commits to late_modernity because the Tensions block above centers on the
+                                # promise/delivery gap as the dominant, still-unresolved structural fact through 2026.
+artifact_type_in_2026: energetic_zombie    # see dm_current comment immediately above; same contested-framing caveat applies
+
+# ---- 3.7 temporal ----
+t_emerge: 2016                 # October 2016: "Full Self-Driving Capability" option first sold, hardware claimed complete
+t_active_start: 2020           # October 2020: FSD Beta limited public release — the point at which the instance becomes
+                                # empirically distinguishable from the pre-2020 option-sale-only period (per session 3.q
+                                # task instruction: this card's t_active_start is fixed at 2020)
+t_active_end: null             # ongoing
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: customer_capital_fsd_option_and_subscription_revenue
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null            # [STUB] precise multi-year deferred-revenue figures not asserted here per C10
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Tesla, Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.88
+
+  - name: customer_fleet_driving_miles_and_video_telemetry
+    flow_type: information
+    commodity: null            # [STUB] no Smil commodity fits a telemetry/training-data flow
+    quantity: null             # [STUB] Tesla has stated cumulative FSD-supervised miles in the billions at various
+                                # points; no specific up-to-date figure is asserted here per C10
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:tesla-fsd-instance-2020
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "continuous, fleet-wide"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Musk, Elon (Tesla, Inc.)"
+        work: "Tesla Autonomy Investor Day presentation, Palo Alto CA (April 22 2019)"
+        year: 2019
+        confidence: 0.82
+
+  - name: gpu_and_custom_silicon_training_compute_capex
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null             # [STUB] Dojo + Nvidia-cluster capex disclosed only at aggregate-company level
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Tesla, Inc."
+        work: "Annual Report 2023 (Form 10-K)"
+        year: 2023
+        confidence: 0.75
+
+  - name: engineering_and_data_annotation_labor
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Musk, Elon (Tesla, Inc.)"
+        work: "Tesla Autonomy Investor Day presentation, Palo Alto CA (April 22 2019)"
+        year: 2019
+        confidence: 0.78
+
+outputs:
+  - name: fsd_beta_supervised_software_releases_via_ota
+    flow_type: information
+    commodity: null            # [STUB]
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:tesla-fsd-instance-2020
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "periodic OTA push"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Tesla, Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.85
+
+  - name: deferred_revenue_recognized_against_undelivered_capability
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null             # [STUB] structure asserted (deferred recognition exists), not a specific balance — C10
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Tesla, Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.85
+
+  - name: labeled_training_data_corpus_disengagements_and_edge_cases
+    flow_type: information
+    commodity: null            # [STUB]
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:tesla-fsd-instance-2020
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Musk, Elon (Tesla, Inc.)"
+        work: "Tesla Autonomy Investor Day presentation, Palo Alto CA (April 22 2019)"
+        year: 2019
+        confidence: 0.75
+
+  - name: regulatory_investigations_and_recalls_addressed_via_ota
+    flow_type: information
+    commodity: null            # [STUB]
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "National Highway Traffic Safety Administration, Office of Defects Investigation"
+        work: "Investigation and recall records related to Tesla Autopilot / FSD Beta (2021–2024)"
+        year: 2023
+        confidence: 0.80
+
+  - name: promised_full_autonomy_claim_unfulfilled_at_stated_scope
+    flow_type: semiotic
+    commodity: null            # [STUB] a marketing-claim/legitimacy output, not a Smil commodity
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "California Department of Motor Vehicles"
+        work: "Administrative accusation against Tesla, Inc. regarding Autopilot / Full Self-Driving advertising (filed 2022)"
+        year: 2022
+        confidence: 0.75
+
+target: >-
+  Sell and continuously redeliver, by over-the-air software update, an autonomy capability
+  represented as substantially complete at time of hardware purchase; convert deployed fleet
+  miles into the training corpus that closes the gap between supervised driver-assistance and
+  the unsupervised "Full Self-Driving" the product name promises.
+
+# ---- couplings (intra-DM; C1: only DM→DM here) ----
+couplings:
+  - id: coupling:tesla-fsd-shares-corporate-parent-with-tesla-energy
+    target_id: machine:tesla-energy-platform-instance-2015
+    kind: shares_corporate_parent_with
+    strength: 0.50
+    temporal_window: [2020, null]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+    # Both are Tesla Inc. product lines sharing brand equity, Musk narrative-risk exposure, and
+    # the same flywheel motor logic — but distinct machines: Tesla Energy delivers on its
+    # platform promise (grid dispatch), FSD does not yet deliver on its (unsupervised autonomy).
+
+  - id: coupling:tesla-fsd-depends-on-tsmc-fabricated-training-silicon
+    target_id: machine:tsmc-advanced-semiconductor-foundry-1987
+    kind: depends_on
+    strength: 0.55
+    temporal_window: [2021, null]
+    canon_flag: "[CANON]"
+    confidence: 0.60
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+    # Tesla's Dojo D1 training chip (announced AI Day 2021) was reported fabricated on an
+    # advanced TSMC process node; hedged at coarse grain per C10 — the general dependency of
+    # FSD's training-compute stack on advanced-node foundry capacity is the load-bearing claim.
+
+  - id: coupling:tesla-fsd-rival-of-uber-rideshare-gig-platform
+    target_id: machine:uber-rideshare-gig-platform-2009
+    kind: rival_of
+    strength: 0.50
+    temporal_window: [2020, null]
+    canon_flag: "[CANON]"
+    confidence: 0.60
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+    # FSD's stated long-run robotaxi ambition (Musk, repeated public statements) positions it as
+    # a rival to Uber's human-driver gig-labor model: if unsupervised autonomy is ever delivered
+    # at scale, it disintermediates the driver-as-gig-worker logic Uber's platform depends on.
+
+  - id: coupling:tesla-fsd-parallels-scaling-paradigm-of-openai
+    target_id: machine:openai-foundation-model-lab-2015
+    kind: parallels_scaling_paradigm_of
+    strength: 0.40
+    temporal_window: [2023, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    causal_kind: associational
+    wave_source: session-3q-instance-cluster
+    # FSD v12's 2023–2024 end-to-end neural-network rearchitecture parallels the broader DM-era
+    # shift toward large learned systems replacing hand-coded heuristics that frontier AI labs
+    # popularized in the same period — a shared paradigm, not a direct technical partnership.
+
+# ---- cross-era couplings (DM → MM; C1 verified against session 3.q pre-flighted list) ----
+cross_era_couplings:
+  # 1. adapted_inheritance → MM ford-motor-system-1908 (MANDATORY: this is the class parent)
+  - id: cross_era:tesla-fsd-adapted-inheritance-ford-motor-system
+    target_id: machine:ford-motor-system-1908
+    kind: adapted_inheritance
+    path_type: technological
+    temporal_window: [2020, null]
+    strength: 0.72
+    severity_scalar: 0.60
+    confidence: 0.72
+    observable_signal: >-
+      Tesla's Fremont/Gigafactory lines descend from the Fordist moving-assembly-line template;
+      the mass-manufactured vehicle it produces is the physical substrate onto which FSD's
+      software capability is sold and continuously updated. The class card's finished-artifact-
+      sold-once logic is inverted at the point of sale: the same chassis becomes an updatable
+      endpoint whose central feature is explicitly NOT complete at time of sale. Asymmetric:
+      Ford's template does not need FSD; FSD needs fleet-scale manufacturing for its training corpus.
+    programmer_machine_id: machine:tesla-fsd-instance-2020
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+
+  # 2. parasitic_extraction → MM us-interstate-highway-system-1956
+  - id: cross_era:tesla-fsd-parasitic-extraction-interstate-highway
+    target_id: machine:us-interstate-highway-system-1956
+    kind: parasitic_extraction
+    path_type: corporeal
+    temporal_window: [2020, null]
+    strength: 0.55
+    severity_scalar: 0.45
+    confidence: 0.62
+    observable_signal: >-
+      FSD's vision-only perception requires the paved roads, lane markings, and standardized
+      signage built and maintained under the MM interstate-highway system; no substitute road
+      substrate exists at national scale. Tesla's EVs historically did not pay the per-mile fuel
+      tax that traditionally funded highway maintenance, though many states now levy offsetting
+      EV registration fees — the relationship stays asymmetric (FSD depends existentially on the
+      road network; the reverse is false) and the funding mechanism remains contested rather
+      than settled. [STUB] no specific funding-gap figure is asserted — the asymmetry is the claim.
+    programmer_machine_id: null   # corporeal path; Castells programmer-routing convention applies to technological paths only
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+
+  # 3. sublimation_coupling → MM general-motors-sloan-org-1920
+  - id: cross_era:tesla-fsd-sublimation-general-motors-sloan
+    target_id: machine:general-motors-sloan-org-1920
+    kind: sublimation_coupling
+    path_type: semiotic
+    temporal_window: [2020, null]
+    strength: 0.45
+    severity_scalar: null
+    confidence: 0.55
+    observable_signal: >-
+      The Sloan M-form annual-model-year cycle (planned obsolescence via yearly styling refresh)
+      is not directly contested by Tesla's OTA-update model but is rendered progressively less
+      central for a growing segment: a Tesla gains felt-new capability (most visibly, incremental
+      FSD releases) between model years without a new model year occurring. Partial, contested
+      sublimation only — Tesla still ships hardware revisions and new models — hence [EXTRAP].
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"    # confidence 0.55; interpretive analytic claim, not a settled institutional fact
+    causal_kind: behavioral
+    wave_source: session-3q-instance-cluster
+
+  # 4. adapted_inheritance → MM industrial-era-patent-system-1790
+  - id: cross_era:tesla-fsd-adapted-inheritance-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2020, null]
+    strength: 0.50
+    severity_scalar: 0.40
+    confidence: 0.62
+    observable_signal: >-
+      FSD's core neural-network weights, training pipeline, and in-house driving-computer silicon
+      design are protected primarily as trade secrets rather than published patents — an adapted
+      extension of the MM industrial-era IP regime toward a DM-era trade-secret-centric strategy,
+      distinct from Tesla's 2014 pledge on EV implementation patents more broadly. The regime does
+      not acquire DM-era logic from Tesla's use of it; the asymmetry runs one way.
+    programmer_machine_id: machine:tesla-fsd-instance-2020
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+
+# ---- 3.9 lineage ----
+# Tesla FSD is an instance card, not a successor in a lineage cluster; no predecessor machine
+# in the same identity_lineage_id chain.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: divergence_index
+    value: 0.50
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.62
+    wave_source: session-3q-instance-cluster
+    # MODERATE, contested: genuine architectural novelty (end-to-end NN, vision-only) counted
+    # against unresolved delivery — deliberately kept below the Tesla Energy sibling's 0.78.
+
+  - name: opp_strength
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Musk, Elon (Tesla, Inc.)"
+        work: "Tesla Autonomy Investor Day presentation, Palo Alto CA (April 22 2019)"
+        year: 2019
+        confidence: 0.72
+    wave_source: session-3q-instance-cluster
+    # MODERATE: "Full Self-Driving" functions as a strong obligatory-passage-point narrative for
+    # vision-only consumer autonomy, but is contested by the DMV proceeding and by rival programs.
+
+  - name: fiat_progress_credibility
+    value: 0.32
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "California Department of Motor Vehicles"
+        work: "Administrative accusation against Tesla, Inc. regarding Autopilot / Full Self-Driving advertising (filed 2022)"
+        year: 2022
+        confidence: 0.75
+    wave_source: session-3q-instance-cluster
+    # LOW-MODERATE: repeated missed timelines (2016, 2017, 2019 "robotaxi by end of year" claims)
+    # erode credibility of the promised-progress narrative; central to the legitimacy_debt tension.
+
+  - name: plasticity_demand
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Tesla, Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.82
+    wave_source: session-3q-instance-cluster
+    # HIGH: HW2→2.5→3→4 hardware churn, radar removal (2021), ultrasonic removal (2022), full
+    # v12 end-to-end rearchitecture (2023–2024) — unusually high iteration rate even for DM.
+
+  - name: heretic_density
+    value: 0.62
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Stilgoe, Jack"
+        work: "Who's Driving Innovation? New Technologies and the Collaborative State"
+        year: 2020
+        confidence: 0.72
+    wave_source: session-3q-instance-cluster
+    # MODERATE-HIGH: vision-only is a heretical stance against the LIDAR/sensor-redundancy
+    # consensus most rival AV programs (Waymo, Cruise) settled on approaching higher autonomy.
+
+  - name: capture_resistance_index
+    value: 0.22
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Tesla, Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.75
+    wave_source: session-3q-instance-cluster
+    # LOW: single-founder concentrated control; open NHTSA investigations and the CA DMV
+    # proceeding are direct regulatory-capture-adjacent exposure; brand-toxicity spillover risk.
+
+  - name: zombie_persistence_index
+    value: 0.52
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.55
+    wave_source: session-3q-instance-cluster
+    # MODERATE: the "sold ahead of delivery" pattern is itself a persistence structure — the
+    # capability-as-marketed keeps being resold in updated form without fully resolving.
+
+  - name: gravitational_weight
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Tesla, Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.75
+    wave_source: session-3q-instance-cluster
+    # MODERATE: large deployed fleet and outsized cultural/regulatory salience relative to its
+    # still-small share of actual autonomous (vs. supervised) miles driven nationally.
+
+# ---- phase snapshots (3; all within [t_active_start=2020, 2026] per §8.1) ----
+phase_snapshots:
+  - id: snapshot:tesla-fsd-2020-2021-dm-dawn-beta-narrow
+    era: DM
+    phase: dawn
+    year_range: [2020, 2021]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.35
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Musk, Elon (Tesla, Inc.)"
+            work: "Tesla Autonomy Investor Day presentation, Palo Alto CA (April 22 2019)"
+            year: 2019
+            confidence: 0.70
+        wave_source: session-3q-instance-cluster
+      - name: heretic_density
+        value: 0.70
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Stilgoe, Jack"
+            work: "Who's Driving Innovation? New Technologies and the Collaborative State"
+            year: 2020
+            confidence: 0.70
+        wave_source: session-3q-instance-cluster
+      - name: fiat_progress_credibility
+        value: 0.45
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Musk, Elon (Tesla, Inc.)"
+            work: "Tesla Autonomy Investor Day presentation, Palo Alto CA (April 22 2019)"
+            year: 2019
+            confidence: 0.68
+        wave_source: session-3q-instance-cluster
+    class_agency_delta:
+      FSD-Beta-Early-Access-Cohort: 0.55    # narrow, self-selected vetted-driver group; novelty framing
+      Tesla-Skeptic-Press: 0.30              # early scrutiny building, not yet a formal proceeding
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Musk, Elon (Tesla, Inc.)"
+        work: "Tesla Autonomy Investor Day presentation, Palo Alto CA (April 22 2019)"
+        year: 2019
+        confidence: 0.75
+    wave_source: session-3q-instance-cluster
+
+  - id: snapshot:tesla-fsd-2021-2023-dm-day-vision-only-transition
+    era: DM
+    phase: day
+    year_range: [2021, 2023]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: plasticity_demand
+        value: 0.88
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Tesla, Inc."
+            work: "Annual Report 2023 (Form 10-K)"
+            year: 2023
+            confidence: 0.80
+        wave_source: session-3q-instance-cluster
+      - name: fiat_progress_credibility
+        value: 0.35
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "California Department of Motor Vehicles"
+            work: "Administrative accusation against Tesla, Inc. regarding Autopilot / Full Self-Driving advertising (filed 2022)"
+            year: 2022
+            confidence: 0.75
+        wave_source: session-3q-instance-cluster
+      - name: capture_resistance_index
+        value: 0.25
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "National Highway Traffic Safety Administration, Office of Defects Investigation"
+            work: "Investigation and recall records related to Tesla Autopilot / FSD Beta (2021–2024)"
+            year: 2023
+            confidence: 0.75
+        wave_source: session-3q-instance-cluster
+    class_agency_delta:
+      NHTSA-Regulator: 0.55                 # multiple investigations opened; OTA recall executed early 2023
+      California-DMV: 0.50                  # administrative accusation filed 2022; active proceeding
+      Radar-Ultrasonic-Sensor-Suppliers: -0.60   # displaced entirely by the vision-only transition
+    pace_layer_mismatch_stress: true         # commerce-driven cost-cutting (sensor removal) outrunning governance/safety pace
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "National Highway Traffic Safety Administration, Office of Defects Investigation"
+        work: "Investigation and recall records related to Tesla Autopilot / FSD Beta (2021–2024)"
+        year: 2023
+        confidence: 0.80
+      - author: "California Department of Motor Vehicles"
+        work: "Administrative accusation against Tesla, Inc. regarding Autopilot / Full Self-Driving advertising (filed 2022)"
+        year: 2022
+        confidence: 0.78
+    wave_source: session-3q-instance-cluster
+
+  - id: snapshot:tesla-fsd-2023-2026-dm-day-v12-end-to-end
+    era: DM
+    phase: day
+    year_range: [2023, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: divergence_index
+        value: 0.50
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "Rao, Venkatesh"
+            work: "World Machines essay series"
+            year: 2024
+            confidence: 0.60
+        wave_source: session-3q-instance-cluster
+      - name: opp_strength
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Tesla, Inc."
+            work: "Annual Report 2024 (Form 10-K)"
+            year: 2024
+            confidence: 0.72
+        wave_source: session-3q-instance-cluster
+      - name: gravitational_weight
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Tesla, Inc."
+            work: "Annual Report 2024 (Form 10-K)"
+            year: 2024
+            confidence: 0.75
+        wave_source: session-3q-instance-cluster
+      - name: zombie_persistence_index
+        value: 0.52
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "Rao, Venkatesh"
+            work: "World Machines essay series"
+            year: 2024
+            confidence: 0.55
+        wave_source: session-3q-instance-cluster
+    class_agency_delta:
+      V12-End-To-End-Architecture: 0.60      # genuine capability step; hand-coded heuristics largely replaced
+      Robotaxi-Rival-Programs-Waymo: 0.40     # rivals reach unsupervised operation in named markets ahead of FSD
+      FSD-Deferred-Revenue-Holders: -0.20     # promise/delivery gap persists nine-plus years after first sale
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.40
+      collapse: 0.10
+      disciplined: 0.25
+      transformation: 0.25
+    signposts:
+      - "an_unsupervised_liability_bearing_robotaxi_service_operates_without_a_safety_driver_in_a_named_market"
+      - "tesla_recognizes_or_reverses_the_remaining_fsd_deferred_revenue_balance_in_a_filing"
+      - "a_regulator_compels_a_name_change_or_specific_marketing_disclosure_for_fsd"
+      - "a_court_assigns_product_liability_rather_than_driver_liability_in_an_fsd_involved_collision"
+      - "nhtsa_mandates_reinstatement_of_redundant_non_vision_sensing_for_level_2_plus_systems"
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Tesla, Inc."
+        work: "Annual Report 2024 (Form 10-K)"
+        year: 2024
+        confidence: 0.82
+    wave_source: session-3q-instance-cluster
+
+# ---- per-machine DeLanda / Latour indices ----
+delanda_territorialization: 0.50    # MODERATE: growing fleet footprint but no fixed geography; software-defined and mobile
+delanda_coding: 0.62                # MODERATE-HIGH: driving-policy network + OTA release process strongly coded; safety
+                                     # case and regulatory disclosure requirements only loosely coded so far
+black_box_depth: 5                  # Musk → VP Autopilot/AI engineering → training-infrastructure leads → neural-network
+                                     # training teams → fleet-telemetry/labeling pipeline
+purification_index: 0.28            # LOW: FSD's "pure software solution" marketing claim is undermined by deep
+                                     # entanglement with hardware revisions, regulatory proceedings, and driver-liability law
+double_click_error: true            # C9: textbook case — the 2016–2019 claim that hardware was "already capability-
+                                     # complete" and unsupervised autonomy was a comparatively simple future software
+                                     # "unlock" is precisely the transparent-transfer fallacy this field was renamed for:
+                                     # treating a complex, still-unresolved sociotechnical transition (supervised L2 to
+                                     # unsupervised L4/5, across engineering, regulatory, and liability domains at once)
+                                     # as a discrete flip-the-switch event.
+opp_strength: 0.55
+proletarianization_risk: null       # field is LM-relevant per oq-6-14 patch; null for this DM card
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- schema version ----
+schema_version: v0.1

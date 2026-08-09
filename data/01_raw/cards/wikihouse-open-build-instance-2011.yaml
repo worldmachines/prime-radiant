@@ -1,0 +1,909 @@
+# =====================================================================
+# Machine Card: WikiHouse (instance, 2011)
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Bucket: session 3.q §1.7.c LM instance-cluster fill
+# Hard invariants: motor=null (§12.1.2 P1); regime=chaotic; class_card=false;
+#   class_parent_id=machine:open-hardware-fab-collective-class (LM, t=2005);
+#   ≥3 cross_era_couplings (§12.2.2) — this card has 5.
+# Framing: the LM-distinctive claim is RE-INTERNALIZATION — WikiHouse is read
+#   as an explicit attempt to reverse proletarianization (put competence back
+#   in non-specialist hands) rather than document proletarianization risk as
+#   most FOSH-class siblings do. proletarianization_risk is set materially
+#   BELOW the class parent's 0.52; the reasoning is load-bearing, not decor.
+# Honesty: no build counts, costs/m², or funding figures invented — all
+#   hedged. Historical facts (founding 2011, Parvin/Ierodiaconou credit,
+#   00:/ studio, 2013 TED talk, Skylark system) are [CANON] coarse-grain
+#   per WikiHouse Foundation's own materials; quantitative values [EXTRAP].
+# Round-trip:
+#   uv run python -c "import yaml; from prime_radiant.schema import Machine; \
+#     m = Machine(**yaml.safe_load(open('data/01_raw/cards/wikihouse-open-build-instance-2011.yaml'))); print('OK', m.id)"
+# =====================================================================
+
+# ---- §3.1 Required identity / metadata ----
+id: machine:wikihouse-open-build-instance-2011
+name: "WikiHouse (2011)"
+description: |
+  Named LM-Dawn instance of the open-hardware-fab-collective-class: WikiHouse,
+  an open-source construction system begun in 2011 out of the London design
+  studio 00:/ (Architecture 00), commonly credited to Alastair Parvin and Nick
+  Ierodiaconou [CANON, coarse grain]. WikiHouse publishes structural building
+  components as digital design files, released under an open, share-alike
+  licence in the spirit of Creative-Commons-style commons licensing (exact
+  current licence variant [STUB: unconfirmed]). The files are cut from sheet
+  plywood on a CNC router and assembled with interlocking pegs and a mallet
+  rather than nails, screws, or specialist fixings, by builders who hold no
+  trade credential. Parvin's public framing (notably his 2013 TED talk
+  "Architecture for the people, by the people") states the design goal
+  directly: move the *skill* of building out of a scarce, credentialled
+  labour force and into the shared file, so construction competence lives in
+  the commons rather than being inscribed only in a professional guild's
+  certification regime.
+
+  THE RE-INTERNALIZATION CLAIM (this card's distinctive move): most FOSH-class
+  siblings on this catalog document proletarianization RISK — a design
+  commons persisting as inscribed technical memory while living competence to
+  act on it thins (see machine:open-hardware-fab-collective-class,
+  proletarianization_risk=0.52, Local Motors as cautionary instance).
+  WikiHouse is the inverse experiment: an explicit attempt at
+  re-internalization, putting competence back into ordinary non-specialist
+  practice rather than leaving it enclosed in trade credentials. This is why
+  proletarianization_risk is set materially below the class parent (0.30 vs
+  0.52) below: assembly is deliberately de-skilled toward peg-and-mallet
+  simplicity, so documentation-to-competence transfer is more tractable than
+  welding a Precious Plastic extruder or machining an OSE tractor component.
+  The reversal is PARTIAL, not complete — see Tensions.
+
+  MOTOR / REGIME: motor=null is the LM hard invariant (§12.1.2, P1) and the
+  honest reading: no firm owns a growth telos for WikiHouse; the file is free
+  and no shareholder demands build volume. regime=chaotic: no roadmap, no
+  enforceable delivery target, no governance authority beyond the WikiHouse
+  Foundation's stewardship of the file commons and (later) the Skylark
+  structural system as its maturing, more standardised product line
+  [CANON-framing; EXTRAP-"maturing"]. Capture-resistance is structural via
+  the open licence — the LM-canonical mechanism shared with FOSH siblings.
+
+  HONEST ACCOUNTING (not a brochure): fifteen years on, the record is a small
+  number of realised buildings — demonstrators, workshop-scale pilots, a
+  handful of reported small housing pilots — not a volume-housing track
+  record [CANON: counts are small; no specific count is asserted here — see
+  FABRICATION WARNING]. Structures built from an open file still have to
+  clear building-control approval, professional-liability insurance, and
+  mortgage-lender valuation regimes built around conventional trades-based
+  construction. The WikiHouse Foundation's formalisation is in part a
+  response: an institutional counterparty regulators/insurers/lenders can
+  engage with, because the diffuse file-commons alone gives them nothing to
+  certify against. This is the card's central honest tension: the commons was
+  designed to route around guild-descended credentialling, but cannot yet
+  deliver housing at scale without passing back through a materially similar
+  apparatus.
+
+  INSTANCE vs. CLASS: `class_card: false`; class parent is
+  `machine:open-hardware-fab-collective-class` (LM-Dawn, t_active_start=2005,
+  on disk). WikiHouse specialises with a named founding date, named
+  originators, a specific product line (Skylark), a specific method
+  (CNC-cut plywood + peg-and-mallet), and the re-internalization framing that
+  distinguishes it from the class's typical proletarianization-risk framing.
+  `successor_of: []` — class-instantiation, not temporal lineage succession.
+
+  SIBLING NOTE: machine:precious-plastic-network-instance-2013 is authored in
+  parallel this session under the same class parent [STUB-target]; both share
+  the FOSH class's capture-resistance mechanism applied to different material
+  domains (building components here; plastic recycling there).
+
+  All quantitative state-variable values are [EXTRAP]. Historical facts
+  (founding 2011, Parvin/Ierodiaconou credit, 00:/ studio, 2013 TED talk,
+  Skylark, CNC/plywood/peg-and-mallet method, Foundation as steward) are
+  [CANON] at a coarse grain.
+
+  ## Tensions
+  - kind: zombie_load_bearing
+    counterparty: machine:municipal-public-health-act-1848
+    claim: An open-source, non-credentialed structural system still has to
+      clear building-control approval, professional-liability insurance, and
+      mortgage-lender valuation regimes built around conventional
+      trades-based construction, so the commons cannot deliver housing at
+      scale without passing back through — not escaping — the credentialled
+      apparatus it was designed to route around.
+    rupture_signal: "a national building code adds an explicit compliance
+      pathway for open-source / non-proprietary structural systems (rather
+      than case-by-case dispensation per build)"
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: machine:community-land-trust-class
+    claim: Democratising the design file redistributes construction
+      competence but not land; WikiHouse's telos of moving housing capacity
+      into the commons is bottlenecked by land access and site cost, a
+      constraint the file-commons layer does not touch — the file was never
+      the binding constraint on housing supply.
+    rupture_signal: "a housing association or community land trust pairs
+      WikiHouse structural files with secured land access for a realised
+      multi-unit scheme"
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: machine:open-hardware-fab-collective-class
+    claim: A decade-plus after 2011, realised WikiHouse building counts
+      remain small, which strains the project's public framing as a
+      housing-delivery answer rather than what the record so far shows —
+      primarily a design commons and demonstration platform for a still
+      unproven delivery model.
+    rupture_signal: "an independently verifiable, published count of
+      completed WikiHouse-system dwellings exceeds the low hundreds"
+    phase: latent
+  - kind: coupling_divergence
+    counterparty: machine:foxconn-global-assembly-platform-1988
+    claim: The "anyone can build it" claim presumes CNC-router fabrication
+      capacity and sheet-plywood supply chains that are themselves
+      industrial and geographically concentrated — the same industrial
+      fabrication substrate the project defines itself against by contrast,
+      not one it has escaped — so household-scale access is not the norm the
+      framing implies.
+    rupture_signal: "documented WikiHouse build case studies cite CNC-router
+      or fabrication-shop access, rather than design competence, as the
+      binding constraint in a majority of realised projects"
+    phase: latent
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:open-hardware-fab-collective-class
+  # LM-Dawn class card on disk (t_active_start=2005).
+wave_source: phase-1-hand-author-session-3q-2026-08-08
+canon_flag: "[CANON-framing; EXTRAP-LM-values]"
+confidence: 0.55
+sources:
+  - author: "Parvin, Alastair"
+    work: "Architecture for the people, by the people (TED Talk, TEDCity2.0)"
+    year: 2013
+    confidence_class: High
+    notes: "[CANON] design-goal framing: move building skill into the shared, open file."
+  - author: "WikiHouse Foundation"
+    work: "WikiHouse project materials — wikihouse.cc (2011–present)"
+    year: 2011
+    confidence_class: High
+    notes: "[CANON] founding date, originator credit, construction method, licensing approach, Skylark system."
+  - author: "Dezeen / The Guardian / Wired"
+    work: "Press coverage of WikiHouse (2011–2020s)"
+    year: 2014
+    confidence_class: Medium
+    notes: "[CANON-framing] coverage as open-source housing/construction commons exemplar; no specific article titles cited."
+  - author: "Benkler, Yochai"
+    work: "The Wealth of Networks: How Social Production Transforms Markets and Freedom"
+    year: 2006
+    confidence_class: High
+    notes: "Commons-based peer production framework underlying the DM-software-commons transposition claim."
+  - author: "Wave-6 cross-era-coupling-typology"
+    work: "research/01-ontology/cross-era-coupling-typology/findings.md"
+    year: 2026
+    confidence_class: High
+    notes_path: "research/01-ontology/cross-era-coupling-typology/findings.md"
+  - author: "Rao"
+    work: "World Machines — civilizational-era framing"
+    year: 2024
+    confidence_class: High
+    notes_path: "research/00-world-machines-eras/findings.md"
+  - author: "Stiegler, Bernard"
+    work: "Technics and Time, vol. 1 — The Fault of Epimetheus"
+    year: 1998
+    confidence_class: High
+    notes_path: "phase-0-DONE-schema/outputs/notes/oq-6-14.md"
+
+# ---- §3.2 Discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal
+  # Constituted by the design-file commons + open licence + Foundation
+  # governance, not any single assembled building — matches class parent.
+substrate:
+  - cognitive    # re-internalization thesis: embodied assembly competence
+                 # transferred to non-specialist builders — the card's claim.
+  - semiotic     # open design files, CAD/CNC-toolpath data, open licence,
+                 # Skylark specification documents.
+  - corporeal    # physical CNC-cut plywood components and assembled
+                 # structures at the point of any individual build.
+plasticity: plastic
+  # Files actively revised (Chassis → Skylark); each build site-adapted.
+has_interiority: true
+  # Foundation tracks downloads/build reports to iterate the system
+  # (Chassis → Skylark evolution is evidence of self-monitoring). [EXTRAP
+  # on mechanism; CANON that the system changed over time.]
+actant_type: organization
+mode_set: [TEC, MOR, ORG]
+  # TEC: CNC-file structural design, digital fabrication toolchain.
+  # MOR: explicit ethical commitment to de-monopolising building competence.
+  # ORG: WikiHouse Foundation, formalising from informal studio project.
+gravitational_weight: 0.28
+  # MODERATE-LOW: small build count, outsized narrative visibility (TED
+  # talk, sustained design-press coverage) — same pattern as
+  # low-tech-magazine-instance-2007's 0.35, set lower given a harder
+  # problem (housing) with a thinner delivery record. [EXTRAP]
+
+# ---- §3.4 Era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: infrastructure
+  # Primary: building distributed construction-competence infrastructure,
+  # matching the class parent. Secondary governance dimension (Foundation
+  # formalisation) is encoded in landscape_pressure, not a second value.
+regime: chaotic
+  # HARD INVARIANT (§B.9). No roadmap, no mandate, no enforcement authority.
+machine_lifespan: 300
+  # [CANON-trend; EXTRAP-LM-value] Wave-0 LM trend.
+motor: null
+  # HARD INVARIANT §12.1.2 (P1). No firm owns a growth telos; the file is
+  # free and no revenue mechanism requires build volume to increase.
+heavy_or_light: heavy_light_asymmetric
+  # Design-commons layer light (semiotic files, open licence, governance);
+  # fabrication-and-assembly layer heavy (CNC routers, plywood, a building).
+dm_current: null
+  # LM card — not applicable (§B.12).
+
+# ---- §3.5 Stress / pressure / pathway ----
+landscape_pressure:
+  - name: regulatory_and_insurance_underwriting_barrier
+    target_regimes: [building-control-approval, mortgage-lending-standard, professional-liability-insurance]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+    # PRIMARY PRESSURE and the zombie_load_bearing Tension's material.
+    # [EXTRAP intensity value; CANON that the friction is real per the
+    # project's own framing of its governance work.]
+  - name: land_access_and_site_cost_barrier
+    target_regimes: [land-acquisition, site-cost, housing-delivery-at-scale]
+    intensity: 0.70
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+    # The telos_flow_contradiction Tension's material: land, not the file,
+    # is the binding constraint on housing supply. [EXTRAP]
+  - name: industrial_fabrication_access_and_cnc_capacity_barrier
+    target_regimes: [cnc-router-access, sheet-plywood-supply-chain]
+    intensity: 0.55
+    pace_layer: infrastructure
+    polity_scope: regional
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+    # The coupling_divergence Tension's material. [EXTRAP]
+pressure_response: reform
+  # Response has been to formalise governance (the Foundation) and mature
+  # the product line (Chassis → Skylark), not to abandon the open-commons
+  # model or collapse into a conventional proprietary firm.
+transition_pathway: reconfiguration
+  # Does not substitute the construction industry; reconfigures the
+  # relationship between design competence, fabrication access, and
+  # building delivery — same pathway as the class parent.
+geels_level: niche
+  # Small realised-building count; no mainstream uptake; no regulatory
+  # carve-out yet.
+
+# ---- §3.6 Cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+  # Design-commons/CNC-fabrication layer is a tep5 digital artefact — same
+  # alignment as the class parent.
+tep_paradigm_secondary: tep4_oil_auto
+  # What gets fabricated — timber-frame components — is functionally a
+  # tep4-paradigm construction material and method.
+tep_paradigm_contested: true
+  # [EXTRAP] Whether WikiHouse matures toward a new fabrication paradigm or
+  # remains a tep5-coordinated variant of ordinary timber construction is
+  # unresolved.
+tep_phase: irruption
+tep_period: installation
+kondratiev_wave: K6
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+  # Turchin: emerges in the disintegrative window — housing-affordability
+  # and construction-labour crisis backdrop.
+wallerstein_position_geographic: core
+  # London origin (00:/ studio); EU/UK core geography.
+wallerstein_position_functional: periphery
+  # Functionally marginal to DM/MM housing-delivery value chains; captures
+  # no extractable surplus, not absorbed into conventional value flows.
+artifact_type_in_2026: live
+  # Foundation and design-file commons remain active; Skylark is current.
+
+# ---- §3.7 Temporal ----
+t_emerge: 2011
+  # [CANON] Founded 2011, out of 00:/ (Architecture 00), London; credited to
+  # Alastair Parvin and Nick Ierodiaconou.
+t_active_start: 2011
+t_active_end: null
+
+# ---- §3.9 Lineage (instance card — no lineage succession) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+lineage_substrate: hybrid
+  # NOTE: only required when successor_of non-empty (§12.1.11); included as
+  # contextual documentation, matching sibling convention. hybrid:
+  # continuity depends on BOTH institutional continuity (WikiHouse
+  # Foundation) AND technical_memory (design files as Stiegler tertiary
+  # retention, forkable even if the Foundation dissolved).
+
+# ---- §3.8 Inputs / outputs ----
+inputs:
+  - name: "Open-source structural design-file commons (CAD, CNC toolpaths, BOM)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: High}
+
+  - name: "CNC-router fabrication access + sheet-plywood supply chain"
+    # [STUB] commodity: timber is the closest Smil-enum proxy for plywood.
+    flow_type: matter
+    commodity: timber
+    quantity: null
+    unit: null
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.55
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: High}
+
+  - name: "Volunteer, contributor, and builder documentation/design labour"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.55
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: High}
+
+  - name: "WikiHouse Foundation stewardship / philanthropic and grant funding"
+    # [STUB] commodity: no Smil-enum fit; figures not public, not asserted.
+    flow_type: capital
+    commodity: null
+    quantity: null
+    unit: null
+    canon_flag: "[EXTRAP]"
+    confidence: 0.45
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: Medium, notes: "[STUB] funding model known in outline; figures not public."}
+
+  - name: "Legacy vernacular/craft building-competence lineage (pre-guild and MM print/pattern-book tradition)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.45
+    sources:
+      - {author: "Wave-6 cross-era-coupling-typology", work: "findings.md — adapted_inheritance pattern", year: 2026, confidence_class: High}
+
+outputs:
+  - name: "Open-source structural building design files (public commons)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: null
+    # substrate_provision-style output: any actor may use/adapt/redistribute
+    # under the open licence.
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "irregular releases, tied to system revisions (Chassis to Skylark)"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: High}
+
+  - name: "Locally fabricated building components and assembled structures"
+    # [STUB] commodity: timber approximates sheet-plywood output.
+    flow_type: matter
+    commodity: timber
+    quantity: null
+    unit: null
+    directionality: unidirectional
+    materiality: hybrid
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.55
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: High}
+
+  - name: "Re-internalized, non-specialist building-assembly competence"
+    # The card's distinctive output — the re-internalization claim itself.
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-LM-significance]"
+    confidence: 0.50
+    sources:
+      - {author: "Parvin, Alastair", work: "Architecture for the people, by the people (TED Talk)", year: 2013, confidence_class: High}
+      - {author: "Stiegler, Bernard", work: "Technics and Time, vol. 1", year: 1998, confidence_class: High}
+
+  - name: "Open-design-commons-for-housing legitimation discourse"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-LM-significance]"
+    confidence: 0.50
+    sources:
+      - {author: "Dezeen / The Guardian / Wired", work: "Press coverage of WikiHouse (2011–2020s)", year: 2014, confidence_class: Medium}
+
+target: >
+  Move structural building competence out of a scarce, credentialled trades
+  labour force and into a shared, open design-file commons, so anyone with
+  CNC-fabrication access can build a WikiHouse structure without passing
+  through professional licensing. No telos of growth: no firm's revenue
+  depends on WikiHouse-built floor area increasing. The honest, unresolved
+  gap is between this file-commons layer and actual housing delivery: land
+  access, regulatory approval, and insurance/mortgage underwriting sit
+  outside what an open structural design file can, by itself, change.
+
+# ---- Intra-LM couplings (same parent_machine=LM — not cross_era) ----
+couplings:
+  - id: coupling:wikihouse-to-open-hw-fab-collective-class
+    target_id: machine:open-hardware-fab-collective-class
+    kind: instantiates_class
+    strength: 0.88
+    confidence: 0.75
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: coupling:wikihouse-to-community-land-trust-class
+    target_id: machine:community-land-trust-class
+    kind: complements
+    # WikiHouse solves the design/fabrication-commons layer of self-build
+    # housing; community land trusts solve the land-access layer. Neither
+    # alone suffices — basis of the telos_flow_contradiction Tension.
+    strength: 0.55
+    confidence: 0.45
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: coupling:wikihouse-to-repair-cafe-network-class
+    target_id: machine:repair-cafe-network-class
+    kind: mutualistic_coupling
+    # Peg-and-mallet, design-for-disassembly construction is repair-and-
+    # adjustment-friendly; repair-culture norms reinforce the same
+    # "competence in the commons, not the guild" ethic.
+    strength: 0.45
+    confidence: 0.35
+    canon_flag: "[EXTRAP]"
+    causal_kind: behavioral
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: coupling:wikihouse-to-degrowth-municipalism-class
+    target_id: machine:degrowth-municipalism-class
+    kind: substrate_provision
+    # Degrowth-municipalist local-housing programmes could draw on the
+    # design commons as a non-extractive delivery mechanism.
+    strength: 0.40
+    confidence: 0.35
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+# ---- Cross-era couplings (§12.2.2: LM REQUIRES ≥3; this card has 5) ----
+# P29 CHECK: every kind below is CrossEraCouplingKind (§11.19), not
+# SuccessionType. C1 CHECK: every target has parent_machine ∈ {MM, DM} —
+# medieval-guilds/manchester-cotton-mill/github/foxconn verified on disk by
+# the session-3.q supervisor's pre-flighted list; municipal-public-health-
+# act-1848 verified directly by this agent (parent_machine=MM,
+# t_active_start=1848) since the task block flagged it for verification.
+cross_era_couplings:
+
+  - id: cross_era:wikihouse-withholds-medieval-guilds
+    target_id: machine:medieval-guilds-european-1100
+    # ARGUING THE KIND HONESTLY (per task instruction): candidates were
+    # adapted_inheritance OR withholds_from. adapted_inheritance requires
+    # the older machine to reterritorialize and SERVE the newer logic —
+    # guild occupational closure does not "serve" WikiHouse's anti-monopoly
+    # logic; the relationship is adversarial. withholds_from ("directed
+    # denial") fits better: the guild's institutional descendant —
+    # professional trade licensing, building-control gatekeeping,
+    # credential-gated liability chains — directs a specific denial of
+    # market legitimacy against non-credentialed systems, closer to an
+    # export-control-style directed denial than a diffuse tax
+    # (hostile_inheritance) or an inherited-and-repurposed mechanism.
+    kind: withholds_from
+    path_type: semiotic
+    temporal_window: [2011, null]
+    strength: 0.58
+    severity_scalar: 0.55
+    confidence: 0.42
+    observable_signal: >
+      No jurisdiction WikiHouse has built in grants a blanket exemption or
+      standardised compliance pathway for open-source, non-credentialed
+      structural systems; each build proceeds via case-by-case dispensation.
+      The guild's monopoly mechanism (occupational closure enforced by a
+      credentialing body) persists, transformed, as professional trade
+      licensing and building-control sign-off tied to credentialled-
+      professional liability chains. WikiHouse's route around this (the
+      Foundation as an institutional counterparty) is itself evidence of the
+      denial's force: the file-commons alone was not sufficient for legitimacy.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-LM-coupling]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: cross_era:wikihouse-zombie-manchester-cotton-mill
+    target_id: machine:manchester-cotton-mill-complex-1780
+    kind: zombie_dependency
+    path_type: corporeal
+    temporal_window: [2011, null]
+    strength: 0.55
+    severity_scalar: 0.40
+    confidence: 0.45
+    observable_signal: >
+      WikiHouse's CNC-cut plywood panels depend on standardised sheet-
+      material grading and mechanized timber-processing infrastructure — a
+      direct legacy of MM-era concentrated industrial manufacturing (the
+      Manchester mill complex is the canonical de-skilling-through-
+      concentration archetype). WikiHouse's telos — moving competence OUT of
+      concentrated, de-skilled factory labour and back into distributed
+      non-specialist hands — inverts the historical direction the mill
+      complex set, even as it depends on standardised sheet-material supply
+      chains that are a residue of that same logic. zombie_dependency: the
+      newer LM machine needs the older MM machine's standardisation output,
+      but the mill-complex model cannot (and WikiHouse does not want it to)
+      reproduce the de-skilling-through-concentration conditions that
+      produced it.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: cross_era:wikihouse-zombie-municipal-public-health-act
+    target_id: machine:municipal-public-health-act-1848
+    # VERIFIED ON DISK by this agent: parent_machine=MM, t_active_start=1848.
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [2011, null]
+    strength: 0.62
+    severity_scalar: 0.50
+    confidence: 0.48
+    observable_signal: >
+      WikiHouse-built structures require sign-off from a building-control
+      regime whose lineage runs through the public-health and housing-
+      standards tradition (1848 municipal public-health legislation is the
+      canonical MM-era anchor): structural safety, damp-proofing, fire
+      egress, habitability. WikiHouse needs the legitimacy regulatory
+      approval confers to reach mortgage-lender and insurer acceptance, yet
+      the regulatory apparatus was not designed to assess a distributed,
+      non-credentialed, file-based construction method and cannot
+      straightforwardly reproduce, for WikiHouse's mode of production, the
+      assessment conditions under which it certifies conventional builds.
+      This is the coupling underlying the card's zombie_load_bearing Tension.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-LM-coupling]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: cross_era:wikihouse-substrate-github
+    target_id: machine:github-code-collaboration-2008
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [2011, null]
+    strength: 0.70
+    severity_scalar: null
+    confidence: 0.55
+    observable_signal: >
+      WikiHouse design files, CNC toolpaths, and documentation are hosted
+      and version-controlled using GitHub-model repository infrastructure —
+      the same DM-Day open-source-software substrate FOSH siblings depend on
+      (matches the analogous coupling on
+      machine:open-hardware-fab-collective-class). GitHub did not modify
+      itself for building-design files; WikiHouse adopted it as a ready-made
+      given. substrate_provision: GitHub continues operating in its
+      original mode; adoption is unidirectional.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-LM-coupling]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: cross_era:wikihouse-sublimation-foxconn
+    target_id: machine:foxconn-global-assembly-platform-1988
+    kind: sublimation_coupling
+    path_type: corporeal
+    temporal_window: [2011, null]
+    strength: 0.48
+    severity_scalar: null
+    confidence: 0.40
+    observable_signal: >
+      Foxconn-model concentrated contract manufacturing is the explicit
+      alternative WikiHouse defines itself against: mass, centralized,
+      vertically-integrated assembly versus small-scale, distributed,
+      open-file fabrication. WikiHouse does not compete with or extract from
+      Foxconn — building components are outside its product domain — it
+      operates as though that OPP (concentrated assembly as the only route
+      to manufactured scale) does not apply to its domain: definitional
+      contrast, not active opposition (sublimation, not hostile_inheritance).
+      HONESTY CHECK against the coupling_divergence Tension above: this same
+      contrast is what the Tension complicates — WikiHouse still depends on
+      an industrially concentrated CNC/sheet-material substrate, so the
+      sublimation here is about assembly-model philosophy, not genuine
+      independence from industrial-scale fabrication infrastructure.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+# ---- §3.10 State variables ----
+state_variables:
+  - name: proletarianization_risk
+    value: 0.30
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[CANON-framing; EXTRAP-LM-value]"
+    confidence: 0.45
+    sources:
+      - {author: "Stiegler, Bernard", work: "Technics and Time, vol. 1", year: 1998, confidence_class: High}
+      - {author: "Parvin, Alastair", work: "Architecture for the people, by the people (TED Talk)", year: 2013, confidence_class: High}
+    wave_source: wave-0
+    # LOW-MODERATE, materially BELOW the class parent's 0.52 — this card's
+    # load-bearing reasoning. The class parent documents proletarianization
+    # RISK (Local Motors as cautionary instance); WikiHouse is the REVERSAL
+    # experiment: peg-and-mallet assembly is deliberately de-skilled below
+    # the machining/welding/PCB-assembly threshold that drives risk up on
+    # sibling FOSH instances. Not zero: CNC-cutting still requires machine
+    # access/operator competence a builder need not personally hold, and
+    # continuity still depends on the Foundation persisting institutionally.
+
+  - name: capture_resistance_index
+    value: 0.72
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-framing; EXTRAP-metric]"
+    confidence: 0.48
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: High}
+    wave_source: wave-0
+    # MODERATE-HIGH: the open licence makes the design-file layer legally
+    # irrevocable — set below pure-digital comparators (Low-Tech-Magazine
+    # 0.85, Linux-instance 0.85) because delivery runs back through
+    # capturable gatekeepers (insurers, lenders, building control) a pure
+    # software commons does not face — the zombie_load_bearing Tension.
+
+  - name: heretic_density
+    value: 0.68
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - {author: "Parvin, Alastair", work: "Architecture for the people, by the people (TED Talk)", year: 2013, confidence_class: High}
+    wave_source: wave-0
+    # HIGH: the founding framing is explicitly heretical against the
+    # assumption that housing delivery requires state provision or a
+    # credentialled professional-and-developer chain.
+
+  - name: coordination_yield_index
+    value: 0.30
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: Medium}
+    wave_source: wave-0
+    # LOW-MODERATE: small, dispersed builder network, not network-effect-
+    # bearing; lower than the class parent's 0.48 — WikiHouse lacks a
+    # structured node-coordination layer analogous to Fab Academy.
+
+  - name: liveness_temporal_coupling
+    value: 0.60
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[CANON-def; EXTRAP-measurement]"
+    confidence: 0.42
+    sources:
+      - {author: "Wave-0", work: "liveness_temporal_coupling definition", year: 2026, confidence_class: Medium}
+    wave_source: wave-0
+    # MODERATE: embodies LM-Dawn liveness logic, but building projects are
+    # slow, site-bound, and regulation-gated versus a purely digital LM
+    # instance — moderate rather than high coupling.
+
+  - name: gravitational_weight
+    value: 0.28
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - {author: "phase-1-hand-author-session-3q", work: "LM-Dawn gravitational assessment 2026-08-08", year: 2026, confidence_class: Low}
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - name: machine_lifespan
+    value: 300
+    unit: years
+    canon_flag: "[CANON-trend; EXTRAP-LM-value]"
+    confidence: 0.38
+    sources:
+      - {author: "Wave-0", work: "machine_lifespan LM trend", year: 2026, confidence_class: Medium-High}
+    wave_source: wave-0
+
+phase_snapshots:
+  - id: snap:wikihouse-2011-2018-founding-chassis
+    era: LM
+    phase: dawn
+    year_range: [2011, 2018]
+    year_uncertainty: 5
+    regime: chaotic
+    state_variables:
+      - {name: capture_resistance_index, value: 0.68, canon_flag: "[EXTRAP]", confidence: 0.40, sources: [{author: "WikiHouse Foundation", work: "WikiHouse project materials (2011-2018)", year: 2011, confidence_class: Medium}], wave_source: wave-0}
+      - name: proletarianization_risk
+        value: 0.32
+        # Slightly higher early: Chassis-era documentation less mature than
+        # the later Skylark generation, more friction in transfer.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources: [{author: "Stiegler, Bernard", work: "Technics and Time, vol. 1", year: 1998, confidence_class: High}]
+        wave_source: wave-0
+      - {name: heretic_density, value: 0.75, canon_flag: "[EXTRAP]", confidence: 0.42, sources: [{author: "Parvin, Alastair", work: "Architecture for the people, by the people (TED Talk)", year: 2013, confidence_class: High}], wave_source: wave-0}
+      - {name: coordination_yield_index, value: 0.22, canon_flag: "[EXTRAP]", confidence: 0.35, sources: [{author: "WikiHouse Foundation", work: "WikiHouse project materials (2011-2018)", year: 2011, confidence_class: Medium}], wave_source: wave-0}
+    archetype_distribution:
+      transformation: 0.55
+      continuation: 0.20
+      disciplined: 0.15
+      collapse: 0.10
+      # sum: 1.00 ✓
+    pace_layer_mismatch_stress: true
+      # Infrastructure-pace-layer method emerging inside governance-pace-
+      # layer regulatory contexts with no ready-made category for it.
+    canon_flag: "[CANON-framing; EXTRAP-metrics]"
+    confidence: 0.45
+    sources:
+      - {author: "Parvin, Alastair", work: "Architecture for the people, by the people (TED Talk)", year: 2013, confidence_class: High}
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — wikihouse.cc", year: 2011, confidence_class: High}
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: snap:wikihouse-2018-2026-skylark-maturation
+    era: LM
+    phase: dawn
+    year_range: [2018, 2026]
+    year_uncertainty: 5
+    regime: chaotic
+    state_variables:
+      - {name: capture_resistance_index, value: 0.72, canon_flag: "[CANON-framing; EXTRAP-metric]", confidence: 0.45, sources: [{author: "WikiHouse Foundation", work: "WikiHouse project materials — Skylark", year: 2020, confidence_class: Medium}], wave_source: wave-0}
+      - name: proletarianization_risk
+        value: 0.28
+        # Slightly improving: Skylark's maturation is, per the project's own
+        # framing, oriented toward a more reliable re-internalization loop
+        # (clearer documentation, tested assembly sequence).
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources: [{author: "Stiegler, Bernard", work: "Technics and Time, vol. 1", year: 1998, confidence_class: High}]
+        wave_source: wave-0
+      - name: heretic_density
+        value: 0.60
+        # Declining somewhat: Foundation formalisation and regulator/insurer
+        # engagement is itself a partial normalisation, trading heretic edge
+        # for institutional legitimacy.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources: [{author: "WikiHouse Foundation", work: "WikiHouse project materials — Skylark", year: 2020, confidence_class: Medium}]
+        wave_source: wave-0
+      - {name: coordination_yield_index, value: 0.35, canon_flag: "[EXTRAP]", confidence: 0.35, sources: [{author: "WikiHouse Foundation", work: "WikiHouse project materials — Skylark", year: 2020, confidence_class: Medium}], wave_source: wave-0}
+    archetype_distribution:
+      transformation: 0.45
+      continuation: 0.30
+      disciplined: 0.18
+      collapse: 0.07
+      # sum: 1.00 ✓
+    signposts:
+      - "a national building code adds a compliance pathway for open-source structural systems"
+      - "a mainstream lender underwrites a mortgage on a WikiHouse-built dwelling"
+      - "a housing association adopts the system for a multi-unit scheme"
+    brier_update:
+      prediction_id: pred:wikihouse-regulatory-pathway-by-2035
+      forecast_value: 0.30
+      realized_value: null
+      regime_tag: chaotic
+      forecast_style: fox
+      overconfidence_flag: false
+    pace_layer_mismatch_stress: true
+      # Regulatory/insurance/mortgage friction remains active; Foundation
+      # formalisation reduces but does not eliminate it.
+    canon_flag: "[CANON-framing; EXTRAP-metrics]"
+    confidence: 0.45
+    sources:
+      - {author: "WikiHouse Foundation", work: "WikiHouse project materials — Skylark", year: 2020, confidence_class: Medium}
+      - {author: "Dezeen / The Guardian / Wired", work: "Press coverage of WikiHouse (2011-2020s)", year: 2014, confidence_class: Medium}
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+tool_set_generations:
+  - generation_id: tools:wikihouse-2011-2018-chassis
+    year_range: [2011, 2018]
+    tools:
+      - "WikiHouse 'Chassis' interlocking-peg CNC-cut plywood building system"
+      - "Browser-based WikiHouse design-generator tooling (project-published)"
+      - "Open, share-alike design-file licence (Creative-Commons-style)"
+      - "CNC router fabrication (birch-faced sheet plywood)"
+    era: LM
+    notes: >
+      [CANON coarse grain] Chassis system as originally published; early
+      web-based design tooling; open licence release from earliest materials.
+
+  - generation_id: tools:wikihouse-2018-2026-skylark
+    year_range: [2018, 2026]
+    tools:
+      - "Skylark structural system (WikiHouse Foundation's maturing product line)"
+      - "WikiHouse Foundation formal governance and partner-engagement process"
+      - "Refined documentation for regulator/insurer engagement"
+    era: LM
+    notes: >
+      [EXTRAP on specifics; CANON that a later, more developed structural
+      system (Skylark) superseded Chassis as the primary product line]
+      Oriented toward the regulatory/insurance/mortgage friction documented
+      in the zombie_load_bearing Tension.
+
+organizational_history:
+  - form_id: org:wikihouse-informal-studio-project-2011
+    legal_form: "Informal open-source project, incubated at 00:/ (Architecture 00), London"
+    year_start: 2011
+    year_end: 2016
+    notes: >
+      [CANON coarse grain; exact incorporation/dissolution years [STUB],
+      not asserted with precision] Began within the 00:/ studio context
+      rather than as its own legal entity.
+
+  - form_id: org:wikihouse-foundation-nonprofit
+    legal_form: "WikiHouse Foundation (nonprofit/charitable stewardship body)"
+    year_start: 2016
+    year_end: null
+    notes: >
+      [EXTRAP on exact formation year] Formalisation into a dedicated
+      nonprofit was, per the project's own framing, motivated by the need
+      for an institutional counterparty regulators/insurers/lenders could
+      engage with — the organisational response to the zombie_load_bearing
+      Tension above.
+
+# ---- §3.11 Per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.30
+  # LOW-MODERATE: design-commons layer deterritorialised; each realised
+  # building is site-specific and locally regulated — higher than a pure-
+  # digital comparator (Low-Tech-Magazine 0.15).
+delanda_coding: 0.50
+  # MODERATE: design files, BOMs, and (with Skylark) a more standardised
+  # spec are explicit coding — deliberately kept simple for non-specialist
+  # assembly, so less rigidly coded than a licence-enforced system like
+  # Linux (0.70).
+black_box_depth: 0
+  # Fully open design files, CNC toolpaths, and instructions; anti-black-
+  # boxing is a stated design principle, matching the class parent.
+purification_index: 0.15
+  # LOW: refuses separation of design-competence from fabrication-
+  # competence from dwelling — constitutively linked by design intent.
+double_click_error: false
+  # Explicitly anti-transparent-transfer: downloading a file does not, by
+  # itself, produce a building — fabrication access and physical assembly
+  # are real, non-trivial steps.
+opp_strength: 0.35
+  # MODERATE-LOW: the OPP is compelling to a niche audience but not
+  # mandatory or dominant for any large downstream machine — most housing
+  # delivery still flows through conventional construction. Lower than the
+  # class parent's 0.50: housing has stronger institutional lock-in
+  # (regulation, finance) than most FOSH product domains.
+proletarianization_risk: 0.30
+  # MEDIUM-LOW — mirrors state_variables entry; see extended reasoning there.
+
+# ---- §3.12 Containment / dynamics ----
+place_id: null
+  # London-originated but not tied to one place; builds are site-specific,
+  # the machine itself is not contained in one place.
+dynamics_model: abm
+  # Distributed builders, fab-shop nodes, the Foundation, and (per
+  # Tensions) regulatory/insurer/lender agents interact locally with no
+  # global telos — same reasoning as the class parent.
+
+# ---- §3.13 Notable instances (class_card=false — no nested instances) ----
+# This card IS an instance card. No nested notable_instances authored.
+
+# ---- §3.14 Embeddings (computed downstream) ----
+schema_version: "v0.1"
+# semantic_emb: null   # computed Phase 2
+# state_emb: null      # computed Phase 2
+# graph_emb: null      # computed Phase 2

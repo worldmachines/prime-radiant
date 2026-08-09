@@ -1,0 +1,919 @@
+# Machine Card — AlphaFold (DeepMind Protein-Structure-Prediction Instrument, 2018)
+# Instance card: machine:deepmind-alphafold-instance-2018 — INSTANCE of class
+# machine:google-deepmind-ai-lab-2014 [DM, t_start=2014, ON DISK, verified].
+# Session 3.q (§1.7.c Instance cluster fill). Promoted to its own card because: motor is
+# flywheel/instrument-specific (not the class card's plain push); AlphaFold has its own
+# multi-phase trajectory (AF1 CASP13 2018 -> AF2 CASP14 2020 open era -> AF3 2024
+# restricted-release era) distinct from the lab's overall trajectory; and it is a
+# landmark instrument referenced independent of DeepMind's other products. The class
+# card covers DeepMind as an organization; this card covers AlphaFold specifically as
+# the named instrument that converted a 50-year open structural-biology problem into a
+# solved, freely queryable database — then partially reversed that openness in AF3.
+# Schema: schema_v0.1.md (v0.1, 2026-05-24). Authoring guide §C.1 DM, §B.1 promotion
+# criteria, §B.3 cross-era couplings, §B.9 motor/regime, §B.11 mode_set, §B.12 dm_current.
+#
+# COMPLIANCE NOTES: (C1) same-era targets (google-deepmind-ai-lab-2014, google-search-
+# advertising-1998, university-platform-bayh-dole-1980, mrna-vaccine-platform-consortium-
+# 2020 — verified on disk 2026-08-08 as DM, t_start=2020) in `couplings`; only MM targets
+# (post-humboldtian-research-university-1810, royal-society-1660, industrial-era-patent-
+# system-1790 — all pre-flighted) in `cross_era_couplings`. (C2) class_parent_id !=
+# successor_of — this is class membership not lineage; successor_of left empty. (C3) §8.1
+# arrow of time: every temporal_window[0] = max(t_active_start=2018, target.t_active_start).
+# (C4) no cross-class-era pattern needed — class parent shares this card's DM era. (C5)
+# Substrate.institutional not in enum; using [incorporeal, cognitive, semiotic] +
+# [STUB-substrate-enum-gap]. (C6) predicted-structure-count/CASP-score have no Smil
+# commodity mapping -> commodity: null + [STUB-commodity-enum-gap]. (C7) no notes/
+# wave_source on submodels per LIVE PATCHES §9. (C8) PolityScope.planetary not global.
+# (C9) ## Tensions block below, 4 entries. (C10) confidence 0.70-0.92.
+
+# ---- 3.1 identity / metadata ----
+id: machine:deepmind-alphafold-instance-2018
+name: "AlphaFold (DeepMind Protein-Structure-Prediction Instrument, 2018)"
+description: |
+  AlphaFold is the named protein-structure-prediction instrument built inside Google
+  DeepMind (machine:google-deepmind-ai-lab-2014) — distinct from the lab's other flagship
+  products (AlphaGo, Gemini) in that it converted a fifty-year open problem in structural
+  biology, the protein-folding problem, from an artisanal wet-lab discipline into a solved,
+  freely queryable computational database. Where the class card covers DeepMind as a
+  research-and-deployment organization spanning games, science, and commercial LLM
+  products, this card covers AlphaFold specifically: a named scientific instrument with
+  its own release history, its own funding-erosion externality on the field it draws from,
+  and its own trajectory from maximal openness to partial closure.
+
+  AlphaFold 1 debuted at CASP13 (Critical Assessment of protein Structure Prediction,
+  the biennial blind-prediction tournament structural biology has run since 1994) in
+  December 2018, dominating the free-modelling category. AlphaFold 2 followed at CASP14
+  in November 2020, reaching median accuracy competitive with experimental resolution —
+  the result the field had organized fifty years of tournament cycles to test for and had
+  not expected to see arrive this decade. The Nature paper (Jumper et al. 2021) and the
+  full open-sourcing of AlphaFold 2's code and trained weights (July 2021) let the wider
+  field build directly on the method within months (ColabFold and related community tools
+  followed the same year). The AlphaFold Protein Structure Database, built jointly with
+  EMBL-EBI, launched alongside the paper in July 2021 and expanded in July 2022 to roughly
+  200 million predicted structures — effectively the full UniProt catalog of proteins known
+  to science, offered free for academic and (with attribution) most other use. AlphaFold-
+  Multimer (Evans et al., bioRxiv preprint 2021) extended the method to multi-chain protein
+  complexes. On October 9, 2024, the Nobel Prize in Chemistry was awarded to Demis Hassabis
+  and John Jumper for AlphaFold, shared with David Baker for computational protein design —
+  the clearest external ratification available that this instrument, not just the lab
+  around it, is the load-bearing achievement.
+
+  Then the shape of the machine changed. AlphaFold 3 (Abramson et al., Nature, May 2024)
+  extended prediction to a much broader class of biomolecular interactions — proteins,
+  nucleic acids, ligands, ions — but was released initially only through a restricted
+  AlphaFold Server web interface: rate-limited, non-commercial-use only, no downloadable
+  weights, no full training code. This broke the precedent AlphaFold 1 and 2 had set and
+  that had substantially built the field's trust in DeepMind; structural biologists
+  organized public objection (open letters, Nature commentary) arguing that a tool whose
+  legitimacy rested on openness could not credibly restrict access to its successor without
+  cost. DeepMind partially reversed course with a code release in November 2024, but under
+  materially more restrictive non-commercial licensing terms than AlphaFold 2's. The
+  contrast — a research lab inside an advertising company gave away a fifty-year solved
+  problem, then narrowed the terms on the sequel — is the distinctive shape of this
+  machine and the organizing material for the Tensions block below.
+
+  Motor: flywheel, not the class card's plain push. The AlphaFold-specific loop: predicted
+  structures are queried by researchers → downstream structural and drug-discovery work
+  cites and builds on them → some of that work generates new experimentally-validated
+  structures that get deposited back into the Protein Data Bank (PDB) → those structures
+  become higher-quality training/validation data for the next model generation → accuracy
+  improves → more queries. A second flywheel arm operated specifically in the AF1/AF2 open
+  era: open weights → community tooling (ColabFold, protein-design pipelines) → lower
+  barrier to entry → more derivative work → more prestige and citation gravity for
+  DeepMind. AF3's restricted release is best read as this second arm stalling — the
+  ecosystem-tool flywheel that made AF2 the reference implementation cannot run the same
+  way on a web-only, no-weights release, which is itself the legitimacy_debt tension below.
+
+  Substrate: incorporeal (weights + inference pipeline + AlphaFold DB namespace) +
+  cognitive (structure-inference over multiple-sequence alignments and geometric
+  constraints) + semiotic (the Nature record, the pLDDT/PAE confidence vocabulary now
+  the field's shared idiom, the Nobel narrative). [STUB-substrate-enum-gap]:
+  Substrate.institutional is not in the v0.1 enum; AlphaFold functions quasi-
+  institutionally as the field's reference standard — recorded per LIVE PATCHES §9
+  rather than hallucinating an enum value.
+
+  dm_current = metamodernity (ennervated_necromancy: synthesis-attempt with oscillation),
+  DELIBERATELY DIFFERING from the class card's divergentism. The lab overall reads as the
+  rare positive DM-Day case; AlphaFold specifically shows the oscillation pattern instead
+  — a genuine attempt to hold open-science and commercial-protection logics together
+  (Nobel-prize public good, then rate-limited web server) without a stable resolution yet
+  visible. This class-vs-instance discrepancy is intentional: exactly the kind of
+  instance-specific divergence §B.1's promotion criteria require.
+
+  V0.2 GAP: no enum slot for a "prediction-confidence-treated-as-ground-truth" state
+  variable distinct from ontological_doubt_prevalence (calibrated for LLM hallucination,
+  not structural-biology calibration error); the telos_flow_contradiction tension below
+  is recorded in prose pending a schema extension request.
+
+  ## Tensions
+  - kind: zombie_load_bearing
+    counterparty: machine:post-humboldtian-research-university-1810
+    claim: AlphaFold's training and ongoing validation depend on a continuously growing
+      Protein Data Bank built from fifty years of publicly funded, individually
+      uncredited crystallographic and cryo-EM work inside university structural-biology
+      labs, and AlphaFold's apparent success is now the argument funders use to shrink
+      the wet-lab pipeline that produces the very ground-truth data the next model
+      generation needs.
+    rupture_signal: "annual new experimentally-determined PDB deposition count falls
+      below roughly 7,000/year (below the 2015-2020 baseline) for two consecutive years,
+      or a major structural-genomics funding program is discontinued with AlphaFold
+      cited as rationale."
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: machine:google-deepmind-ai-lab-2014
+    claim: AlphaFold 1 and 2 shipped with fully open code, weights, and a freely
+      queryable public database, earning the field's trust; AlphaFold 3 (2024) shipped
+      initially as a rate-limited, non-commercial web server with no downloadable
+      weights, breaking that precedent and drawing organized objection from the
+      structural-biology community that the November 2024 partial code release (under
+      materially more restrictive terms than AF2) only partially answered.
+    rupture_signal: "AlphaFold 3 full model weights and training code are released
+      under a permissive license comparable to AlphaFold 2's (unrestricted academic
+      and commercial redistribution), or conversely a further DeepMind scientific tool
+      ships web-only with no code release at all within two years of launch."
+    phase: rupturing
+  - kind: telos_flow_contradiction
+    counterparty: machine:mrna-vaccine-platform-consortium-2020
+    claim: AlphaFold's stated telos is calibrated structure prediction — its pLDDT and
+      PAE scores are per-residue statistical confidence estimates, not certifications
+      of experimental truth — but downstream pharmaceutical and vaccine-antigen-design
+      pipelines increasingly treat high-confidence AlphaFold output as sufficient
+      structural ground truth on its own, contradicting the tool's own documented
+      epistemic status.
+    rupture_signal: "a published drug candidate or vaccine immunogen design is
+      retracted, or fails a clinical stage, specifically because it relied on an
+      AlphaFold-only predicted structure that was never experimentally confirmed."
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: "intrinsically disordered protein regions and large multi-chain
+      complexes (no dedicated Machine card; recorded as free text per §5 — no card in
+      this catalog covers protein disorder or complex assembly as its own machine)"
+    claim: AlphaFold's accuracy is weakest exactly where biological and pharmaceutical
+      need is greatest — intrinsically disordered regions, transient conformational
+      states, antibody-antigen interfaces, and large multi-protein complexes — producing
+      a widening gap between the tool's confident public reputation (reinforced by the
+      Nobel Prize) and its actual reliability frontier on the cases downstream users
+      most want solved.
+    rupture_signal: "AlphaFold 3's median accuracy on a standardized antibody-antigen
+      or disordered-region benchmark in a CASP or CAPRI assessment round remains more
+      than 20 percentage points below its accuracy on single-chain globular domains,
+      across two consecutive assessment cycles."
+    phase: loading
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:google-deepmind-ai-lab-2014
+wave_source: wave-9-atlas-dm-alphafold-instance
+canon_flag: "[CANON]"
+sources:
+  - author: "Senior, Andrew W. et al."
+    work: "Improved protein structure prediction using potentials from deep learning (Nature 577)"
+    year: 2020
+    confidence_class: High
+    confidence: 0.92
+  - author: "Jumper, John et al."
+    work: "Highly accurate protein structure prediction with AlphaFold (Nature 596)"
+    year: 2021
+    confidence_class: High
+    confidence: 0.95
+  - author: "Varadi, Mihaly et al."
+    work: "AlphaFold Protein Structure Database: massively expanding the structural coverage of protein-sequence space (Nucleic Acids Research 50)"
+    year: 2022
+    confidence_class: High
+    confidence: 0.90
+  - author: "Abramson, Josh et al."
+    work: "Accurate structure prediction of biomolecular interactions with AlphaFold3 (Nature 630)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.92
+  - author: "Evans, Richard et al."
+    work: "Protein complex prediction with AlphaFold-Multimer (bioRxiv preprint)"
+    year: 2021
+    confidence_class: Medium-High
+    confidence: 0.80
+  - author: "Nobel Committee for Chemistry"
+    work: "Press release: The Nobel Prize in Chemistry 2024"
+    year: 2024
+    confidence_class: High
+    confidence: 0.98
+  - author: "Berman, Helen M. et al."
+    work: "The Protein Data Bank (Nucleic Acids Research 28)"
+    year: 2000
+    confidence_class: High
+    confidence: 0.88
+  - author: "Callaway, Ewen"
+    work: "Nature News coverage of the AlphaFold3 release and the structural-biology community's response"
+    year: 2024
+    confidence_class: Medium
+    confidence: 0.72
+  - author: "Atlas (Prime Radiant)"
+    work: "research/09-atlas/dm-mm-industrial-stubs/findings.md (DM-37 parent-card context; AlphaFold instance derivation)"
+    year: 2026
+    confidence_class: High
+    confidence: 0.80
+confidence: 0.87
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal   # trained model weights + inference pipeline + AlphaFold DB namespace
+  - cognitive     # structure-inference reasoning over MSAs + geometric/attention constraints
+  - semiotic      # pLDDT/PAE confidence vocabulary; Nature publication record; Nobel narrative
+# [STUB-substrate-enum-gap]: Substrate.institutional not in enum; AlphaFold functions as
+# a de facto institutional reference standard for the structural-biology field (C5).
+plasticity: plastic
+# AF1 (2018) -> AF2 Evoformer architecture (2020) -> AlphaFold-Multimer (2021) ->
+# AF3 diffusion-based architecture (2024): four major architectural generations in six years.
+has_interiority: true
+# Per-residue pLDDT confidence scores + predicted aligned error (PAE) matrices are the
+# model's own uncertainty telemetry, published alongside every structure prediction.
+actant_type: infrastructure
+# AlphaFold is a scientific instrument/infrastructure product, not itself an organization
+# — the organization is the class parent (Google DeepMind AI Lab).
+mode_set:
+  - TEC   # the prediction method itself: Evoformer/diffusion architecture as machine-technique
+  - ATT   # Nobel-prize narrative; "solved protein folding" attention-capture in science media
+  - LAW   # AF3 license terms (non-commercial web-only, then restrictive code release) as a
+          # LAW-mode artifact directly contested by the structural-biology community
+
+gravitational_weight: 0.80
+# High but slightly below the parent lab's 0.88 (DM-37): AlphaFold is the dominant node
+# specifically within structural biology / computational biotech, not across all of DM-Day AI.
+# gravitational_type DERIVED — do NOT set.
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+# AlphaFold operates at infrastructure pace for the structural-biology field: the DB and
+# method have become substrate other DM/LM machines (drug discovery, vaccine design) build on.
+regime: complex
+machine_lifespan: 45
+# [EXTRAP] DM AI-scientific-instrument typological half-life; below the parent lab's 50yr
+# estimate to reflect narrower single-instrument scope; Pydantic v0.1 lower bound=25.
+motor: flywheel
+# NOT the class card's plain push. See description: query -> downstream validated
+# structures -> better training data -> better accuracy -> more query, PLUS a stalled
+# second arm (open weights -> community tooling -> prestige) specific to the AF1/AF2 era.
+heavy_or_light: light
+# Operational grammar is incorporeal (weights, predictions, database); heavy TPU/GPU
+# training compute is externalized to Google/Alphabet's infrastructure (class parent).
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: structural_biology_wet_lab_funding_erosion
+    target_regimes: [structural-genomics-funding, cryo-em-crystallography-labs, phd-training-pipeline]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-alphafold-instance
+  - name: open_science_vs_commercial_protection_af3_licensing
+    target_regimes: [ai-model-release-norms, scientific-software-licensing, open-source-biotech-tools]
+    intensity: 0.78
+    pace_layer: culture
+    polity_scope: planetary
+    wave_source: wave-9-atlas-dm-alphafold-instance
+  - name: ip_inventorship_disputes_ai_assisted_discovery
+    target_regimes: [patent-law, ai-inventorship-doctrine, biotech-ip]
+    intensity: 0.58
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas-dm-alphafold-instance
+pressure_response: reform
+# The November 2024 partial code release after community objection is a reform response —
+# a concession within the existing commercial-protection logic, not a full restructure
+# back to AF2-style openness.
+transition_pathway: substrate_jump
+# The defining move: computational prediction substituting for physical crystallography/
+# cryo-EM determination is a literal substrate jump (corporeal wet-lab technique ->
+# incorporeal computational technique), distinct from the class card's generic reconfiguration.
+geels_level: landscape
+# AlphaFold IS the landscape-defining event for structural biology's tep6 irruption —
+# it redefined the field's assumed capability frontier, analogous to how S3 defines the
+# DM-Day object-storage landscape (card-authoring-guide.md §C.1 DM pitfalls).
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep6_ai_biotech
+# UNLIKE the class card (tep5 primary / tep6 secondary): AlphaFold specifically is the
+# canonical tep6_ai_biotech irruption instance, more so than the lab's LLM/Gemini work.
+tep_paradigm_secondary: tep5_ict
+tep_paradigm_contested: true
+# Genuine debate whether AI-biotech constitutes a fully separate techno-economic paradigm
+# yet or remains an application layer on tep5 ICT infrastructure.
+tep_phase: frenzy
+# Past the initial irruption (CASP14 2020); now in rapid proliferation — competing tools
+# (OpenFold, ESMFold, RoseTTAFold, Chai-1, Boltz) and capital investment following the break.
+tep_period: installation
+kondratiev_wave: K6
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+# UK (DeepMind London) — same core geography as the class parent.
+wallerstein_position_functional: core
+# AlphaFold output defines the frontier of computational structural biology.
+dm_current: metamodernity
+# DELIBERATELY DIFFERS from the class card's divergentism — see description for the
+# instance-specific oscillation argument (open-science commitment vs. AF3 commercial
+# protection, held together without a stable resolution).
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2016
+# [EXTRAP] Internal DeepMind protein-structure research effort understood to have begun
+# roughly 2016, ahead of the CASP13 (2018) public debut; exact internal start date not
+# independently published, so flagged EXTRAP rather than asserted as CANON.
+t_active_start: 2018
+# AlphaFold 1 debuts publicly at CASP13, December 2018 — the DM-Day form begins here.
+t_active_end: null
+# Ongoing; AlphaFold 3 (2024) is the current generation.
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: protein_data_bank_and_uniprot_training_corpus
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Jumper, John et al."
+        work: "Highly accurate protein structure prediction with AlphaFold (Nature 596)"
+        year: 2021
+        confidence: 0.95
+      - author: "Berman, Helen M. et al."
+        work: "The Protein Data Bank (Nucleic Acids Research 28)"
+        year: 2000
+        confidence: 0.88
+
+  - name: google_tpu_training_compute
+    flow_type: energy
+    commodity: electricity
+    quantity: null
+    # [STUB] AlphaFold-specific training electricity draw not independently reported;
+    # AF2 training reportedly used on the order of ~100-200 TPUv3 cores for several weeks
+    # [EXTRAP], a small fraction of Google's total AI compute footprint.
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md (DM-37 compute context)"
+        year: 2026
+        confidence: 0.62
+
+  - name: alphabet_advertising_revenue_rd_subsidy
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    # [STUB] AlphaFold-specific R&D allocation not broken out from Alphabet/DeepMind
+    # totals; routed via the class card's ~$10B/yr Alphabet AI R&D estimate [EXTRAP].
+    unit: usd/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md (DM-37 parent card R&D context)"
+        year: 2026
+        confidence: 0.60
+
+outputs:
+  - name: alphafold_protein_structure_database_predictions
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    # [STUB-commodity-enum-gap] predicted-structure count not in Smil commodity enum
+    quantity: 200000000.0
+    # ~200 million predicted structures (July 2022 expansion), matching the class card's
+    # published figure for consistency across the DeepMind cluster.
+    unit: predicted_structures
+    year: 2022
+    is_flow: true
+    programmer_machine_id: machine:deepmind-alphafold-instance-2018
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "batch-release"
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Varadi, Mihaly et al."
+        work: "AlphaFold Protein Structure Database (Nucleic Acids Research 50)"
+        year: 2022
+        confidence: 0.90
+
+  - name: casp13_casp14_tournament_benchmark_results
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:deepmind-alphafold-instance-2018
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Senior, Andrew W. et al."
+        work: "Improved protein structure prediction using potentials from deep learning (Nature 577)"
+        year: 2020
+        confidence: 0.92
+
+  - name: alphafold3_restricted_web_server_access
+    # The AF3-era output channel: non-commercial, rate-limited AlphaFold Server queries,
+    # in contrast to AF1/AF2's downloadable weights. Directly material to legitimacy_debt.
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:deepmind-alphafold-instance-2018
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "rate-limited web access"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Callaway, Ewen"
+        work: "Nature News coverage of the AlphaFold3 release and community response"
+        year: 2024
+        confidence: 0.72
+
+  - name: nobel_prize_prestige_and_narrative_signal
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:deepmind-alphafold-instance-2018
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.95
+    sources:
+      - author: "Nobel Committee for Chemistry"
+        work: "Press release: The Nobel Prize in Chemistry 2024"
+        year: 2024
+        confidence: 0.98
+
+target: "predict protein (and, from AF3, broader biomolecular-complex) structure to
+  near-experimental accuracy and make it freely queryable as a public good for biological
+  research, while — from 2024 — navigating unresolved tension between that open-science
+  founding commitment and commercial protection of the frontier method embodied in AlphaFold 3."
+
+# ---- couplings (intra-DM; C1: only DM->DM targets here) ----
+couplings:
+  - id: coupling:alphafold-instance-of-deepmind-class
+    target_id: machine:google-deepmind-ai-lab-2014
+    kind: instance_of
+    strength: 1.0
+    temporal_window: [2018, null]
+    canon_flag: "[CANON]"
+    confidence: 0.98
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-alphafold-instance
+
+  - id: coupling:alphafold-revenue-subsidized-by-google-search-advertising
+    # Alphabet ad revenue subsidizes AlphaFold's compute/researcher costs — the
+    # "research lab inside an advertising company" framing grounding the tensions below.
+    target_id: machine:google-search-advertising-1998
+    kind: revenue_subsidized_by
+    strength: 0.68
+    temporal_window: [2018, null]
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    confidence: 0.70
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-alphafold-instance
+
+  - id: coupling:alphafold-substrate-for-university-tech-transfer
+    # Drug-target identification feeds university tech-transfer/licensing under Bayh-Dole.
+    target_id: machine:university-platform-bayh-dole-1980
+    kind: substrate_for
+    strength: 0.62
+    temporal_window: [2021, null]
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    confidence: 0.68
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-alphafold-instance
+
+  - id: coupling:alphafold-enables-mrna-vaccine-antigen-design
+    # Predicted structures inform rational antigen design for post-COVID-19 mRNA platforms.
+    target_id: machine:mrna-vaccine-platform-consortium-2020
+    kind: enables
+    strength: 0.55
+    temporal_window: [2021, null]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.58
+    causal_kind: structural
+    wave_source: wave-9-atlas-dm-alphafold-instance
+
+# ---- cross-era couplings (DM -> MM; >=1 required; this card has 3) ----
+# P29 CHECK: every kind below is CrossEraCouplingKind (schema §11.19) — verified.
+# C3 arrow-of-time: all temporal_window[0] = max(2018, target.t_active_start) = 2018.
+cross_era_couplings:
+  # 1. parasitic_extraction -> post-humboldtian-research-university-1810 (MM; t_start=1810).
+  - id: cross_era:alphafold-parasitic-extraction-humboldtian-university
+    target_id: machine:post-humboldtian-research-university-1810
+    kind: parasitic_extraction
+    path_type: semiotic
+    temporal_window: [2018, null]
+    strength: 0.80
+    severity_scalar: 0.72
+    confidence: 0.80
+    observable_signal: >-
+      AlphaFold's training/evaluation data is the Protein Data Bank (est. 1971; Berman
+      et al. 2000), assembled from fifty-plus years of publicly funded university
+      crystallography, NMR, and cryo-EM work whose contributing crystallographers receive
+      no royalty or attribution stream from AlphaFold's use. DeepMind's corpus assembly is
+      deliberate and does not sustain the tenure-track or grant-funding system that
+      produces the underlying data — the structural basis of the zombie_load_bearing
+      tension: AlphaFold's success is now cited as an argument to shrink that funding.
+    programmer_machine_id: machine:deepmind-alphafold-instance-2018
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. adapted_inheritance <- royal-society-1660 (MM; t_start=1662): peer-review/CASP
+  #    tournament tradition reterritorializes to validate an AI claim it wasn't designed for.
+  - id: cross_era:alphafold-adapted-inheritance-royal-society
+    target_id: machine:royal-society-1660
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2018, null]
+    strength: 0.68
+    severity_scalar: 0.55
+    confidence: 0.68
+    observable_signal: >-
+      CASP (running since 1994) is structurally a blind-adjudicated tournament in the
+      lineage the Royal Society (est. 1660) pioneered: public claims tested by an
+      independent panel rather than asserted unilaterally. AlphaFold's legitimacy rests
+      on winning this tournament (CASP13, CASP14) plus subsequent Nature peer review
+      (Jumper 2021; Abramson 2024) — the MM peer-review apparatus reterritorializes to
+      validate a DM-Day AI claim it was never designed to adjudicate.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. zombie_dependency -> industrial-era-patent-system-1790 (MM; t_start=1790).
+  - id: cross_era:alphafold-zombie-dependency-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [2018, null]
+    strength: 0.58
+    severity_scalar: 0.52
+    confidence: 0.60
+    observable_signal: >-
+      The 1790-era patent/copyright doctrine, built for individual human authorship of
+      physical inventions or texts, cannot resolve inventorship or IP status for an
+      AlphaFold-predicted structure or a drug candidate identified using one. AF3's Nov
+      2024 restrictive license is an attempt to route around this doctrinal gap via
+      contract law rather than patent doctrine — the MM patent system persists as a
+      zombie substrate AlphaFold's commercial exploitation depends on without the
+      doctrine having been updated to actually govern the case.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# AlphaFold is an instance card with no formal lineage-successor relationship; still active.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required when successor_of is empty (§12.1.11)
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.85
+    # Very high: AlphaFold DB is the obligatory passage point for routine structure
+    # queries across structural biology; CASP13/14 wins plus Nobel Prize confirm dominance.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Nobel Committee for Chemistry"
+        work: "Press release: The Nobel Prize in Chemistry 2024"
+        year: 2024
+        confidence: 0.98
+    wave_source: wave-1-latour
+
+  - name: gravitational_weight
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "research/09-atlas/dm-mm-industrial-stubs/findings.md DM-37 context"
+        year: 2026
+        confidence: 0.80
+    wave_source: wave-9-atlas-dm-alphafold-instance
+
+  - name: plasticity_demand
+    value: 0.82
+    # High: AF1 -> AF2 Evoformer -> AlphaFold-Multimer -> AF3 diffusion architecture —
+    # four major architectural generations in six years.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Abramson, Josh et al."
+        work: "Accurate structure prediction of biomolecular interactions with AlphaFold3 (Nature 630)"
+        year: 2024
+        confidence: 0.90
+    wave_source: wave-9-atlas-dm-alphafold-instance
+
+  - name: heretic_density
+    value: 0.35
+    # Moderate: AF1/AF2 were maximally heretical against wet-lab consensus at launch
+    # (0.80 in the dawn snapshot below); by 2026 AlphaFold is mainstream and Nobel-
+    # endorsed, though AF3's licensing choice has generated a NEW, different kind of
+    # internal-community friction (heretical relative to DeepMind's own founding norms).
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Callaway, Ewen"
+        work: "Nature News coverage of the AlphaFold3 release and community response"
+        year: 2024
+        confidence: 0.72
+    wave_source: wave-0
+
+  - name: capture_resistance_index
+    value: 0.42
+    # Moderate, declining from a high AF1/AF2-era peak (0.75, see snapshot 2) due to
+    # AF3's restricted web-server-only, non-downloadable-weights release model.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Callaway, Ewen"
+        work: "Nature News coverage of the AlphaFold3 release and community response"
+        year: 2024
+        confidence: 0.72
+    wave_source: wave-0
+
+  - name: narrative_coherence
+    value: 0.85
+    # High: Nobel Prize Oct 2024 is unusually strong narrative ratification, though the
+    # AF3 licensing controversy is a live counter-narrative recorded in the tensions block.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Nobel Committee for Chemistry"
+        work: "Press release: The Nobel Prize in Chemistry 2024"
+        year: 2024
+        confidence: 0.98
+    wave_source: wave-0
+
+# ---- phase snapshots (2 snapshots: CASP debut through open Nature/Nobel era -> AF3 contestation) ----
+phase_snapshots:
+  - id: snapshot:alphafold-2018-2024-dm-day-casp-through-open-nobel
+    era: DM
+    phase: day
+    year_range: [2018, 2024]
+    year_uncertainty: 1
+    regime: complex
+    # Spans CASP13 debut (Dec 2018, heretic vs. wet-lab consensus, opp_strength low) through
+    # CASP14/Nature 2021 open-source release and the Oct 2024 Nobel Prize (opp_strength peak,
+    # heretic_density declining as the method becomes credentialed mainstream). Collapsed to
+    # one snapshot per the §11 line budget; the trajectory is carried in per-variable comments.
+    state_variables:
+      - name: heretic_density
+        value: 0.50
+        # Started HIGH (~0.80) at CASP13 debut — beating decades of physics-based methods was
+        # a radical departure from wet-lab consensus — declining to ~0.50 by the Nature 2021 /
+        # Nobel 2024 end of this window as AlphaFold becomes credentialed mainstream.
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Senior, Andrew W. et al."
+            work: "Improved protein structure prediction using potentials from deep learning (Nature 577)"
+            year: 2020
+            confidence: 0.90
+        wave_source: wave-0
+      - name: opp_strength
+        value: 0.85
+        # PEAK OPP: near-experimental accuracy + open code/weights + free public database
+        # make AlphaFold 2 the default reference tool for the field almost immediately.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Jumper, John et al."
+            work: "Highly accurate protein structure prediction with AlphaFold (Nature 596)"
+            year: 2021
+            confidence: 0.92
+        wave_source: wave-1-latour
+      - name: capture_resistance_index
+        value: 0.75
+        # HIGH: full open-sourcing of code and weights (July 2021) + freely queryable DB +
+        # community tooling (ColabFold) built directly on the release — this era's peak.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Varadi, Mihaly et al."
+            work: "AlphaFold Protein Structure Database (Nucleic Acids Research 50)"
+            year: 2022
+            confidence: 0.90
+        wave_source: wave-0
+      - name: narrative_coherence
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Nobel Committee for Chemistry"
+            work: "Press release: The Nobel Prize in Chemistry 2024"
+            year: 2024
+            confidence: 0.98
+        wave_source: wave-0
+    class_agency_delta:
+      Structural-Biology-Researchers: 0.75
+      # Very large productivity/agency gain: routine structure prediction becomes free
+      # and near-instant rather than requiring months of wet-lab work per structure.
+      Wet-Lab-Crystallographers: -0.35
+      # Meaningful contraction in demand for routine structure determination, though
+      # novel/disordered/complex cases still require experimental work.
+      Pharmaceutical-Drug-Discovery-Teams: 0.55
+      # New target-identification and structure-based-design pipelines open up.
+    throughputs:
+      - name: "AlphaFold DB expands to ~200 million predicted structures, July 2022"
+        flow_type: information
+        commodity: null
+        # [STUB-commodity-enum-gap] predicted-structure count not in Smil commodity enum
+        quantity: 200000000.0
+        unit: predicted_structures
+        year: 2022
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Varadi, Mihaly et al."
+            work: "AlphaFold Protein Structure Database (Nucleic Acids Research 50)"
+            year: 2022
+            confidence: 0.90
+    pace_layer_mismatch_stress: false
+    # Regulatory/governance attention had not yet caught up to routine-use risk in this window.
+    regime_fragility_counter: 1
+    signposts:
+      - "nobel_prize_chemistry_2024_hassabis_jumper_alphafold"
+      - "alphafold_db_expands_to_200m_structures_2022"
+      - "alphafold_multimer_extends_prediction_to_protein_complexes_2021"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Jumper, John et al."
+        work: "Highly accurate protein structure prediction with AlphaFold (Nature 596)"
+        year: 2021
+        confidence: 0.92
+      - author: "Nobel Committee for Chemistry"
+        work: "Press release: The Nobel Prize in Chemistry 2024"
+        year: 2024
+        confidence: 0.98
+    wave_source: wave-9-atlas-dm-alphafold-instance
+
+  - id: snapshot:alphafold-2024-2026-dm-day-af3-restricted-contestation
+    era: DM
+    phase: day
+    year_range: [2024, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.42
+        # Drop from the 0.75 open-era peak: AF3's rate-limited, no-downloadable-weights
+        # web server release model.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Callaway, Ewen"
+            work: "Nature News coverage of the AlphaFold3 release and community response"
+            year: 2024
+            confidence: 0.72
+        wave_source: wave-0
+      - name: heretic_density
+        value: 0.42
+        # Renewed friction, but now directed AT DeepMind by its own former constituency
+        # (the structural-biology community) rather than DeepMind being the heretic itself.
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Callaway, Ewen"
+            work: "Nature News coverage of the AlphaFold3 release and community response"
+            year: 2024
+            confidence: 0.72
+        wave_source: wave-0
+      - name: opp_strength
+        value: 0.82
+        # Still dominant despite the controversy — no rival tool has displaced AlphaFold
+        # as the field's default reference, though open alternatives are gaining attention.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation 2025-2026"
+            year: 2026
+            confidence: 0.75
+        wave_source: wave-1-latour
+    class_agency_delta:
+      Structural-Biology-Researchers: 0.45
+      # Still net-positive but constrained relative to the AF2 era: AF3's most advanced
+      # capability is only reachable via rate-limited API, not local deployment.
+      Competing-Open-Source-Tool-Developers: 0.60
+      # Teams building OpenFold, ESMFold-descended, Boltz, and Chai-1 gain relative
+      # attention and adoption as open alternatives to a partially closed AlphaFold 3.
+    pace_layer_mismatch_stress: true
+    # Community governance norms (open-science expectation) clash directly with the
+    # commercial-protection logic of the AF3 release decision; regulatory/IP doctrine
+    # (industrial-era-patent-system-1790 cross-era coupling) also lags the actual dispute.
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.50
+      collapse: 0.05
+      disciplined: 0.30
+      transformation: 0.15
+    signposts:
+      - "alphafold3_full_weights_released_under_a_permissive_license"
+      - "structural_biology_community_pressure_forces_a_further_deepmind_policy_reversal"
+      - "a_published_drug_candidate_retracted_for_relying_on_an_unvalidated_af_only_structure"
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Abramson, Josh et al."
+        work: "Accurate structure prediction of biomolecular interactions with AlphaFold3 (Nature 630)"
+        year: 2024
+        confidence: 0.92
+      - author: "Callaway, Ewen"
+        work: "Nature News coverage of the AlphaFold3 release and community response"
+        year: 2024
+        confidence: 0.72
+    wave_source: wave-7-brander
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: alphafold-gen1-2-casp-through-open-nature-2018-2023
+    year_range: [2018, 2023]
+    tools:
+      - alphafold1_casp13_distance_matrix_prediction_2018
+      - alphafold2_evoformer_attention_architecture_2020
+      - alphafold_source_code_and_weights_open_release_2021
+      - alphafold_db_public_launch_with_embl_ebi_2021
+      - alphafold_multimer_complex_prediction_2021
+      - alphafold_db_200m_structure_expansion_2022
+    era: DM
+    notes: "AF1 dominates CASP13, Dec 2018 (Senior et al. Nature 2020). AF2 CASP14 Nov 2020 near-experimental accuracy; Nature paper + full open-source code/weights Jul 2021; AlphaFold DB launch w/ EMBL-EBI Jul 2021, expands to ~200M structures Jul 2022. AlphaFold-Multimer extends to complexes. Community tools (ColabFold) built directly on the open release within months."
+
+  - generation_id: alphafold-gen3-af3-restricted-contestation-2024-2026
+    year_range: [2024, 2026]
+    tools:
+      - alphafold3_diffusion_based_architecture_2024
+      - alphafold_server_rate_limited_non_commercial_web_access_2024
+      - alphafold3_partial_code_release_restrictive_license_2024
+    era: DM
+    notes: "AF3 Nature paper May 2024 (Abramson et al.), extends prediction to broader biomolecular complexes. Initial release: rate-limited, non-commercial-only AlphaFold Server web interface, no downloadable weights. Structural-biology community organizes public objection. Partial code release Nov 2024 under materially more restrictive non-commercial license than AF2's. Nobel Prize in Chemistry Oct 9 2024 (Hassabis + Jumper) falls within this same contested window."
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: alphafold-org-deepmind-google-deepmind-instrument-2016-present
+    legal_form: "Research program, then flagship scientific instrument, of DeepMind / Google DeepMind (Alphabet subsidiary throughout)"
+    year_start: 2016
+    year_end: null
+    notes: >-
+      Internal DeepMind research effort from ~2016; public debut CASP13 (Dec 2018) and
+      CASP14 (Nov 2020); Nature publication + full open-sourcing of code/weights, Jul 2021;
+      AlphaFold DB launched w/ EMBL-EBI Jul 2021, expanded ~200M structures Jul 2022;
+      folded into Google DeepMind at the Apr 2023 lab merger (see class card); Nobel Prize
+      in Chemistry Oct 9 2024 (Hassabis + Jumper); AlphaFold 3 (May 2024) released initially
+      via a restricted, non-commercial AlphaFold Server, with partial code release under a
+      more restrictive license following community objection, Nov 2024.
+
+# ---- per-Machine indices ----
+delanda_territorialization: 0.55
+# Moderate: DB namespace/pLDDT vocabulary create some lock-in, but AF1/AF2's open
+# release deliberately minimized capture; well below S3-style data-gravity; AF3 may raise this.
+delanda_coding: 0.68
+# CASP tournament rules + Nature peer review + (from AF3) Server terms-of-use jointly
+# code what counts as a valid, citable prediction.
+black_box_depth: 7
+# Deep but not maximal: architecture/training published in detail (Jumper 2021; Abramson
+# 2024), unlike a fully opaque commercial model, though AF3 data curation isn't fully disclosed.
+purification_index: 0.45
+# Moderate: presents "solved protein folding" cleanly, while coupling_divergence
+# (disordered regions, complexes) shows the claim is narrower than the popular narrative.
+double_click_error: true
+# pLDDT/PAE scores are calibrated uncertainty, but users routinely treat high-confidence
+# predictions as validated fact — the telos_flow_contradiction tension exactly.
+opp_strength: 0.85
+proletarianization_risk: null
+# Field is LM-relevant per oq-6-14 patch; null for this DM card.
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- schema version ----
+schema_version: v0.1

@@ -1,0 +1,1159 @@
+# Machine Card — Spotify Podcast (Instance, 2019-)
+# Instance card: machine:spotify-podcast-instance-2019
+# CLASS PARENT: machine:broadcast-media-bbc-rca-1922 (MM class; deliberate cross-class-era instance)
+#
+# WHY A CROSS-CLASS-ERA INSTANCE (read before editing):
+# The session 3.q batch plan originally named `spotify-music-platform-2008` as this card's class
+# parent. The supervisor verified that id is NOT on disk — do not reference it anywhere in this
+# file or elsewhere. This card instead deliberately classes UNDER the MM broadcast-media card
+# (machine:broadcast-media-bbc-rca-1922, t_active_start=1922), even though this instance is DM
+# (parent_machine: DM). Schema §12.1.12 enforces only that class_card=false ⟹ class_parent_id is
+# set; it does NOT require class_parent and instance to share an era. The precedent for this
+# pattern on disk is machine:tesla-energy-platform-instance-2015 (DM instance, MM class parent
+# machine:national-electrical-grid-insull-1882).
+# The choice is substantive, not just permitted: podcasting is broadcast radio's direct lineage
+# (open-mic amateur radio -> RSS "amateur" podcasting is the historiography Berry 2006 traces), and
+# Spotify's 2019-onward podcast strategy is legible as an attempt to reimport the BROADCAST
+# typology — spectrum-scarcity-style exclusivity, appointment/star programming, advertiser-funded
+# mass-audience aggregation — onto a medium (open-RSS podcasting) that had none of those
+# constraints. The class card owns spectrum, schedule, and advertiser-funded mass audience born of
+# physical scarcity (licensed transmitters, finite channels); THIS instance owns catalogue
+# exclusivity manufactured over an open, non-scarce protocol, algorithmic recommendation in place
+# of a schedule, and an industrialized creator-supply funnel (Anchor) in place of a broadcast
+# license. Because class parent and instance sit in different eras, a mandatory
+# `cross_era_couplings` entry of kind `adapted_inheritance` targeting the class parent is included
+# below per the task brief.
+#
+# WHAT THIS CARD OWNS (vs. its class parent, vs. Spotify-the-company generally):
+# This is NOT a general "Spotify" or "music streaming" card — no such card is on disk this
+# session and none is referenced here. This card is scoped narrowly to the SPOTIFY PODCAST
+# VERTICAL from the 2019 acquisition wave onward: the Gimlet Media / Anchor / Parcast acquisitions
+# (2019), The Ringer (2020), the Joe Rogan Experience exclusive licensing deal (2020) and the
+# January 2022 Neil Young / vaccine-misinformation controversy that followed, the 2023 strategic
+# retreat (podcast-division layoffs, Parcast/Gimlet studio merger, show cancellations), the
+# February 2024 Rogan deal renegotiation to non-exclusive multi-platform distribution, and the
+# 2024-2026 pivot toward video podcasts and the Spotify Partner Program creator-monetization
+# scheme. The class card (broadcast-media-bbc-rca-1922) owns the general MM electro-mechanical
+# broadcast typology (transmitters, spectrum licensing, national-audience aggregation); this
+# instance owns the specific DM-Day maneuver of buying exclusivity over an already-open,
+# non-scarce distribution protocol, and the partial reversal of that maneuver.
+#
+# CONSTRAINT COMPLIANCE LOG
+# C1 — DM->DM couplings (Apple, YouTube, ICANN/IETF/W3C, Google ad-tech lineage) -> intra-era
+#      `couplings`. The ONLY MM targets (class parent broadcast-media; industrial-era-patent-system
+#      for licensing/copyright substrate; bell-system-att for carriage-vs-content doctrine) ->
+#      `cross_era_couplings`. No LM targets used this card (none of the material load-bears an
+#      LM claim honestly; omitting rather than forcing one per §B.7).
+# C2 — class_card: false; class_parent_id: machine:broadcast-media-bbc-rca-1922 (cross-class-era,
+#      explained above). Mandatory adapted_inheritance cross_era_couplings entry included.
+# C3 — Substrate enum gap: no 'institutional' SubstrateType exists (v0.1). Spotify's licensing-
+#      contract and creator-monetization apparatus is substrate that lacks an enum slot; using
+#      [incorporeal, cognitive, semiotic, social] + [STUB-substrate-enum-gap] note below.
+# C4 — motor: push (not flywheel). Rationale in §3.4 comment block below — this card models a
+#      deliberate, capital-driven maneuver to IMPORT closed-platform logic onto an already-open
+#      medium, not an organic two-sided network-effect loop; per guide §B.9 "DM machines: push
+#      (independent small-scale forces). DO NOT wire causal edges FROM push-source nodes."
+# C5 — Commodity: capital_florin for all monetary throughputs (informal/wave-source convention on
+#      disk); electricity/etc. not applicable — no hardware/energy throughput on this card.
+#      Deal-value throughputs where the public figure is disputed are left quantity: null + [STUB]
+#      per the fabrication warning (the widely-reported Joe Rogan figure is one such case).
+# C6 — PolityScope.planetary (NOT 'global') used throughout landscape_pressure.
+# C7 — No notes/wave_source fields added to submodels (LandscapePressure, Throughput, Coupling,
+#      StateVariable, InstanceRef); all such color is absorbed into description prose or `#`
+#      comments per the live patch note.
+# C8 — class_parent_id enforced per §12.1.12: class_card=false ⟹ class_parent_id required. Set.
+# C9 — Fabrication discipline: no invented deal values, listener counts, or margin percentages.
+#      All dollar figures below are SEC-6-K-sourced or multiply-reported trade-press figures with
+#      citations; the disputed Rogan 2020 figure and current podcast-segment revenue are left
+#      quantity: null + [STUB] rather than asserted.
+# C10 — confidence range 0.55-0.92 (SEC-filing-sourced acquisition prices highest confidence;
+#       forward-looking/diagnostic claims like divergence_index and pluralism_index lowest).
+#
+# Schema: schema.py (v0.1) | Authoring guide: card-authoring-guide.md §C.1 DM machine, §B.3
+# cross-era couplings, §C.3-adjacent cross-class-era pattern (per tesla-energy-platform precedent)
+
+# ---- 3.1 identity / metadata ----
+id: machine:spotify-podcast-instance-2019
+name: "Spotify Podcast (2019- : acquisition wave, exclusivity, and retreat)"
+description: |
+  INSTANCE card for the Spotify podcast vertical, scoped to the strategic arc that begins with
+  the February-April 2019 acquisitions of Gimlet Media, Anchor, and Parcast and continues through
+  the 2024-2026 pivot toward video and creator monetization. This is not a general Spotify-the-
+  company card and not a general "music streaming" card; it is the podcast-specific machine: a
+  DM-Day platform distributor attempting to close an open, non-scarce distribution protocol (RSS)
+  by buying exclusivity, and partially reversing that attempt three-to-five years later.
+
+  ACQUISITION WAVE (2019-2020): Spotify acquired Anchor FM Inc. (announced Feb 6 2019; per
+  Spotify's own SEC Form 6-K, purchase consideration ~EUR136M) and Gimlet Media Inc. (same
+  announcement date; ~EUR172M) on Feb 14-15 2019, then Cutler Media LLC ("Parcast", a true-crime
+  podcast studio) on April 1 2019 for roughly $55M (~EUR49M, ~EUR36M cash at close). Combined 2019
+  podcast-acquisition spend was reported at roughly $400M against a company guidance range of
+  $400-500M for the year. The Ringer (Bill Simmons Media Group LLC) followed in March 2020 for up
+  to EUR170M fair-value consideration (~EUR138M cash at close plus a five-year deferred EUR44M
+  liability; reported in press as "up to $196M cash"). Anchor's role is distinct from the other
+  three: it is not a content studio but a free podcast-creation and hosting tool, functioning as
+  the industrialized creator-supply funnel that mass-produced the catalogue Spotify's
+  recommendation surface would later curate and, selectively, pay to keep exclusive.
+
+  THE EXCLUSIVITY LOGIC: podcasting's historical economics differ sharply from music's. Music
+  streaming carries a per-stream mechanical/performance royalty obligation to labels and
+  publishers baked into nearly every play; podcasts, once produced, carry close to zero marginal
+  per-play royalty cost. This is the strategic logic the acquisition wave was betting on: podcasts
+  offered a gross-margin profile music could never match, IF Spotify could own enough of the
+  supply to monetize it directly rather than merely index it. The Joe Rogan Experience exclusive
+  licensing deal (announced May 2020) was the highest-profile bet on this logic — reported by
+  multiple outlets as worth more than $200M over roughly 3.5 years, though Spotify has never
+  confirmed exact terms and the figure is disputed across sources; this card records the deal's
+  existence and its 2020 exclusivity as [CANON] and leaves the dollar figure [STUB]/[EXTRAP]
+  rather than assert a precise number. What is undisputed: the deal moved Rogan's show, already
+  podcasting's largest single show by audience, fully off open RSS distribution and into
+  Spotify's closed app.
+
+  THE JANUARY 2022 RUPTURE: on January 26 2022, Spotify removed Neil Young's music catalogue at
+  Young's demand after he framed the choice as "they can have Rogan or Young, not both," citing
+  COVID-19 vaccine misinformation on Rogan's show; Joni Mitchell and other artists followed. CEO
+  Daniel Ek stated Spotify would not remove Rogan's episodes, which he said did not violate
+  platform policy. This is the clearest observable moment where the exclusivity strategy's
+  reputational and content-moderation liabilities became structurally visible: Spotify had made
+  itself editorially and financially responsible, in a way an open-RSS index never is, for content
+  it now directly owned the exclusive rights to. Young returned his catalogue to Spotify in March
+  2024, after the Rogan deal had already gone non-exclusive.
+
+  THE 2023 RETREAT: in June 2023 Spotify cut roughly 200 jobs (about 2% of headcount) from its
+  podcast organization and merged the Parcast and Gimlet studios under unified leadership; that
+  autumn the company cancelled roughly ten to eleven original shows across the merged studios
+  (reporting varies: Digiday reported six true-crime cancellations, other outlets report the
+  fuller Parcast+Gimlet total as higher). Trade coverage at the time characterized the reversal as
+  Spotify management concluding that content-exclusivity made more competitive sense when Spotify
+  was a smaller, catch-up podcasting player than it did once Spotify had become podcasting's
+  largest single distributor — i.e., exclusivity's marginal value as a subscriber-acquisition tool
+  fell as Spotify's baseline reach grew. In February 2024 the Joe Rogan Experience deal was
+  renegotiated: still multi-year and still routed through Spotify (which continues to handle
+  distribution and ad sales), but explicitly NON-exclusive, with the show returning to YouTube and
+  Apple Podcasts; the renegotiated value was reported at up to $250M, again unconfirmed by Spotify
+  and recorded here as [STUB]/[EXTRAP].
+
+  THE VIDEO / PARTNER-PROGRAM PIVOT (2024-2026): rather than return fully to a pure open-RSS
+  index, Spotify's subsequent strategy has been hybrid: growth of video-podcast consumption
+  (reported by Spotify as having roughly doubled year-over-year following program changes) and
+  the January 2025 launch of the Spotify Partner Program, which pays eligible creators from
+  Premium video engagement and ad revenue on Spotify and Spotify Free, including creators who
+  host with third-party platforms (Acast, Audioboom, Libsyn, Omny, Podigee) rather than migrating
+  their RSS feed exclusively into Spotify. This is a materially different mechanism than the
+  2019-2020 acquisition strategy: instead of buying studios and locking content behind
+  exclusivity, Spotify now pays a revenue share to creators who KEEP distributing on open RSS
+  elsewhere. Reporting in 2026 (Spotify's own earnings commentary, covered by trade press) states
+  that Spotify-owned or directly-licensed podcast content now runs at gross margins above 90%,
+  against music streaming's historically near-zero or negative per-unit contribution once
+  royalties are paid — the structural asymmetry the whole 2019 bet was made on has, on this
+  evidence, materialized, even as the exclusivity mechanism used to try to capture it was
+  substantially abandoned. Further Ringer/podcast-studio layoffs were reported into 2025-2026,
+  indicating the volatility has not fully settled.
+
+  MOTOR: push, not flywheel (§B.9; see C4 in the header comment log). This card models a
+  deliberate, capital-driven, push-typed maneuver — a distributor spending nine figures to import
+  broadcast-style exclusivity onto an open protocol — rather than an organic two-sided
+  network-effect loop. The broader Spotify platform (not itself a card this session) may well be
+  flywheel-typed; this specific instance is the push-typed content-acquisition campaign and its
+  partial reversal, which is a different and narrower claim.
+
+  SUBSTRATE ENUM GAP: schema v0.1's SubstrateType has no 'institutional' value. Spotify's
+  licensing-contract apparatus (exclusive content deals, the Partner Program's revenue-share
+  terms, hosting-partner interoperability agreements) is institutional substrate with no enum
+  slot. Flagged [STUB-substrate-enum-gap]; using [incorporeal, cognitive, semiotic, social] per
+  the C3 constraint.
+
+  dm_current: late_modernity. This is the energetic_zombie-flavored diagnosis: enormous capital
+  ($400M 2019 acquisitions + a nine-figure exclusive licensing deal + a second nine-figure
+  renegotiation) was deployed, and real revenue-margin structure resulted, but the specific
+  MECHANISM bet on — buying exclusivity to close an open medium — was largely abandoned within
+  four years without demonstrating it was the necessary path to the margin outcome. Energy was
+  high; the evolutionary-intelligence claim (exclusivity as durable competitive moat) did not
+  hold up. artifact_type_in_2026: live (the vertical is large, active, and still strategically
+  central to Spotify, per precedent on disk of setting artifact_type_in_2026=live for large
+  active DM-Day platforms even when dm_current flags a late_modernity/energetic_zombie pattern —
+  see machine:instagram-instance-2010).
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: machine:broadcast-media-bbc-rca-1922
+    claim: Manufactured exclusivity was the return-on-acquisition-spend logic that justified
+      buying Gimlet, Anchor, Parcast, The Ringer, and the Rogan license, but exclusivity is
+      exactly what strips a podcast of the open-RSS reach (every app, every platform, no
+      installed-base gatekeeping) that made podcast advertising and audience-building valuable
+      in the first place — the same contradiction the MM broadcast machine this card classes
+      under carries structurally between spectrum-scarcity value-capture and mass-reach telos.
+    rupture_signal: Spotify returns its remaining exclusive shows to open RSS distribution
+      (the Rogan deal already did this in February 2024; a full-catalogue reversal would
+      confirm the pattern generalizes).
+    phase: rupturing
+  - kind: legitimacy_debt
+    counterparty: machine:icann-ietf-w3c-internet-governance-1998
+    claim: Spotify markets its app as an open, protocol-neutral podcast player that ingests any
+      RSS feed, while its recommendation surface and paid-content strategy materially advantage
+      Spotify-owned and exclusively-licensed shows over the open catalogue it also indexes; a
+      distributor cannot simultaneously claim protocol-neutral carriage and content-owner
+      competitor status without that tension eventually becoming a regulatory question.
+    rupture_signal: a regulator (the FTC, or the EU under the Digital Markets Act) opens or
+      publicly references a formal inquiry into algorithmic self-preferencing of Spotify-owned
+      or exclusively-licensed podcasts in Spotify's own recommendation and discovery surfaces.
+    phase: latent
+  - kind: zombie_load_bearing
+    counterparty: machine:icann-ietf-w3c-internet-governance-1998
+    claim: open RSS remains the substrate supplying the overwhelming majority of Spotify's
+      non-exclusive catalogue and the entirety of every rival platform's catalogue (Apple
+      Podcasts, YouTube, Amazon/Audible, iHeartRadio), even as Spotify, and to lesser degrees
+      its rivals, each try to build closed recommendation or exclusivity layers on top of it;
+      no distributor has yet demonstrated it can fully route around RSS without losing
+      catalogue breadth, and Spotify's own 2023 retreat and 2025 Partner Program (which pays
+      creators who stay on third-party RSS hosts) is evidence the open substrate could not be
+      dispensed with.
+    rupture_signal: a major podcast measurement service (e.g. Podtrac, Podnews) reports
+      open-RSS-originated listening share across major platforms falling below 50%.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:industrial-era-patent-system-1790
+    claim: podcasts and music are bundled inside the same Spotify Premium subscription price and
+      the same corporate finance function, but they run on structurally different royalty
+      economics — music carries a per-stream mechanical/performance obligation to labels and
+      publishers under the MM copyright-licensing regime this card's substrate_provision
+      coupling targets, while Spotify-owned/directly-licensed podcast content carries close to
+      zero marginal per-play royalty cost. The two flows are yoked together in pricing and
+      reporting while diverging in their underlying economic machinery, and Spotify's own 2026
+      earnings commentary has already begun surfacing the gap qualitatively without yet
+      formalizing a segment breakout.
+    rupture_signal: Spotify discloses podcast-segment gross margin as a distinct, quantified
+      line above (or below) the music segment's in a quarterly Form 6-K filing.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:broadcast-media-bbc-rca-1922
+wave_source: session-3q-instance-cluster
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Spotify Technology S.A."
+    work: "Form 6-K (SEC EDGAR) — FY2019, Anchor FM Inc. and Gimlet Media Inc. purchase consideration"
+    year: 2019
+    confidence_class: High
+    confidence: 0.92
+  - author: "Spotify Technology S.A."
+    work: "Form 6-K (SEC EDGAR) — FY2020, Bill Simmons Media Group LLC (The Ringer) purchase consideration"
+    year: 2020
+    confidence_class: High
+    confidence: 0.90
+  - author: "Music Business Worldwide"
+    work: "Spotify has acquired three podcast companies this year. Total cost: $404m."
+    year: 2019
+    confidence_class: High
+    confidence: 0.85
+  - author: "Variety"
+    work: "Spotify Paid Nearly $340 Million for Gimlet Media and Anchor"
+    year: 2019
+    confidence_class: High
+    confidence: 0.82
+  - author: "Variety"
+    work: "Joe Rogan's Spotify Deal Renewal Worth Up to $250 Million, Podcast Will No Longer Be Exclusive to the Platform"
+    year: 2024
+    confidence_class: Medium-High
+    confidence: 0.72
+  - author: "NPR"
+    work: "Neil Young's music removed by Spotify after his ultimatum over Joe Rogan podcast"
+    year: 2022
+    confidence_class: High
+    confidence: 0.90
+  - author: "Variety"
+    work: "Spotify Laying Off 200 Employees in Reorg of Podcast Division"
+    year: 2023
+    confidence_class: High
+    confidence: 0.85
+  - author: "Digiday"
+    work: "Spotify cancels six true crime podcasts amid layoffs, Gimlet-Parcast merger"
+    year: 2023
+    confidence_class: Medium-High
+    confidence: 0.78
+  - author: "Spotify Technology S.A. (Newsroom)"
+    work: "The Spotify Partner Program Is Here, Offering New Ways for Creators to Monetize in the US, UK, Canada, and Australia"
+    year: 2025
+    confidence_class: High
+    confidence: 0.88
+  - author: "Berry, Richard"
+    work: "Will the iPod Kill the Radio Star? Profiling Podcasting as Radio (Convergence)"
+    year: 2006
+    confidence_class: High
+    confidence: 0.80
+  - author: "Sullivan, John L."
+    work: "The Platforms of Podcasting: Past and Present (Social Media + Society)"
+    year: 2019
+    confidence_class: High
+    confidence: 0.78
+  - author: "Tech Times"
+    work: "Spotify Hits Its Highest Gross Margin Ever on First Co-CEO Earnings Call"
+    year: 2026
+    confidence_class: Medium-High
+    confidence: 0.68
+confidence: 0.78
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal    # digital distribution platform; recommendation algorithm; licensing-contract layer
+  - cognitive      # algorithmic discovery/ranking; behavioral listening-pattern optimization
+  - semiotic       # exclusivity-as-signal; "original" branding; podcast-as-radio genre vernacular
+  - social         # creator-audience relationships; Anchor's creator-supply funnel; Partner Program
+  # [STUB-substrate-enum-gap]: 'institutional' not in SubstrateType enum v0.1; the licensing-
+  # contract and revenue-share apparatus (exclusive deals, Partner Program terms, hosting-partner
+  # agreements with Acast/Audioboom/Libsyn/Omny/Podigee) is institutional substrate with no slot.
+plasticity: plastic    # acquisition->exclusivity->retreat->video->partner-program in seven years
+has_interiority: true  # streaming/download telemetry, ad-impression tracking, Partner Program payout accounting
+actant_type: organization
+mode_set:
+  - TEC    # recommendation algorithm; podcast-hosting/RSS-ingestion toolchain; Anchor creation tools
+  - ORG    # corporate content-studio subsidiaries (Gimlet, Parcast, The Ringer as organizational units)
+  - ATT    # exclusivity as attachment/fandom mechanic; "you can only hear this here" affect
+gravitational_weight: 0.55
+# MODERATE: large podcast distributor and (by several measures) the single largest podcast app by
+# listening share, but not dominant the way Instagram/YouTube are within their categories; Apple
+# Podcasts, YouTube, and Amazon/Audible remain substantial rivals for both listening and creators.
+# gravitational_type DERIVED — do not set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: commerce
+# Primary: content-acquisition ROI logic, advertising-marketplace economics, creator-payout
+# mechanics, subscription-price bundling. Secondary color (fashion-layer competitive dynamics vs.
+# YouTube video podcasts) is captured in landscape_pressure rather than as the primary pace layer.
+regime: complex
+machine_lifespan: 50
+# [EXTRAP] DM platform-vertical typological half-life; consistent with sibling DM platform cards.
+motor: push
+# See C4 in header log: deliberate capital-driven maneuver to import closed-platform/broadcast
+# exclusivity logic onto an open protocol, not an organic two-sided network-effect flywheel.
+# §B.9: "DM machines: push (independent small-scale forces). DO NOT wire causal edges FROM
+# push-source nodes."
+heavy_or_light: light
+# Content-licensing and software (recommendation, hosting, payout rails); no owned physical
+# distribution infrastructure comparable to Tesla's battery hardware or broadcast's transmitters.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: podcast_exclusivity_strategic_reversal_2023_plus
+    target_regimes: [podcast-content-acquisition, creator-relations, corporate-content-strategy]
+    intensity: 0.85
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: session-3q-instance-cluster
+  - name: video_podcast_competition_youtube_2018_plus
+    target_regimes: [video-podcast-consumption, creator-attention-allocation, ad-revenue-share]
+    intensity: 0.78
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: session-3q-instance-cluster
+  - name: open_rss_ecosystem_erosion_pressure
+    target_regimes: [rss-open-distribution, podcast-interoperability, creator-portability]
+    intensity: 0.70
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: session-3q-instance-cluster
+  - name: content_moderation_misinformation_scrutiny_2022_plus
+    target_regimes: [platform-content-moderation, public-health-misinformation, advertiser-brand-safety]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: session-3q-instance-cluster
+  - name: podcast_advertising_market_maturation_pressure
+    target_regimes: [ad-marketplace-revenue, programmatic-audio-advertising]
+    intensity: 0.60
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: session-3q-instance-cluster
+
+pressure_response: restructure
+# 2023 podcast-division layoffs + Parcast/Gimlet studio merger + show cancellations + 2024 Rogan
+# renegotiation + 2025 Partner Program is an organizational and strategic restructuring, not a
+# collapse and not a mere reform-in-place.
+transition_pathway: de_alignment_re_alignment
+# Geels: the 2019-2022 full-exclusivity regime de-aligned through 2023-2024 and re-aligned around
+# a hybrid open-distribution-plus-creator-revenue-share regime (the Partner Program) rather than
+# either reverting fully to pure-open-index or doubling down on exclusivity.
+geels_level: regime
+# By listening-share measures, the Spotify podcast vertical is a regime-level incumbent within
+# the podcast-distribution landscape, not merely a niche experiment.
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+dm_current: late_modernity
+# See description block for full rationale: high capital deployment, real margin-structure
+# outcome, but the specific exclusivity MECHANISM bet on was substantially abandoned by 2024.
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2015
+# Spotify adds podcasts to its app in 2015, well before the acquisition-and-exclusivity strategy
+# this card is scoped to; recorded as t_emerge, not t_active_start.
+t_active_start: 2019
+# Feb 2019: Gimlet Media + Anchor acquisitions announced — the start of the owned/exclusive
+# content strategy this card specifically models.
+t_active_end: null
+# Ongoing; strategy has shifted (2023-2026 retreat + hybrid pivot) but the machine persists.
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: "Acquisition capital: Gimlet Media, Anchor, Parcast studio/tooling purchases (2019)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 400000000
+    unit: usd
+    year: 2019
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Spotify Technology S.A."
+        work: "Form 6-K (SEC EDGAR) — FY2019 podcast acquisitions"
+        year: 2019
+        confidence: 0.92
+      - author: "Music Business Worldwide"
+        work: "Spotify has acquired three podcast companies this year. Total cost: $404m."
+        year: 2019
+        confidence: 0.85
+
+  - name: "Acquisition capital: The Ringer (Bill Simmons Media Group) purchase (2020)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 196000000
+    unit: usd
+    year: 2020
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Spotify Technology S.A."
+        work: "Form 6-K (SEC EDGAR) — FY2020, The Ringer purchase consideration"
+        year: 2020
+        confidence: 0.88
+
+  - name: "Exclusive licensing capital: Joe Rogan Experience deal (2020 exclusive term)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null    # [STUB] widely reported as >$200M over ~3.5yr but disputed/unconfirmed by Spotify; not asserted
+    unit: usd
+    year: 2020
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Variety"
+        work: "reporting on the 2020 Joe Rogan Experience exclusive licensing agreement"
+        year: 2020
+        confidence: 0.60
+
+  - name: "Creator-produced audio/video content via Anchor / Spotify for Podcasters free hosting tools"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:spotify-podcast-instance-2019
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "continuous"
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Sullivan, John L."
+        work: "The Platforms of Podcasting: Past and Present (Social Media + Society)"
+        year: 2019
+        confidence: 0.78
+
+  - name: "RSS feed ingestion from the open podcast directory/protocol (non-exclusive catalogue)"
+    flow_type: information
+    is_flow: true
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "continuous"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Berry, Richard"
+        work: "Will the iPod Kill the Radio Star? Profiling Podcasting as Radio (Convergence)"
+        year: 2006
+        confidence: 0.72
+
+  - name: "Subscriber and advertiser capital reallocated from core music business toward podcast investment"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null    # [STUB] Spotify does not break out podcast-specific internal capital allocation
+    unit: usd/yr
+    year: 2023
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Tech Times"
+        work: "Spotify Hits Its Highest Gross Margin Ever on First Co-CEO Earnings Call"
+        year: 2026
+        confidence: 0.60
+
+outputs:
+  - name: "Exclusive/owned podcast catalogue and mass-audience reach (Gimlet, Parcast, Ringer, JRE 2020-2024)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Variety"
+        work: "Spotify Paid Nearly $340 Million for Gimlet Media and Anchor"
+        year: 2019
+        confidence: 0.82
+
+  - name: "Podcast advertising revenue via Spotify Ad Marketplace / Spotify Audience Network"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null    # [STUB] Spotify has not separately disclosed podcast-only advertising revenue as of 2026
+    unit: usd/yr
+    year: 2025
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Spotify Technology S.A."
+        work: "Form 6-K (SEC EDGAR) — FY2025 shareholder deck"
+        year: 2025
+        confidence: 0.65
+
+  - name: "Creator payouts via the Spotify Partner Program (launched January 2025)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null    # [STUB] no aggregate payout figure disclosed as of 2026
+    unit: usd/yr
+    year: 2025
+    is_flow: true
+    programmer_machine_id: machine:spotify-podcast-instance-2019
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Spotify Technology S.A. (Newsroom)"
+        work: "The Spotify Partner Program Is Here, Offering New Ways for Creators to Monetize in the US, UK, Canada, and Australia"
+        year: 2025
+        confidence: 0.88
+
+  - name: "Algorithmic podcast discovery and recommendation surface"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:spotify-podcast-instance-2019
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Sullivan, John L."
+        work: "The Platforms of Podcasting: Past and Present (Social Media + Society)"
+        year: 2019
+        confidence: 0.75
+
+  - name: "Video podcast catalogue and cross-platform distribution (2024-2026 pivot)"
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Spotify Technology S.A. (Newsroom)"
+        work: "Spotify's Partner Program Helps Creators Increase Revenue and Consumption of Video Podcasts"
+        year: 2025
+        confidence: 0.82
+
+target: >-
+  Convert the open-RSS podcast medium into a catalogue-exclusivity, advertiser- and
+  subscription-funded distribution business by acquiring content studios and licensing star
+  creators; retreat from exclusivity where it no longer clears its subscriber-acquisition cost,
+  and re-monetize the open catalogue via algorithmic recommendation and creator revenue-share
+  (the Partner Program) instead.
+
+# ---- couplings (intra-DM era; C1: only DM->DM here) ----
+couplings:
+  - id: "coupling:spotify-podcast-competitor-apple-podcasts"
+    target_id: machine:apple-device-services-complex-1984
+    # parent_machine: DM — VERIFIED (per task era-tagged list, t_start=1984)
+    kind: competitor_of
+    strength: 0.65
+    temporal_window: [2019, null]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+    # Apple Podcasts is the format-agnostic, RSS-based directory/app that remained open even as
+    # Spotify pursued exclusivity; it is both Spotify's primary podcast-app rival and the clearest
+    # living counterexample to the "exclusivity is necessary" thesis.
+
+  - id: "coupling:spotify-podcast-competitor-youtube-video"
+    target_id: machine:youtube-video-platform-2005
+    # parent_machine: DM — VERIFIED (per task era-tagged list, t_start=2005)
+    kind: competitor_of
+    strength: 0.60
+    temporal_window: [2024, null]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+    # YouTube was already the largest single video-podcast destination before Spotify's 2024-2026
+    # video pivot; the renegotiated 2024 Rogan deal explicitly added YouTube distribution,
+    # underscoring that Spotify could not out-compete YouTube for video-podcast reach on its own.
+
+  - id: "coupling:spotify-podcast-depends-on-open-protocol-governance"
+    target_id: machine:icann-ietf-w3c-internet-governance-1998
+    # parent_machine: DM — VERIFIED (per task era-tagged list, t_start=1986)
+    kind: depends_on
+    strength: 0.55
+    temporal_window: [2019, null]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+    # RSS/XML feed-standard interoperability keeps the non-exclusive majority of Spotify's
+    # podcast catalogue functioning; Spotify does not control or own the RSS standard itself.
+
+  - id: "coupling:spotify-podcast-advertising-auction-ecosystem"
+    target_id: machine:google-search-advertising-1998
+    # parent_machine: DM — VERIFIED (per task era-tagged list, t_start=1998)
+    kind: depends_on
+    strength: 0.50
+    temporal_window: [2020, null]
+    canon_flag: "[CANON]"
+    confidence: 0.62
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+    # Spotify's Ad Marketplace / Audience Network programmatic auction tooling operates within
+    # the broader DM online-advertising-auction paradigm that Google's search-advertising model
+    # established as the dominant mechanism for pricing digital attention.
+
+# ---- cross-era couplings (DM -> MM; >=1 required for DM, class parent adapted_inheritance is mandatory) ----
+cross_era_couplings:
+  - id: "cross_era:spotify-podcast-adapted-inheritance-broadcast-media"
+    target_id: machine:broadcast-media-bbc-rca-1922
+    # parent_machine: MM — VERIFIED (class parent; t_start=1922)
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2019, null]
+    strength: 0.78
+    severity_scalar: 0.70
+    confidence: 0.80
+    observable_signal: >-
+      Spotify's 2019-2020 acquisition-and-exclusivity strategy reterritorializes the MM broadcast
+      machine's core logic — manufactured content scarcity (spectrum licensing in the class
+      parent's case; exclusive licensing contracts in this instance's case) used to aggregate a
+      mass audience that can be sold to advertisers or, here, converted to subscription retention.
+      Podcasting's own historiography (Berry 2006) explicitly frames the medium as radio's
+      lineage. The relationship is asymmetric: Spotify draws on the broadcast playbook of
+      appointment/star programming and advertiser-funded mass reach; the MM broadcast machine
+      gains nothing back from Spotify's use of its logic.
+    programmer_machine_id: machine:spotify-podcast-instance-2019
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+
+  - id: "cross_era:spotify-podcast-substrate-provision-patent-system"
+    target_id: machine:industrial-era-patent-system-1790
+    # parent_machine: MM — VERIFIED (per task era-tagged list, t_start=1790)
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2019, null]
+    strength: 0.62
+    severity_scalar: 0.50
+    confidence: 0.70
+    observable_signal: >-
+      The MM copyright/licensing-contract enforceability regime is the foundational legal
+      substrate that makes Spotify's nine-figure exclusive-content and licensing contracts
+      (the Gimlet/Anchor/Parcast IP acquisitions, the Ringer content rights, the Rogan exclusive
+      and its 2024 renegotiation) legally binding and monetizable at all. Without an enforceable
+      IP/licensing-contract regime descended from this MM institution, the entire "buy
+      exclusivity" strategy has no legal mechanism to operate through.
+    programmer_machine_id: null    # substrate_provision -> null per Castells convention
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+
+  - id: "cross_era:spotify-podcast-zombie-dependency-bell-system-carriage"
+    target_id: machine:bell-system-att-1876
+    # parent_machine: MM — VERIFIED (per task era-tagged list, t_start=1876)
+    kind: zombie_dependency
+    path_type: technological
+    temporal_window: [2019, null]
+    strength: 0.55
+    severity_scalar: 0.45
+    confidence: 0.58
+    observable_signal: >-
+      Spotify's global audio-streaming distribution rides on telecom carriage infrastructure and
+      the common-carrier / content-neutral-carriage doctrine that traces to the Bell System-era
+      separation of network carriage from content. Spotify's own exclusivity strategy stands in
+      some tension with that doctrine even as the platform's distribution depends existentially
+      on carriage networks remaining functionally content-neutral for the non-exclusive majority
+      of its catalogue; the original Bell System cannot reproduce or renegotiate today's
+      carriage-neutrality debates, but the doctrinal logic it originated persists as load-bearing
+      zombie infrastructure under Spotify's distribution.
+    programmer_machine_id: null    # zombie_dependency -> null per Castells convention
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: session-3q-instance-cluster
+
+# ---- 3.9 lineage ----
+# Instance card; not a lineage successor. Acquired subsidiaries (Gimlet, Anchor, Parcast, Ringer)
+# are absorbed into this card's description rather than modeled as separate lineage predecessors.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Variety"
+        work: "Joe Rogan's Spotify Deal Renewal Worth Up to $250 Million, Podcast Will No Longer Be Exclusive to the Platform"
+        year: 2024
+        confidence: 0.72
+    wave_source: session-3q-instance-cluster
+    # MODERATE, declining from a 2020-2022 peak ambition to be the obligatory passage point for
+    # premium podcast listening; the 2024 non-exclusive renegotiation is direct evidence the OPP
+    # claim did not fully hold.
+
+  - name: heretic_density
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Digiday"
+        work: "Spotify cancels six true crime podcasts amid layoffs, Gimlet-Parcast merger"
+        year: 2023
+        confidence: 0.70
+    wave_source: session-3q-instance-cluster
+    # DECLINING: the 2019-2020 acquisition-and-exclusivity move was heretical against open-RSS
+    # podcasting norms; by 2023-2024 the strategy has substantially normalized/reversed.
+
+  - name: capture_resistance_index
+    value: 0.18
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Sullivan, John L."
+        work: "The Platforms of Podcasting: Past and Present (Social Media + Society)"
+        year: 2019
+        confidence: 0.72
+    wave_source: session-3q-instance-cluster
+    # LOW: wholly corporate-owned content studios; creator terms (including Partner Program
+    # eligibility and payout structure) are set unilaterally by Spotify.
+
+  - name: plasticity_demand
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Variety"
+        work: "Spotify Laying Off 200 Employees in Reorg of Podcast Division"
+        year: 2023
+        confidence: 0.85
+    wave_source: session-3q-instance-cluster
+    # HIGH: acquire (2019) -> exclusive-license (2020) -> retreat/layoffs/merge studios (2023) ->
+    # non-exclusive renegotiation (2024) -> video + Partner Program pivot (2025-2026); five
+    # distinct strategic postures in seven years.
+
+  - name: push_fragmentation_count
+    value: 5
+    unit: "major podcast-listening platform count (Spotify, Apple Podcasts, YouTube, Amazon/Audible, iHeartRadio)"
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Berry, Richard"
+        work: "Will the iPod Kill the Radio Star? Profiling Podcasting as Radio (Convergence)"
+        year: 2006
+        confidence: 0.65
+    wave_source: session-3q-instance-cluster
+
+  - name: divergence_index
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Tech Times"
+        work: "Spotify Hits Its Highest Gross Margin Ever on First Co-CEO Earnings Call"
+        year: 2026
+        confidence: 0.60
+    wave_source: session-3q-instance-cluster
+    # LOW-MODERATE: heavy capital deployment produced a real margin-structure outcome but did not
+    # clearly demonstrate durable structural innovation in podcast distribution itself; consistent
+    # with the late_modernity diagnosis rather than a divergentism positive case.
+
+  - name: gravitational_weight
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Music Business Worldwide"
+        work: "Spotify has acquired three podcast companies this year. Total cost: $404m."
+        year: 2019
+        confidence: 0.70
+    wave_source: session-3q-instance-cluster
+
+  - name: pluralism_index
+    value: 3.0
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: "Sullivan, John L."
+        work: "The Platforms of Podcasting: Past and Present (Social Media + Society)"
+        year: 2019
+        confidence: 0.55
+    wave_source: session-3q-instance-cluster
+    # MID-RANGE and speculative: the full catalogue (millions of non-exclusive open-RSS shows)
+    # remains fairly diverse, but algorithmic discovery and paid placement concentrate attention
+    # on a narrow promoted/exclusive tier; net effect on realized listening diversity is contested
+    # and not independently measured here.
+
+# ---- phase snapshots (3 snapshots: acquisition wave -> peak exclusivity -> retreat/hybrid) ----
+phase_snapshots:
+  - id: snapshot:spotify-podcast-2019-2020-dm-dawn-acquisition
+    era: DM
+    phase: dawn
+    year_range: [2019, 2020]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.70
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Variety"
+            work: "Spotify Paid Nearly $340 Million for Gimlet Media and Anchor"
+            year: 2019
+            confidence: 0.80
+        wave_source: session-3q-instance-cluster
+        # HIGH dawn: buying exclusivity into an open-by-design medium was a heretical move
+        # against prevailing podcast-community norms at the time.
+      - name: gravitational_weight
+        value: 0.15
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Music Business Worldwide"
+            work: "Spotify has acquired three podcast companies this year. Total cost: $404m."
+            year: 2019
+            confidence: 0.72
+        wave_source: session-3q-instance-cluster
+      - name: opp_strength
+        value: 0.20
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Spotify Technology S.A."
+            work: "Form 6-K (SEC EDGAR) — FY2019 podcast acquisitions"
+            year: 2019
+            confidence: 0.70
+        wave_source: session-3q-instance-cluster
+    class_agency_delta:
+      Spotify-corporate: 0.70
+      Independent-podcast-creator: -0.15
+      Open-RSS-ecosystem: -0.10
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Spotify Technology S.A."
+        work: "Form 6-K (SEC EDGAR) — FY2019 podcast acquisitions"
+        year: 2019
+        confidence: 0.90
+    wave_source: session-3q-instance-cluster
+
+  - id: snapshot:spotify-podcast-2020-2023-dm-day-peak-exclusivity
+    era: DM
+    phase: day
+    year_range: [2020, 2023]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.50
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "NPR"
+            work: "Neil Young's music removed by Spotify after his ultimatum over Joe Rogan podcast"
+            year: 2022
+            confidence: 0.85
+        wave_source: session-3q-instance-cluster
+      - name: opp_strength
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "NPR"
+            work: "Neil Young's music removed by Spotify after his ultimatum over Joe Rogan podcast"
+            year: 2022
+            confidence: 0.78
+        wave_source: session-3q-instance-cluster
+        # Peak ambition: Rogan + Ringer exclusives are the closest this vertical came to being a
+        # genuine obligatory passage point for premium podcast listening.
+      - name: gravitational_weight
+        value: 0.50
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Spotify Technology S.A."
+            work: "Form 6-K (SEC EDGAR) — FY2020, The Ringer purchase consideration"
+            year: 2020
+            confidence: 0.80
+        wave_source: session-3q-instance-cluster
+      - name: capture_resistance_index
+        value: 0.15
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "NPR"
+            work: "Neil Young's music removed by Spotify after his ultimatum over Joe Rogan podcast"
+            year: 2022
+            confidence: 0.75
+        wave_source: session-3q-instance-cluster
+    class_agency_delta:
+      Spotify-corporate: 0.85
+      Joe-Rogan-as-creator: 0.90
+      Independent-podcast-creator: -0.40
+      Misinformation-critics-and-artists: -0.30
+    pace_layer_mismatch_stress: true
+    # Content-moderation governance pace catastrophically mismatched to the speed of platform
+    # commercial expansion; the January 2022 Neil Young rupture is the clearest signal.
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.40
+      collapse: 0.05
+      disciplined: 0.25
+      transformation: 0.30
+    signposts:
+      - "neil_young_pulls_catalogue_january_2022_over_rogan_misinformation"
+      - "spotify_ceo_states_no_intent_to_remove_rogan_episodes"
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "NPR"
+        work: "Neil Young's music removed by Spotify after his ultimatum over Joe Rogan podcast"
+        year: 2022
+        confidence: 0.90
+      - author: "Variety"
+        work: "Spotify Paid Nearly $340 Million for Gimlet Media and Anchor"
+        year: 2019
+        confidence: 0.78
+    wave_source: session-3q-instance-cluster
+
+  - id: snapshot:spotify-podcast-2023-2026-dm-day-retreat-hybrid
+    era: DM
+    phase: day
+    year_range: [2023, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.30
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Digiday"
+            work: "Spotify cancels six true crime podcasts amid layoffs, Gimlet-Parcast merger"
+            year: 2023
+            confidence: 0.72
+        wave_source: session-3q-instance-cluster
+      - name: opp_strength
+        value: 0.45
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Variety"
+            work: "Joe Rogan's Spotify Deal Renewal Worth Up to $250 Million, Podcast Will No Longer Be Exclusive to the Platform"
+            year: 2024
+            confidence: 0.72
+        wave_source: session-3q-instance-cluster
+      - name: gravitational_weight
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Spotify Technology S.A. (Newsroom)"
+            work: "The Spotify Partner Program Is Here, Offering New Ways for Creators to Monetize in the US, UK, Canada, and Australia"
+            year: 2025
+            confidence: 0.82
+        wave_source: session-3q-instance-cluster
+      - name: divergence_index
+        value: 0.35
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "Tech Times"
+            work: "Spotify Hits Its Highest Gross Margin Ever on First Co-CEO Earnings Call"
+            year: 2026
+            confidence: 0.60
+        wave_source: session-3q-instance-cluster
+      - name: plasticity_demand
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Variety"
+            work: "Spotify Laying Off 200 Employees in Reorg of Podcast Division"
+            year: 2023
+            confidence: 0.82
+        wave_source: session-3q-instance-cluster
+    class_agency_delta:
+      Spotify-corporate: 0.60
+      Joe-Rogan-as-creator: 0.95
+      Independent-podcast-creator: 0.10
+      YouTube-video-podcast-competitor: 0.60
+    pace_layer_mismatch_stress: true
+    # Continuing volatility: further Ringer/podcast-studio layoffs reported into 2025-2026 even
+    # amid the hybrid-recovery narrative; corporate-finance pace vs. content-organization pace
+    # remains mismatched.
+    regime_fragility_counter: 3
+    archetype_distribution:
+      continuation: 0.30
+      collapse: 0.05
+      disciplined: 0.35
+      transformation: 0.30
+    signposts:
+      - "joe_rogan_deal_goes_non_exclusive_february_2024"
+      - "neil_young_returns_catalogue_march_2024"
+      - "spotify_partner_program_launch_january_2025"
+      - "podcast_segment_gross_margin_disclosed_separately_from_music_in_a_filing"
+      - "further_ringer_and_podcast_studio_layoffs_reported_2025_2026"
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Variety"
+        work: "Joe Rogan's Spotify Deal Renewal Worth Up to $250 Million, Podcast Will No Longer Be Exclusive to the Platform"
+        year: 2024
+        confidence: 0.75
+      - author: "Spotify Technology S.A. (Newsroom)"
+        work: "The Spotify Partner Program Is Here, Offering New Ways for Creators to Monetize in the US, UK, Canada, and Australia"
+        year: 2025
+        confidence: 0.88
+    wave_source: session-3q-instance-cluster
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: spotify-podcast-gen-1-acquisition-exclusivity-2019-2023
+    year_range: [2019, 2023]
+    era: DM
+    tools:
+      - gimlet_media_studio_acquisition_feb_2019
+      - anchor_fm_free_hosting_creator_funnel_acquisition_feb_2019
+      - parcast_true_crime_studio_acquisition_apr_2019
+      - the_ringer_media_network_acquisition_mar_2020
+      - joe_rogan_experience_exclusive_license_may_2020
+      - spotify_originals_exclusive_content_slate
+    notes: >-
+      Acquisition-and-exclusivity era. Buy studios, buy stars, lock content behind Spotify's app;
+      the RSS-native open podcast is treated as raw supply to be enclosed.
+
+  - generation_id: spotify-podcast-gen-2-retreat-video-partner-program-2023-2026
+    year_range: [2023, 2026]
+    era: DM
+    tools:
+      - parcast_gimlet_studio_merger_2023
+      - podcast_division_layoffs_june_2023
+      - show_cancellations_across_merged_studios_2023
+      - joe_rogan_non_exclusive_renegotiation_feb_2024
+      - video_podcast_catalogue_expansion_2024_2025
+      - spotify_partner_program_launch_jan_2025
+      - third_party_hosting_partner_integration_acast_audioboom_libsyn_omny_podigee
+    notes: >-
+      Retreat from pure exclusivity toward a hybrid model: pay creators a revenue share (the
+      Partner Program) whether or not their RSS feed is exclusive to Spotify, while expanding
+      video-podcast consumption as the new growth surface.
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: spotify-podcast-studios-acquisition-era-2019-2023
+    legal_form: "Content-studio subsidiaries of Spotify Technology S.A. (Gimlet Media Inc., Anchor FM Inc., Cutler Media LLC / Parcast, Bill Simmons Media Group LLC / The Ringer, each acquired 2019-2020 and operated as distinct in-house studios)"
+    year_start: 2019
+    year_end: 2023
+    notes: >-
+      Four separate acquired entities operated with varying degrees of internal autonomy through
+      2023; Spotify guided investors to $400-500M of 2019 podcast-acquisition spend and delivered
+      roughly $400M actual across the three studio deals, plus the 2020 Ringer deal.
+
+  - form_id: spotify-podcast-studios-merged-restructured-2023-present
+    legal_form: "Merged Parcast/Gimlet podcast-studio organization under unified leadership within Spotify Technology S.A., alongside The Ringer and the Spotify Partner Program creator-monetization scheme"
+    year_start: 2023
+    year_end: null
+    notes: >-
+      June 2023: ~200 jobs (~2% of podcast headcount) cut; Parcast and Gimlet merged under
+      unified studio leadership; roughly ten to eleven original shows cancelled across the merged
+      studios that autumn (source counts vary by outlet). February 2024: Joe Rogan Experience
+      deal renegotiated non-exclusive. January 2025: Spotify Partner Program launched. Further
+      Ringer/podcast-studio layoffs reported into 2025-2026.
+
+# ---- per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.55
+# MODERATE: real attempt to enclose an open medium via ownership and exclusivity, but the
+# non-exclusive catalogue (the overwhelming majority of shows on the platform) remains
+# territorially open — creators can and do distribute the same RSS feed everywhere.
+delanda_coding: 0.62
+# MODERATE-HIGH: exclusive-licensing contract terms, recommendation-algorithm ranking rules, and
+# Partner Program payout eligibility criteria are all strongly coded; open-RSS ingestion itself
+# is comparatively uncoded.
+black_box_depth: 5
+# Listener -> recommendation algorithm -> content-acquisition/licensing team -> corporate finance
+# -> Spotify Technology S.A. board; licensing-contract terms and payout formulas are undisclosed.
+purification_index: 0.32
+# LOW: Spotify markets itself as an open, creator-friendly podcast platform (Anchor's free
+# hosting, "anyone can podcast") while simultaneously running a paid-exclusivity strategy and an
+# opaque recommendation algorithm that structurally advantages owned/licensed content.
+double_click_error: true
+# Claims platform neutrality and creator-empowerment (Anchor, Partner Program messaging) while
+# running non-transparent algorithmic promotion and paid-placement logic underneath.
+opp_strength: 0.45
+proletarianization_risk: null    # LM-relevant field per oq-6-14 patch; null for this DM card
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- schema version ----
+schema_version: v0.1

@@ -1,0 +1,1023 @@
+# Machine Card — Netflix Original Content (Instance, 2013)
+# Instance card: machine:netflix-original-content-instance-2013
+# CLASS PARENT: machine:broadcast-media-bbc-rca-1922 (MM class; cross-class-era instance)
+#
+# WHY A CROSS-CLASS-ERA INSTANCE: the batch plan originally named
+# `netflix-streaming-platform-2007` as the class parent for this card, but the supervisor
+# verified that id is NOT on disk. Rather than invent a placeholder class card, this card is
+# authored as a DELIBERATE cross-class-era instance whose class parent is the MM broadcast-media
+# class card (machine:broadcast-media-bbc-rca-1922). This is admissible under schema §12.1.12,
+# which requires only that class_parent_id be set for class_card=false, NOT that the two share
+# an era (see the precedent at data/01_raw/cards/tesla-energy-platform-instance-2015.yaml, a DM
+# instance under an MM grid-class parent). The substantive argument for the parent choice:
+# Netflix Originals is, at the level of machine typology, the SAME KIND of machine BBC (1922)
+# and RCA/NBC (1926) were — a vertically-integrated content-commissioning-and-distribution
+# institution that owns/controls programming rather than merely aggregating it. What changes
+# in the DM-era instantiation is the commissioning logic (viewing-data-directed greenlighting
+# instead of pilot-testing and scheduling-slot logic) and the distribution logic (full-season
+# on-demand release instead of appointment scheduling). Because the class parent (MM, 1922) and
+# this instance (DM, 2013) sit in different eras, a `cross_era_couplings` entry of
+# `kind: adapted_inheritance` targeting the class parent is added below per the cross-class-era
+# rule, alongside two further cross-era couplings the DM≥1 minimum does not require but that are
+# historically load-bearing (copyright/IP dependency; guild/union constraint).
+#
+# CONSTRAINT COMPLIANCE LOG
+# C1 — DM→DM targets (aws-cloud-infrastructure-2006, amazon-commerce-platform-1994,
+#       bytedance-tiktok-algorithm-2012, apple-device-services-complex-1984,
+#       youtube-video-platform-2005) → intra-era `couplings`. MM targets
+#       (broadcast-media-bbc-rca-1922 [class parent], industrial-era-patent-system-1790,
+#       mm-25-trade-union-act-1871) → `cross_era_couplings`. All three MM targets verified
+#       on disk by the orchestrator before authoring (ls confirmed) in addition to the
+#       supervisor's pre-flighted era tags.
+# C2 — class_card: false; class_parent_id: machine:broadcast-media-bbc-rca-1922
+# C3 — Substrate enum gap: 'institutional' not in SubstrateType enum. Netflix Originals'
+#       guild-contract (WGA/DGA/SAG-AFTRA) and international local-content-quota (EU AVMS
+#       directive) relationships are institutional substrate with no enum home; flagged
+#       [STUB-substrate-enum-gap]; using [incorporeal, cognitive, semiotic, social, corporeal].
+# C4 — motor: flywheel (data-driven greenlighting → hit rate → subscriber growth → more
+#       viewing-behavior data → better greenlighting decisions → repeat). motor_secondary: push
+#       (the 2011-2013 founding bet itself was a push-style small-force wager against
+#       conventional industry wisdom before the flywheel had any data to run on).
+# C5 — Commodity enum gaps for subscriber counts, hours-viewed, ad-impressions, streaming
+#       residual payments → commodity: null + [STUB] on affected throughputs.
+# C6 — dm_current: metamodernity / artifact_type_in_2026: ennervated_necromancy — chosen
+#       (not late_modernity/energetic_zombie) because the diagnostic signal is genuine
+#       oscillation: data-directed commissioning + global-local content remains a real
+#       structural innovation (unlike pure energetic-zombie mass-without-intelligence), but the
+#       2022+ pivot to an ad-supported tier is a partial re-adoption of the exact
+#       advertiser-funded broadcast logic the 2013 pivot was defined against — a
+#       synthesis-attempt / oscillation pattern, per guide §B.12.
+# C7 — No notes/wave_source on Coupling/CrossEraCoupling/StateVariable/Throughput/
+#       LandscapePressure/ScalingState submodels (schema.py verified: none of these define a
+#       `notes` field, and Throughput/InstanceRef have no `wave_source` field). Explanatory
+#       prose lives in `observable_signal` (CrossEraCoupling) or YAML `#` comments.
+# C8 — FABRICATION DISCIPLINE: no invented precise subscriber counts, per-title budgets, or
+#       revenue figures. All numeric fields below are rounded, hedged ("roughly", "on the
+#       order of"), and cited to Netflix's own 10-K filings or well-documented public events
+#       (strike dates, launch dates, content-catalogue withdrawal announcements). Where a
+#       number cannot be stated with confidence, quantity is null + [STUB].
+# C9 — class_parent_id enforced per §12.1.12: class_card=false ⟹ class_parent_id required.
+# C10 — Arrow-of-time: all cross_era_couplings temporal_window[0] = 2013 =
+#       max(2013 [this card], target's earlier t_active_start). All couplings likewise ≥2013.
+
+# ---- 3.1 identity / metadata ----
+id: machine:netflix-original-content-instance-2013
+name: "Netflix Original Content (2013–)"
+description: |
+  Netflix Original Content is the DM-Day instance of the vertically-integrated
+  content-commissioning machine — a cross-class-era instance whose class parent is the MM
+  broadcast-media class card (machine:broadcast-media-bbc-rca-1922, BBC 1922 / RCA-NBC 1926).
+  This card is NOT "Netflix the streaming service" in general (subscription-VOD distribution of
+  licensed catalogue titles goes back to Netflix's 2007 streaming launch); it is specifically
+  the 2013-onward shift from licensing other studios' back-catalogues to commissioning and
+  owning first-run programming, inaugurated by House of Cards (premiered 2013-02-01, all 13
+  episodes released simultaneously).
+
+  WHAT THE MM CLASS PARENT OWNS vs. WHAT THIS INSTANCE OWNS: broadcast-media-bbc-rca-1922 owns
+  the class-defining machinery of scheduled, spectrum-licensed, advertiser-or-license-fee-funded,
+  one-to-many push distribution to a passive mass audience — appointment television, the
+  three-network US oligopoly, BBC Royal Charter public-service broadcasting. This instance owns
+  what changes when that same vertically-integrated commissioning logic is re-run on DM-era
+  infrastructure: (1) data-directed commissioning — the House of Cards two-season, 26-episode
+  order was placed without a pilot, justified by Netflix's own viewing-history data on David
+  Fincher, Kevin Spacey, and the political-drama genre rather than by pilot-testing an audience
+  sample; (2) full-season release and binge viewing, which broke the weekly appointment-schedule
+  logic broadcast had used continuously since radio; (3) a content-spend ramp that grew from a
+  standing start in 2013 to content cash spend on the order of $15-17B/year by the mid-2020s
+  (Netflix, Inc. Form 10-K; shareholder letters), financed substantially through corporate debt
+  issuance rather than advertiser or license-fee revenue, and the associated content-amortization
+  accounting (produced content is capitalized then amortized against future viewing, not
+  expensed against a season's ad sales); (4) global-local commissioning — Money Heist / La Casa
+  de Papel (Spain, 2017), Sacred Games (India, 2018), Lupin (France, 2021), and especially Squid
+  Game (South Korea, 2021) — which made a US-headquartered firm one of the largest single
+  commissioners of non-English-language drama in the world (Lobato, Netflix Nations); (5) a 2022
+  subscriber-growth plateau in mature markets (Netflix reported subscriber losses in Q1 2022,
+  roughly 200,000, and a larger loss in Q2 2022, just under 1 million — its first sustained
+  losses in over a decade, per its own shareholder letters) and the resulting pivot to an
+  ad-supported tier (launched November 2022) and enforcement against informal password sharing
+  (broad US rollout May 2023); and (6) the 2023 WGA (writers, May 2 – September 27, 146 days)
+  and SAG-AFTRA (actors, July 14 – November 9) strikes, in which streaming residuals structure
+  and the opacity of platform-held viewership data to the talent whose labor produced it were
+  central, publicly stated demands.
+
+  MOTOR: flywheel (data-driven greenlighting → hit-rate improvement → subscriber growth → more
+  viewing-behavior telemetry → better greenlighting decisions → repeat), with motor_secondary
+  push reflecting the 2011-2013 founding wager itself, which had no flywheel data to run on yet
+  and was a Reed Hastings/Ted Sarandos push-style bet against the conventional pilot-and-schedule
+  wisdom of the industry it was instancing.
+
+  SUBSTRATE ENUM GAP (v0.2 candidate): SubstrateType 'institutional' is not in the schema v0.1
+  enum. Netflix Originals depends on guild-contract institutional substrate (WGA/DGA/SAG-AFTRA
+  collective-bargaining agreements) and international local-content-quota regulation (EU
+  Audiovisual Media Services Directive investment obligations) that has no clean enum home.
+  Flagged [STUB-substrate-enum-gap]; using [incorporeal, cognitive, semiotic, social, corporeal].
+
+  dm_current: metamodernity (ennervated_necromancy) — see C6 above. Netflix Originals is neither
+  a pure energetic_zombie (the data-driven commissioning capacity is real, not hollow) nor a
+  clean divergentism case (the 2022+ ad-tier pivot is a partial re-adoption of exactly the
+  advertiser-funded logic the 2013 founding bet was defined in opposition to). The oscillation
+  between these two logics — subscription-pure vs. advertiser-funded — is the diagnostic
+  metamodern signature, and is the substance of the zombie_load_bearing tension below.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: "Netflix's corporate bondholders (senior notes financing the content-spend ramp; total long-term debt on the order of $14-16B per recent Netflix, Inc. Form 10-K filings)"
+    claim: The content-spend ramp that makes data-directed commissioning possible was financed substantially through debt issued against an assumption of continued subscriber growth, but subscriber growth in mature markets (US/Canada, EMEA) has plateaued since 2022, leaving the debt-service and amortization burden increasingly dependent on price increases and ad-tier/password-crackdown extraction rather than the original growth thesis.
+    rupture_signal: Content amortization expense, as reported on Netflix's own consolidated income statement (Form 10-K), exceeds operating cash flow for two or more consecutive fiscal years.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: machine:mm-25-trade-union-act-1871
+    claim: Netflix is the only party that can see whether a given title actually succeeded (per-title hours-viewed and completion-rate data are held internally and released, if at all, in aggregated or self-selected form), which is exactly the asymmetry the 2023 WGA and SAG-AFTRA strikes contested in their demands for streaming-data transparency and data-linked residuals.
+    rupture_signal: Netflix (or an independent auditor operating under a negotiated WGA/SAG-AFTRA transparency provision) publishes per-title hours-viewed figures for a complete content slate, verified by a named third-party auditor rather than self-reported.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: "legacy studio licensors (Disney, WarnerMedia/HBO, NBCUniversal, Paramount) that withdrew licensed catalogue titles to launch competing direct-to-consumer streaming services — Disney+ (2019), HBO Max (2020), Peacock (2020)"
+    claim: Netflix's pre-2013 catalogue depth ran substantially on titles licensed from the same major studios that, once streaming proved viable, launched their own competing services and progressively pulled their libraries (e.g., Disney's Marvel/Star Wars/Pixar catalogue, NBCUniversal's The Office in early 2021, WarnerMedia's Friends in 2020), converting former content suppliers into direct competitors.
+    rupture_signal: A major legacy-studio licensor's own Form 10-K reports its Netflix licensing-revenue line falling to a de minimis or near-zero figure for two consecutive fiscal years.
+    phase: rupturing
+  - kind: zombie_load_bearing
+    counterparty: machine:broadcast-media-bbc-rca-1922
+    claim: The ad-supported tier launched November 2022 reintroduces the advertiser-funded mass-audience logic that broadcast media (this card's own MM class parent) instantiated and that the 2013 pivot to a pure subscription, viewer-directed commissioning model was originally defined against.
+    rupture_signal: Ad-tier ARPU (average revenue per membership) surpasses standard ad-free-tier ARPU in a major reporting market, per Netflix's own segment disclosures.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:broadcast-media-bbc-rca-1922
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+schema_version: v0.1
+
+sources:
+  - author: "Netflix, Inc."
+    work: "Annual Report (Form 10-K), fiscal year 2023"
+    year: 2023
+    confidence_class: High
+    confidence: 0.90
+  - author: "Netflix, Inc."
+    work: "Q1 2022 and Q2 2022 Shareholder Letters (subscriber-loss disclosures)"
+    year: 2022
+    confidence_class: High
+    confidence: 0.85
+  - author: "Keating, Gina"
+    work: "Netflixed: The Epic Battle for America's Eyeballs"
+    year: 2012
+    confidence_class: High
+    confidence: 0.82
+  - author: "Lobato, Ramon"
+    work: "Netflix Nations: The Geography of Digital Distribution"
+    year: 2019
+    confidence_class: High
+    confidence: 0.86
+  - author: "Jenner, Mareike"
+    work: "Netflix and the Re-invention of Television"
+    year: 2018
+    confidence_class: High
+    confidence: 0.82
+  - author: "Writers Guild of America, West"
+    work: "2023 MBA contract campaign materials — streaming residuals and data-transparency proposals"
+    year: 2023
+    confidence_class: High
+    confidence: 0.80
+  - author: "SAG-AFTRA"
+    work: "2023 TV/Theatrical Contract negotiations — strike-authorization proposal summaries"
+    year: 2023
+    confidence_class: High
+    confidence: 0.78
+  - author: "Wu, Tim"
+    work: "The Master Switch: The Rise and Fall of Information Empires"
+    year: 2010
+    confidence_class: High
+    confidence: 0.80
+confidence: 0.80
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal    # dominant ontology: data-directed commissioning + streaming distribution platform; physical production is substrate, not the core machine identity
+substrate:
+  - incorporeal               # streaming distribution stack; digital rights management; global CDN
+  - cognitive                 # viewing-behavior telemetry driving greenlight/renewal/cancellation decisions
+  - semiotic                  # programming/content as sign; narrative-genre commissioning grammar inherited from broadcast
+  - social                    # creator/showrunner relationships; fandom formation around global-local hits (Squid Game, Money Heist)
+  - corporeal                 # physical production infrastructure: soundstages, global production offices, on-location shoots
+  # [STUB-substrate-enum-gap]: 'institutional' not in SubstrateType enum v0.1. Netflix
+  # Originals' guild-contract substrate (WGA/DGA/SAG-AFTRA collective bargaining) and
+  # international local-content-quota regulation (EU AVMS directive) are institutional in
+  # character but have no enum home; v0.2 schema-extension candidate (same gap flagged on
+  # tesla-energy-platform-instance-2015).
+plasticity: plastic          # binge-release format (2013) → global-local ramp (2016+) → ad-tier (2022) → password-crackdown (2023) → live sports/events experiments (2024+); continuous format pivots
+has_interiority: true        # deep per-title, per-second viewing telemetry drives commissioning, renewal, and cancellation decisions
+actant_type: organization
+mode_set:
+  - TEC    # data-directed greenlighting algorithm; recommendation/personalization engine; streaming-delivery stack
+  - ORG    # corporate content division within Netflix, Inc.; co-CEO governance structure
+  - ATT    # narrative/fandom attachment economy; "what to watch next" as the platform's primary interface claim
+gravitational_weight: 0.78   # dominant global SVOD commissioner but not singularly dominant; Disney+, Amazon Prime Video, Apple TV+ are material competitors for content and attention
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: culture          # like its MM class parent, the defining function is organizing shared narrative/entertainment content, not commerce mechanics per se — though the commerce dimension (debt-financed spend, ad-tier) is the load-bearing tension material below
+regime: complex
+machine_lifespan: 50         # [EXTRAP] DM platform typological half-life ~50yr, matching sibling DM instance cards
+motor: flywheel              # data-directed greenlighting → hit rate → subscriber growth → more telemetry → better greenlighting → repeat
+motor_secondary: push        # the 2011-2013 founding wager itself, pre-flywheel, was a push-style bet against pilot-and-schedule industry convention
+heavy_or_light: heavy_light_asymmetric   # heavy: physical production infrastructure and soundstages; light: streaming/data/recommendation software
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: subscriber_growth_saturation_mature_markets_2022_plus
+    target_regimes: [subscriber-acquisition, arpu-growth, content-spend-justification]
+    intensity: 0.85
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: legacy_studio_catalogue_withdrawal_disney_plus_hbo_max_peacock_2019_2020
+    target_regimes: [content-licensing, catalogue-depth, competitive-differentiation]
+    intensity: 0.80
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: wave-9-atlas
+  - name: wga_sag_aftra_2023_strikes_residuals_and_data_transparency_demands
+    target_regimes: [labor-relations, residuals-structure, viewership-data-disclosure]
+    intensity: 0.82
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: password_sharing_norm_disruption_paid_sharing_rollout_2023
+    target_regimes: [subscriber-monetization, household-account-structure]
+    intensity: 0.70
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: short_form_attention_competition_tiktok_youtube_shorts
+    target_regimes: [attention-share, engagement-time, younger-demographic-retention]
+    intensity: 0.68
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime          # by the 2020s Netflix Originals is an established regime-level incumbent, not a niche challenger
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+dm_current: metamodernity    # see C6: genuine capacity intact (data-directed commissioning) + oscillation toward legacy advertiser-funded logic (ad tier) = metamodernity/ennervated_necromancy diagnostic
+artifact_type_in_2026: ennervated_necromancy
+
+# ---- 3.7 temporal ----
+t_emerge: 2011                # internal strategic pivot decision; House of Cards commissioned March 2011 based on Netflix's own viewing-history data on the Fincher/Spacey/political-drama audience overlap
+t_active_start: 2013          # 2013-02-01: House of Cards premieres, full 13-episode season released simultaneously
+t_active_end: null            # ongoing
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: global_subscription_revenue_funding_originals_investment
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 34000000000     # ~$34B FY2023 total Netflix revenue, rounded (Netflix, Inc. Form 10-K)
+    unit: usd/yr
+    year: 2023
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2023"
+        year: 2023
+        confidence: 0.90
+
+  - name: content_investment_capital_debt_and_operating_cash_financed
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null             # [STUB] content cash spend reported on the order of $15-17B/yr in recent 10-Ks/shareholder letters; not pinning an exact figure
+    unit: usd/yr
+    year: 2023
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2023"
+        year: 2023
+        confidence: 0.75
+
+  - name: viewer_behavioral_and_completion_telemetry
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:netflix-original-content-instance-2013
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Jenner, Mareike"
+        work: "Netflix and the Re-invention of Television"
+        year: 2018
+        confidence: 0.82
+
+  - name: licensed_legacy_catalogue_content_declining_share
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Keating, Gina"
+        work: "Netflixed: The Epic Battle for America's Eyeballs"
+        year: 2012
+        confidence: 0.80
+
+  - name: creative_talent_labor_writers_directors_actors_showrunners
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Writers Guild of America, West"
+        work: "2023 MBA contract campaign materials — streaming residuals and data-transparency proposals"
+        year: 2023
+        confidence: 0.82
+
+outputs:
+  - name: netflix_originals_scripted_and_documentary_catalogue
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Jenner, Mareike"
+        work: "Netflix and the Re-invention of Television"
+        year: 2018
+        confidence: 0.85
+
+  - name: global_local_commissioned_non_english_drama
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Lobato, Ramon"
+        work: "Netflix Nations: The Geography of Digital Distribution"
+        year: 2019
+        confidence: 0.85
+    # Squid Game (South Korea, 2021), Money Heist / La Casa de Papel (Spain, 2017), Lupin
+    # (France, 2021), Sacred Games (India, 2018)
+
+  - name: content_amortization_expense_recognized
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null              # [STUB] amortization expense order-of-magnitude tracks content cash spend with a multi-year lag; not pinning an exact figure
+    unit: usd/yr
+    year: 2023
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    confidence: 0.60
+    sources:
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2023"
+        year: 2023
+        confidence: 0.75
+
+  - name: ad_supported_tier_impression_inventory
+    flow_type: capital
+    commodity: null              # [STUB] ad-tier revenue not separately broken out in Netflix's segment disclosures as of the most recent filings
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2023"
+        year: 2023
+        confidence: 0.60
+
+  - name: streaming_residuals_and_post_2023_contract_labor_payments
+    flow_type: capital
+    commodity: null              # [STUB] streaming residual/success-bonus payments not disaggregated in public filings
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "SAG-AFTRA"
+        work: "2023 TV/Theatrical Contract negotiations — strike-authorization proposal summaries"
+        year: 2023
+        confidence: 0.75
+
+  - name: full_season_binge_release_distribution_format
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:netflix-original-content-instance-2013
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "batch"
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Keating, Gina"
+        work: "Netflixed: The Epic Battle for America's Eyeballs"
+        year: 2012
+        confidence: 0.80
+
+target: >-
+  Displace pilot-tested, weekly-scheduled broadcast commissioning with viewing-data-directed
+  greenlighting and full-season binge release; sustain subscriber growth and content-catalogue
+  ownership via a debt-financed content-spend flywheel; extend the commissioning logic globally
+  (global-local hits) and, from 2022, extract additional revenue via an ad-supported tier and
+  paid password sharing as mature-market subscriber growth plateaus.
+
+# ---- couplings (intra-DM; C1: only DM→DM here) ----
+couplings:
+  - id: coupling:netflix-originals-depends-on-aws-cloud
+    target_id: machine:aws-cloud-infrastructure-2006
+    kind: depends_on
+    strength: 0.85
+    temporal_window: [2013, null]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # Netflix's streaming and content-operations infrastructure runs almost entirely on AWS
+    # (well-documented since the mid-2000s migration, completed ~2016); DM → DM per C1.
+
+  - id: coupling:netflix-originals-competitor-amazon-prime-video
+    target_id: machine:amazon-commerce-platform-1994
+    kind: competitor_of
+    strength: 0.55
+    temporal_window: [2013, null]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # Amazon Prime Video competes directly for both subscriber attention and original-content
+    # commissioning budgets (both DM-era platforms).
+
+  - id: coupling:netflix-originals-competitor-bytedance-tiktok
+    target_id: machine:bytedance-tiktok-algorithm-2012
+    kind: competitor_of
+    strength: 0.55
+    temporal_window: [2018, null]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # Short-form video competes for the same finite attention/watch-time budget; Netflix has
+    # itself publicly framed "attention" (including sleep and mobile games) as its real
+    # competition, of which TikTok is now a leading instance.
+
+  - id: coupling:netflix-originals-depends-on-apple-device-distribution
+    target_id: machine:apple-device-services-complex-1984
+    kind: depends_on
+    strength: 0.60
+    temporal_window: [2013, null]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # iOS/Apple TV app distribution is a primary access channel; Netflix removed in-app
+    # subscription purchase via the iOS app in 2018 rather than pay Apple's in-app-purchase
+    # commission, a well-documented dependency-and-friction relationship.
+
+  - id: coupling:netflix-originals-competitor-youtube
+    target_id: machine:youtube-video-platform-2005
+    kind: competitor_of
+    strength: 0.55
+    temporal_window: [2013, null]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # YouTube competes for both viewing-time and, increasingly (YouTube's NFL/live-event
+    # push), for premium licensed live content — both DM-era platforms.
+
+# ---- cross-era couplings (DM → MM; C1/C10 verified) ----
+# All target_ids below have parent_machine=MM. Verified on disk directly by the orchestrator
+# (ls data/01_raw/cards/) in addition to the supervisor's pre-flighted era-tagged list.
+cross_era_couplings:
+  # 1. adapted_inheritance → MM broadcast-media-bbc-rca-1922 (MANDATORY: class parent; see
+  #    header comment for the full cross-class-era rationale).
+  - id: cross_era:netflix-originals-adapted-inheritance-broadcast-media
+    target_id: machine:broadcast-media-bbc-rca-1922
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2013, null]
+    strength: 0.75
+    severity_scalar: 0.60
+    confidence: 0.80
+    observable_signal: >-
+      Netflix Originals reterritorializes the vertically-integrated content-commissioning
+      typology BBC (1922) and RCA/NBC (1926) pioneered — an institution that owns and controls
+      programming end-to-end rather than merely aggregating it — but repurposes the commissioning
+      logic from pilot-testing-and-scheduling-slot decisions to viewing-data-directed greenlights,
+      and the distribution logic from appointment scheduling to full-season simultaneous release.
+      House of Cards (2013) was ordered for two full seasons without a pilot, justified by
+      Netflix's own historical viewing data on the Fincher/Spacey/political-drama audience
+      overlap — a decision procedure structurally impossible for a broadcast network operating on
+      Nielsen sample panels and pilot testing. The older machine's commissioning-institution
+      typology serves the newer machine's data-driven logic asymmetrically; the reciprocal flow
+      (broadcast networks adopting Netflix-style data-directed greenlighting) is real but
+      secondary and post-dates this card's founding.
+    programmer_machine_id: machine:netflix-original-content-instance-2013
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 2. zombie_dependency → MM industrial-era-patent-system-1790 (copyright/IP enforcement)
+  - id: cross_era:netflix-originals-zombie-dependency-patent-copyright-system
+    target_id: machine:industrial-era-patent-system-1790
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [2013, null]
+    strength: 0.70
+    severity_scalar: 0.65
+    confidence: 0.75
+    observable_signal: >-
+      Netflix's owned-IP strategy — exclusive rights to House of Cards, Stranger Things, Squid
+      Game, and the rest of the Originals catalogue that by the 2020s constitutes the majority of
+      platform viewing hours — depends existentially on the MM-era copyright and international
+      IP-treaty enforcement machinery (national copyright statute, DMCA-style takedown mechanism,
+      cross-border treaty enforcement) descended from the industrial-era patent system. Without
+      enforceable content exclusivity, the entire economic rationale for the 2013 pivot away from
+      licensing collapses: an "Original" that could be freely redistributed is just licensed
+      content by another name. The MM copyright machinery cannot reproduce Netflix-scale global
+      content operations itself, but persists as existential legal substrate the newer machine
+      depends on without sustaining or modernizing it.
+    programmer_machine_id: null    # zombie_dependency → null per Castells convention
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # 3. hostile_inheritance → MM mm-25-trade-union-act-1871 (guild/union constraint)
+  - id: cross_era:netflix-originals-hostile-inheritance-trade-union-apparatus
+    target_id: machine:mm-25-trade-union-act-1871
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2013, null]
+    strength: 0.65
+    severity_scalar: 0.62
+    confidence: 0.72
+    observable_signal: >-
+      The MM-era collective-bargaining apparatus — the lineage descending from the Trade Union
+      Act (1871) into the modern WGA/DGA/SAG-AFTRA guild-contract system — actively constrains
+      and taxes Netflix Originals' streaming-residuals structure and data-disclosure practices
+      via organized strike action. The 2023 WGA strike (May 2 – September 27, 146 days) and the
+      concurrent SAG-AFTRA strike (July 14 – November 9) both centered publicly stated demands
+      on streaming-success bonuses tied to viewership data and on AI-use protections, forcing
+      new contract terms Netflix would not have adopted unilaterally. This is hostile_inheritance
+      rather than adapted_inheritance because the older institution is imposing constraint on the
+      newer machine's operating logic, not being reterritorialized to serve it.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# Netflix Original Content is an instance card, not a lineage successor. It is a DM-Day
+# emergence with no predecessor Machine card in the same identity_lineage cluster.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: divergence_index
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Rao, Venkatesh"
+        work: "World Machines essay series"
+        year: 2024
+        confidence: 0.65
+    wave_source: wave-0
+    # MODERATE: genuine structural innovation (data-directed commissioning, global-local
+    # content) partially offset by the ad-tier's re-adoption of legacy broadcast logic
+
+  - name: opp_strength
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-1 OPP derivation — Netflix Originals"
+        year: 2026
+        confidence: 0.70
+    wave_source: wave-1-latour
+    # HIGH-MODERATE: still the leading mandatory-passage-point for data-directed global
+    # commissioning, though eroding as Disney+/Amazon/Apple build comparable capability
+
+  - name: plasticity_demand
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Jenner, Mareike"
+        work: "Netflix and the Re-invention of Television"
+        year: 2018
+        confidence: 0.82
+    wave_source: wave-0
+    # HIGH: binge-release (2013) → global-local ramp (2016+) → ad-tier (2022) →
+    # password-crackdown (2023) → live sports/events experiments (2024+)
+
+  - name: gravitational_weight
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2023"
+        year: 2023
+        confidence: 0.85
+    wave_source: wave-9-atlas
+    # HIGH but not singular: dominant global SVOD commissioner; Disney+/Prime Video/Apple
+    # TV+ are material competitors
+
+  - name: heretic_density
+    value: 0.32
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Keating, Gina"
+        work: "Netflixed: The Epic Battle for America's Eyeballs"
+        year: 2012
+        confidence: 0.75
+    wave_source: wave-0
+    # LOW by 2026: the pilot-less, data-directed commissioning bet was industry-heretical in
+    # 2013 (see snapshot 1); now normalized industry practice, declining from peak
+
+  - name: capture_resistance_index
+    value: 0.22
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2023"
+        year: 2023
+        confidence: 0.80
+    wave_source: wave-0
+    # LOW: for-profit, publicly traded, co-CEO governance structure; Wall Street pressure
+    # post-2022 subscriber-loss shock directly drove the password-crackdown and ad-tier pivots
+
+  - name: zombie_persistence_index
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2023"
+        year: 2023
+        confidence: 0.70
+    wave_source: wave-0
+    # MODERATE and rising: the ad-supported tier (launched November 2022) reintroduces the
+    # advertiser-funded logic the 2013 pivot was defined against; see zombie_load_bearing tension
+
+  - name: push_fragmentation_count
+    value: 6
+    normalization_range: [1, 100]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Jenner, Mareike"
+        work: "Netflix and the Re-invention of Television"
+        year: 2018
+        confidence: 0.78
+    wave_source: wave-9-atlas
+    # 6 content verticals: scripted series, feature film, documentary/unscripted,
+    # stand-up/comedy specials, anime co-productions, live sports/events (2024+)
+
+# ---- phase snapshots (3 snapshots; instance arc) ----
+phase_snapshots:
+  - id: snapshot:netflix-originals-2013-2016-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [2013, 2016]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Keating, Gina"
+            work: "Netflixed: The Epic Battle for America's Eyeballs"
+            year: 2012
+            confidence: 0.80
+        wave_source: wave-0
+        # VERY HIGH dawn: two-season 26-episode order without a pilot, justified by internal
+        # viewing data — heretical against pilot-and-schedule industry convention in 2013
+      - name: opp_strength
+        value: 0.30
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation — Netflix Originals"
+            year: 2026
+            confidence: 0.62
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.15
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Keating, Gina"
+            work: "Netflixed: The Epic Battle for America's Eyeballs"
+            year: 2012
+            confidence: 0.70
+        wave_source: wave-9-atlas
+    class_agency_delta:
+      Netflix-Originals-team: 0.85       # founder/Sarandos-driven push; internal viewing-data bet
+      Legacy-studio-licensors: -0.10     # negligible disruption yet; still primary catalogue source
+      Broadcast-network-incumbent: -0.05
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Keating, Gina"
+        work: "Netflixed: The Epic Battle for America's Eyeballs"
+        year: 2012
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+  - id: snapshot:netflix-originals-2016-2022-dm-day-early
+    era: DM
+    phase: day
+    year_range: [2016, 2022]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Lobato, Ramon"
+            work: "Netflix Nations: The Geography of Digital Distribution"
+            year: 2019
+            confidence: 0.78
+        wave_source: wave-0
+      - name: opp_strength
+        value: 0.62
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Lobato, Ramon"
+            work: "Netflix Nations: The Geography of Digital Distribution"
+            year: 2019
+            confidence: 0.75
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Netflix, Inc."
+            work: "Annual Report (Form 10-K), fiscal year 2019"
+            year: 2019
+            confidence: 0.80
+        wave_source: wave-9-atlas
+      - name: plasticity_demand
+        value: 0.80
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Lobato, Ramon"
+            work: "Netflix Nations: The Geography of Digital Distribution"
+            year: 2019
+            confidence: 0.80
+        wave_source: wave-0
+      - name: fiat_progress_credibility
+        value: 0.68
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Jenner, Mareike"
+            work: "Netflix and the Re-invention of Television"
+            year: 2018
+            confidence: 0.75
+        wave_source: wave-0
+    class_agency_delta:
+      Global-local-showrunners: 0.65     # Korea/Spain/India/France producers gain unprecedented global reach
+      Legacy-studio-licensors: -0.45     # Disney/WarnerMedia/NBCUniversal begin withdrawing catalogue to launch rival services
+      Subscriber-household: 0.55
+    pace_layer_mismatch_stress: true     # subscriber-growth-driven content-spend ramp outpacing profitability discipline; debt issuance accelerates
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Lobato, Ramon"
+        work: "Netflix Nations: The Geography of Digital Distribution"
+        year: 2019
+        confidence: 0.85
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2019"
+        year: 2019
+        confidence: 0.85
+    wave_source: wave-9-atlas
+
+  - id: snapshot:netflix-originals-2022-2026-dm-day-late
+    era: DM
+    phase: day
+    year_range: [2022, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.30
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Netflix, Inc."
+            work: "Annual Report (Form 10-K), fiscal year 2023"
+            year: 2023
+            confidence: 0.75
+        wave_source: wave-0
+        # LOW: fully institutionalized incumbent, now defending position rather than disrupting
+      - name: opp_strength
+        value: 0.72
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Netflix, Inc."
+            work: "Annual Report (Form 10-K), fiscal year 2023"
+            year: 2023
+            confidence: 0.78
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.78
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Netflix, Inc."
+            work: "Annual Report (Form 10-K), fiscal year 2023"
+            year: 2023
+            confidence: 0.85
+        wave_source: wave-9-atlas
+      - name: zombie_persistence_index
+        value: 0.35
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Netflix, Inc."
+            work: "Annual Report (Form 10-K), fiscal year 2023"
+            year: 2023
+            confidence: 0.68
+        wave_source: wave-0
+      - name: capture_resistance_index
+        value: 0.22
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Netflix, Inc."
+            work: "Q1 2022 and Q2 2022 Shareholder Letters (subscriber-loss disclosures)"
+            year: 2022
+            confidence: 0.75
+        wave_source: wave-0
+      - name: plasticity_demand
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Netflix, Inc."
+            work: "Annual Report (Form 10-K), fiscal year 2023"
+            year: 2023
+            confidence: 0.82
+        wave_source: wave-0
+    class_agency_delta:
+      Subscriber-household: -0.30        # password-sharing crackdown reduces informal access; price increases
+      WGA-SAG-AFTRA-labor: 0.40          # post-strike contract gains: AI-use protections, streaming success bonuses
+      Wall-Street-investor: 0.70         # 2022 subscriber-loss shock forced renewed profitability discipline
+    pace_layer_mismatch_stress: true     # multi-year guild-contract renegotiation cadence mismatched to the platform's rapid monetization pivots
+    regime_fragility_counter: 3
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.05
+      disciplined: 0.35
+      transformation: 0.15
+    signposts:
+      - "ad_tier_arpu_surpasses_standard_tier_arpu_in_a_major_market"
+      - "content_amortization_expense_exceeds_operating_cash_flow_for_consecutive_years"
+      - "legacy_studio_10k_reports_netflix_licensing_revenue_falling_to_near_zero"
+      - "third_party_audited_per_title_viewership_disclosure_becomes_standard_practice"
+      - "live_sports_and_events_slate_becomes_a_named_reporting_segment"
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Netflix, Inc."
+        work: "Annual Report (Form 10-K), fiscal year 2023"
+        year: 2023
+        confidence: 0.88
+      - author: "Writers Guild of America, West"
+        work: "2023 MBA contract campaign materials — streaming residuals and data-transparency proposals"
+        year: 2023
+        confidence: 0.80
+    wave_source: wave-9-atlas
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: netflix-originals-gen-1-founding-2013-2016
+    year_range: [2013, 2016]
+    tools:
+      - house_of_cards_pilot_less_two_season_order_2013
+      - orange_is_the_new_black_2013
+      - full_season_simultaneous_release_format
+      - internal_viewing_history_greenlight_model
+    era: DM
+    notes: "Founding era: data-directed pilot-less commissioning proven at House of Cards; full-season binge release established as the format norm."
+
+  - generation_id: netflix-originals-gen-2-global-local-2016-2022
+    year_range: [2016, 2022]
+    tools:
+      - global_launch_130_plus_countries_january_2016
+      - money_heist_la_casa_de_papel_spain_2017
+      - sacred_games_india_2018
+      - stranger_things_franchise_tentpole_2016
+      - lupin_france_2021
+      - squid_game_south_korea_2021
+    era: DM
+    notes: "Global-local commissioning ramp: non-English-language titles become platform-defining hits; content-spend and debt issuance accelerate."
+
+  - generation_id: netflix-originals-gen-3-monetization-pivot-2022-2026
+    year_range: [2022, 2026]
+    tools:
+      - ad_supported_basic_with_ads_tier_november_2022
+      - paid_password_sharing_broad_us_rollout_may_2023
+      - post_wga_sag_aftra_2023_contract_terms
+      - live_sports_and_events_experiments_2024_plus
+      - games_division_expansion
+    era: DM
+    notes: "Response to 2022 mature-market subscriber-growth plateau: ad-tier and paid-sharing monetization, live events, post-strike labor-contract terms."
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: netflix-originals-launch-2013
+    legal_form: "Netflix, Inc. content-commissioning division (Delaware C-corporation, publicly traded; no separate legal entity for Originals)"
+    year_start: 2013
+    year_end: 2020
+    notes: "House of Cards premiered 2013-02-01; content-commissioning treated as an internal Netflix, Inc. function reported within the single consolidated streaming segment."
+
+  - form_id: netflix-originals-post-2020-scaled-content-operation
+    legal_form: "Netflix, Inc. consolidated streaming segment (content spend and amortization reported in Form 10-K)"
+    year_start: 2020
+    year_end: null
+    notes: "Content spend scaled into the low double-digit billions per year and beyond; co-CEO governance (Reed Hastings / Ted Sarandos, then Greg Peters / Ted Sarandos from 2023) oversees the commissioning function; ad-supported tier launched as a distinct pricing tier November 2022."
+
+# ---- per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.68   # MODERATE-HIGH: exclusive-IP catalogue walls, regional licensing boundaries, password-sharing account-territory enforcement
+delanda_coding: 0.72               # HIGH: data-directed greenlight formula, standardized global-local commissioning playbook, recommendation-algorithm content ranking
+black_box_depth: 7                 # Subscriber sees curated feed → creator sees limited/aggregated viewership data → studio execs see full telemetry → algorithm logic proprietary
+purification_index: 0.35           # LOW-MODERATE: markets itself as a creative/curatorial platform while commissioning decisions are algorithmically and commercially optimized
+double_click_error: true           # claims direct "personalized for you" curatorial transparency while opaque commercial/retention logic mediates recommendations and renewal/cancellation decisions
+opp_strength: 0.72
+proletarianization_risk: null      # field is LM-relevant per oq-6-14 patch; null for DM card
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- schema version ----
+schema_version: v0.1
