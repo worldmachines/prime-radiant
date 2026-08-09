@@ -1,0 +1,797 @@
+# Machine Card — Bantu Agricultural-Metallurgical Expansion (c. 1000 BCE – 1000 CE)
+# Bucket: Phase 1 session 3.o, §1.7.a MM cluster fill — non-Western expansion, stateless/diffusing complex
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Class card: true — the demographic-linguistic-agrarian substrate under most of the later MM sub-Saharan
+#   African cluster (Kongo, Zulu, Great Lakes and Zimbabwean states). NOT a polity: no ruler, no treasury,
+#   no capital, no administrative apparatus. Author accordingly — see [STUB] notes below.
+# Authored: 2026-08-09
+
+# ---- 3.1 identity / metadata ----
+id: machine:bantu-iron-age-expansion-1000bce
+name: "Bantu Agricultural-Metallurgical Expansion (demographic substrate of sub-Saharan Africa, 1000 BCE – 1000 CE)"
+description: >-
+  Class card for the process — not polity, not organization — by which Bantu-speaking
+  agricultural and iron-working communities spread from a homeland generally placed in
+  the Cameroon/Nigeria borderlands (Grassfields region) across most of sub-Saharan
+  Africa over roughly two millennia, laying down the linguistic, agricultural, and
+  demographic substrate on which nearly every later sub-Saharan polity in this corpus
+  (Kongo, Zulu, the Great Lakes states, the Zimbabwean plateau states) was subsequently
+  built. This card has no sovereign, no treasury, no capital city, and no administrative
+  apparatus; it is a diffusing techno-demographic complex, reconstructed almost entirely
+  from historical linguistics, a thin and unevenly distributed archaeological record,
+  and — increasingly — population genetics. [CANON] that some large-scale process of
+  this kind occurred (the linguistic and agricultural continuity is not in dispute);
+  [EXTRAP] for nearly every specific claim about its route, pace, mechanism, and
+  chronology, which remain live scholarly controversies. This card encodes that
+  uncertainty structurally: low confidence values throughout, wide year_uncertainty on
+  every phase snapshot, and an explicit refusal to present a tidy arrows-on-a-map
+  narrative as settled fact.
+
+  Structural elements: (1) THE PACKAGE — best understood as the co-diffusion of a
+  bundle rather than the migration of a single people: cereal and root agriculture
+  (initially yams and oil palm in the West/Central African forest zone; later sorghum
+  and pearl millet in savanna environments; the eventual incorporation of Asian
+  bananas and plantains, which mattered enormously for humid-forest carrying capacity),
+  iron smelting and forging, distinctive ceramic traditions, sedentary village-lineage
+  settlement, and — later, and only in tsetse-free grassland — cattle-keeping.
+  Different components moved at different rates, in different combinations, along
+  different routes; there is no single "Bantu expansion," only a family of related
+  expansions. (2) LANGUAGE AS THE PRIMARY EVIDENCE — Bantu is a subgroup of Niger-Congo
+  comprising several hundred closely related languages spoken today by a large share
+  of sub-Saharan Africa's population; the family's internal branching structure is the
+  principal tool by which routes and sequence have been reconstructed (lexicostatistics,
+  and more recently Bayesian phylogenetics applied to core vocabulary). Historical
+  linguistics, archaeology, and population genetics are the three converging — and not
+  always agreeing — evidence streams. (3) IRON AS FORCE MULTIPLIER, CONTESTED DATING —
+  iron tools materially changed the labour economics of clearing woodland and working
+  soil; iron production was frequently ritually and socially regulated, with smiths
+  holding a distinctive, often sacralized status. The dating and independence of early
+  African iron metallurgy is a genuinely live controversy: some early dates from
+  Central Africa and from the Nok region of central Nigeria are disputed, and whether
+  African iron-working arose independently of Mediterranean/Near Eastern diffusion
+  versus locally in one or more centres is not resolved. This card reports the
+  controversy; it does not resolve it. (4) THE MECHANISM IS CONTESTED — older
+  mid-20th-century accounts described a comparatively rapid mass migration displacing
+  prior foragers. Current scholarship (Vansina 1990; Bostoen and colleagues; Phillipson
+  2005) favours a far more complicated picture: a long, punctuated, multi-route process
+  with pauses of centuries, environmental gating (notably the Congo rainforest, where a
+  documented mid-to-late Holocene forest-fragmentation phase roughly 2,500–3,000 years
+  ago may have opened savanna corridors that were not available earlier — Grollemund
+  et al. 2015), substantial interaction, intermarriage, and exchange with existing
+  forager and pastoralist populations rather than simple replacement, and considerable
+  local variation in pace and composition. This is the single most important framing
+  instruction on this card: do not resolve the controversy into a clean narrative.
+  (5) OUTPUTS — a broadly shared linguistic and agricultural substrate across a
+  continent-scale area; village-and-lineage social organization; the demographic base
+  for later state formation; iron-working traditions and their associated craft-status
+  structures. TERMINUS: the expansion is conventionally treated as substantially
+  complete in southern Africa within the first millennium CE (Chifumbaze-complex sites
+  reach the Eastern Cape / KwaZulu-Natal region by roughly the mid-first millennium),
+  after which the story becomes one of the states (Kongo, Zulu, Great Lakes, Zimbabwean
+  plateau) built on this substrate — cards this one deliberately does NOT couple to;
+  see the couplings section and Tension #3 below.
+
+  [STUB-motor-enum-gap]: `motor: pull` is set only because the MM cluster convention
+  and the Motor enum (`pull | push | emergence | flywheel`) require a value and offer
+  no honest option. This process has no telos, no sovereign, and no directing agent —
+  it is not "pulled" toward a civilizational Progress-narrative in the way a state or
+  a monastic economy might be. `emergence` is reserved by corpus convention for
+  DM/LM cards. `pull` is a poor fit and is flagged as such here rather than silently
+  accepted; treat it as a schema placeholder, not a substantive claim about agency.
+
+  [STUB-substrate-enum-gap]: substrate omits `institutional` (absent from
+  SubstrateType enum, v0.2 gap) because, unlike the polity cards in this cluster, this
+  card genuinely has no institutional layer to proxy for — there is no analog of a
+  court, treasury, or bureaucracy anywhere in this process. This is a substantive
+  absence, not a workaround.
+
+  [STUB-commodity-enum-gap]: yam, oil palm, sorghum, pearl millet, banana/plantain, and
+  iron ore are not cleanly represented in the closed Commodity enum (~30 Smil values,
+  agriculture-heavy toward temperate grain/capital goods). `grain` is used as the
+  nearest proxy for the savanna cereal package; `charcoal` is used for the smelting
+  fuel input (this maps exactly and is not a stub); other package components use
+  `commodity: null` with this note rather than a forced or invented enum value.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: "woodland/charcoal resource base (no card; internal input/output contradiction)"
+    claim: Iron tools were the technology that most changed the labour economics of
+      clearing woodland for cultivation, yet iron smelting itself consumed substantial
+      charcoal produced by felling and firing the very woodland the tools were used to
+      clear — the enabling technology and its own reproduction competed for the same
+      resource.
+    rupture_signal: Charcoal-production debris (slag mounds, furnace counts, estimated
+      fuelwood catchment radii around smelting sites) and palynological evidence of
+      localized deforestation and vegetation-succession change clustering around early
+      Iron Age smelting sites in the Central and East African archaeological record.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: "no card; tension is internal to the machine's own evidentiary basis"
+    claim: This machine is reconstructed almost entirely from historical linguistics
+      and a thin, unevenly distributed archaeological record rather than from
+      administrative documents or contemporary testimony, so its own historiography
+      has been repeatedly rewritten and remains actively contested among specialists —
+      an epistemic legitimacy debt the card itself carries.
+    rupture_signal: The successive scholarly overturning of the mid-20th-century rapid
+      "mass migration" model in favour of Vansina's and Bostoen-group's punctuated,
+      multi-route, environmentally-gated account, and the ongoing, unresolved dispute
+      in the archaeometallurgy literature over the earliest Central African and
+      Nok-region iron dates.
+    phase: rupturing
+  - kind: coupling_divergence
+    counterparty: machine:kingdom-of-kongo-1390
+    claim: The linguistic, agricultural, and demographic substrate this expansion laid
+      down was the precondition for later Bantu-speaking states (Kongo; eventually,
+      far to the south, the Zulu; the Great Lakes and Zimbabwean plateau polities) to
+      form at all — but those states then organized, taxed, corvée-conscripted, and in
+      places enserfed the descendant communities of the very expansion that made their
+      existence possible. Substrate-provision diverged into extraction. This is the
+      card's single most important relation and it cannot be authored as a formal
+      Coupling note — Kongo (t_active_start=1390), Mali (1312), and Zulu (1816) all begin
+      centuries after this card's t_active_end=1000, so no arrow-of-time-valid
+      temporal_window exists (§8.1). See the couplings-section YAML comment.
+    rupture_signal: The archaeological and historical transition from dispersed,
+      broadly egalitarian village-lineage settlement to hierarchical tribute- and
+      tax-collecting polity centres built directly atop the pre-existing Bantu-speaking
+      agricultural population (e.g., documented Kongo provincial tribute structures;
+      Zulu ibutho conscription of Nguni homesteads).
+    phase: latent
+    # phase=latent is deliberate: within THIS card's own -1000..1000 window the
+    # subordination has not yet happened — it loads and ruptures inside the
+    # successor polity cards, centuries later, outside this card's temporal scope.
+  - kind: zombie_load_bearing
+    counterparty: "no card; pre-existing forager/pastoralist populations have no card of their own"
+    claim: Bantu-speaking agricultural settlement absorbed, intermarried with, and in
+      places displaced pre-existing forager (Central African rainforest foraging
+      communities) and pastoralist (Khoisan-speaking) populations rather than simply
+      replacing them — yet the dominant narrative of this expansion, and much of the
+      modern demographic self-description of the region it produced, has often treated
+      those populations as vanished, even though their genetic ancestry and cultural
+      contributions (e.g., click consonants borrowed into Zulu, Xhosa, and other
+      southern Bantu languages) remain structurally load-bearing inside the very
+      machine said to have superseded them.
+    rupture_signal: Genome-wide autosomal admixture studies documenting substantial
+      forager- and Khoisan-derived ancestry components in southern and central African
+      Bantu-speaking populations, alongside the continuing, well-documented land-rights
+      and socioeconomic marginalization of forager- and Khoisan-descended communities
+      in the present-day states built on this substrate.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-session-3o-mm-african-substrate
+canon_flag: '[CANON-framing; EXTRAP-threshold]'
+confidence: 0.45
+schema_version: v0.1
+
+sources:
+  - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence_class: High, confidence: 0.85, notes: "Canonical revisionist account against the rapid mass-migration model; punctuated multi-route diffusion"}
+  - {author: "Ehret, Christopher", work: "An African Classical Age: Eastern and Southern Africa in World History, 1000 B.C. to A.D. 400", year: 1998, confidence_class: High, confidence: 0.80, notes: "Eastern/southern African linguistic-historical reconstruction; savanna cereal-package chronology"}
+  - {author: "Ehret, Christopher", work: "The Civilizations of Africa: A History to 1800", year: 2002, confidence_class: High, confidence: 0.78, notes: "Continental synthesis; package co-diffusion framing"}
+  - {author: "Oliver, Roland", work: "The Problem of the Bantu Expansion", year: 1966, confidence_class: High, confidence: 0.75, notes: "Journal of African History 7(3); foundational (now partly superseded) mid-century synthesis"}
+  - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence_class: High, confidence: 0.82, notes: "3rd ed.; archaeological synthesis, Chifumbaze complex, Urewe tradition, Nok controversy"}
+  - {author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence_class: Medium-High, confidence: 0.70, notes: "PNAS 112(43); phylogenetic analysis of ~400 Bantu languages; rainforest as barrier, savanna corridors preferred"}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal            # crops, iron tools, human and animal bodies, cleared land — materially grounded
+substrate:
+  - corporeal                      # land under cultivation, iron tools and furnaces, human and animal bodies
+  - animate                        # crops (yams, oil palm, sorghum, millet, banana/plantain), cattle, human populations
+  - social                         # village-lineage kin-based social organization — the ONLY organizing structure present
+  - semiotic                       # Bantu language family itself — the primary evidentiary substrate
+  - cognitive                      # agricultural and metallurgical craft knowledge; smith ritual/social status
+plasticity: plastic                # NOT rigid: components recombined differently per environment (forest vs savanna vs
+                                   # grassland package mixes); considerable local variation is the documented norm
+has_interiority: false             # no self-monitoring, no census, no self-representation as a coherent "machine" —
+                                   # it is reconstructed after the fact by outside observers, not tracked by itself
+actant_type: quasi_object          # best Latourian fit for a stateless hybrid of population, technology, and language;
+                                   # not `organization` (no organizing body), not `human` (not one person or group),
+                                   # not `artifact` (undersells the demographic/linguistic dimensions)
+mode_set: [TEC]                    # only TEC (technique) is honestly first-class here; no ORG (no organization), no
+                                   # POL (no polity), no LAW, no REL (no institutionalized religion), no ATT (no node)
+
+gravitational_weight: 0.80        # HIGH: substrate for nearly the entire sub-Saharan MM cluster (Kongo, Zulu, Great
+                                   # Lakes, Zimbabwean-plateau states) despite having no formal machinery of its own
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn              # pre-1500; earliest-possible MM-Dawn placement in the whole corpus
+world_machine_phase: dawn
+pace_layer: culture                # PRIMARY: this is fundamentally the multi-generational diffusion of a linguistic-
+                                   # cultural-technological package (language is the primary evidence stream) — Brand's
+                                   # "culture" layer (slow, generational, but faster than deep ecological/geological
+                                   # time). The deeper environmental gating (Congo rainforest fragmentation, tsetse
+                                   # distribution, soil/climate suitability) is the SECONDARY, slower `nature` layer;
+                                   # since pace_layer is a scalar (not a list per the live schema patch), that
+                                   # secondary layer is encoded below via landscape_pressure[].pace_layer=nature rather
+                                   # than as a second top-level value. `commerce`/`governance` are clearly worse fits:
+                                   # there is no market-clearing mechanism and no governing body anywhere in this card.
+regime: complicated                # card-level MM default; NOTE per-snapshot regime is `complex` in the middle phase
+                                   # (multi-route, environmentally-gated, genuinely hard to reduce to expert rules) —
+                                   # see phase_snapshots below
+motor: pull                        # [STUB-motor-enum-gap] — see description; poor fit, retained only because the
+                                   # enum offers nothing better and the MM cluster convention requires a value
+heavy_or_light: heavy_light_asymmetric   # genuinely asymmetric: land clearance, agricultural infrastructure, and
+                                   # smelting are heavy; linguistic and cultural transmission via intermarriage and
+                                   # exchange is light — the package's components differ in kind, not just degree
+machine_lifespan: 2000             # the full -1000..1000 span; ~2000 years, at the very high end of the corpus but
+                                   # matches the card's own t_active_start/end
+
+# ---- 3.5 stress / pressure / pathway ----
+# NOTE: pressure_response / transition_pathway / geels_level are omitted. Geels' MLP (niche/regime/landscape,
+# directed pressure_response) is built for competing-regime socio-technical transitions with identifiable
+# incumbents and challengers; this card has no incumbent regime and no directing agent, so forcing those fields
+# would misapply the framework rather than honestly extend it. landscape_pressure below is retained as a
+# generic structural-constraint container, not as a literal Geels MLP claim.
+landscape_pressure:
+  - name: "Congo Basin rainforest structure and mid-to-late Holocene forest-fragmentation phase (~2,500-3,000 BP)"
+    target_regimes: ["forest-corridor-availability", "central-african-savanna-route-access"]
+    intensity: 0.75
+    pace_layer: nature
+    polity_scope: trans_national
+    wave_source: wave-session-3o-mm-african-substrate
+  - name: "Tsetse-fly (trypanosomiasis) distribution gating cattle-keeping to tsetse-free grassland zones"
+    target_regimes: ["pastoral-package-adoption", "southern-african-grassland-settlement"]
+    intensity: 0.60
+    pace_layer: nature
+    polity_scope: trans_national
+    wave_source: wave-session-3o-mm-african-substrate
+  - name: "Pre-existing forager and pastoralist population density shaping absorption vs. displacement outcomes"
+    target_regimes: ["intermarriage-and-admixture-rate", "linguistic-substrate-borrowing"]
+    intensity: 0.55
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: wave-session-3o-mm-african-substrate
+
+# ---- 3.6 cyclical / structural position ----
+# tep_paradigm / secular_cycle_phase / collapse_mode / wallerstein_position are all omitted: Perez's TEP
+# framework, Turchin's secular-cycle model, and Wallerstein's core-periphery world-system are all built for
+# state-level or capitalist-world-system analysis and do not honestly apply to a stateless pre-world-system
+# demographic-agricultural process across most of its span. Forcing values here would manufacture false
+# precision; omission is the honest choice per guide §B.7.
+artifact_type_in_2026: historical  # the diffusion process itself concluded within the card's own window; its
+                                   # linguistic/agricultural substrate persists today but the PROCESS is historical
+double_click_error: true          # the card's own title/label is itself a "double-click": "the Bantu expansion"
+                                   # papers over a genuinely fragmented, multi-route, multi-timescale reality with
+                                   # one clean proper name — flagged honestly rather than smoothed over
+black_box_depth: 0                # no administrative hierarchy of any kind — village-lineage units interact
+                                   # directly; there is no intermediating bureaucratic layer to be opaque about
+delanda_territorialization: 0.40  # LOW-MODERATE: real village settlement occurs, but the frontier as a whole is
+                                   # loosely and unevenly territorialized compared to a cadastral or tribute state
+delanda_coding: 0.30              # LOW: unlike three-field rotation (Capitulary de Villis-codified) or Mali
+                                   # (gold-silence protocol), there is NO written or centrally codified rule-set —
+                                   # component combinations vary genuinely by locality; this is documented, not
+                                   # an artifact of missing data
+opp_strength: 0.25                # LOW: no chokepoint, no gatekeeper, no monopoly control — multiple parallel
+                                   # corridors and independent local adoption decisions; sharply LOWER than Mali's
+                                   # gold-salt-chokepoint OPP (0.72-0.85), which is the correct structural contrast
+dynamics_model: null
+
+# ---- 3.7 temporal ----
+t_emerge: -3000                    # [EXTRAP, heavily contested] approximate proto-Bantu linguistic divergence in
+                                   # the Grassfields/Nigeria-Cameroon borderland per glottochronological estimates;
+                                   # cited ranges run from roughly -4000 to -1500 depending on method — illustrative
+                                   # only, NOT a precise date; the geographic expansion proper (t_active_start) is
+                                   # far better evidenced than this homeland-divergence date
+t_active_start: -1000              # conventional start of the geographic expansion proper (BCE — negative int)
+t_active_end: 1000                 # conventional terminus: southern African arrival (Chifumbaze complex) substantially
+                                   # complete; AFTER this point the story is state-formation ON this substrate
+
+# ---- 3.9 lineage ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+class_parent_id: null
+
+# ---- state variables (card-level; representative of the process as a whole, -1000..1000) ----
+state_variables:
+  - name: divergence_index
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    unit: "normalized — linguistic divergence gradient across the Bantu family, the primary reconstruction tool"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.65}
+    wave_source: wave0-mm
+  - name: mutual_intelligibility
+    value: 0.30
+    normalization_range: [0.0, 1.0]
+    unit: "normalized — average residual mutual intelligibility across the ~500-language family, declining with
+      geographic/temporal distance from the reconstructed homeland"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    sources:
+      - {author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.55}
+    wave_source: wave0-mm
+  - name: identity_composition
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    unit: "normalized — estimated non-Bantu-speaking (forager/Khoisan pastoralist) ancestry component in descendant
+      populations; encodes admixture rather than replacement"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40
+    sources:
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.50}
+    wave_source: wave-session-3o-mm-african-substrate
+  - name: delanda_territorialization
+    value: 0.40
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.55}
+    wave_source: wave1-delanda
+  - name: delanda_coding
+    value: 0.30
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    sources:
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.50}
+    wave_source: wave1-delanda
+  - name: gravitational_weight
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.62}
+    wave_source: wave1-bryant
+  - name: opp_strength
+    value: 0.25
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.50}
+    wave_source: wave1-latour
+  - name: coordination_yield_index
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    unit: "normalized — village/lineage labour coordination for land clearance, ironworking, and ceramic production"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.50}
+    wave_source: wave0-mm
+  - name: narrative_coherence
+    value: 0.25
+    normalization_range: [0.0, 1.0]
+    unit: "normalized — coherence of the RECONSTRUCTED scholarly narrative of this machine; deliberately low,
+      encoding Tension #2 (legitimacy_debt, epistemic)"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Oliver, Roland", work: "The Problem of the Bantu Expansion", year: 1966, confidence: 0.55}
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.60}
+    wave_source: wave0-mm
+  - name: legibility_coverage
+    value: 0.10
+    normalization_range: [0.0, 1.0]
+    unit: "normalized — how much of the process is directly observable/legible to any contemporary or later
+      external record-keeper; nearly none of it was ever written down by anyone"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.55}
+    wave_source: wave0-mm
+
+# ---- inputs ----
+inputs:
+  - name: "Forest-zone root and tree-crop agricultural package (yams, oil palm) — West/Central African forest"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null                # [STUB-commodity-enum-gap]: yam, oil palm not in Commodity enum
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources:
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.75}
+  - name: "Savanna cereal package (sorghum, pearl millet) — later addition on the eastern/southern savanna stream"
+    flow_type: matter
+    delanda_flow: material
+    commodity: grain
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.68
+    sources:
+      - {author: "Ehret, Christopher", work: "An African Classical Age: Eastern and Southern Africa in World History, 1000 B.C. to A.D. 400", year: 1998, confidence: 0.72}
+  - name: "Asian domesticates (banana, plantain) arriving via Indian Ocean contact into humid forest zones"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null                # [STUB-commodity-enum-gap]: banana/plantain not in Commodity enum
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.50, notes: "timing and route of banana/plantain arrival into Central African forest is itself contested"}
+  - name: "Iron ore deposits (laterite/bog ore; geographically widespread across sub-Saharan Africa)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null                # [STUB-commodity-enum-gap]: no `iron`/`iron_ore` value in Commodity enum
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.60, notes: "independence and dating of early sub-Saharan iron metallurgy is contested; see description"}
+  - name: "Woodland charcoal fuel for iron smelting (drives Tension #1 — the tool consumes its own precondition)"
+    flow_type: energy
+    delanda_flow: material
+    commodity: charcoal
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.65}
+  - name: "Human population and lineage-based labour (land clearance, cultivation, smithing, herding)"
+    flow_type: matter
+    delanda_flow: biotic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources:
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.75}
+
+# ---- outputs ----
+outputs:
+  - name: "Shared Bantu linguistic substrate across several hundred related languages, sub-Saharan Africa"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.75}
+      - {author: "Oliver, Roland", work: "The Problem of the Bantu Expansion", year: 1966, confidence: 0.70}
+  - name: "Village-and-lineage social organization pattern, replicated across the expansion zone"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.65}
+  - name: "Demographic base for later state formation (Kongo, Zulu, Great Lakes, Zimbabwean-plateau polities)"
+    flow_type: matter
+    delanda_flow: biotic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Ehret, Christopher", work: "The Civilizations of Africa: A History to 1800", year: 2002, confidence: 0.60}
+  - name: "Iron-working craft tradition and associated smith social/ritual status"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.62
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.65}
+  - name: "Cleared and cultivated landscape (forest-to-farmland conversion; savanna-corridor village settlement)"
+    flow_type: matter
+    delanda_flow: material
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.60
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.62}
+
+target: >-
+  Diffuse — not administer — a bundled agricultural-metallurgical-linguistic practice-complex
+  across sub-Saharan Africa via generational village-lineage expansion, land clearance, and
+  intermarriage with and absorption of pre-existing populations, laying down the demographic,
+  linguistic, and agrarian substrate that later state-formation (outside this card's window)
+  would build upon.
+
+# ---- intra-era couplings (MM ↔ MM) ----
+# NOTE per §8.1 arrow-of-time and this card's own explicit brief: machine:mali-empire-mansa-musa-1312
+# (start 1312), machine:kingdom-of-kongo-1390 (start 1390), and machine:zulu-impi-mfecane-1816
+# (start 1816) are NOT couplings here. All three begin centuries after this card's t_active_end=1000,
+# so no valid temporal_window exists — they are exactly the polities BUILT ON this substrate, and that
+# relation is handled in the description and in Tension #3 (coupling_divergence) instead, per the brief.
+couplings:
+  - id: coupling:bantu-expansion-parallel-buddhist-sangha
+    target_id: machine:buddhist-sangha-monastic-economy-500bce   # ON DISK; MM; start=-500, end=None
+    kind: parallel_class
+    # Analytically the most interesting available comparison per the brief: both are long-range
+    # diffusions of a practice-complex (agricultural-metallurgical package vs. monastic-doctrinal
+    # package) across a continent-scale area WITHOUT territorial conquest or a single directing
+    # sovereign — structurally convergent, historically and geographically unrelated.
+    strength: 0.40
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    causal_kind: associational
+    temporal_window: [-500, 1000]   # max(-1000, -500) = -500; sangha end=None, bounded by this card's own end=1000
+    wave_source: wave-session-3o-mm-african-substrate
+  - id: coupling:bantu-expansion-parallel-roman-republic
+    target_id: machine:roman-republic-public-administration-509bce   # ON DISK; MM; start=-509, end=-27
+    kind: parallel_class
+    # Two contemporaneous but structurally opposite forms of expansion: one state-directed,
+    # administered, and legible (Roman public administration); one stateless, undirected, and
+    # nearly illegible even in retrospect. The contrast is the point.
+    strength: 0.30
+    canon_flag: '[EXTRAP]'
+    confidence: 0.35
+    causal_kind: associational
+    temporal_window: [-509, -27]    # max(-1000, -509) = -509; min(1000, -27) = -27
+    wave_source: wave-session-3o-mm-african-substrate
+  - id: coupling:bantu-expansion-parallel-three-field-rotation
+    target_id: machine:three-field-crop-rotation-1000              # ON DISK; MM; start=800, end=1700
+    kind: parallel_class
+    # Two agricultural-intensification complexes that each raised regional carrying capacity and
+    # thereby enabled later state formation, on different continents, via entirely unrelated crop
+    # packages and social forms — but sharing the same downstream structural role. Window is narrow
+    # (only the final two centuries of this card's life overlap the start of three-field's) but valid.
+    strength: 0.35
+    canon_flag: '[EXTRAP]'
+    confidence: 0.38
+    causal_kind: associational
+    temporal_window: [800, 1000]    # max(-1000, 800) = 800; min(1000, 1700) = 1000 — narrow but valid overlap
+    wave_source: wave-session-3o-mm-african-substrate
+  - id: coupling:bantu-expansion-parallel-second-temple-judaism
+    target_id: machine:second-temple-judaism-rabbinic-70            # ON DISK; MM; start=70, end=None
+    kind: parallel_class
+    # Substrate-laying via a portable practice-complex (here: agrarian-linguistic; there:
+    # textual-legal-communal) rather than via territory — a structural rhyme, not a causal link.
+    strength: 0.28
+    canon_flag: '[EXTRAP]'
+    confidence: 0.32
+    causal_kind: associational
+    temporal_window: [70, 1000]     # max(-1000, 70) = 70; bounded by this card's own end=1000
+    wave_source: wave-session-3o-mm-african-substrate
+
+# ---- cross-era couplings (MM → DM/LM) ----
+# NONE authored. This card's process concludes ~1000 CE with no direct operational dependency on, or
+# extraction by, any on-disk DM/LM machine — the only honest link runs THROUGH the MM successor polity
+# cards (Kongo, Zulu, Great Lakes, Zimbabwean-plateau states), which are themselves centuries outside
+# this card's arrow-of-time window (see the couplings-section note above and Tension #3). Manufacturing
+# a direct MM(-1000..1000)→DM/LM cross-era coupling here would misrepresent a two-step causal chain as
+# a one-step one. Zero is the honest answer for this card; MM has no cross-era-coupling floor (§B.3).
+cross_era_couplings: []
+
+# ---- phase snapshots (3, per this card's own guidance — wide year_uncertainty throughout) ----
+phase_snapshots:
+  - id: snapshot-bantu-early-west-central-formation
+    era: MM
+    phase: dawn
+    year_range: [-1000, -200]
+    year_uncertainty: 300
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.05, unit: "nearly nothing directly observable; earliest, thinnest archaeological window", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.45}], wave_source: wave0-mm}
+      - {name: divergence_index, value: 0.25, unit: "low — earliest post-homeland dispersal, languages still closely related", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.50}], wave_source: wave0-mm}
+      - {name: delanda_coding, value: 0.20, canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.45}], wave_source: wave1-delanda}
+      - {name: opp_strength, value: 0.15, canon_flag: '[EXTRAP]', confidence: 0.35, sources: [{author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.40}], wave_source: wave1-latour}
+    throughputs:
+      - name: "Earliest (contested) sub-Saharan iron-working evidence — Nok region and disputed Central African dates"
+        flow_type: matter
+        delanda_flow: material
+        commodity: null
+        quantity: null
+        unit: null
+        year: -800
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.35
+        sources:
+          - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, notes: "explicitly flags Nok and Central African early-iron dates as disputed; independence from Mediterranean diffusion unresolved"}
+    class_agency_delta:
+      BantuSpeakingSettlers-ForestForagers: -0.30   # some absorption/displacement pressure begins; low magnitude, high uncertainty
+    pace_layer_mismatch_stress: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40
+    sources:
+      - {author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.55}
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.50}
+    wave_source: wave-session-3o-mm-african-substrate
+
+  - id: snapshot-bantu-eastern-great-lakes-stream
+    era: MM
+    phase: dawn
+    year_range: [-500, 500]
+    year_uncertainty: 200
+    regime: complex
+    # regime=complex (not complicated) here specifically: this is the phase where the process is
+    # genuinely NOT expert-tractable — multi-route, environmentally gated by the Congo forest-
+    # fragmentation event, with outcomes that current scholarship treats as irreducibly contingent.
+    state_variables:
+      - {name: legibility_coverage, value: 0.12, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.48}], wave_source: wave0-mm}
+      - {name: divergence_index, value: 0.55, unit: "rising — geographic spread outpacing continued mutual contact", canon_flag: '[EXTRAP]', confidence: 0.48, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.55}], wave_source: wave0-mm}
+      - {name: coordination_yield_index, value: 0.40, canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Ehret, Christopher", work: "An African Classical Age: Eastern and Southern Africa in World History, 1000 B.C. to A.D. 400", year: 1998, confidence: 0.45}], wave_source: wave0-mm}
+      - {name: identity_composition, value: 0.30, canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Ehret, Christopher", work: "An African Classical Age: Eastern and Southern Africa in World History, 1000 B.C. to A.D. 400", year: 1998, confidence: 0.42}], wave_source: wave-session-3o-mm-african-substrate}
+    throughputs:
+      - name: "Mid-to-late Holocene Congo rainforest fragmentation opening savanna corridors (~2,500-3,000 BP)"
+        flow_type: matter
+        delanda_flow: material
+        commodity: null
+        quantity: null
+        unit: null
+        year: -500
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, notes: "phylogenetic dating consistent with, though not proof of, a palaeoclimatic corridor-opening event"}
+      - name: "Urewe ceramic tradition and Great Lakes early ironworking"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: -200
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.62
+        sources:
+          - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005}
+    class_agency_delta:
+      BantuSpeakingAgriculturalists-EasternPastoralists: -0.35   # exchange/absorption with existing Cushitic/Nilotic-speaking pastoralist populations
+      BantuSpeakingAgriculturalists-CentralForestForagers: -0.25
+    pace_layer_mismatch_stress: true
+    # nature-pace environmental gating (forest fragmentation) outrunning the culture-pace package's own
+    # prior rate of adoption — the corridor opens faster than any single community can exploit it
+    regime_fragility_counter: 1
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    sources:
+      - {author: "Ehret, Christopher", work: "An African Classical Age: Eastern and Southern Africa in World History, 1000 B.C. to A.D. 400", year: 1998, confidence: 0.55}
+      - {author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.60}
+    wave_source: wave-session-3o-mm-african-substrate
+
+  - id: snapshot-bantu-southern-african-arrival
+    era: MM
+    phase: dawn
+    year_range: [200, 1000]
+    year_uncertainty: 150
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.18, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.50}], wave_source: wave0-mm}
+      - {name: divergence_index, value: 0.75, unit: "high — southern Bantu languages now clearly differentiated from the eastern/central stream", canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.55}], wave_source: wave0-mm}
+      - {name: identity_composition, value: 0.40, unit: "rising Khoisan-descended admixture component documented in southern African genetic studies", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.48}], wave_source: wave-session-3o-mm-african-substrate}
+      - {name: gravitational_weight, value: 0.85, unit: "rising toward the card-level average as the substrate for the LATER Kongo/Zulu/Great-Lakes/Zimbabwean cluster nears completion", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Ehret, Christopher", work: "The Civilizations of Africa: A History to 1800", year: 2002, confidence: 0.60}], wave_source: wave1-bryant}
+    throughputs:
+      - name: "Chifumbaze-complex ceramics and ironworking reach the Eastern Cape / KwaZulu-Natal region"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 400
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005}
+      - name: "Cattle-keeping added in tsetse-free southern African grassland zones"
+        flow_type: matter
+        delanda_flow: biotic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 600
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.52
+        sources:
+          - {author: "Ehret, Christopher", work: "An African Classical Age: Eastern and Southern Africa in World History, 1000 B.C. to A.D. 400", year: 1998}
+    class_agency_delta:
+      BantuSpeakingAgropastoralists-KhoisanPastoralists: -0.30   # documented admixture and language contact (click-consonant borrowing), not simple replacement
+    pace_layer_mismatch_stress: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.55}
+      - {author: "Ehret, Christopher", work: "The Civilizations of Africa: A History to 1800", year: 2002, confidence: 0.55}
+    wave_source: wave-session-3o-mm-african-substrate
+
+# ---- notable instances (archaeological/regional complexes — no named individuals exist for this card) ----
+notable_instances:
+  - instance_id: instance:urewe-ware-tradition-great-lakes
+    name: "Urewe Ware Tradition (interlacustrine Great Lakes early Iron Age ceramic complex)"
+    t_active_start: -500
+    t_active_end: 500
+    motor: null
+    artifact_type_in_2026: historical
+    notes: >-
+      Distinctive dimple-based pottery tradition associated with early Iron Age settlement
+      around Lake Victoria and the wider interlacustrine Great Lakes region; among the
+      earliest well-attested ironworking-associated ceramic traditions on the eastern stream.
+      Some sources push initial dates earlier (toward -800); treated here as [EXTRAP] given
+      the general dating controversy around early sub-Saharan iron. Phillipson 2005.
+  - instance_id: instance:chifumbaze-complex
+    name: "Chifumbaze Complex (eastern and southern African early Iron Age ceramic-industrial complex)"
+    t_active_start: 200
+    t_active_end: 1000
+    motor: null
+    artifact_type_in_2026: historical
+    notes: >-
+      Phillipson's umbrella term for the related early Iron Age ceramic and metallurgical
+      industries (including the Kwale, Nkope, and Kalundu branches) that mark the eastern
+      and southern spread of the agricultural-metallurgical package, reaching as far as the
+      Eastern Cape / KwaZulu-Natal region within the first millennium CE — the archaeological
+      correlate of this card's "southern arrival" phase snapshot. Phillipson 2005.
+  - instance_id: instance:nok-culture-terracotta-ironworking
+    name: "Nok Culture (central Nigeria — terracotta sculpture tradition and contested early ironworking)"
+    t_active_start: -900
+    t_active_end: -1
+    motor: null
+    artifact_type_in_2026: historical
+    notes: >-
+      Famed for its terracotta figurative sculpture; also associated with some of the
+      earliest claimed sub-Saharan iron-smelting evidence. [CANON] for the terracotta
+      tradition; [EXTRAP] and explicitly disputed for the earliest iron-metallurgy dates
+      and for whether Nok ironworking is causally linked to, or independent of, the wider
+      Bantu-language-family expansion — Nok is NOT itself Bantu-speaking territory by most
+      linguistic reconstructions, and is included here as the canonical example of the
+      dating controversy this card is instructed to report rather than resolve.
+  - instance_id: instance:kalundu-tradition-south-central-africa
+    name: "Kalundu Tradition (western-stream early Iron Age ceramic tradition, south-central Africa)"
+    t_active_start: 0
+    t_active_end: 500
+    motor: null
+    artifact_type_in_2026: historical
+    notes: >-
+      Western-stream counterpart to the eastern Urewe/Chifumbaze sequence, associated with
+      early Iron Age settlement across the Zambia/Angola/DRC border zone; evidence for the
+      "different components, different routes, different combinations" framing central to
+      this card's honesty mandate — the western and eastern streams are not simply one
+      process replayed twice. Phillipson 2005.
+
+# ---- tool-set generations (technology/package generations — NOT organizational; no organization exists) ----
+tool_set_generations:
+  - generation_id: tools-bantu-early-formation
+    year_range: [-1000, -200]
+    era: MM
+    tools:
+      - "Forest-zone root/tree-crop cultivation (yam mounding, oil-palm exploitation)"
+      - "Early ceramic traditions (regionally variable, not yet a single recognizable package)"
+      - "Contested earliest ironworking (Nok region; disputed independent Central African dates)"
+      - "Village-lineage settlement pattern (kin-based, no supra-village authority)"
+    notes: "Constitutive phase: components not yet consistently bundled; considerable regional variation documented from the outset."
+  - generation_id: tools-bantu-eastern-great-lakes-stream
+    year_range: [-500, 500]
+    era: MM
+    tools:
+      - "Savanna cereal cultivation added (sorghum, pearl millet) on the eastern stream"
+      - "Great Lakes iron-smelting furnace tradition (Urewe-associated)"
+      - "Savanna-corridor settlement enabled by Congo forest fragmentation"
+      - "Expanding, regionally differentiating ceramic traditions"
+    notes: "The corridor-opening phase: environmental gating (nature-pace) becomes visible in the archaeological/palaeoclimatic record as a precondition for the culture-pace diffusion accelerating eastward."
+  - generation_id: tools-bantu-southern-arrival
+    year_range: [200, 1000]
+    era: MM
+    tools:
+      - "Chifumbaze-complex ironworking and ceramics (Kwale/Nkope/Kalundu branches)"
+      - "Cattle-keeping added in tsetse-free grassland zones"
+      - "Asian banana/plantain incorporation in humid forest zones"
+      - "Village-lineage settlement substantially complete across most of sub-Saharan Africa"
+    notes: "Terminal generation for this card: by 1000 CE the package is broadly in place across the region; AFTER this point the tool-set generations belong to the successor STATE cards (Kongo, Zulu, Great Lakes, Zimbabwean-plateau), not to this one."
