@@ -1,0 +1,1075 @@
+# =====================================================================
+# Machine Card: Mastodon (named instance, 2017) — LM-Dawn
+# id: machine:mastodon-fediverse-instance-2017
+# Schema: src/prime_radiant/schema.py (Machine, Pydantic v2 pin of schema v0.1)
+# Status: proposed
+# Session: 3.q — §1.7.c Instance cluster fill
+#
+# ID SUBSTITUTION NOTE: the session 3.q batch plan listed this seed as
+# `diem-fediverse-instance-2017`. "diem" does not correspond to any known
+# fediverse project and would risk inventing a subject that does not exist.
+# Per the plan's rule that supervisors may substitute a close-equivalent
+# when research surfaces a better-fit anchor, the supervisor substituted
+# `mastodon-fediverse-instance-2017` — the unambiguous, well-documented named
+# instance of the fediverse-protocol-collective-class. This card is about
+# Mastodon; nothing here is or should be construed as about "diem".
+#
+# Hard invariants: motor=null (§12.1.2 P1); regime=chaotic; class_card=false;
+#   class_parent_id=machine:fediverse-protocol-collective-class (LM, on disk,
+#   t_start=2016); ≥3 cross_era_couplings to MM/DM (§12.2.2) — this card has 6.
+# C1 note: all same-era (LM) relations go in `couplings`, not
+#   `cross_era_couplings` (fediverse-protocol-collective-class,
+#   open-source-ecosystem-class, linux-as-lm-heretic-instance-1991,
+#   decentralized-identity-protocol-class are all LM — verified per the
+#   session's pre-flighted era-tagged id list).
+# Fabrication discipline: no invented user counts, server counts, or
+#   retention percentages. Widely-reported post-2022 figures are hedged
+#   ("a large migration wave," "on the order of thousands of servers")
+#   rather than quantified, per the session brief's explicit warning.
+# =====================================================================
+
+# ---- §3.1 Required identity / metadata ----
+id: machine:mastodon-fediverse-instance-2017
+name: "Mastodon (2017)"
+description: |
+  Named LM-Dawn instance of the fediverse-protocol-collective-class
+  (machine:fediverse-protocol-collective-class, LM, on disk, t_start=2016).
+  Mastodon is the largest ActivityPub-federated microblogging implementation:
+  released by Eugen Rochko in November 2016, with meaningful third-party
+  adoption and press attention inflecting through 2017 (hence this card's
+  instance year) and a sharply larger second inflection in November 2022
+  following the Twitter/X acquisition. This card is the concrete named
+  instance; the class card models the broader operator-collective layer
+  (Mastodon, Pixelfed, PeerTube, Lemmy, and others). Mastodon is the class's
+  flagship and best-documented named exemplar, which is why it is promoted
+  to its own instance card per guide §B.1 rather than remaining an
+  InstanceRef under the class.
+
+  WHAT IT IS, OWNED: federation is the core architecture. Thousands of
+  independently operated servers ("instances"), each with its own admin,
+  house rules, and moderation policy, interoperate over the W3C ActivityPub
+  standard (W3C Recommendation, January 2018) so that an account on one
+  server can follow and be followed by an account on another. The direct
+  consequence is that moderation is local and plural rather than global and
+  uniform: there is no central trust-and-safety department setting one rule
+  for the whole network. The community's actual enforcement mechanism is
+  defederation — one server unilaterally severing federation with another,
+  in whole or in part — rather than a platform-wide ban list. A strictly
+  chronological, reverse-chronological timeline is the default and, as of
+  this writing, the only timeline; there is no engagement-ranking algorithm
+  surfacing content by predicted stickiness. There is no advertising and no
+  data-brokerage revenue model: instances are funded by donations, Patreon
+  and OpenCollective-style membership, and — for the flagship
+  mastodon.social — by Mastodon gGmbH, a German non-profit. Because there is
+  no advertiser to satisfy and no engagement metric to maximize, there is no
+  attention-maximizing motor to speak of in the DM sense (see motor
+  reasoning below). Account portability lets a user move their follows and
+  followers to a new server; as of this writing that portability has
+  historically NOT extended to moving one's post history, which is an
+  honest limitation, not a design virtue, and is tracked below as an
+  open rupture signal.
+
+  BE HONEST — THE FRICTIONS: server-choice friction at signup (a new user
+  must pick an instance before anything else, which is a genuinely unusual
+  first step relative to single-app DM platforms) fragments discovery and
+  onboarding. The November 2022 migration wave, widely reported in
+  contemporary press coverage following the Twitter/X acquisition, brought
+  a large influx of new signups within weeks; it is equally widely reported,
+  and this card takes seriously, that a large fraction of that wave did not
+  remain active — precise retention figures are contested and not repeated
+  here (see FABRICATION WARNING in the header). Corporate ActivityPub
+  adoption — most prominently Meta's Threads, which announced ActivityPub
+  interoperability in December 2023 and began a partial federation rollout
+  in 2024 — raises the live and genuinely unresolved embrace-extend-extinguish
+  question: does a DM-scale platform's partial, asymmetric participation in
+  the protocol legitimize and grow the commons, or does it eventually
+  absorb the network effect and then withdraw or degrade it. This card does
+  not resolve that question; it is encoded as an open Tension below.
+
+  MOTOR / REGIME REASONING: motor=null per the LM hard invariant (§12.1.2,
+  Wave 0 Q2) — and substantively correct here, not just formally required:
+  there is no growth telos owned by anyone at the network level. No single
+  actor sets a target MAU, no advertising model rewards session-length
+  maximization, and individual instance admins optimize for community
+  health and solvency, not growth. regime=chaotic (LM-canonical per §B.9):
+  thousands of independently governed servers make autonomous defederation,
+  moderation, and funding decisions with no dominant coordinating paradigm;
+  the Threads-federation question alone currently splits the operator
+  community without a settled consensus position.
+
+  THE LM CHARACTER TO ARGUE: capture-resistance here is constituted by
+  protocol-plus-exit, not by regulation or licensing. If a single admin
+  defects — imposes bad policy, sells out, or simply burns out and shuts
+  down — users can migrate their account (follows/followers, imperfectly
+  posts) to another server and the network as a whole survives, because no
+  single server is a single point of failure for the protocol. This is a
+  structurally different capture-resistance guarantee than either a
+  regulator's antitrust remedy (which acts after the fact, on one
+  jurisdiction) or a software license (which constrains derivative code,
+  not federation membership). It is also, per the Tensions below, a
+  guarantee with a real gap between architecture and practice: the
+  application layer's decentralization sits on top of a much more
+  concentrated infrastructure layer.
+
+  CLASS RELATION: this card specializes machine:fediverse-protocol-
+  collective-class by being the single most-documented, largest, and
+  earliest-inflecting named instance of that class's operator-collective
+  form — with named numbers, named actors (Eugen Rochko; Mastodon gGmbH),
+  and a specific historical trigger event (the November 2022 migration)
+  that the class card treats only in aggregate. Per guide §5 (instance
+  rules) this is NOT a lineage predecessor relation: `successor_of` is
+  empty; class membership is encoded via `class_parent_id`, not
+  `successor_of`.
+
+  ## Tensions
+  - kind: zombie_load_bearing
+    counterparty: machine:cloudflare-internet-middleware-2010
+    claim: The application layer's decentralization (thousands of
+      independently admin'd servers) sits on top of a small number of
+      centralized cloud-hosting and CDN/anti-abuse providers, so the
+      structural exit guarantee the architecture implies — "if an admin
+      defects, the network survives" — is weaker in practice than in
+      protocol theory, because a shared infrastructure-layer outage or
+      policy change could degrade many nominally-independent instances at
+      once.
+    rupture_signal: Post-content portability ships (not just follow/follower
+      portability) and observed cross-server migrations are shown to retain
+      post content — this would demonstrate the exit guarantee actually
+      closing the gap between architecture and practice, rather than the
+      gap persisting or widening.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: machine:fediverse-protocol-collective-class
+    claim: Moderation liability, hosting cost, and (per EU DSA / UK OSA-style
+      regimes) legal exposure land on unpaid volunteer instance admins,
+      which caps how large any single well-moderated server can grow and
+      burns admins out, meaning the network's resilience is structurally
+      dependent on continuous unpaid labor rather than a funded institution.
+    rupture_signal: A major instance shuts down specifically over a
+      moderation-liability legal ruling (as opposed to funding exhaustion
+      or admin fatigue alone).
+    phase: latent
+  - kind: telos_flow_contradiction
+    counterparty: machine:x-twitter-public-discourse-2006
+    claim: The absence of an engagement-ranking algorithm and chronological-
+      only timeline is the movement's core value proposition — the explicit
+      reason people cite for migrating away from ranked-feed DM platforms —
+      and is simultaneously, by the platforms' own design logic, precisely
+      why Mastodon retains only a fraction of the users each migration wave
+      brings, because nothing in the product is engineered to pull a
+      casually-interested new signup back.
+    rupture_signal: Monthly active accounts fall below some clearly-stated
+      fraction of the post-migration-wave peak for several consecutive
+      quarters (the exact threshold is a judgment call for whoever evaluates
+      this signal; this card does not assert a specific historical figure).
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:meta-social-media-platform-2004
+    claim: Corporate ActivityPub adoption (principally Meta's Threads) could
+      either legitimize and grow the protocol commons at DM scale, or could
+      absorb its network effect on asymmetric terms and later starve or
+      abandon that participation — which of the two outcomes occurs is
+      genuinely open as of this writing, not a foregone embrace-extend-
+      extinguish conclusion.
+    rupture_signal: A single corporate ActivityPub implementation's account
+      count exceeds the combined account count of all independently
+      operated fediverse servers.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:fediverse-protocol-collective-class
+  # LM class card on disk (t_start=2016, verified). Mastodon is the
+  # flagship named instance of the operator-collective form the class
+  # models. NOT a successor_of relation — class membership, per §5.
+wave_source: phase-1-hand-author-session-3q-2026-08-08
+canon_flag: "[CANON-framing; EXTRAP-LM-values]"
+  # Historical facts (founding, ActivityPub W3C Rec, the 2022 migration
+  # trigger, Threads ActivityPub rollout) are [CANON]. The LM-instance
+  # framing (motor=null, capture-resistance-via-exit as the distinguishing
+  # LM claim) and all quantitative state-variable values are [EXTRAP].
+confidence: 0.62
+sources:
+  - author: "W3C Social Web Working Group"
+    work: "ActivityPub — W3C Recommendation"
+    year: 2018
+    confidence_class: High
+    confidence: 0.92
+    notes: "Federation protocol underlying Mastodon, Pixelfed, PeerTube, Lemmy. https://www.w3.org/TR/activitypub/"
+  - author: "Rochko, Eugen (Mastodon gGmbH)"
+    work: "Mastodon — decentralised social network"
+    year: 2016
+    confidence_class: High
+    confidence: 0.88
+    notes: "Launched November 2016. Ruby on Rails; ActivityPub. https://joinmastodon.org/"
+  - author: "Fediverse Server Covenant"
+    work: "Fediverse Server Covenant — baseline governance terms"
+    year: 2019
+    confidence_class: High
+    confidence: 0.82
+    notes: "Voluntary baseline standards, widely adopted. https://joinmastodon.org/covenant"
+  - author: "Doctorow, Cory"
+    work: "Interoperability: Fix the Internet"
+    year: 2022
+    confidence_class: Medium-High
+    confidence: 0.75
+    notes: "Enshittification + interoperability-as-cure; frames protocol-plus-exit capture-resistance as structural, not regulatory."
+  - author: "Raman, Aravindh; Joglekar, Sagar; De Cristofaro, Emiliano; Sastry, Nishanth; Tyson, Gareth"
+    work: "Challenges in the Decentralised Web: The Mastodon Case (ACM Internet Measurement Conference)"
+    year: 2019
+    confidence_class: Medium-High
+    confidence: 0.70
+    notes: "Empirical measurement study of Mastodon instance topology and load distribution, early operator-collective period."
+  - author: "Reuters / NYT / TechCrunch"
+    work: "Coverage of Mastodon growth following the Twitter/X acquisition (2022–2023)"
+    year: 2022
+    confidence_class: Medium-High
+    confidence: 0.70
+    notes: "Coarse-grain citation; card deliberately does not repeat specific signup/retention figures (see header)."
+  - author: "Meta Platforms, Inc. / Instagram"
+    work: "Threads — ActivityPub interoperability announcement and rollout"
+    year: 2024
+    confidence_class: High
+    confidence: 0.80
+    notes: "Announced Dec 2023; partial federation rollout 2024, outbound scope limited at rollout."
+  - author: "Wave-6 cross-era-coupling-typology"
+    work: "research/01-ontology/cross-era-coupling-typology/findings.md §2 decentralized-identity-protocol LM stubs"
+    year: 2026
+    confidence_class: High
+    confidence: 0.75
+    notes_path: "research/01-ontology/cross-era-coupling-typology/findings.md"
+  - author: "Rao"
+    work: "World Machines — civilizational-era framing"
+    year: 2024
+    confidence_class: High
+    notes_path: "research/00-world-machines-eras/findings.md"
+
+# ---- §3.2 Discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal
+  # Mastodon-the-instance is constituted by its federation protocol
+  # conformance, moderation policy, and community governance — not by any
+  # single physical server, which is fungible DM/MM substrate underneath.
+substrate:
+  - cognitive    # admin/moderator competence: server administration,
+                 # ActivityPub protocol operation, community moderation
+                 # judgment; largely informal, peer-transmitted knowledge
+  - semiotic     # Fediverse Server Covenant, per-instance Terms of Service
+                 # and house rules, defederation/blocklist norms, the
+                 # chronological-timeline-as-value editorial commitment
+  - social       # instance community, admin mutual-aid and coordination
+                 # networks, inter-instance trust and defederation
+                 # relationships, the broader fediverse operator commons
+plasticity: plastic
+  # Instances can be forked (Mastodon codebase is AGPL-3.0), defederated,
+  # migrated, or shut down; admins set and revise moderation policy
+  # unilaterally; no fixed roadmap binds any single instance.
+has_interiority: true
+  # Instance admin dashboards expose active-user counts, storage load,
+  # federation health, and moderation-queue state; Mastodon gGmbH monitors
+  # mastodon.social's own load and funding sustainability directly.
+actant_type: organization
+  # Mastodon gGmbH (Rochko's German non-profit, operating mastodon.social)
+  # plus the broader distributed set of independent instance-admin
+  # organizations (many effectively one-person non-profits).
+mode_set: [TEC, ORG, POL]
+  # TEC: ActivityPub federation, server administration, protocol
+  #   implementation.
+  # ORG: instance-as-organization, Mastodon gGmbH's non-profit form,
+  #   admin cooperatives.
+  # POL: defederation and moderation-policy decisions are constitutively
+  #   political acts, not neutral technical settings — most visibly in the
+  #   Threads-federation debate.
+gravitational_weight: 0.30
+  # Modest in absolute reach relative to DM-scale platforms, but rising:
+  # the 2022 migration wave and continuing press salience as the reference
+  # exemplar of non-algorithmic, ad-free federated social media give it
+  # outsized narrative weight relative to raw user count. [EXTRAP]
+
+# ---- §3.4 Era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: infrastructure
+  # Primary: Mastodon provides social-substrate infrastructure — the
+  # federated public sphere depends on mastodon.social and peer instances
+  # running reliably. Governance is a strong secondary pace layer
+  # (defederation decisions, Covenant standard-setting, the Threads
+  # federation question) but infrastructure is the constitutive logic.
+regime: chaotic
+  # HARD INVARIANT per LM era table (guide §8 / §B.9). Genuinely correct
+  # here, not just formal: thousands of independently governed instances,
+  # no dominant paradigm for funding or moderation, an unresolved
+  # collective-action problem over Threads federation. [EXTRAP-framing]
+machine_lifespan: 150
+  # [CANON-trend; EXTRAP-LM-value] Matches the class card's LM-infrastructure
+  # trend value. Individual-instance churn is high (admin burnout, funding
+  # exhaustion) but the operator-collective FORM Mastodon instantiates is
+  # what this lifespan estimates, not any single server's uptime.
+motor: null
+  # HARD INVARIANT §12.1.2 (P1) — LM machines MUST set motor=null.
+  # Substantively correct: no advertising model, no engagement-ranking
+  # algorithm, no single actor's growth target. Admins act from civic
+  # commitment, community belonging, and anti-capture conviction, not an
+  # extrinsic telos of Progress.
+heavy_or_light: light
+  # No physical infrastructure owned by Mastodon-the-instance itself;
+  # servers are rented from DM cloud/hosting providers (see cross-era
+  # couplings and the zombie_load_bearing Tension above).
+dm_current: null
+  # DM-Day-specific field (oq-6-3). LM card leaves null.
+
+# ---- §3.5 Stress / pressure / pathway ----
+landscape_pressure:
+  - name: infrastructure_layer_concentration_risk
+    target_regimes: [independent-server-exit-guarantee, hosting-and-cdn-diversity]
+    intensity: 0.65
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+    # The zombie_load_bearing Tension in state form: most "independent"
+    # instances run on a handful of cloud/CDN providers, so the
+    # architecture's decentralization promise is weaker than it looks.
+  - name: volunteer_admin_burnout_and_liability_exposure
+    target_regimes: [unpaid-admin-sustainability, moderation-liability-regimes]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+    # The November 2022 surge stressed volunteer admins without a
+    # proportional funding increase; EU DSA / UK OSA-style obligations add
+    # legal-liability exposure disproportionate to volunteer resources.
+  - name: threads_meta_asymmetric_federation_dilemma
+    target_regimes: [activitypub-governance, defederation-collective-action]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+    # Threads joined ActivityPub 2024 on asymmetric terms (limited
+    # outbound federation). Operator collectives face a genuine collective-
+    # action dilemma: defederate (preserve norms, lose reach) or federate
+    # (gain reach, accept Meta's asymmetric participation and business
+    # model at the edge of the network).
+pressure_response: reform
+  # Operator collectives respond via governance reform — Fediverse Server
+  # Covenant updates, defederation-blocklist coordination, ad hoc EU
+  # DSA-compliance discussion within the admin community — not collapse,
+  # and not wholesale accommodation to DM norms.
+transition_pathway: de_alignment_re_alignment
+  # Mastodon does not substitute DM social media; it de-aligns from
+  # advertising-funded, algorithmically-ranked, single-operator platform
+  # logic and re-aligns around federated, admin-accountable governance.
+geels_level: niche
+  # LM-Dawn niche within the DM-platform-dominated social-media regime:
+  # meaningful but not regime-level reach as of this writing.
+
+# ---- §3.6 Cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+  # Built on and defined against DM-era ICT/social-platform substrate.
+tep_paradigm_secondary: tep6_ai_biotech
+  # Rising: AI-generated spam and synthetic accounts are an emerging
+  # pressure on federation trust models; AI-assisted moderation tooling is
+  # an active area of operator-community work. [EXTRAP]
+tep_paradigm_contested: false
+tep_phase: irruption
+  # 2017–2026: formation of the operator-collective ecosystem around this
+  # instance, Covenant establishment, the 2022 migration-wave inflection.
+tep_period: installation
+kondratiev_wave: K6
+  # [EXTRAP] LM-distinctive positioning at the K6 frontier.
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+  # Turchin: emerges as a direct response to the disintegrative-phase
+  # institutional-trust collapse of DM social platforms (2018 Cambridge
+  # Analytica; 2022 Twitter/X acquisition and subsequent API lockdown).
+wallerstein_position_geographic: core
+  # Germany (Mastodon gGmbH, Rochko); broader EU/US-centered admin and
+  # governance concentration. Periphery adoption exists but is not the
+  # geographic center of gravity as of this writing.
+wallerstein_position_functional: semi_periphery
+  # Meaningful presence in developer, activist, journalist, and academic
+  # communities; not yet mass-market social infrastructure. [EXTRAP]
+artifact_type_in_2026: live
+  # Actively operated; mastodon.social and thousands of peer instances
+  # federating; ongoing development and governance activity.
+
+# ---- §3.7 Temporal ----
+t_emerge: 2016
+  # [CANON] Mastodon launched by Eugen Rochko, November 2016.
+t_active_start: 2017
+  # Meaningful third-party adoption and press attention inflect through
+  # 2017, matching this card's instance year. t_emerge precedes
+  # t_active_start by design (initial release vs. the year the instance
+  # becomes a load-bearing subject of the fediverse-operator narrative).
+t_active_end: null
+  # Ongoing; no end date warranted.
+
+# ---- §3.9 Lineage (instance card — class membership, not lineage succession) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+  # Per guide §5: class_parent_id (above) encodes class membership.
+  # successor_of is reserved for temporal-lineage predecessors; Mastodon
+  # is not a typology-break successor of any card on disk. GNU
+  # social/StatusNet (2008–2013) are historical protocol precursors but
+  # are not represented as a Machine card in this catalog, so no
+  # successor_of edge is authored.
+lineage_substrate: technical_memory
+  # Advisory (not required; successor_of is empty). If a future successor
+  # card is authored, the lineage would be carried by the AGPL-3.0 Mastodon
+  # codebase, git history, and the Covenant/governance-norms corpus —
+  # Stiegler tertiary retention — consistent with the class card's parent
+  # framing.
+
+# ---- §3.8 Inputs / outputs / couplings ----
+inputs:
+  - name: "Volunteer and small-team instance-admin labor and moderation judgment"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.78
+    sources:
+      - author: "Rochko, Eugen (Mastodon gGmbH)"
+        work: "Mastodon — decentralised social network"
+        year: 2016
+        confidence_class: High
+        confidence: 0.85
+      - author: "Fediverse Server Covenant"
+        work: "Fediverse Server Covenant — baseline governance terms"
+        year: 2019
+        confidence_class: High
+        confidence: 0.82
+
+  - name: "ActivityPub protocol commons (W3C Recommendation)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "W3C Social Web Working Group"
+        work: "ActivityPub — W3C Recommendation"
+        year: 2018
+        confidence_class: High
+        confidence: 0.92
+
+  - name: "Ruby on Rails and AGPL-3.0 open-source software stack (self-hosted)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Rochko, Eugen (Mastodon gGmbH)"
+        work: "Mastodon — decentralised social network"
+        year: 2016
+        confidence_class: High
+        confidence: 0.88
+
+  - name: "Donation, Patreon, and OpenCollective-style reader/user funding"
+    flow_type: capital
+    commodity: null
+    # [STUB] commodity-enum-gap: no Smil-derived Commodity value fits
+    # donation/membership-fee revenue for a digital publication/service.
+    quantity: null
+    unit: null
+    is_flow: true
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.70
+    sources:
+      - author: "Fediverse Server Covenant"
+        work: "Fediverse Server Covenant — baseline governance terms"
+        year: 2019
+        confidence_class: High
+        confidence: 0.78
+
+  - name: "Cloud hosting, compute, and CDN infrastructure (Hetzner, OVH, Cloudflare-class providers)"
+    flow_type: energy
+    commodity: electricity
+    quantity: null
+    # [STUB] no class- or instance-level electricity-consumption
+    # quantification available; individual instances are small servers/VPS.
+    unit: MWh/yr
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.65
+    sources:
+      - author: "Raman, Aravindh; Joglekar, Sagar; De Cristofaro, Emiliano; Sastry, Nishanth; Tyson, Gareth"
+        work: "Challenges in the Decentralised Web: The Mastodon Case"
+        year: 2019
+        confidence_class: Medium-High
+        confidence: 0.68
+
+outputs:
+  - name: "Chronological, non-algorithmically-ranked federated microblogging timeline"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: null
+    directionality: bidirectional
+    materiality: digital
+    temporal_signature: "continuous / event-driven"
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Rochko, Eugen (Mastodon gGmbH)"
+        work: "Mastodon — decentralised social network"
+        year: 2016
+        confidence_class: High
+        confidence: 0.88
+      - author: "W3C Social Web Working Group"
+        work: "ActivityPub — W3C Recommendation"
+        year: 2018
+        confidence_class: High
+        confidence: 0.90
+
+  - name: "Locally governed, community-plural content moderation (no algorithmic amplification)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-scope]"
+    confidence: 0.72
+    sources:
+      - author: "Fediverse Server Covenant"
+        work: "Fediverse Server Covenant — baseline governance terms"
+        year: 2019
+        confidence_class: High
+        confidence: 0.80
+
+  - name: "Cross-server account portability (follows/followers; historically not post content)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Doctorow, Cory"
+        work: "Interoperability: Fix the Internet"
+        year: 2022
+        confidence_class: Medium-High
+        confidence: 0.72
+
+  - name: "Reference exemplar for ad-free, engagement-ranking-free federated social media"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-significance]"
+    confidence: 0.60
+    sources:
+      - author: "Reuters / NYT / TechCrunch"
+        work: "Coverage of Mastodon growth following the Twitter/X acquisition (2022–2023)"
+        year: 2022
+        confidence_class: Medium-High
+        confidence: 0.65
+
+target: >
+  Sustain federated, admin-governed microblogging without advertising,
+  behavioral-surplus extraction, or algorithmic engagement maximization.
+  The instance's operational logic is capture-resistance via protocol plus
+  exit: no single admin's defection or capture can take the whole network
+  down with it, because federation is voluntary and account migration
+  (imperfect, follows/followers only) is possible. No extrinsic telos of
+  Progress drives this — admins and contributors act from civic commitment,
+  community belonging, and anti-capture conviction, not a growth mandate.
+
+# ---- Intra-LM couplings (§12.1.6 — same parent_machine=LM goes here) ----
+# P29 CHECK: all kinds below are Coupling.kind (open vocabulary, intra-era),
+# NOT CrossEraCouplingKind. Verified.
+couplings:
+  - id: coupling:mastodon-to-fediverse-protocol-collective-class
+    target_id: machine:fediverse-protocol-collective-class
+    # ON DISK — parent_machine: LM — intra-era coupling correct.
+    # Mastodon is the flagship named instance of the class card's
+    # operator-collective form.
+    kind: instantiates_class
+    strength: 0.95
+    confidence: 0.88
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    temporal_window: [2017, null]
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: coupling:mastodon-to-open-source-ecosystem-class
+    target_id: machine:open-source-ecosystem-class
+    # ON DISK — parent_machine: LM — intra-era coupling correct.
+    # Mastodon is AGPL-3.0 Ruby on Rails; imports the OSS governance
+    # template (meritocratic patch review, fork-at-will) for its own
+    # codebase maintenance.
+    kind: mutualistic_coupling
+    strength: 0.78
+    confidence: 0.70
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    temporal_window: [2017, null]
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: coupling:mastodon-to-linux-as-lm-heretic-instance
+    target_id: machine:linux-as-lm-heretic-instance-1991
+    # ON DISK — parent_machine: LM — intra-era coupling correct.
+    # Mastodon instances run on Linux servers; the AGPL-3.0 license choice
+    # is a direct descendant of the GPL copyleft-commons-defense move this
+    # sibling card documents.
+    kind: substrate_provision
+    strength: 0.82
+    confidence: 0.72
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    temporal_window: [2017, null]
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: coupling:mastodon-to-decentralized-identity-protocol-class
+    target_id: machine:decentralized-identity-protocol-class
+    # ON DISK — parent_machine: LM — intra-era coupling correct.
+    # ActivityPub WebFinger identity (user@instance.social) is the
+    # identity-protocol layer Mastodon implements and depends on for
+    # cross-instance identity resolution.
+    kind: mutualistic_coupling
+    strength: 0.65
+    confidence: 0.55
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    temporal_window: [2017, null]
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+# ---- Cross-era couplings (§12.2.2: LM REQUIRES ≥3; this card has 6) ----
+# P29 CHECK: every kind below is CrossEraCouplingKind (schema.py, 10
+# values), NOT SuccessionType. Verified. All targets verified against the
+# session's pre-flighted era-tagged id list; era-tagged, not inferred from
+# slug year (§6 of the shared brief).
+cross_era_couplings:
+
+  # 1. adapted_inheritance ← royal-mail-1660 (MM, ON DISK, t_start=1660)
+  - id: cross_era:mastodon-adapted-inheritance-royal-mail
+    target_id: machine:royal-mail-1660
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2017, null]
+    strength: 0.55
+    severity_scalar: null
+    confidence: 0.55
+    observable_signal: >
+      Royal Mail's interoperable, addressed message delivery across
+      independent jurisdictions — bilateral/multilateral postal agreements
+      routing mail across borders no single authority controlled
+      end-to-end — is the direct conceptual ancestor of federation:
+      independently governed nodes interoperating on a shared addressing
+      convention (user@instance.social is structurally the same move as
+      name/town/jurisdiction). The MM postal-treaty governance logic
+      reterritorializes to serve the LM federation-protocol logic;
+      asymmetric — the postal system does not need Mastodon to function.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-LM-coupling]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  # 2. adapted_inheritance ← bell-system-att-1876 (MM, ON DISK, t_start=1876)
+  - id: cross_era:mastodon-adapted-inheritance-bell-system
+    target_id: machine:bell-system-att-1876
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2017, null]
+    strength: 0.50
+    severity_scalar: null
+    confidence: 0.52
+    observable_signal: >
+      The Bell System's early resistance to interconnecting independent
+      telephone operators, and its eventual regulatory resolution (the
+      1913 Kingsbury Commitment mandated interconnection), is the
+      historical precedent for the fight the fediverse re-runs: whether
+      interoperability between independently operated networks is
+      voluntary (Mastodon's protocol-plus-exit model) or must be
+      externally compelled (the Bell System's path, later echoed by
+      EU DMA-style interoperability mandates). Asymmetric — the precedent
+      does not depend on the fediverse's existence.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-LM-coupling]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  # 3. hostile_inheritance ← meta-social-media-platform-2004 (DM, ON DISK, t_start=2004)
+  - id: cross_era:mastodon-hostile-inheritance-meta
+    target_id: machine:meta-social-media-platform-2004
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2024, null]
+    strength: 0.70
+    severity_scalar: 0.65
+    confidence: 0.72
+    observable_signal: >
+      Meta's Threads announced ActivityPub interoperability in December
+      2023 and began a partial federation rollout in 2024: Threads receives
+      ActivityPub content but, at rollout, limits outbound federation and
+      does not extend user data portability to non-Threads servers, while
+      its advertising-funded business model is unchanged. This is the
+      live coupling_divergence Tension above given typed form: Meta's
+      asymmetric protocol participation creates normative pressure on
+      operator collectives to either defederate Threads (preserve norms,
+      lose reach) or accept federation on Meta's terms.
+    programmer_machine_id: null
+    canon_flag: "[CANON-def; EXTRAP-LM-framing]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  # 4. hostile_inheritance ← x-twitter-public-discourse-2006 (DM, ON DISK, t_start=2006)
+  - id: cross_era:mastodon-hostile-inheritance-x-twitter
+    target_id: machine:x-twitter-public-discourse-2006
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2022, null]
+    strength: 0.78
+    severity_scalar: 0.68
+    confidence: 0.75
+    observable_signal: >
+      Elon Musk's Twitter/X acquisition completed October 2022; subsequent
+      third-party API restrictions followed in early 2023. Contemporary
+      press widely reported a large surge in Mastodon signups in the weeks
+      following the acquisition (precise figures deliberately not repeated
+      here — see fabrication-discipline note in the header). Volunteer
+      admins of mid-size instances reported sudden load without
+      proportional funding increases. The DM platform's ownership change
+      and subsequent API closure created the demand shock the volunteer
+      operator-collective form is structurally under-resourced to absorb.
+    programmer_machine_id: null
+    canon_flag: "[CANON-def; EXTRAP-LM-framing]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  # 5. substrate_provision ← icann-ietf-w3c-internet-governance-1998 (DM, ON DISK, t_start=1986)
+  - id: cross_era:mastodon-substrate-provision-w3c-ietf-icann
+    target_id: machine:icann-ietf-w3c-internet-governance-1998
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2018, null]
+    strength: 0.90
+    severity_scalar: null
+    confidence: 0.88
+    observable_signal: >
+      ActivityPub is a W3C Recommendation (January 2018), produced by the
+      W3C Social Web Working Group; Mastodon depends on DNS (IETF/ICANN
+      governed) for instance addressing and on TLS/HTTP standards for
+      federated delivery. The internet-governance-bodies substrate is
+      foundational and passively provided; Mastodon did not choose it as
+      a capture point. programmer_machine_id=null per the Castells rule
+      for substrate_provision.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  # 6. zombie_dependency ← cloudflare-internet-middleware-2010 (DM, ON DISK, t_start=2010)
+  - id: cross_era:mastodon-zombie-dependency-cloudflare
+    target_id: machine:cloudflare-internet-middleware-2010
+    kind: zombie_dependency
+    path_type: technological
+    temporal_window: [2017, null]
+    strength: 0.72
+    severity_scalar: 0.68
+    confidence: 0.68
+    observable_signal: >
+      A significant share of fediverse instances, including mastodon.social
+      and many mid-size independent servers, route through Cloudflare-class
+      CDN and anti-abuse middleware for DDoS protection and TLS termination.
+      This is the sharpest instance of the zombie_load_bearing Tension
+      above: the application layer's decentralization sits on a much more
+      concentrated infrastructure layer that the fediverse's own operators
+      did not design and cannot easily route around at small-instance
+      scale. zombie_dependency: the newer machine needs the older's
+      infrastructure; the older cannot reproduce the newer's decentralized
+      trust model.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+# ---- §3.10 State variables (LM canonical names, §10 registry) ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.62
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-def; EXTRAP-metric]"
+    confidence: 0.55
+    sources:
+      - author: "Doctorow, Cory"
+        work: "Interoperability: Fix the Internet"
+        year: 2022
+        confidence_class: Medium-High
+        confidence: 0.72
+      - author: "Fediverse Server Covenant"
+        work: "Fediverse Server Covenant — baseline governance terms"
+        year: 2019
+        confidence_class: High
+        confidence: 0.78
+    wave_source: wave-0
+    # MEDIUM: protocol-plus-exit capture-resistance is real (no single
+    # admin's defection is fatal to the network) but the
+    # zombie_load_bearing Tension caps this below the sibling class card's
+    # protocol-layer figure — the infrastructure layer underneath is
+    # meaningfully concentrated.
+
+  - name: liveness_temporal_coupling
+    value: 0.58
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.42
+    sources:
+      - author: "W3C Social Web Working Group"
+        work: "ActivityPub — W3C Recommendation (server-to-server delivery)"
+        year: 2018
+        confidence_class: High
+        confidence: 0.85
+    wave_source: wave-0
+    # MEDIUM: federation delivery itself is near-real-time, but
+    # governance and moderation-policy change happens at governance pace,
+    # not real-time — same structural note as the sibling class card.
+
+  - name: proletarianization_risk
+    value: 0.55
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: "Reuters / NYT / TechCrunch"
+        work: "Coverage of Mastodon growth following the Twitter/X acquisition (2022–2023)"
+        year: 2022
+        confidence_class: Medium-High
+        confidence: 0.65
+      - author: "Wave-6 cross-era-coupling-typology"
+        work: "research/01-ontology/cross-era-coupling-typology/findings.md §2.4"
+        year: 2026
+        confidence_class: High
+        confidence: 0.70
+    wave_source: wave-0
+    # MEDIUM: admin competence is informally transmitted, not
+    # systematized; the 2022 surge documented burnout among volunteer
+    # admins of mid-size instances. AGPL-3.0 codebase persists as
+    # inscribed technical memory even where living admin competence thins.
+
+  - name: coordination_yield_index
+    value: 0.28
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: "Raman, Aravindh; Joglekar, Sagar; De Cristofaro, Emiliano; Sastry, Nishanth; Tyson, Gareth"
+        work: "Challenges in the Decentralised Web: The Mastodon Case"
+        year: 2019
+        confidence_class: Medium-High
+        confidence: 0.68
+    wave_source: wave-0
+    # LOW-MEDIUM: network effects present and growing (especially
+    # post-2022) but the deliberate absence of engagement-ranking limits
+    # coordination yield relative to DM-scale platforms — this is the
+    # telos_flow_contradiction Tension's flip side: lower coordination
+    # yield is partly a chosen tradeoff, not purely a deficiency.
+
+  - name: machine_lifespan
+    value: 150
+    unit: years
+    canon_flag: "[CANON-trend; EXTRAP-LM-value]"
+    confidence: 0.32
+    sources:
+      - author: "Wave-0"
+        work: "machine_lifespan LM trend (infrastructure-pace machine)"
+        year: 2026
+        confidence_class: Medium-High
+        confidence: 0.55
+    wave_source: wave-0
+
+  - name: gravitational_weight
+    value: 0.30
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: "phase-1-hand-author-session-3q"
+        work: "LM-Dawn instance gravitational assessment 2026"
+        year: 2026
+        confidence_class: Low
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+# ---- Phase snapshots (2 snapshots) ----
+phase_snapshots:
+  - id: snap:mastodon-2017-2022-pre-migration
+    era: LM
+    phase: dawn
+    year_range: [2017, 2022]
+    year_uncertainty: 10
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.72
+        # Early period: smaller, more ideologically-aligned operator
+        # community; no Threads/corporate-adoption pressure yet;
+        # infrastructure-layer concentration risk present but less
+        # salient at smaller total scale.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.45
+        sources:
+          - {author: "Raman, Aravindh; Joglekar, Sagar; De Cristofaro, Emiliano; Sastry, Nishanth; Tyson, Gareth", work: "Challenges in the Decentralised Web: The Mastodon Case", year: 2019, confidence_class: Medium-High, confidence: 0.65}
+        wave_source: wave-0
+      - name: coordination_yield_index
+        value: 0.15
+        # Pre-migration: small, niche network; low absolute coordination
+        # yield relative to DM-scale platforms.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources:
+          - {author: "Raman, Aravindh; Joglekar, Sagar; De Cristofaro, Emiliano; Sastry, Nishanth; Tyson, Gareth", work: "Challenges in the Decentralised Web: The Mastodon Case", year: 2019, confidence_class: Medium-High, confidence: 0.62}
+        wave_source: wave-0
+      - name: proletarianization_risk
+        value: 0.35
+        # Lower pre-surge: smaller admin community with higher per-admin
+        # engagement; burnout dynamics not yet stressed by a sudden
+        # demand shock.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - {author: "Fediverse Server Covenant", work: "Fediverse Server Covenant — baseline governance terms", year: 2019, confidence_class: High, confidence: 0.75}
+        wave_source: wave-0
+    archetype_distribution:
+      transformation: 0.55
+      continuation: 0.25
+      disciplined: 0.15
+      collapse: 0.05
+    pace_layer_mismatch_stress: false
+    # Pre-migration: below broad regulatory/press radar; governance-pace
+    # and infrastructure-pace layers not yet under acute mismatch stress.
+    canon_flag: "[EXTRAP]"
+    confidence: 0.45
+    sources:
+      - author: "Raman, Aravindh; Joglekar, Sagar; De Cristofaro, Emiliano; Sastry, Nishanth; Tyson, Gareth"
+        work: "Challenges in the Decentralised Web: The Mastodon Case"
+        year: 2019
+        confidence_class: Medium-High
+        confidence: 0.65
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+  - id: snap:mastodon-2022-2026-post-migration
+    era: LM
+    phase: dawn
+    year_range: [2022, 2026]
+    year_uncertainty: 5
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.60
+        # Post-migration: Threads' asymmetric ActivityPub participation
+        # and infrastructure-layer concentration (Cloudflare/hyperscaler
+        # dependency) both press downward on protocol-layer optimism.
+        canon_flag: "[CANON-def; EXTRAP-metric]"
+        confidence: 0.55
+        sources:
+          - {author: "Doctorow, Cory", work: "Interoperability: Fix the Internet", year: 2022, confidence_class: Medium-High, confidence: 0.72}
+        wave_source: wave-0
+      - name: coordination_yield_index
+        value: 0.28
+        # Post-migration: absolute reach grew but retention gap (the
+        # telos_flow_contradiction Tension) keeps yield well below
+        # DM-scale platforms.
+        canon_flag: "[CANON-framing; EXTRAP-metric]"
+        confidence: 0.45
+        sources:
+          - {author: "Reuters / NYT / TechCrunch", work: "Coverage of Mastodon growth following the Twitter/X acquisition (2022–2023)", year: 2022, confidence_class: Medium-High, confidence: 0.65}
+        wave_source: wave-0
+      - name: proletarianization_risk
+        value: 0.55
+        # Rising: the 2022 surge burned out volunteer admins of mid-size
+        # instances without proportional funding growth; new admins must
+        # re-acquire governance competence from scratch.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.50
+        sources:
+          - {author: "Wave-6 cross-era-coupling-typology", work: "research/01-ontology/cross-era-coupling-typology/findings.md §2.4", year: 2026, confidence_class: High, confidence: 0.70}
+        wave_source: wave-0
+    archetype_distribution:
+      transformation: 0.45
+      continuation: 0.30
+      disciplined: 0.18
+      collapse: 0.07
+    pace_layer_mismatch_stress: true
+    # Governance-pace corporate/regulatory decisions (Threads federation,
+    # EU DMA/DSA) colliding with infrastructure-pace volunteer-admin
+    # governance reform — mismatch active 2022 onward.
+    regime_fragility_counter: 2
+    signposts:
+      - "post-content-portability-ships-and-cross-server-migration-retains-content"
+      - "corporate-activitypub-implementation-account-count-exceeds-independent-servers-combined"
+      - "a-major-instance-shuts-down-over-a-moderation-liability-legal-ruling"
+      - "eu-dma-interoperability-mandate-enforced-against-a-major-platform"
+    canon_flag: "[EXTRAP]"
+    confidence: 0.48
+    sources:
+      - author: "Meta Platforms, Inc. / Instagram"
+        work: "Threads — ActivityPub interoperability announcement and rollout"
+        year: 2024
+        confidence_class: High
+        confidence: 0.80
+      - author: "Reuters / NYT / TechCrunch"
+        work: "Coverage of Mastodon growth following the Twitter/X acquisition (2022–2023)"
+        year: 2022
+        confidence_class: Medium-High
+        confidence: 0.68
+    wave_source: phase-1-hand-author-session-3q-2026-08-08
+
+# ---- §3.11 Per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.25
+  # Moderate-low: each instance is territorialized around its own domain,
+  # admin, and house rules, but defederation makes de-territorialization
+  # (leaving, forking, migrating) cheap by design.
+delanda_coding: 0.58
+  # Moderate: the Fediverse Server Covenant and ActivityPub spec provide
+  # normative coding, but per-instance policy varies widely — coding is
+  # present but heterogeneous, matching the class card's assessment.
+black_box_depth: 2
+  # Shallow-moderate: server software is open source (source disclosure
+  # mandatory under AGPL-3.0) but per-instance moderation decisions are
+  # typically private, and federation routing is visible to admins but
+  # not to most users.
+purification_index: 0.15
+  # Low: defederation is an explicitly political act encoded in technical
+  # infrastructure; the instance does not claim moderation is a neutral
+  # technical process.
+double_click_error: false
+  # No claim of transparent, neutral amplification — the chronological
+  # timeline and absence of ranking is an explicit editorial/political
+  # choice, not a claimed absence of choice.
+opp_strength: 0.28
+  # Low-moderate: Mastodon is not yet an obligatory passage point for
+  # social communication infrastructure at DM scale; EU DMA-style
+  # interoperability mandates against major platforms could raise this if
+  # enforced. [EXTRAP]
+proletarianization_risk: 0.55
+  # MEDIUM, matching the state_variables entry above.
+
+# ---- §3.12 Containment / dynamics ----
+place_id: null
+dynamics_model: abm
+  # Agent-based: thousands of heterogeneous instance admins, a DM
+  # incumbent (Meta/Threads) newly present at the edge, regulatory actors,
+  # and individual users interacting with diverse strategies — no global
+  # telos, emergent federation-governance dynamics.
+
+# ---- §3.14 Embeddings (computed downstream — not authored) ----
+schema_version: "v0.1"
+# semantic_emb: null   # computed Phase 2 (gemma3 over description)
+# state_emb: null      # computed Phase 2 (deterministic from state vars)
+# graph_emb: null      # computed Phase 2 (node2vec over coupling graph)
