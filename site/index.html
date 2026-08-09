@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prime Radiant — Cross-Era Prediction Simulator</title>
+  <title>Prime Radiant — a navigational chart for time</title>
+  <meta name="description" content="Prime Radiant charts the machines civilization runs on across three overlapping eras — a deterministic, citable trunk with interchangeable heads: query, prediction, prophecy, story.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,63 +15,122 @@
 
   <header class="masthead">
     <div class="masthead__inner">
-      <a class="masthead__home" href="./">
-        <div class="masthead__mark">
+      <a class="masthead__home" href="/">
+        <span class="masthead__mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1"/>
+            <circle cx="10" cy="10" r="4.5" stroke="currentColor" stroke-width="1" opacity="0.55"/>
             <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
           </svg>
-        </div>
-        <div class="masthead__text">
-          <span class="masthead__project">Prime Radiant</span>
-        </div>
+        </span>
+        <span class="masthead__project">Prime Radiant</span>
       </a>
       <nav class="masthead__nav" aria-label="Site">
-        <a href="inquiry/" class="masthead__nav--cta">Inquiry</a>
-        <a href="phase-minus-1/index.html">Phase −1</a>
-        <a href="phase-0/index.html">Phase 0</a>
-        <a href="phase-1/index.html">Phase 1</a>
-        <a href="phase-1/cards/index.html">Cards</a>
-        <a href="phase-2/graph/index.html">Graph</a>
+        <a href="/atlas/" class="masthead__nav--primary">Atlas</a>
+        <a href="/legend/">Legend</a>
+        <a href="/phase-1/cards/">Cards</a>
+        <a href="/log/">Log</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-
-    <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <p class="kicker kicker--accent">Cross-era prediction simulator</p>
-        <h1 class="display">Prime Radiant</h1>
-        <p class="lede">
-          Most public reasoning about the long-term future fails for the same reason: it tries to forecast events without first modeling the machinery that produces events. Prime Radiant is an attempt to build that capacity — a retrieval-augmented reasoning stack over a hand-curated catalog of civilizational machines, capable of predicting which new institutions will emerge from the current substrate.
+        <p class="eyebrow">A chart of civilizational machines · 1200–2400</p>
+        <h1 class="hero__title voice">A navigational chart for time.</h1>
+
+        <p class="hero__lede voice">
+          Prime Radiant charts the machines civilization runs on — the joint-stock company,
+          the nation-state, the cloud platform — across three overlapping eras. Scrub the
+          years and watch them ignite, couple, load with tension, and decay.
         </p>
-        <p class="lede lede--small">
-          The system learns the Modernity Machine&#x2019;s transition into the Divergence Machine, then applies that pattern forward: given the DM machines in Day now, what Liveness Machine forms should we expect in Dawn?
-        </p>
+
+        <figure class="hero__chart">
+          <svg viewBox="0 0 1200 268" role="img"
+               aria-label="Three era lanes from 1200 to 2400. In 2026 the Modernity Machine is in
+                           Dusk, the Divergence Machine is in Day, and the Liveness Machine is in
+                           Dawn — all three are active at once.">
+            <!-- century graticule -->
+            <g stroke="var(--graticule-major)" stroke-width="1">
+              <line x1="0"    y1="26" x2="0"    y2="230"/>
+              <line x1="100"  y1="26" x2="100"  y2="230"/>
+              <line x1="200"  y1="26" x2="200"  y2="230"/>
+              <line x1="300"  y1="26" x2="300"  y2="230"/>
+              <line x1="400"  y1="26" x2="400"  y2="230"/>
+              <line x1="500"  y1="26" x2="500"  y2="230"/>
+              <line x1="600"  y1="26" x2="600"  y2="230"/>
+              <line x1="700"  y1="26" x2="700"  y2="230"/>
+              <line x1="800"  y1="26" x2="800"  y2="230"/>
+              <line x1="900"  y1="26" x2="900"  y2="230"/>
+              <line x1="1000" y1="26" x2="1000" y2="230"/>
+              <line x1="1100" y1="26" x2="1100" y2="230"/>
+              <line x1="1200" y1="26" x2="1200" y2="230"/>
+            </g>
+
+            <!-- MM · 1200–2150 · plum · currently Dusk -->
+            <rect x="0"   y="58"  width="300" height="22" fill="var(--mm-dawn)"/>
+            <rect x="300" y="58"  width="500" height="22" fill="var(--mm-day)"/>
+            <rect x="800" y="58"  width="150" height="22" fill="var(--mm-dusk)"/>
+
+            <!-- DM · 1650–2400 · cyan · currently Day -->
+            <rect x="450" y="128" width="365" height="22" fill="var(--dm-dawn)"/>
+            <rect x="815" y="128" width="235" height="22" fill="var(--dm-day)"/>
+            <rect x="1050" y="128" width="150" height="22" fill="var(--dm-dusk)"/>
+
+            <!-- LM · 2000–2300 · verdigris · currently Dawn · EXTRAPOLATED → dashed -->
+            <g opacity="var(--opacity-extrap)">
+              <rect x="800" y="198" width="150" height="22" fill="var(--lm-dawn)"/>
+              <rect x="950" y="198" width="130" height="22" fill="var(--lm-day)"/>
+              <rect x="1080" y="198" width="20"  height="22" fill="var(--lm-dusk)"/>
+            </g>
+            <rect x="800" y="198" width="300" height="22" fill="none"
+                  stroke="var(--lm)" stroke-width="1" stroke-dasharray="4 3"/>
+
+            <!-- lane labels -->
+            <g font-family="var(--ff-ui)" font-size="12" font-weight="500">
+              <text x="0" y="48"  fill="var(--mm)">MODERNITY</text>
+              <text x="450" y="118" fill="var(--dm)">DIVERGENCE</text>
+              <text x="800" y="188" fill="var(--lm)">LIVENESS</text>
+            </g>
+
+            <!-- year cursor at 2026 → x = 826 -->
+            <line x1="826" y1="20" x2="826" y2="238" stroke="var(--signal)" stroke-width="1"/>
+            <circle cx="826" cy="69"  r="4" fill="var(--signal)"/>
+            <circle cx="826" cy="139" r="4" fill="var(--signal)"/>
+            <circle cx="826" cy="209" r="4" fill="var(--signal)"/>
+            <text x="832" y="17" font-family="var(--ff-data)" font-size="13"
+                  fill="var(--signal)">2026</text>
+
+            <!-- scale -->
+            <g font-family="var(--ff-data)" font-size="11" fill="var(--ink-mute)">
+              <text x="0" y="258">1200</text>
+              <text x="1200" y="258" text-anchor="end">2400</text>
+            </g>
+          </svg>
+          <figcaption class="hero__chart-cap">
+            At the cursor: Modernity in Dusk, Divergence in Day, Liveness in Dawn.
+            Three machines, one moment. Dashed lanes are extrapolated, not surveyed.
+          </figcaption>
+        </figure>
+
         <p class="hero__cta">
-          <a class="hero__cta-link" href="inquiry/">Start an inquiry →</a>
-          <span class="hero__cta-note">Ask a question; the system retrieves the relevant cards and reasons in inline primitive grammar.</span>
+          <a class="btn btn--primary" href="/atlas/">Open the Atlas</a>
+          <a class="btn btn--ghost" href="/legend/">How to read it</a>
         </p>
-        <dl class="hero__stats">
-          <div>
-            <dt>Cards on main</dt>
-            <dd>234 / ~485</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>Phase 1</dd>
-          </div>
-          <div>
-            <dt>Era span</dt>
-            <dd>MM → DM → LM</dd>
-          </div>
-          <div>
-            <dt>Method</dt>
-            <dd>RAG + primitives</dd>
-          </div>
+
+        <p class="hero__thesis voice">
+          The chart is a model, not a prophecy — deterministic, citable, revisable. What reads
+          from it may speak: a query head that explains, a prediction head that forecasts within
+          tolerances, a prophecy head, a story head. Determinism below the line, voice above it.
+        </p>
+
+        <dl class="readout-strip readout">
+          <div><dt>Cards charted</dt><dd>255 / 500</dd></div>
+          <div><dt>Span</dt><dd>1200–2400</dd></div>
+          <div><dt>Eras</dt><dd>MM · DM · LM</dd></div>
+          <div><dt>Trunk</dt><dd>built</dd></div>
+          <div><dt>Heads</dt><dd>in progress</dd></div>
         </dl>
       </div>
     </section>
@@ -142,7 +202,7 @@
         <div class="section-head">
           <p class="kicker">System architecture</p>
           <h2 class="h-display">How it works</h2>
-          <p class="lede lede--small">A retrieval-augmented reasoning stack: research findings pin the schema; Sonnet generates Machine Cards; DuckDB + VSS stores and indexes them; HippoRAG-lite retrieves relevant subgraphs; Gemma 3 4B reasons inline with typed primitive tokens.</p>
+          <p class="lede lede--small">The trunk: research findings pin the schema; Sonnet generates Machine Cards; DuckDB + VSS stores and indexes them across five embedding channels; a 17-tool query layer retrieves and cites. Four interchangeable heads read from the trunk — this diagram shows the trunk only; see the <a href="/legend/">legend</a> for the voice line above it.</p>
         </div>
         <figure class="arch-diagram">
           <svg class="arch-svg" viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--ff-sans)">
@@ -151,7 +211,7 @@
             <rect x="20" y="20" width="160" height="56" rx="3" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="1.5"/>
             <text x="100" y="44" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase −1</text>
             <text x="100" y="61" text-anchor="middle" font-size="10" fill="var(--ink-mute)">Research Waves</text>
-            <text x="100" y="72" text-anchor="middle" font-size="9" fill="var(--ink-mute)">23 findings · 10 waves</text>
+            <text x="100" y="72" text-anchor="middle" font-size="9" fill="var(--ink-mute)">30 briefs accepted</text>
 
             <!-- Phase 0 -->
             <rect x="20" y="110" width="160" height="56" rx="3" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="1.5"/>
@@ -162,32 +222,32 @@
             <!-- Phase 1 -->
             <rect x="20" y="200" width="160" height="56" rx="3" fill="var(--w00-bg)" stroke="var(--w00)" stroke-width="1.5"/>
             <text x="100" y="224" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase 1</text>
-            <text x="100" y="240" text-anchor="middle" font-size="10" fill="var(--ink-mute)">~485 Machine Cards</text>
-            <text x="100" y="251" text-anchor="middle" font-size="9" fill="var(--w00)">234 on main · in progress</text>
+            <text x="100" y="240" text-anchor="middle" font-size="10" fill="var(--ink-mute)">500 Machine Cards</text>
+            <text x="100" y="251" text-anchor="middle" font-size="9" fill="var(--w00)">255 on main · in progress</text>
 
             <!-- Phase 2 -->
-            <rect x="300" y="110" width="160" height="56" rx="3" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="1.5"/>
-            <text x="380" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase 2</text>
+            <rect x="300" y="110" width="160" height="56" rx="3" fill="var(--status-done-bg)" stroke="var(--status-done)" stroke-width="1.5"/>
+            <text x="380" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase 2 — built</text>
             <text x="380" y="150" text-anchor="middle" font-size="10" fill="var(--ink-mute)">DuckDB + VSS</text>
-            <text x="380" y="161" text-anchor="middle" font-size="9" fill="var(--ink-mute)">3 HNSW indices · semantic/state/graph</text>
+            <text x="380" y="161" text-anchor="middle" font-size="9" fill="var(--ink-mute)">6 HNSW indices, 5 channels ↓</text>
 
             <!-- Phase 3 -->
-            <rect x="300" y="200" width="160" height="56" rx="3" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="1.5"/>
-            <text x="380" y="224" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase 3</text>
-            <text x="380" y="240" text-anchor="middle" font-size="10" fill="var(--ink-mute)">HippoRAG-lite</text>
-            <text x="380" y="251" text-anchor="middle" font-size="9" fill="var(--ink-mute)">Vector seed → PageRank expand</text>
+            <rect x="300" y="200" width="160" height="56" rx="3" fill="var(--status-done-bg)" stroke="var(--status-done)" stroke-width="1.5"/>
+            <text x="380" y="224" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase 3 — built</text>
+            <text x="380" y="240" text-anchor="middle" font-size="10" fill="var(--ink-mute)">17-tool query layer</text>
+            <text x="380" y="251" text-anchor="middle" font-size="9" fill="var(--ink-mute)">cite_* / query_* / propose_*</text>
 
             <!-- Phase 4 -->
             <rect x="580" y="110" width="160" height="56" rx="3" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="1.5"/>
-            <text x="660" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase 4</text>
-            <text x="660" y="150" text-anchor="middle" font-size="10" fill="var(--ink-mute)">Gemma 3 4B</text>
-            <text x="660" y="161" text-anchor="middle" font-size="9" fill="var(--ink-mute)">Primitive grammar · autoresearch</text>
+            <text x="660" y="134" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase 4 — heads</text>
+            <text x="660" y="150" text-anchor="middle" font-size="10" fill="var(--ink-mute)">Reasoning model</text>
+            <text x="660" y="161" text-anchor="middle" font-size="9" fill="var(--ink-mute)">adapter seam · 4 heads</text>
 
             <!-- Phase 5 -->
             <rect x="580" y="200" width="160" height="56" rx="3" fill="var(--bg-soft)" stroke="var(--rule)" stroke-width="1.5"/>
             <text x="660" y="224" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">Phase 5</text>
-            <text x="660" y="240" text-anchor="middle" font-size="10" fill="var(--ink-mute)">Cross-era smoke test</text>
-            <text x="660" y="251" text-anchor="middle" font-size="9" fill="var(--ink-mute)">MM→DM hindcast · DM→LM predict</text>
+            <text x="660" y="240" text-anchor="middle" font-size="10" fill="var(--ink-mute)">Per-head tournament harness</text>
+            <text x="660" y="251" text-anchor="middle" font-size="9" fill="var(--ink-mute)">hindcast · judge rubric · Almanac</text>
 
             <!-- arrows -->
             <!-- -1 → 0 -->
@@ -213,10 +273,10 @@
 
             <!-- embedding legend -->
             <rect x="20" y="340" width="720" height="80" rx="3" fill="var(--bg-card)" stroke="var(--rule-soft)" stroke-width="1"/>
-            <text x="40" y="362" font-size="10" font-weight="600" fill="var(--ink-mute)" letter-spacing="0.08em">EMBEDDING SPACES (Phase 2)</text>
-            <text x="40" y="382" font-size="10" fill="var(--ink-soft)">semantic_emb (768d) — embeddinggemma-300M over description text</text>
-            <text x="40" y="397" font-size="10" fill="var(--ink-soft)">state_emb (~50d) — deterministic: normalized state variables + era/phase one-hot</text>
-            <text x="40" y="412" font-size="10" fill="var(--ink-soft)">graph_emb (~64d) — node2vec over the coupling graph</text>
+            <text x="40" y="358" font-size="10" font-weight="600" fill="var(--ink-mute)" letter-spacing="0.08em">FIVE EMBEDDING CHANNELS (Phase 2, built)</text>
+            <text x="40" y="376" font-size="9.5" fill="var(--ink-soft)">semantic_emb (768d) · state_emb (53d) · triple_emb (128d) · graph_emb_now (64d) · graph_emb_causal (64d)</text>
+            <text x="40" y="392" font-size="9.5" fill="var(--ink-soft)">semantic via @cf/google/embeddinggemma-300m · state deterministic from normalized variables + phase</text>
+            <text x="40" y="408" font-size="9.5" fill="var(--ink-soft)">triple via TF-IDF → SVD · graph channels via temporal node2vec over the coupling graph</text>
 
             <defs>
               <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
@@ -225,7 +285,13 @@
             </defs>
           </svg>
           <figcaption class="figcaption">
-            The Prime Radiant pipeline: background research pins the schema; Sonnet generates Machine Cards at scale; DuckDB + VSS stores cards with three HNSW indices; HippoRAG-lite retrieves relevant subgraphs per query; Gemma 3 4B reasons over retrieved context using inline primitive tokens; Phase 5 validates cross-era prediction performance.
+            The trunk: background research pins the schema; Sonnet generates Machine Cards at
+            scale; DuckDB + VSS stores cards across five embedding channels with six HNSW
+            indices; a 17-tool query layer retrieves and cites mid-reasoning. Phases 2 and 3 are
+            built and tested. Phase 4 is the head layer (query, prediction, prophecy, story) over
+            a model kept behind an adapter seam — never hardcoded as the system's identity.
+            Phase 5 is the planned per-head tournament harness that replaces the original
+            cross-era smoke test.
           </figcaption>
         </figure>
       </div>
@@ -235,10 +301,13 @@
     <section class="section section--soft">
       <div class="container">
         <div class="section-head">
-          <p class="kicker">Conceptual core</p>
+          <p class="kicker">Early conceptual draft — superseded</p>
           <h2 class="h-display">Thinking with Machine Primitives</h2>
           <p class="lede lede--small">
-            Analogous to how visual reasoning models cite spatial bounding boxes inline while processing images, Prime Radiant&#x2019;s reasoning model cites civilizational machines inline while it reasons. Seven typed primitive tokens define the grammar.
+            An early design for an inline citation grammar, kept here as a record of the idea.
+            The live mechanism is the 17-tool trunk layer (<code>cite_*</code>, <code>query_*</code>,
+            proposal-lifecycle tools) described above, not these inline tokens — see the
+            <a href="/legend/">legend</a> for how the trunk cites sources today.
           </p>
         </div>
         <table class="primitives-table">
@@ -296,56 +365,56 @@
         <div class="section-head">
           <p class="kicker">Project phases</p>
           <h2 class="h-display">Build plan</h2>
-          <p class="lede lede--small">Six sequential phases, gated on artifact quality. Phases −1 and 0 are complete. Phase 1 is in progress at 234 cards.</p>
+          <p class="lede lede--small">The trunk (Phases &minus;1 through 3) is built and tested. Phase 1's card corpus is still growing. Phases 4 and 5 — the head layer and its eval harness — are in progress. Older phase pages that described a superseded pipeline have been retired to the <a href="/log/">build log</a>.</p>
         </div>
         <div class="phase-index">
 
           <a class="phase-tile" href="phase-minus-1/index.html">
             <p class="phase-tile__num">Phase −1</p>
             <h3 class="phase-tile__name">Research</h3>
-            <p class="phase-tile__desc">Ten background research waves across ontology, causal substrates, cyclical dynamics, world-systems, network theory, and the machine atlas. 23 findings merged into a consolidated synthesis.</p>
+            <p class="phase-tile__desc">Background research waves across ontology, causal substrates, cyclical dynamics, world-systems, network theory, and the machine atlas. All 30 briefs accepted into a consolidated synthesis.</p>
             <div class="phase-tile__status"><span class="badge badge--done">Done</span></div>
           </a>
 
           <a class="phase-tile" href="phase-0/index.html">
             <p class="phase-tile__num">Phase 0</p>
             <h3 class="phase-tile__name">Schema</h3>
-            <p class="phase-tile__desc">Machine Card schema v0.1: 50+ fields, closed enums, phase-snapshot trajectories, lineage links, cross-era coupling typology. Three hand-authored reference cards validated every field.</p>
+            <p class="phase-tile__desc">Machine Card schema: 50+ fields, closed enums, phase-snapshot trajectories, lineage links, cross-era coupling typology. Pinned and still authoritative.</p>
             <div class="phase-tile__status"><span class="badge badge--done">Done</span></div>
           </a>
 
           <a class="phase-tile" href="phase-1/index.html">
             <p class="phase-tile__num">Phase 1</p>
             <h3 class="phase-tile__name">Machine Cards</h3>
-            <p class="phase-tile__desc">Hand-curated corpus of ~485 civilizational machine classes, spanning MM, DM, and LM eras with phase-snapshot trajectories and cross-era couplings. 234 cards on main; Batches 1, 2, and 3 complete.</p>
-            <div class="phase-tile__status"><span class="badge badge--progress">In progress — 234 / 485</span></div>
+            <p class="phase-tile__desc">Hand-curated corpus of 500 civilizational machine classes, spanning MM, DM, and LM eras with phase-snapshot trajectories and cross-era couplings.</p>
+            <div class="phase-tile__status"><span class="badge badge--progress">In progress — 255 / 500</span></div>
           </a>
 
-          <a class="phase-tile" href="phase-2/index.html">
+          <a class="phase-tile" href="/log/">
             <p class="phase-tile__num">Phase 2</p>
             <h3 class="phase-tile__name">Storage &amp; Indexing</h3>
-            <p class="phase-tile__desc">DuckDB + VSS with three HNSW indices over multi-view embeddings: semantic (768d), state (~50d), graph (~64d). Enables blended and staged retrieval modes.</p>
-            <div class="phase-tile__status"><span class="badge badge--pending">Not started</span></div>
+            <p class="phase-tile__desc">DuckDB + VSS with six HNSW indices over five embedding channels: semantic, state, triple, and two graph channels (temporal + causal). Built and tested — retired page, see the build log.</p>
+            <div class="phase-tile__status"><span class="badge badge--done">Built &amp; tested</span></div>
           </a>
 
-          <a class="phase-tile" href="phase-3/index.html">
+          <a class="phase-tile" href="/log/">
             <p class="phase-tile__num">Phase 3</p>
-            <h3 class="phase-tile__name">Retrieval</h3>
-            <p class="phase-tile__desc">HippoRAG-lite: vector seed over the three embedding spaces, expanded via PageRank over the NetworkX coupling graph. Different retrieval modes suit different prediction tasks.</p>
-            <div class="phase-tile__status"><span class="badge badge--pending">Not started</span></div>
+            <h3 class="phase-tile__name">Query layer</h3>
+            <p class="phase-tile__desc">17 tools — cite_*, query_*, and proposal-lifecycle tools — dispatched and validated by src/prime_radiant/tools/dispatcher.py. Built and tested — retired page, see the build log.</p>
+            <div class="phase-tile__status"><span class="badge badge--done">Built &amp; tested</span></div>
           </a>
 
-          <a class="phase-tile" href="phase-4/index.html">
+          <a class="phase-tile" href="/log/">
             <p class="phase-tile__num">Phase 4</p>
-            <h3 class="phase-tile__name">Reasoning</h3>
-            <p class="phase-tile__desc">Gemma 3 4B with the seven-token primitive grammar. Autoresearch loop (prompt-variant search, Opus judge) optimizes against four prediction tasks: generate stubs, score plausibility, classify era, predict transition timing.</p>
-            <div class="phase-tile__status"><span class="badge badge--pending">Not started</span></div>
+            <h3 class="phase-tile__name">Heads</h3>
+            <p class="phase-tile__desc">Query, prediction, prophecy (six registers), and story heads over a reasoning model kept behind an adapter seam. Retired page, see the build log for current status.</p>
+            <div class="phase-tile__status"><span class="badge badge--pending">In progress</span></div>
           </a>
 
-          <a class="phase-tile" href="phase-5/index.html">
+          <a class="phase-tile" href="/log/">
             <p class="phase-tile__num">Phase 5</p>
-            <h3 class="phase-tile__name">Validation</h3>
-            <p class="phase-tile__desc">Cross-era smoke tests: predict LM-Dawn stubs from DM-Day input sets; classify 10 cards on the live/zombie/ghost/necromancy spectrum; run a Calvino-layer narrative constrained by the retrieved subgraph.</p>
+            <h3 class="phase-tile__name">Tournament harness</h3>
+            <p class="phase-tile__desc">Per-head eval harness (select_holdout → render → run → expand → score → rank) replacing the original cross-era smoke test. Retired page, see the build log.</p>
             <div class="phase-tile__status"><span class="badge badge--pending">Not started</span></div>
           </a>
 
@@ -445,7 +514,7 @@
 
         </div>
         <p style="margin-top:1.5rem;font-family:var(--ff-sans);font-size:0.9rem">
-          <a href="phase-1/cards/index.html">Browse all 234 cards →</a>
+          <a href="phase-1/cards/index.html">Browse all 255 cards →</a>
         </p>
       </div>
     </section>
@@ -454,14 +523,14 @@
 
   <footer class="page-footer">
     <div class="container">
-      <p class="page-footer__line">
+      <p class="page-footer__line readout">
         Prime Radiant
         <span class="page-footer__dot">·</span>
-        Cross-era prediction simulator
+        Trunk and heads
         <span class="page-footer__dot">·</span>
-        234 of ~485 cards on main
+        255 of 500 cards charted
         <span class="page-footer__dot">·</span>
-        Phase 1 in progress
+        Trunk built · heads in progress
       </p>
     </div>
   </footer>

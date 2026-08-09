@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legend — How to read the Radiant · Prime Radiant</title>
+  <meta name="description" content="How to read the Prime Radiant Atlas: the three eras, dawn/day/dusk as brightness, what a machine card is, canon vs extrapolated, tensions, and who is speaking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .legend-block { padding: var(--sp-8) 0; border-top: var(--hair) solid var(--rule); }
+    .legend-block:first-of-type { border-top: none; }
+    .legend-block__num {
+      font-family: var(--ff-data); font-size: var(--fs-tiny); color: var(--ink-mute);
+      letter-spacing: 0.1em; margin: 0 0 var(--sp-2);
+    }
+    .legend-block h2 { font-family: var(--ff-voice); font-weight: 500; font-size: var(--fs-h2); margin: 0 0 var(--sp-4); }
+    .legend-block p.voice { max-width: 62ch; }
+
+    .swatch-row { display: flex; flex-wrap: wrap; gap: var(--sp-5); margin: var(--sp-5) 0; }
+    .swatch { display: flex; align-items: center; gap: var(--sp-2); }
+    .swatch__chip { width: 1.1rem; height: 1.1rem; border-radius: var(--r-sm); flex-shrink: 0; }
+    .swatch__label { font-family: var(--ff-data); font-size: var(--fs-small); color: var(--ink-soft); }
+
+    .luminance-row { display: flex; gap: var(--sp-3); margin: var(--sp-5) 0; flex-wrap: wrap; }
+    .luminance {
+      flex: 1; min-width: 140px; padding: var(--sp-5) var(--sp-4);
+      border: var(--hair) solid var(--rule); border-radius: var(--r-sm);
+      text-align: center;
+    }
+    .luminance__dot { width: 2rem; height: 2rem; border-radius: 50%; margin: 0 auto var(--sp-3); }
+    .luminance__label { font-family: var(--ff-ui); font-size: var(--fs-small); color: var(--ink-mute); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .example-card {
+      background: var(--ground-raised); border: var(--hair) solid var(--rule);
+      border-radius: var(--r-sm); padding: var(--sp-5); margin-top: var(--sp-5); max-width: 46ch;
+    }
+    .example-card__name { font-family: var(--ff-voice); font-size: var(--fs-lede); margin: 0 0 var(--sp-2); }
+    .example-card__meta { font-family: var(--ff-data); font-size: var(--fs-small); color: var(--ink-mute); }
+
+    .provenance-demo { display: flex; gap: var(--sp-7); margin: var(--sp-5) 0; flex-wrap: wrap; }
+    .provenance-demo__item { display: flex; align-items: center; gap: var(--sp-3); }
+    .provenance-demo svg { width: 90px; height: 12px; }
+    .provenance-demo__label { font-family: var(--ff-data); font-size: var(--fs-small); }
+    .provenance-demo__label--canon { color: var(--ink); }
+    .provenance-demo__label--extrap { color: var(--ink-mute); }
+
+    .heat-ramp { display: flex; gap: var(--sp-3); margin: var(--sp-5) 0; flex-wrap: wrap; }
+    .heat-ramp__item { display: flex; align-items: center; gap: var(--sp-2); }
+    .heat-ramp__chip { width: 1rem; height: 1rem; border-radius: var(--r-sm); }
+    .heat-ramp__label { font-family: var(--ff-data); font-size: var(--fs-small); color: var(--ink-soft); }
+
+    .voice-demo {
+      display: grid; grid-template-columns: 1fr; gap: var(--sp-4); margin-top: var(--sp-5);
+    }
+    @media (min-width: 640px) { .voice-demo { grid-template-columns: 1fr 1fr; } }
+    .voice-demo__block { padding: var(--sp-5); border: var(--hair) solid var(--rule); border-radius: var(--r-sm); }
+    .voice-demo__block--voice { background: var(--ground-raised); }
+    .voice-demo__block--data { background: var(--ground-inset); }
+    .voice-demo__tag { font-family: var(--ff-ui); font-size: var(--fs-micro); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-mute); margin: 0 0 var(--sp-3); }
+    .voice-demo__block--voice p { font-family: var(--ff-voice); font-size: var(--fs-read); line-height: var(--lh-read); margin: 0; }
+    .voice-demo__block--data p { font-family: var(--ff-data); font-size: var(--fs-small); line-height: var(--lh-snug); margin: 0; color: var(--ink-soft); }
+    .honesty-line {
+      margin-top: var(--sp-6); padding-left: var(--sp-5); border-left: var(--hair) solid var(--rule-strong);
+      font-family: var(--ff-voice); font-size: var(--fs-read); color: var(--ink-soft); max-width: 58ch;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="masthead__home" href="../">
+        <div class="masthead__mark">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
+            <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="masthead__text">
+          <span class="masthead__project">Prime Radiant</span>
+        </div>
+      </a>
+      <nav class="masthead__nav" aria-label="Site">
+        <a href="../atlas/" class="masthead__nav--primary">Atlas</a>
+        <a href="./">Legend</a>
+        <a href="../phase-1/cards/">Cards</a>
+        <a href="../log/">Log</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" style="padding-top:1.5rem;padding-bottom:0.5rem;">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a>
+        <span class="breadcrumb__sep">/</span>
+        <span>Legend</span>
+      </nav>
+    </div>
+
+    <section class="hero" style="padding-bottom:2rem;">
+      <div class="container">
+        <p class="eyebrow">How to read the Radiant</p>
+        <h1 class="hero__title voice" style="font-size:clamp(2rem,4.4vw,3rem);max-width:20ch;">The key, not the essay.</h1>
+        <p class="lede">
+          Six short blocks: what the colours mean, what a card is, how to tell surveyed fact from
+          extrapolation, what a tension is, and who is speaking when the chart starts to talk.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+
+      <div class="legend-block">
+        <p class="legend-block__num">01</p>
+        <h2>The three eras</h2>
+        <p class="voice">
+          Modernity (MM, ~1200&ndash;2150), Divergence (DM, ~1650&ndash;2400), and Liveness (LM,
+          ~2000&ndash;2300, speculative) are three overlapping operational logics, not sequential
+          ages. In 2026 all three are simultaneously active. Each era owns a hue family &mdash;
+          the same three hues everywhere on this site and in the Atlas.
+        </p>
+        <div class="swatch-row">
+          <div class="swatch"><span class="swatch__chip" style="background:var(--mm)"></span><span class="swatch__label">MM &middot; Modernity</span></div>
+          <div class="swatch"><span class="swatch__chip" style="background:var(--dm)"></span><span class="swatch__label">DM &middot; Divergence</span></div>
+          <div class="swatch"><span class="swatch__chip" style="background:var(--lm)"></span><span class="swatch__label">LM &middot; Liveness</span></div>
+        </div>
+      </div>
+
+      <div class="legend-block">
+        <p class="legend-block__num">02</p>
+        <h2>Dawn, Day, Dusk &mdash; phase is brightness</h2>
+        <p class="voice">
+          Each era runs its own Dawn &rarr; Day &rarr; Dusk lifecycle, independent of the others.
+          On this chart, phase is not a separate colour &mdash; it is <em>luminance</em> within the
+          era's hue. A machine brightens as it ignites and dims as it decays. No legend key is
+          needed once you know this: phase is legible as light.
+        </p>
+        <div class="luminance-row">
+          <div class="luminance"><span class="luminance__dot" style="background:var(--dm-dawn)"></span><span class="luminance__label">DM &middot; Dawn</span></div>
+          <div class="luminance"><span class="luminance__dot" style="background:var(--dm-day)"></span><span class="luminance__label">DM &middot; Day</span></div>
+          <div class="luminance"><span class="luminance__dot" style="background:var(--dm-dusk)"></span><span class="luminance__label">DM &middot; Dusk</span></div>
+        </div>
+      </div>
+
+      <div class="legend-block">
+        <p class="legend-block__num">03</p>
+        <h2>What a Machine Card is</h2>
+        <p class="voice">
+          A card describes a <em>class</em>, not an instance &mdash; "the joint-stock company,"
+          not "the VOC." Each carries a phase-snapshot trajectory, typed state variables, and
+          couplings to other machines, with every field flagged <code>CANON</code> or
+          <code>EXTRAP</code> depending on how it was sourced.
+        </p>
+        <div class="example-card">
+          <p class="example-card__name">Amsterdam Bourse (1602)</p>
+          <p class="example-card__meta">MM &middot; commerce pace layer &middot; 1602&ndash;1795</p>
+        </div>
+      </div>
+
+      <div class="legend-block">
+        <p class="legend-block__num">04</p>
+        <h2>Solid vs. dashed</h2>
+        <p class="voice">
+          Real charts distinguish surveyed coastline from reported-but-unsurveyed. This chart does
+          the same: <code>CANON</code> renders solid, <code>EXTRAP</code> renders dashed at
+          reduced opacity. This is the single most important thing to know before trusting
+          anything on the LM lane &mdash; most of it is unsurveyed coastline, genuinely
+          speculative, marked as such rather than smoothed over.
+        </p>
+        <div class="provenance-demo">
+          <div class="provenance-demo__item">
+            <svg viewBox="0 0 90 12"><line x1="2" y1="6" x2="88" y2="6" stroke="var(--ink)" stroke-width="2"/></svg>
+            <span class="provenance-demo__label provenance-demo__label--canon">CANON &mdash; surveyed</span>
+          </div>
+          <div class="provenance-demo__item">
+            <svg viewBox="0 0 90 12"><line x1="2" y1="6" x2="88" y2="6" stroke="var(--ink-mute)" stroke-width="2" stroke-dasharray="4 3"/></svg>
+            <span class="provenance-demo__label provenance-demo__label--extrap">EXTRAP &mdash; reported, unsurveyed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="legend-block">
+        <p class="legend-block__num">05</p>
+        <h2>Tensions</h2>
+        <p class="voice">
+          A tension is a named pressure between two machines, moving through four phases as it
+          builds: latent, loading, rupturing, resolved. Rupturing is the only hot colour on the
+          entire map &mdash; reserved for exactly this, so it reads as urgent when it appears.
+        </p>
+        <div class="heat-ramp">
+          <div class="heat-ramp__item"><span class="heat-ramp__chip" style="background:var(--tension-latent)"></span><span class="heat-ramp__label">Latent</span></div>
+          <div class="heat-ramp__item"><span class="heat-ramp__chip" style="background:var(--tension-loading)"></span><span class="heat-ramp__label">Loading</span></div>
+          <div class="heat-ramp__item"><span class="heat-ramp__chip" style="background:var(--tension-rupturing)"></span><span class="heat-ramp__label">Rupturing</span></div>
+          <div class="heat-ramp__item"><span class="heat-ramp__chip" style="background:var(--tension-resolved)"></span><span class="heat-ramp__label">Resolved</span></div>
+        </div>
+      </div>
+
+      <div class="legend-block">
+        <p class="legend-block__num">06</p>
+        <h2>Who is speaking</h2>
+        <p class="voice">
+          Prime Radiant is a <strong>trunk</strong> &mdash; a deterministic, citable model of the
+          card corpus &mdash; with interchangeable <strong>heads</strong> that read from it: a
+          query head that explains, a prediction head that forecasts within tolerances, a
+          prophecy head, a story head. Typography marks the seam: serif is a head talking, mono is
+          the trunk citing its sources underneath.
+        </p>
+        <div class="voice-demo">
+          <div class="voice-demo__block voice-demo__block--voice">
+            <p class="voice-demo__tag">Voice &middot; a head speaking</p>
+            <p>"The Bourse did not merely trade shares &mdash; it manufactured the idea that a
+              claim on a venture could itself be sold."</p>
+          </div>
+          <div class="voice-demo__block voice-demo__block--data">
+            <p class="voice-demo__tag">Readout &middot; the trunk citing</p>
+            <p>machine:amsterdam-bourse-1602 &middot; opp_strength 0.88 (1602&ndash;1688) &middot; CANON</p>
+          </div>
+        </div>
+        <p class="honesty-line">
+          The trunk is a model, not a prophecy; the heads may prophesy, and they always name
+          their sources.
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p class="page-footer__line readout">
+        Prime Radiant
+        <span class="page-footer__dot">&middot;</span>
+        Legend
+        <span class="page-footer__dot">&middot;</span>
+        <a href="../atlas/">Open the Atlas</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
