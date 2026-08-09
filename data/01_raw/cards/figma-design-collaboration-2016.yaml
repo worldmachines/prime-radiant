@@ -1,0 +1,951 @@
+# Machine Card — Figma Browser-Native Collaborative Design Platform (2016)
+# Phase 1 session 3.p, cluster §1.7.b — DM cluster fill. Authored: 2026-08-09
+# Schema: schema_v0.1.md (v0.1, 2026-05-24). Guide: card-authoring-guide.md §B.3/B.9/B.11/B.12/C.1/G.
+# Common brief: pr-3p-author-common.md (Tensions-heading requirement, decision B).
+# Structural sibling: github-code-collaboration-2008 (collaborative-artefact platform pattern).
+#
+# P29 NOTE: cross_era_couplings use CrossEraCouplingKind (10 values, §11.19), never SuccessionType.
+# successor_of is empty — Figma disrupts Sketch's market position without formally succeeding it
+# (no shared institutional/technical-memory identity chain).
+#
+# Era discipline (§12.1.6): couplings target ONLY [DM] §5 ids; cross_era_couplings ONLY [MM] §5
+# ids. Sketch / Adobe XD / Framer / Canva are NOT on the §5 [DM] list and have no on-disk card
+# this session, so per "use nothing outside them" they are NOT wired as Coupling targets — carried
+# honestly in `description` + `notable_instances.notes` instead (market-pluralism context, not
+# Figma sub-products) — the more honest of the two options the task block offered.
+
+# ---- 3.1 identity / metadata ----
+id: machine:figma-design-collaboration-2016
+name: Figma Browser-Native Collaborative Design Platform (2016)
+description: |
+  Class card for Figma, the canonical DM-Day browser-native, multiplayer interface-design
+  platform. Founded 2012 in San Francisco by Dylan Field and Evan Wallace; Field left Brown
+  University as a 2012 Thiel Fellow to build it. The founding technical bet, worked out over a
+  four-year stealth period, was a custom WebGL-based vector-rendering engine paired with an
+  operational-transform-style multiplayer sync layer [CANON-mechanism; EXTRAP-algorithm-class:
+  Figma's engineering blog describes a bespoke OT/CRDT-hybrid system, not a textbook OT
+  implementation] that let a design FILE live as a URL-addressable, server-rendered multiplayer
+  document rather than a workstation-local artefact opened by one licensed copy of Photoshop or
+  Sketch at a time. Public launch was 2016. This is the card's structural core: because the
+  canvas is a link anyone with a browser can open, design authority stops being gated by who owns
+  the licensed workstation, and the traditional hand-off choreography — designer exports flat
+  mockups, hands them to engineering, product management adjudicates from the sidelines —
+  collapses into co-presence on one live document. The second structural property is the design
+  SYSTEM: shared components, styles, and (from 2023) Variables/design tokens that let an
+  organization define an interface's vocabulary once and propagate it everywhere it is used. This
+  is a genuinely strong MM analogy, not a decorative one: it industrializes interface production
+  the same way Ford's and Singer's interchangeable, tolerance-specified parts industrialized
+  physical assembly (Hounshell 1984) — a junior designer or engineer can assemble a consistent
+  interface from standardized components without bespoke craftsmanship on every screen.
+
+  Timeline: 2012 founding (Thiel Fellowship); 2016 public launch; 2019 Plugin API and Auto Layout
+  broadened the platform beyond visual design into logic-bearing tooling; 2021 FigJam
+  (whiteboard/ideation product) shipped, and enterprise migration away from the previously
+  dominant native tool Sketch (Bohemian Coding, 2010) accelerated through this period on the
+  strength of the multiplayer advantage; 2022-09-15 Adobe announced a ~$20B cash-and-stock
+  agreement to acquire Figma; 2023-12-18 Adobe and Figma jointly terminated that agreement after
+  the UK Competition and Markets Authority's Phase 2 in-depth merger inquiry and the European
+  Commission's parallel Phase II investigation left no credible path to clearance (Adobe paid
+  Figma a $1B termination fee); Adobe subsequently wound down its competing Adobe XD product
+  [EXTRAP-date: reported 2023-2024]; Figma IPO'd on the NYSE (ticker FIG) in 2025. `dm_current` is
+  argued as `divergentism`: this is one of the rare cases in the DM-Mid corpus of a full DM-Day
+  platform-consolidation event being BLOCKED by MM-lineage antitrust machinery rather than merely
+  taxed, lagged, or ignored by it, and the platform continued to develop and IPO independently
+  afterward — evolutionary intelligence (capture_resistance) intact and non-monotonic, not the
+  late_modernity energetic-zombie pattern. `motor` is argued as push primary (small independent
+  forces — individual designers, then whole teams — adopt the file-as-URL norm one org at a
+  time) with `flywheel` secondary genuinely operative: a shared multiplayer file spreads to every
+  collaborator who opens it, and each of them becomes a plausible new paying seat, a classic
+  two-sided network-effect loop layered on top of the push motor. `pace_layer: infrastructure`
+  because, like GitHub for code, Figma is the production infrastructure for a professional
+  output category (interface design), not a fashion-cycle consumer product.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:mm-22-progressive-era-trust-busting-1890
+    claim: Figma's public identity rests on having democratized design authority away from
+      gated, licensed workstation software, yet in 2022 its own leadership agreed to fold the
+      platform into Adobe — the dominant incumbent Figma was widely credited with disrupting —
+      for roughly $20B, revealing a legitimacy debt between the "anyone can open the URL"
+      narrative and the firm's willingness to accept consolidation into the very incumbent it
+      claimed to route around.
+    rupture_signal: the UK CMA's Phase 2 provisional findings and the European Commission's
+      Phase II investigation materials explicitly naming loss of Figma as an independent
+      competitive constraint on Adobe's creative-software dominance.
+    phase: resolved
+  - kind: coupling_divergence
+    counterparty: machine:github-code-collaboration-2008
+    claim: Figma's Dev Mode bet is that dissolving the designer-to-engineer hand-off will make
+      the hand-off itself obsolete, but the artefact of record for shipped software remains the
+      GitHub-hosted codebase, not the Figma file — so Figma's claim to authority over "the design
+      of record" and GitHub's claim to authority over "the code of record" are diverging
+      institutional claims layered on the same production process, with no single arbiter of
+      which one is current once the two drift apart post-handoff.
+    rupture_signal: a measurable, auditable divergence rate between design-token values
+      published from Figma component libraries and the CSS/design-token values actually shipped
+      in production codebases ("design drift"), or a majority of engineering teams surveyed
+      treating the Figma file as advisory rather than authoritative once implementation begins.
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: Figma's own seat-based Enterprise pricing and metered AI-credit billing
+      architecture (no on-disk card; internal to the machine's revenue mechanics)
+    claim: Figma's founding telos — that anyone with a browser and a link can enter the design
+      process — sits in growing tension with a revenue architecture that increasingly gates
+      collaboration behind paid seats, admin-controlled organizations, and (from 2024) metered
+      AI-feature credits, so the platform's own monetization increasingly qualifies the access
+      claim its identity is built on.
+    rupture_signal: Enterprise-tier plus metered-AI-credit revenue crossing a majority share of
+      total ARR in a 10-K-equivalent disclosure, or a tightening of free/Starter-tier viewer-seat
+      and file-count caps that measurably raises the practical cost of "anyone can open the URL."
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: machine:openai-foundation-model-lab-2015
+    claim: Figma's 2024-2025 generative-AI features (prompt-to-design generation, AI-assisted
+      app-building products announced at Config 2025) incubate a heretical successor mode of
+      interface production — prompted generation of one-off screens — that could eventually
+      bypass the componentized, design-system discipline that constitutes Figma's own
+      industrializing innovation over the market it disrupted.
+    rupture_signal: a measurable decline in design-system component-reuse rates, or a rising
+      share of shipped screens traceable to ungoverned AI-generated one-off designs rather than
+      to the shared component library, in Figma's own product-usage telemetry.
+    phase: latent
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+confidence: 0.80
+sources:
+  - author: "Figma, Inc."
+    work: "Form S-1 Registration Statement"
+    year: 2025
+    confidence_class: High
+    confidence: 0.85
+  - author: "UK Competition and Markets Authority"
+    work: "Anticipated acquisition by Adobe Inc of Figma, Inc — merger inquiry (Phase 2 provisional findings)"
+    year: 2023
+    confidence_class: High
+    confidence: 0.85
+  - author: "Adobe Inc. and Figma, Inc."
+    work: "Joint statement on termination of the Adobe-Figma merger agreement"
+    year: 2023
+    confidence_class: High
+    confidence: 0.88
+  - author: "Hounshell, David A."
+    work: "From the American System to Mass Production, 1800-1932"
+    year: 1984
+    confidence_class: High
+    confidence: 0.85
+  - author: "Simon, Herbert A."
+    work: "The Sciences of the Artificial"
+    year: 1969
+    confidence_class: High
+    confidence: 0.80
+  - author: "Cross, Nigel"
+    work: "Design Thinking: Understanding How Designers Think and Work"
+    year: 2011
+    confidence_class: Medium-High
+    confidence: 0.72
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal   # WebGL rendering + multiplayer sync layer is pure software
+  - cognitive     # design cognition, component libraries as encoded design knowledge
+  - semiotic      # the file, the component, the token ARE the semiotic OPP
+  - social        # multiplayer co-presence is constitutive, not incidental
+plasticity: plastic   # design tool -> FigJam -> Dev Mode -> Slides -> AI-native products, 2016-2025
+has_interiority: true  # usage telemetry, design-system adoption analytics, org admin controls
+actant_type: organization
+mode_set:
+  - TEC   # WebGL renderer, multiplayer sync engine, plugin API, generative-AI features
+  - ORG   # enterprise/admin organizational form; seat-and-org licensing structure
+  - ATT   # Config conference, Community template/plugin marketplace as attention/lock-in layer
+gravitational_weight: 0.62
+# gravitational_type DERIVED — do not set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+regime: complex
+machine_lifespan: 45   # [EXTRAP] DM design-tooling platform typological half-life
+motor: push             # push primary: org-by-org, team-by-team adoption of the file-as-URL norm
+motor_secondary: flywheel  # shared multiplayer files spread to collaborators who become new seats
+heavy_or_light: light    # cloud-only; no owned physical/creative-hardware substrate
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: adobe_creative_suite_incumbent_competitive_pressure
+    target_regimes: [design-tool-market, creative-software-licensing]
+    intensity: 0.55
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: eu_uk_us_platform_ma_antitrust_scrutiny
+    target_regimes: [ma-regulatory-review, big-tech-acquisition-approval]
+    intensity: 0.78
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas
+  - name: generative_ai_native_design_tool_disruption
+    target_regimes: [ai-native-design-tooling, prompt-to-interface-generation]
+    intensity: 0.60
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core    # SF HQ; corporate domicile core
+wallerstein_position_functional: core    # global default for a professional production category
+dm_current: divergentism   # positive case: DM consolidation attempt blocked by MM-lineage antitrust; evolutionary intelligence intact, non-monotonic capture_resistance trajectory (see phase_snapshots)
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2012          # founding, Thiel Fellowship
+t_active_start: 2016    # public launch
+t_active_end: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: designer_engineer_pm_collaborative_labor
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Cross, Nigel"
+        work: "Design Thinking: Understanding How Designers Think and Work"
+        year: 2011
+        confidence: 0.75
+  - name: webgl_rendering_and_multiplayer_sync_engineering
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.78
+  - name: venture_capital_and_ipo_equity_capital
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null   # [STUB] aggregate pre-IPO VC not confidently known; 2021 Series E ~$200M @ ~$10B valuation (moderate confidence)
+    unit: "usd (venture rounds 2012-2021 + IPO proceeds 2025)"
+    is_flow: false
+    canon_flag: "[CANON-figure; EXTRAP-precision]"
+    confidence: 0.55
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.80
+  - name: cloud_infrastructure_electricity
+    flow_type: energy
+    commodity: electricity
+    quantity: null
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: "Amazon.com, Inc."
+        work: "Amazon Sustainability Report"
+        year: 2024
+        confidence: 0.55
+        notes: "[STUB] Figma's AWS-hosted usage not reported as a separate segment"
+
+outputs:
+  - name: browser_native_multiplayer_design_files
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:figma-design-collaboration-2016
+    directionality: bidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.88
+  - name: design_system_component_library_and_tokens
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:figma-design-collaboration-2016
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Hounshell, David A."
+        work: "From the American System to Mass Production, 1800-1932"
+        year: 1984
+        confidence: 0.70
+        notes: "Cited for the interchangeable-parts / design-system industrializing analogy, not as a direct Figma source"
+  - name: dev_mode_code_ready_specs_and_tokens
+    flow_type: information
+    is_flow: true
+    programmer_machine_id: machine:figma-design-collaboration-2016
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.75
+  - name: figjam_and_slides_collaboration_surfaces
+    flow_type: information
+    is_flow: true
+    programmer_machine_id: machine:figma-design-collaboration-2016
+    directionality: bidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.75
+  - name: subscription_and_enterprise_revenue
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 749000000.0   # 2024 revenue per S-1; treat as approximate
+    unit: "usd/yr (2024, per Form S-1; approximate)"
+    year: 2024
+    is_flow: false
+    canon_flag: "[CANON-figure; EXTRAP-precision]"
+    confidence: 0.65
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.75
+
+target: >
+  Dissolve the workstation-gated hand-off between designer, engineer, and product manager by
+  moving the design file into a URL-addressable, browser-rendered multiplayer document;
+  industrialize interface production via shared design systems (components/tokens) the way
+  interchangeable parts industrialized physical assembly.
+
+# ---- couplings (intra-DM; 3) ----
+couplings:
+  - id: coupling:figma-hands-off-to-github
+    target_id: machine:github-code-collaboration-2008
+    kind: hands_off_design_artifacts_to
+    strength: 0.55
+    temporal_window: [2023, null]   # Dev Mode formalized the design-to-code handoff link, 2023
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    causal_kind: behavioral
+    wave_source: wave-9-atlas
+  - id: coupling:figma-customer-of-aws
+    target_id: machine:aws-cloud-infrastructure-2006
+    kind: customer_of
+    strength: 0.75
+    temporal_window: [2016, null]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    wave_source: wave-9-atlas
+  - id: coupling:figma-targets-apple-interface-conventions
+    target_id: machine:apple-device-services-complex-1984
+    kind: targets_interface_conventions_of
+    strength: 0.50
+    temporal_window: [2016, null]
+    canon_flag: "[CANON]"
+    confidence: 0.60
+    causal_kind: associational
+    wave_source: wave-9-atlas
+
+# ---- cross-era couplings (DM -> MM; >=1 required; this card has 3) ----
+# P29 CHECK: all kind values are CrossEraCouplingKind (§11.19, 10 values), NOT SuccessionType.
+cross_era_couplings:
+  - id: cross_era:figma-adapted-inheritance-ford-motor-system
+    target_id: machine:ford-motor-system-1908
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2016, null]
+    strength: 0.62
+    confidence: 0.68
+    observable_signal: >
+      The proliferation of Figma component libraries and design tokens across enterprise design
+      organizations, and the emergence of "design systems" as a distinct discipline and job
+      family from roughly 2018 onward, reterritorializes Ford's interchangeable, tolerance-
+      specified parts logic (Hounshell 1984) into semiotic/informational production: standardized,
+      swappable components let a non-specialist assemble a consistent interface "assembly" from
+      parts rather than bespoke per-screen craftsmanship, the same industrializing move Ford made
+      for physical assembly. Asymmetric: Figma's design-system logic serves the newer DM-Day
+      production regime; Ford's moving-assembly-line institution supplies none of Figma's actual
+      infrastructure. [CANON-framing; EXTRAP-strength]
+    programmer_machine_id: null   # adapted_inheritance: not parasitic_extraction, leave null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: associational
+    wave_source: wave-1-cross-era-coupling-typology
+  - id: cross_era:figma-substrate-provision-industrial-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2016, null]
+    strength: 0.55
+    confidence: 0.65
+    observable_signal: >
+      Design rights asserted over UI/UX work hosted on Figma — design patents, trade dress,
+      copyright in design assets and component libraries — trace their legal enforceability to
+      the MM patent/copyright substrate formalized from the 1790 US Patent Act onward. Figma's
+      own IP-protection features (file-access controls, export watermarking, audit logs) are
+      built atop this legal substrate rather than replacing or extending it; no backflow —
+      Figma does not sustain or update the patent system's own operating conditions.
+      [CANON-framing; EXTRAP-strength]
+    programmer_machine_id: null   # substrate_provision: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+  - id: cross_era:figma-hostile-inheritance-progressive-era-trust-busting
+    target_id: machine:mm-22-progressive-era-trust-busting-1890
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2022, null]
+    strength: 0.80
+    confidence: 0.85
+    observable_signal: >
+      The MM-lineage antitrust apparatus descended from the Sherman/Clayton Act trust-busting
+      tradition — instantiated in 2022-2023 as the UK Competition and Markets Authority's Phase 2
+      in-depth merger inquiry and the European Commission's parallel Phase II investigation into
+      Adobe's proposed acquisition of Figma — actively blocked the deal: Adobe's ~$20B
+      cash-and-stock agreement (announced 2022-09-15) was jointly terminated by both parties on
+      2023-12-18, with Adobe paying Figma a $1B termination fee, rather than litigating to close
+      against the regulators' findings. This is a directly observable case of MM-lineage
+      regulatory machinery actively HALTING a DM-Day platform-consolidation event, not merely
+      taxing, lagging, or ignoring it — the load-bearing coupling on this card. [CANON]
+    programmer_machine_id: null   # hostile_inheritance: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage (standalone) ----
+# Figma disrupts Sketch's market position but is NOT a lineage successor of it: different
+# machine_type-adjacent substrate history, different coupling typology, no shared institutional
+# or technical-memory identity chain. Sketch has no on-disk card in this session (era-verified §5
+# list does not include it); see notable_instances below for the honest treatment.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: pluralism_index
+    value: 2.3    # moderate: Framer, Canva, AI-native entrants sustain pluralism post-Adobe-block
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.70
+    wave_source: wave-0
+  - name: capture_resistance_index
+    value: 0.78   # HIGH current: deal terminated, independent, IPO'd on own terms 2025
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Adobe Inc. and Figma, Inc."
+        work: "Joint statement on termination of the Adobe-Figma merger agreement"
+        year: 2023
+        confidence: 0.85
+        notes: "Non-monotonic trajectory across snapshots — see phase_snapshots; dropped sharply 2022-2023 while acquisition was pending"
+    wave_source: wave-0
+  - name: zombie_persistence_index
+    value: 0.15   # LOW; live growth + product expansion, not late_modernity zombie pattern
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.70
+    wave_source: wave-0
+  - name: plasticity_demand
+    value: 0.72   # HIGH: FigJam, Dev Mode, Variables, Slides, AI-native products 2019-2025
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.78
+    wave_source: wave-0
+  - name: opp_strength
+    value: 0.78   # strong: URL + browser rendering as OPP for design-authority access
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Simon, Herbert A."
+        work: "The Sciences of the Artificial"
+        year: 1969
+        confidence: 0.65
+    wave_source: wave-1-latour
+  - name: real_virtuality_saturation
+    value: 0.62   # moderate-high; design work fully mediated by the platform, but scoped to one profession
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Castells, Manuel"
+        work: "The Rise of the Network Society (2nd ed.)"
+        year: 2010
+        confidence: 0.70
+    wave_source: wave-6-castells
+  - name: gravitational_weight
+    value: 0.62
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "session 3.p gravitational estimate"
+        year: 2026
+        confidence: 0.65
+    wave_source: wave-9-atlas
+  - name: push_fragmentation_count
+    value: 4   # Design, FigJam, Slides, 2025 AI-native product cluster (Sites/Make/Buzz/Draw)
+    normalization_range: [1, 20]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.60
+        notes: "[STUB] 2025 AI-native product names/scope recalled with only moderate confidence"
+    wave_source: wave-0
+
+# ---- phase snapshots (4 snapshots) ----
+phase_snapshots:
+  - id: snapshot:figma-2012-2016-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [2012, 2016]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.75   # small, independent, founder-controlled; no acquirer interest yet
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.65
+        wave_source: wave-0
+      - name: pluralism_index
+        value: 3.0   # Sketch dominant incumbent + Adobe suite; Figma the minor entrant
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.65
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.10   # pre-launch / early launch; stealth WebGL + multiplayer engineering
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.60
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational estimate, dawn"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave-9-atlas
+    class_agency_delta:
+      Founding_design_engineers: 0.25
+      Sketch_incumbent_native_tool_class: -0.05
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.70
+    wave_source: wave-9-atlas
+  - id: snapshot:figma-2016-2022-dm-day-growth
+    era: DM
+    phase: day
+    year_range: [2016, 2022]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.72   # still independent; enterprise growth, FigJam 2021, no acquirer agreement yet
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.72
+        wave_source: wave-0
+      - name: pluralism_index
+        value: 1.8   # Figma captures share from Sketch via multiplayer advantage, 2019-2021 migration wave
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.72
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.42
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational estimate, day-growth"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-9-atlas
+      - name: plasticity_demand
+        value: 0.55   # Plugin API 2019, Auto Layout 2019, FigJam 2021
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.72
+        wave_source: wave-0
+    class_agency_delta:
+      Enterprise_design_teams: 0.45
+      Product_managers_and_engineers: 0.30
+      Sketch_incumbent_native_tool_class: -0.40
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.75
+    wave_source: wave-9-atlas
+  - id: snapshot:figma-2022-2023-dm-day-acquisition-pending
+    era: DM
+    phase: day
+    year_range: [2022, 2023]
+    year_uncertainty: 0
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.28   # sharp drop: agreed to be acquired by Adobe pending regulatory approval
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Adobe Inc. and Figma, Inc."
+            work: "Joint statement on termination of the Adobe-Figma merger agreement"
+            year: 2023
+            confidence: 0.85
+        wave_source: wave-0
+      - name: pluralism_index
+        value: 1.6   # would have collapsed toward monopoly for browser-based collaborative design if deal closed
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "UK Competition and Markets Authority"
+            work: "Anticipated acquisition by Adobe Inc of Figma, Inc — merger inquiry (Phase 2 provisional findings)"
+            year: 2023
+            confidence: 0.80
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational estimate, acquisition-pending"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-9-atlas
+    class_agency_delta:
+      Adobe_shareholders: 0.20
+      Figma_employees_and_early_shareholders: 0.15
+      Antitrust_regulatory_apparatus: 0.10
+      Design_tool_market_competitors: -0.15
+    pace_layer_mismatch_stress: true   # fast M&A negotiation pace vs. slow antitrust-review pace IS the mechanism that killed the deal
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Adobe Inc. and Figma, Inc."
+        work: "Joint statement on termination of the Adobe-Figma merger agreement"
+        year: 2023
+        confidence: 0.88
+      - author: "UK Competition and Markets Authority"
+        work: "Anticipated acquisition by Adobe Inc of Figma, Inc — merger inquiry (Phase 2 provisional findings)"
+        year: 2023
+        confidence: 0.85
+    wave_source: wave-9-atlas
+  - id: snapshot:figma-2023-2026-dm-day-independent-post-ipo
+    era: DM
+    phase: day
+    year_range: [2023, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.78   # rebounds sharply: deal terminated Dec 2023, IPO on own terms 2025
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.82
+        wave_source: wave-0
+      - name: pluralism_index
+        value: 2.1   # Adobe XD wound down, but AI-native entrants (Framer, Canva expansion) sustain pluralism
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.65
+        wave_source: wave-0
+      - name: zombie_persistence_index
+        value: 0.15
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.68
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.68   # IPO 2025, public-market capital, broadened AI-native product line
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational estimate, post-IPO"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-9-atlas
+      - name: real_virtuality_saturation
+        value: 0.62
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Castells, Manuel"
+            work: "The Rise of the Network Society (2nd ed.)"
+            year: 2010
+            confidence: 0.68
+        wave_source: wave-6-castells
+      - name: plasticity_demand
+        value: 0.72
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Figma, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2025
+            confidence: 0.75
+        wave_source: wave-0
+    class_agency_delta:
+      Figma_public_shareholders: 0.35
+      Antitrust_regulatory_apparatus: 0.25
+      Enterprise_design_teams: 0.40
+      Adobe_creative_suite_incumbents: -0.20
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 1
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.05
+      disciplined: 0.20
+      transformation: 0.20
+    signposts:
+      - "figma_ai_credit_revenue_share_of_arr_exceeds_20pct"
+      - "second_major_acquisition_attempt_by_a_different_incumbent"
+      - "eu_dma_gatekeeper_designation_extended_to_design_tooling"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Figma, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2025
+        confidence: 0.80
+    wave_source: wave-9-atlas
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: figma-org-independent-preipo
+    legal_form: "Private company (Figma, Inc., Delaware C-Corp)"
+    year_start: 2012
+    year_end: 2025
+    notes: "VC-backed; agreed to Adobe acquisition 2022-09-15 (~$20B cash-and-stock); agreement jointly terminated 2023-12-18, Adobe paid Figma a $1B termination fee; remained a private, independently-operated C-corp throughout the pending-deal period."
+  - form_id: figma-org-public-2025
+    legal_form: "Public company (Figma, Inc.; NYSE: FIG)"
+    year_start: 2025
+    year_end: null
+    notes: "Initial public offering, 2025, New York Stock Exchange."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: figma-gen-1-stealth-webgl
+    year_range: [2012, 2016]
+    tools:
+      - webgl_vector_rendering_engine
+      - browser_based_multiplayer_sync_prototype
+      - closed_beta
+    era: DM
+    notes: "Four-year stealth engineering period building the custom WebGL renderer and multiplayer sync layer before public launch."
+  - generation_id: figma-gen-2-public-launch-collaboration
+    year_range: [2016, 2021]
+    tools:
+      - multiplayer_cursors_and_presence
+      - shared_component_and_style_libraries
+      - plugin_api_2019
+      - auto_layout_2019
+      - figjam_whiteboard_2021
+    era: DM
+    notes: "Public launch 2016; Plugin API + Auto Layout 2019 broadened the platform beyond visual design; FigJam 2021 added a whiteboard/ideation surface. Sketch-to-Figma enterprise migration wave concentrated in this period."
+  - generation_id: figma-gen-3-systems-devmode-ai
+    year_range: [2021, 2026]
+    tools:
+      - variables_and_design_tokens_2023
+      - dev_mode_2023_2024
+      - figma_slides_2024   # 3.p gate: Figma Slides was announced at Config in June 2024, not 2023
+      - figma_ai_generative_features_2024
+      - config_2025_ai_native_product_cluster
+    era: DM
+    notes: "[EXTRAP-recency] Variables/Dev Mode/Slides 2023-2024; generative-AI design features from 2024; broader AI-native product expansion announced at Config 2025 (product names/scope recalled with only moderate confidence)."
+
+# ---- per-Machine DeLanda / Latour indices ----
+delanda_territorialization: 0.60   # moderate: component-library + org file-structure lock-in; less than a full-stack platform
+delanda_coding: 0.58               # design-system rules ARE the coding/rule-set generating consistent interface output
+black_box_depth: 4                 # rendering engine, Dev Mode token export, and AI-feature internals opaque to users
+purification_index: 0.35           # presents as a neutral shared canvas while actively encoding seat-gating and admin permissions
+double_click_error: true           # claims transparent "anyone can open the URL" access while access is qualified by paid seats/org controls
+opp_strength: 0.78
+proletarianization_risk: null      # DM card; field is LM-relevant per oq-6-14 patch
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: instance:figma-platform-2012
+    name: "Figma (platform, founded 2012, launched 2016)"
+    t_active_start: 2012
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    notes: "Founded by Dylan Field and Evan Wallace; Field a 2012 Thiel Fellow. Public launch 2016."
+  - instance_id: instance:figjam-2021
+    name: "FigJam (whiteboard/ideation product, 2021)"
+    t_active_start: 2021
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Whiteboard/collaboration product; extended the multiplayer-canvas mechanic beyond interface design into general team ideation."
+  - instance_id: instance:figma-dev-mode-2023
+    name: "Figma Dev Mode (2023)"
+    t_active_start: 2023
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Formalized the design-to-code handoff: engineers pull redlines, tokens, and code-ready specs directly from the file rather than through a separate export step."
+  - instance_id: instance:adobe-figma-merger-agreement-2022
+    name: "Adobe-Figma merger agreement (announced 2022-09-15, terminated 2023-12-18)"
+    t_active_start: 2022
+    t_active_end: 2023
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: "~$20B cash-and-stock agreement announced 2022-09-15; blocked by UK CMA Phase 2 inquiry + EU Commission Phase II investigation; jointly terminated 2023-12-18 with Adobe paying Figma a $1B termination fee. See cross_era_couplings hostile_inheritance entry — the card's load-bearing coupling."
+  - instance_id: instance:figma-ipo-2025
+    name: "Figma IPO (NYSE: FIG, 2025)"
+    t_active_start: 2025
+    t_active_end: 2025
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: "[STUB] exact pricing/valuation figures not confidently recalled; included for the temporal anchor only."
+  - name: "Sketch (Bohemian Coding, 2010) — competing native-macOS design platform"
+    t_active_start: 2010
+    t_active_end: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "NOT a Figma product; dominant incumbent Figma displaced via the multiplayer advantage, 2019-2021. Not on §5 [DM] list / no on-disk card; carried only to source pluralism_index honestly rather than invent a Coupling target_id."
+  - name: "Adobe XD (Adobe Inc., 2016) — competing design platform, wound down"
+    t_active_start: 2016
+    t_active_end: 2023
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: "[EXTRAP-date] Adobe's competing tool; reportedly wound down 2023-2024 post-failed-acquisition. No on-disk card this session."
+  - name: "Framer (Framer B.V.) — competing browser-based design/prototyping platform"
+    t_active_start: 2014
+    t_active_end: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "NOT a Figma product; sibling browser-native platform, later repositioned toward website building. No on-disk card this session; pluralism_index context only."
+  - name: "Canva (Canva Pty Ltd) — adjacent browser-based design platform"
+    t_active_start: 2013
+    t_active_end: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "NOT a Figma product; broader templates-first consumer/SMB platform vs. Figma's components-first approach. No on-disk card this session; pluralism_index context only."
+
+# ---- schema version ----
+schema_version: v0.1

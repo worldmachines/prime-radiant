@@ -1,0 +1,938 @@
+# Machine Card — Square / Block Merchant + Consumer Payments (2009)
+# Bucket: DM atlas fill, session 3.p, cluster §1.7.b (DM cluster fill). Standalone class card.
+# Schema: schema_v0.1.md (v0.1, 2026-05-24)
+# Authoring guide: card-authoring-guide.md §B.3 cross-era (DM ≥1 MM required), §B.9 motor rules,
+#                  §B.12 dm_current, §C.1 DM pattern, §G P7 (class_agency_delta per-snapshot), P29
+# Authored: session 3.p (2026-08)
+#
+# Session 3.p decision B: mandatory ## Tensions block lives inside `description` (literal block
+# scalar, |, not folded >, so the markdown line structure survives).
+#
+# P29 NOTE: cross_era_couplings use CrossEraCouplingKind (10 values, §11.19), never SuccessionType.
+# successor_of is empty — Square/Block DISRUPTS the bank-underwritten merchant-acquiring OPP but is
+# NOT a lineage successor of any single prior card; no typology-break predecessor exists on disk.
+#
+# Motor argued: flywheel (primary) — Cash App's P2P network effect plus the merchant+consumer
+# closed loop (Block owns both legs of the transaction) is a genuine two-sided network effect, not
+# just an independent push force. motor_secondary=push — the merchant-side land-grab into the
+# previously-unbanked/underbanked segment (instant, no-underwriting onboarding) is the canonical DM
+# push mechanism layered underneath the flywheel.
+#
+# dm_current argued: metamodernity (ennervated_necromancy) — Block earnestly pursues a financial-
+# inclusion mission (banking the unbanked, "economic empowerment") while its revenue model (per-
+# swipe fees, BNPL interest/late fees, 1099-K-triggering legibility) runs in the extractive/
+# surveillance direction at the same time, via the same mechanism. Not late_modernity (there is
+# real evolutionary intelligence — Cash App genuinely serves an underserved population per FDIC
+# data) and not postmodernity (capacity is not withdrawing). The oscillation between the two
+# readings, without stable resolution, is the metamodern diagnostic.
+
+# ---- 3.1 identity / metadata ----
+id: machine:square-block-merchant-payments-2009
+name: Square / Block Merchant + Consumer Payments (2009)
+description: |
+  Class card for Square (renamed Block, Inc. in December 2021) — the DM-Day machine that
+  converted merchant card-acceptance from a bank-underwritten Obligatory Passage Point into a
+  self-service signup. Founded February 2009 in San Francisco by Jack Dorsey and Jim McKelvey;
+  the origin story is itself a small parable of the OPP being disrupted — McKelvey lost a
+  roughly $2,000 glass-faucet-handle sale because he had no way to accept a credit card. The
+  card-reader dongle (launched 2010, distributed free) plus instant, no-credit-check, no-
+  contract merchant onboarding let food-truck operators, farmers'-market and craft-fair stall
+  sellers, hairdressers, and independent contractors accept card payments without the bank
+  relationship, credit check, and multi-year contract that merchant acquiring had always
+  required — FORMALISING a large slice of the US informal cash economy.
+
+  That formalisation is the card's central and unresolved ambivalence: it extends financial
+  inclusion to merchants the Modernity-Machine banking apparatus had structurally refused, and
+  it simultaneously extends fee extraction (a flat ~2.6%+10¢ per swipe, historically as high as
+  2.75%) and state legibility over transactions that previously escaped both. Every swipe that
+  used to be untracked cash income becomes a data point a third-party settlement organization is
+  required to report to the IRS above a statutory threshold (Form 1099-K, mandatory since tax
+  year 2011; threshold cut from $20,000/200 transactions to $600 by the American Rescue Plan Act
+  of 2021, phased in by IRS notices through 2023-2024). IPO May 2015 (NYSE: SQ). The 2013 Cash
+  App fork gave the firm a consumer-side machine — a P2P wallet that has become disproportionately
+  significant among lower-income and unbanked/underbanked US households (FDIC National Survey) —
+  so Block owns both legs of a closed merchant+consumer loop: a Cash App user can be paid by,
+  and pay, a Square merchant without either side touching a traditional bank account.
+
+  Bitcoin purchases began 2018-2020 alongside the Square Crypto / Spiral research effort; Afterpay
+  (buy-now-pay-later) was acquired 2021 (~$29B all-stock, closed January 2022) and folded into
+  Cash App checkout; Square Financial Services, an FDIC-insured Utah industrial-bank charter,
+  opened for business March 2021 — formally admitting the firm to the regulatory perimeter it had
+  originally built its whole growth story on routing around. The December 2021 rename to Block
+  (NYSE ticker changed SQ to XYZ) folded this into a broader "economic empowerment" thesis,
+  including a majority stake in the TIDAL music-streaming service. Hindenburg Research's March
+  2023 short-seller report alleged Cash App's monthly-transacting-actives metrics were
+  substantially inflated by fake/duplicate accounts and that the platform disproportionately
+  facilitated fraud (stimulus-check fraud, disallowed-marketplace activity) among the same
+  underbanked population the inclusion narrative claims to serve — a direct challenge to the
+  mission story, not just to the stock price.
+
+  heavy_or_light=heavy_light_asymmetric: Square Capital merchant lending and the Square Financial
+  Services bank charter carry real balance-sheet credit risk, while Cash App and the core POS
+  software stack remain asset-light — an asymmetry Uber and Airbnb, both purely asset-light, do
+  not share.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: "informal-sector micro-merchants (food-truck, market-stall, hairdresser, contractor segment)"
+    claim: Square's stated telos of financial inclusion for the previously-unbanked/underbanked
+      drives merchant formalisation, but the same formalising act simultaneously renders those
+      merchants' cash transactions newly visible to per-swipe fee extraction and to federal tax
+      authorities via mandatory 1099-K reporting — the inclusion flow and the extraction/
+      surveillance flow are literally the same event, not two separable effects.
+    rupture_signal: A measurable dip in Square seller gross-payment-volume growth among sub-$10K/yr
+      accounts following the American Rescue Plan Act's $600 1099-K threshold taking full effect,
+      or public reporting/IRS data on merchants deliberately staying under the reporting threshold
+      by splitting transactions across platforms or reverting to cash.
+    phase: loading
+
+  - kind: legitimacy_debt
+    counterparty: "Hindenburg Research short-seller report (March 2023)"
+    claim: Block's valuation and its "banking the unbanked" mission narrative both rest on Cash
+      App user-growth and engagement metrics that Hindenburg Research alleged were substantially
+      inflated by fake/duplicate accounts and used disproportionately to facilitate fraud among
+      the exact underbanked population the mission claims to serve.
+    rupture_signal: An SEC or DOJ enforcement action following up on the Hindenburg allegations,
+      or a subsequent Block 10-K disclosure of a material weakness or restatement in Cash App's
+      reported monthly-transacting-actives metric.
+    phase: loading
+
+  - kind: coupling_divergence
+    counterparty: machine:federal-reserve-system-1913
+    claim: Block operates simultaneously as a chartered, FDIC/Fed-adjacent industrial bank (Square
+      Financial Services, 2021) and as a bitcoin-accumulating, self-custody-promoting crypto firm
+      (Cash App bitcoin trading, the Bitkey hardware wallet, the former Spiral research unit) —
+      two regulatory postures pulling toward opposite ends of the banking perimeter the Federal
+      Reserve anchors.
+    rupture_signal: A banking regulator (OCC, FDIC, or the Federal Reserve) issuing a supervisory
+      action, consent order, or targeted guidance constraining Square Financial Services' crypto-
+      adjacent activities, comparable to the 2023 guidance issued to banks in the wake of the
+      Silvergate/Signature crypto-bank failures.
+    phase: latent
+
+  - kind: heretic_incubation
+    counterparty: machine:shopify-merchant-platform-2006
+    claim: Square's own disintermediation of the bank-underwriting OPP for card acceptance has
+      itself become the incumbent OPP for small-merchant payments infrastructure — a status now
+      being incubated against by narrower vertical competitors (Toast in restaurants, SumUp and
+      Clover elsewhere) and by Shopify's expansion from e-commerce into in-person POS hardware,
+      the same disintermediation move Square itself made against banks in 2009-2010.
+    rupture_signal: A measurable share of Square's historical restaurant-vertical GPV migrating to
+      Toast or a comparable vertical competitor, observable via Block's own 10-K vertical-mix
+      disclosure or third-party POS-market-share data.
+    phase: loading
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+sources:
+  - author: "Block, Inc. (formerly Square, Inc.)"
+    work: "Form S-1 Registration Statement"
+    year: 2015
+    confidence_class: High
+    confidence: 0.90
+  - author: "Block, Inc."
+    work: "2024 Annual Report (Form 10-K)"
+    year: 2025
+    confidence_class: High
+    confidence: 0.88
+  - author: "Swartz, Lana"
+    work: "New Money: How Payment Became Social Media"
+    year: 2020
+    confidence_class: High
+    confidence: 0.85
+  - author: "Maurer, Bill"
+    work: "How Would You Like to Pay? How Technology Is Changing the Future of Money"
+    year: 2015
+    confidence_class: High
+    confidence: 0.82
+  - author: "Leibbrandt, Gottfried and de Terán, Natasha"
+    work: "The Pay Off: How Changing the Way We Pay Changes Everything"
+    year: 2021
+    confidence_class: High
+    confidence: 0.80
+  - author: "Hart, Keith"
+    work: "Informal Income Opportunities and Urban Employment in Ghana (Journal of Modern African Studies)"
+    year: 1973
+    confidence_class: High
+    confidence: 0.82
+  - author: "FDIC"
+    work: "National Survey of Unbanked and Underbanked Households"
+    year: 2022
+    confidence_class: High
+    confidence: 0.85
+  - author: "Hindenburg Research"
+    work: "Block Inc. short-seller report"
+    year: 2023
+    confidence_class: Medium
+    confidence: 0.60
+confidence: 0.80
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal    # payment-matching, underwriting-scoring, and settlement-routing software
+  - corporeal      # the physical card-reader dongle / hardware terminal
+  - cognitive      # instant credit/fraud risk-scoring replacing bank underwriting
+  - semiotic       # trust signal ("accepts card") + brand; Cash App as financial identity
+  - social         # gig-like, contract-free merchant relation; Cash App P2P social payments
+plasticity: plastic   # dongle → Cash App → Capital lending → bitcoin/Spiral → BNPL → bank charter → TIDAL
+has_interiority: true # fraud/risk scoring, GPV and churn self-monitoring, internal credit models
+actant_type: organization
+mode_set:
+  - TEC    # payment-matching, instant-underwriting, and fraud-scoring algorithms
+  - ORG    # organizational form: bank-charter acquisition, BNPL/crypto business-line bundling
+  - ATT    # attention/enrollment: viral Cash App Card + P2P referral loop, merchant self-signup funnel
+  - LAW    # regulatory positioning: money-transmitter licensing state-by-state, then ILC bank charter
+gravitational_weight: 0.70
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: commerce
+regime: complex
+machine_lifespan: 45   # [EXTRAP] DM fintech-platform typological half-life; regulatory churn shortens vs. pure software platforms
+motor: flywheel          # Cash App P2P network effect + closed merchant/consumer loop is genuine two-sided network effect
+motor_secondary: push    # merchant-side land-grab into the previously-unbanked/underbanked segment via no-underwriting onboarding
+heavy_or_light: heavy_light_asymmetric   # Square Capital lending + bank-charter balance-sheet risk vs. asset-light Cash App/POS software
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: fintech_bank_charter_regulatory_convergence_pressure
+    target_regimes: [fintech-bank-charter-perimeter, money-transmission-licensing]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: bnpl_and_crypto_consumer_debt_regulatory_scrutiny
+    target_regimes: [buy-now-pay-later-lending, consumer-debt-protection, bank-crypto-adjacency]
+    intensity: 0.62
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: vertical_pos_and_online_commerce_competition
+    target_regimes: [merchant-payment-processing, pos-software, e-commerce-checkout]
+    intensity: 0.58
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: wave-9-atlas
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+dm_current: metamodernity   # ennervated_necromancy: earnest inclusion mission + extraction/surveillance mechanism, unresolved oscillation
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2009            # founded February 2009, San Francisco
+t_active_start: 2009
+t_active_end: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: card_reader_dongle_and_pos_software_stack
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Block, Inc. (formerly Square, Inc.)"
+        work: "Form S-1 Registration Statement"
+        year: 2015
+        confidence: 0.88
+  - name: instant_self_service_merchant_onboarding_no_underwriting
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Swartz, Lana"
+        work: "New Money: How Payment Became Social Media"
+        year: 2020
+        confidence: 0.85
+  - name: vc_and_ipo_public_equity_capital
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null   # [STUB] class-level; IPO raised ~$243M gross proceeds (2015), pre-IPO VC undisclosed precisely
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Block, Inc. (formerly Square, Inc.)"
+        work: "Form S-1 Registration Statement"
+        year: 2015
+        confidence: 0.85
+  - name: bitcoin_treasury_and_crypto_rail_capital
+    flow_type: capital
+    commodity: null   # [STUB] bitcoin is not in the closed ~30-value Smil Commodity enum
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-existence; EXTRAP-valuation]"
+    confidence: 0.65
+    sources:
+      - author: "Block, Inc."
+        work: "2024 Annual Report (Form 10-K)"
+        year: 2025
+        confidence: 0.75
+
+outputs:
+  - name: merchant_card_acceptance_and_gross_payment_volume
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 228000000000.0   # ~$228B Square-segment GPV, FY2024 [approx]
+    unit: usd/yr
+    year: 2024
+    is_flow: true
+    programmer_machine_id: machine:square-block-merchant-payments-2009
+    directionality: unidirectional
+    materiality: digital
+    volume: 228000000000.0
+    temporal_signature: "near-real-time authorization; T+1/T+2 merchant payout"
+    origin_node: machine:square-block-merchant-payments-2009
+    control_actor: machine:square-block-merchant-payments-2009
+    is_blocked: false
+    canon_flag: "[CANON-existence; EXTRAP-precision]"
+    confidence: 0.72
+    sources:
+      - author: "Block, Inc."
+        work: "2024 Annual Report (Form 10-K)"
+        year: 2025
+        confidence: 0.80
+  - name: cash_app_peer_to_peer_and_banking_services
+    flow_type: semiotic
+    is_flow: true
+    programmer_machine_id: machine:square-block-merchant-payments-2009
+    directionality: bidirectional
+    materiality: digital
+    volume: 57000000.0   # ~57M Cash App monthly transacting actives, 2023
+    temporal_signature: "real-time P2P transfer"
+    control_actor: machine:square-block-merchant-payments-2009
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Block, Inc."
+        work: "2024 Annual Report (Form 10-K)"
+        year: 2025
+        confidence: 0.82
+  - name: total_net_revenue_and_gross_profit
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 24100000000.0   # ~$24.1B total net revenue, FY2024 [approx]
+    unit: usd/yr
+    year: 2024
+    is_flow: false
+    canon_flag: "[CANON-existence; EXTRAP-precision]"
+    confidence: 0.75
+    sources:
+      - author: "Block, Inc."
+        work: "2024 Annual Report (Form 10-K)"
+        year: 2025
+        confidence: 0.82
+  - name: informal_economy_formalization_and_tax_legibility_template
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Hart, Keith"
+        work: "Informal Income Opportunities and Urban Employment in Ghana (Journal of Modern African Studies)"
+        year: 1973
+        confidence: 0.75
+
+target: "self-service card-acceptance infrastructure for previously bank-refused micro-merchants; closed-loop merchant+consumer financial platform"
+
+# ---- couplings (intra-DM; 4) ----
+couplings:
+  - id: coupling:square-depends-on-visa-mastercard-rails
+    target_id: machine:visa-mastercard-payment-rails
+    kind: depends_on
+    strength: 0.93
+    temporal_window: [2009, null]
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:square-converges-with-stablecoin-issuer-class
+    target_id: machine:stablecoin-issuer-class
+    kind: converges_with
+    strength: 0.45
+    temporal_window: [2018, null]
+    canon_flag: "[CANON-existence; EXTRAP-strength]"
+    confidence: 0.55
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:square-parallel-class-shopify
+    target_id: machine:shopify-merchant-platform-2006
+    kind: parallel_class
+    strength: 0.62
+    temporal_window: [2015, null]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:square-structural-analog-uber
+    target_id: machine:uber-rideshare-gig-platform-2009
+    kind: structural_analog
+    strength: 0.55
+    temporal_window: [2010, null]
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    confidence: 0.62
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+# ---- cross-era couplings (DM → MM; ≥1 REQUIRED; this card has 3) ----
+# P29 CHECK: all kind values are CrossEraCouplingKind (§11.19, 10 values), NOT SuccessionType.
+cross_era_couplings:
+  - id: cross_era:square-hostile-inheritance-income-tax-16th-amendment
+    target_id: machine:income-tax-16th-amendment-1913
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2011, null]
+    strength: 0.80
+    confidence: 0.78
+    observable_signal: >
+      Third-party settlement organizations (Square/Cash App among them) have been required to
+      file Form 1099-K for merchant accounts since tax year 2011 (Housing Assistance Tax Act of
+      2008 threshold: $20,000 and 200 transactions); the American Rescue Plan Act of 2021 lowered
+      that threshold to $600, phased in via IRS notices through 2023-2024. Each threshold
+      reduction converts previously-invisible cash-economy income routed through Square into
+      IRS-legible, taxable income without Square's design intent — the MM income-tax apparatus
+      extending its reach through Square's own transaction rails. Observable: the enacted federal
+      1099-K reporting threshold in dollars, and any documented merchant attrition/churn back to
+      cash-only operation as the threshold falls.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:square-substrate-provision-federal-reserve-system
+    target_id: machine:federal-reserve-system-1913
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [2009, null]
+    strength: 0.85
+    confidence: 0.85
+    observable_signal: >
+      Every Square/Cash App transaction ultimately clears through Fed-anchored settlement rails
+      (Fedwire, ACH) and FDIC-insured deposit accounts; Square Financial Services' 2021 Utah
+      industrial-bank charter formalized direct participation in that perimeter rather than
+      routing settlement entirely through third-party sponsor banks. No substitute settlement
+      substrate exists at Square's operating scale. Observable: Square Financial Services'
+      charter status and its disclosed share of settlement volume processed on-charter versus
+      through partner banks (Block 10-K).
+    programmer_machine_id: null   # substrate_provision → null per Castells rule
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:square-sublimation-medieval-guilds-european
+    target_id: machine:medieval-guilds-european-1100
+    kind: sublimation_coupling
+    path_type: semiotic
+    temporal_window: [2009, null]
+    strength: 0.35
+    confidence: 0.42
+    observable_signal: >
+      Longue-durée structural argument, not a direct causal or institutional-continuity chain:
+      medieval guilds pioneered the pattern of an institutional intermediary certifying who may
+      legitimately trade within a market — a gatekeeping function later inherited by professional
+      licensing and, in modern practice, by bank underwriting as the de facto certifier of which
+      small traders could accept card payment at all. Square's instant, no-underwriting onboarding
+      renders that inherited certification step irrelevant for the exact occupational descendants
+      of guild trades (market-stall sellers, hairdressers/barbers, food vendors, independent
+      contractors) without contesting or depending on the guild system itself, which had already
+      dissolved centuries earlier. [EXTRAP]: this is a structural-echo claim authored per session
+      3.p brief guidance as an intentionally unusual coupling; confidence kept low and no direct
+      observable exists — included for graph density and interpretive value, not as a measured
+      causal claim.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage (standalone) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: pluralism_index
+    value: 2.5    # MEDIUM per atlas w0: PayPal Here, Clover, Toast, Stripe Terminal, Shopify POS compete
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Maurer, Bill"
+        work: "How Would You Like to Pay?"
+        year: 2015
+        confidence: 0.78
+    wave_source: wave-0
+
+  - name: push_fragmentation_count
+    value: 6    # Register/POS, Cash App, Square Capital, Afterpay BNPL, Square Financial Services, Spiral/bitcoin+TIDAL
+    normalization_range: [1, 20]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Block, Inc."
+        work: "2024 Annual Report (Form 10-K)"
+        year: 2025
+        confidence: 0.82
+    wave_source: wave-0
+
+  - name: heretic_density
+    value: 0.55    # MEDIUM: still carries heretic framing vs. bank-underwriting OPP even as it becomes semi-incumbent itself
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Swartz, Lana"
+        work: "New Money: How Payment Became Social Media"
+        year: 2020
+        confidence: 0.78
+    wave_source: wave-0
+
+  - name: opp_strength
+    value: 0.72    # strong: instant-onboarding card acceptance as OPP for micro-merchant participation in card commerce
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Maurer, Bill"
+        work: "How Would You Like to Pay?"
+        year: 2015
+        confidence: 0.78
+    wave_source: wave-1-latour
+
+  - name: zombie_persistence_index
+    value: 0.25    # rising but still moderate-low; Hindenburg allegations + BNPL/crypto volatility add fragility
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON-framing; EXTRAP-value]"
+    confidence: 0.65
+    sources:
+      - author: "Hindenburg Research"
+        work: "Block Inc. short-seller report"
+        year: 2023
+        confidence: 0.55
+    wave_source: wave-0
+
+  - name: real_virtuality_saturation
+    value: 0.55    # Castells RVSI; Cash App mediates financial identity/transactions for a large unbanked-adjacent population
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "FDIC"
+        work: "National Survey of Unbanked and Underbanked Households"
+        year: 2022
+        confidence: 0.80
+    wave_source: wave-6-castells
+
+  - name: legibility_overhead
+    value: 0.55    # compliance/tax-visibility burden the post-ARPA $600 1099-K threshold imposes on formerly-informal merchants
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON-def; EXTRAP-measurement]"
+    confidence: 0.65
+    sources:
+      - author: "Hart, Keith"
+        work: "Informal Income Opportunities and Urban Employment in Ghana"
+        year: 1973
+        confidence: 0.65
+    wave_source: wave-0
+
+  - name: gravitational_weight
+    value: 0.70
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-9 gravitational ranking"
+        year: 2026
+        confidence: 0.75
+    wave_source: wave-9-atlas
+
+# ---- phase snapshots (4 snapshots) ----
+phase_snapshots:
+  - id: snapshot:square-2009-2013-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [2009, 2013]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.85    # maximum; founders as canonical DM heretics vs. bank-underwriting merchant-acquiring OPP
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Swartz, Lana"
+            work: "New Money: How Payment Became Social Media"
+            year: 2020
+            confidence: 0.82
+        wave_source: wave-0
+      - name: pluralism_index
+        value: 1.2    # low; Square nearly alone in dongle-based instant card acceptance 2009-2012
+        unit: bits
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Swartz, Lana"
+            work: "New Money: How Payment Became Social Media"
+            year: 2020
+            confidence: 0.75
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.20    # low; SF/US-only, single product line
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking dawn"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave-9-atlas
+    class_agency_delta:
+      Micro-Merchants-vs-Bank-Underwriting: 0.55    # dawn phase: previously-refused merchants gain card-acceptance access
+      Cardholders-vs-Cash-Only-Small-Trade: 0.30
+    pace_layer_mismatch_stress: true    # fast product velocity vs. slow banking-regulatory pace IS the founding business model
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Block, Inc. (formerly Square, Inc.)"
+        work: "Form S-1 Registration Statement"
+        year: 2015
+        confidence: 0.85
+    wave_source: wave-9-atlas
+
+  - id: snapshot:square-2013-2018-dm-day-early
+    era: DM
+    phase: day
+    year_range: [2013, 2018]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 2    # Register/POS + Cash App
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Swartz, Lana"
+            work: "New Money: How Payment Became Social Media"
+            year: 2020
+            confidence: 0.82
+        wave_source: wave-0
+      - name: pluralism_index
+        value: 2.0    # rising; PayPal Here, Clover entering
+        unit: bits
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Maurer, Bill"
+            work: "How Would You Like to Pay?"
+            year: 2015
+            confidence: 0.75
+        wave_source: wave-0
+      - name: opp_strength
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Maurer, Bill"
+            work: "How Would You Like to Pay?"
+            year: 2015
+            confidence: 0.75
+        wave_source: wave-1-latour
+    class_agency_delta:
+      Micro-Merchants-vs-Bank-Underwriting: 0.60
+      Cash-App-Users-vs-Traditional-Banking: 0.35    # Cash App (2013) opens the consumer-side alternative to a bank account
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Block, Inc. (formerly Square, Inc.)"
+        work: "Form S-1 Registration Statement"
+        year: 2015
+        confidence: 0.85
+    wave_source: wave-9-atlas
+
+  - id: snapshot:square-2018-2021-dm-day-mid
+    era: DM
+    phase: day
+    year_range: [2018, 2021]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 4    # Register/POS, Cash App, Square Capital lending, bitcoin/Spiral
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Block, Inc."
+            work: "2024 Annual Report (Form 10-K)"
+            year: 2025
+            confidence: 0.80
+        wave_source: wave-0
+      - name: zombie_persistence_index
+        value: 0.15    # low; growing segments, early-stage crypto bet still small relative to core
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON-framing; EXTRAP-value]"
+        confidence: 0.62
+        sources:
+          - author: "Block, Inc."
+            work: "2024 Annual Report (Form 10-K)"
+            year: 2025
+            confidence: 0.65
+        wave_source: wave-0
+      - name: real_virtuality_saturation
+        value: 0.45
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "FDIC"
+            work: "National Survey of Unbanked and Underbanked Households"
+            year: 2022
+            confidence: 0.72
+        wave_source: wave-6-castells
+    class_agency_delta:
+      Micro-Merchants-vs-Bank-Underwriting: 0.65
+      Cash-App-Users-vs-Traditional-Banking: 0.50
+      Block-vs-Federal-Bank-Regulators: -0.20    # entering the regulated perimeter (charter application) trades away prior outsider agency
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Block, Inc."
+        work: "2024 Annual Report (Form 10-K)"
+        year: 2025
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+  - id: snapshot:square-2021-2026-dm-day-late
+    era: DM
+    phase: day
+    year_range: [2021, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 6    # Square, Cash App, Afterpay, Square Financial Services, Spiral/bitcoin, TIDAL
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Block, Inc."
+            work: "2024 Annual Report (Form 10-K)"
+            year: 2025
+            confidence: 0.85
+        wave_source: wave-0
+      - name: zombie_persistence_index
+        value: 0.30    # rising; Hindenburg allegations + BNPL debt exposure + crypto volatility
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON-framing; EXTRAP-value]"
+        confidence: 0.62
+        sources:
+          - author: "Hindenburg Research"
+            work: "Block Inc. short-seller report"
+            year: 2023
+            confidence: 0.55
+        wave_source: wave-0
+      - name: legibility_overhead
+        value: 0.55    # post-ARPA $600 1099-K threshold burdens formerly-informal micro-merchants with new reporting overhead
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON-def; EXTRAP-measurement]"
+        confidence: 0.65
+        sources:
+          - author: "Hart, Keith"
+            work: "Informal Income Opportunities and Urban Employment in Ghana"
+            year: 1973
+            confidence: 0.62
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.70
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2025"
+            year: 2026
+            confidence: 0.75
+        wave_source: wave-9-atlas
+    class_agency_delta:
+      Micro-Merchants-vs-Tax-Legibility: -0.40    # post-ARPA 1099-K threshold; merchants lose the informal-cash shield
+      Cash-App-Users-vs-Traditional-Banking: 0.45
+      Block-Shareholders-vs-Hindenburg-Allegations: -0.30
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 3
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.10
+      disciplined: 0.30
+      transformation: 0.15
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Block, Inc."
+        work: "2024 Annual Report (Form 10-K)"
+        year: 2025
+        confidence: 0.85
+      - author: "Hindenburg Research"
+        work: "Block Inc. short-seller report"
+        year: 2023
+        confidence: 0.55
+    wave_source: wave-9-atlas
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-square-inc-2009
+    legal_form: "Square, Inc. — Delaware C-corporation, founded February 2009 by Jack Dorsey and Jim McKelvey"
+    year_start: 2009
+    year_end: 2021
+    notes: "NYSE: SQ from May 2015 IPO through the December 2021 rename to Block, Inc."
+  - form_id: org-form-block-inc-2021
+    legal_form: "Block, Inc. — Delaware C-corporation (renamed from Square, Inc.); NYSE ticker changed SQ to XYZ"
+    year_start: 2021
+    year_end: null
+    notes: "December 2021 rebrand folding Square, Cash App, TIDAL, and Spiral/bitcoin initiatives under one holding structure and 'economic empowerment' thesis."
+  - form_id: org-form-square-financial-services-2021
+    legal_form: "Square Financial Services, Inc. — Utah industrial-bank charter, FDIC-insured"
+    year_start: 2021
+    year_end: null
+    notes: "Charter approved by the Utah Dept. of Financial Institutions and FDIC in March 2020; opened for business March 2021."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: square-gen-1-card-reader-dongle
+    year_range: [2009, 2013]
+    tools:
+      - card_reader_dongle_v1
+      - square_register_ios_app
+      - instant_merchant_signup_flow
+      - per_swipe_flat_fee_pricing
+    era: DM
+    notes: "Free/low-cost dongle + flat per-swipe pricing; no monthly fee, no credit check, no contract — the core disintermediation of bank merchant-acquiring underwriting."
+  - generation_id: square-gen-2-cash-app-and-capital
+    year_range: [2013, 2018]
+    tools:
+      - cash_app_p2p_transfer
+      - square_capital_merchant_cash_advance
+      - square_online_store_builder
+      - square_payroll
+    era: DM
+    notes: "Cash App (2013) opens the consumer side; Square Capital (2014) extends data-driven underwriting from payments into short-term merchant lending. IPO 2015."
+  - generation_id: square-gen-3-crypto-and-bank-charter
+    year_range: [2018, 2021]
+    tools:
+      - cash_app_bitcoin_trading
+      - square_crypto_spiral_research_unit
+      - afterpay_bnpl_integration
+      - square_financial_services_bank_charter
+    era: DM
+    notes: "Bitcoin purchases on the balance sheet (2020-2021); Afterpay acquisition (BNPL, closed Jan 2022); industrial-bank charter opens March 2021."
+  - generation_id: square-gen-4-block-ecosystem
+    year_range: [2021, 2026]
+    tools:
+      - block_rebrand_xyz_ticker
+      - bitkey_self_custody_hardware_wallet
+      - tidal_music_streaming_integration
+      - cash_app_afterpay_checkout_integration
+    era: DM
+    notes: "December 2021 rename to Block folds Square, Cash App, TIDAL, and bitcoin initiatives under one thesis; Hindenburg Research short-seller report (March 2023) challenges Cash App metrics."
+
+# ---- per-Machine DeLanda / Latour indices ----
+delanda_territorialization: 0.60    # moderate: merchant-account + app "territory", replicable by Toast/Stripe/Clover in new verticals
+delanda_coding: 0.65                # strong instant-underwriting/risk-scoring algorithm, though modular and replicable
+black_box_depth: 6                  # instant-approval risk-scoring algorithm opaque to merchants; Pasquale black-box logic
+purification_index: 0.35            # moderate: claims neutral "tools for sellers" while actively scoring, pricing, and extracting data
+double_click_error: true            # markets itself as transparently "connecting buyers and sellers" while coding surveillance/legibility into every swipe
+opp_strength: 0.72
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: machine:square-reader-pos-2009
+    name: Square Reader / Point of Sale (founding product, 2009-2010)
+    t_active_start: 2010
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Card-reader dongle + free POS app; original merchant-acquiring disintermediation product."
+  - instance_id: machine:cash-app-2013
+    name: Cash App (2013)
+    t_active_start: 2013
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: flywheel
+    artifact_type_in_2026: live
+    promotion_candidate: true
+    notes: "P2P consumer wallet; disproportionately used by lower-income/unbanked US households per FDIC survey; Hindenburg (2023) alleged inflated MTA metrics. Strong promotion candidate — own snapshot trajectory and ≥2 plausible cross-era coupling targets (banking apparatus, informal economy)."
+  - instance_id: machine:square-financial-services-2021
+    name: Square Financial Services (2021)
+    t_active_start: 2021
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "FDIC-insured Utah industrial bank; formal entry into the Fed/FDIC-anchored regulatory perimeter."
+  - instance_id: machine:afterpay-block-2021
+    name: Afterpay (acquired 2021, closed 2022)
+    t_active_start: 2021
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Buy-now-pay-later; ~$29B all-stock acquisition, closed January 2022; integrated into Cash App checkout."
+  - instance_id: machine:tidal-block-2021
+    name: TIDAL (majority stake acquired 2021)
+    t_active_start: 2021
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Music-streaming service; folded into Block's 'economic empowerment for artists' thesis under Jack Dorsey."
+
+# ---- schema version ----
+schema_version: v0.1

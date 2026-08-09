@@ -1,0 +1,1312 @@
+# Machine Card — Salesforce CRM Platform (1999)
+# Phase 1 session 3.p, cluster §1.7.b (DM cluster fill). Standalone class card.
+# Structural siblings: aws-cloud-infrastructure-2006.yaml (infrastructure-as-subscription),
+# airbnb-peer-marketplace-2008.yaml (two-sided platform structure).
+# Strongest cross-era coupling: general-motors-sloan-org-1920 — the Sloan multidivisional
+# M-form is the organisational logic Salesforce's Account/Opportunity/Territory/Forecast
+# data model literally encodes and sells back to its customers (Chandler 1962, 1977).
+# Schema: schema_v0.1.md (v0.1, 2026-05-24) | Authoring guide: card-authoring-guide.md
+# Authored: 2026-08-08, session 3.p
+#
+# P29 NOTE: cross_era_couplings[].kind draws from CrossEraCouplingKind (10 values) only,
+# never from SuccessionType (9 values) — this is a standalone class card, not a lineage
+# successor, so SuccessionType fields (successor_of, succession_type, etc.) are unused.
+
+# ---- 3.1 identity / metadata ----
+id: machine:salesforce-crm-platform-1999
+name: Salesforce CRM Platform (1999)
+description: |
+  Class card for Salesforce — the DM-Day machine that invented software-as-a-service as an
+  ORGANISATIONAL FORM, not merely a delivery mechanism. Founded March 1999 in San Francisco by
+  Marc Benioff (ex-Oracle SVP), Parker Harris, Dave Moellenhoff, and Frank Dominguez under the
+  "No Software" marketing campaign — a literal crossed-out-software logo aimed squarely at
+  IBM/Siebel/Oracle's on-premise, perpetual-licence-plus-maintenance enterprise-software regime.
+
+  The structural core is multi-tenancy: a single running instance of the application code,
+  database schema, and infrastructure serves every customer simultaneously, with logical (not
+  physical) isolation between tenants' data. This converts the MM-era capital sale (perpetual
+  licence + annual maintenance fee, historically ~18-22% of licence cost) into a recurring
+  subscription annuity billed per named user per month. The conversion is not cosmetic: it
+  restructures the vendor's relationship to the customer from manufacturer-of-a-good (ship once,
+  collect a maintenance fee) to landlord-of-a-business-process (continuous rent on continuously
+  operated infrastructure the vendor, not the customer, must keep running). Multi-tenancy is what
+  makes the economics work — one codebase amortized across all customers is why SaaS margins
+  scale in a way single-tenant hosted software never could.
+
+  The second structural move is AppExchange (launched 2005) and Force.com (2007, later rebranded
+  Lightning Platform), which convert the CRM product into a PLATFORM with its own developer
+  economy — third-party ISVs build and sell applications on top of Salesforce's data model and
+  API surface, replicating inside enterprise software the two-sided marketplace structure that
+  consumer platforms (Apple App Store 2008, Amazon Marketplace) use.
+
+  IPO'd June 2004 (NYSE: CRM). The acquisition wave — ExactTarget (2013, marketing automation),
+  Demandware (2016, commerce), MuleSoft (2018, integration layer), Tableau (2019, analytics),
+  Slack (2021, collaboration) — extends the platform horizontally rather than deepening the CRM
+  core, a pattern visible in the widening gap between organic and acquired revenue growth
+  through the 2010s-2020s.
+
+  dm_current: late_modernity — energetic-zombie pathology visible by 2022-2023: activist-investor
+  pressure (Elliott Management, Starboard Value, ValueAct, and Third Point all disclosed stakes
+  January-February 2023) forced a ~10% headcount reduction (~8,000 jobs, announced January 2023)
+  and a margin-discipline pivot, even as revenue continued its recurring-annuity climb toward
+  $34.9B (FY2024, ended Jan 31 2024). Massive recurring-revenue throughput, thinning
+  product-evolutionary intelligence behind an acquisition-driven growth strategy — not
+  divergentism (that would require positive institutional plasticity beyond cost discipline and
+  AI-repositioning marketing); not postmodernity (capacity is intact, and the Einstein/Agentforce
+  pivot of 2023-2025 is a genuine, if unproven, attempt at re-founding the product around
+  autonomous agents rather than human-operated seats).
+
+  Cross-era substrate: General Motors' Sloan multidivisional form (MM-25/26) supplies the
+  organisational logic Salesforce's Account/Opportunity/Territory/Forecast object model directly
+  encodes and sells back to enterprise customers (adapted_inheritance); double-entry bookkeeping's
+  realization-and-ledger discipline underlies both Salesforce's own ASC-606 subscription-revenue
+  recognition and the pipeline/forecast objects its product sells (substrate_provision); the
+  mail-order catalogue customer-record lineage (Sears Roebuck) supplies the deep genealogy of
+  "the customer record as the unit of commerce" that CRM formalizes (adapted_inheritance).
+
+  Sources: Benioff & Adler, Behind the Cloud (2009); Benioff & Langley, Trailblazer (2019);
+  Salesforce Inc. Form 10-K (FY2024); Chandler, Strategy and Structure (1962) and The Visible
+  Hand (1977); Srnicek, Platform Capitalism (2017); Kenney & Zysman on the platform economy.
+
+  ## Tensions
+  - kind: coupling_divergence
+    counterparty: machine:sears-roebuck-mail-order-1886
+    claim: The mail-order lineage Salesforce's customer-record data model inherits was built to
+      DISINTERMEDIATE — a direct data relationship between vendor and end customer — yet
+      Salesforce's actual go-to-market depends on a vast systems-integrator implementation-partner
+      channel (Accenture, Deloitte, IBM, Slalom) that reintroduces costly intermediation between
+      the software and the business processes it claims to directly encode.
+    rupture_signal: The disclosed partner-ecosystem revenue multiplier (Salesforce-commissioned
+      IDC studies have cited ratios near $4-5 of partner/ecosystem revenue per $1 of Salesforce
+      product revenue) rising further, or Salesforce's own professional-services attach rate on
+      new bookings crossing a disclosed threshold in investor materials.
+    phase: loading
+
+  - kind: zombie_load_bearing
+    counterparty: machine:aws-cloud-infrastructure-2006
+    claim: Since the Hyperforce migration (announced 2021), Salesforce's "Trust" brand promise —
+      a public uptime dashboard and enterprise-grade SLA marketed as evidence of Salesforce's own
+      infrastructural sovereignty — has become structurally dependent on AWS infrastructure
+      Salesforce does not control, even as Salesforce continues to market itself as an
+      independent enterprise-cloud vendor competing head-on with AWS-adjacent offerings
+      (Microsoft Dynamics on Azure).
+    rupture_signal: A multi-hour trust.salesforce.com incident traceable to an AWS regional
+      outage, or the disclosed share of Salesforce production workloads running on Hyperforce/AWS
+      crossing 50% in public statements or filings.
+    phase: loading
+
+  - kind: legitimacy_debt
+    counterparty: activist-investor-shareholder-pressure-2022-2023 [no card yet]
+    claim: The January 2023 mass layoffs (~10% of headcount, ~8,000 jobs) and subsequent
+      buyback-driven margin discipline followed directly from activist-investor campaigns
+      (Elliott, Starboard, ValueAct, Third Point) and sit in direct tension with the "Ohana"
+      family-culture branding and 1-1-1 philanthropic-model (1% equity, 1% product, 1% employee
+      time) that has anchored Salesforce's stakeholder-capitalism legitimacy narrative since 1999.
+    rupture_signal: Stock-buyback authorization dollar value and headcount-reduction percentage
+      disclosed in the same fiscal year's 10-K, set against the 1-1-1 philanthropic disclosures
+      in the same reporting period — a widening gap is the observable signature.
+    phase: rupturing
+
+  - kind: telos_flow_contradiction
+    counterparty: machine:openai-foundation-model-lab-2015
+    claim: Salesforce's core telos for 25 years has been capturing enterprise-workflow value by
+      owning the system-of-record UI that sales and service reps interact with daily, billed
+      per named user per month. The Agentforce agentic-AI bet (2024-2025) aims to remove the
+      human user from that UI entirely, threatening to commoditize the per-seat licensing metric
+      that has funded Salesforce's entire subscription-growth history.
+    rupture_signal: Named-user/per-seat subscription count flattening or declining while
+      Agentforce consumption-based ("conversation" or flow-execution) revenue rises, disclosed
+      as a distinct revenue-mix shift in 10-K MD&A segment reporting.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+canon_flag: "[CANON]"
+sources:
+  - author: "Benioff, Marc & Adler, Carlye"
+    work: "Behind the Cloud: The Untold Story of How Salesforce.com Went from Idea to Billion-Dollar Company"
+    year: 2009
+    confidence_class: High
+    confidence: 0.85
+  - author: "Benioff, Marc & Langley, Monica"
+    work: "Trailblazer: The Power of Business as the Greatest Platform for Change"
+    year: 2019
+    confidence_class: High
+    confidence: 0.82
+  - author: "Salesforce Inc."
+    work: "Form 10-K Annual Report (fiscal years 2004-2024)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.92
+  - author: "Chandler, Alfred D."
+    work: "Strategy and Structure: Chapters in the History of the American Industrial Enterprise"
+    year: 1962
+    confidence_class: High
+    confidence: 0.85
+  - author: "Chandler, Alfred D."
+    work: "The Visible Hand: The Managerial Revolution in American Business"
+    year: 1977
+    confidence_class: High
+    confidence: 0.85
+  - author: "Srnicek, Nick"
+    work: "Platform Capitalism"
+    year: 2017
+    confidence_class: High
+    confidence: 0.82
+  - author: "Kenney, Martin & Zysman, John"
+    work: "The Rise of the Platform Economy (Issues in Science and Technology, vol. 32)"
+    year: 2016
+    confidence_class: Medium-High
+    confidence: 0.75
+  - author: "Atlas (Prime Radiant)"
+    work: "session 3.p cluster §1.7.b DM-SaaS seed"
+    year: 2026
+    confidence_class: Medium-High
+    confidence: 0.78
+confidence: 0.83
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+# The multi-tenant data-model + API grammar (Account/Opportunity/Lead/Case objects; Apex;
+# Lightning components) is the load-bearing identity grammar, not any particular datacenter —
+# especially post-Hyperforce (2021+), when Salesforce ceased owning most of its own physical
+# infrastructure. Corporeal load-bearing capacity is encoded in substrate, not machine_type.
+substrate:
+  - corporeal      # historically owned datacenters (pre-2021); now mostly AWS/Hyperforce leased capacity
+  - incorporeal    # multi-tenant DB schema + Apex/Lightning API surface as the operational grammar
+  - cognitive      # Einstein (2016+) / Agentforce (2024+) AI-agent layer; predictive scoring
+  - semiotic       # the CRM object model literally encodes Sloan-style divisional sales hierarchy
+plasticity: plastic
+# AppExchange (5,000+ listed apps) + Force.com/Lightning low-code platform: structurally plastic.
+# New object types, flows, and third-party apps added continuously without core-schema rewrites.
+has_interiority: true
+# Extensive internal telemetry: trust.salesforce.com public status dashboard, Einstein Analytics
+# on Salesforce's own CRM usage, Trailhead completion tracking as an internal-legibility signal.
+actant_type: organization
+mode_set:
+  - TEC   # multi-tenant SaaS architecture; Apex/Lightning platform engineering
+  - ORG   # the product IS an organisational form: it encodes and sells the M-form sales hierarchy
+  - LAW   # SaaS ToS/DPA/GDPR-SCC compliance frameworks; ASC 606 subscription revenue recognition
+gravitational_weight: 0.56
+# Dominant CRM-market leader (IDC-cited ~20% CRM applications market share) but not systemically
+# central the way AWS is to DM-Day compute — CRM has genuine multi-vendor pluralism (Microsoft
+# Dynamics, SAP, Oracle, HubSpot). gravitational_type DERIVED — do NOT set.
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+# DM-Day: 1999-present. Salesforce launched during DM-Dawn/early-Day irruption of internet-native
+# enterprise software and has remained live through the 2026 observation window.
+world_machine_phase: day
+pace_layer: commerce
+# Commerce pace layer: subscription pricing, product-line launches, and acquisitions move faster
+# than infrastructure but slower than pure fashion/social-platform churn. CRM objects (Account,
+# Opportunity) persist as stable commerce-pace-layer grammar across 25+ years.
+regime: complex
+machine_lifespan: 60
+# [EXTRAP] DM commerce-pace SaaS platforms have shorter half-lives than DM infrastructure-pace
+# machines (cf. AWS's 80yr estimate) but longer than pure social/fashion platforms. 60yr = 1999-2059.
+motor: push
+# Atlas seed: push (DM default). Salesforce pushes subscription CRM + AppExchange apps onto
+# enterprise buyers via sales-led go-to-market; demand is not primarily pulled by user-generated
+# content or algorithmic curation the way flywheel platforms operate.
+motor_secondary: flywheel
+# AppExchange/Force.com developer ecosystem is a genuine secondary flywheel: more ISV apps →
+# more platform value → more customers adopt Salesforce as system-of-record → more ISVs build
+# for the larger installed base. Weaker than Amazon/Meta's data-flywheel but real and load-bearing
+# since 2005-2007 (AppExchange + Force.com launches).
+heavy_or_light: heavy_light_asymmetric
+# Heavy on organisational/data lock-in: switching costs from embedded business processes,
+# custom Apex code, and integration debt are very high. Light on owned physical infrastructure
+# post-Hyperforce (2021+), which shifted the corporeal substrate burden onto AWS.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: activist_investor_efficiency_pressure
+    target_regimes: [seat-based-pricing, headcount-linked-cost-structure, m-and-a-driven-growth]
+    intensity: 0.75
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+  - name: generative_ai_agentic_disintermediation_risk
+    target_regimes: [per-seat-licensing, crm-ui-as-system-of-record]
+    intensity: 0.70
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+  - name: hyperscaler_bundling_encroachment
+    target_regimes: [standalone-crm-vendor, microsoft-dynamics-copilot-bundle]
+    intensity: 0.55
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+  - name: gdpr_and_data_sovereignty_regulation
+    target_regimes: [cross-border-tenant-data-residency, eu-cloud-regulation]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+pressure_response: reform
+# Salesforce responded to activist pressure with margin discipline (Jan 2023 layoffs, buyback
+# authorization) and to the AI-disintermediation threat with the Einstein/Agentforce pivot —
+# reform, not restructure. The multi-tenant subscription grammar itself is preserved.
+transition_pathway: reconfiguration
+# Geels reconfiguration: SaaS did not substrate-jump the way AWS did from telephony hardware —
+# it incrementally recombined existing internet/web infrastructure (already DM-Dawn substrate)
+# around a new economic architecture (multi-tenancy + subscription), cumulatively transforming
+# the enterprise-software delivery regime without a discontinuous substrate break.
+geels_level: landscape
+# Salesforce set the LANDSCAPE-level template ("SaaS as organisational form") that essentially
+# all subsequent enterprise software vendors replicated (subscription pricing, multi-tenancy,
+# API-first platforms) — not merely a regime-level CRM-market player. This is the basis for
+# class_card=true and the "invented SaaS as an organisational form" framing in the description.
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: tep6_ai_biotech
+tep_paradigm_contested: false
+# tep5 ICT is the primary paradigm (internet-native SaaS); tep6 AI/biotech is a genuine emerging
+# secondary layer post-2023 (Einstein GPT, Agentforce) but has not displaced tep5 as primary.
+tep_phase: synergy
+# Deployment-synergy: SaaS crystallizes the ICT paradigm's promise for enterprise software
+# specifically, the way AWS crystallizes it for infrastructure.
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+# K5 (ICT, 1990s-2040s per Perez) deployment/maturity phase; Salesforce launched in K5's
+# irruption-to-synergy transition (1999) and matured through K5's deployment window.
+secular_cycle_phase: disintegrative
+# 1999-present: disintegrative secular cycle (Turchin). Salesforce's acquisition-driven scale
+# concentration and 2022-2023 activist-investor-forced layoffs are disintegrative-cycle symptoms
+# (elite financial pressure overriding organic institutional growth logic).
+wallerstein_position_geographic: core
+# US-headquartered (San Francisco); primary revenue and executive functions in US/EU core.
+wallerstein_position_functional: core
+# Functionally core: sets the CRM-category template that peripheral and semi-peripheral-economy
+# enterprise software markets adopt via localized Salesforce implementations or direct clones.
+dm_current: late_modernity
+# Energetic-zombie pathology per description: massive recurring-revenue throughput ($34.9B
+# FY2024) with declining product-evolutionary intelligence — acquisition-driven horizontal
+# expansion (ExactTarget/Demandware/MuleSoft/Tableau/Slack) rather than organic CRM-core
+# innovation, plus activist-investor-forced efficiency pivot. NOT divergentism (no positive
+# institutional plasticity beyond cost discipline); NOT postmodernity (capacity intact, revenue
+# still growing, Agentforce is a genuine if unproven re-founding attempt).
+artifact_type_in_2026: live
+# Live, not Dusk-symptomatic at the machine level — dm_current=late_modernity is a pathology
+# diagnosis within a still-growing, still-live machine, per the same reasoning pattern as the
+# AWS sibling card (dm_current and artifact_type_in_2026 are not required to collapse together).
+
+# ---- 3.7 temporal ----
+t_active_start: 1999
+# Founded March 1999, San Francisco. Product (Sales Force Automation) launched same year under
+# the "No Software" campaign.
+t_active_end: null
+# Ongoing; no end date set.
+
+# ---- 3.9 lineage ----
+# STANDALONE CLASS CARD. Salesforce is not authored here as a lineage successor of any existing
+# card; the task block does not name a predecessor. If a future JSC-Platform-lineage or
+# enterprise-software-vendor lineage cluster is authored, this card may acquire successor_of then.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: customer_relationship_and_sales_pipeline_data
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:salesforce-crm-platform-1999
+    directionality: unidirectional
+    materiality: digital
+    volume: null
+    latency: 0.5
+    temporal_signature: "near-real-time"
+    origin_node: null
+    destination_node: machine:salesforce-crm-platform-1999
+    control_actor: machine:salesforce-crm-platform-1999
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Salesforce Inc."
+        work: "Form 10-K FY2024 (customer/product description)"
+        year: 2024
+        confidence: 0.85
+  - name: developer_ecosystem_code_contributions
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: null
+    directionality: unidirectional
+    materiality: digital
+    volume: null
+    latency: null
+    temporal_signature: "batch"
+    origin_node: null
+    destination_node: machine:salesforce-crm-platform-1999
+    control_actor: null
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Benioff, Marc & Adler, Carlye"
+        work: "Behind the Cloud"
+        year: 2009
+        confidence: 0.80
+  - name: acquisition_capital_and_debt
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 55000.0
+    unit: million_USD_cumulative
+    year: 2021
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Salesforce Inc."
+        work: "Form 10-K (M&A footnotes, cumulative deal values ExactTarget/Demandware/MuleSoft/Tableau/Slack)"
+        year: 2021
+        confidence: 0.82
+  - name: third_party_hyperscaler_compute_capacity
+    flow_type: information
+    is_flow: true
+    programmer_machine_id: machine:salesforce-crm-platform-1999
+    directionality: unidirectional
+    materiality: digital
+    volume: null
+    latency: 0.05
+    temporal_signature: "real-time"
+    origin_node: machine:aws-cloud-infrastructure-2006
+    destination_node: machine:salesforce-crm-platform-1999
+    control_actor: machine:aws-cloud-infrastructure-2006
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Salesforce Inc."
+        work: "Hyperforce announcement + trust.salesforce.com infrastructure disclosures"
+        year: 2021
+        confidence: 0.75
+
+outputs:
+  - name: crm_saas_subscription_service
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:salesforce-crm-platform-1999
+    directionality: bidirectional
+    materiality: digital
+    volume: null
+    latency: 0.1
+    temporal_signature: "real-time"
+    origin_node: machine:salesforce-crm-platform-1999
+    destination_node: null
+    control_actor: machine:salesforce-crm-platform-1999
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Salesforce Inc."
+        work: "Form 10-K FY2024 (Sales/Service/Marketing/Commerce Cloud segment description)"
+        year: 2024
+        confidence: 0.90
+  - name: appexchange_platform_developer_economy
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:salesforce-crm-platform-1999
+    directionality: bidirectional
+    materiality: digital
+    volume: null
+    latency: null
+    temporal_signature: "batch"
+    origin_node: machine:salesforce-crm-platform-1999
+    destination_node: null
+    control_actor: machine:salesforce-crm-platform-1999
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Srnicek, Nick"
+        work: "Platform Capitalism"
+        year: 2017
+        confidence: 0.78
+  - name: subscription_recurring_revenue
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 34900.0
+    unit: million_USD/yr
+    year: 2024
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.92
+    sources:
+      - author: "Salesforce Inc."
+        work: "Form 10-K FY2024 (total revenue $34.9B, subscription+support ~93% of revenue)"
+        year: 2024
+        confidence: 0.92
+  - name: einstein_agentforce_ai_layer
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:salesforce-crm-platform-1999
+    directionality: unidirectional
+    materiality: digital
+    volume: null
+    latency: 1.0
+    temporal_signature: "near-real-time"
+    origin_node: machine:salesforce-crm-platform-1999
+    destination_node: null
+    control_actor: machine:salesforce-crm-platform-1999
+    is_blocked: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Salesforce Inc."
+        work: "Agentforce launch materials (Dreamforce 2024)"
+        year: 2024
+        confidence: 0.60
+
+target: "convert the software vendor from manufacturer-of-a-good into landlord-of-a-business-process via multi-tenant subscription annuity; extend the CRM product into a two-sided developer platform via AppExchange/Force.com; capture enterprise workflow value by owning the system-of-record UI"
+
+# ---- couplings (intra-DM-era) ----
+couplings:
+  - id: coupling:salesforce-customer-of-aws-hyperforce
+    target_id: machine:aws-cloud-infrastructure-2006
+    kind: customer_of
+    strength: 0.72
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [2021, null]
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+
+  - id: coupling:salesforce-rival-microsoft-azure-dynamics
+    target_id: machine:microsoft-azure-cloud-2010
+    kind: rival_of
+    strength: 0.68
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [2010, null]
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+
+  - id: coupling:salesforce-model-partner-openai
+    target_id: machine:openai-foundation-model-lab-2015
+    kind: model_partner_of
+    strength: 0.45
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [2023, null]
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+
+  - id: coupling:salesforce-shareholder-pressure-blackrock-vanguard
+    target_id: machine:blackrock-vanguard-passive-asset-manager
+    kind: major_shareholder_of
+    strength: 0.40
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    confidence: 0.48
+    causal_kind: associational
+    temporal_window: [2022, null]
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+    # [EXTRAP] Note: BlackRock/Vanguard are large PASSIVE index-fund shareholders of Salesforce
+    # (as of essentially every large-cap US equity); the 2022-2023 activist pressure was driven
+    # primarily by active funds (Elliott, Starboard, ValueAct, Third Point), not by BlackRock/
+    # Vanguard directly. This coupling captures the proxy-voting/governance-pressure channel
+    # (say-on-pay, board-composition votes) honestly at lower confidence, per the task brief's
+    # own framing ("a genuinely load-bearing coupling if you argue it" — argued here as weak).
+
+# ---- cross-era couplings (DM → MM; ≥1 required) ----
+cross_era_couplings:
+  - id: cross_era:salesforce-adapted-inheritance-gm-sloan
+    target_id: machine:general-motors-sloan-org-1920
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
+    # Strongest coupling on this card: the Sloan multidivisional (M-form) organisational logic —
+    # divisional sales organization + centralized financial/forecast rollup discipline — is
+    # reterritorialized wholesale as Salesforce's Account/Opportunity/Territory/Forecast data
+    # model. The CRM product does not merely SUPPORT the M-form; it encodes it as literal schema.
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [1999, null]
+    strength: 0.85
+    severity_scalar: 0.75
+    confidence: 0.72
+    observable_signal: >
+      Salesforce's core standard objects (Account, Opportunity, Territory, Forecast, Sales
+      Hierarchy/Role) map near-1:1 onto Sloan's divisional-management categories (Chandler 1962,
+      1977): divisional P&L accountability, territory-based sales management, centralized
+      forecast rollup to executive management. Every Salesforce implementation guide instructs
+      customers to model their sales organization's reporting hierarchy into the platform's
+      Role Hierarchy object before configuring anything else — the M-form is a precondition for
+      using the product, not an optional add-on.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+  - id: cross_era:salesforce-substrate-provision-double-entry-bookkeeping
+    target_id: machine:double-entry-bookkeeping-1494
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
+    # Double-entry's realization/ledger discipline is the semiotic substrate both for Salesforce's
+    # own ASC 606 subscription-revenue recognition (10-K reporting) and for the Forecast/Pipeline
+    # objects the product sells to customers as a way of disciplining their own sales-revenue
+    # bookkeeping.
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [1999, null]
+    strength: 0.60
+    severity_scalar: 0.50
+    confidence: 0.58
+    observable_signal: >
+      Salesforce's own 10-K subscription-revenue disclosures follow ASC 606 realization-principle
+      accounting, a direct descendant of double-entry bookkeeping's ledger discipline (Pacioli
+      1494). The product's own Pipeline/Forecast/Opportunity-stage objects formalize the same
+      realization logic (revenue is "recognized" only at defined pipeline stages) for customers'
+      sales organizations. The causal chain is long (accounting-profession intermediaries); the
+      coupling is real but diffuse — kept at moderate rather than high confidence.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: associational
+    wave_source: wave1-cross-era-coupling-typology
+
+  - id: cross_era:salesforce-adapted-inheritance-sears-roebuck-catalogue
+    target_id: machine:sears-roebuck-mail-order-1886
+    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
+    # The deep genealogy of "the customer record as the unit of commerce": Sears' mail-order
+    # catalogue-and-fulfillment system was among the first American businesses to systematize
+    # customer records at industrial scale as a discrete, manageable, addressable entity — the
+    # conceptual ancestor CRM formalizes into a queryable database object.
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [1999, null]
+    strength: 0.42
+    severity_scalar: 0.35
+    confidence: 0.42
+    observable_signal: >
+      [EXTRAP] Weaker, more speculative coupling than the Sloan and double-entry links above —
+      flagged per the task brief's honesty instruction ("only if honest"). The observable
+      signature is genealogical rather than a direct operational dependency: Sears' catalogue
+      customer-index cards and the CRM "Contact"/"Lead" object share the same functional
+      abstraction (individually addressable, updatable customer record used to drive repeat
+      commerce), but no direct institutional or technical chain connects the two. Confidence
+      kept below 0.5 per §12.1.7 (confidence < 0.5 for CrossEraCoupling requires canon_flag
+      EXTRAP); flag set accordingly.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: pluralism_index
+    value: 0.55
+    # Moderate pluralism: Salesforce ~20% CRM applications market share (IDC-cited) against
+    # genuine multi-vendor competition (Microsoft Dynamics, SAP, Oracle, HubSpot, Zoho) —
+    # far more pluralistic than the AWS/Azure/GCP cloud-infra oligopoly.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "session 3.p DM-SaaS seed (IDC CRM applications market share framing)"
+        year: 2026
+        confidence: 0.72
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+  - name: push_fragmentation_count
+    value: 11
+    # Constructed count: distinct major product/platform launches integrated as separate
+    # "Clouds" or platform layers (Sales, Service, Marketing/ExactTarget, Commerce/Demandware,
+    # Analytics/Tableau, Integration/MuleSoft, Slack, Data Cloud, Einstein, Agentforce,
+    # AppExchange/Force.com) as of 2026.
+    normalization_range: [0, 50]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "session 3.p constructed product-line count"
+        year: 2026
+        confidence: 0.65
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+  - name: zombie_persistence_index
+    value: 0.32
+    # Moderate-rising: the late_modernity diagnosis (acquisition-driven growth, thinning organic
+    # product-evolutionary intelligence, activist-forced efficiency pivot) shows more zombie
+    # signal than AWS's near-zero (AWS is still architecturally innovating; Salesforce's core
+    # CRM object model has been comparatively static since Lightning ~2015).
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "session 3.p dm_current=late_modernity diagnostic"
+        year: 2026
+        confidence: 0.62
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+  - name: plasticity_demand
+    value: 0.78
+    # High: AppExchange (5,000+ listed apps) + Force.com/Lightning low-code platform mean new
+    # capability is added continuously by third parties without core-schema rewrites.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Benioff, Marc & Adler, Carlye"
+        work: "Behind the Cloud"
+        year: 2009
+        confidence: 0.80
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+  - name: opp_strength
+    value: 0.52
+    # Moderate obligatory-passage-point strength: Salesforce is the default CRM for a large
+    # fraction of enterprise sales organizations, but real substitutes exist (unlike AWS's
+    # near-inescapable cloud-infra position), so strength is set well below AWS's 0.82.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-1 OPP derivation — enterprise CRM"
+        year: 2026
+        confidence: 0.60
+    wave_source: wave1-latour
+  - name: gravitational_weight
+    value: 0.56
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "session 3.p gravitational ranking"
+        year: 2026
+        confidence: 0.65
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+  - name: pace_layer_mismatch_stress
+    value: true
+    # True by the 2020s: GDPR/data-residency regulation and emerging AI-agent governance rules
+    # (EU AI Act 2024) trail the Agentforce autonomous-agent rollout (2024+), producing a
+    # commerce-pace-layer / governance-pace-layer mismatch.
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "session 3.p pace-layer mismatch diagnostic"
+        year: 2026
+        confidence: 0.62
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+
+# ---- phase snapshots (4 snapshots) ----
+phase_snapshots:
+  - id: snapshot:salesforce-1999-2004-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [1999, 2004]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.75
+        # Pre-oligopoly enterprise CRM: Siebel dominant incumbent; Salesforce a small challenger.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Benioff, Marc & Adler, Carlye"
+            work: "Behind the Cloud"
+            year: 2009
+            confidence: 0.75
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: push_fragmentation_count
+        value: 1
+        # Single product: Sales Force Automation (Sales Cloud precursor).
+        normalization_range: [0, 50]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Benioff, Marc & Adler, Carlye"
+            work: "Behind the Cloud"
+            year: 2009
+            confidence: 0.82
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: gravitational_weight
+        value: 0.05
+        # Negligible weight in 1999-2004; pre-IPO startup, unproven business model.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational ranking dawn"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: plasticity_demand
+        value: 0.30
+        # Pre-AppExchange (launched 2005): single-application, low extensibility.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Benioff, Marc & Adler, Carlye"
+            work: "Behind the Cloud"
+            year: 2009
+            confidence: 0.75
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+    class_agency_delta:
+      Enterprise-Sales-Reps: 0.10
+      # Modest early agency gain: web-based access replaces desktop client-server CRM (Siebel).
+      Enterprise-IT-departments: -0.15
+      # No-install, browser-based delivery begins to bypass IT procurement/deployment cycles.
+    throughputs:
+      - name: "Salesforce revenue ~$176M FY2004 (fiscal year ended Jan 31 2004, pre-IPO close)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 176.0
+        unit: million_USD/yr
+        year: 2004
+        is_flow: false
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Salesforce Inc."
+            work: "IPO prospectus / Form S-1 (2004)"
+            year: 2004
+            confidence: 0.68
+    pace_layer_mismatch_stress: false
+    # Early DM-Dawn: regulators had not yet noticed the SaaS/multi-tenant subscription model.
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Benioff, Marc & Adler, Carlye"
+        work: "Behind the Cloud"
+        year: 2009
+        confidence: 0.82
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+
+  - id: snapshot:salesforce-2004-2013-dm-day-early
+    era: DM
+    phase: day
+    year_range: [2004, 2013]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.62
+        # IPO (2004) + AppExchange (2005) + Force.com (2007) drive rapid share gains against Siebel
+        # (acquired by Oracle 2005) and SAP; pluralism declines as Salesforce consolidates CRM-SaaS
+        # category leadership.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.68
+        sources:
+          - author: "Benioff, Marc & Adler, Carlye"
+            work: "Behind the Cloud"
+            year: 2009
+            confidence: 0.75
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: push_fragmentation_count
+        value: 4
+        # Sales Cloud + AppExchange (2005) + Force.com (2007) + Chatter (2010) as distinct
+        # product/platform pushes by 2013.
+        normalization_range: [0, 50]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2013 (product history)"
+            year: 2013
+            confidence: 0.80
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: plasticity_demand
+        value: 0.62
+        # AppExchange + Force.com launched; developer ecosystem forming but not yet mature.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2013"
+            year: 2013
+            confidence: 0.78
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: gravitational_weight
+        value: 0.28
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational ranking 2013"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: opp_strength
+        value: 0.40
+        # Growing but not yet dominant OPP status; Siebel/Oracle and SAP still credible
+        # alternatives for large enterprise deployments through this period.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation 2013"
+            year: 2026
+            confidence: 0.62
+        wave_source: wave1-latour
+    class_agency_delta:
+      Enterprise-Sales-Reps: 0.30
+      # Chatter (2010) + mobile access raise field-sales-rep agency; AppExchange lets sales orgs
+      # customize workflow without waiting on central IT.
+      Enterprise-IT-departments: -0.35
+      # Cloud/no-install delivery continues eroding central IT's procurement gatekeeping role.
+      Independent-Software-Vendors: 0.35
+      # AppExchange (2005) creates a new agentic class: ISVs building directly on Force.com.
+    throughputs:
+      - name: "Salesforce revenue ~$3.05B FY2013 (fiscal year ended Jan 31 2013)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 3050.0
+        unit: million_USD/yr
+        year: 2013
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2013"
+            year: 2013
+            confidence: 0.90
+    pace_layer_mismatch_stress: false
+    # DM-Day-early: SaaS data-processing/privacy regulation not yet acute (pre-GDPR).
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Salesforce Inc."
+        work: "Form 10-K FY2013"
+        year: 2013
+        confidence: 0.88
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+
+  - id: snapshot:salesforce-2013-2020-dm-day-mid
+    era: DM
+    phase: day
+    year_range: [2013, 2020]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.52
+        # Consolidating leadership; ExactTarget (2013), Demandware (2016), MuleSoft (2018),
+        # Tableau (2019) acquisitions absorb adjacent-category pluralism into the platform.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.70
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2019 (M&A footnotes)"
+            year: 2019
+            confidence: 0.75
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: push_fragmentation_count
+        value: 8
+        # Marketing Cloud/ExactTarget, Commerce Cloud/Demandware, MuleSoft integration layer,
+        # Tableau analytics, Einstein AI (2016) added as distinct product-line pushes.
+        normalization_range: [0, 50]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2019 (product portfolio)"
+            year: 2019
+            confidence: 0.82
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: plasticity_demand
+        value: 0.80
+        # Peak plasticity: AppExchange matured (thousands of listed apps), MuleSoft adds
+        # composability across the whole enterprise-software estate, not just Salesforce itself.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2019"
+            year: 2019
+            confidence: 0.80
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: opp_strength
+        value: 0.58
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation 2019"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave1-latour
+      - name: gravitational_weight
+        value: 0.50
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational ranking 2019"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: zombie_persistence_index
+        value: 0.15
+        # Early zombie signal: acquisition-driven expansion begins to outpace organic CRM-core
+        # innovation, though revenue growth is still very strong through this period.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p zombie diagnostic 2019"
+            year: 2026
+            confidence: 0.55
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+    class_agency_delta:
+      Independent-Software-Vendors: 0.55
+      # Peak ISV agency: mature AppExchange ecosystem; MuleSoft extends composability beyond CRM.
+      Enterprise-Sales-Reps: 0.45
+      # Chatter/mobile/Einstein predictive scoring at peak usefulness before AI-agent disruption.
+      Enterprise-IT-departments: -0.50
+      # Largely disintermediated from CRM procurement; role shifts to integration/governance.
+      Systems-Integrator-Partners: 0.40
+      # Accenture/Deloitte/IBM implementation-partner channel grows alongside platform complexity
+      # (the coupling_divergence Tension with Sears-Roebuck names this pattern directly).
+    throughputs:
+      - name: "Salesforce revenue ~$17.1B FY2020 (fiscal year ended Jan 31 2020)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 17100.0
+        unit: million_USD/yr
+        year: 2020
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.88
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2020"
+            year: 2020
+            confidence: 0.92
+      - name: "Cumulative acquisition spend ExactTarget+Demandware+MuleSoft+Tableau ~$27.5B (2013-2019)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 27500.0
+        unit: million_USD_cumulative
+        year: 2019
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.82
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2019 (M&A footnotes)"
+            year: 2019
+            confidence: 0.85
+    pace_layer_mismatch_stress: true
+    # GDPR enforcement-active (2018+) begins to strain SaaS multi-tenant cross-border data flows.
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.05
+      disciplined: 0.20
+      transformation: 0.20
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Salesforce Inc."
+        work: "Form 10-K FY2020"
+        year: 2020
+        confidence: 0.88
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+
+  - id: snapshot:salesforce-2020-2026-dm-day-late
+    era: DM
+    phase: day
+    year_range: [2020, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p DM-SaaS seed"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: push_fragmentation_count
+        value: 11
+        normalization_range: [0, 50]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.68
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p constructed product-line count 2026"
+            year: 2026
+            confidence: 0.68
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: zombie_persistence_index
+        value: 0.32
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p dm_current=late_modernity diagnostic"
+            year: 2026
+            confidence: 0.62
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: plasticity_demand
+        value: 0.78
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2024 (AppExchange + Agentforce platform description)"
+            year: 2024
+            confidence: 0.78
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: opp_strength
+        value: 0.52
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation 2026"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave1-latour
+      - name: gravitational_weight
+        value: 0.56
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational ranking 2026"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+      - name: pace_layer_mismatch_stress
+        value: true
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p pace-layer mismatch 2026"
+            year: 2026
+            confidence: 0.62
+        wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+    class_agency_delta:
+      Activist-Investors: 0.45
+      # Elliott/Starboard/ValueAct/Third Point (Jan-Feb 2023) force efficiency pivot; peak agency
+      # for this class over Salesforce specifically.
+      Enterprise-Sales-Reps: -0.20
+      # Agentforce (2024+) begins substituting autonomous agents for human-operated seats,
+      # reversing the prior period's agency gains — the direct signature of the
+      # telos_flow_contradiction Tension with OpenAI/generative-AI industry.
+      Independent-Software-Vendors: 0.35
+      # AppExchange ecosystem persists as a stable agency base even amid the AI pivot.
+      Systems-Integrator-Partners: 0.42
+      # SI/implementation-partner channel continues growing alongside platform complexity.
+      Sovereign-Regulators: 0.30
+      # EU AI Act (2024) + data-sovereignty rules begin asserting regulatory agency over the
+      # Agentforce autonomous-agent rollout specifically.
+    throughputs:
+      - name: "Salesforce revenue ~$34.9B FY2024 (fiscal year ended Jan 31 2024)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 34900.0
+        unit: million_USD/yr
+        year: 2024
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.90
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2024"
+            year: 2024
+            confidence: 0.92
+      - name: "Slack acquisition $27.7B (2021) — largest Salesforce acquisition to date"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 27700.0
+        unit: million_USD
+        year: 2021
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.88
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 10-K FY2022 (Slack acquisition closing, July 2021)"
+            year: 2022
+            confidence: 0.90
+      - name: "January 2023 headcount reduction ~10% (~8,000 jobs)"
+        flow_type: information
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.85
+        sources:
+          - author: "Salesforce Inc."
+            work: "Form 8-K / press release (January 4, 2023 restructuring announcement)"
+            year: 2023
+            confidence: 0.85
+    pace_layer_mismatch_stress: true
+    archetype_distribution:
+      continuation: 0.40
+      collapse: 0.05
+      disciplined: 0.35
+      transformation: 0.20
+    regime_fragility_counter: 2
+    signposts:
+      - "agentforce_consumption_revenue_disclosed_as_distinct_10k_line_item"
+      - "named_user_subscription_count_flattens_or_declines_yoy"
+      - "second_activist_campaign_targets_ai_pivot_execution"
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Salesforce Inc."
+        work: "Form 10-K FY2024"
+        year: 2024
+        confidence: 0.90
+      - author: "Atlas (Prime Radiant)"
+        work: "session 3.p horizon framing 2026"
+        year: 2026
+        confidence: 0.70
+    wave_source: wave9-atlas-dm-cluster-1.7b-saas-platforms
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-salesforce-private-1999
+    legal_form: "Private venture-backed corporation (salesforce.com, inc.)"
+    year_start: 1999
+    year_end: 2004
+    notes: "Founded March 1999 by Marc Benioff, Parker Harris, Dave Moellenhoff, Frank Dominguez."
+  - form_id: org-form-salesforce-public-2004
+    legal_form: "Public corporation, NYSE: CRM (salesforce.com, inc. → Salesforce, Inc. 2022 rename)"
+    year_start: 2004
+    year_end: null
+    notes: "IPO June 2004. Renamed from salesforce.com, inc. to Salesforce, Inc. in 2022."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-salesforce-gen1-1999-2004-foundational
+    year_range: [1999, 2004]
+    tools:
+      - sales_force_automation_1999
+      - web_based_multi_tenant_delivery_1999
+    era: DM
+    notes: "Foundational set: single-product SFA delivered via browser, no local install. 'No Software' campaign."
+  - generation_id: tools-salesforce-gen2-2005-2018-platform-expansion
+    year_range: [2005, 2018]
+    tools:
+      - appexchange_marketplace_2005
+      - force_dot_com_paas_2007
+      - chatter_social_collaboration_2010
+      - service_cloud_2009
+      - exacttarget_marketing_cloud_2013
+      - lightning_platform_2015
+      - einstein_ai_2016
+    era: DM
+    notes: "Platform-economy expansion: AppExchange + Force.com create the two-sided developer ecosystem."
+  - generation_id: tools-salesforce-gen3-2018-2026-integration-and-agentic-ai
+    year_range: [2018, 2026]
+    tools:
+      - mulesoft_integration_layer_2018
+      - tableau_analytics_2019
+      - slack_collaboration_2021
+      - hyperforce_aws_migration_2021
+      - data_cloud_2023
+      - einstein_gpt_2023
+      - agentforce_autonomous_agents_2024
+    era: DM
+    notes: "Horizontal-platform + agentic-AI layer. Hyperforce moves core infra onto AWS/hyperscalers."
+
+# ---- per-Machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.68
+# Strong territorialization via data-model lock-in: Account/Opportunity object customization,
+# Apex code investment, and integration debt create high switching costs, though weaker than
+# AWS's infrastructure-level data-gravity lock-in.
+delanda_coding: 0.75
+# Strong coding: the standard-object schema (Account, Opportunity, Lead, Case, Territory) is a
+# highly formalized rule-set that customers must adopt largely as-given to use the platform.
+black_box_depth: 5
+# Moderate black-boxing: multi-tenant architecture, Apex execution governor limits, and Einstein/
+# Agentforce model internals are opaque to customers; shallower than AWS's infrastructure stack.
+purification_index: 0.50
+# Moderate purification: Salesforce markets itself as a clean SaaS abstraction ("no software",
+# "click not code") while actual enterprise deployments require substantial SI/partner
+# intermediation — the coupling_divergence Tension names this gap directly.
+double_click_error: true
+# Salesforce markets low-code/no-code simplicity ("Clicks, not Code") while actual production
+# deployments routinely require Apex development, MuleSoft integration work, and SI partners —
+# a transparent-transfer claim the observable partner-ecosystem-revenue ratio contradicts.
+opp_strength: 0.52
+dynamics_model: hybrid
+# Hybrid: SCM for structural-coupling analysis (AWS dependency, activist-investor pressure) +
+# SD for subscription/acquisition growth dynamics + ABM for AppExchange developer-adoption cascades.
+
+# ---- notable instances (7 per constraint 17) ----
+notable_instances:
+  - instance_id: null
+    name: "Sales Cloud"
+    t_active_start: 1999
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Original Sales Force Automation product; the founding CRM core."
+  - instance_id: null
+    name: "AppExchange"
+    t_active_start: 2005
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Launched 2005. Third-party app marketplace; the two-sided platform structural move."
+  - instance_id: null
+    name: "Force.com / Lightning Platform"
+    t_active_start: 2007
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Launched 2007 as Force.com; rebranded Lightning Platform ~2015. Low-code PaaS layer."
+  - instance_id: null
+    name: "Marketing Cloud (ExactTarget)"
+    t_active_start: 2013
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "ExactTarget acquired 2013 (~$2.5B); rebranded Salesforce Marketing Cloud."
+  - instance_id: null
+    name: "Tableau"
+    t_active_start: 2019
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Acquired 2019 (~$15.7B). Analytics/BI layer, operated as a semi-independent product line."
+  - instance_id: null
+    name: "Slack"
+    t_active_start: 2021
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Acquired 2021 (~$27.7B, largest Salesforce acquisition to date). Collaboration layer."
+  - instance_id: null
+    name: "Agentforce"
+    t_active_start: 2024
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Launched 2024. Autonomous-AI-agent platform; the telos-contradiction-generating pivot named in Tensions."
+
+# ---- schema version ----
+schema_version: v0.1
