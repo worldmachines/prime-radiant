@@ -1,0 +1,910 @@
+# Machine Card — Persian Jalali (Solar Hijri) Calendar (1079 CE–present)
+# Session: 3.t, cluster §1.7.f (cultural/cosmological/ritual/festival machines)
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Shared brief: pr-3t-common.md (session 3.t §1.7.f)
+# Exemplars: gregorian-calendar-1582.yaml (closest structural twin — a reform calendar with an
+#   authority-driven adoption cascade); hijri-islamic-calendar-622.yaml (most important intra-era
+#   counterparty — the dual-calendar civil/religious regime this card's modern phase depends on)
+# On-disk MM targets used: machine:hijri-islamic-calendar-622, machine:gregorian-calendar-1582,
+#   machine:safavid-persia-twelver-1501, machine:caliphate-abbasid-administration-750,
+#   machine:ottoman-tanzimat-1839, machine:mughal-revenue-jagir-system-1556
+# Cross-era target: machine:info-substrate-social-platform-1995 [DM]
+# Authored: 2026-08-09
+
+# ---- 3.1 identity / metadata ----
+id: machine:persian-jalali-calendar-1079
+name: "Persian Jalali (Solar Hijri) Calendar (1079 CE–present)"
+
+description: >-
+  Class card for the Jalali calendar: the true solar, vernal-equinox-anchored calendar
+  commissioned by the Seljuk sultan Malik-Shah I and completed in 1079 CE (471 AH) at the Isfahan
+  observatory by a commission of astronomers that included Omar Khayyam. The reform's founding
+  problem was the Sasanian-derived Yazdgerdi (Zoroastrian) solar calendar's lapsed intercalation:
+  its periodic leap-month insertion, administered historically by the Zoroastrian priestly
+  establishment, fell into disuse after the 651 CE Arab conquest ended that establishment's
+  administrative authority, and by the eleventh century the fixed 365-day Yazdgerdi year had
+  drifted far enough that its months no longer corresponded to the agricultural and ritual seasons
+  they were named for. Malik-Shah's commission (Nizam al-Mulk's vizierate; astronomers reportedly
+  including Omar Khayyam, Abu'l-Muzaffar al-Isfizari, and others) fixed this not by adopting a
+  fixed arithmetic leap-year rule — the solution every other reform calendar in this cluster uses —
+  but by anchoring New Year (Nowruz) to the astronomically OBSERVED moment of the vernal equinox,
+  determined at a reference meridian, every single year. The name "Jalali" derives from Malik-Shah's
+  honorific title (Jalal al-Dawla); the resulting era is the Tarikh-i Jalali.
+
+  OBSERVATIONAL, NOT ARITHMETIC — THE LOAD-BEARING DESIGN DECISION. Every other calendar reform in
+  this batch (Gregorian's 400-year leap-century rule; the Hijri prohibition on any intercalation at
+  all) resolves the intercalation problem with a fixed, precomputable rule. The Jalali calendar
+  refuses precomputability by design: whether a given year has 365 or 366 days depends on the actual
+  astronomical interval between successive true vernal equinoxes as observed/computed at the
+  reference meridian, producing an irregular pattern of leap years (mostly every 4 years, with an
+  occasional 5-year gap) that cannot be stated in closed form centuries in advance. The payoff is
+  precision: the calendar's long-run mean year tracks the true tropical year more closely than the
+  Gregorian calendar's fixed 365.2425-day arithmetic approximation, making it — by the corpus's own
+  reference works on calendrical calculation — the most astronomically accurate calendar
+  administratively deployed in the pre-modern world. A later arithmetic APPROXIMATION of this same
+  observational behavior (Ahmad Birashk's proposed 2820-year fixed cycle, 20th century) exists as a
+  computational convenience, not as the officially enacted method — see the coupling_divergence
+  tension below, because that distinction is a live administrative fault line, not settled history.
+
+  FUNDING COLLAPSE AND INFORMAL SURVIVAL (1092–1925). Malik-Shah I died in 1092 (the same year his
+  vizier Nizam al-Mulk was assassinated), and the Great Seljuk Empire fragmented into rival
+  successor sultanates immediately after. State patronage for the Isfahan observatory's continued
+  astronomical determination lapsed with it — the calendar's fully-funded, court-astronomical
+  apparatus operated for barely thirteen years. What survived was the epoch and the observational
+  PRINCIPLE, carried informally by astronomers, almanac-makers, and regional court administrations
+  across the following eight centuries of Perso-Islamic political history, alongside — not
+  replacing — the lunar Hijri calendar used for religious observance and, in several polities, a
+  further separate solar or lunisolar calendar used for land-revenue administration (see the
+  coupling to machine:safavid-persia-twelver-1501 below, and machine:hijri-islamic-calendar-622's
+  own documented instances of this same dual/triple-calendar pattern under the Ottomans, Mughals,
+  and Mamluks). No single card-worthy institution administered the Jalali reckoning during this long
+  interval; it is folded into this card's own trajectory rather than spawning a lineage break,
+  because the observational rule itself never changed — only its state-funded apparatus lapsed.
+
+  1925 — NATIONALIST RE-ADOPTION AS DE-ARABIZATION. Reza Shah Pahlavi's Uniform Calendar Law (1925)
+  made the Solar Hijri calendar Iran's sole official civil calendar, restoring the twelve
+  pre-Islamic, Avestan/Zoroastrian-derived month names (Farvardin, Ordibehesht, ... Esfand) that the
+  informal medieval tradition had continued to use, while retaining the Hijra (622 CE) epoch year
+  count for continuity with the wider Islamic-world dating convention — a deliberately hybrid
+  gesture: pre-Islamic astronomical structure and nomenclature, Islamic-era year numbering. The
+  reform was one plank of a broader nationalist, secularizing, explicitly de-Arabizing state-building
+  program (paired with dress reform, the 1935 country-name change from "Persia" to "Iran," and
+  script/language purification efforts) that displaced the lunar Hijri calendar from Iranian CIVIL
+  administration for the first time in the calendar's history — the direct anchor for the
+  heretic_incubation tension below. Afghanistan adopted the same Jalali solar structure as its own
+  official civil calendar under royal decree in the 1950s, using a distinct month-naming convention
+  (Dari zodiacal names: Hamal, Sawr, Jawza, ... Hut) — same astronomical machine, different
+  nomenclature register, a second sovereign adoption independent of Iran's.
+
+  1976–1978 — THE IMPERIAL EPOCH: A LEGIBILITY FAILURE WITH OBSERVABLE POLITICAL COST. In 1976,
+  Mohammad Reza Shah's government replaced the Hijra-anchored AHS (Anno Hegirae Solar) year count
+  with a "Shahanshahi" (Imperial) epoch keyed to the conventional founding date of the Persian
+  Empire under Cyrus the Great (559 BCE), jumping the official year overnight, at Nowruz, from 1355
+  to 2535. The stated intent was to deepen monarchical legitimacy through claimed unbroken
+  continuity with pre-Islamic imperial grandeur; the observed effect was administrative confusion,
+  friction with every international and commercial counterparty still dating by AHS or Gregorian
+  years, and broad public perception of dynastic overreach at the exact moment the Pahlavi state's
+  legitimacy was already eroding. The reform was abandoned in 1978 — barely two years after
+  adoption — reverting to Hijra-anchored AHS dating, amid the mounting unrest that would depose the
+  monarchy within a year. This is one of the cleanest observable instances in the whole corpus of a
+  legibility/legitimacy intervention backfiring on a measurable, dated, two-year clock; see the
+  telos_flow_contradiction tension below.
+
+  1979–PRESENT — THE ISLAMIC REPUBLIC RETAINS THE SECULAR CIVIL CALENDAR. The most consequential
+  fact about the 1979 revolution's relationship to this machine is what did NOT change: despite its
+  explicitly Islamic constitutional character, the Islamic Republic did not revert Iran's civil
+  calendar to lunar Hijri. Solar Hijri (Jalali) remains Iran's sole official civil calendar today,
+  computed annually by the Institute of Geophysics at the University of Tehran against true solar
+  time at Iran's 52.5°E standard meridian, while the lunar Hijri calendar continues to govern
+  Ramadan, the two Eids, and other religious observances exclusively — a clean, modern,
+  nation-state-legislated instance of the dual-calendar regime pattern documented more diffusely
+  across the medieval Ottoman/Mughal/Mamluk cases on machine:hijri-islamic-calendar-622's own card.
+
+  NOWRUZ AS TRANS-NATIONAL COORDINATION, FAR BEYOND THE TWO CIVIL-ADOPTER STATES. The vernal-equinox
+  New Year this card's intercalation rule determines is observed across Iran, Afghanistan, Tajikistan,
+  Uzbekistan, Kazakhstan, Kyrgyzstan, Azerbaijan, and Kurdish communities across Turkey, Iraq, Syria,
+  and Iran (where Newroz carries distinct political-national significance tied to the legend of Kawa
+  the Blacksmith's resistance to tyranny), plus a substantial global diaspora — a cultural-throughput
+  footprint that has long outgrown the two states that hold the calendar as civil statute. UNESCO
+  inscribed Nowruz on the Representative List of the Intangible Cultural Heritage of Humanity in
+  2009 (initially co-nominated by several states, later expanded), and the UN General Assembly
+  recognized 21 March as International Nowruz Day in 2010.
+
+  SCHEMA-FIT NOTES (flag, don't invent — per shared brief §2). `substrate` omits `institutional`
+  (not in the SubstrateType enum; [STUB-substrate-enum-gap]) and uses [social, semiotic, cognitive]
+  instead, matching this cluster's cross-card convention. `actant_type: infrastructure` is chosen
+  over Hijri's `quasi_object` because, unlike Hijri's hundreds of independent, non-hierarchical
+  sighting/calculation authorities, this machine IS administered by a small number of identifiable
+  state bodies (Iran's Institute of Geophysics; Afghanistan's equivalent civil-calendar authority) —
+  closer to Gregorian's infrastructural reading than to Hijri's quasi-object one. `motor: pull` is
+  the MM canonical default, but — exactly as on the Gregorian and Hijri cards in this batch — the
+  Motor enum's directional Progress-telos does not describe this machine; its pull is RECURRENT
+  (toward correct completion of each solar year via the true equinox), and no recurrent-motor enum
+  value exists, so none is invented here. `pace_layer: governance` is chosen as primary (over the
+  cluster default `culture`) because the machine's dominant, most consequential modern function is
+  two-state civil-administrative law (the 1925 Uniform Calendar Law; the 1976/1978 epoch episode is
+  a governance-pace event by definition); the Nowruz ritual/cultural function is real but secondary
+  and is carried in landscape_pressure and prose rather than in the scalar pace_layer field, which
+  cannot encode both states at once. The "coordinated Nowruz observance" output has no Commodity
+  enum mapping ([STUB-commodity-enum-gap]; commodity: null with an inline note, per §B.7).
+
+    ## Tensions
+    - kind: heretic_incubation
+      counterparty: machine:hijri-islamic-calendar-622
+      claim: The 1925 Uniform Calendar Law incubated a purely nationalist, de-Arabized solar
+        reckoning — built explicitly to displace the lunar Hijri calendar from Iranian civil life —
+        inside a polity whose administrative and legal calendar had run on Hijri (paired with local
+        solar variants) for nearly thirteen centuries; once state-adopted, it fully displaced Hijri
+        from civil/administrative use, and even the avowedly Islamic government that took power in
+        1979 did not reverse that displacement.
+      rupture_signal: Iran's 1925 Uniform Calendar Law formally designating Solar Hijri as the sole
+        official civil calendar, and the Islamic Republic's continued statutory retention of that
+        same civil calendar after 1979 rather than reverting state administration to lunar Hijri.
+      phase: resolved
+    - kind: legitimacy_debt
+      counterparty: machine:hijri-islamic-calendar-622
+      claim: Iran's modern civil calendar draws its epoch-numbering legitimacy from the Islamic
+        Hijra (622 CE) even though its intercalation rule, vernal-equinox anchor, and restored
+        month names are deliberately pre-Islamic and Zoroastrian in origin — a nationalist,
+        substantively de-Islamizing calendar that nonetheless borrows the religious epoch its own
+        founding program was built to de-emphasize.
+      rupture_signal: Official Iranian government date stamps and statutes citing an AHS (Anno
+        Hegirae Solar) year count anchored to 622 CE alongside explicitly Zoroastrian-derived month
+        names (Farvardin, Ordibehesht, and the rest) within the same official calendar.
+      phase: latent
+    - kind: telos_flow_contradiction
+      counterparty: "Pahlavi imperial monarchy administrative apparatus (1976 Shahanshahi epoch
+        reform; no card, free text)"
+      claim: The 1976 imperial-epoch reform was pursued to deepen the Pahlavi state's legitimacy
+        through claimed unbroken continuity with pre-Islamic imperial grandeur, but its actual,
+        observed throughput was administrative confusion, international and commercial date-mismatch
+        friction, and a public perception of dynastic overreach — accelerating, rather than
+        forestalling, exactly the delegitimization the reform was meant to prevent.
+      rupture_signal: The Iranian government's own reversal of the Shahanshahi epoch in 1978,
+        restoring the 622 CE Hijra-anchored AHS year count barely two years after the 1976 switch,
+        amid mounting political unrest that preceded the 1979 revolution.
+      phase: resolved
+    - kind: coupling_divergence
+      counterparty: "Arithmetic-cycle calendar-reform mathematicians (e.g. Ahmad Birashk's proposed
+        2820-year fixed cycle) versus the observational-determination establishment; no card, free
+        text"
+      claim: The calendar's founding strength — true observational intercalation tied to the actual
+        astronomical moment of the vernal equinox — cannot generate a definitive leap-year
+        determination more than a few years in advance, which stands in permanent tension with a
+        modern bureaucratic state's need for long-range, precomputed civil calendars (fiscal years,
+        contracts, software date libraries); mathematicians have proposed fixed arithmetic
+        approximations to resolve this, but none has displaced year-by-year astronomical
+        computation as the officially enacted method.
+      rupture_signal: Official Iranian or Afghan adoption of a fixed arithmetic leap-year rule (such
+        as the Birashk 2820-year cycle) in place of the Institute of Geophysics' year-by-year
+        true-equinox astronomical computation for the official civil calendar.
+      phase: latent
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: batch3-cluster-1.7.f-cultural-ritual
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.78
+
+sources:
+  - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence_class: High, confidence: 0.88}
+  - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence_class: High, confidence: 0.88}
+  - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence_class: High, confidence: 0.85}
+  - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence_class: High, confidence: 0.80}
+  - {author: "Sayili, Aydin", work: "The Observatory in Islam", year: 1960, confidence_class: Medium, confidence: 0.65, notes: "Turkish Historical Society monograph on Islamic-world observatories including Malik-Shah's Isfahan commission; lowest-confidence source on this card, see reply."}
+  - {author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence_class: High, confidence: 0.80}
+  - {author: "Abrahamian, Ervand", work: "Iran Between Two Revolutions", year: 1982, confidence_class: High, confidence: 0.85}
+  - {author: "UNESCO", work: "Representative List of the Intangible Cultural Heritage of Humanity — Nowruz", year: 2009, confidence_class: High, confidence: 0.85}
+  - {author: "United Nations General Assembly", work: "Resolution recognizing 21 March as International Nowruz Day", year: 2010, confidence_class: Medium, confidence: 0.65}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal            # the machine is the observational intercalation rule-set itself, not any physical almanac/observatory building; see description
+substrate:
+  - social                           # Seljuk court patronage; Pahlavi/Islamic Republic state administration; trans-national Nowruz observant communities
+  - semiotic                         # Avestan/Zoroastrian month-name system; AHS date notation; the Jalali/Solar-Hijri epoch convention
+  - cognitive                        # the observational vernal-equinox computation itself (Isfahan-commission astronomy historically; Institute of Geophysics ephemeris computation today)
+  # NOTE: [STUB-substrate-enum-gap] — SubstrateType has no `institutional` value; the state-statutory
+  # character of the 1925/1979 civil adoption is absorbed into `social` above, per cluster convention.
+plasticity: rigid                    # the observational vernal-equinox rule has not changed since 1079; epoch numbering (1925 Hijra-anchored / 1976 Imperial / 1978 reverted) and month-naming register (Iran vs. Afghanistan) varied, the core intercalation rule did not
+has_interiority: true                 # Iran's Institute of Geophysics (University of Tehran) computes and certifies the official equinox timing annually — a real, ongoing self-monitoring/certification apparatus
+actant_type: infrastructure           # chosen over Hijri's quasi_object — see description schema-fit note; a small number of identifiable state bodies administer this machine, unlike Hijri's hundreds of independent authorities
+mode_set:
+  - TEC                               # the observational vernal-equinox computation itself (Isfahan commission historically; Institute of Geophysics ephemeris today)
+  - POL                               # 1925 nationalist civil-calendar adoption; 1976/1978 imperial-epoch episode; state-legislated status in Iran and Afghanistan
+  - REL                               # Zoroastrian/Avestan month-name and Nowruz cosmological inheritance; Kurdish Newroz's distinct politico-religious resonance
+gravitational_weight: 0.62            # substantial but not planetary: sole civil calendar of two states plus a large trans-national/diaspora cultural-observance footprint, well below Gregorian's near-universal weight
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn                 # MM-Dawn: 1079 Seljuk-era constitutive astronomical reform, matching machine:hijri-islamic-calendar-622's
+                                       # and machine:safavid-persia-twelver-1501's own MM-Dawn placement; the drift into MM-Day nationalist
+                                       # civil-administration dominance (1925-present) is carried by phase_snapshots below, not by this scalar
+world_machine_phase: dawn
+pace_layer: governance                # primary; see description schema-fit note — chosen over cluster-default `culture` because the machine's
+                                       # dominant modern function is two-state civil-administrative statute, not ritual/cultural practice alone
+regime: complicated                   # MM default; the observational computation is expert-tractable (astronomers/geophysicists can compute the
+                                       # true equinox to high precision), even though it resists long-range precomputation — see coupling_divergence tension
+machine_lifespan: 1200                # [EXTRAP] long-horizon trend estimate; no lineage break in 947 years; the observational rule remains
+                                       # astronomically superior to a fixed arithmetic rule indefinitely, matching Gregorian's card-level estimate
+motor: pull                           # MM canonical; NOT Progress-telos — see description schema-fit note: recurrent pull toward correct
+                                       # completion of each true solar year via the observed vernal equinox, not a directional terminus
+heavy_or_light: light                 # the calendar's own throughput is symbolic/informational and computational; no capital-intensive physical
+                                       # infrastructure of its own beyond a small state astronomical-computation office
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Yazdgerdi (Zoroastrian) solar calendar's lapsed post-651 CE intercalation causing severe seasonal drift by the 11th century"
+    target_regimes: ["yazdgerdi-fixed-calendar-drift", "pre-1079-persian-solar-reckoning"]
+    intensity: 0.85
+    pace_layer: culture
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Seljuk state administrative and agrarian need for an accurate solar civil-fiscal year"
+    target_regimes: ["seljuk-administrative-calendar-need"]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Reza Shah's nationalist, de-Arabizing state-building program of the 1920s"
+    target_regimes: ["qajar-era-hijri-civil-administrative-role", "arabic-islamic-calendrical-nomenclature"]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Pahlavi monarchy's 1976 legitimacy-bolstering imperial-epoch reform and its 1978 reversal under mounting unrest"
+    target_regimes: ["hijra-anchored-ahs-year-numbering", "pahlavi-state-legitimacy"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "20th-century Gregorian global civil-standard convergence pressure"
+    target_regimes: ["persian-jalali-civil-calendar-exclusivity"]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+pressure_response: reform             # the machine is itself the reform artifact produced in response to Yazdgerdi drift, matching Gregorian's framing
+transition_pathway: de_alignment_re_alignment   # repeated de-alignment/re-alignment: 1092 funding collapse, 1925 nationalist re-alignment, 1976 de-alignment, 1978 re-alignment
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_commercial   # 1079 origin is centuries pre-printing, pre-Atlantic; deep pre-modern like machine:hijri-islamic-calendar-622
+tep_paradigm_secondary: tep5_ict           # the modern trans-national/diaspora Nowruz-coordination phenomenon is distinctly an ICT-era propagation pattern
+tep_paradigm_contested: false
+secular_cycle_phase: integrative           # 1079 falls within Malik-Shah I's reign (1072-1092), the Great Seljuk Empire's integrative apogee, undone by the disintegrative fragmentation that followed his 1092 death
+wallerstein_position_geographic: core      # Seljuk Isfahan, then successive Persianate polities, are the geographic core of this machine's own reckoning tradition
+wallerstein_position_functional: core      # functionally core: the canonical coordination substrate for civil/cultural time across the Persianate and wider Nowruz-observant world
+artifact_type_in_2026: live                # fully active civil calendar of Iran and Afghanistan; Nowruz actively and widely observed — not zombie or vestigial
+
+# ---- 3.7 temporal ----
+t_emerge: 632                         # Yazdgerdi era epoch (accession of the last Sasanian king, Yazdegerd III) — the deep predecessor solar-calendrical
+                                       # tradition this reform corrects, not a lineage break (no on-disk card exists for the Yazdgerdi/Sasanian calendar
+                                       # in this session; folded into t_emerge and prose per the same disposition machine:hijri-islamic-calendar-622 uses
+                                       # for its own pre-Islamic Arabian lunisolar predecessor)
+t_active_start: 1079                  # Isfahan observatory commission completes the reform; Jalali epoch fixed (471 AH)
+t_active_end: null                    # ongoing — sole civil calendar of Iran and Afghanistan today
+
+# ---- 3.9 lineage ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.50      # MODERATE: state-territorial for the two civil-adopter states (Iran, Afghanistan), but deterritorialized for the
+                                       # wider trans-national Nowruz-observant cultural function (Central Asia, Kurdish regions, diaspora)
+delanda_coding: 0.93                  # VERY HIGH: the entire machine reduces to one rule — anchor New Year to the true observed vernal equinox at the
+                                       # reference meridian — generating every calendrical output; even more strictly astronomical than Gregorian's arithmetic rule
+black_box_depth: 3                    # civil statute (Uniform Calendar Law / Islamic Republic administration) -> Institute of Geophysics equinox
+                                       # computation -> national civil-calendar issuance -> citizen/administrative usage
+purification_index: 0.58              # MODERATE: civil users increasingly treat "the Iranian calendar" as a neutral technical date system, obscuring
+                                       # both its 1925 nationalist-construction history and its residual Hijra-epoch year numbering
+double_click_error: true              # civil and cultural users treat the calendar as transparent, natural access to "the date," with little awareness
+                                       # of its 947-year politically-contested construction and its 1976/1978 epoch rupture
+opp_strength: 0.78                    # HIGH: obligatory civil-dating passage point for Iran and Afghanistan; lower than Gregorian's near-universal weight
+dynamics_model: hybrid
+
+# ---- state variables (card-level; representative of the fully-diffused dual-calendar civil-standard phase, ca. 1979-2026) ----
+state_variables:
+  - name: delanda_coding
+    value: 0.93
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.88}
+      - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.78}
+    wave_source: wave1-delanda
+  - name: opp_strength
+    value: 0.78
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.65
+    sources:
+      - {author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence: 0.72}
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.70}
+    wave_source: wave1-latour
+  - name: legibility_coverage
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.68
+    sources:
+      - {author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence: 0.72}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: mutual_intelligibility
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.60}
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.58}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: excess_complexity_index
+    value: 0.62
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.58
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.62, notes: "Observational, non-precomputable intercalation genuinely complicates long-range date computation; compounds with dual civil/religious calendar overhead."}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: heretic_density
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.55, notes: "Documents the Birashk arithmetic-cycle proposal as an unresolved alternative to official observational computation."}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: coordination_yield_index
+    value: 0.80
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.62
+    sources:
+      - {author: "UNESCO", work: "Representative List of the Intangible Cultural Heritage of Humanity — Nowruz", year: 2009, confidence: 0.75}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: gravitational_weight
+    value: 0.62
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.58
+    sources:
+      - {author: "Bryant, Levi", work: "Onto-Cartography", year: 2014, confidence: 0.58}
+    wave_source: wave1-bryant
+
+# ---- inputs ----
+inputs:
+  - name: "Yazdgerdi (Zoroastrian) solar calendrical tradition and its accumulated seasonal-drift observational record"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.82}
+  - name: "Malik-Shah I's Isfahan observatory patronage and calendar-reform mandate (1074-1079)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.85}
+      - {author: "Sayili, Aydin", work: "The Observatory in Islam", year: 1960, confidence: 0.68}
+  - name: "Omar Khayyam's and the Isfahan commission's astronomical and computistical expertise"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.88}
+      - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.75}
+  - name: "Ongoing true-solar-time vernal-equinox observation/computation at Iran's 52.5°E standard meridian"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.80}
+
+# ---- outputs ----
+outputs:
+  - name: "Vernal-equinox-anchored observational intercalation rule and Jalali/Solar-Hijri calendrical structure"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.88}
+  - name: "Canonical annual determination of Nowruz (the vernal-equinox New Year)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "UNESCO", work: "Representative List of the Intangible Cultural Heritage of Humanity — Nowruz", year: 2009, confidence: 0.85}
+  - name: "Modern nationalist civil-calendar administration of Iran (1925) and Afghanistan (1950s)"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    year: 1925
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence: 0.80}
+  - name: "Coordinated Nowruz observance across Iran, Afghanistan, Central Asia, Kurdish regions, and diaspora"
+    flow_type: semiotic
+    commodity: null              # [STUB-commodity-enum-gap]: "ritual observance" throughput has no Commodity enum mapping; commodity left null per §B.7
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.70
+    sources:
+      - {author: "UNESCO", work: "Representative List of the Intangible Cultural Heritage of Humanity — Nowruz", year: 2009, confidence: 0.78}
+
+target: "Anchor civil and cultural new-year reckoning to the true, observed vernal equinox via observational (not arithmetic) intercalation, maximizing astronomical accuracy of the mean solar year; subsequently generalized, outside its founding court-astronomical purpose, into the modern nationalist civil calendar of Iran and Afghanistan and the coordinating substrate for Nowruz observance across a trans-national Persianate, Central Asian, Kurdish, and diaspora cultural sphere."
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:persian-jalali-dual-calendar-hijri
+    target_id: machine:hijri-islamic-calendar-622
+    kind: dual_calendar_with
+    strength: 0.90
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1925, null]   # the FORMAL nation-state civil/religious split crystallizes with the 1925 Uniform Calendar Law
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:persian-jalali-rival-gregorian
+    target_id: machine:gregorian-calendar-1582
+    kind: rival_of
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.70
+    causal_kind: associational
+    temporal_window: [1925, null]   # Iran/Afghanistan's state-adopted civil calendar becomes a live counter-example to Gregorian's global civil hegemony from 1925
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:persian-jalali-dual-calendar-safavid
+    target_id: machine:safavid-persia-twelver-1501
+    kind: dual_calendar_with
+    strength: 0.55
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [1501, 1722]   # capped at Safavid's own on-disk t_active_end=1722; represents this card's informal-continuation phase (1092-1925)
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:persian-jalali-builds-on-abbasid-zij
+    target_id: machine:caliphate-abbasid-administration-750
+    kind: builds_on_zij_tradition_of
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    causal_kind: associational
+    temporal_window: [1079, 1258]   # capped at Abbasid's own on-disk t_active_end=1258; the Isfahan commission's astronomy builds on the earlier Baghdad zij tradition
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:persian-jalali-parallel-ottoman-rumi
+    target_id: machine:ottoman-tanzimat-1839
+    kind: parallel_class
+    strength: 0.40
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [1839, 1876]   # capped at Ottoman-Tanzimat's own on-disk t_active_end=1876; two independent solar-calendar solutions to the same Hijri-lunar/agrarian mismatch, no direct transmission
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:persian-jalali-template-for-mughal-ilahi
+    target_id: machine:mughal-revenue-jagir-system-1556
+    kind: template_for
+    strength: 0.45
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    causal_kind: associational
+    temporal_window: [1584, 1858]   # capped at Mughal card's own on-disk t_active_end=1858; Akbar's 1584 Tarikh-e-Ilahi solar calendar adopts a Persianate solar-month convention
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- cross-era couplings (MM -> DM) ----
+cross_era_couplings:
+  - id: cross-era:persian-jalali-adapted-inheritance-social-platform
+    target_id: machine:info-substrate-social-platform-1995
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [1995, null]
+    strength: 0.55
+    severity_scalar: 0.40
+    confidence: 0.60
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    observable_signal: >-
+      Nowruz greetings, equinox-timing announcements, and diaspora-community coordination across
+      Iranian, Afghan, Central Asian, and Kurdish populations now propagate primarily through social
+      platforms rather than through the older machine's diplomatic/almanac/broadcast channels,
+      reterritorializing this card's coordination function through the newer machine's virality and
+      engagement logic rather than being supplanted by or extracting value from it — the same
+      asymmetric adapted_inheritance framing machine:hijri-islamic-calendar-622 documents for its own
+      sighting-dispute propagation, but grounded here in Nowruz-specific diaspora practice rather
+      than religious month-start disputes.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- phase snapshots (4) ----
+phase_snapshots:
+  - id: snapshot-mm-dawn-isfahan-constitutive-1079-1092
+    era: MM
+    phase: dawn
+    year_range: [1079, 1092]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: delanda_coding, value: 0.95, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.80, sources: [{author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.82}], wave_source: wave1-delanda}
+      - {name: opp_strength, value: 0.35, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.58, sources: [{author: "Sayili, Aydin", work: "The Observatory in Islam", year: 1960, confidence: 0.60, notes: "Reform's authority confined to the Seljuk court/administrative sphere in its first thirteen years."}], wave_source: wave1-latour}
+      - {name: legibility_coverage, value: 0.20, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.58}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: excess_complexity_index, value: 0.30, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.58, notes: "Newly-fixed rule, not yet complicated by parallel dual-calendar civil administration."}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Isfahan observatory commissioning and Jalali calendar reform completion (1079 CE / 471 AH)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1079
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968}
+    coupling_strengths:
+      coupling:persian-jalali-builds-on-abbasid-zij: 0.60
+    class_agency_delta:
+      SeljukCourt-ZoroastrianPriestlyRemnant: 0.55   # state-astronomical authority over calendrical reckoning shifts decisively to the court commission
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.85}
+      - {author: "Sayili, Aydin", work: "The Observatory in Islam", year: 1960, confidence: 0.65}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-dawn-informal-continuation-1092-1925
+    era: MM
+    phase: dawn
+    year_range: [1092, 1925]
+    year_uncertainty: 20
+    regime: complicated
+    state_variables:
+      - {name: opp_strength, value: 0.15, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.55, notes: "No state funding or enforcement after 1092; informal/regional survival only."}], wave_source: wave1-latour}
+      - {name: legibility_coverage, value: 0.12, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.52}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: heretic_density, value: 0.20, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.48, sources: [{author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.52, notes: "Multiple competing local solar/lunisolar reckonings coexist informally across Perso-Islamic polities in this long window."}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: delanda_coding, value: 0.85, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.62, sources: [{author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.65, notes: "The observational rule persists in astronomers' and almanac-makers' practice even without state funding."}], wave_source: wave1-delanda}
+    throughputs:
+      - name: "Malik-Shah I's assassination (1092) and Seljuk succession crisis — Isfahan observatory funding lapses"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1092
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Sayili, Aydin", work: "The Observatory in Islam", year: 1960}
+      - name: "Informal continuation as a parallel administrative/agricultural solar calendar under successive Perso-Islamic polities (e.g. Safavid Persia)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.55
+        sources:
+          - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, notes: "[STUB]: precise regional continuity chain across 1092-1925 not fully documented in the sources on hand; general survival pattern is well attested, exact intermediary institutions are not."}
+    coupling_strengths:
+      coupling:persian-jalali-dual-calendar-safavid: 0.55
+    class_agency_delta:
+      InformalAstronomers-SeljukSuccessorStates: -0.40   # calendrical authority devolves from any single sovereign to a diffuse, non-state astronomical/almanac tradition
+    pace_layer_mismatch_stress: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.60
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.65}
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.62}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-pahlavi-nationalist-adoption-1925-1978
+    era: MM
+    phase: day
+    year_range: [1925, 1978]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.85, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence: 0.78}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.72, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.68, sources: [{author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence: 0.72}], wave_source: wave1-latour}
+      - {name: mutual_intelligibility, value: 0.35, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.58, notes: "Most international/commercial dealings still convert to Gregorian in this window."}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: excess_complexity_index, value: 0.58, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Abrahamian, Ervand", work: "Iran Between Two Revolutions", year: 1982, confidence: 0.58, notes: "1976-1978 dual-epoch switch (AHS then Shahanshahi then AHS again) is the peak complexity event in this window."}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Uniform Calendar Law (1925) — Solar Hijri formalized as Iran's sole official civil calendar; Zoroastrian month names restored"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1925
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000}
+      - name: "Afghanistan's royal adoption of the Solar Hijri calendar (Dari zodiacal month names)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1957
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.62
+        sources:
+          - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, notes: "[STUB]: exact year of formal Afghan royal decree held with moderate rather than high confidence."}
+      - name: "1976 Imperial (Shahanshahi) epoch reform — year count jumps from 1355 AHS to 2535"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: 1180
+        unit: "years added to the official epoch offset overnight"
+        year: 1976
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Abrahamian, Ervand", work: "Iran Between Two Revolutions", year: 1982}
+      - name: "1978 reversal — Hijra-anchored AHS year-count restored"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1978
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Abrahamian, Ervand", work: "Iran Between Two Revolutions", year: 1982}
+    coupling_strengths:
+      coupling:persian-jalali-dual-calendar-hijri: 0.85
+      coupling:persian-jalali-rival-gregorian: 0.45
+    class_agency_delta:
+      PahlaviState-QajarReligiousEstablishment: 0.55    # civil-calendar authority shifts decisively to secular state law, away from clerical/Hijri administrative custom
+      PahlaviState-PublicLegitimacy: -0.35               # the 1976 imperial-epoch episode specifically costs the monarchy legitimacy, reversed within two years
+    pace_layer_mismatch_stress: true    # governance-pace state reform (1976 epoch swap) collides with culture-pace public rejection, forcing the 1978 reversal
+    regime_fragility_counter: 2
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence: 0.80}
+      - {author: "Abrahamian, Ervand", work: "Iran Between Two Revolutions", year: 1982, confidence: 0.82}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-islamic-republic-dual-calendar-1979-2026
+    era: MM
+    phase: day
+    year_range: [1979, 2026]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.90, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence: 0.75}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.80, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.72}], wave_source: wave1-latour}
+      - {name: mutual_intelligibility, value: 0.55, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.58, sources: [{author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.60}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: coordination_yield_index, value: 0.80, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.65, sources: [{author: "UNESCO", work: "Representative List of the Intangible Cultural Heritage of Humanity — Nowruz", year: 2009, confidence: 0.78}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: heretic_density, value: 0.35, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.55}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Islamic Republic retains Solar Hijri as sole civil calendar despite the new state's explicitly religious constitutional character"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1979
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000}
+      - name: "UNESCO inscription of Nowruz on the Representative List of the Intangible Cultural Heritage of Humanity"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2009
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "UNESCO", work: "Representative List of the Intangible Cultural Heritage of Humanity — Nowruz", year: 2009}
+      - name: "UN General Assembly recognition of 21 March as International Nowruz Day"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2010
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.70
+        sources:
+          - {author: "United Nations General Assembly", work: "Resolution recognizing 21 March as International Nowruz Day", year: 2010}
+    coupling_strengths:
+      coupling:persian-jalali-dual-calendar-hijri: 0.90
+      coupling:persian-jalali-rival-gregorian: 0.55
+      cross-era:persian-jalali-adapted-inheritance-social-platform: 0.55
+    class_agency_delta:
+      IslamicRepublicState-CivilCalendarContinuity: 0.70   # explicitly Islamic government nonetheless preserves the secular civil-calendar status quo in full
+      NowruzObservantDiaspora-TwoAdopterStates: 0.30        # trans-national/diaspora observance increasingly operates independent of Iranian/Afghan state administration
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 1
+    archetype_distribution:
+      continuation: 0.75
+      collapse: 0.02
+      disciplined: 0.15
+      transformation: 0.08
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Katouzian, Homa", work: "State and Society in Iran: The Eclipse of the Qajars and the Emergence of the Pahlavis", year: 2000, confidence: 0.78}
+      - {author: "UNESCO", work: "Representative List of the Intangible Cultural Heritage of Humanity — Nowruz", year: 2009, confidence: 0.85}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- notable instances (7) ----
+notable_instances:
+  - instance_id: null
+    name: "Isfahan observatory commission and Jalali calendar reform (1074-1079)"
+    t_active_start: 1074
+    t_active_end: 1079
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Malik-Shah I's founding commission, reportedly including Omar Khayyam and Abu'l-Muzaffar
+      al-Isfizari among the Isfahan astronomers. Corrected the drifted Yazdgerdi solar calendar via
+      observational, vernal-equinox-anchored intercalation rather than a fixed arithmetic rule.
+  - instance_id: null
+    name: "Malik-Shah I's assassination and Isfahan observatory funding collapse (1092)"
+    t_active_start: 1092
+    t_active_end: 1092
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: historical
+    notes: >-
+      Malik-Shah's death (the same year his vizier Nizam al-Mulk was assassinated) and the ensuing
+      Great Seljuk succession crisis ended state funding for the observatory's continued
+      astronomical determination barely thirteen years after the reform's completion.
+  - instance_id: null
+    name: "Reza Shah's Uniform Calendar Law (1925)"
+    t_active_start: 1925
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Formalized Solar Hijri as Iran's sole official civil calendar; restored Avestan/Zoroastrian
+      month names while retaining the Hijra epoch year count. One plank of a broader nationalist,
+      de-Arabizing state-building program — the direct anchor for the heretic_incubation tension above.
+  - instance_id: null
+    name: "Afghanistan's royal adoption of the Solar Hijri calendar (1950s)"
+    t_active_start: 1957
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      A second, independent sovereign adoption of the same Jalali astronomical structure, using a
+      distinct Dari zodiacal month-naming convention rather than Iran's Avestan-derived names.
+  - instance_id: null
+    name: "1976 Imperial (Shahanshahi) epoch reform"
+    t_active_start: 1976
+    t_active_end: 1978
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Replaced Hijra-anchored AHS year numbering with an epoch keyed to the legendary founding of
+      the Persian Empire under Cyrus the Great, jumping the year from 1355 to 2535 overnight. The
+      clearest observable rupture_signal in this card's telos_flow_contradiction tension above.
+  - instance_id: null
+    name: "1978 reversal to Hijra-anchored AHS dating"
+    t_active_start: 1978
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    notes: >-
+      The Pahlavi government's own abandonment of the Shahanshahi epoch amid mounting political
+      unrest, barely two years after adoption; the restored Hijra-anchored AHS convention remains
+      Iran's official year-numbering system today.
+  - instance_id: null
+    name: "UNESCO Representative List inscription of Nowruz (2009) and UN International Nowruz Day (2010)"
+    t_active_start: 2009
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    notes: >-
+      Multilaterally-recognized trans-national cultural-heritage status for the vernal-equinox New
+      Year this card's intercalation rule determines, extending well beyond Iran and Afghanistan's
+      own civil-calendar administration.
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-jalali-seljuk-observatory-1079-1092
+    legal_form: "Court-commissioned astronomical observatory determination (Malik-Shah I's Isfahan commission)"
+    year_start: 1079
+    year_end: 1092
+    notes: "Constitutive phase: fully state-funded astronomical apparatus; ends abruptly with Malik-Shah's assassination and the Seljuk succession crisis."
+  - form_id: org-form-jalali-informal-continuation-1092-1925
+    legal_form: "Informal/traditional continuation via astronomers, almanac-makers, and regional court administrations; no single state administering body"
+    year_start: 1092
+    year_end: 1925
+    notes: "Dormancy phase: the observational rule and epoch survive without state patronage, coexisting with lunar Hijri and, in several polities, a further separate solar/lunisolar fiscal calendar."
+  - form_id: org-form-jalali-pahlavi-civil-statute-1925-1979
+    legal_form: "Pahlavi state civil statute (Uniform Calendar Law, 1925); briefly re-anchored to a Shahanshahi Imperial epoch (1976-1978)"
+    year_start: 1925
+    year_end: 1979
+    notes: "Nationalist civil-adoption phase: displaces Hijri from Iranian civil administration; the 1976-1978 imperial-epoch episode is this phase's central rupture."
+  - form_id: org-form-jalali-islamic-republic-dual-calendar-1979-present
+    legal_form: "Islamic Republic civil-calendar administration (Institute of Geophysics, University of Tehran, computing official equinox timing) running alongside lunar Hijri for religious observance"
+    year_start: 1979
+    year_end: null
+    notes: "Dual-calendar regime phase: explicitly religious government nonetheless preserves the secular civil calendar in full; UNESCO/UN recognition (2009, 2010) extends the machine's trans-national cultural-coordination footprint."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-mm-1079-1092-isfahan-constitutive
+    year_range: [1079, 1092]
+    era: MM
+    tools:
+      - "Isfahan observatory astronomical instruments and equinox-observation apparatus"
+      - "Omar Khayyam / Isfahan commission computistical method"
+      - "Court-decreed Jalali calendrical epoch (471 AH)"
+    notes: "Constitutive tool-set: state-funded astronomical observation displaces the lapsed Zoroastrian priestly intercalation apparatus."
+  - generation_id: tools-mm-1092-1925-informal-continuation
+    year_range: [1092, 1925]
+    era: MM
+    tools:
+      - "Astronomers' and almanac-makers' informal equinox computation (no state funding)"
+      - "Regional coexistence with lunar Hijri (religious) and local solar/lunisolar fiscal calendars"
+    notes: "Dormancy tool-set: the observational principle survives in scholarly and almanac practice without a single administering authority."
+  - generation_id: tools-mm-1925-1979-pahlavi-civil-statute
+    year_range: [1925, 1979]
+    era: MM
+    tools:
+      - "Uniform Calendar Law (1925) civil statute"
+      - "Zoroastrian/Avestan month-name standardization"
+      - "Shahanshahi Imperial epoch numbering (1976-1978, reversed)"
+    notes: "Nationalist civil-statute tool-set: state legislative authority replaces both the earlier informal tradition and Hijri's prior civil role."
+  - generation_id: tools-mm-1979-2026-islamic-republic-dual-calendar
+    year_range: [1979, 2026]
+    era: MM
+    tools:
+      - "Institute of Geophysics (University of Tehran) official equinox computation"
+      - "Dual civil (Solar Hijri) / religious (lunar Hijri) calendar administration"
+      - "UNESCO / UN international recognition instruments (2009, 2010)"
+    notes: "Planetary-recognition tool-set: the machine is now administered as both national civil statute and internationally-recognized intangible cultural heritage."
