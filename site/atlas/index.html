@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Walkable Radiant — an atlas of civilizational machines, 1200–2400</title>
+<meta name="description" content="A time-scrubbed map of the Modern, Divergent and Live world-machines: life-bars, tension fields, coupling flows and sealed horizons across 1200–2400.">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#mapscroll">Skip to the map</a>
+
+<header class="chrome">
+  <a class="chrome__home" href="../index.html">
+    <svg class="chrome__mark" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.35"/>
+      <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
+    </svg>
+    <span class="chrome__project">Prime Radiant</span>
+  </a>
+  <span class="chrome__sep">/</span>
+  <h1 class="chrome__title">The Walkable Radiant</h1>
+  <span class="chrome__corpus" id="corpus-line">loading…</span>
+  <div class="chrome__controls">
+    <button type="button" class="tgl is-on" id="tgl-tensions" aria-pressed="true">Tensions</button>
+    <button type="button" class="tgl is-on" id="tgl-horizons" aria-pressed="true">Horizons</button>
+    <button type="button" class="tgl" id="tgl-walk" aria-pressed="false">Walk</button>
+    <button type="button" class="tgl is-on" id="tgl-panel" aria-pressed="true">Panel</button>
+  </div>
+</header>
+
+<div class="banner" id="banner" hidden></div>
+
+<section class="readout" aria-label="Current reading">
+  <div class="readout__year">
+    <label class="readout__yearlab" for="year-input">year</label>
+    <input class="readout__yearin" id="year-input" type="number" min="1200" max="2400" step="1" value="1650"
+           inputmode="numeric" aria-label="Scrub year">
+  </div>
+  <dl class="readout__stats" id="stats">
+    <div><dt>alive</dt><dd id="n-alive">–</dd></div>
+    <div><dt>emerging</dt><dd id="n-gest">–</dd></div>
+    <div><dt>spent</dt><dd id="n-dead">–</dd></div>
+    <div><dt>unborn</dt><dd id="n-unborn">–</dd></div>
+    <div class="readout__dom"><dt>in season</dt><dd id="n-dom">–</dd></div>
+  </dl>
+  <div class="readout__tally" id="tension-tally" aria-label="Tensions at this year"></div>
+  <div class="readout__layers" id="layer-status" aria-label="Layer availability"></div>
+</section>
+
+<div class="stage" id="stage">
+  <main class="mapwrap">
+
+    <div class="mapscroll" id="mapscroll" tabindex="0" role="group" aria-label="Era lanes map">
+      <svg id="map" role="img" aria-label="Machine life-bars in three era lanes across warped time"></svg>
+    </div>
+
+    <div class="axiswrap">
+      <svg id="axis" role="img" aria-label="Time axis with ledger horizon pins"></svg>
+    </div>
+
+    <div class="ledger-note" id="ledger-note" hidden></div>
+
+    <div class="scrub">
+      <input class="scrub__range" id="scrub" type="range" min="0" max="1000" step="1" value="0"
+             aria-label="Walk the atlas — scrub the year">
+    </div>
+
+    <details class="legend" id="legend">
+      <summary class="legend__sum">Legend &amp; how to read this map</summary>
+      <div class="legend__body">
+
+        <div class="legend__col">
+          <h3>Era lanes</h3>
+          <p class="legend__note">Three lanes, dimmest to brightest — Rao's Dusk, Day and Dawn. Lightness <em>is</em> the era; position confirms it.</p>
+          <ul class="legend__list">
+            <li><i class="sw sw--mm"></i> <b>MM</b> Modernity — dusk</li>
+            <li><i class="sw sw--dm"></i> <b>DM</b> Divergence — day</li>
+            <li><i class="sw sw--lm"></i> <b>LM</b> Liveness — dawn</li>
+          </ul>
+        </div>
+
+        <div class="legend__col">
+          <h3>Life-bars</h3>
+          <ul class="legend__list">
+            <li>
+              <svg class="gl" viewBox="0 0 46 12" aria-hidden="true"><line class="gl-lead" x1="1" y1="6" x2="14" y2="6"/><rect class="gl-alive" x="14" y="3" width="30" height="6"/></svg>
+              gestation, then <b>alive</b> — vivid
+            </li>
+            <li>
+              <svg class="gl" viewBox="0 0 46 12" aria-hidden="true"><rect class="gl-dead" x="2" y="4" width="42" height="4"/></svg>
+              <b>spent</b> — ghosted after its close
+            </li>
+            <li>
+              <svg class="gl" viewBox="0 0 46 12" aria-hidden="true"><rect class="gl-alive" x="2" y="3" width="24" height="6"/><line class="gl-open" x1="26" y1="6" x2="44" y2="6"/></svg>
+              <b>no declared end</b> — dashed past now
+            </li>
+            <li>unborn machines are absent from the map entirely</li>
+            <li>bar thickness = gravitational weight</li>
+          </ul>
+        </div>
+
+        <div class="legend__col">
+          <h3>Tension phase</h3>
+          <p class="legend__note">Four steps, each with its own dash, weight <em>and</em> glyph — never hue alone.</p>
+          <ul class="legend__list">
+            <li><svg class="gl" viewBox="0 0 46 12" aria-hidden="true"><line class="tn tn--latent" x1="2" y1="6" x2="44" y2="6"/><path class="tg tg--latent" d="M23 2.6 26 6 23 9.4 20 6Z"/></svg> <b>latent</b> — diamond, dotted</li>
+            <li><svg class="gl" viewBox="0 0 46 12" aria-hidden="true"><line class="tn tn--loading" x1="2" y1="6" x2="44" y2="6"/><path class="tg tg--loading" d="M23 2.4 26.4 9 19.6 9Z"/></svg> <b>loading</b> — triangle, dashed</li>
+            <li><svg class="gl" viewBox="0 0 46 12" aria-hidden="true"><line class="tn tn--rupturing" x1="2" y1="6" x2="44" y2="6"/><path class="tg tg--rupturing" d="M20.2 3.2 25.8 8.8M25.8 3.2 20.2 8.8"/></svg> <b>rupturing</b> — cross, solid heavy</li>
+            <li><svg class="gl" viewBox="0 0 46 12" aria-hidden="true"><line class="tn tn--resolved" x1="2" y1="6" x2="44" y2="6"/><circle class="tg tg--resolved" cx="23" cy="6" r="2.6"/></svg> <b>resolved</b> — open circle, solid light</li>
+          </ul>
+          <p class="legend__note">A tension against a counterparty that has no card yet is drawn as a notch standing on the bar. A tension whose machines are not both alive at the scrub year has already been settled by history — it is still drawn, but it recedes.</p>
+        </div>
+
+        <div class="legend__col">
+          <h3>Couplings &amp; horizons</h3>
+          <ul class="legend__list">
+            <li><svg class="gl" viewBox="0 0 46 14" aria-hidden="true"><path class="cp" d="M3 11 C 14 1, 32 1, 43 11"/></svg> intra-era coupling</li>
+            <li><svg class="gl" viewBox="0 0 46 14" aria-hidden="true"><path class="cp cp--x" d="M3 11 C 14 1, 32 1, 43 11"/><circle class="cp-bead" cx="23" cy="3.9" r="2"/></svg> cross-era coupling — beaded, brighter</li>
+            <li><svg class="gl" viewBox="0 0 46 14" aria-hidden="true"><path class="pin pin--pub" d="M23 3 27 8 23 13 19 8Z"/></svg> ledger entry, <b>published</b></li>
+            <li><svg class="gl" viewBox="0 0 46 14" aria-hidden="true"><path class="pin pin--vault" d="M23 3 27 8 23 13 19 8Z"/><line class="pin-stem" x1="23" y1="13" x2="23" y2="14"/></svg> ledger entry, <b>vaulted</b> — hollow, sealed</li>
+          </ul>
+          <p class="legend__note">Couplings are drawn only for the machine under the cursor or selected — the whole set at once is noise, not a map.</p>
+        </div>
+
+        <div class="legend__col">
+          <h3>The time scale is warped</h3>
+          <p class="legend__note">1200–2400 is not drawn to a constant year-per-pixel. Density follows the corpus: the centuries around the present are given room, the deep past is compressed. Tick spacing on the axis shows the warp — read distances as <em>ordering</em>, never as duration.</p>
+          <p class="legend__note">Keys: <kbd>←</kbd> <kbd>→</kbd> step, <kbd>⇧</kbd>+arrow leap, <kbd>Home</kbd>/<kbd>End</kbd> ends, <kbd>Esc</kbd> clears the selection. Or type a year above.</p>
+        </div>
+
+      </div>
+    </details>
+  </main>
+
+  <aside class="panel" id="panel" aria-label="Readings">
+
+    <section class="pane pane--detail">
+      <h2 class="pane__h">Selection</h2>
+      <div id="detail" class="pane__body">
+        <p class="muted">No machine selected. Click a life-bar to open it — name and window first, then its tensions, its couplings, then the raw record.</p>
+      </div>
+    </section>
+
+    <details class="pane" id="pane-topo" open>
+      <summary class="pane__h">Topography <span class="pane__note">prime movers &amp; trajectory fields</span></summary>
+      <div class="pane__body">
+        <div id="movers"></div>
+        <div id="series"></div>
+      </div>
+    </details>
+
+    <details class="pane" id="pane-briefs">
+      <summary class="pane__h">Briefs <span class="pane__note">where the movers meet the tensions</span></summary>
+      <div class="pane__body"><div id="briefs"></div></div>
+    </details>
+
+  </aside>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
