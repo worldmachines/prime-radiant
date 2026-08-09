@@ -1,0 +1,982 @@
+# Machine Card — Robinhood Retail Brokerage (2013)
+# Phase 1 session 3.p (decision B — Tensions-heading requirement), cluster §1.7.b DM cluster fill.
+# Schema: src/prime_radiant/schema.py (Machine model), v0.1.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B.3 (DM cross-era),
+# §B.12 (dm_current), §C.1 (DM machine pattern).
+#
+# P29 NOTE: cross_era_couplings.kind uses CrossEraCouplingKind (10 values, §11.19 / schema.py
+# CrossEraCouplingKind enum). Machine.succession_type uses SuccessionType (9 values, §11.20).
+# This card is standalone (successor_of: []) so succession_type is not set.
+#
+# MOTOR NOTE: motor=push, NO motor_secondary=flywheel. A flywheel requires per-user value that
+# RISES with the number of other users (a marketplace's two-sidedness, a network effect).
+# Robinhood's revenue mechanism — PFOF scaling with individual trading frequency — does not
+# produce that: one user trading more does not make the app more valuable to another user.
+# Growth is acquisition virality (referral waitlist) + engagement-design retention (confetti,
+# streaks, push notifications, instant deposit), both push-family mechanisms. Setting
+# motor_secondary=flywheel would overclaim a network effect not structurally present here.
+#
+# DM_CURRENT NOTE: dm_current=late_modernity (energetic_zombie), against metamodernity/
+# divergentism. Order-flow throughput has grown to enormous scale, but the evolutionary-
+# intelligence content of the underlying activity — genuine investor deliberation — is
+# progressively hollowed into engagement metrics optimized because they drive PFOF revenue, not
+# because they serve users' stated goals. artifact_type_in_2026=energetic_zombie for §B.12 fit.
+
+# ---- 3.1 identity / metadata ----
+id: machine:robinhood-retail-brokerage-2013
+name: "Robinhood Retail-Brokerage Platform (2013)"
+description: |
+  Class card for Robinhood Markets, Inc., the DM-Day commission-free retail-brokerage app
+  founded April 2013 in Menlo Park, California by Stanford roommates Vladimir Tenev and Baiju
+  Bhatt, who had previously built low-latency trading infrastructure for hedge funds and other
+  financial institutions before pivoting to a consumer product. The founders' stated telos,
+  "democratizing finance for all," names a three-sided structure this card treats as its
+  load-bearing structural contradiction: the service is free to the retail user because the
+  retail user is not Robinhood's paying customer. Robinhood monetizes primarily through payment
+  for order flow (PFOF) — selling the right to execute retail orders to wholesale market makers
+  (Citadel Securities, Susquehanna, Virtu Financial, and others) who pay for access to
+  statistically less-informed retail order flow. The market maker, not the trader, is the actual
+  customer; the retail order is the product. Layered on top of this revenue mechanism is an
+  engagement-design interface borrowed wholesale from mobile-game and slot-machine mechanics —
+  confetti animation on trade completion, streak and push-notification systems, frictionless
+  instant-deposit — documented in the engagement-design literature (Schull 2012) as techniques
+  evolved to maximize time-on-device and action frequency. These two layers are not separable:
+  because PFOF revenue scales with trading frequency and volume, the engagement design that
+  keeps users trading more often is the identical mechanism that drives Robinhood's revenue.
+  motor=push only; see header MOTOR NOTE for why a flywheel component is not honest here.
+
+  Anchor history: founded 2013; public launch 2015 after a referral waitlist grew past one
+  million signups pre-launch; options and cryptocurrency trading both launched 2018. A 20-year-
+  old user, Alex Kearns, died by suicide in June 2020 after misreading a temporary negative
+  options-margin balance the app displayed; his family's wrongful-death suit was later settled,
+  and the episode prompted options-eligibility and balance-display changes — a documented
+  tragedy the card treats soberly, as a proximate outcome of the misleading-display and
+  suitability-infrastructure gap, not as an isolated user error. The SEC's December 2020
+  administrative order found Robinhood Financial had misled customers for years about PFOF as
+  its primary revenue source and about execution quality, imposing a $65M penalty. The January
+  2021 GameStop/meme-stock squeeze forced Robinhood to restrict buying (not selling) across
+  dozens of tickers after the NSCC clearinghouse issued a sudden overnight collateral call
+  (reported as high as roughly $3B before negotiation) tied to the surge in retail volume —
+  much of it coordinated on r/wallstreetbets — the moment the machine's dependency on the
+  market-clearing-and-settlement substrate beneath its "instant, free" interface became visible
+  to its own users, producing a legitimacy rupture this card treats as still not fully repaid.
+  Robinhood raised roughly $3.4B in emergency funding from existing investors within days.
+  FINRA's June 2021 settlement fined Robinhood $70M (then FINRA's largest-ever fine) for
+  systemic supervisory failures. Robinhood IPO'd on Nasdaq (HOOD) July 29 2021, reserving
+  retail-directed shares via its own app (IPO Access). 2023-2025: Robinhood Retirement (IRA
+  match) launched; CFTC-regulated prediction-market event contracts launched; UK/EU expansion.
+  dm_current=late_modernity — see header DM_CURRENT NOTE.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: "market makers purchasing Robinhood's order flow (Citadel Securities,
+      Susquehanna, Virtu Financial)"
+    claim: Robinhood markets a zero-commission "finance for everyone" telos to retail users,
+      but its actual paying customer — measured by who transfers capital to Robinhood — is the
+      market maker buying retail order flow, so the user-facing engagement design (confetti,
+      streaks, push notifications, instant deposit) that Robinhood tunes to maximize trading
+      frequency is optimizing for PFOF revenue, not for the retail user's stated financial
+      goals.
+    rupture_signal: Transaction-based/PFOF revenue remaining the largest single revenue line
+      in a 10-K filing concurrent with a new SEC or state regulatory finding that
+      engagement-design features increased trading frequency without a corresponding
+      investor-outcome disclosure.
+    phase: loading
+  - kind: zombie_load_bearing
+    counterparty: machine:federal-reserve-system-1913
+    claim: Robinhood's zero-commission interface presents trade execution as instantaneous and
+      costless, treating the clearing-and-settlement substrate beneath it as an invisible,
+      automatic background function — until the NSCC's emergency collateral call in January
+      2021 revealed that substrate as suddenly, catastrophically load-bearing, forcing
+      Robinhood to restrict buying in the very tickers its own users were driving.
+    rupture_signal: A subsequent NSCC/DTCC clearing-fund deposit call disclosed as a same-day
+      risk-factor or 8-K event that again forces Robinhood to restrict trading in a single
+      security or basket of securities.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: "Robinhood's retail user base and the January 2021 congressional inquiry /
+      class-action plaintiffs"
+    claim: The January 2021 trading restriction was structurally compelled by the NSCC's
+      collateral demand rather than chosen to protect PFOF counterparties, but Robinhood's
+      prior undisclosed PFOF dependence (named explicitly in the SEC's December 2020 order)
+      left it unable to demonstrate this credibly to users in real time, and the resulting
+      trust deficit has outlasted the dismissal or settlement of most individual lawsuits.
+    rupture_signal: A national brand-trust or net-promoter survey showing Robinhood below its
+      pre-January-2021 baseline, or a new congressional hearing citing the 2021 restriction as
+      precedent evidence of a PFOF conflict of interest.
+    phase: latent
+  - kind: heretic_incubation
+    counterparty: "novice options and margin traders on Robinhood's gamified UI, extended into
+      CFTC-regulated prediction-market event contracts (2024-2025)"
+    claim: Robinhood's engagement layer incubates high-frequency, high-leverage trading
+      behavior among financially unsophisticated users faster than its risk-disclosure and
+      suitability infrastructure can constrain it — a mismatch the Kearns tragedy made visible
+      in 2020 — and the 2024-2025 prediction-markets expansion formalizes the same
+      speculative-engagement mechanic as a regulated product category, incubating a heretical
+      (gambling-adjacent) product line inside a securities-brokerage license.
+    rupture_signal: A new CFTC or state-gaming-regulator enforcement action, cease-and-desist,
+      or wrongful-harm settlement naming Robinhood's gamified trading or prediction-market UI
+      as a proximate cause.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: true                                   # class card; structural core of the DM-Day
+                                                     # gamified zero-commission retail-brokerage form
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+sources:
+  - author: "Robinhood Markets, Inc."
+    work: "Form S-1 Registration Statement"
+    year: 2021
+    confidence_class: High
+    confidence: 0.90
+  - author: "Robinhood Markets, Inc."
+    work: "Annual Report (Form 10-K)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.85
+  - author: "U.S. Securities and Exchange Commission"
+    work: "In the Matter of Robinhood Financial, LLC (Order Instituting Administrative
+      Proceedings, PFOF and best-execution disclosure)"
+    year: 2020
+    confidence_class: High
+    confidence: 0.90
+  - author: "Financial Industry Regulatory Authority (FINRA)"
+    work: "Letter of Acceptance, Waiver and Consent (Robinhood Financial LLC, June 2021
+      settlement)"
+    year: 2021
+    confidence_class: High
+    confidence: 0.80
+  - author: "U.S. Securities and Exchange Commission"
+    work: "Staff Report on Equity and Options Market Structure Conditions in Early 2021"
+    year: 2021
+    confidence_class: High
+    confidence: 0.88
+  - author: "Jakab, Spencer"
+    work: "The Revolution That Wasn't: GameStop, Reddit, and the Fleecing of Small Investors"
+    year: 2022
+    confidence_class: High
+    confidence: 0.85
+  - author: "Schull, Natasha Dow"
+    work: "Addiction by Design: Machine Gambling in Las Vegas"
+    year: 2012
+    confidence_class: High
+    confidence: 0.85
+confidence: 0.84
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal    # digital brokerage app; no owned heavy substrate
+  - cognitive      # attention-capture engagement design; trading-frequency optimization
+  - semiotic       # gamification UI grammar (confetti, streaks, badges), balance-display framing
+plasticity: plastic    # waitlist->zero-commission equities->options/crypto 2018->cash mgmt
+                        # ->retirement 2023->prediction markets 2024-25->UK/EU expansion
+has_interiority: true   # internal engagement/retention analytics, PFOF routing optimization,
+                         # risk/margin monitoring, options-eligibility scoring
+actant_type: organization
+mode_set:
+  - TEC   # PFOF order-routing algorithms; gamified engagement UI; options-eligibility scoring
+  - ORG   # corporate organizational form (Robinhood Markets Inc., Delaware C-corp, NASDAQ: HOOD)
+  - ATT   # primary mode: captures and directs user attention/action frequency toward trading
+temporal_rate: 100000.0   # orders/year scale capped at schema max [0.001, 1e5]; real class-wide
+                           # order rate is in the hundreds of millions/year (10-K discloses tens
+                           # of millions of funded accounts) but schema ceiling applies — see
+                           # Wikipedia-2001 / Reddit-2005 precedent for this exact cap pattern
+gravitational_weight: 0.60
+# gravitational_type DERIVED — do not set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: commerce     # brokerage/trading infrastructure; commerce-pace, adjacent to fashion-
+                          # pace engagement-design layer (noted but not modeled as a second
+                          # pace_layer value — pace_layer is a scalar enum, not a list)
+regime: complex
+machine_lifespan: 35      # [EXTRAP] DM fintech-platform typological half-life; Pydantic bracket
+                           # [25,100000]; shorter than Reddit/Airbnb (culture/marketplace
+                           # platforms) given tighter regulatory-capital exposure
+motor: push               # PRIMARY and ONLY — see header MOTOR NOTE; engagement-design-driven,
+                           # corporate-directed trading-frequency maximization. NO
+                           # motor_secondary=flywheel: no genuine two-sided network effect: one
+                           # user's trading does not raise the app's value to another user.
+heavy_or_light: light     # software + brokerage/clearing relationships; no owned heavy substrate
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: pfof_regulatory_ban_or_restriction_risk
+    target_regimes: [payment-for-order-flow, broker-dealer-revenue-model]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: zero_commission_industry_commoditization
+    target_regimes: [retail-brokerage-fee-structure, product-differentiation]
+    intensity: 0.65
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: gamified_trading_and_prediction_market_regulatory_scrutiny
+    target_regimes: [engagement-design-liability, event-contract-legality]
+    intensity: 0.62
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy        # post-IPO diversification (retirement, prediction markets,
+                           # international) integrating prior disruptive phase into a broader
+                           # product suite; not yet full maturity/plateau
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative    # the January 2021 rupture and its unrepaid legitimacy
+                                        # debt mark an ongoing structural instability distinct
+                                        # from a settled, consolidated trajectory
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+dm_current: late_modernity    # energetic_zombie: massive order-flow throughput; evolutionary
+                               # intelligence hollowed into engagement mechanics — see header
+                               # DM_CURRENT NOTE for the full argument
+artifact_type_in_2026: energetic_zombie    # B.12 alignment with dm_current=late_modernity
+
+# ---- 3.7 temporal ----
+t_emerge: 2013            # April 2013 founding, no meaningful pre-history distinct from founding
+t_active_start: 2013
+t_active_end: null         # ongoing
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: retail_user_deposits_and_order_flow
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:robinhood-retail-brokerage-2013    # engagement-tuned app UI
+    directionality: unidirectional
+    materiality: digital
+    volume: null    # [STUB] 10-K discloses tens of millions of funded accounts; no stable
+                     # per-order annual figure disclosed at this granularity
+    temporal_signature: "near-real-time"
+    control_actor: machine:robinhood-retail-brokerage-2013
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Annual Report (Form 10-K)"
+        year: 2024
+        confidence: 0.85
+
+  - name: emergency_investor_capital_infusion_jan_2021
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 3400000000    # ~USD 3.4B emergency raise from existing investors within days of
+                             # the Jan 2021 NSCC collateral call
+    unit: usd
+    year: 2021
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Jakab, Spencer"
+        work: "The Revolution That Wasn't"
+        year: 2022
+        confidence: 0.78
+      - author: "Robinhood Markets, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2021
+        confidence: 0.80
+
+  - name: gamification_and_engagement_design_expertise
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Schull, Natasha Dow"
+        work: "Addiction by Design: Machine Gambling in Las Vegas"
+        year: 2012
+        confidence: 0.80
+
+outputs:
+  - name: pfof_and_transaction_based_revenue
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 1865000000    # ~USD 1.865B total net revenue FY2023 (predominantly
+                             # transaction-based/PFOF plus net interest); not a PFOF-only
+                             # line item
+    unit: usd/yr
+    year: 2023
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Annual Report (Form 10-K)"
+        year: 2024
+        confidence: 0.78
+        notes: "[STUB] total net revenue, transaction-based/PFOF is the largest but not sole
+          component; not an itemized PFOF-only figure"
+
+  - name: gamified_engagement_ui_and_notifications
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Schull, Natasha Dow"
+        work: "Addiction by Design: Machine Gambling in Las Vegas"
+        year: 2012
+        confidence: 0.80
+
+  - name: retail_order_flow_sold_to_market_makers
+    flow_type: information
+    is_flow: true
+    programmer_machine_id: machine:robinhood-retail-brokerage-2013    # deliberate routing
+                                                                       # decision, not incidental
+    directionality: unidirectional
+    materiality: digital
+    control_actor: machine:robinhood-retail-brokerage-2013
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "U.S. Securities and Exchange Commission"
+        work: "In the Matter of Robinhood Financial, LLC"
+        year: 2020
+        confidence: 0.88
+
+target: "commission-free retail brokerage app monetized primarily via payment for order flow;
+  the gamification layer that raises trading frequency is the same mechanism that raises PFOF
+  revenue, not a separable growth feature."
+
+# ---- couplings (intra-DM era; 4) ----
+couplings:
+  - id: coupling:robinhood-demand-signal-source-reddit
+    target_id: machine:reddit-community-platform-2005    # ON DISK; DM
+    kind: demand_signal_source_for    # r/wallstreetbets coordination drove the Jan 2021 order-
+                                       # flow surge that triggered the NSCC collateral call
+    strength: 0.75
+    temporal_window: [2021, null]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:robinhood-structural-antipode-blackrock-vanguard
+    target_id: machine:blackrock-vanguard-passive-asset-manager    # ON DISK; DM
+    kind: structural_antipode_of    # active, gamified, high-frequency retail day-trading vs.
+                                     # low-cost, low-turnover, buy-and-hold passive management
+    strength: 0.55
+    temporal_window: [2013, null]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:robinhood-sentiment-surface-x-twitter
+    target_id: machine:x-twitter-public-discourse-2006    # ON DISK; DM
+    kind: sentiment_surface_for    # retail-trader sentiment coordination and meme-stock
+                                    # discourse (FinTwit, "meme stock Twitter") surfaces demand
+    strength: 0.55
+    temporal_window: [2013, null]
+    canon_flag: "[CANON]"
+    confidence: 0.62
+    causal_kind: associational
+    wave_source: wave-9-atlas
+
+  - id: coupling:robinhood-competitive-incumbent-jpmorgan
+    target_id: machine:jpmorgan-chase-fortress-balance-sheet-2000    # ON DISK; DM
+    kind: competitive_incumbent_of    # full-service bank-brokerage incumbent whose balance-
+                                       # sheet depth (contrasted with Robinhood's thin capital
+                                       # base exposed in Jan 2021) frames the comparison class
+    strength: 0.45
+    temporal_window: [2013, null]
+    canon_flag: "[CANON]"
+    confidence: 0.60
+    causal_kind: associational
+    wave_source: wave-9-atlas
+
+# ---- cross-era couplings (DM -> MM; >=1 required; this card has 3) ----
+# P29 CRITICAL CHECK: every kind below is a CrossEraCouplingKind (schema.py, 10 values),
+# NOT a SuccessionType (9 values). Verified against schema.py enum.
+cross_era_couplings:
+  - id: cross_era:robinhood-adapted-inheritance-nyse-market-maker
+    target_id: machine:nyse-market-maker-1792    # MM (parent_machine: MM ≠ DM ✓)
+    kind: adapted_inheritance    # THE load-bearing cross-era coupling: the NYSE-floor
+                                  # specialist/market-maker function has reterritorialized
+                                  # into electronic wholesale market making (Citadel
+                                  # Securities, Susquehanna, Virtu) whose PFOF business model
+                                  # did not exist in the pre-electronic era. Asymmetric: no
+                                  # backflow sustains the 1792 floor-specialist form itself.
+    path_type: semiotic    # institutional/functional-role inheritance, not physical apparatus
+    temporal_window: [2015, null]    # live PFOF-funded brokerage relationship from 2015 launch
+    strength: 0.85
+    confidence: 0.82
+    observable_signal: >-
+      Robinhood's 10-K and S-1 disclose that a small number of wholesale market makers,
+      descendants of the specialist/market-maker function the NYSE pioneered in 1792, account
+      for the substantial majority of Robinhood's PFOF revenue and order execution — the same
+      liquidity-provision function, fully retooled to PFOF economics that did not exist when
+      the market-maker role was created.
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:robinhood-substrate-provision-federal-reserve
+    target_id: machine:federal-reserve-system-1913    # MM (parent_machine: MM ≠ DM ✓)
+    kind: substrate_provision    # older's outputs are foundational substrate
+    path_type: technological    # payment-rail / clearing-and-settlement infrastructure,
+                                 # Regulation T margin framework, Fed-linked correspondent
+                                 # banking underlying broker-dealer settlement
+    temporal_window: [2015, null]    # live broker-dealer clearing relationship from 2015 launch
+    strength: 0.72
+    confidence: 0.75
+    observable_signal: >-
+      Robinhood's trade settlement, margin lending (Regulation T), and emergency liquidity
+      access route through the Federal Reserve-descended clearing-and-settlement and
+      correspondent-banking substrate. The January 2021 NSCC collateral call is the clearest
+      demonstration that Robinhood's "instant, free" interface sits on a settlement substrate
+      it does not control and previously did not disclose. No backflow to the Fed system.
+    programmer_machine_id: null    # substrate_provision: null per Castells rule
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:robinhood-zombie-dependency-us-new-deal-admin-state
+    target_id: machine:us-new-deal-admin-state-1933    # MM (parent_machine: MM ≠ DM ✓)
+    kind: zombie_dependency    # newer needs older; older can't reproduce its original 1930s
+                                # professional-brokerage investor-protection conditions, yet
+                                # Robinhood depends entirely on the regulatory apparatus it produced
+    path_type: semiotic    # statutory/regulatory-legal grammar (1933/1934 Securities Acts,
+                            # SEC registration, FINRA framework), not physical infrastructure
+    temporal_window: [2015, null]    # broker-dealer registration/operation from 2015 launch
+    strength: 0.80
+    confidence: 0.82
+    observable_signal: >-
+      Robinhood cannot legally operate as a retail broker-dealer without SEC registration and
+      FINRA membership, both descended from the 1933/1934 Securities Acts. The SEC's December
+      2020 order and FINRA's June 2021 settlement are direct evidence of the ongoing friction
+      between a DM-Day gamified product and an MM-era administrative apparatus built for a
+      professional-brokerage model it cannot update fast enough to reproduce for the new form.
+    programmer_machine_id: null    # zombie_dependency: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# Robinhood is standalone. No lineage chain — new DM machine, not a formal successor to any
+# prior card.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required when successor_of is empty (§12.1.11)
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.55    # MODERATE: the OPP is ease/simplicity/zero-fee/gamified onboarding for
+                    # first-time retail traders, but genuinely contested since zero-commission
+                    # became an industry-wide standard 2019 (Schwab, Fidelity, E*TRADE matched)
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-1 OPP derivation — Robinhood"
+        year: 2026
+        confidence: 0.68
+    wave_source: wave-1-latour
+
+  - name: heretic_density
+    value: 0.65    # MODERATE-HIGH: recurring regulatory friction (SEC/FINRA fines), the
+                    # Kearns tragedy, the Jan 2021 restriction, and CFTC-regulated
+                    # gambling-adjacent prediction markets
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "U.S. Securities and Exchange Commission"
+        work: "In the Matter of Robinhood Financial, LLC"
+        year: 2020
+        confidence: 0.85
+    wave_source: wave-0
+
+  - name: pluralism_index
+    value: 3.2    # MODERATE-HIGH: many zero-commission competitors post-2019 (Schwab,
+                   # Fidelity, E*TRADE, Webull, Public) — Robinhood is not a monopoly niche
+                   # player
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[CANON-framing; EXTRAP-metric]"
+    confidence: 0.65
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-0 pluralism derivation — Robinhood"
+        year: 2026
+        confidence: 0.62
+    wave_source: wave-0
+
+  - name: push_fragmentation_count
+    value: 7    # equities, options, crypto, margin/Gold, cash management, retirement (IRA),
+                # prediction-market event contracts
+    normalization_range: [1, 20]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Annual Report (Form 10-K)"
+        year: 2024
+        confidence: 0.80
+    wave_source: wave-0
+
+  - name: capture_resistance_index
+    value: 0.25    # LOW: unlike Reddit's volunteer-mod layer, retail users hold no
+                    # institutional leverage over Robinhood's revenue-model decisions; post-IPO
+                    # dual-class share structure concentrates control with founders/shareholders
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2021
+        confidence: 0.78
+    wave_source: wave-0
+
+  - name: zombie_persistence_index
+    value: 0.55    # MODERATE-HIGH: operationalizes the late_modernity/energetic_zombie
+                    # diagnostic — high throughput, hollowed evolutionary intelligence
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-0 DM-Day dm_current diagnostic — Robinhood"
+        year: 2026
+        confidence: 0.62
+    wave_source: wave-0
+
+  - name: gravitational_weight
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Annual Report (Form 10-K)"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-9-atlas
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot:robinhood-2013-2015-dm-dawn-founding
+    era: DM
+    phase: dawn
+    year_range: [2013, 2015]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.55    # disruptive zero-fee model vs. the $7-10/trade industry norm it broke
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Robinhood Markets, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2021
+            confidence: 0.72
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.12    # LOW: pre-launch waitlist product; tiny relative to what it becomes
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2014"
+            year: 2026
+            confidence: 0.55
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.40    # low-moderate: novel but unproven; waitlist virality only, no trust
+                        # layer or track record yet
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Robinhood Markets, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2021
+            confidence: 0.68
+        wave_source: wave-1-latour
+      - name: pluralism_index
+        value: 1.0    # LOW: effectively alone in the true zero-commission niche before the
+                       # 2019 industry-wide fee cuts
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-0 pluralism derivation 2014"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave-0
+    class_agency_delta:
+      Founders-as-product-designers: 0.65
+      Waitlist-user-as-early-adopter: 0.55
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2021
+        confidence: 0.75
+    wave_source: wave-9-atlas
+
+  - id: snapshot:robinhood-2015-2020-dm-day-growth-gamification-tragedy
+    era: DM
+    phase: day
+    year_range: [2015, 2020]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 4    # equities, options (2018), crypto (2018), cash management
+        normalization_range: [1, 20]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Robinhood Markets, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2021
+            confidence: 0.78
+        wave_source: wave-0
+      - name: heretic_density
+        value: 0.75    # RISING: regulatory friction intensifies through the period, culminating
+                        # in the Dec 2020 SEC order
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "U.S. Securities and Exchange Commission"
+            work: "In the Matter of Robinhood Financial, LLC"
+            year: 2020
+            confidence: 0.85
+        wave_source: wave-0
+      - name: opp_strength
+        value: 0.60    # rising; mobile-first UX + gamified engagement drives rapid account
+                        # growth
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Robinhood Markets, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2021
+            confidence: 0.72
+        wave_source: wave-1-latour
+      - name: gravitational_weight
+        value: 0.35    # rising; millions of funded accounts by end of period
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2020"
+            year: 2026
+            confidence: 0.70
+        wave_source: wave-9-atlas
+    class_agency_delta:
+      User-as-novice-trader: 0.55
+      MarketMaker-as-PFOF-customer: 0.55
+      Regulator-as-overseer: 0.30
+    pace_layer_mismatch_stress: true    # commerce/fashion-pace gamified engagement design
+                                          # outrunning governance-pace suitability disclosure —
+                                          # the Kearns tragedy (June 2020) is the clearest
+                                          # evidence of this mismatch
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.76
+    sources:
+      - author: "U.S. Securities and Exchange Commission"
+        work: "In the Matter of Robinhood Financial, LLC"
+        year: 2020
+        confidence: 0.85
+      - author: "Robinhood Markets, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2021
+        confidence: 0.78
+    wave_source: wave-9-atlas
+
+  - id: snapshot:robinhood-2021-2026-dm-day-rupture-ipo-diversification
+    era: DM
+    phase: day
+    year_range: [2021, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: gravitational_weight
+        value: 0.60    # peak: post-IPO scale; tens of millions of funded accounts
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Robinhood Markets, Inc."
+            work: "Annual Report (Form 10-K)"
+            year: 2024
+            confidence: 0.78
+        wave_source: wave-9-atlas
+      - name: capture_resistance_index
+        value: 0.25    # LOW: post-IPO dual-class shareholder/founder primacy; no organized
+                        # user-leverage layer comparable to Reddit's mod corps
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Robinhood Markets, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2021
+            confidence: 0.78
+        wave_source: wave-0
+      - name: zombie_persistence_index
+        value: 0.55    # MODERATE-HIGH: late_modernity/energetic_zombie diagnostic
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-0 DM-Day-late diagnostic"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave-0
+      - name: heretic_density
+        value: 0.60    # mainstreamed post-IPO but the prediction-markets expansion (2024-25)
+                        # reopens heretic/gambling-adjacent regulatory exposure
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-0 DM-Day-late diagnostic"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave-0
+      - name: push_fragmentation_count
+        value: 7    # full 2023-2025 diversified lineup including retirement and prediction
+                     # markets
+        normalization_range: [1, 20]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Robinhood Markets, Inc."
+            work: "Annual Report (Form 10-K)"
+            year: 2024
+            confidence: 0.78
+        wave_source: wave-0
+    class_agency_delta:
+      Shareholder-as-primary-stakeholder: 0.80    # post-IPO governance primacy
+      Retail-user-as-order-flow-product: -0.20    # agency loss made visible by Jan 2021
+      MarketMaker-as-PFOF-customer: 0.65
+    pace_layer_mismatch_stress: true    # the Jan 2021 clearing-collateral rupture is the
+                                          # canonical commerce/governance-pace mismatch instance
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.10
+      disciplined: 0.25
+      transformation: 0.20
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Annual Report (Form 10-K)"
+        year: 2024
+        confidence: 0.80
+      - author: "U.S. Securities and Exchange Commission"
+        work: "Staff Report on Equity and Options Market Structure Conditions in Early 2021"
+        year: 2021
+        confidence: 0.85
+    wave_source: wave-9-atlas
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: robinhood-org-private-founding-2013
+    legal_form: "Robinhood Markets, Inc. (Delaware C-corp) — private founding stage"
+    year_start: 2013
+    year_end: 2015
+    notes: "Founded April 2013 by Vladimir Tenev and Baiju Bhatt; initial product built
+      low-latency trading software for financial institutions before pivoting to the
+      consumer zero-commission brokerage app."
+  - form_id: robinhood-org-private-vc-funded-growth-2015-2021
+    legal_form: "Private company, venture-capital funded"
+    year_start: 2015
+    year_end: 2021
+    notes: "Public launch 2015 after a referral waitlist grew past one million signups.
+      Successive VC funding rounds through 2020, including a ~$3.4B emergency raise from
+      existing investors in the days after the January 2021 GameStop episode."
+  - form_id: robinhood-org-public-company-nasdaq-hood-2021
+    legal_form: "Public company (NASDAQ: HOOD), dual-class share structure"
+    year_start: 2021
+    year_end: null
+    notes: "IPO July 29 2021, reserving retail-directed shares via IPO Access on Robinhood's
+      own app. Founders retain supervoting Class B shares post-IPO."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: robinhood-gen-1-zero-commission-launch-2013-2018
+    year_range: [2013, 2018]
+    tools:
+      - zero_commission_equities_trading
+      - referral_waitlist_virality
+      - confetti_trade_completion_animation
+      - push_notification_engagement_system
+      - simple_mobile_first_ui
+    era: DM
+    notes: "Founding-era toolset. Zero-commission equities trading as the disruptive wedge;
+      referral waitlist drives pre-launch virality; gamified UI established from the outset."
+  - generation_id: robinhood-gen-2-options-crypto-gold-2018-2021
+    year_range: [2018, 2021]
+    tools:
+      - options_trading_2018
+      - cryptocurrency_trading_2018
+      - robinhood_gold_margin_subscription
+      - instant_deposit_feature
+      - cash_management_2019
+    era: DM
+    notes: "Product-line expansion into higher-risk, higher-PFOF-value instruments (options,
+      crypto). Instant Deposit removes a key engagement-friction point. Robinhood Gold adds
+      a margin-lending subscription revenue stream."
+  - generation_id: robinhood-gen-3-post-ipo-diversification-2021-2026
+    year_range: [2021, 2026]
+    tools:
+      - ipo_access_retail_directed_shares_2021
+      - robinhood_retirement_ira_match_2023
+      - robinhood_legend_active_trader_platform
+      - prediction_markets_event_contracts_2024_2025
+      - international_expansion_uk_eu
+    era: DM
+    notes: "Post-IPO diversification beyond the original zero-commission-equities wedge:
+      retirement accounts with matching contributions, an active-trader platform, CFTC-
+      regulated prediction-market event contracts, and international market entry."
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Robinhood founding (April 2013)"
+    t_active_start: 2013
+    t_active_end: null
+    notes: "Founded by Vladimir Tenev and Baiju Bhatt, Stanford roommates who had previously
+      built low-latency financial trading software."
+
+  - instance_id: null
+    name: "Public launch and referral waitlist (2015)"
+    t_active_start: 2015
+    t_active_end: 2015
+    notes: "Public app launch after a pre-launch referral waitlist grew past one million
+      signups, establishing the acquisition-virality pattern the card treats as push-family,
+      not flywheel."
+
+  - instance_id: null
+    name: "Options and cryptocurrency trading launch (2018)"
+    t_active_start: 2018
+    t_active_end: 2018
+    notes: "Expansion into higher-risk, higher-PFOF-value instrument classes."
+
+  - instance_id: null
+    name: "Death of Alex Kearns (June 2020)"
+    t_active_start: 2020
+    t_active_end: 2020
+    artifact_type_in_2026: historical
+    notes: "A 20-year-old user died by suicide after misreading a temporary negative
+      options-margin balance the app displayed. His family's wrongful-death suit was later
+      settled; the episode prompted options-eligibility and balance-display changes. Recorded
+      here soberly as a documented tragedy proximately tied to a misleading display and a
+      suitability-infrastructure gap, not as an isolated user error."
+
+  - instance_id: null
+    name: "SEC administrative order on PFOF disclosure (December 2020)"
+    t_active_start: 2020
+    t_active_end: 2020
+    artifact_type_in_2026: historical
+    notes: "SEC found Robinhood Financial had misled customers about PFOF as a primary
+      revenue source and about execution quality from 2015-2018; $65M penalty."
+
+  - instance_id: null
+    name: "GameStop/meme-stock squeeze and trading restriction (January 2021)"
+    t_active_start: 2021
+    t_active_end: 2021
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    notes: "NSCC clearinghouse issued a sudden overnight collateral call (reported as high as
+      roughly $3B before negotiation); Robinhood restricted buying (not selling) across dozens
+      of tickers. Load-bearing rupture of this card. CEO Vladimir Tenev testified before the
+      House Financial Services Committee February 18 2021."
+
+  - instance_id: null
+    name: "FINRA settlement (June 2021)"
+    t_active_start: 2021
+    t_active_end: 2021
+    artifact_type_in_2026: historical
+    notes: "FINRA fined Robinhood $70M (then its largest-ever fine) for systemic supervisory
+      failures, misleading communications, and outages."
+
+  - instance_id: null
+    name: "IPO (NASDAQ: HOOD, July 29 2021)"
+    t_active_start: 2021
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: "IPO reserved retail-directed shares via IPO Access on Robinhood's own app, an
+      unusual structure for a US IPO at the time."
+
+  - instance_id: null
+    name: "Retirement accounts, prediction markets, international expansion (2023-2025)"
+    t_active_start: 2023
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: "Robinhood Retirement (IRA with matching contributions); CFTC-regulated
+      prediction-market event contracts; expansion into UK and EU markets."
+
+# ---- per-machine indices ----
+delanda_territorialization: 0.45    # MODERATE-LOW: portfolio history and cost-basis tracking
+                                     # create some switching friction, but ACATS account
+                                     # transfer keeps lock-in lower than a social-graph platform
+delanda_coding: 0.55                # MODERATE: engagement/notification algorithm and PFOF
+                                     # order-routing logic are systematic and proprietary
+black_box_depth: 7                  # HIGH: PFOF routing and execution-quality mechanics were
+                                     # specifically the subject of the SEC's non-disclosure
+                                     # finding — among the more opaque revenue mechanisms in the
+                                     # DM catalog
+purification_index: 0.30            # LOW-MODERATE: claims "finance for everyone" neutral-tool
+                                     # framing while structurally monetizing user behavior for a
+                                     # third party (market makers) the user does not see
+double_click_error: true            # canonical instance of the pattern: frames itself as a
+                                     # free, neutral, user-serving tool while the engagement
+                                     # design that constitutes the product IS the mechanism that
+                                     # monetizes users to a different, undisclosed customer
+opp_strength: 0.55
+proletarianization_risk: null       # LM-relevant field; null on DM card per §G P27
+
+# ---- containment / dynamics ----
+dynamics_model: hybrid    # engineered push/engagement-design dynamics plus reactive regulatory-
+                           # response dynamics (SEC/FINRA settlements, post-2021 UI changes)
+
+# ---- schema version ----
+schema_version: v0.1

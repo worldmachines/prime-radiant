@@ -1,0 +1,941 @@
+# Machine Card — Stripe Developer-First Payments Infrastructure (2010)
+# Phase 1 session 3.p, cluster §1.7.b (DM cluster fill). Standalone class card.
+# Schema: schema_v0.1.md (v0.1, 2026-05-24). Guide: card-authoring-guide.md §B.3/B.9/B.11/B.12/C.1/G.
+# Common brief: pr-3p-author-common.md (Tensions-heading requirement, decision B).
+# Structural sibling: aws-cloud-infrastructure-2006 (infrastructure-as-API, incorporeal identity
+# grammar over a corporeal/institutional substrate it does not own).
+#
+# P29 NOTE: cross_era_couplings use CrossEraCouplingKind (10 values, §11.19), never SuccessionType.
+# successor_of is empty — Stripe wraps the existing card-network rails rather than succeeding any
+# single MM or DM predecessor in a shared lineage cluster.
+#
+# Era discipline (§12.1.6): couplings target ONLY [DM] §5 ids; cross_era_couplings ONLY [MM] §5
+# ids. class_card=true; the class is "developer-first payments abstraction layer" — Braintree,
+# Checkout.com, and Razorpay are carried as notable_instances (sibling members of the class),
+# alongside Stripe's own internal product instances (Atlas, Treasury, Capital, Bridge).
+
+# ---- 3.1 identity / metadata ----
+id: machine:stripe-payments-infrastructure-2010
+name: Stripe Developer-First Payments Infrastructure (2010)
+description: |
+  Class card for Stripe — the canonical DM-Day developer-first payments-abstraction-layer
+  machine, and the template instance for that class (Braintree, Checkout.com, and Razorpay are
+  carried as notable_instances of the same class pattern below). Stripe did not build new payment
+  rails. Its structural core is that it wrapped the existing MM/DM card-network rails (Visa,
+  Mastercard, the acquiring-bank relationships behind them) in a single API, converting what had
+  been a months-long bank-and-acquirer onboarding negotiation into a handful of lines of
+  integration code — the founders' own framing, repeated across nearly every account of the
+  company (Stripe engineering blog; press coverage of the "seven lines of code" pitch). This is
+  the corpus's clearest case of ABSTRACTION AS THE PRODUCT: the machine's entire value proposition
+  is the concealment of an older machine's (the card-rail duopoly's) complexity, and that
+  concealment is precisely what makes Stripe structurally dependent on the rails it hides — Stripe
+  takes rate risk on interchange and network fees it does not set and cannot renegotiate,
+  absorbing the spread between what Visa/Mastercard charge and what its own flat, "transparent"
+  merchant pricing promises.
+
+  The second structural property is Stripe Atlas (launched 2016) and the associated
+  incorporation/compliance stack (registered-agent service, EIN acquisition, bank-account
+  provisioning, standardized founder/cap-table documents): together these make Stripe a private
+  infrastructure for FIRM FORMATION itself. Atlas-incorporated companies are defaulted into
+  Stripe's own payments infrastructure — the machine manufactures a share of the very
+  counterparties it then serves, a self-reinforcing loop distinct from, but layered on top of, the
+  core push-motor rail-wrapping business.
+
+  Founded 2010 by Patrick and John Collison (Delaware incorporation; product work traces to the
+  Y Combinator Summer 2009 batch under the working name "/dev/payments," formally standing up in
+  2010 — the YC-S09/2010 founding era this card anchors on). Public launch September 2011.
+  Connect 2012; Radar (ML fraud scoring) 2014; Atlas 2016; Issuing and Terminal 2018; Capital
+  2019; Treasury (banking-as-a-service, FDIC-insured accounts via bank partners) 2020; Tax and
+  Identity 2021; Financial Connections 2022. Valuation: ~$95B in a March 2021 round (widely
+  reported peak); a March 2023 $6.5B raise repriced the company at ~$50B — roughly half the 2021
+  peak — structured in part to fund an employee tender offer against expiring RSUs, a liquidity
+  mechanism substituting for the IPO not yet pursued. October 2024: Stripe acquired Bridge, a
+  stablecoin orchestration startup, for a reported ~$1.1B — its largest acquisition to date, read
+  here as an attempt to build settlement infrastructure independent of the card-network rate-
+  setting power the rest of this card documents as structurally load-bearing.
+
+  `motor` is argued push primary: Stripe pushes a standardized, near-zero-marginal-integration-
+  cost abstraction onto developers one integration at a time — the AWS pattern, not the two-sided
+  network effect of Airbnb/Uber (no matched-pair curation between cardholders and merchants).
+  `motor_secondary: flywheel` is nonetheless genuinely operative via a distinct mechanism:
+  Atlas-formed companies default onto Stripe Payments, and growing volume funds cross-sell into
+  Treasury/Issuing/Capital — firm-formation output feeds rail-wrapping input, a structural
+  self-reinforcement loop rather than the classic demand-side flywheel. `dm_current` is argued
+  `metamodernity`: the 2021-2023 valuation reset is not an energetic-zombie signature (Tax,
+  Identity, and Financial Connections shipped through it — evolutionary intelligence did not
+  withdraw), and capacity was never postmodernity-inert. The Bridge acquisition reads as a genuine
+  synthesis-attempt/oscillation — an active bid to escape the interchange-rate-risk trap this card
+  documents as load-bearing. `pace_layer: infrastructure`, not `commerce`: once integrated, the
+  abstraction is sticky production infrastructure for online commerce generally, not a
+  fashion-cycle consumer product.
+
+  ## Tensions
+  - kind: coupling_divergence
+    counterparty: machine:visa-mastercard-payment-rails
+    claim: Stripe's entire value proposition is concealing card-network complexity behind flat,
+      "transparent" pricing, yet Stripe bears direct margin exposure to interchange and network
+      fees it does not set and cannot unilaterally renegotiate, so the coupling that makes the
+      abstraction possible is the same coupling that caps how far the abstraction's simplicity
+      promise can be honestly extended.
+    rupture_signal: Stripe's blended take rate compressing while published Visa/Mastercard
+      interchange-and-assessment schedules rise, or a regulatory interchange-fee cap (Durbin-
+      amendment-style legislation, or an EU Interchange Fee Regulation extension to card-not-
+      present online volume) forcing a public repricing of Stripe's flat-rate merchant pricing.
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: machine:stablecoin-issuer-class
+    claim: Stripe's 2024-2025 stablecoin pivot (the Bridge acquisition) aims to route settlement
+      value outside the card-network rails that still carry the large majority of its processed
+      volume, creating a structural contradiction between the legacy revenue engine this card
+      documents (interchange-spread capture on card-rail volume) and the stated future-state of
+      rail-independent, near-instant, low-fee settlement Stripe is now marketing via Bridge.
+    rupture_signal: Stablecoin-settled payment volume crossing a material share (e.g. 5-10%) of
+      Stripe's total processed volume while card-rail-dependent volume growth decelerates, or
+      Visa/Mastercard responding with their own tokenized-deposit/stablecoin settlement rails that
+      undercut the strategic rationale for Bridge.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: machine:westphalian-nation-state-1648
+    claim: Stripe Atlas manufactures Delaware C-corps and the KYC/AML-compliant financial identity
+      that comes with them for founders worldwide at API speed, creating a legitimacy debt in
+      which the firm-formation apparatus outruns the state's practical capacity to vet the
+      counterparties Stripe is, in effect, chartering on the state's behalf — exposing Stripe
+      itself to sanctions/AML enforcement risk as the de facto gatekeeper of that vetting.
+    rupture_signal: A publicized regulatory enforcement action (FinCEN, OFAC, or a foreign
+      government's financial-intelligence unit) against Stripe or an Atlas-incorporated shell
+      entity for KYC/AML lapses, or a disclosed rise in Atlas onboarding rejection/manual-review
+      rates driven by regulatory pressure rather than product friction.
+    phase: latent
+  - kind: zombie_load_bearing
+    counterparty: the sponsor-bank banking-as-a-service layer underlying Stripe Treasury/Issuing
+      (no dedicated card yet; the fragile BaaS-partner-bank stratum exposed by the 2024
+      Synapse-adjacent failures)
+    claim: Stripe's banking-as-a-service products (Treasury, Issuing) are load-bearing on a small
+      number of sponsor-bank partnerships that provide the actual FDIC-insured accounts and
+      card-issuing BIN sponsorship behind Stripe's API surface, and the 2023-2024 wave of BaaS-
+      sector regulatory consent orders and at least one sponsor-adjacent fintech-infrastructure
+      collapse (Synapse, 2024) demonstrated that this intermediary layer is considerably more
+      fragile than the smooth API built on top of it implies.
+    rupture_signal: A sponsor-bank partner used by Stripe Treasury or Issuing being placed under a
+      federal consent order, losing its BaaS charter, or being forced to unwind its fintech-partner
+      book — any of which would force Stripe to migrate accounts or suspend the affected product
+      line on short notice.
+    phase: loading
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+confidence: 0.80
+sources:
+  - author: "Leibbrandt, Gottfried; de Terán, Natasha"
+    work: "The Pay Off: How Changing the Way We Pay Changes Everything"
+    year: 2021
+    confidence_class: High
+    confidence: 0.85
+  - author: "de Roover, Raymond"
+    work: "The Rise and Decline of the Medici Bank, 1397-1494"
+    year: 1963
+    confidence_class: High
+    confidence: 0.80
+  - author: "Srnicek, Nick"
+    work: "Platform Capitalism"
+    year: 2017
+    confidence_class: High
+    confidence: 0.82
+  - author: "Stripe, Inc."
+    work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+    year: 2024
+    confidence_class: Medium-High
+    confidence: 0.72
+  - author: "Financial press (Reuters/Bloomberg/WSJ, aggregate reporting)"
+    work: "Stripe funding round coverage: ~$95B valuation (March 2021); $6.5B raise at ~$50B
+      valuation and employee tender offer (March 2023)"
+    year: 2023
+    confidence_class: High
+    confidence: 0.85
+  - author: "Financial/tech press (Fortune/Bloomberg/TechCrunch, aggregate reporting)"
+    work: "Stripe to acquire stablecoin infrastructure startup Bridge for ~$1.1 billion"
+    year: 2024
+    confidence_class: High
+    confidence: 0.80
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal   # the API surface + pricing/settlement grammar IS the identity grammar
+  - semiotic      # KYC/AML/PCI-DSS compliance stack; Atlas incorporation documents; ToS/AUP
+  - cognitive     # Radar ML fraud-scoring; risk models underwriting Capital lending decisions
+  - social        # merchant/platform trust relationships Stripe underwrites via its identity layer
+  # Deliberately NO `corporeal` entry, unlike aws-cloud-infrastructure-2006: Stripe owns no
+  # datacenters (it is itself a customer_of AWS below) and no card-network switching hardware.
+  # This absence is not an omission — it is the structural claim the card's description argues:
+  # Stripe's entire footprint is the abstraction layer, not the physical/institutional substrate
+  # underneath it. Compare the AWS card, whose substrate explicitly includes `corporeal` for its
+  # owned datacenters/silicon — the contrast is the point.
+plasticity: plastic   # Payments -> Atlas -> Issuing/Treasury/Capital -> Tax/Identity -> Bridge, 2010-2025
+has_interiority: true  # Radar risk scoring, Sigma analytics, internal ledger/reconciliation telemetry
+actant_type: organization
+mode_set:
+  - TEC   # API-contract infrastructure; ML fraud scoring; ledger/reconciliation engineering
+  - ORG   # Atlas IS an organizational-form-manufacturing product; platform/marketplace org structures via Connect
+  - LAW   # KYC/AML/PCI-DSS/money-transmitter-licensing compliance stack as a first-class product surface
+gravitational_weight: 0.62
+# gravitational_type DERIVED — do not set. Below AWS (0.91) and Airbnb (0.78): Stripe is a strong
+# OPP for developer-first online payment integration specifically, not a landscape-defining
+# infrastructure machine across all of digital commerce the way AWS is for compute.
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+# Infrastructure, not commerce: once a merchant integrates the API, switching cost is high and
+# durable (the AWS/GitHub pattern) — Stripe is production infrastructure for online commerce
+# broadly, not a fashion-cycle consumer-facing product.
+regime: complex
+machine_lifespan: 50   # [EXTRAP] DM payments-infrastructure-platform typological half-life
+motor: push
+# Push primary: Stripe pushes a standardized, near-zero-marginal-integration-cost abstraction
+# onto developers/enterprises one integration at a time — the AWS pattern (supply-side push), NOT
+# a two-sided consumer/host network effect (no matched-pair curation between "cardholders" and
+# "merchants" the way Airbnb curates guests/hosts or Uber curates riders/drivers).
+motor_secondary: flywheel
+# Genuinely operative via a distinct mechanism from the classic demand-side flywheel: Atlas-formed
+# companies are defaulted onto Stripe Payments (the machine manufactures a share of its own future
+# customers), and growing processed volume funds cross-sell into Treasury/Issuing/Capital — the
+# firm-formation output feeds the rail-wrapping input, a structural self-reinforcement loop.
+heavy_or_light: heavy_light_asymmetric
+# The core Payments API is canonically asset-light (no owned rails, no long merchant-fund
+# custody). Treasury (embedded FDIC-insured deposit accounts via bank partners) and Capital
+# (balance-sheet lending exposure) introduce real regulatory/balance-sheet weight atypical of a
+# pure API-abstraction layer — the asymmetry is the point; see the zombie_load_bearing Tension.
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: interchange_fee_regulatory_pressure
+    target_regimes: [card-not-present-interchange, durbin-amendment-analogs, eu-interchange-fee-regulation]
+    intensity: 0.60
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-9-atlas
+  - name: baas_sponsor_bank_regulatory_crackdown
+    target_regimes: [banking-as-a-service, sponsor-bank-model, fintech-charter-oversight]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+  - name: stablecoin_and_embedded_finance_disruption
+    target_regimes: [card-rail-bypass, stablecoin-settlement, embedded-finance-platforms]
+    intensity: 0.65
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+pressure_response: reform
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core    # SF HQ; Dublin EU hub (Stripe Payments Europe Ltd)
+wallerstein_position_functional: core    # default developer-first payments OPP across most core economies
+dm_current: metamodernity
+# Synthesis-attempt/oscillation, not late_modernity (evolutionary intelligence did not withdraw
+# through the 2021-2023 valuation reset — Tax/Identity/Financial Connections shipped through it)
+# and not postmodernity (capacity was never inert). The Bridge stablecoin acquisition is read as
+# an active bid to escape the rate-risk trap the card's own coupling structure documents as
+# load-bearing — the defining metamodernity move.
+artifact_type_in_2026: live
+# Live, decoupled from the dm_current pathology diagnosis (same pattern as aws-cloud-
+# infrastructure-2006): no Dusk-level symptoms at the whole-machine level; still growing,
+# shipping new product surfaces, and actively restructuring its own dependency profile.
+
+# ---- 3.7 temporal ----
+t_emerge: 2009
+# Y Combinator Summer 2009 batch; product work under the working name "/dev/payments."
+t_active_start: 2010
+# Delaware incorporation / formal founding, per task anchor. Public launch followed September 2011.
+t_active_end: null
+
+# ---- 3.9 lineage (standalone) ----
+# Stripe wraps the existing MM/DM card-network rails but does not succeed any single predecessor
+# in a shared identity_lineage_id cluster — no shared institutional or technical-memory chain.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: card_network_rail_access
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Leibbrandt, Gottfried; de Terán, Natasha"
+        work: "The Pay Off: How Changing the Way We Pay Changes Everything"
+        year: 2021
+        confidence: 0.85
+  - name: sponsor_bank_and_acquirer_partnerships
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Leibbrandt, Gottfried; de Terán, Natasha"
+        work: "The Pay Off: How Changing the Way We Pay Changes Everything"
+        year: 2021
+        confidence: 0.78
+  - name: venture_and_growth_equity_capital
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 6500.0    # March 2023 primary-plus-secondary raise, ~$50B valuation
+    unit: million_USD
+    year: 2023
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Financial press (Reuters/Bloomberg/WSJ, aggregate reporting)"
+        work: "Stripe funding round coverage: $6.5B raise at ~$50B valuation and employee tender offer"
+        year: 2023
+        confidence: 0.85
+  - name: software_engineering_and_compliance_talent
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Srnicek, Nick"
+        work: "Platform Capitalism"
+        year: 2017
+        confidence: 0.75
+
+outputs:
+  - name: payments_api_processing_as_a_service
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:stripe-payments-infrastructure-2010
+    directionality: bidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    origin_node: machine:stripe-payments-infrastructure-2010
+    control_actor: machine:stripe-payments-infrastructure-2010
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Leibbrandt, Gottfried; de Terán, Natasha"
+        work: "The Pay Off: How Changing the Way We Pay Changes Everything"
+        year: 2021
+        confidence: 0.85
+  - name: atlas_incorporation_and_compliance_stack
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:stripe-payments-infrastructure-2010
+    directionality: unidirectional
+    materiality: digital
+    origin_node: machine:stripe-payments-infrastructure-2010
+    control_actor: machine:stripe-payments-infrastructure-2010
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Srnicek, Nick"
+        work: "Platform Capitalism"
+        year: 2017
+        confidence: 0.75
+  - name: total_payment_volume_processed
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 1000000.0    # ~$1 trillion total payment volume, 2023 (Stripe's own year-in-review reporting)
+    unit: million_USD/yr
+    year: 2023
+    is_flow: false
+    canon_flag: "[CANON-figure; EXTRAP-precision]"
+    confidence: 0.72
+    sources:
+      - author: "Stripe, Inc."
+        work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+        year: 2024
+        confidence: 0.72
+
+target: >
+  Convert a months-long bank-and-acquirer payment-rail onboarding negotiation into a handful of
+  lines of API integration while capturing take-rate margin on the interchange it does not set;
+  extend the same abstraction logic to firm formation (Atlas) and banking (Treasury/Issuing/
+  Capital); via Bridge, attempt to extend it again to settlement paths independent of the card
+  networks the rest of the machine still depends on.
+
+# ---- couplings (intra-DM; 5) ----
+couplings:
+  - id: coupling:stripe-wraps-rails-of-visa-mastercard
+    target_id: machine:visa-mastercard-payment-rails
+    kind: wraps_rails_of
+    strength: 0.95
+    temporal_window: [2011, null]    # public launch; the "wrapping" is the machine's core function from launch
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    wave_source: wave-9-atlas
+  - id: coupling:stripe-rate-risk-exposed-to-visa-mastercard
+    target_id: machine:visa-mastercard-payment-rails
+    kind: rate_risk_exposed_to
+    strength: 0.70
+    temporal_window: [2011, null]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+    # Distinct-kind coupling to the SAME target: captures the rate-setting antagonism layered on
+    # the dependency above (live-patch §6 admits multi-coupling with distinct `kind` values).
+  - id: coupling:stripe-customer-of-aws
+    target_id: machine:aws-cloud-infrastructure-2006
+    kind: customer_of
+    strength: 0.80
+    temporal_window: [2010, null]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    wave_source: wave-9-atlas
+  - id: coupling:stripe-embedded-in-shopify-merchant-platform
+    target_id: machine:shopify-merchant-platform-2006
+    kind: embedded_in
+    strength: 0.55
+    temporal_window: [2013, null]    # Shopify Payments launched 2013, built on Stripe's processing infrastructure
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    causal_kind: structural
+    wave_source: wave-9-atlas
+    # [EXTRAP-precision] Shopify has since diversified processing partners; strength reflects a
+    # weakening but real coupling, not the near-total dependency of the visa-mastercard couplings.
+  - id: coupling:stripe-diversifies-into-stablecoin-issuer-class
+    target_id: machine:stablecoin-issuer-class
+    kind: diversifies_into
+    strength: 0.50
+    temporal_window: [2024, null]    # Bridge acquisition, October 2024
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    causal_kind: behavioral
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- cross-era couplings (DM -> MM; >=1 required; this card has 4) ----
+# P29 CHECK: all kind values are CrossEraCouplingKind (§11.19, 10 values), NOT SuccessionType.
+cross_era_couplings:
+  - id: cross_era:stripe-adapted-inheritance-bills-of-exchange
+    target_id: machine:bills-of-exchange-1300s
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2010, null]
+    strength: 0.60
+    confidence: 0.55
+    observable_signal: >
+      The bill of exchange's core innovation — severing a payment obligation from the underlying
+      trade relationship so a third party can trust and transfer it without verifying the original
+      transaction — reappears, reterritorialized into digital-API form, in Stripe's abstraction of
+      payment risk from the underlying commercial relationship: merchant and cardholder need not
+      share any prior trust; Stripe intermediates it, standing where the bill's endorsing chain of
+      merchant-bankers once stood. Asymmetric: the medieval instrument supplies none of Stripe's
+      infrastructure; the negotiability LOGIC is what is inherited. [CANON-framing; EXTRAP-strength]
+    programmer_machine_id: null   # adapted_inheritance: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: associational
+    wave_source: wave-1-cross-era-coupling-typology
+  - id: cross_era:stripe-substrate-provision-double-entry-bookkeeping
+    target_id: machine:double-entry-bookkeeping-1494
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2010, null]
+    strength: 0.85
+    confidence: 0.85
+    observable_signal: >
+      Every Stripe reconciliation record, Sigma report, and payout ledger entry — and every
+      merchant's own books ingesting Stripe's transaction data — rely on Pacioli's debit/credit
+      logic; Stripe's internal accounting substrate implements this rule-set directly. No
+      substitute reconciliation grammar exists at Stripe's scale. No backflow — Stripe does not
+      sustain double-entry bookkeeping's own operating conditions.
+    programmer_machine_id: null   # substrate_provision: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+  - id: cross_era:stripe-substrate-provision-federal-reserve-system
+    target_id: machine:federal-reserve-system-1913
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [2011, null]    # public launch; ACH payouts to merchants are core from launch
+    strength: 0.80
+    confidence: 0.82
+    observable_signal: >
+      Stripe payouts and bank-partner settlement route through ACH and Fedwire, both Federal-
+      Reserve-operated or Fed-chartered. No substitute USD settlement path exists at Stripe's
+      scale; a Fed clearing disruption halts merchant payouts within the settlement window. No
+      backflow — Stripe does not sustain Fed clearing infrastructure's own operating conditions.
+    programmer_machine_id: null   # substrate_provision: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+  - id: cross_era:stripe-adapted-inheritance-jsc-mercantile
+    target_id: machine:joint-stock-company-mercantile-1602
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2016, null]    # Atlas launch — the specific instantiation of this coupling
+    strength: 0.65
+    confidence: 0.55
+    observable_signal: >
+      Atlas's Delaware C-corp templates and standardized founder/cap-table documents reuse the
+      legal-personhood, perpetual-succession, transferable-ownership template pioneered by
+      mercantile joint-stock chartering (the VOC/EIC-era separation of firm identity from any
+      single member), compressed into a self-service API flow. The chartering FUNCTION is
+      inherited though the political-sponsorship mechanism (royal charter) is replaced by routine
+      incorporation statute; asymmetric — the older template serves Stripe's newer logic, not the
+      reverse. [CANON-framing; EXTRAP-strength]
+    programmer_machine_id: null   # adapted_inheritance: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: associational
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: pluralism_index
+    value: 2.0    # moderate: Adyen, Checkout.com, Razorpay, embedded-finance/BaaS entrants sustain pluralism
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Stripe, Inc."
+        work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+        year: 2024
+        confidence: 0.65
+    wave_source: wave-0
+  - name: push_fragmentation_count
+    value: 10   # Payments, Connect, Checkout, Radar, Atlas, Billing, Issuing, Terminal, Capital, Treasury (+Tax/Identity/Bridge beyond)
+    normalization_range: [1, 20]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Stripe, Inc."
+        work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+        year: 2024
+        confidence: 0.70
+    wave_source: wave-0
+  - name: zombie_persistence_index
+    value: 0.12   # LOW; live and growing, though the 2021-2023 valuation reset introduced mild stress
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Financial press (Reuters/Bloomberg/WSJ, aggregate reporting)"
+        work: "Stripe funding round coverage: $6.5B raise at ~$50B valuation and employee tender offer"
+        year: 2023
+        confidence: 0.70
+    wave_source: wave-0
+  - name: plasticity_demand
+    value: 0.85   # HIGH: Atlas, Treasury, Issuing, Capital, Tax, Identity, Bridge/stablecoin — sustained diversification
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Stripe, Inc."
+        work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-0
+  - name: opp_strength
+    value: 0.75   # strong: "the Stripe of X" as the default developer-first payments/infrastructure reference
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Srnicek, Nick"
+        work: "Platform Capitalism"
+        year: 2017
+        confidence: 0.70
+    wave_source: wave-1-latour
+  - name: real_virtuality_saturation
+    value: 0.58   # moderate; checkout/payment flows are pervasively mediated but a thin, largely invisible layer
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - author: "Castells, Manuel"
+        work: "The Rise of the Network Society (2nd ed.)"
+        year: 2010
+        confidence: 0.68
+    wave_source: wave-6-castells
+  - name: gravitational_weight
+    value: 0.62
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "session 3.p gravitational estimate"
+        year: 2026
+        confidence: 0.65
+    wave_source: wave-9-atlas
+  - name: pace_layer_mismatch_stress
+    value: true
+    # True by DM-Day-mid: fast product/BaaS-partnership pace vs. slow banking-charter and
+    # stablecoin-regulation pace (2024 BaaS-sector enforcement wave; MiCA and analogous
+    # stablecoin regimes still forming as Bridge integrates).
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Stripe, Inc."
+        work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+        year: 2024
+        confidence: 0.68
+    wave_source: wave-9-atlas
+
+# ---- phase snapshots (3 snapshots) ----
+phase_snapshots:
+  - id: snapshot:stripe-2010-2016-dm-dawn
+    era: DM
+    phase: dawn
+    year_range: [2010, 2016]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 3.2   # several developer-adjacent processors already extant (Braintree, WePay); moderate pluralism
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources:
+          - author: "Leibbrandt, Gottfried; de Terán, Natasha"
+            work: "The Pay Off: How Changing the Way We Pay Changes Everything"
+            year: 2021
+            confidence: 0.68
+        wave_source: wave-0
+      - name: push_fragmentation_count
+        value: 2   # core Payments API + Checkout/Connect
+        normalization_range: [1, 20]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Stripe, Inc."
+            work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+            year: 2024
+            confidence: 0.68
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.12   # pre-scale; early integrations among startups and YC-adjacent companies
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.62
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational estimate, dawn"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave-9-atlas
+    class_agency_delta:
+      Independent_developers: 0.50
+      Traditional_merchant_acquiring_banks: -0.20
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Leibbrandt, Gottfried; de Terán, Natasha"
+        work: "The Pay Off: How Changing the Way We Pay Changes Everything"
+        year: 2021
+        confidence: 0.75
+    wave_source: wave-9-atlas
+
+  - id: snapshot:stripe-2016-2021-dm-day-ascent
+    era: DM
+    phase: day
+    year_range: [2016, 2021]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 2.4   # Stripe pulls ahead in developer mindshare via Atlas/product breadth; Checkout.com/Razorpay/Adyen remain real alternatives
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Stripe, Inc."
+            work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+            year: 2024
+            confidence: 0.65
+        wave_source: wave-0
+      - name: push_fragmentation_count
+        value: 6   # + Atlas, Billing, Issuing, Terminal, Capital, Treasury
+        normalization_range: [1, 20]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Stripe, Inc."
+            work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+            year: 2024
+            confidence: 0.72
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational estimate, day-ascent"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.72   # "the Stripe of X" becomes a common cultural/press shorthand; near-default developer integration
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Srnicek, Nick"
+            work: "Platform Capitalism"
+            year: 2017
+            confidence: 0.68
+        wave_source: wave-1-latour
+    class_agency_delta:
+      Startup_founders_via_atlas: 0.45
+      Enterprise_finance_teams: 0.30
+      Traditional_merchant_acquiring_banks: -0.45
+      Sponsor_baas_partner_banks: 0.35
+    pace_layer_mismatch_stress: true   # GDPR 2018/PSD2 governance frameworks begin catching up to the BaaS product surface
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Stripe, Inc."
+        work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+        year: 2024
+        confidence: 0.75
+      - author: "Financial press (Reuters/Bloomberg/WSJ, aggregate reporting)"
+        work: "Stripe funding round coverage: ~$95B valuation (March 2021)"
+        year: 2021
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+  - id: snapshot:stripe-2021-2026-dm-day-reset-and-pivot
+    era: DM
+    phase: day
+    year_range: [2021, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 2.0   # Adyen/Checkout.com/Razorpay plus embedded-finance/BaaS entrants sustain moderate pluralism
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Stripe, Inc."
+            work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+            year: 2024
+            confidence: 0.65
+        wave_source: wave-0
+      - name: push_fragmentation_count
+        value: 10   # + Tax, Identity, Financial Connections, Bridge/stablecoin infrastructure
+        normalization_range: [1, 20]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Stripe, Inc."
+            work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+            year: 2024
+            confidence: 0.75
+        wave_source: wave-0
+      - name: zombie_persistence_index
+        value: 0.12
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Financial press (Reuters/Bloomberg/WSJ, aggregate reporting)"
+            work: "Stripe funding round coverage: $6.5B raise at ~$50B valuation and employee tender offer"
+            year: 2023
+            confidence: 0.72
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.62
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "session 3.p gravitational estimate, day-reset-and-pivot"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-9-atlas
+      - name: plasticity_demand
+        value: 0.85
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources:
+          - author: "Stripe, Inc."
+            work: "Stripe Annual Letter (Patrick Collison, year-in-review, covering 2023)"
+            year: 2024
+            confidence: 0.78
+        wave_source: wave-0
+    class_agency_delta:
+      Embedded_finance_platforms: 0.40
+      Sponsor_baas_partner_banks: -0.25
+      Stablecoin_infrastructure_entrants: 0.30
+      Traditional_merchant_acquiring_banks: -0.55
+    pace_layer_mismatch_stress: true   # BaaS-sector enforcement wave (2024) + still-forming stablecoin regulation as Bridge integrates
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.50
+      collapse: 0.08
+      disciplined: 0.27
+      transformation: 0.15
+    signposts:
+      - "stablecoin_settled_gpv_share_exceeds_5pct"
+      - "durbin_style_interchange_cap_extended_to_card_not_present_online_volume"
+      - "second_major_sponsor_bank_baas_partner_enforcement_action"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Financial/tech press (Fortune/Bloomberg/TechCrunch, aggregate reporting)"
+        work: "Stripe to acquire stablecoin infrastructure startup Bridge for ~$1.1 billion"
+        year: 2024
+        confidence: 0.80
+      - author: "Financial press (Reuters/Bloomberg/WSJ, aggregate reporting)"
+        work: "Stripe funding round coverage: $6.5B raise at ~$50B valuation and employee tender offer"
+        year: 2023
+        confidence: 0.82
+    wave_source: wave-9-atlas
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: stripe-org-delaware-c-corp-2010
+    legal_form: "Stripe, Inc. — Delaware C-corporation"
+    year_start: 2010
+    year_end: null
+    notes: "Founded by Patrick and John Collison; product work traces to Y Combinator Summer 2009 batch under the working name '/dev/payments,' formal incorporation 2010."
+  - form_id: stripe-org-europe-subsidiary-2018
+    legal_form: "Stripe Payments Europe, Limited — Irish subsidiary / EU processing hub"
+    year_start: 2018
+    year_end: null
+    notes: "[EXTRAP-precision] Approximate year; Dublin-based EU entity established to hold EU payment-institution licensing and processing as the company's European volume scaled."
+  - form_id: stripe-org-us-redomiciliation-2023
+    legal_form: "Corporate structure re-domiciliation toward the US ahead of the 2023 tender offer"
+    year_start: 2023
+    year_end: 2023
+    notes: "[EXTRAP-precision] Reported in financial press as part of preparing the March 2023 employee tender-offer liquidity event; precise legal mechanics not confidently recalled at full detail."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: stripe-gen-1-foundational-rail-wrapping
+    year_range: [2010, 2016]
+    tools:
+      - payments_api_core_2011
+      - stripe_checkout_2011
+      - stripe_connect_marketplace_payments_2012
+      - stripe_radar_ml_fraud_scoring_2014
+    era: DM
+    notes: "Public launch September 2011. Foundational abstraction layer over card-network rails; Connect extends the abstraction to platform/marketplace payment flows; Radar adds ML-based fraud scoring."
+  - generation_id: stripe-gen-2-firm-formation-and-baas
+    year_range: [2016, 2021]
+    tools:
+      - stripe_atlas_incorporation_2016
+      - stripe_billing_subscriptions_2018
+      - stripe_issuing_card_issuance_2018
+      - stripe_terminal_in_person_2018
+      - stripe_capital_lending_2019
+      - stripe_treasury_baas_2020
+    era: DM
+    notes: "Atlas (2016) extends the abstraction logic to firm formation; Issuing/Terminal/Capital/Treasury build out banking-as-a-service and in-person payment surfaces alongside the core API."
+  - generation_id: stripe-gen-3-compliance-and-rail-independence
+    year_range: [2021, 2026]
+    tools:
+      - stripe_tax_2021
+      - stripe_identity_2021
+      - stripe_financial_connections_2022
+      - bridge_stablecoin_infrastructure_acquisition_2024
+    era: DM
+    notes: "[EXTRAP-recency] Tax/Identity/Financial Connections extend the compliance-and-data-abstraction pattern; the Bridge acquisition (2024) is the machine's attempt to build settlement infrastructure independent of the card-network rails the earlier generations wrap."
+
+# ---- per-Machine DeLanda / Latour indices ----
+delanda_territorialization: 0.65   # moderate-high: API + Atlas + Treasury/Issuing integration lock-in; less than AWS's data-gravity lock-in
+delanda_coding: 0.75               # dense coding apparatus: ToS/AUP, PCI-DSS, KYC/AML, money-transmitter licensing, Atlas legal templates
+black_box_depth: 5                 # interchange pass-through, Radar risk scoring, and bank-partner routing are opaque to merchants
+purification_index: 0.45           # moderate: "simple, transparent pricing" framing while multi-layer interchange/network/FX complexity is concealed
+double_click_error: true           # the card's central claim: "seven lines of code, transparent pricing" conceals the rail complexity and rate-risk exposure it structurally carries
+opp_strength: 0.75
+proletarianization_risk: null      # DM card; field is LM-relevant per oq-6-14 patch
+
+# ---- dynamics ----
+dynamics_model: hybrid
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: instance:braintree-2007
+    name: "Braintree (PayPal-owned developer payments processor, 2007)"
+    t_active_start: 2007
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Sibling member of the developer-first payments-abstraction class; acquired by PayPal for ~$800M in 2013, operating inside PayPal's balance sheet since. Not a Stripe product."
+  - instance_id: instance:checkoutcom-2012
+    name: "Checkout.com (UK/global enterprise-focused developer-first processor, 2012)"
+    t_active_start: 2012
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Sibling class instance targeting large-enterprise volume; reported ~$40B valuation at its 2022 peak per press coverage, subsequently marked down in later internal valuations. Not a Stripe product."
+  - instance_id: instance:razorpay-2014
+    name: "Razorpay (India-focused developer-first payments abstraction layer, 2014)"
+    t_active_start: 2014
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Demonstrates the class pattern replicating in a jurisdiction with its own card/UPI rail stack — the same 'wrap the local rails behind an API' structure this card documents for Stripe. Not a Stripe product."
+  - instance_id: instance:stripe-atlas-2016
+    name: "Stripe Atlas (firm-formation-as-a-service, 2016)"
+    t_active_start: 2016
+    t_active_end: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "The card's second structural property: manufactures a share of Stripe's own future payments customers via Delaware C-corp incorporation-as-a-service."
+  - instance_id: instance:stripe-treasury-2020
+    name: "Stripe Treasury (banking-as-a-service, 2020)"
+    t_active_start: 2020
+    t_active_end: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "Embeds FDIC-insured accounts into platforms' own products via sponsor-bank partnerships — the load-bearing dependency named in the zombie_load_bearing Tension."
+  - instance_id: instance:bridge-stablecoin-acquisition-2024
+    name: "Bridge (stablecoin infrastructure startup, acquired 2024)"
+    t_active_start: 2024
+    t_active_end: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: "~$1.1B acquisition, October 2024, Stripe's largest to date; read on this card as the attempt to build settlement infrastructure independent of the card-network rails the rest of the machine still depends on. See telos_flow_contradiction Tension."
+  - name: "2023 employee tender offer / valuation reset (~$50B, down from ~$95B in 2021)"
+    t_active_start: 2023
+    t_active_end: 2023
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: historical
+    promotion_candidate: false
+    notes: "$6.5B primary-plus-secondary raise, March 2023, structured in part to fund a tender offer against expiring/vesting employee RSUs — a liquidity mechanism substituting for the IPO the company had not yet pursued."
+
+# ---- schema version ----
+schema_version: v0.1

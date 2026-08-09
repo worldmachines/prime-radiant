@@ -1,0 +1,893 @@
+# Machine Card — Plaid Financial Data Aggregator (Class, 2013)
+# Session 3.p, cluster §1.7.b (DM cluster fill). DM invisible-infrastructure sibling
+# to machine:cloudflare-internet-middleware-2010 (structural template) and
+# machine:aws-cloud-infrastructure-2006.
+# Class: "consumer financial-data aggregation layer". notable_instances: Plaid itself
+# (flagship), Yodlee, MX, Tink (Visa-owned since 2021/2022), TrueLayer.
+# Schema: schema_v0.1.md (v0.1) | Authoring guide: card-authoring-guide.md
+# Authored: 2026-08-08
+#
+# P29 NOTE: cross_era_couplings[].kind draws exclusively from CrossEraCouplingKind
+# (10 values); couplings[].kind is open-vocabulary intra-era. Era discipline: all
+# couplings[] targets below are DM (on-disk verified); all cross_era_couplings[]
+# targets are MM (on-disk verified). Never crossed.
+
+# ---- 3.1 identity / metadata ----
+id: machine:plaid-financial-data-aggregator-2013
+name: "Plaid — Consumer Financial-Data Aggregation Layer (Class, 2013)"
+description: |
+  Class card for the consumer bank-account-data aggregation layer pioneered by Plaid
+  Technologies — founded 2012 by Zach Perret and William Hockenberry as a personal-
+  finance app ("Rambler"), pivoted 2013 into B2B API infrastructure, public launch of
+  the Plaid API and Plaid Link widget 2013. This is the corpus's clearest specimen of
+  an INVISIBLE INFRASTRUCTURE machine: it sits inside hundreds of fintech apps
+  (Venmo, Robinhood, Coinbase, Chime, and more) as the connective layer between a
+  user's bank account and a third-party app's "Link your bank" flow, and almost no
+  end user can name it even while touching it routinely.
+
+  The machine's structural core is a contested extraction. Plaid's original method
+  (2013 to roughly 2018) was screen-scraping: the user hands Plaid their actual
+  online-banking username and password inside the Plaid Link widget; Plaid logs in
+  as the user and parses whatever the bank's own consumer-facing site returns. This
+  converts the customer's own banking credential into Plaid's data-access key — an
+  act the banks never authorized and could not technically distinguish from
+  credential-stuffing. It puts Plaid in a structurally adversarial-but-necessary
+  relation to the banks whose data it moves: banks bore the fraud-liability exposure
+  of unrecognized automated logins while Plaid captured the value of the resulting
+  data pipe.
+
+  The strategic arc since is domestication: migration from grey-zone credential-
+  scraping toward permissioned, tokenized bank APIs (a data-access agreement with
+  JPMorgan Chase from 2018 is the template case) and, eventually, toward a fully
+  regulated open-banking regime. The machine's own scale and its own controversies —
+  the blocked Visa acquisition and the credential-handling class action — helped
+  manufacture the political will for the rule that now governs it: the CFPB's
+  Section 1033 Personal Financial Data Rights rule (finalized October 2024), which
+  reclassifies aggregators like Plaid as regulated "data recipients."
+
+  Load-bearing episodes: the January 2020 Visa acquisition agreement (~$5.3B); the
+  DOJ's November 2020 antitrust complaint to block it, which quoted Visa's own
+  internal characterization of Plaid as a "kill zone" threat; the January 2021
+  abandonment of the deal; the 2021-2022 consolidated privacy class-action
+  settlement over credential handling; and the CFPB's Section 1033 rulemaking
+  (proposed 2023, finalized 2024). Blocked from Plaid itself, Visa acquired the
+  European aggregator Tink (announced 2021) and Mastercard acquired the US
+  aggregator Finicity (announced 2020) — the card-network duopoly reached the
+  aggregation layer through Plaid's rivals instead.
+
+  motor: push, not flywheel — argued explicitly. Plaid shows weak two-sided
+  dynamics (more bank coverage draws developers; more integrations give Plaid
+  leverage to negotiate bank access), but the "supply side" (banks) does not
+  voluntarily gain value from Plaid's growth the way sellers gain from Amazon's or
+  advertisers gain from Meta's scale. Banks experience growth as an externally
+  imposed security/liability cost, not a shared flywheel benefit — calling this
+  flywheel would launder an adversarial relation into a cooperative one.
+
+  dm_current: metamodernity — Plaid is caught in a genuine, unresolved oscillation
+  between its founding grey-zone-scraping mode and its mandated-open-banking-utility
+  mode; neither has fully displaced the other as of 2026 (screen-scraping fallback
+  persists for banks without published APIs). This is the ennervated-necromancy
+  synthesis-attempt signature, distinct from late_modernity's energetic-zombie
+  pattern (Visa/Mastercard's unreformed 1958 topology) and from a clean divergentism
+  read, which would understate the unresolved credential-security and antitrust
+  baggage still attached to the machine.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:jpmorgan-chase-fortress-balance-sheet-2000
+    claim: Plaid's founding method required fintech-app users to type their real
+      online-banking username and password into a third-party widget, converting
+      each customer's own credential into Plaid's data-access key without any
+      action by, or liability protection from, the issuing bank whose
+      fortress-balance-sheet security posture depends on controlling that surface.
+    rupture_signal: The share of Plaid's live connections to JPMorgan Chase routed
+      through Chase's tokenized OAuth API (rather than legacy credential-based
+      access) crossing the threshold Chase has publicly set for retiring scraping.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:visa-mastercard-payment-rails
+    claim: Blocked by the DOJ from acquiring Plaid directly in 2020-2021, Visa and
+      Mastercard achieved the same vertical move into account-data aggregation
+      anyway by acquiring Plaid's own direct competitors (Visa-Tink 2021,
+      Mastercard-Finicity 2020) — antitrust enforcement changed who owns the
+      aggregation layer without preventing the duopoly from entering it.
+    rupture_signal: A renewed acquisition offer for Plaid itself by a card-network-
+      scale acquirer, or a marked divergence between Plaid's growth trajectory and
+      Tink's/Finicity's post-acquisition trajectories.
+    phase: rupturing
+  - kind: telos_flow_contradiction
+    counterparty: machine:us-new-deal-admin-state-1933
+    claim: Plaid's product telos — link the maximum number of bank accounts with
+      minimum friction — runs directly against the consumer-financial-protection
+      telos the CFPB's Section 1033 rule now enforces, which requires minimizing
+      unauthorized secondary use of exactly the data flow Plaid depends on
+      maximizing.
+    rupture_signal: A CFPB enforcement action or fine against Plaid (or a
+      comparable aggregator) for a Section 1033 violation, or the "data recipient"
+      registration deadline passing without registration.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: machine:eu-gdpr-regulatory-apparatus-2018
+    claim: Plaid's decade of unregulated, frictionless third-party bank-data
+      access proved the commercial viability of exactly the practice European
+      open banking and Section 1033 then formalized as the legitimate default —
+      Plaid's own grey-zone success incubated the permissioned-utility regime now
+      displacing grey-zone intermediaries like Plaid's original self.
+    rupture_signal: Direct bank-to-app connections built to the FDX data-sharing
+      standard (bypassing third-party aggregators entirely) reaching a majority of
+      covered US financial institutions.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+canon_flag: "[CANON]"
+sources:
+  - author: "United States Department of Justice"
+    work: "Complaint, United States v. Visa Inc. (D.D.C., filed November 5, 2020 — action to block the proposed Visa-Plaid acquisition)"
+    year: 2020
+    confidence_class: High
+    confidence: 0.90
+  - author: "Consumer Financial Protection Bureau"
+    work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+    year: 2024
+    confidence_class: High
+    confidence: 0.90
+  - author: "European Parliament and Council of the European Union"
+    work: "Directive (EU) 2015/2366 on payment services in the internal market (PSD2)"
+    year: 2015
+    confidence_class: High
+    confidence: 0.88
+  - author: "Plaintiffs and Plaid Inc."
+    work: "In re Plaid Inc. Privacy Litigation — consolidated class action settlement (N.D. Cal.), approved 2022"
+    year: 2022
+    confidence_class: Medium-High
+    confidence: 0.72
+  - author: "Swartz, Lana"
+    work: "New Money: How Payment Became Social Media"
+    year: 2020
+    confidence_class: High
+    confidence: 0.82
+  - author: "Zuboff, Shoshana"
+    work: "The Age of Surveillance Capitalism"
+    year: 2019
+    confidence_class: High
+    confidence: 0.80
+confidence: 0.80
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+# Identity grammar is the API-normalization / credential-mediation layer, not the
+# cloud servers it runs on (AWS substrate) — same logic as Cloudflare's card.
+substrate:
+  - incorporeal   # API schema, OAuth token exchange, data-normalization pipeline
+  - cognitive     # ML-driven identity verification, fraud/risk scoring (Signal)
+  - semiotic      # account/transaction records read through incumbent-banking
+                   # ledger grammar; TOS/consent-flow language
+plasticity: plastic
+# Pivoted Rambler -> API infra (2013); repeated product expansion (Income,
+# Investments, Liabilities, Transfer 2020, Signal 2020, Layer 2023); forced
+# migration of its own core access method (scraping -> APIs).
+has_interiority: true
+# Plaid Portal / internal dashboards track API call volume, per-institution
+# connection success rate; Signal is itself a self-monitoring fraud product.
+actant_type: organization
+mode_set:
+  - TEC   # API/data-pipeline technical layer
+  - ORG   # venture-backed private corporation; developer-facing organizational form
+  - LAW   # increasingly defined by CFPB registration, DOJ antitrust precedent, PSD2
+gravitational_weight: 0.42
+# MEDIUM-LOW: [EXTRAP] no citable ranking source exists (Plaid is private;
+# connection counts unaudited). A real chokepoint for US fintech bank-linking, but
+# one of several competing aggregators (unlike Visa/Mastercard's near-duopoly) with
+# an eroding OPP. Below Cloudflare (0.75), far below Visa/Mastercard (0.88).
+# gravitational_type DERIVED — do NOT set.
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+# Data-pipe infrastructure pace layer, matching Cloudflare and Visa/Mastercard:
+# the account-linking topology changes on multi-year cycles, slower than the
+# commerce-pace fintech apps built on top of it.
+regime: complex
+machine_lifespan: 45
+# [EXTRAP] Shorter than Visa/Mastercard (150yr) and Cloudflare (60yr): Plaid's
+# intermediary function is the most directly threatened by disintermediation in
+# this cluster — CFPB 1033 and bank-direct FDX APIs both target exactly its
+# function. 45yr = 2013-2058 estimate.
+motor: push
+# DM default; see description for the explicit argument against flywheel — banks
+# do not gain value from Plaid's growth the way a true flywheel's supply side does.
+motor_secondary: null
+heavy_or_light: light
+# Owns no bank branches, payment rails, or settlement infrastructure — owns the
+# normalization/credential-mediation software layer on cloud infra it doesn't own.
+dm_current: metamodernity
+# See description: ennervated-necromancy synthesis-attempt signature (unresolved
+# oscillation grey-zone-scraping origin <-> mandated-open-banking destination).
+artifact_type_in_2026: live
+# Operationally live in 2026 (corpus convention: artifact_type tracks operational
+# vitality, not the dm_current pathology label — cf. Cloudflare, Visa/Mastercard).
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: cfpb_1033_open_banking_regulatory_domestication
+    target_regimes: ["screen-scraping-access-model", "third-party-data-access-legitimacy"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - name: bank_direct_api_fdx_disintermediation_threat
+    target_regimes: ["third-party-aggregator-necessity", "plaid-obligatory-passage-point"]
+    intensity: 0.55
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - name: consumer_credential_security_and_liability_pressure
+    target_regimes: ["screen-scraping-practice", "consumer-financial-data-privacy-norms"]
+    intensity: 0.60
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+pressure_response: reform
+# Built permissioned tokenized bank APIs and registered under CFPB 1033 as a
+# "data recipient" — reform of access method, not restructuring or collapse.
+transition_pathway: de_alignment_re_alignment
+# Credential-based screen-scraping de-aligns; tokenized OAuth bank-partnership
+# APIs re-align — same pattern as EMV chip migration on the Visa/Mastercard card.
+geels_level: regime
+# Operates at MLP regime level within the DM-Day fintech-infrastructure landscape.
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+# Founded 2013 into an already-disintegrative cycle for DM-Day financial
+# infrastructure: regulatory siege, consolidation via proxy-acquisition, litigation.
+wallerstein_position_geographic: core
+# HQ San Francisco, CA.
+wallerstein_position_functional: core
+# Core for the US fintech-integration layer specifically, though narrower and more
+# contested than Visa/Mastercard's near-duopoly: competes with Yodlee, MX, Tink
+# (Visa-owned), Finicity (Mastercard-owned), TrueLayer for the same function.
+# ---- 3.7 temporal ----
+t_emerge: 2012
+# Founded 2012 by Zach Perret and William Hockenberry as "Rambler."
+t_active_start: 2013
+# Pivot to the Plaid API + Plaid Link developer product; first integrations.
+t_active_end: null
+# ---- 3.9 lineage ----
+# STANDALONE CLASS CARD. The Rambler-to-Plaid pivot is a product pivot within the
+# same corporate entity, not a typology-break lineage spawn.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: "customer_bank_credentials_or_oauth_token_via_plaid_link"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:plaid-financial-data-aggregator-2013
+    directionality: unidirectional
+    materiality: digital
+    latency: 0.05
+    temporal_signature: "real-time (at account-link event)"
+    origin_node: null
+    destination_node: machine:plaid-financial-data-aggregator-2013
+    control_actor: machine:plaid-financial-data-aggregator-2013
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "United States Department of Justice"
+        work: "Complaint, United States v. Visa Inc. (D.D.C., filed November 5, 2020)"
+        year: 2020
+        confidence: 0.88
+  - name: "incumbent_bank_backend_account_and_transaction_records"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:plaid-financial-data-aggregator-2013
+    directionality: unidirectional
+    materiality: digital
+    latency: 0.5
+    temporal_signature: "near-real-time to daily batch, institution-dependent"
+    origin_node: null
+    destination_node: machine:plaid-financial-data-aggregator-2013
+    control_actor: machine:plaid-financial-data-aggregator-2013
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Consumer Financial Protection Bureau"
+        work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+        year: 2024
+        confidence: 0.85
+  - name: "venture_and_strategic_equity_capital"
+    flow_type: capital
+    commodity: capital_florin
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "TechCrunch"
+        work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+        year: 2021
+        confidence: 0.75
+    # [STUB] Aggregate lifetime capital raised is unaudited; per-round figures
+    # given in phase_snapshots.throughputs instead of an invented lifetime total.
+outputs:
+  - name: "normalized_account_auth_identity_balance_api"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Consumer Financial Protection Bureau"
+        work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+        year: 2024
+        confidence: 0.85
+  - name: "normalized_transaction_and_cashflow_data_stream"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:plaid-financial-data-aggregator-2013
+    directionality: unidirectional
+    materiality: digital
+    latency: 0.05
+    temporal_signature: "near-real-time"
+    origin_node: machine:plaid-financial-data-aggregator-2013
+    destination_node: null
+    control_actor: machine:plaid-financial-data-aggregator-2013
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "United States Department of Justice"
+        work: "Complaint, United States v. Visa Inc. (D.D.C., filed November 5, 2020)"
+        year: 2020
+        confidence: 0.85
+  - name: "identity_and_fraud_risk_signal_scores"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:plaid-financial-data-aggregator-2013
+    directionality: unidirectional
+    materiality: digital
+    latency: 0.1
+    temporal_signature: "real-time (at transaction-authorization event)"
+    origin_node: machine:plaid-financial-data-aggregator-2013
+    destination_node: null
+    control_actor: machine:plaid-financial-data-aggregator-2013
+    is_blocked: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "TechCrunch"
+        work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+        year: 2021
+        confidence: 0.60
+    # Plaid's Signal fraud-risk product (~2020); [EXTRAP] on exact date confidence.
+  - name: "developer_and_enterprise_subscription_and_per_call_fees"
+    flow_type: capital
+    commodity: capital_florin
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "TechCrunch"
+        work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+        year: 2021
+        confidence: 0.55
+    # [STUB] Plaid is privately held; aggregate revenue undisclosed as of 2026 —
+    # omitted per brief instruction rather than invented.
+target: >
+  Build a normalized, universal API layer over heterogeneous bank backends so any
+  fintech app can link a user's bank account in minutes; monetize via per-connection
+  / per-API-call developer and enterprise fees; migrate the access method from
+  credential-based screen-scraping toward permissioned, tokenized bank APIs as banks
+  and regulators force the transition; survive the CFPB Section 1033 "data
+  recipient" regime as a going concern rather than being disintermediated by direct
+  bank-to-app APIs.
+# ---- intra-era couplings (DM <-> DM) ----
+couplings:
+  - id: coupling:plaid-attempted-acquisition-by-visa
+    target_id: machine:visa-mastercard-payment-rails
+    # ON DISK -- DM -- intra-era. Jan. 2020 Visa agreed to acquire Plaid (~$5.3B);
+    # DOJ sued Nov. 2020 (Sherman Act §2); deal abandoned Jan. 2021.
+    kind: attempted_acquisition_by
+    strength: 0.75
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [2020, 2021]
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - id: coupling:plaid-adjacent-rival-visa-mastercard
+    target_id: machine:visa-mastercard-payment-rails
+    # ON DISK -- DM -- intra-era. Distinct 2nd coupling per brief guidance:
+    # ongoing rivalry after the acquisition attempt. Visa acquired Tink (2021);
+    # Mastercard acquired Finicity (2020) -- both Plaid rivals -- reaching the
+    # aggregation layer by proxy.
+    kind: adjacent_infrastructure_rival_of
+    strength: 0.50
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    causal_kind: associational
+    temporal_window: [2021, null]
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - id: coupling:plaid-permissioned-data-access-with-jpmorgan-chase
+    target_id: machine:jpmorgan-chase-fortress-balance-sheet-2000
+    # ON DISK -- DM -- intra-era. JPMorgan Chase among the first major US banks to
+    # sign a tokenized data-access agreement with Plaid (2018), replacing
+    # credential scraping for Chase-linked accounts -- template case for the
+    # whole domestication arc.
+    kind: permissioned_data_access_agreement_with
+    strength: 0.70
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [2018, null]
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - id: coupling:plaid-regulated-by-eu-gdpr
+    target_id: machine:eu-gdpr-regulatory-apparatus-2018
+    # ON DISK -- DM -- intra-era. 2020 EU/UK expansion puts Plaid's data handling
+    # under GDPR + the PSD2 open-banking regime GDPR overlaps with; GDPR Art. 20
+    # data-portability is the European analogue to what Section 1033 later did.
+    kind: regulated_by
+    strength: 0.55
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    causal_kind: structural
+    temporal_window: [2020, null]
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+# ---- cross-era couplings (DM -> MM; >=1 required; this card has 4) ----
+# P29: all kind values below are CrossEraCouplingKind, NOT SuccessionType.
+cross_era_couplings:
+  - id: cross-era:plaid-substrate-provision-double-entry-bookkeeping
+    target_id: machine:double-entry-bookkeeping-1494
+    # ON DISK -- MM != DM (VERIFIED cross-era)
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2013, null]
+    strength: 0.80
+    severity_scalar: 0.60
+    confidence: 0.78
+    observable_signal: >
+      Every Plaid Auth/Balance/Transactions API response is structured around
+      debit/credit ledger primitives (signed transaction amounts, running balance)
+      tracing directly to the double-entry grammar formalized by Pacioli (1494);
+      no bank record Plaid normalizes is structured any other way.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+  - id: cross-era:plaid-zombie-dependency-federal-reserve-1913
+    target_id: machine:federal-reserve-system-1913
+    # ON DISK -- MM != DM (VERIFIED cross-era)
+    kind: zombie_dependency
+    path_type: technological
+    temporal_window: [2020, null]
+    strength: 0.62
+    severity_scalar: 0.55
+    confidence: 0.68
+    observable_signal: >
+      Plaid's Transfer product (2020) initiates ACH payments clearing through
+      Federal Reserve FedACH/Fedwire settlement -- no Plaid money-movement product
+      functions without this substrate. The Fed-1913 cannot reproduce its founding
+      gold-standard conditions yet continues to supply the dollar-clearing OPP
+      Plaid's newer product depends on.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+  - id: cross-era:plaid-hostile-inheritance-progressive-era-trust-busting
+    target_id: machine:mm-22-progressive-era-trust-busting-1890
+    # ON DISK -- MM != DM (VERIFIED cross-era)
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2020, null]
+    strength: 0.72
+    severity_scalar: 0.70
+    confidence: 0.80
+    observable_signal: >
+      DOJ's Nov. 2020 complaint against the Visa-Plaid deal -- filed under Sherman
+      Act §2 doctrine descended from the 1890 Act's trust-busting tradition --
+      quoted Visa's own "kill zone" characterization of Plaid. The deal was
+      abandoned Jan. 2021 without a ruling: the 1890-lineage doctrine's mere
+      invocation blocked the newer machine's planned absorption.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+  - id: cross-era:plaid-zombie-dependency-us-new-deal-admin-state
+    target_id: machine:us-new-deal-admin-state-1933
+    # ON DISK -- MM != DM (VERIFIED cross-era)
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [2024, null]
+    strength: 0.75
+    severity_scalar: 0.68
+    confidence: 0.78
+    observable_signal: >
+      The CFPB -- created by Dodd-Frank (2010) as heir to New-Deal-era consumer-
+      protection statutory design -- finalized Section 1033 in October 2024,
+      reclassifying Plaid as a regulated "data recipient." The rule invokes
+      authority genealogically descended from the New Deal settlement even though
+      the 1933 emergency-mobilization conditions that produced it no longer exist.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+# ---- 3.10 state variables ----
+state_variables:
+  - name: pluralism_index
+    value: 0.45
+    # MEDIUM: competitive aggregator market (Plaid, MX, Yodlee, Tink, Finicity,
+    # TrueLayer), but two large rivals are now card-network subsidiaries.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.68
+    sources:
+      - author: "TechCrunch"
+        work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+        year: 2021
+        confidence: 0.65
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - name: capture_resistance_index
+    value: 0.45
+    # MEDIUM-LOW: privately held, founder/VC governance, but operating envelope
+    # increasingly defined by CFPB registration and standing DOJ antitrust
+    # precedent from the blocked acquisition.
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Consumer Financial Protection Bureau"
+        work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+        year: 2024
+        confidence: 0.65
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - name: zombie_persistence_index
+    value: 0.12
+    # LOW: still evolving product surface and access method -- consistent with
+    # metamodernity (oscillating synthesis) rather than late_modernity (stalled).
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: "TechCrunch"
+        work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+        year: 2021
+        confidence: 0.60
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - name: plasticity_demand
+    value: 0.75
+    # HIGH: forced migration scraping -> permissioned APIs; forced CFPB 1033
+    # compliance build-out; forced revenue diversification (Transfer, Signal).
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Consumer Financial Protection Bureau"
+        work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - name: opp_strength
+    value: 0.55
+    # MEDIUM: OPP status for "connect a bank account" was very strong 2013-2020,
+    # eroding as banks build direct FDX-standard APIs. Below Cloudflare (0.70),
+    # well below Visa/Mastercard (0.82).
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - author: "Consumer Financial Protection Bureau"
+        work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+        year: 2024
+        confidence: 0.65
+    wave_source: wave1-latour
+  - name: gravitational_weight
+    value: 0.42
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "TechCrunch"
+        work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+        year: 2021
+        confidence: 0.60
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+# ---- phase snapshots (2 snapshots) ----
+phase_snapshots:
+  - id: snapshot:plaid-2013-2019-dm-dawn-scraping-era
+    era: DM
+    phase: dawn
+    year_range: [2013, 2019]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: pluralism_index
+        value: 0.60
+        # Higher pluralism pre-consolidation: Yodlee still dominant incumbent; no
+        # card-network ownership of any aggregator yet.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "TechCrunch"
+            work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+            year: 2021
+            confidence: 0.60
+        wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+      - name: capture_resistance_index
+        value: 0.65
+        # MEDIUM-HIGH pre-litigation, pre-CFPB-rule: founder/VC-controlled.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "TechCrunch"
+            work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+            year: 2021
+            confidence: 0.58
+        wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+      - name: gravitational_weight
+        value: 0.15
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "TechCrunch"
+            work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+            year: 2021
+            confidence: 0.55
+        wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+    class_agency_delta:
+      Fintech-App-Developers: 0.40   # lowered bank-linking integration cost from months to days
+      Incumbent-Retail-Banks: -0.20   # lost control of the credential security perimeter
+      Legacy-Enterprise-Aggregators-Yodlee: -0.15   # undercut by Plaid's developer-first API
+    throughputs:
+      - name: "Plaid Series C financing (Dec. 2018; strategic investors incl. Visa, Mastercard, American Express)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 250.0
+        unit: million_USD
+        year: 2018
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "TechCrunch"
+            work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+            year: 2021
+            confidence: 0.75
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - author: "TechCrunch"
+        work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+        year: 2021
+        confidence: 0.70
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+  - id: snapshot:plaid-2019-2026-dm-day-domestication-era
+    era: DM
+    phase: day
+    year_range: [2019, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.40
+        # Lower: post-DOJ-suit precedent, post-privacy-settlement, approaching
+        # mandatory CFPB 1033 registration.
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.70
+        sources:
+          - author: "Consumer Financial Protection Bureau"
+            work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+            year: 2024
+            confidence: 0.72
+        wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+      - name: opp_strength
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.62
+        sources:
+          - author: "Consumer Financial Protection Bureau"
+            work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+            year: 2024
+            confidence: 0.62
+        wave_source: wave1-latour
+      - name: pace_layer_mismatch_stress
+        value: true
+        # TRUE by 2020+: governance-pace regulatory action (DOJ suit 2020, CFPB
+        # rulemaking 2023-2024) applied to an infrastructure-pace topology
+        # mid-transition.
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Consumer Financial Protection Bureau"
+            work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+            year: 2024
+            confidence: 0.78
+        wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+    class_agency_delta:
+      Fintech-App-Developers: 0.35    # still net positive, smaller margin now that alternatives exist
+      Incumbent-Retail-Banks: 0.10    # regained agency via permissioned tokenized APIs
+      Consumers: 0.20                  # CFPB 1033 grants explicit access/portability/revocation rights
+      Regulated-Data-Recipients-incl-Plaid: -0.15   # new compliance burden
+    throughputs:
+      - name: "Plaid Series D financing (Apr. 2021, ~$13.4B valuation)"
+        flow_type: capital
+        commodity: capital_florin
+        quantity: 425.0
+        unit: million_USD
+        year: 2021
+        is_flow: false
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "TechCrunch"
+            work: "Coverage of Plaid Series C (Dec. 2018) and Series D (Apr. 2021) financing rounds"
+            year: 2021
+            confidence: 0.80
+    archetype_distribution:
+      continuation: 0.35
+      collapse: 0.05
+      disciplined: 0.45
+      transformation: 0.15
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 1
+    signposts:
+      - "cfpb_1033_compliance_deadline_passes_with_plaid_registered_as_data_recipient"
+      - "bank_direct_fdx_api_adoption_share_exceeds_plaid_screen_scraping_share"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Consumer Financial Protection Bureau"
+        work: "Required Rulemaking on Personal Financial Data Rights (Section 1033), Final Rule"
+        year: 2024
+        confidence: 0.80
+      - author: "United States Department of Justice"
+        work: "Complaint, United States v. Visa Inc. (D.D.C., filed November 5, 2020)"
+        year: 2020
+        confidence: 0.85
+    wave_source: wave-1.7b-dm-cluster-financial-data-aggregation
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-plaid-rambler-2012-consumer-app
+    legal_form: "Plaid Technologies, Inc. (Delaware C-corp) -- pre-pivot consumer personal-finance app ('Rambler')"
+    year_start: 2012
+    year_end: 2013
+    notes: "Founded 2012 by Zach Perret and William Hockenberry as a consumer personal-finance app; did not gain traction."
+  - form_id: org-form-plaid-b2b-api-pivot-2013
+    legal_form: "Plaid Technologies, Inc. -- venture-backed private B2B API infrastructure company"
+    year_start: 2013
+    year_end: null
+    notes: "Pivoted 2013 to developer-facing bank-data API + Plaid Link. Privately held through Series A-D (2013-2021); no IPO as of 2026, unlike Visa, Mastercard, and Cloudflare."
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-plaid-gen1-2013-2018-scraping-era
+    year_range: [2013, 2018]
+    tools:
+      - screen_scraping_credential_based_access_2013
+      - plaid_link_widget_2013
+      - core_auth_balance_transactions_api_2013
+    era: DM
+    notes: "Foundational credential-based screen-scraping access method; Plaid Link widget embedded directly in partner fintech apps."
+  - generation_id: tools-plaid-gen2-2018-2026-permissioned-era
+    year_range: [2018, 2026]
+    tools:
+      - tokenized_oauth_bank_partnership_api_2018
+      - plaid_transfer_ach_2020
+      - plaid_signal_fraud_score_2020
+      - plaid_layer_identity_network_2023
+      - cfpb_1033_data_recipient_registration_2024
+    era: DM
+    notes: "Permissioned tokenized bank-partnership APIs (JPMorgan Chase 2018 template); money-movement and fraud-scoring product expansion; CFPB 1033 compliance layer."
+# ---- per-Machine DeLanda / Latour indices ----
+delanda_territorialization: 0.40
+# MEDIUM-LOW: no lock-in comparable to Visa/MC's BIN namespace or Cloudflare's DNS
+# lock-in, but integrated fintech apps face real switching costs.
+delanda_coding: 0.60
+# MEDIUM: API contracts and developer ToS formally coded, less monumentally
+# formalized than Visa's Operating Regulations.
+black_box_depth: 3
+# Bank backend -> Plaid normalization/ML layer -> fintech app. End users cannot
+# see credential-handling, scraping-vs-API routing, or risk-scoring logic.
+purification_index: 0.35
+# MEDIUM-LOW: markets itself as neutral "plumbing," but litigation reveals
+# embedded fraud-liability-shifting and data-monetization agency.
+double_click_error: true
+# Regularly presented as invisible, neutral connectivity, while litigation
+# exposed significant embedded agency behind that presentation.
+opp_strength: 0.55
+dynamics_model: hybrid
+# SCM for the structural bank/regulator/Plaid coupling; SD for fintech-app
+# adoption dynamics; ABM-adjacent framing for aggregator-market consolidation.
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Plaid Technologies, Inc."
+    t_active_start: 2013
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Flagship instance. Founded 2012 as "Rambler"; pivoted 2013. Privately held;
+      Series D (Apr. 2021, ~$425M at ~$13.4B valuation). DOJ blocked the Visa
+      acquisition 2020-2021. CFPB Section 1033 "data recipient" registration
+      expected 2024-2026.
+  - instance_id: null
+    name: "Yodlee (Envestnet | Yodlee)"
+    t_active_start: 1999
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Founded 1999 -- earliest large-scale account aggregator, predating Plaid
+      by 14 years. IPO 2014; acquired by Envestnet 2015. Enterprise-sales-cycle,
+      bank-facing model; slower developer integration than Plaid's API-first
+      approach.
+  - instance_id: null
+    name: "MX Technologies"
+    t_active_start: 2010
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Founded 2010 in Lehi, Utah. Privately held; positions itself as more
+      bank-friendly / permissioned-first than Plaid's original scraping model.
+      Direct Plaid competitor; not acquired by a card network.
+  - instance_id: null
+    name: "Tink AB (Visa-owned since 2022)"
+    t_active_start: 2012
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Founded 2012 in Stockholm. European open-banking aggregator built
+      PSD2-native. Acquired by Visa (announced June 2021, closed 2022) -- the
+      clearest evidence for the coupling_divergence Tension entry: Visa's direct
+      absorption of a Plaid rival after the DOJ blocked the Plaid deal itself.
+  - instance_id: null
+    name: "TrueLayer"
+    t_active_start: 2016
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: push
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >
+      Founded 2016 in London by Francesco Simoneschi and Luca Martinetti.
+      UK/EU open-banking-native aggregator built directly on PSD2 permissioned
+      rails from founding -- never had a screen-scraping era. The clearest "born
+      already domesticated" counter-case to Plaid's contested-origin story.
+# ---- schema version ----
+schema_version: v0.1
