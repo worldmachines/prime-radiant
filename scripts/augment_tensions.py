@@ -204,13 +204,19 @@ def validate_tensions_response(text: str) -> TensionsValidationResult:
         text,
         re.MULTILINE | re.IGNORECASE,
     )
+    # A '|' in kind/phase means the enum menu was copied instead of resolved
+    # (e.g. "kind: telos_flow_contradiction |") — observed in 17/255 cards.
+    if placeholder is None:
+        placeholder = re.search(
+            r"((?:kind|phase):[^\n]*\|)", text
+        )
     if placeholder:
+        offending = placeholder.group(1) or placeholder.group(0)
         return TensionsValidationResult(
             False,
-            "placeholder counterparty "
-            f"({placeholder.group(1)!r}) — name the actual counterparty "
-            "(an on-disk card id, or a short free-text NAME like "
-            "'Westphalian sovereign states')",
+            f"unresolved placeholder ({offending!r}) — pick ONE value per "
+            "field (no '|' menus, no 'free text' literals); counterparty is "
+            "an on-disk card id or a short free-text NAME",
         )
     return TensionsValidationResult(True, item_count=valid_items)
 
