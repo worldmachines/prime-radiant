@@ -1,0 +1,764 @@
+# Machine Card — Hindu/Vedic Pañcāṅga (Lunisolar Almanac-Machine Class)
+# Bucket: session 3.t, cluster §1.7.f cultural/cosmological/ritual/festival machines
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Exemplars: buddhist-sangha-monastic-economy-500bce.yaml, roman-catholic-church-tridentine-1545.yaml
+# Authored: 2026-08-09
+
+# ---- 3.1 identity / metadata ----
+id: machine:hindu-vedic-panchanga-calendar-class
+name: "Hindu/Vedic Pañcāṅga (Lunisolar Almanac-Machine Class)"
+description: >-
+  Class card for the pañcāṅga (Sanskrit: "five limbs") as a computational, not tabular,
+  lunisolar almanac-machine: a distributed pipeline of astronomer-astrologer (jyotiṣī)
+  households — later joined by print presses and, later still, ephemeris software — that
+  RECOMPUTES five interlocking quantities (tithi, vāra, nakṣatra, yoga, karaṇa) per locality
+  and per siddhānta (astronomical-doctrinal) tradition to yield the ritually and
+  agriculturally auspicious time. Unlike the Gregorian calendar (one global rule, one
+  answer), the pañcāṅga has no single canonical output: competing regional and
+  doctrinal lineages can and do disagree on the calendar date of the same festival in the
+  same year, at the same location. That irreducible plurality — not error, not incompleteness,
+  but a structural feature of a machine that recomputes rather than looks up — is this card's
+  signature.
+
+  t_active_start = 400 CE (Sūrya Siddhānta redaction period, ca. 400-600 CE per Pingree 1981's
+  periodization of the "old Sūrya Siddhānta" as a 4th-5th c. CE Indo-Hellenistic synthesis text).
+  This is chosen over the much older Vedāṅga Jyotiṣa (ca. 1200-1300 BCE per Sen & Shukla 1985) as
+  the card's founding anchor because the Vedāṅga system is a cruder, five-year yuga-cycle
+  luni-solar reckoning without the trigonometric planetary-position apparatus that makes the
+  pañcāṅga's five limbs jointly computable — it is a different, simpler machine, not this
+  machine's infancy. The Sūrya Siddhānta redaction is the earliest point at which the
+  card's actual computational grammar (mean planetary longitudes → tithi/nakṣatra/karaṇa/yoga
+  derivation) is attested in a form recognizable in every later siddhānta and karaṇa manual
+  down to the present. [EXTRAP-threshold]: the exact redaction decade is disputed among
+  historians of Indian astronomy; 400 is a defensible lower-bound anchor, not a precise date.
+
+  STRUCTURAL MECHANISM: SIDDHĀNTA (astronomical doctrine) → LOCAL RECOMPUTATION → FIVE-LIMB
+  OUTPUT → RITUAL/AGRICULTURAL SCHEDULING.
+  (1) A siddhānta (or, later, a karaṇa practical-manual derived from one) supplies mean
+  planetary longitude formulae for the sun and moon. (2) A jyotiṣī (traditionally a
+  household lineage occupation, not a centralized office) recomputes the five limbs for a
+  specific latitude/longitude and calendar epoch: tithi (lunar day, the moon's elongation
+  from the sun in 12-degree steps), vāra (weekday), nakṣatra (lunar mansion, the moon's
+  position among 27 asterisms), yoga (sum of solar+lunar longitude, 27-fold), and karaṇa
+  (half-tithi, 11-fold cycle). (3) The five-limb output determines muhūrta (auspicious
+  timing) for weddings, temple consecrations, agricultural sowing/harvest, and festival
+  dates. (4) Because step (2) is a LOCAL RECOMPUTATION rather than a lookup against a single
+  published table, and because siddhānta traditions diverge on planetary constants, there is
+  no machine-wide canonical answer — only locally and doctrinally coherent answers.
+
+  THE DṚK-GAṆITA vs. SŪRYA-SIDDHĀNTIC SCHISM (the card's genuine live fault line): the
+  classical siddhāntas encode MEAN planetary longitudes fixed at their redaction epoch. Over
+  centuries these mean values drift from the TRUE (observed) positions of the sun and moon —
+  a documented, measurable astronomical error (Burgess 1860's critical apparatus to the Sūrya
+  Siddhānta translation already flags the drift; Plofker 2009 traces the mathematics).
+  The dṛk-gaṇita ("observation-based computation") reform tradition corrects planetary
+  positions against actual observed sky positions rather than inherited mean values.
+  Both traditions remain in active use: many regional panjikas (almanacs) still compute from
+  inherited siddhāntic mean values; others, and most modern software/app panchangs, compute
+  dṛk-gaṇita. The two methods can diverge by more than a day on tithi/nakṣatra boundaries in
+  a given year — meaning the SAME festival can fall on different calendar dates depending on
+  which panjika a household consults. This is not a data-quality bug; it is the machine
+  working as designed, with no administering body empowered to declare a winner.
+
+  THE AYANĀṂŚA QUESTION (unresolved): the pañcāṅga uses the SIDEREAL zodiac (fixed against
+  the star field), which requires an ayanāṃśa (precession correction) to relate it to the
+  tropical/seasonal year. Three ayanāṃśa conventions remain in concurrent use: Lahiri
+  (the government-adopted standard since the 1955 Calendar Reform Committee), Raman, and
+  Krishnamurti (KP). Different ayanāṃśa choices shift nakṣatra and rāśi (zodiac-sign)
+  boundaries by roughly a degree relative to each other, compounding the dṛk-gaṇita/siddhāntic
+  divide with a second, orthogonal source of disagreement.
+
+  STATE LEGIBILITY VS. RITUAL CAPTURE (the best thing on this card): the Government of India's
+  1955 Calendar Reform Committee, chaired by physicist Meghnad Saha, was convened explicitly
+  to resolve this plurality — Independent India inherited over thirty regional calendars in
+  concurrent civil use. The Committee's Rāṣṭrīya Pañcāṅga ("National Calendar", the Śaka-era
+  civil calendar, formally adopted 22 March 1957 per the Gazette of India, used since on All
+  India Radio and government publications) succeeded completely as a CIVIL standard and failed
+  almost completely as a RITUAL one: temple authorities, regional panjika publishing lineages,
+  and household jyotiṣī practice overwhelmingly continued computing festival dates from their
+  own siddhānta/dṛk-gaṇita traditions rather than the Committee's dṛk-gaṇita-based national
+  calendar. A rationalizing state-legibility project (Scott 1998's frame applies precisely)
+  captured the machine's civil-administrative face and could not capture its actual — ritual —
+  function. See the heretic_incubation tension below.
+
+  THE PRINTED PANJIKA (substrate change without lineage break): from the 19th c. onward,
+  Bengali, Tamil, Marathi, and Gujarati panjika presses (e.g. the long-running Bengali
+  Viśuddha Siddhānta Pañjikā publishing tradition, Kolkata) replaced household manuscript
+  computation with annual mass-printed almanacs — a substrate change (manuscript/oral →
+  movable/lithographic print) that did NOT trigger a lineage break under the discrimination
+  rule: input categories (siddhānta formulae), output categories (the five limbs), and
+  coding (the computational grammar) all remain recognizable across the print transition.
+  See `tool_set_generations` below and the parallel_class coupling to
+  machine:info-substrate-print-gutenberg-1450 (an independent, not derivative, print
+  tradition — Indic block-printing of religious/almanac texts substantially predates
+  Gutenberg, but post-1450 the two print traditions ran as structurally parallel machines).
+
+  DIGITAL CONTINUATION (2026): panchang websites and mobile apps (dṛk-gaṇita-computed
+  ephemeris services being the dominant modern form) have displaced the household jyotiṣī as
+  many urban and diaspora Hindus' point of consultation, while reproducing — in software —
+  the identical siddhāntic-vs-dṛk-gaṇita and ayanāṃśa disagreements that existed in print and
+  manuscript form. See the cross-era coupling below.
+
+  artifact_type_in_2026 = live: the machine is in continuous, unbroken daily computational
+  use across roughly a billion Hindus in South Asia and the diaspora, plus formal ritual use
+  in Jain, Sikh, and Newar Buddhist communities that share the pañcāṅga's computational
+  apparatus; regional variants (Vākya, dṛk-gaṇita, Bengali, Tamil, Odia, Gujarati) are
+  represented as `notable_instances` below, per the class-card convention.
+
+  # [STUB-substrate-enum-gap]: Substrate enum lacks `institutional`; using [social, semiotic,
+  # cognitive] per the carry-forward workaround — the pañcāṅga is constitutively a
+  # computational rule-set (semiotic) reproduced by trained human computers (cognitive) inside
+  # household/lineage and, later, press/app organizations (social), with no administering body.
+
+  # [motor note, per brief stretch-point table]: motor=pull is set below as the MM-canonical
+  # value, but the pull here is RECURRENT — synchronization toward completion of a
+  # cosmological cycle that then restarts (the next tithi, the next lunation, the next
+  # 12-year Kumbh cycle) — NOT the MM Progress-telos the Motor enum was designed to encode.
+  # The schema has no recurrent-motor value; this is a deliberate honest stretch, not an
+  # invented one.
+
+    ## Tensions
+    - kind: heretic_incubation
+      counterparty: "Rāṣṭrīya Pañcāṅga (Indian National Calendar; Calendar Reform Committee, 1955-1957)"
+      claim: A rationalized dṛk-gaṇita successor calendar formed inside the pañcāṅga machine
+        under state sponsorship and achieved full civil adoption (Gazette of India, 22 March
+        1957; All India Radio; government publications) but has never supplanted the machine's
+        actual ritual function, which continues to run on plural regional siddhāntic and
+        dṛk-gaṇita panjika lineages independent of the state calendar.
+      rupture_signal: A major temple authority or regional almanac-publishing lineage formally
+        adopting the Rāṣṭrīya Pañcāṅga's Lahiri ayanāṃśa and dṛk-gaṇita computation for its own
+        festival-date determination, rather than its own siddhānta-derived calculation.
+      phase: latent
+    - kind: coupling_divergence
+      counterparty: machine:indian-colonial-railway-state-1853
+      claim: Railway and civil administrative time (a single uniform legible clock, extended
+        nationally from the 1853 railway standard-time project onward) presumed that one clock
+        could schedule a subcontinent, but the pañcāṅga's ritual time is recomputed per
+        locality and per tradition — the coupling's founding premise of a shared legible clock
+        never actually captured ritual scheduling, which remains locally plural under a
+        nationally uniform civil clock.
+      rupture_signal: A sustained, documented divergence between IST-based civil holiday
+        calendars (government gazette notifications) and locally computed festival dates that
+        differ across panjika traditions within the same IST zone in the same year.
+      phase: loading
+    - kind: zombie_load_bearing
+      counterparty: "the dṛk-gaṇita (observation-corrected) astronomical tradition"
+      claim: The inherited mean-value planetary constants underlying many siddhāntic panjika
+        lineages are astronomically hollow — their predicted lunar/solar positions have
+        measurably drifted from observed sky positions, a drift the dṛk-gaṇita correction
+        exists specifically to fix (Burgess 1860; Plofker 2009) — yet siddhāntic panjikas
+        continue to be load-bearing for festival-date determination across large parts of the
+        tradition, precisely because their authority derives from doctrinal antiquity rather
+        than current astronomical accuracy.
+      rupture_signal: A publicly documented multi-day discrepancy between a siddhāntic panjika
+        and a dṛk-gaṇita panjika for the same festival's date in the same year, reported by
+        panjika publishers or Indian press coverage of the disagreement.
+      phase: rupturing
+    - kind: telos_flow_contradiction
+      counterparty: machine:info-substrate-social-platform-1995
+      claim: The pañcāṅga's stated purpose is determining ritually and cosmologically correct
+        auspicious timing through jyotiṣī computation and lineage authority, but panchang-app
+        throughput increasingly optimizes for daily-engagement metrics (push notifications,
+        streak-style consultation habits) characteristic of the social-platform substrate that
+        now delivers it, rather than for verification of computational or doctrinal correctness.
+      rupture_signal: A widely used panchang app's default ayanāṃśa or computation method
+        diverging from its stated lineage/siddhānta source while its install base and
+        notification-open rate continue to grow.
+      phase: loading
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: batch3-cluster-1.7.f-cultural-ritual
+canon_flag: '[CANON]'
+confidence: 0.68
+schema_version: v0.1
+
+sources:
+  - {author: "Pingree, David", work: "Jyotiḥśāstra: Astral and Mathematical Literature", year: 1981, confidence_class: High, confidence: 0.90, notes: "Periodization of the Sūrya Siddhānta redaction (ca. 400-600 CE) vs. the much earlier and cruder Vedāṅga Jyotiṣa; standard reference for dating siddhānta texts"}
+  - {author: "Burgess, Ebenezer (trans.)", work: "Sūrya Siddhānta: A Text-Book of Hindu Astronomy", year: 1860, confidence_class: High, confidence: 0.85, notes: "Critical translation with apparatus documenting the drift of siddhāntic mean planetary values from observed positions"}
+  - {author: "Sen, S. N. and Shukla, K. S. (eds.)", work: "History of Astronomy in India", year: 1985, confidence_class: High, confidence: 0.88, notes: "Standard reference for the Vedāṅga Jyotiṣa vs. siddhāntic-era computational apparatus distinction"}
+  - {author: "Plofker, Kim", work: "Mathematics in India", year: 2009, confidence_class: High, confidence: 0.90, notes: "Mathematical basis of tithi/nakṣatra/karaṇa/yoga computation; dṛk-gaṇita vs. siddhāntic mean-value methods"}
+  - {author: "Aveni, Anthony", work: "Empires of Time: Calendars, Clocks, and Cultures", year: 1989, confidence_class: High, confidence: 0.82, notes: "Comparative calendar-machine framing; recomputation vs. lookup distinction"}
+  - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence_class: High, confidence: 0.80, notes: "Comparative reference for lunisolar intercalation mechanics"}
+  - {author: "Government of India, Calendar Reform Committee (Meghnad Saha, chair)", work: "Report of the Calendar Reform Committee", year: 1955, confidence_class: High, confidence: 0.85, notes: "Source for the Rāṣṭrīya Pañcāṅga / Indian National Calendar reform and its civil-vs-ritual adoption split"}
+  - {author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981, confidence_class: High, confidence: 0.72, notes: "Cross-cluster theory anchor for calendar-as-social-coordination-machine framing"}
+  - {author: "Scott, James C.", work: "Seeing Like a State", year: 1998, confidence_class: High, confidence: 0.75, notes: "Legibility-project frame applied to the 1955 Calendar Reform Committee's partial capture of civil but not ritual time"}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal          # the pañcāṅga IS the computational grammar (siddhānta formulae → five-limb derivation), not the jyotiṣī, the palm-leaf, or the printed panjika, all of which are couplings/outputs/substrate
+substrate:
+  - semiotic                       # siddhānta/karaṇa textual formulae; the five-limb symbolic system itself; printed panjika text
+  - cognitive                      # jyotiṣī computational training and apprenticeship; internalized trigonometric/astronomical method
+  - social                         # jyotiṣī household lineages; panjika publishing houses; temple ritual-calendar authorities
+  # [STUB-substrate-enum-gap]: Substrate.institutional missing from enum; [social, semiotic, cognitive] triple per carry-forward workaround
+plasticity: rigid                  # the computational grammar (mean-longitude derivation of the five limbs) is structurally fixed within any given siddhānta/dṛk-gaṇita lineage — the PLURALITY is between rigid traditions, not fluidity within one
+has_interiority: true              # the dṛk-gaṇita tradition explicitly self-corrects by checking computed positions against observation; BUT siddhāntic lineages do NOT self-correct against the sky, they self-monitor only against their own inherited textual authority — this asymmetry is itself the card's central schism (see Tensions)
+actant_type: quasi_object          # a circulating computational standard with no single administering body — not an organization (no single jyotiṣī guild governs it), not quite a document (it is re-derived, not looked up), not an infrastructure in the civil-standard sense (the 1955 attempt to make it one largely failed for ritual purposes, see Tensions); quasi_object best captures a widely-circulating, non-administered standard
+mode_set:
+  - TEC                            # technical mode: precision trigonometric/mean-longitude computation; distinct siddhānta/dṛk-gaṇita computational methods
+  - REL                            # religious mode: soteriological/ritual telos (auspicious timing for sacraments, festivals, agricultural rites)
+gravitational_weight: 0.65         # moderate-high: ~1 billion daily users but structurally decentralized — no single node (unlike RCC's papacy or the sangha's ordination lineage) concentrates gravitational mass; weight is distributed across regional traditions
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn              # the Sūrya Siddhānta redaction (ca. 400-600 CE) long precedes the schema's ~1200 CE MM onset; phase_in_parent=dawn marks the long-arc pre-MM origin carried into MM as a still-active founding machine, matching the sangha exemplar's treatment of a pre-MM-era founding
+world_machine_phase: dawn
+pace_layer: culture                # culture pace layer: ritual/cosmological timing and meaning-making; NOT governance despite the 1955 state-reform encounter, which is a landscape_pressure on a culture-pace machine, not a redefinition of its pace layer
+regime: complicated                # Cynefin-complicated: the computation is expert-tractable within any one siddhānta/dṛk-gaṇita tradition; the complication is coordination ACROSS traditions with no canonical resolution, not opacity within one
+machine_lifespan: 1626             # t_active_start=400 to 2026 = 1,626 years of continuous, unbroken computational reproduction
+motor: pull                        # MM canonical motor; SEE INLINE NOTE ABOVE — the pull is recurrent-cyclical (synchronization toward completion of the current tithi/lunation/cycle, which then restarts), not a Progress-telos; the enum has no recurrent-motor value, flagged rather than invented
+heavy_or_light: heavy_light_asymmetric   # LIGHT as a rule-set (portable, re-derivable anywhere with the formulae and local coordinates, no fixed infrastructure required); HEAVY in social embeddedness (near-universal daily ritual/agricultural touch across ~1 billion people) — the asymmetry is structural, not incidental
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "1955 Calendar Reform Committee state-legibility standardization attempt (Rāṣṭrīya Pañcāṅga)"
+    target_regimes: ["siddhantic-panjika-plurality", "regional-ayanamsa-divergence"]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Colonial railway/administrative time standardization (1853+) imposing a single legible clock over locally-recomputed ritual time"
+    target_regimes: ["local-recomputation-model", "muhurta-scheduling-autonomy"]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Digital panchang-app disruption of household jyotiṣī consultation (2000s-present)"
+    target_regimes: ["jyotishi-household-consultation-model", "lineage-based-authority"]
+    intensity: 0.60
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "dṛk-gaṇita observational-astronomy reform pressure against siddhāntic mean-value drift"
+    target_regimes: ["siddhantic-mean-value-computation"]
+    intensity: 0.50
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+pressure_response: reform          # partial reform (dṛk-gaṇita correction adopted piecemeal; 1955 state calendar adopted for civil, not ritual, purposes) rather than wholesale restructure or collapse
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_atlantic     # active since 400 CE; deep pre-Atlantic-TEP arc
+tep_paradigm_secondary: tep1_industrial    # 19th c. print-press encounter + colonial administrative-legibility encounter are industrial-TEP-era pressures on a pre-TEP machine
+tep_paradigm_contested: false
+secular_cycle_phase: disintegrative        # 2026: unresolved ayanāṃśa dispute, unreconciled siddhāntic/dṛk-gaṇita schism, failed state-standardization attempt, proliferating app-era variants — disintegrative rather than converging
+wallerstein_position_geographic: semi_periphery   # historical core in the Indian subcontinent; peripheralized geographically relative to the post-1800 capitalist world-system core, diffused via diaspora and SE Asian export
+wallerstein_position_functional: core      # functionally core to Hindu (and adjacent Jain/Sikh/Newar-Buddhist) ritual and agricultural-timing life across South and Southeast Asia — an obligatory passage point for festival/sacrament scheduling
+artifact_type_in_2026: live                # in continuous, unbroken daily computational use by ~1 billion people; not zombie, not ghost — fully live and functionally load-bearing
+
+# ---- 3.7 temporal ----
+t_emerge: -1300                    # Vedāṅga Jyotiṣa proto-calendrical reckoning (ca. 1200-1300 BCE per Sen & Shukla 1985); t_emerge marks the deep-prior luni-solar reckoning tradition the pañcāṅga's computational apparatus supersedes, distinct from t_active_start
+t_active_start: 400                # Sūrya Siddhānta redaction period (ca. 400-600 CE, lower-bound anchor per Pingree 1981); see description for the argued choice over Vedāṅga Jyotiṣa
+t_active_end: null                 # ongoing; live machine as of 2026
+
+# ---- 3.9 lineage (standalone — no on-disk predecessor card; Vedāṅga Jyotiṣa is a distinct simpler machine, not a lineage predecessor) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.42   # LOW-MODERATE: the rule-set itself is portable/deterritorialized (any jyotiṣī anywhere can recompute given the formulae), but each computation instance is reterritorialized to a specific latitude/longitude — territorial by locality-of-computation, not by fixed domain
+delanda_coding: 0.90               # VERY HIGH: the five-limb derivation from mean/observed planetary longitudes is among the most precisely coded pre-modern computational rule-sets on record; multiple lineages (siddhāntic, dṛk-gaṇita, Vākya) each internally very high-fidelity
+black_box_depth: 3                 # siddhānta/karaṇa textual authority → jyotiṣī household or panjika press → lay consultation; relatively flat, no centralized hierarchy layer above the local computing node
+purification_index: 0.50           # MODERATE: the dṛk-gaṇita reform functions as a purification move (correcting "impure" inherited drift against "pure" observed positions), but no single tradition has purified the field of its rivals — the purification project is itself contested and incomplete
+double_click_error: false
+opp_strength: 0.85                 # HIGH: no valid muhūrta/festival-date determination can occur without SOME pañcāṅga computation; this OPP is universal even though WHICH panjika/tradition supplies it is irreducibly plural
+dynamics_model: hybrid             # cross-scale interaction between siddhāntic/dṛk-gaṇita computational coding and social/state legibility pressure is not cleanly scm/sd/abm; hybrid approximates it
+
+# ---- state variables ----
+state_variables:
+  - name: delanda_coding
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Plofker, Kim", work: "Mathematics in India", year: 2009, confidence: 0.88, notes: "Trigonometric mean-longitude derivation of the five limbs is precisely and consistently coded across siddhānta/karaṇa manuscript traditions"}
+      - {author: "Pingree, David", work: "Jyotiḥśāstra: Astral and Mathematical Literature", year: 1981, confidence: 0.80}
+    wave_source: wave1-delanda
+  - name: opp_strength
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.72
+    sources:
+      - {author: "Aveni, Anthony", work: "Empires of Time: Calendars, Clocks, and Cultures", year: 1989, confidence: 0.75, notes: "Calendar-machines as obligatory passage points for ritual scheduling; no valid muhūrta without a pañcāṅga determination of some tradition"}
+    wave_source: wave1-latour
+  - name: legibility_coverage
+    value: 0.32
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    sources:
+      - {author: "Government of India, Calendar Reform Committee (Meghnad Saha, chair)", work: "Report of the Calendar Reform Committee", year: 1955, confidence: 0.70, notes: "LOW-MODERATE: the 1955 Committee's attempt to make the machine state-legible for civil purposes succeeded, but ritual practice — the machine's actual load-bearing function — remains largely outside state legibility, run by uncounted regional panjika lineages"}
+      - {author: "Scott, James C.", work: "Seeing Like a State", year: 1998, confidence: 0.60}
+    wave_source: wave0-mm
+  - name: mutual_intelligibility
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.58
+    sources:
+      - {author: "Plofker, Kim", work: "Mathematics in India", year: 2009, confidence: 0.62, notes: "LOW-MODERATE: cross-tradition (siddhāntic vs. dṛk-gaṇita; cross-ayanāṃśa) translation of 'what date is the festival' is structurally difficult — the same nominal date-name can map to different calendar dates across traditions"}
+    wave_source: wave0-mm
+  - name: excess_complexity_index
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.60
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.62, notes: "HIGH: multiple concurrent siddhānta/dṛk-gaṇita computational methods, three competing ayanāṃśa conventions, and regional intercalation-rule variants together produce substantial coordination overhead with no simplifying authority"}
+    wave_source: wave0-mm
+  - name: coordination_yield_index
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981, confidence: 0.58, notes: "MODERATE: despite plurality, the machine still yields substantial synchronization payoff — festival mass-gatherings and diaspora coordination occur successfully at large scale within each tradition's own reckoning"}
+    wave_source: wave0-mm
+  - name: pluralism_index
+    value: 4.2
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.55, notes: "HIGH on the [0,6] on-disk scale: siddhāntic vs. dṛk-gaṇita computation x three ayanāṃśa conventions x regional (Vākya/Bengali/Tamil/Gujarati/Odia) lineages together constitute genuine multi-axis co-existing plurality, not near-monopoly concentration"}
+    wave_source: wave0-mm
+  - name: heretic_density
+    value: 0.42
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Government of India, Calendar Reform Committee (Meghnad Saha, chair)", work: "Report of the Calendar Reform Committee", year: 1955, confidence: 0.58, notes: "MODERATE: the dṛk-gaṇita reform movement and the state-sponsored Rāṣṭrīya Pañcāṅga constitute a formed, state-legitimated schismatic successor that has nonetheless failed to displace the incumbent plural tradition — incubated but not yet ruptured, per the heretic_incubation tension"}
+    wave_source: wave0-mm
+  - name: gravitational_weight
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Bryant, Levi", work: "Onto-Cartography", year: 2014, confidence: 0.55}
+    wave_source: wave1-bryant
+
+# ---- inputs ----
+inputs:
+  - name: "Siddhānta/karaṇa computational tradition (mean planetary longitude formulae)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Pingree, David", work: "Jyotiḥśāstra: Astral and Mathematical Literature", year: 1981, confidence: 0.88, notes: "Siddhānta and karaṇa texts as the canonical computational-formula input layer"}
+      - {author: "Burgess, Ebenezer (trans.)", work: "Sūrya Siddhānta: A Text-Book of Hindu Astronomy", year: 1860, confidence: 0.85}
+  - name: "Observed astronomical positions (dṛk-gaṇita observational-correction input)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Plofker, Kim", work: "Mathematics in India", year: 2009, confidence: 0.80, notes: "The dṛk-gaṇita correction requires observed, not merely inherited-mean, planetary positions as computational input"}
+  - name: "Local latitude/longitude parameters (per-locality recomputation)"
+    flow_type: information
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Aveni, Anthony", work: "Empires of Time: Calendars, Clocks, and Cultures", year: 1989, confidence: 0.72, notes: "Sunrise/sunset-anchored tithi computation is inherently locality-dependent, unlike a single published lookup table"}
+  - name: "Jyotiṣī household training and apprenticeship (computational human capital)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Sen, S. N. and Shukla, K. S. (eds.)", work: "History of Astronomy in India", year: 1985, confidence: 0.80, notes: "Intergenerational jyotiṣī lineage training as the traditional intake mechanism for the computational apparatus"}
+
+# ---- outputs ----
+outputs:
+  - name: "Five-limb determination (tithi, vāra, nakṣatra, yoga, karaṇa)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Plofker, Kim", work: "Mathematics in India", year: 2009, confidence: 0.88, notes: "The pañcāṅga's defining output: the joint computation of the five limbs from planetary longitudes"}
+  - name: "Ritually and agriculturally auspicious muhūrta timing"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Aveni, Anthony", work: "Empires of Time: Calendars, Clocks, and Cultures", year: 1989, confidence: 0.82}
+  - name: "Printed panjika almanac (regional annual print runs)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null                # [STUB-commodity-enum-gap]: no Commodity value for printed-paper almanac artifacts; Smil enum has no paper/print-product category
+    quantity: null                 # [STUB] no unified circulation figure across independent regional presses (Bengali/Tamil/Marathi/Gujarati/Odia)
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.68, notes: "19th-c. onward regional panjika presses as the print-substrate output channel"}
+  - name: "Festival/observance date determination feeding downstream ritual machines (e.g. mass-gathering bathing-date determination)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.65
+    sources:
+      - {author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981, confidence: 0.62, notes: "The pañcāṅga's five-limb output is itself the upstream input to derived ritual-calendar machines (e.g. the Kumbh Mela's 12-year and bathing-date determination) — see coupling below"}
+
+target: "Ritually and agriculturally correct auspicious timing (muhūrta) for sacraments, festivals, and sowing/harvest, computed per locality and per doctrinal tradition; civilizational ritual-temporal substrate across Hindu, Jain, Sikh, and Newar Buddhist South/Southeast Asia"
+
+# ---- intra-era couplings (MM ↔ MM) ----
+couplings:
+  # Arrow-of-time check: this card t_active_start = 400; all MM targets below verified on disk against the pre-verified table
+  - id: coupling:panchanga-instrument-of-khmer-angkor
+    target_id: machine:khmer-angkor-temple-state-802   # ON DISK; MM; t_active_start=802; the Indic calendrical/computational apparatus was exported to Southeast Asia and instrumentalized in Angkor's devarāja consecration timing and temple-orientation astronomy; temporal_window = max(400, 802) = 802
+    kind: instrument_of
+    strength: 0.58
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [802, 1431]   # bounded to Angkor's conventional active window (abandonment ca. 1431)
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:panchanga-instrument-of-vijayanagara
+    target_id: machine:vijayanagara-empire-1336        # ON DISK; MM; t_active_start=1336; Vijayanagara temple-state patronage of Brahminical astrological/calendrical institutions (maṭha calendrical authority, temple consecration timing); temporal_window = max(400, 1336) = 1336
+    kind: instrument_of
+    strength: 0.62
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    causal_kind: structural
+    temporal_window: [1336, 1646]  # bounded to Vijayanagara's conventional active window
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:panchanga-informs-mughal-revenue-calendar
+    target_id: machine:mughal-revenue-jagir-system-1556  # ON DISK; MM; t_active_start=1556; Mughal Fasli/Ilahi revenue-calendar design synchronized tax-collection cycles to harvest timing tracked by solar-calendrical (panchanga-adjacent) reckoning; temporal_window = max(400, 1556) = 1556
+    kind: informs
+    strength: 0.40
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    causal_kind: associational
+    temporal_window: [1556, 1857]  # bounded to the Mughal revenue system's conventional active window
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:panchanga-parallel-class-three-field-rotation
+    target_id: machine:three-field-crop-rotation-1000  # ON DISK; MM; t_active_start=800 (per pre-verified table, despite the id suffix); structurally parallel agricultural-timing coordination machine — no direct causal link (geographically independent), but a genuine functional analogue: both machines resolve "when to plant/harvest" via a fixed traditional schedule; temporal_window = max(400, 800) = 800
+    kind: parallel_class
+    strength: 0.35
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40
+    causal_kind: associational
+    temporal_window: [800, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:panchanga-parallel-class-print-gutenberg
+    target_id: machine:info-substrate-print-gutenberg-1450   # ON DISK; MM; t_active_start=1450; Indic block-printing of religious/almanac texts substantially predates Gutenberg and ran as an independent tradition; post-1450 the Western print substrate and the panjika print substrate are structurally parallel, not derivative; temporal_window = max(400, 1450) = 1450
+    kind: parallel_class
+    strength: 0.45
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    causal_kind: associational
+    temporal_window: [1450, 1990]  # bounded to the print-era tool_set_generation window before digital supersedes it as the dominant substrate
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:panchanga-rival-of-railway-time
+    target_id: machine:indian-colonial-railway-state-1853   # ON DISK; MM; t_active_start=1853; railway/administrative standard time as a rival, uniform-clock temporal standard against the pañcāṅga's locally-recomputed ritual time; see coupling_divergence tension above; temporal_window = max(400, 1853) = 1853
+    kind: rival_of
+    strength: 0.48
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    causal_kind: associational
+    temporal_window: [1853, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:panchanga-legibility-target-of-british-empire
+    target_id: machine:british-empire-state-machine-1815   # ON DISK; MM; t_active_start=1815; colonial administration's Anglo-Hindu personal-law codification (court-recognized Hindu festival/holiday calendars; colonial ethnographic study of jyotiṣa, e.g. Colebrooke) treated the pañcāṅga as a legibility target without ever fully capturing it; temporal_window = max(400, 1815) = 1815
+    kind: legibility_target_of
+    strength: 0.42
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    causal_kind: associational
+    temporal_window: [1815, 1947]  # bounded to the colonial administrative period
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:panchanga-instruments-kumbh-mela
+    target_id: machine:kumbh-mela-12-yearly-class   # [STUB-target] sibling card, session 3.t; the Kumbh Mela's 12-year cycle and specific bathing-date (śāhī snān) determination IS a downstream pañcāṅga output — the panchanga instruments the Kumbh's date-setting apparatus; temporal_window uses a conservative textual-attestation-based start (early medieval Puranic/pilgrimage references), not a precise founding date
+    kind: instruments
+    strength: 0.70
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    causal_kind: structural
+    temporal_window: [700, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- cross-era couplings (MM → DM) ----
+# 1 cross-era coupling authored — genuinely apt, not forced (MM cards have no minimum)
+cross_era_couplings:
+  # TARGET: machine:info-substrate-social-platform-1995 — parent_machine: DM; t_active_start=1995
+  # temporal_window[0] = max(400, 1995) = 1995
+  - id: cross-era:panchanga-adapted-inheritance-social-platform
+    target_id: machine:info-substrate-social-platform-1995   # DM; ON DISK; t_active_start=1995
+    kind: adapted_inheritance
+    path_type: technological          # the older jyotiṣī-consultation grammar is reterritorialized to serve the newer social-platform's engagement logic via panchang mobile apps
+    temporal_window: [1995, null]
+    strength: 0.58
+    severity_scalar: 0.45
+    confidence: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    observable_signal: >-
+      Panchang mobile applications and dṛk-gaṇita ephemeris websites have displaced the
+      household jyotiṣī as the point of daily consultation for a large and growing share of
+      urban and diaspora Hindu users, while reproducing in software the identical
+      siddhāntic-vs-dṛk-gaṇita computation-method disagreement and the three-way
+      Lahiri/Raman/KP ayanāṃśa split that existed in manuscript and print form. This is
+      asymmetric and adapted rather than symmetric: the older jyotiṣī consultation grammar
+      (personal lineage authority, muhūrta-request-and-answer interaction) is reterritorialized
+      to serve the newer social-platform engagement logic (push notifications, daily-use
+      streaks, in-app engagement metrics) — see the telos_flow_contradiction tension above.
+      Confidence held at 0.55 because the specific software substrate is not administered by
+      any single actor and app-level practices vary widely; the directional claim (older
+      reterritorialized to serve newer's logic) is the load-bearing part, not any one app's
+      specifics.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot-mm-dawn-siddhantic-computation-400-1450
+    era: MM
+    phase: dawn
+    year_range: [400, 1450]
+    year_uncertainty: 100           # high uncertainty for the pre-print manuscript era; siddhānta redaction dating itself is disputed within decades
+    regime: complicated
+    state_variables:
+      - {name: delanda_coding, value: 0.75, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.65, sources: [{author: "Pingree, David", work: "Jyotiḥśāstra: Astral and Mathematical Literature", year: 1981, notes: "Coding present but still crystallizing across the early siddhānta corpus (Āryabhaṭīya 499 CE; Sūrya Siddhānta redactions; Brahmagupta 628 CE)"}], wave_source: wave1-delanda}
+      - {name: opp_strength, value: 0.60, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Aveni, Anthony", work: "Empires of Time: Calendars, Clocks, and Cultures", year: 1989}], wave_source: wave1-latour}
+      - {name: legibility_coverage, value: 0.12, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [{author: "Sen, S. N. and Shukla, K. S. (eds.)", work: "History of Astronomy in India", year: 1985}], wave_source: wave0-mm}
+      - {name: mutual_intelligibility, value: 0.30, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Plofker, Kim", work: "Mathematics in India", year: 2009}], wave_source: wave0-mm}
+    coupling_strengths:
+      coupling:panchanga-instrument-of-khmer-angkor: 0.00   # Angkor not yet founded in this window's early portion
+    class_agency_delta:
+      Jyotishi-Royal-Patron: -0.55  # early period: royal/temple patronage (Vijayanagara, Angkor precursors) increasingly structures jyotiṣī household authority; representative early-window value
+    pace_layer_mismatch_stress: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Pingree, David", work: "Jyotiḥśāstra: Astral and Mathematical Literature", year: 1981, confidence: 0.65}
+      - {author: "Sen, S. N. and Shukla, K. S. (eds.)", work: "History of Astronomy in India", year: 1985, confidence: 0.62}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-print-and-colonial-encounter-1450-1955
+    era: MM
+    phase: day
+    year_range: [1450, 1955]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - {name: delanda_coding, value: 0.85, canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "Plofker, Kim", work: "Mathematics in India", year: 2009}], wave_source: wave1-delanda}
+      - {name: legibility_coverage, value: 0.28, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.58, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, notes: "Colonial administrative and railway-time encounter increases state awareness of, without capturing, the ritual calendar"}], wave_source: wave0-mm}
+      - {name: excess_complexity_index, value: 0.65, canon_flag: '[EXTRAP]', confidence: 0.58, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998}], wave_source: wave0-mm}
+      - {name: pluralism_index, value: 3.8, unit: bits, canon_flag: '[EXTRAP]', confidence: 0.52, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, notes: "Regional print traditions (Bengali, Tamil, Marathi, Gujarati) proliferate distinct panjika lineages once print lowers the cost of independent regional publication"}], wave_source: wave0-mm}
+      - {name: opp_strength, value: 0.78, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.62, sources: [{author: "Aveni, Anthony", work: "Empires of Time: Calendars, Clocks, and Cultures", year: 1989}], wave_source: wave1-latour}
+    throughputs:
+      - name: "Bengali Viśuddha Siddhānta Pañjikā and regional press proliferation (19th c.)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1850
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.60
+        sources:
+          - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.62}
+      - name: "Colonial Anglo-Hindu law codification requiring court-recognized festival/holiday calendars"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1870
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Scott, James C.", work: "Seeing Like a State", year: 1998, confidence: 0.48}
+    coupling_strengths:
+      coupling:panchanga-parallel-class-print-gutenberg: 0.45
+      coupling:panchanga-rival-of-railway-time: 0.35
+      coupling:panchanga-legibility-target-of-british-empire: 0.42
+    class_agency_delta:
+      Jyotishi-Colonial-State: 0.62  # colonial administration's legibility attempts increase state agency over the machine's civil face without capturing its ritual core; net delta favors state at the civil margin only
+    pace_layer_mismatch_stress: true   # governance-pace railway/administrative time standardization vs. culture-pace ritual recomputation: sustained mismatch
+    regime_fragility_counter: 4
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.68}
+      - {author: "Scott, James C.", work: "Seeing Like a State", year: 1998, confidence: 0.60}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-late-state-reform-and-digital-1955-2026
+    era: MM
+    phase: day
+    year_range: [1955, 2026]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.32, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.62, sources: [{author: "Government of India, Calendar Reform Committee (Meghnad Saha, chair)", work: "Report of the Calendar Reform Committee", year: 1955, notes: "Civil legibility achieved (Rāṣṭrīya Pañcāṅga, 1957); ritual legibility remains largely uncaptured — hence only a moderate, not high, value"}], wave_source: wave0-mm}
+      - {name: heretic_density, value: 0.42, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Government of India, Calendar Reform Committee (Meghnad Saha, chair)", work: "Report of the Calendar Reform Committee", year: 1955}], wave_source: wave0-mm}
+      - {name: mutual_intelligibility, value: 0.35, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Plofker, Kim", work: "Mathematics in India", year: 2009}], wave_source: wave0-mm}
+      - {name: coordination_yield_index, value: 0.58, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981}], wave_source: wave0-mm}
+      - {name: pluralism_index, value: 4.5, unit: bits, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, notes: "App-era proliferation of independently-configured panchang calculators (each choosing its own ayanāṃśa/method default) further increases the co-existing-variant count beyond the print era"}], wave_source: wave0-mm}
+    throughputs:
+      - name: "Rāṣṭrīya Pañcāṅga / Indian National Calendar adoption (Gazette of India, 22 March 1957)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1957
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Government of India, Calendar Reform Committee (Meghnad Saha, chair)", work: "Report of the Calendar Reform Committee", year: 1955, confidence: 0.88}
+      - name: "Panchang mobile apps and dṛk-gaṇita ephemeris websites displacing household jyotiṣī consultation (2000s-present)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2010
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.55
+        sources:
+          - {author: "Plofker, Kim", work: "Mathematics in India", year: 2009, confidence: 0.50}
+    coupling_strengths:
+      cross-era:panchanga-adapted-inheritance-social-platform: 0.58
+      coupling:panchanga-instruments-kumbh-mela: 0.70
+    class_agency_delta:
+      Jyotishi-Nation-State: 0.30    # post-1955: state achieves civil-calendar agency but concedes ritual-calendar ground almost entirely to regional/lineage authorities; modest net state agency gain, mostly civil
+      Jyotishi-Panchang-App: 0.55    # apps extract consultation traffic from household jyotiṣī without sustaining lineage-based training reproduction; asymmetric agency shift toward the software layer
+    pace_layer_mismatch_stress: true   # culture-pace ritual-tradition reproduction vs. fashion-pace app/platform churn: high mismatch stress
+    regime_fragility_counter: 3
+    archetype_distribution:
+      continuation: 0.45
+      collapse: 0.05
+      disciplined: 0.15
+      transformation: 0.35
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - {author: "Government of India, Calendar Reform Committee (Meghnad Saha, chair)", work: "Report of the Calendar Reform Committee", year: 1955, confidence: 0.82}
+      - {author: "Plofker, Kim", work: "Mathematics in India", year: 2009, confidence: 0.65}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- notable instances (5) ----
+notable_instances:
+  - instance_id: null
+    name: "Vākya Pañcāṅga tradition (Tamil Nadu, Kerala)"
+    t_active_start: 1400
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      A mnemonic-table computational method (vākya = "sentence"/versified mnemonic) rather
+      than direct trigonometric recomputation each time; a distinct, still-practiced
+      South Indian pañcāṅga lineage. [EXTRAP-threshold] on the founding date: the method's
+      mnemonic-table tradition is commonly associated with medieval Kerala astronomy but a
+      precise founding decade is not settled in the sources consulted for this card.
+  - instance_id: null
+    name: "Bengali Viśuddha Siddhānta Pañjikā (Kolkata print tradition)"
+    t_active_start: 1850
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      A long-running Bengali-language panjika publishing tradition based in Kolkata,
+      representative of the 19th-c. print-substrate transition described above.
+      [EXTRAP-threshold] on the exact founding year; the print-era institutional form is
+      well-attested, the precise founding decade less so from the sources used here.
+  - instance_id: null
+    name: "Modern dṛk-gaṇita (observation-corrected) computed panchang tradition"
+    t_active_start: 1900
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      The observation-corrected computational reform tradition underlying both the 1955
+      Calendar Reform Committee's Rāṣṭrīya Pañcāṅga and most modern panchang software/apps;
+      distinguished from siddhāntic mean-value computation per the description above.
+      [EXTRAP] on the founding decade: dṛk-gaṇita correction has multiple 19th-20th c.
+      reformist antecedents rather than one clean founding moment.
+  - instance_id: null
+    name: "Rāṣṭrīya Pañcāṅga / Indian National Calendar (Calendar Reform Committee, 1957)"
+    t_active_start: 1957
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      The state-sponsored, dṛk-gaṇita-based, Lahiri-ayanāṃśa civil calendar formally adopted
+      22 March 1957 following the Government of India's 1955 Calendar Reform Committee
+      (Meghnad Saha, chair); used on All India Radio and in government publications since;
+      the heretic_incubation tension's counterparty.
+  - instance_id: null
+    name: "Odia Panji (Odisha regional almanac tradition)"
+    t_active_start: 1600
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      A distinct regional Odia-language panjika lineage with its own publicly performed
+      annual almanac-reading tradition. [EXTRAP-threshold] on the founding date; included to
+      represent the regional-lineage breadth the class card is designed to hold as
+      notable_instances rather than separate cards.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-mm-400-1450-manuscript-siddhantic
+    year_range: [400, 1450]
+    era: MM
+    tools:
+      - "Siddhānta mean-longitude trigonometric formulae (Sūrya Siddhānta and successors)"
+      - "Karaṇa practical-computation manuals derived from siddhāntas"
+      - "Jyotiṣī household oral/manuscript transmission of computational method"
+      - "Palm-leaf/manuscript panjika production (pre-print)"
+    notes: "Manuscript-era tool-set: household-computed, orally/manuscript-transmitted five-limb derivation."
+  - generation_id: tools-mm-1450-1990-print-panjika
+    year_range: [1450, 1990]
+    era: MM
+    tools:
+      - "Regional-language panjika presses (Bengali, Tamil, Marathi, Gujarati, Odia)"
+      - "Annual mass-printed almanac distribution replacing per-household manuscript computation"
+      - "Colonial-era ethnographic/administrative study of jyotiṣa (e.g. Colebrooke)"
+      - "Dṛk-gaṇita observational-correction method formalized alongside continuing siddhāntic print lineages"
+    notes: "Print-era tool-set: substrate change (manuscript to movable/lithographic print) without a lineage break; regional plurality proliferates rather than consolidates."
+  - generation_id: tools-mm-1990-2026-digital-ephemeris
+    year_range: [1990, 2026]
+    era: MM
+    tools:
+      - "Ephemeris software (dṛk-gaṇita computed planetary positions)"
+      - "Panchang websites and mobile apps"
+      - "Rāṣṭrīya Pañcāṅga civil-calendar publication infrastructure"
+      - "Smartphone push-notification-based daily consultation"
+    notes: "Digital-era tool-set: household jyotiṣī consultation increasingly mediated by app/platform substrate, reproducing rather than resolving the siddhāntic/dṛk-gaṇita and ayanāṃśa disagreements — see cross-era coupling and telos_flow_contradiction tension."

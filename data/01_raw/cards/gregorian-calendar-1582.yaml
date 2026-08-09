@@ -1,0 +1,781 @@
+# Machine Card — Gregorian Calendar (1582–present)
+# Session: 3.t, cluster §1.7.f (cultural/cosmological/ritual/festival machines)
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Sibling cards (this session, referenceable, some not yet on disk — see [STUB-target] markers):
+#   machine:hijri-islamic-calendar-622, machine:hindu-vedic-panchanga-calendar-class,
+#   machine:hebrew-jewish-calendar-class, machine:ethiopian-coptic-calendar-class
+# On-disk peers used as coupling targets: machine:roman-catholic-church-tridentine-1545,
+#   machine:papal-states-administration-756, machine:lutheran-reformation-1517,
+#   machine:anglican-church-establishment-1534, machine:eastern-orthodox-patriarchate-1054,
+#   machine:british-empire-state-machine-1815, machine:container-shipping-sealand-1956,
+#   machine:swift-network-1973, machine:info-substrate-social-platform-1995
+# Authored: 2026-08-09
+
+# ---- 3.1 identity / metadata ----
+id: machine:gregorian-calendar-1582
+name: "Gregorian Calendar (1582–present)"
+
+description: >-
+  Class card for the Gregorian calendar: the intercalation rule promulgated by the papal bull
+  Inter gravissimas (Pope Gregory XIII, 24 February 1582) that corrected the Julian calendar's
+  ~11-minute/year overcount of the solar year, and which subsequently escaped its own
+  confessional origin to become the hegemonic global civil time-standard — the substrate every
+  other machine in this corpus schedules against (markets, treaties, transport timetables,
+  software epochs).
+
+  Origin function: the reform exists to hold the computus — the rule for dating Easter, which
+  the Council of Trent (1545–1563, see machine:roman-catholic-church-tridentine-1545) had
+  charged the papacy with fixing after the Julian calendar's accumulated drift pushed the
+  vernal equinox ten days out of alignment with its 325 CE Nicaean anchor. Aloysius Lilius
+  designed the core correction (skip century leap years unless divisible by 400); Christopher
+  Clavius, S.J., built out and defended the full computistical apparatus. The ten-day correction
+  (4 October 1582 was followed by 15 October 1582) and the new leap-year rule are together the
+  entire technical content of the reform — everything else about this card is the 444-year
+  political history of who adopted that rule, and why, and how long they refused.
+
+  Adoption is a staggered ~440-year political event, not a technical one, and that staggered
+  curve is the load-bearing empirical content of this card (encoded below in
+  mutual_intelligibility's snapshot trajectory, in landscape_pressure, and in
+  notable_instances): Catholic states adopted within months of the bull (1582); most Protestant
+  German states held out to 1700; Britain and its colonies adopted in 1752 (eleven days
+  dropped, 2→14 September, the "Give us our eleven days" riots); Japan adopted in 1873 as the
+  first major non-Christian state; China adopted provisionally in 1912 and fully in 1949;
+  Soviet Russia adopted by Council-of-People's-Commissars decree in 1918; Greece, the last
+  European state, adopted in 1923; Saudi Arabia made its full civil-calendar switch (retaining
+  the Hijri calendar for religious/lunar purposes) only in 2016.
+
+  Zombie load-bearing structure: the liturgical function this machine was built for still runs
+  underneath the civil function it now performs. The leap-year rule exists, mechanically, to
+  keep Easter's computus correct — that is the entire reason for the 1582 reform — and almost
+  no civil, commercial, or software user of the calendar today knows or needs that. ISO 8601
+  (1988), the Unix epoch, and every scheduling library on earth inherit Lilius's and Clavius's
+  intercalation rule with zero reference to the Paschal computation it was built to serve. See
+  the zombie_load_bearing tension below.
+
+  Schema-fit notes (flag, don't invent — per shared brief §2): `actant_type: infrastructure` is
+  chosen over `quasi_object` because, unlike a circulating standard with no administering body,
+  the Gregorian calendar IS the thing other machines schedule against (SWIFT value-dates,
+  transport timetables, software epochs) — the infrastructural reading is the more honest one
+  for this specific card, per the brief's guidance. `machine_type: incorporeal` because the
+  machine is the intercalation rule-set / reckoning convention itself, not any specific physical
+  almanac, printed calendar, or clock — those are downstream corporeal instantiations of the
+  machine, not the machine. `substrate` omits `institutional` (not in the SubstrateType enum;
+  [STUB-substrate-enum-gap]) and uses [social, semiotic, cognitive] instead. `motor: pull` is
+  the MM canonical value, but the pull here is NOT the MM Progress-telos — it is synchronization
+  toward a canonical cosmological/computistical order (equinox-anchored solar year, correct
+  Easter dating) that completes a recurring annual cycle and then restarts; the Motor enum has
+  no recurrent-motor value, so `pull` is retained with this note rather than inventing a fifth
+  enum member. `pace_layer: infrastructure` is chosen as primary (rather than the cluster
+  default `culture`) because this card's own thesis is that the machine outgrew its origin pace
+  layer — it began as a culture-pace confessional/liturgical reform (encoded in
+  landscape_pressure[0] and the early phase_snapshot) and became, over ~440 years, the
+  infrastructure-pace substrate other machines schedule against; the scalar pace_layer field
+  cannot encode both states at once, so the choice here privileges the machine's current,
+  dominant, and more consequential function.
+
+    ## Tensions
+    - kind: zombie_load_bearing
+      counterparty: machine:roman-catholic-church-tridentine-1545
+      claim: The leap-year rule exists mechanically to keep the Easter computus correct — the
+        entire reason Gregory XIII commissioned the reform — but the vast majority of the
+        calendar's current civil, commercial, and software users have no awareness of or need
+        for that liturgical function, which nonetheless remains structurally embedded and
+        unchanged underneath the civil standard.
+      rupture_signal: Formal adoption, by a national government or an international standards
+        body (ISO, BIPM), of a calendar-reform proposal that decouples civil intercalation from
+        the Gregorian rule (e.g. the Hanke-Henry Permanent Calendar) — which would sever civil
+        timekeeping from the equinox-anchored computus the leap-year rule still encodes.
+      phase: latent
+    - kind: heretic_incubation
+      counterparty: machine:eastern-orthodox-patriarchate-1054
+      claim: The 1582 reform's confessional origin as a papal (Catholic) corrective created a
+        permanent Orthodox refusal-and-schism path — Old Calendarist churches and monastic
+        communities that reject the revised calendar and remain on Julian reckoning for
+        liturgical purposes, a defection pattern that has persisted inside Eastern Orthodoxy for
+        over four centuries and re-activated when individual patriarchates adopted the Revised
+        Julian calendar in 1923.
+      rupture_signal: A national Orthodox church's holy synod formally switching to (or formally
+        reverting from) the Revised Julian calendar, or Mount Athos's monastic assembly voting
+        to abandon its continued Julian liturgical observance.
+      phase: loading
+    - kind: coupling_divergence
+      counterparty: machine:anglican-church-establishment-1534
+      claim: The card's coupling to Anglican/Protestant England presumed confessional refusal
+        (distrust of a papal decree) as the primary friction delaying adoption, but by 1750 the
+        actual driver of continued delay had shifted to pure administrative and commercial
+        inconvenience — the 1752 Calendar (New Style) Act's parliamentary debate was framed
+        around aligning trade dates with Continental Europe, not theology.
+      rupture_signal: The 1750-1752 Calendar Act's surviving parliamentary and pamphlet record
+        showing arguments framed in commercial/administrative terms rather than confessional
+        ones.
+      phase: resolved
+    - kind: legitimacy_debt
+      counterparty: machine:roman-catholic-church-tridentine-1545
+      claim: The now-planetary civil authority of the Gregorian calendar draws its formal
+        legitimacy from a 1582 papal bull that the overwhelming majority of its current users
+        neither recognize nor would accept as a legitimating source — civil ubiquity outstripped
+        and increasingly conceals the calendar's papal warrant.
+      rupture_signal: Widespread official and academic substitution of "Common Era / Before
+        Common Era" (CE/BCE) notation for "Anno Domini / Before Christ" (AD/BC) in government,
+        scientific, and international-standard usage, retaining the Gregorian intercalation rule
+        while stripping the residual confessional framing.
+      phase: loading
+
+lifecycle_status: proposed
+class_card: true
+wave_source: batch3-cluster-1.7.f-cultural-ritual
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.80
+
+sources:
+  - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence_class: High, confidence: 0.90}
+  - {author: "Duncan, David Ewing", work: "Calendar: Humanity's Epic Struggle to Determine a True and Accurate Year", year: 1998, confidence_class: High, confidence: 0.85}
+  - {author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, confidence_class: High, confidence: 0.90}
+  - {author: "Steel, Duncan", work: "Marking Time: The Epic Quest to Invent the Perfect Calendar", year: 2000, confidence_class: High, confidence: 0.82}
+  - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence_class: High, confidence: 0.88}
+  - {author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981, confidence_class: High, confidence: 0.85}
+  - {author: "Anderson, Benedict", work: "Imagined Communities", year: 1983, confidence_class: High, confidence: 0.75, notes: "Theory anchor: calendrical simultaneity as a precondition for imagined national/global community, not a direct calendar-history source."}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal            # the machine is the intercalation rule-set itself, not any physical almanac/clock; see description
+substrate:
+  - social                           # global staggered political adoption; state-by-state administrative uptake
+  - semiotic                         # date-notation system; the calendar as a sign-system every document is stamped with
+  - cognitive                        # the computistical algorithm (leap-year rule) and its comprehension/application by users and institutions
+  # NOTE: [STUB-substrate-enum-gap] — SubstrateType has no `institutional` value; the
+  # jurisdictional/statutory character of civil adoption is absorbed into `social` above.
+plasticity: rigid                    # the intercalation rule itself has not changed since 1582; adoption timing varied, the rule did not
+has_interiority: false                # the calendar rule-set does not monitor its own state; adopting institutions (states, ISO, churches) do, but the machine-class itself has no self-monitoring apparatus
+actant_type: infrastructure           # chosen over quasi_object — see description schema-fit note
+mode_set:
+  - TEC                               # the intercalation algorithm as technique (Lilius's rule, Clavius's computistical apparatus)
+  - REL                               # the founding liturgical function: Easter computus, Nicaean equinox anchor
+  - POL                               # state-by-state civil adoption as a legislative/administrative act (Calendar Acts, decrees)
+gravitational_weight: 0.90            # extremely high: near-universal planetary civil substrate; virtually everything schedules against it
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn                 # 1582 falls within the Tridentine/Counter-Reformation consolidation window (matches
+                                       # machine:roman-catholic-church-tridentine-1545's own MM-Dawn 1545-1789 snapshot); the
+                                       # drift into MM-Day civil/secular dominance is carried by phase_snapshots below, not by
+                                       # this scalar (see also pace_layer note in description)
+world_machine_phase: dawn
+pace_layer: infrastructure            # primary; see description schema-fit note — chosen over cluster-default `culture`
+                                       # because this card's thesis is precisely the culture-to-infrastructure drift
+regime: complicated                   # MM default; the computistical rule is expert-tractable, canonical solutions exist
+machine_lifespan: 1200                # [EXTRAP] long-horizon global standard; no lineage break in 444 years; leap-year rule
+                                       # remains astronomically adequate for millennia (drift ~1 day per ~3,300 years)
+motor: pull                           # MM canonical; NOT Progress-telos — see description schema-fit note: pull toward
+                                       # canonical cosmological/computistical order (equinox-anchored solar year), a recurrent
+                                       # cycle-completion telos the Motor enum has no dedicated value for
+heavy_or_light: light                 # the calendar's own throughput is symbolic/informational; no capital-intensive physical
+                                       # infrastructure of its own (contrast machine:info-substrate-print-gutenberg-1450)
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Julian equinox drift forcing computus correction (~11 min/year overcount; ~10 days by 1582)"
+    target_regimes: ["julian-calendar-liturgical-computus", "catholic-liturgical-calendar"]
+    intensity: 0.85
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Confessional refusal by Protestant states (Reformation-era distrust of papal authority)"
+    target_regimes: ["protestant-territorial-administration", "anglican-civil-calendar"]
+    intensity: 0.80
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Imperial and national secularization / administrative-convenience adoption pressure (1752-1923)"
+    target_regimes: ["british-civil-administration", "russian-civil-administration", "ottoman-civil-administration"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "ISO 8601 standardization and global computing-epoch dependency (1970s-2020s)"
+    target_regimes: ["international-date-standard", "computing-calendar-libraries"]
+    intensity: 0.80
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Old Calendarist schismatic resistance within Eastern Orthodoxy"
+    target_regimes: ["eastern-orthodox-liturgical-calendar"]
+    intensity: 0.55
+    pace_layer: culture
+    polity_scope: regional
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+pressure_response: reform             # the machine is itself the reform artifact produced in response to Julian drift
+transition_pathway: reconfiguration   # Geels: staggered state-by-state component substitution within the existing civil-calendar regime, not a punctuated regime break
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_printing   # disseminated via the printed papal bull + Clavius's printed astronomical/computistical tables
+tep_paradigm_contested: false
+secular_cycle_phase: integrative         # European integrative cycle ~1450-1750, matching machine:info-substrate-print-gutenberg-1450
+wallerstein_position_geographic: core    # Catholic Europe, then Europe generally, then the diffusing colonial/imperial core
+wallerstein_position_functional: core    # functionally core: the calendar is the canonical coordination substrate the rest of the system-world schedules against
+artifact_type_in_2026: live              # fully active, in-force civil infrastructure — not a zombie/ghost at the artifact level, despite the zombie_load_bearing tension in its liturgical substructure
+
+# ---- 3.7 temporal ----
+t_emerge: -45                         # Julian calendar established 45 BCE (Julius Caesar) — the deep predecessor computus tradition this reform corrects, not a lineage break (no successor_of/preceded_by card exists on disk for the Julian calendar in this session)
+t_active_start: 1582                  # papal bull Inter gravissimas, 24 February 1582
+t_active_end: null                    # ongoing
+
+# ---- 3.9 lineage ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.45      # moderate: not physically territorial (no border, no capital), but jurisdictional/statutory coding varies by nation-state — territorialization here is legal-administrative, not spatial
+delanda_coding: 0.92                  # very high: the entire machine reduces to one closed rule (skip century leap years unless divisible by 400) generating every output
+black_box_depth: 3                    # papal bull / ISO standard -> Clavius-derived computistical algorithm -> national civil-calendar statute -> individual user
+purification_index: 0.62              # moderate-high: successful Latourian purification — the sacred(liturgical)/secular(civil) hybrid origin is treated, in nearly all civil use, as though it were a purely technical, confession-neutral standard
+double_click_error: true              # civil users treat the calendar as transparent, natural access to "the date" itself, with no awareness of its constructed, confessional, and 440-year politically-negotiated history
+opp_strength: 0.85                    # very high: essentially all planetary civil, commercial, legal, and transport scheduling routes through Gregorian dating
+dynamics_model: hybrid
+
+# ---- state variables (card-level; representative of the fully-diffused global civil-standard phase, ca. 1970-2026) ----
+state_variables:
+  - name: delanda_coding
+    value: 0.92
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.88}
+      - {author: "DeLanda, Manuel", work: "Assemblage Theory", year: 2016, confidence: 0.65}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: opp_strength
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981, confidence: 0.82}
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.80}
+    wave_source: wave1-latour
+  - name: legibility_coverage
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.78}
+      - {author: "Scott, James C.", work: "Seeing Like a State", year: 1998, confidence: 0.60, notes: "Theory anchor: standardized calendars as legibility infrastructure generally; not a calendar-specific case study."}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: mutual_intelligibility
+    value: 0.93
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Steel, Duncan", work: "Marking Time: The Epic Quest to Invent the Perfect Calendar", year: 2000, confidence: 0.78}
+      - {author: "Duncan, David Ewing", work: "Calendar: Humanity's Epic Struggle to Determine a True and Accurate Year", year: 1998, confidence: 0.75}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: excess_complexity_index
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.60
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.62, notes: "Old Style/New Style dual-dating confusion in historical archives; parallel liturgical calendars (Orthodox Julian, Hijri, Hebrew) still active alongside the civil Gregorian standard."}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: coordination_yield_index
+    value: 0.88
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.65
+    sources:
+      - {author: "Anderson, Benedict", work: "Imagined Communities", year: 1983, confidence: 0.65}
+      - {author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981, confidence: 0.68}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: zombie_persistence_index
+    value: 0.58
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, confidence: 0.60}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: heretic_density
+    value: 0.25
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, confidence: 0.68}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: gravitational_weight
+    value: 0.90
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.62
+    sources:
+      - {author: "Bryant, Levi", work: "Onto-Cartography", year: 2014, confidence: 0.62}
+    wave_source: wave1-bryant
+
+# ---- inputs ----
+inputs:
+  - name: "Julian calendar computus tradition + accumulated equinox-drift observational data"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.88}
+  - name: "Conciliar mandate (Council of Trent's charge to correct the computus and fix Easter dating)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, confidence: 0.88}
+  - name: "Lilius's and Clavius's astronomical/computistical calculation (leap-year algorithm design)"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, confidence: 0.92}
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.82}
+  - name: "Print-substrate distribution of the papal bull and computistical tables"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:info-substrate-print-gutenberg-1450
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.75}
+
+# ---- outputs ----
+outputs:
+  - name: "Standardized intercalation rule (leap-year algorithm) and proleptic civil dating framework"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.92
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.90}
+  - name: "Synchronized computus for movable feasts (Easter dating algorithm)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, confidence: 0.90}
+  - name: "Planetary civil-scheduling substrate (staggered adoption, 1582 to 2016)"
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: 2016
+    unit: "year of last major civil adoption (Saudi Arabia)"
+    year: 2016
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Duncan, David Ewing", work: "Calendar: Humanity's Epic Struggle to Determine a True and Accurate Year", year: 1998, confidence: 0.75}
+      - {author: "Steel, Duncan", work: "Marking Time: The Epic Quest to Invent the Perfect Calendar", year: 2000, confidence: 0.72}
+
+target: "Synchronization of civil and liturgical time-reckoning to a canonical, equinox-anchored solar year (computus correctness for Easter dating), subsequently generalized — outside and beyond that founding purpose — into a planetary civil time-standard substrate."
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:gregorian-chartered-by-rcc-tridentine
+    target_id: machine:roman-catholic-church-tridentine-1545
+    kind: chartered_by
+    strength: 0.95
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    causal_kind: structural
+    temporal_window: [1582, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:gregorian-instrument-of-papal-states
+    target_id: machine:papal-states-administration-756
+    kind: instrument_of
+    strength: 0.60
+    canon_flag: '[CANON]'
+    confidence: 0.68
+    causal_kind: structural
+    temporal_window: [1582, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:gregorian-resisted-by-lutheran-reformation
+    target_id: machine:lutheran-reformation-1517
+    kind: resisted_by
+    strength: 0.72
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1582, 1753]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:gregorian-resisted-by-anglican-establishment
+    target_id: machine:anglican-church-establishment-1534
+    kind: resisted_by
+    strength: 0.70
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1582, 1752]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:gregorian-schismatic-refusal-eastern-orthodox
+    target_id: machine:eastern-orthodox-patriarchate-1054
+    kind: schismatic_refusal_of
+    strength: 0.78
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1582, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:gregorian-diffused-by-british-empire
+    target_id: machine:british-empire-state-machine-1815
+    kind: diffused_by
+    strength: 0.70
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [1815, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:gregorian-schedules-container-shipping
+    target_id: machine:container-shipping-sealand-1956
+    kind: schedules_against
+    strength: 0.75
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1956, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- cross-era couplings (MM -> DM) ----
+cross_era_couplings:
+  - id: cross-era:gregorian-substrate-provision-swift
+    target_id: machine:swift-network-1973
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [1973, null]
+    strength: 0.82
+    severity_scalar: 0.60
+    confidence: 0.75
+    canon_flag: '[CANON]'
+    observable_signal: >-
+      SWIFT messaging's value-date conventions (settlement-date arithmetic, business-day
+      calendars, ISO 20022 date fields) are computed directly against the Gregorian
+      intercalation rule; no substitute date-substrate exists at DM-platform transaction scale.
+      The calendar is foundational substrate SWIFT cannot reproduce on its own — substrate
+      provision, not extraction (SWIFT does not degrade or draw down the calendar by using it)
+      and not mutual reinforcement (the calendar gains nothing from SWIFT's existence).
+    programmer_machine_id: null
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+  - id: cross-era:gregorian-substrate-provision-social-platform
+    target_id: machine:info-substrate-social-platform-1995
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [1995, null]
+    strength: 0.80
+    severity_scalar: 0.55
+    confidence: 0.72
+    canon_flag: '[CANON]'
+    observable_signal: >-
+      Platform timestamps, cron-scheduled content, "on this day" retrospective features, and
+      every server-side clock library silently assume proleptic Gregorian dating; the platform
+      cannot function without this substrate and could not reconstruct it independently at
+      civilizational scale. programmer_machine_id left null per the substrate_provision
+      convention (Castells) — this is inherited infrastructure, not a deliberately-routed
+      extraction.
+    programmer_machine_id: null
+    causal_kind: structural
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot-mm-dawn-confessional-1582-1752
+    era: MM
+    phase: dawn
+    year_range: [1582, 1752]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.22, canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "Duncan, David Ewing", work: "Calendar: Humanity's Epic Struggle to Determine a True and Accurate Year", year: 1998, notes: "Adoption confined to Catholic Europe and its colonial extensions through this window."}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: legibility_coverage, value: 0.30, canon_flag: '[CANON]', confidence: 0.68, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.55, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.65, sources: [{author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981}], wave_source: wave1-latour}
+      - {name: heretic_density, value: 0.15, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: delanda_coding, value: 0.92, canon_flag: '[CANON]', confidence: 0.80, sources: [{author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997}], wave_source: wave1-delanda}
+    throughputs:
+      - name: "Catholic-Europe-only civil/liturgical dual adoption (Spain, Portugal, Poland, most of Italy — 1582)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1582
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998}
+    coupling_strengths:
+      coupling:gregorian-chartered-by-rcc-tridentine: 0.95
+      coupling:gregorian-resisted-by-lutheran-reformation: 0.85
+      coupling:gregorian-resisted-by-anglican-establishment: 0.85
+    class_agency_delta:
+      Papacy-ProtestantStates: -0.65     # papal decretal authority has no purchase in hostile Protestant polities through this window
+      CatholicMonarchies-Papacy: 0.15    # Catholic crowns implement swiftly but on their own administrative timelines
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.85}
+      - {author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, confidence: 0.88}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-secular-diffusion-1752-1923
+    era: MM
+    phase: day
+    year_range: [1752, 1923]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.60, canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "Duncan, David Ewing", work: "Calendar: Humanity's Epic Struggle to Determine a True and Accurate Year", year: 1998}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: legibility_coverage, value: 0.65, canon_flag: '[CANON]', confidence: 0.70, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.72, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.68, sources: [{author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981}], wave_source: wave1-latour}
+      - {name: excess_complexity_index, value: 0.68, canon_flag: '[EXTRAP]', confidence: 0.58, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, notes: "Old Style/New Style dual-dating confusion peaks in diplomatic and trade correspondence through this window."}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: heretic_density, value: 0.30, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, notes: "1923 Revised Julian reform activates the Old Calendarist schism at the close of this window."}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "British Calendar (New Style) Act 1750 / implementation 1752 — eleven days dropped"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: 11
+        unit: "days dropped (2-14 September 1752)"
+        year: 1752
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.90
+        sources:
+          - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998}
+      - name: "Soviet Russia civil adoption (Council of People's Commissars decree, 24 January 1918)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: 13
+        unit: "days dropped (1918)"
+        year: 1918
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.88
+        sources:
+          - {author: "Duncan, David Ewing", work: "Calendar: Humanity's Epic Struggle to Determine a True and Accurate Year", year: 1998}
+    coupling_strengths:
+      coupling:gregorian-resisted-by-lutheran-reformation: 0.35
+      coupling:gregorian-resisted-by-anglican-establishment: 0.20
+      coupling:gregorian-diffused-by-british-empire: 0.80
+      coupling:gregorian-schismatic-refusal-eastern-orthodox: 0.60
+    class_agency_delta:
+      CivilState-Papacy: 0.55            # civil authorities (Britain 1752, Russia 1918) now drive adoption entirely independent of Rome
+      ProtestantStates-Papacy: 0.30      # adoption proceeds without doctrinal concession to papal authority
+    pace_layer_mismatch_stress: true     # governance-pace administrative adoption diverges state-by-state from culture-pace confessional resistance; Old Style/New Style dating friction in trade and diplomacy is the observable symptom
+    regime_fragility_counter: 2
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.85}
+      - {author: "Duncan, David Ewing", work: "Calendar: Humanity's Epic Struggle to Determine a True and Accurate Year", year: 1998, confidence: 0.80}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-planetary-standard-1923-2026
+    era: MM
+    phase: day
+    year_range: [1923, 2026]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.93, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Steel, Duncan", work: "Marking Time: The Epic Quest to Invent the Perfect Calendar", year: 2000}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: legibility_coverage, value: 0.90, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.88, canon_flag: '[CANON]', confidence: 0.78, sources: [{author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981}], wave_source: wave1-latour}
+      - {name: zombie_persistence_index, value: 0.60, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983, notes: "ISO 8601 (1988) codifies the leap-year rule with zero reference to the Easter computus it exists to serve."}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: heretic_density, value: 0.25, canon_flag: '[CANON]', confidence: 0.65, sources: [{author: "Coyne, G. V.; Hoskin, M. A.; Pedersen, O. (eds.)", work: "Gregorian Reform of the Calendar: Proceedings of the Vatican Conference to Commemorate its 400th Anniversary", year: 1983}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Saudi Arabia civil-calendar switch (2016) — Hijri retained for religious/lunar purposes"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2016
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Steel, Duncan", work: "Marking Time: The Epic Quest to Invent the Perfect Calendar", year: 2000}
+      - name: "ISO 8601 date-and-time standardization (1988) — civil standard fully decoupled from computus reference"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1988
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997}
+    coupling_strengths:
+      coupling:gregorian-schedules-container-shipping: 0.85
+      coupling:gregorian-schismatic-refusal-eastern-orthodox: 0.35
+      cross-era:gregorian-substrate-provision-swift: 0.82
+      cross-era:gregorian-substrate-provision-social-platform: 0.80
+    class_agency_delta:
+      GlobalCivilStandard-ConfessionalOrigin: 0.85   # near-total civil independence from the calendar's religious origin
+      OldCalendarist-MainstreamOrthodox: -0.20        # small, persistent schismatic remnant; not growing, not resolved
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 1
+    archetype_distribution:
+      continuation: 0.70
+      collapse: 0.02
+      disciplined: 0.20
+      transformation: 0.08
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Steel, Duncan", work: "Marking Time: The Epic Quest to Invent the Perfect Calendar", year: 2000, confidence: 0.80}
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.85}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- notable instances (6) ----
+notable_instances:
+  - instance_id: null
+    name: "Papal bull Inter gravissimas (24 February 1582)"
+    t_active_start: 1582
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      The founding decree. Designed by Aloysius Lilius, defended and implemented by Christopher
+      Clavius, S.J. Ten days dropped (4 October 1582 followed by 15 October 1582); adopted
+      immediately by Spain, Portugal, the Polish-Lithuanian Commonwealth, and most of Italy.
+  - instance_id: null
+    name: "British Calendar (New Style) Act 1750 / implementation 1752"
+    t_active_start: 1750
+    t_active_end: 1752
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Eleven days dropped (2-14 September 1752) across Great Britain and its American colonies.
+      Popularly (if apocryphally) associated with "Give us our eleven days" riots. Parliamentary
+      debate framed the change administratively (aligning trade dates with Continental Europe),
+      not confessionally — see the coupling_divergence tension above.
+  - instance_id: null
+    name: "Soviet Russia adoption (Council of People's Commissars decree, 24 January 1918)"
+    t_active_start: 1918
+    t_active_end: 1918
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Thirteen days dropped. Civil adoption preceded the Russian Orthodox Church's own
+      (non-)adoption; the Church retains the Julian calendar liturgically to this day.
+  - instance_id: null
+    name: "Greece civil adoption (1923) — last European state to adopt"
+    t_active_start: 1923
+    t_active_end: 1923
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Closes the European civil-adoption arc begun in 1582. The Church of Greece's simultaneous
+      adoption of the Revised Julian calendar (same solar dates as Gregorian until 2800) split
+      the wider Orthodox communion and activated the Old Calendarist schism (see
+      heretic_incubation tension above).
+  - instance_id: null
+    name: "Saudi Arabia civil-calendar switch (2016)"
+    t_active_start: 2016
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Full civil-administrative switch to the Gregorian calendar for government salary and
+      budget purposes, while retaining the Umm al-Qura Hijri calendar for religious observance —
+      the most recent major-state adoption and a clean instance of civil/liturgical calendar
+      bifurcation persisting even at the point of Gregorian adoption.
+  - instance_id: null
+    name: "Old Calendarist Orthodox continuation (Mount Athos and Old Calendarist jurisdictions)"
+    t_active_start: 1923
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: live
+    notes: >-
+      Formed in reaction to the 1923 Revised Julian reform; Mount Athos's monastic assembly and
+      several breakaway Old Calendarist synods (Greek, Russian, Romanian, Bulgarian) continue
+      Julian liturgical observance. The persisting defection path referenced in the
+      heretic_incubation tension above.
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-papal-ecclesiastical-1582-1752
+    legal_form: "Papal bull promulgation and diocesan/Catholic-monarchy distribution"
+    year_start: 1582
+    year_end: 1752
+    notes: "Adoption proceeds via ecclesiastical and Catholic-crown administrative channels only; no independent civil-secular adoption mechanism yet exists."
+  - form_id: org-form-civil-statute-1752-1923
+    legal_form: "State-by-state civil statute law (Calendar Acts, imperial and national decrees)"
+    year_start: 1752
+    year_end: 1923
+    notes: "Adoption mechanism shifts to secular legislative/administrative acts, independent of and in some cases explicitly severed from papal authority."
+  - form_id: org-form-international-standard-1923-present
+    legal_form: "International/ISO civil-standard administration (ISO 8601, UTC/NTP civil timekeeping, computing-epoch conventions)"
+    year_start: 1923
+    year_end: null
+    notes: "Adoption mechanism generalizes into a planetary, largely confession-neutral technical standard administered through international standards bodies rather than any single sovereign or ecclesiastical authority."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-mm-1582-1752-confessional
+    year_range: [1582, 1752]
+    era: MM
+    tools:
+      - "Papal bull promulgation (Inter gravissimas, 1582)"
+      - "Lilius/Clavius computistical tables"
+      - "Catholic diocesan calendar distribution"
+      - "Ten-day correction protocol (4 -> 15 October 1582)"
+    notes: "Confessional-era tool-set: doctrinal authority + astronomical calculation + ecclesiastical distribution."
+  - generation_id: tools-mm-1752-1923-civil-statute
+    year_range: [1752, 1923]
+    era: MM
+    tools:
+      - "Calendar (New Style) Act 1750 (Britain) and equivalent national statutes"
+      - "Old Style / New Style dual-dating convention (O.S./N.S. archival notation)"
+      - "Railway and telegraph timetable standardization against the civil calendar"
+      - "Council of People's Commissars decree (Russia, 1918)"
+    notes: "Civil-statute era tool-set: national legislative acts + administrative-convenience diffusion + industrial-infrastructure scheduling dependency."
+  - generation_id: tools-mm-1923-2026-planetary-standard
+    year_range: [1923, 2026]
+    era: MM
+    tools:
+      - "ISO 8601 date/time standard (1988)"
+      - "UTC / NTP civil timekeeping infrastructure"
+      - "Unix epoch and computing-calendar libraries"
+      - "SWIFT value-date and settlement-calendar conventions"
+    notes: "Planetary-standard era tool-set: the calendar is now administered as technical infrastructure rather than confessional or even purely national-legislative artifact."
