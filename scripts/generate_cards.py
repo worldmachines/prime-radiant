@@ -172,34 +172,44 @@ SEEDS: tuple[Seed, ...] = (
 
 _ID_RE = re.compile(r"^id:\s*(\S+)\s*$", re.MULTILINE)
 _PARENT_RE = re.compile(r"^parent_machine:\s*([A-Z]{2})\b", re.MULTILINE)
+_TSTART_RE = re.compile(r"^t_active_start:\s*(-?\d+)\b", re.MULTILINE)
 
 
 @dataclass
 class CardCatalog:
-    """Cheap id -> era index over the on-disk cards.
+    """Cheap id -> (era, t_active_start) index over the on-disk cards.
 
     Built by regex rather than a full YAML parse: parsing all 255 cards costs
-    ~8s, and the coupling stage only needs ids and eras.
+    ~8s, and the coupling stage only needs ids, eras, and start years.
     """
 
     by_id: dict[str, str] = field(default_factory=dict)  # card_id -> era
+    t_start: dict[str, int] = field(default_factory=dict)  # card_id -> year
 
     @classmethod
     def load(cls, cards_dir: Path = CARDS_DIR) -> "CardCatalog":
         by_id: dict[str, str] = {}
+        t_start: dict[str, int] = {}
         for p in sorted(cards_dir.glob("*.yaml")):
             text = p.read_text(encoding="utf-8")
             m_id = _ID_RE.search(text)
             m_par = _PARENT_RE.search(text)
             if m_id and m_par:
-                by_id[m_id.group(1).strip("'\"")] = m_par.group(1)
-        return cls(by_id=by_id)
+                cid = m_id.group(1).strip("'\"")
+                by_id[cid] = m_par.group(1)
+                m_t = _TSTART_RE.search(text)
+                if m_t:
+                    t_start[cid] = int(m_t.group(1))
+        return cls(by_id=by_id, t_start=t_start)
 
     def ids_for_era(self, era: str) -> list[str]:
         return sorted(k for k, v in self.by_id.items() if v == era)
 
     def era_of(self, card_id: str) -> Optional[str]:
         return self.by_id.get(card_id)
+
+    def start_of(self, card_id: str) -> Optional[int]:
+        return self.t_start.get(card_id)
 
 
 # --------------------------------------------------------------------------- #
@@ -499,6 +509,49 @@ def gate_targets_resolve(d: dict, catalog: CardCatalog, era: str) -> GateResult:
     return GateResult(True, value=d)
 
 
+def gate_arrow_of_time(
+    d: dict, catalog: CardCatalog, own_start: Optional[int]
+) -> GateResult:
+    """G8 — §8.1(a): a coupling cannot open before either endpoint exists.
+
+    `temporal_window[0]` must be >= max(source.t_active_start,
+    target.t_active_start). The ingest pipeline records violations of this
+    into `data/08_reporting/ingest_errors.json` *non-fatally*, and the
+    meta-supervisor carries a whole REMEDIATE mode for cleaning them up
+    after the fact — so catching it at authoring time is strictly cheaper.
+    """
+    errors: list[str] = []
+    for key in ("couplings", "cross_era_couplings"):
+        for i, c in enumerate(d.get(key) or []):
+            if not isinstance(c, dict):
+                continue
+            win = c.get("temporal_window")
+            if not isinstance(win, (list, tuple)) or not win:
+                continue
+            t_from = win[0]
+            if not isinstance(t_from, int):
+                continue
+            tid = c.get("target_id")
+            t_target = catalog.start_of(tid)
+            floor = max(x for x in (own_start, t_target) if x is not None) \
+                if (own_start is not None or t_target is not None) else None
+            if floor is not None and t_from < floor:
+                which = []
+                if own_start is not None and t_from < own_start:
+                    which.append(f"this card starts {own_start}")
+                if t_target is not None and t_from < t_target:
+                    which.append(f"'{tid}' starts {t_target}")
+                errors.append(
+                    f"{key}[{i}] -> {tid}: temporal_window starts {t_from}, but "
+                    + " and ".join(which)
+                    + f". §8.1(a): set temporal_window[0] to at least {floor}, "
+                    "or drop the coupling if it is not defensible at that date."
+                )
+    if errors:
+        return GateResult(False, "\n".join(errors[:8]))
+    return GateResult(True, value=d)
+
+
 # --- §B.14 Tensions parsing (format mirrors scripts/augment_tensions.py) ----
 
 TENSION_KINDS: tuple[str, ...] = (
@@ -516,13 +569,70 @@ CLAIM_RE = re.compile(r"claim:[ \t]*(\S[^\n]*)", re.IGNORECASE)
 RUPTURE_RE = re.compile(r"rupture_signal:[ \t]*(\S[^\n]*)", re.IGNORECASE)
 
 
+def normalize_tensions_layout(description: str) -> str:
+    """Restore the line structure a YAML *folded* scalar destroys.
+
+    Models reliably answer with ``description: >-``. A folded scalar collapses
+    single newlines between equally-indented lines into spaces, so
+    ``## Tensions\\n- kind: legitimacy_debt`` arrives as
+    ``## Tensions - kind: legitimacy_debt`` — heading and first item welded
+    onto one line. By the time ``yaml.safe_load`` has run the newline is
+    already gone, so this cannot be fixed by dumping differently; the layout
+    has to be reconstructed.
+
+    Safe to do deterministically because §B.14 fixes the grammar: the heading
+    stands alone, and every item starts with ``- kind: <closed enum>``. Only
+    text at or after the heading is touched, so the factual prose above it is
+    left byte-for-byte alone.
+    """
+    if not description:
+        return description
+    m = HEADING_RE.search(description)
+    if not m:
+        return description
+    head, block = description[: m.start()], description[m.start():]
+
+    # 0. Detach the heading from any prose folded onto the same line.
+    if head and not head.endswith("\n"):
+        head = head.rstrip(" \t") + "\n"
+
+    # 1. Heading onto its own line.
+    block = HEADING_RE.sub("## Tensions", block, count=1)
+    block = re.sub(r"^##\s*Tensions[ \t]+(?=-?\s*kind:)", "## Tensions\n", block)
+    # 2. Every `- kind: <enum>` welded onto a previous line. The leading
+    #    `([^\n \t])` requires real content before the gap, so a field already
+    #    sitting on its own indented line is never re-split — which is what
+    #    makes this function idempotent.
+    block = re.sub(
+        r"([^\n \t])[ \t]+(-\s*kind:\s*(?:" + "|".join(TENSION_KINDS) + r")\b)",
+        r"\1\n\2",
+        block,
+    )
+    # 3. Each item's sub-fields onto their own indented lines.
+    for fld in ("counterparty", "claim", "rupture_signal", "phase"):
+        block = re.sub(r"([^\n \t])[ \t]+(" + fld + r":)", r"\1\n  \2", block)
+    return head + block
+
+
 def gate_tensions(description: str) -> GateResult:
-    """G7 — `## Tensions` present and parseable, 2-4 grounded items (§B.14)."""
+    """G7 — `## Tensions` present and parseable, 2-4 grounded items (§B.14).
+
+    Runs against the *normalized* layout, and additionally requires the
+    heading to stand on its own line — the check that previously let a
+    folded-scalar card through.
+    """
     if not description or not description.strip():
         return GateResult(False, "description is empty")
     if not HEADING_RE.search(description):
         return GateResult(
             False, "description is missing the required '## Tensions' section (§B.14)"
+        )
+    if not re.search(r"^##\s*Tensions[ \t]*$", description, re.MULTILINE):
+        return GateResult(
+            False,
+            "the '## Tensions' heading must stand on its own line, with the first "
+            "'- kind:' item on the NEXT line. Emit `description: |-` (a literal "
+            "block scalar) rather than `>-`, so the line breaks survive.",
         )
     kinds = list(ITEM_KIND_RE.finditer(description))
     if not kinds:
@@ -871,8 +981,10 @@ Now emit these blocks for {seed.card_id} ({seed.name}). YAML only.
 """
     else:  # description
         body = f"""
-Emit the single top-level field `description` as a YAML block scalar
-(`description: >-`), and nothing else.
+Emit the single top-level field `description` as a YAML LITERAL block scalar
+-- `description: |-`, NOT `>-` -- and nothing else. This matters: a folded
+scalar (`>-`) collapses the line breaks inside the `## Tensions` section and
+corrupts it. Use `|-`.
 
 The description has TWO parts:
 
@@ -1006,8 +1118,14 @@ def run_stage(
             g = gate_submodels_validate(g.value)
         if g.ok and stage == "couplings":
             g = gate_targets_resolve(g.value, catalog, seed.era)
+        if g.ok and stage == "couplings":
+            g = gate_arrow_of_time(g.value, catalog, assembled.get("t_active_start"))
         if g.ok and stage == "description":
-            tg = gate_tensions(str(g.value.get("description") or ""))
+            # Rebuild the layout a folded scalar flattened, THEN gate it.
+            g.value["description"] = normalize_tensions_layout(
+                str(g.value.get("description") or "")
+            )
+            tg = gate_tensions(g.value["description"])
             if not tg.ok:
                 g = GateResult(False, tg.error)
 
@@ -1042,6 +1160,17 @@ class CardOutcome:
     stages: list[StageOutcome] = field(default_factory=list)
 
 
+class _LiteralStr(str):
+    """Marker: dump this string as a YAML literal block scalar (``|-``)."""
+
+
+def _literal_representer(dumper, data):
+    return dumper.represent_scalar("tag:yaml.org,2002:str", str(data), style="|")
+
+
+yaml.add_representer(_LiteralStr, _literal_representer, Dumper=yaml.SafeDumper)
+
+
 def _dump_card(d: dict) -> str:
     """Render the merged card dict as YAML in canonical field order."""
     order = (
@@ -1058,6 +1187,10 @@ def _dump_card(d: dict) -> str:
     )
     ordered = {k: d[k] for k in order if k in d}
     ordered.update({k: v for k, v in d.items() if k not in ordered})
+    # Literal block keeps the `## Tensions` layout readable and diffable on
+    # disk instead of a single escaped-\n string.
+    if isinstance(ordered.get("description"), str):
+        ordered["description"] = _LiteralStr(ordered["description"])
     header = (
         f"# Machine Card — {d.get('name')}\n"
         f"# Generated by scripts/generate_cards.py "

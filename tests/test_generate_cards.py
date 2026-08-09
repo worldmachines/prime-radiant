@@ -117,8 +117,10 @@ notable_instances:
     notes: test
 """
 
+# NOTE: `|-` (literal), not `>-`. A folded scalar welds "## Tensions" onto the
+# first "- kind:" line — the exact corruption the first live batch shipped.
 DESCRIPTION_YAML = """\
-description: >-
+description: |-
   A test polity used to exercise the generation harness end to end.
 
   ## Tensions
@@ -328,6 +330,75 @@ def test_gate_targets_rejects_same_era_cross_era_coupling(catalog):
     assert "DIFFERENT era" in r.error
 
 
+def test_gate_arrow_of_time_rejects_coupling_predating_target(catalog):
+    """The real defect the ingest pipeline caught on kingdom-of-kongo-1390."""
+    catalog.t_start["machine:wikipedia-2001"] = 2001
+    d = {
+        "cross_era_couplings": [
+            {"target_id": "machine:wikipedia-2001", "temporal_window": [2000, None]}
+        ]
+    }
+    r = G.gate_arrow_of_time(d, catalog, 1390)
+    assert not r.ok
+    assert "starts 2001" in r.error and "§8.1(a)" in r.error
+
+
+def test_gate_arrow_of_time_rejects_coupling_predating_own_card(catalog):
+    catalog.t_start["machine:mali-empire-mansa-musa-1312"] = 1312
+    d = {
+        "couplings": [
+            {"target_id": "machine:mali-empire-mansa-musa-1312",
+             "temporal_window": [1400, None]}
+        ]
+    }
+    r = G.gate_arrow_of_time(d, catalog, 1493)
+    assert not r.ok
+    assert "this card starts 1493" in r.error
+
+
+def test_gate_arrow_of_time_accepts_valid_window(catalog):
+    catalog.t_start["machine:mali-empire-mansa-musa-1312"] = 1312
+    d = {
+        "couplings": [
+            {"target_id": "machine:mali-empire-mansa-musa-1312",
+             "temporal_window": [1493, 1591]}
+        ]
+    }
+    assert G.gate_arrow_of_time(d, catalog, 1493).ok
+
+
+def test_gate_arrow_of_time_tolerates_unknown_target_and_missing_window(catalog):
+    """An unknown target contributes no floor; a missing window is skipped."""
+    d = {
+        "couplings": [
+            # target unknown -> only this card's own start (1493) constrains it
+            {"target_id": "machine:not-in-catalog", "temporal_window": [1500, None]},
+            {"target_id": "machine:mali-empire-mansa-musa-1312"},  # no window
+        ]
+    }
+    assert G.gate_arrow_of_time(d, catalog, 1493).ok
+
+
+def test_gate_arrow_of_time_still_checks_own_start_for_unknown_target(catalog):
+    d = {
+        "couplings": [
+            {"target_id": "machine:not-in-catalog", "temporal_window": [1200, None]}
+        ]
+    }
+    assert not G.gate_arrow_of_time(d, catalog, 1493).ok
+
+
+def test_gate_arrow_of_time_noop_without_any_start_info(catalog):
+    d = {"couplings": [{"target_id": "machine:unknown", "temporal_window": [1, None]}]}
+    assert G.gate_arrow_of_time(d, catalog, None).ok
+
+
+def test_catalog_records_t_active_start():
+    cat = G.CardCatalog.load()
+    assert cat.start_of("machine:mali-empire-mansa-musa-1312") == 1312
+    assert cat.start_of("machine:nonexistent") is None
+
+
 def test_gate_targets_accepts_valid_mix(catalog):
     d = {
         "couplings": [{"target_id": "machine:mali-empire-mansa-musa-1312"}],
@@ -376,6 +447,79 @@ def test_gate_tensions_accepts_two_complete_items():
     d = yaml.safe_load(DESCRIPTION_YAML)
     r = G.gate_tensions(d["description"])
     assert r.ok and r.value == 2
+
+
+def test_gate_tensions_rejects_heading_welded_to_first_item():
+    """The folded-scalar corruption the first live batch shipped."""
+    r = G.gate_tensions(
+        "prose.\n## Tensions - kind: legitimacy_debt\n  claim: a\n"
+        "  rupture_signal: b\n- kind: coupling_divergence\n  claim: c\n"
+        "  rupture_signal: d\n"
+    )
+    assert not r.ok
+    assert "own line" in r.error
+
+
+# --------------------------------------------------------------------------- #
+# Folded-scalar layout repair                                                 #
+# --------------------------------------------------------------------------- #
+
+
+def test_normalize_splits_heading_from_first_item():
+    out = G.normalize_tensions_layout(
+        "prose here.\n## Tensions - kind: legitimacy_debt\n  claim: a\n"
+        "  rupture_signal: b\n"
+    )
+    assert "## Tensions\n- kind: legitimacy_debt" in out
+
+
+def test_normalize_splits_welded_subsequent_items():
+    out = G.normalize_tensions_layout(
+        "## Tensions\n- kind: legitimacy_debt\n  claim: a\n  rupture_signal: b\n"
+        "  phase: loading - kind: heretic_incubation\n  claim: c\n"
+    )
+    assert out.count("\n- kind:") == 2
+
+
+def test_normalize_leaves_prose_above_heading_untouched():
+    prose = "Founded 1493 by Askia Muhammad I. Ended 1591.\n"
+    out = G.normalize_tensions_layout(prose + "## Tensions - kind: legitimacy_debt\n")
+    assert out.startswith(prose)
+
+
+def test_normalize_is_idempotent():
+    src = yaml.safe_load(DESCRIPTION_YAML)["description"]
+    once = G.normalize_tensions_layout(src)
+    assert G.normalize_tensions_layout(once) == once
+
+
+def test_normalize_noop_without_heading():
+    s = "Just prose, no tensions section at all."
+    assert G.normalize_tensions_layout(s) == s
+
+
+def test_normalized_folded_description_passes_the_gate():
+    """End to end: what a folded scalar produces must survive repair."""
+    folded = (
+        "Prose about the polity. ## Tensions - kind: legitimacy_debt "
+        "counterparty: machine:x claim: The claim sentence. "
+        "rupture_signal: An observable event. phase: loading "
+        "- kind: coupling_divergence counterparty: machine:y "
+        "claim: Another claim. rupture_signal: Another observable. phase: latent"
+    )
+    assert G.gate_tensions(G.normalize_tensions_layout(folded)).ok
+
+
+def test_dump_card_writes_description_as_literal_block():
+    d = {
+        "id": "machine:x",
+        "name": "X",
+        "description": "line one\n## Tensions\n- kind: legitimacy_debt\n",
+    }
+    text = G._dump_card(d)
+    assert "description: |" in text
+    # and it must round-trip with the newlines intact
+    assert "## Tensions\n- kind:" in yaml.safe_load(text)["description"]
 
 
 # --------------------------------------------------------------------------- #
