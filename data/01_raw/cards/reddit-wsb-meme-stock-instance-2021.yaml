@@ -1,0 +1,832 @@
+# Machine Card — r/wallstreetbets GameStop Short Squeeze (Instance, January 2021)
+# Instance card: machine:reddit-wsb-meme-stock-instance-2021
+# Schema: src/prime_radiant/schema.py (Machine, v0.1)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Session: 3.q — §1.7.c Instance cluster fill (brief pr-3q-common.md + id list pr-3q-siblings.md)
+#
+# CLASS-PARENT NOTE (load-bearing): the original batch plan named
+# `machine:reddit-community-platform-2005` as class parent; the supervisor VERIFIED that
+# id is NOT on disk. This card uses machine:info-substrate-social-platform-1995 instead —
+# the verified DM social-platform substrate class (ON DISK, t_active_start=1995). Do NOT
+# reference machine:reddit-community-platform-2005 anywhere — it does not exist.
+# r/wallstreetbets has no standalone class card in this catalog; it is a named instance of
+# the general DM social-platform substrate class, specialized by forum-coordination
+# mechanics and its distinctive coupling into public-equity market microstructure.
+#
+# OWNS: r/wallstreetbets as sentiment-and-coordination surface; the GameStop (GME)
+# short-interest-over-float condition; the Jan 2021 squeeze; Robinhood's 2021-01-28
+# restriction to position-closing-only and the resulting hearings; PFOF + wholesale-
+# market-maker routing as the structural grievance; the DTCC/NSCC collateral call as
+# proximate cause; the SEC's Oct 2021 staff report; AMC/BBBY recurrences 2021-2024; the
+# lasting shift in retail participation norms. Does NOT own Robinhood, Citadel Securities,
+# or Melvin Capital as standalone machines — none has a card in this batch; named in prose
+# only, never as a coupling target_id, per the fabrication-of-ids rule.
+#
+# THE DISTINCTIVE MACHINE (task brief): a leaderless forum briefly acquired the
+# coordination power of an institution — and it was the clearing-and-settlement layer,
+# not a regulator or exchange, that stopped it. That asymmetry is the Tensions spine below.
+#
+# CONSTRAINT COMPLIANCE LOG
+# C1 — DM→DM discipline: info-substrate-social-platform-1995, x-twitter-public-discourse-
+#      2006, jpmorgan-chase-fortress-balance-sheet-2000, blackrock-vanguard-passive-asset-
+#      manager are all DM → intra-era `couplings`, NOT cross_era_couplings.
+# C2 — class_card: false; class_parent_id: machine:info-substrate-social-platform-1995.
+# C3 — cross_era_couplings: DM→MM only, nyse-market-maker-1792 (x2, distinct kinds) and
+#      federal-reserve-system-1913 (x1). §8.1: temporal_window[0]=2021 >= max endpoints.
+# C4 — substrate: [incorporeal, cognitive, semiotic, social].
+# C5 — pace_layer: commerce (market-structure event); meme/attention noted in description.
+# C6 — no notes/wave_source on submodels beyond schema definitions; commentary lives in
+#      `#` comments or Machine-root description.
+# C7 — Commodity enum gaps (short-interest %, trading volume, PFOF revenue precision) →
+#      commodity: null + [STUB], rounded/hedged figures in description.
+# C8 — EmergenceSubtype (2 values only) doesn't cover this pattern — recorded as prose.
+# C9 — instance discipline: this card owns a named, dated 2021 event; the class card owns
+#      the general 1995-2026 social-platform trajectory. No content duplication.
+# C10 — no other card edited or referenced in notable_instances.
+#
+# FABRICATION DISCIPLINE: no invented peak prices, member counts, or dollar losses — see
+# guide §B.7. Figures are rounded/hedged or sourced to the SEC staff report, the House
+# Financial Services hearing record, and Robinhood's 2021 S-1.
+
+# ---- 3.1 identity / metadata ----
+id: machine:reddit-wsb-meme-stock-instance-2021
+name: "r/wallstreetbets GameStop Short Squeeze (January 2021)"
+description: |
+  INSTANCE card for the r/wallstreetbets (WSB)-coordinated GameStop (GME) short squeeze
+  of January 2021 — the canonical DM-Day case of a leaderless, pseudonymous online forum
+  briefly acquiring the coordination power of an institutional actor inside public-equity
+  market microstructure. The machine couples three otherwise-separate substrates: (1) a
+  Reddit forum (r/wallstreetbets, founded 2012, subscriber growth accelerating through
+  2020 amid pandemic-era retail-brokerage account openings) whose vote/comment threading
+  surfaces conviction-heavy "due diligence" (DD) posts; (2) a structural market condition
+  — GameStop's reported short interest exceeded 100% of its public float in the weeks
+  before the squeeze (SEC 2021 staff report) — meaning the stock was structurally primed
+  for a squeeze independent of any single actor's intent; and (3) a zero-commission mobile
+  brokerage layer (Robinhood and peers) that made small-dollar, high-frequency retail
+  participation trivially easy, funded by payment-for-order-flow (PFOF) arrangements with
+  wholesale market makers (Robinhood's 2021 Form S-1 discloses PFOF as a majority-share
+  transaction-based revenue source).
+
+  Origin thread: WSB user Keith Gill (u/DeepFuckingValue on Reddit, "Roaring Kitty" on
+  YouTube/Twitter) began publishing a bullish GameStop thesis starting mid-2019, well
+  before this card's t_active_start — recorded via t_emerge=2019, not the active window,
+  per the task brief's instruction that t_active_start=2021 is the correct instance
+  framing. Price acceleration compounded through late January 2021, moving GME from a
+  single-digit share price into the hundreds within roughly two weeks (rounded; exact
+  peaks vary by source and by a later stock split, so no single figure is asserted). On
+  2021-01-28, Robinhood and several other brokerages restricted GME/AMC/etc. to
+  position-closing-only — a decision Robinhood's leadership attributed, under
+  congressional questioning, to a sudden overnight increase in the collateral deposit the
+  National Securities Clearing Corporation (NSCC, a DTCC subsidiary) required to keep
+  clearing its order flow. This is the proximate mechanical cause the card foregrounds:
+  not a regulator, not the exchange, but the clearing-and-settlement layer — infrastructure
+  most participants had never had reason to think about — that actually stopped the
+  coordinated buying. The House Financial Services Committee held a hearing on 2021-02-18
+  with testimony from Robinhood's CEO, a Reddit/WSB representative, a Melvin Capital
+  principal, and a Citadel Securities principal. The SEC published a staff report on the
+  episode's market-structure dynamics in October 2021.
+
+  Motor = push (DM canonical): not a single engineered flywheel business but the
+  paradigmatic case of many independent, small-scale actors converging on a shared target
+  without central direction. motor_secondary = emergence: the convergence is bottom-up and
+  self-organizing (closest to EmergenceSubtype=crowdsourced per guide §C.8/P8, no top-level
+  field in schema v0.1 — [STUB-substrate-enum-gap]). dm_current = metamodernity (pathology
+  ennervated_necromancy — synthesis-attempt oscillation): WSB's register oscillates
+  deliberately between ironic meme-shitposting and genuinely disruptive financial action;
+  that oscillation is structurally load-bearing, not incidental — see the
+  telos_flow_contradiction Tension below. artifact_type_in_2026 is set to
+  ennervated_necromancy to align with dm_current per guide P26.
+
+  Recurrence and aftermath (t_active_end=null): the pattern repeated at smaller scale
+  against AMC (2021), Bed Bath & Beyond (2022), and others through 2023; Keith Gill's May
+  2024 return to social media produced a short-lived second GME spike, again without a
+  comparable clearing-layer disruption. The US equity market moved from T+2 to T+1
+  settlement in May 2024 — a structural change directly responsive to the settlement-cycle
+  fragility this episode exposed (see zombie_load_bearing Tension, phase: resolved). PFOF
+  itself was not banned; SEC proposals to restrict it (2022) never reached a final rule,
+  and Robinhood's revenue model continues to depend on it. r/wallstreetbets remains active
+  with millions of subscribers as of 2026, though no later episode matched January 2021's
+  scale or clearing-system impact.
+
+  V2.5 GAP: no InstanceRef.instance_id-bearing card exists for Robinhood, Citadel
+  Securities, or Melvin Capital in this batch; named only in prose per the brief's rule
+  against fabricating card ids. Revisit this card's couplings if any are authored later.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: "Citadel Securities (wholesale market maker; no Machine
+      card exists yet in this catalog — free text per brief §5)"
+    claim: Robinhood's "commission-free, we're democratizing finance" public
+      narrative sits directly on top of payment-for-order-flow revenue paid
+      by the same class of wholesale market-making firms whose short
+      positions WSB's retail traders were organizing to squeeze — the
+      platform's business model and its users' professed adversary share a
+      revenue relationship the "democratization" framing never discloses.
+    rupture_signal: "the SEC finalizes a rule banning or materially capping
+      payment for order flow in the US equity/options market" — proposed
+      2022, not finalized as of this writing.
+    phase: loading
+  - kind: zombie_load_bearing
+    counterparty: machine:nyse-market-maker-1792
+    claim: the multi-day T+2 settlement-and-clearing cycle — infrastructure
+      nobody outside back-office operations had priced as a live political
+      chokepoint — is what actually produced the 2021-01-28 NSCC collateral
+      call that forced Robinhood's trading restriction; the halt was not a
+      deliberate regulatory or exchange intervention against the squeeze, it
+      was inherited settlement-lag machinery becoming suddenly, unexpectedly
+      load-bearing under stress.
+    rupture_signal: "settlement moves from T+2 to T+1 and NSCC-style
+      overnight collateral calls of this magnitude stop recurring during
+      high-volatility single-stock events" — the US equity market completed
+      the move to T+1 settlement in May 2024, materially shrinking the
+      multi-day exposure window that produced the January 2021 call.
+    phase: resolved
+  - kind: telos_flow_contradiction
+    counterparty: "r/wallstreetbets itself (the forum's own leaderless-
+      moderation structure; no separate Machine card — same instance)"
+    claim: WSB's coordination power is real specifically because it is
+      leaderless and deniable — no individual can be charged with market
+      manipulation for a public forum arriving at a shared conviction — but
+      that exact leaderlessness means the forum cannot govern its own
+      membership, sustain a coherent strategy across episodes, or prevent
+      the format from being exploited by pump-and-dump actors riding the
+      same aesthetic without the underlying structural leverage (extreme
+      short interest) that made the GameStop case work; the same feature
+      that makes it powerful makes it non-repeatable at will and
+      non-governable after the fact.
+    rupture_signal: "a WSB-coordinated push against a ticker with reported
+      short interest under roughly 20% of float achieves and sustains a
+      >50% price move for more than a week" would falsify the "the leverage
+      was already structural, not manufactured by coordination" reading of
+      this case; conversely, formal, attributable trade coordination by
+      named WSB moderators (as opposed to emergent consensus) triggering an
+      enforcement action would indicate the deniability this Tension
+      depends on has broken down.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:blackrock-vanguard-passive-asset-manager
+    claim: retail order flow's share of US equity and options volume grew
+      structurally through the 2020s (pandemic-era account openings,
+      zero-commission apps, options-trading normalization) while exchange,
+      clearing, and settlement infrastructure remained built around
+      institutional-scale block-trade assumptions — the same passive-fund
+      infrastructure that (per SEC 13F filings) held large index-driven GME
+      positions throughout the squeeze without participating in, or being
+      able to meaningfully hedge against, retail-coordinated single-stock
+      volatility of this kind.
+    rupture_signal: "short interest as a percentage of float exceeds 100% on
+      another widely-held, index-included ticker and produces a comparable
+      multi-day clearing-system disruption" — per the common brief's own
+      example signal.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: machine:info-substrate-social-platform-1995
+wave_source: "wave-9-atlas"
+canon_flag: "[CANON]"
+sources:
+  - author: "Mezrich, Ben"
+    work: "The Antisocial Network: The GameStop Short Squeeze and the Ragtag Group of Amateur Traders That Brought Wall Street to Its Knees"
+    year: 2021
+    confidence_class: High
+    confidence: 0.80
+  - author: "Jakab, Spencer"
+    work: "The Revolution That Wasn't: GameStop, Reddit, and the Fleecing of Small Investors"
+    year: 2022
+    confidence_class: High
+    confidence: 0.85
+  - author: "U.S. Securities and Exchange Commission"
+    work: "Staff Report on Equity and Options Market Structure Conditions in Early 2021"
+    year: 2021
+    confidence_class: High
+    confidence: 0.92
+  - author: "U.S. House Committee on Financial Services"
+    work: "Game Stopped? Who Wins and Loses When Short Sellers, Social Media, and Retail Investors Collide (hearing record, 2021-02-18)"
+    year: 2021
+    confidence_class: High
+    confidence: 0.88
+  - author: "Robinhood Markets, Inc."
+    work: "Form S-1 Registration Statement"
+    year: 2021
+    confidence_class: High
+    confidence: 0.85
+  - author: "Depository Trust & Clearing Corporation (DTCC)"
+    work: "Public statements on NSCC clearing-fund deposit requirements during January 2021 volatility"
+    year: 2021
+    confidence_class: Medium
+    confidence: 0.62
+  - author: "Atlas (Prime Radiant)"
+    work: "phase-1-TODO-cards session 3.q instance-cluster batch notes"
+    year: 2026
+    confidence_class: Medium-High
+    confidence: 0.75
+confidence: 0.82
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal    # forum thread structure + brokerage-app order routing; digital-native
+  - cognitive      # conviction/belief formation ("diamond hands"); behavioral-finance dynamics
+  - semiotic       # meme vernacular (rocket emoji, "stonks", "apes"), DD-post genre conventions
+  - social         # subscriber/upvote network; shared-conviction crowd coordination
+plasticity: plastic   # narrative pivoted within days (Jan 11 DD virality -> Jan 28 restriction -> Feb hearing)
+has_interiority: true # subreddit tracks its own subscriber counts, mod logs, upvote/comment telemetry;
+                      # Robinhood side separately monitors order flow, margin, and PFOF economics
+actant_type: organization   # closest fit for a structured-but-leaderless coordination surface; not human
+                            # (no single actor), not pure artifact (it self-organizes via norms/moderation)
+mode_set:
+  - ATT   # primary operating mode: attention capture and shared-conviction attachment
+  - POL   # explicit anti-institutional political framing; congressional hearing as direct POL output
+  - TEC   # Reddit's vote/sort/threading algorithm as the machine-technique surfacing DD posts
+gravitational_weight: 0.42   # meaningful but not dominant DM-graph node; episodic rather than continuously
+                              # gravitational like Facebook/Instagram; spikes sharply during active episodes
+# gravitational_type DERIVED — do not set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: commerce   # primary: this is fundamentally an equity/options market-structure event;
+                        # the meme/fashion-layer virality is real but instrumental to the commerce mechanic
+regime: complex
+machine_lifespan: 30    # [EXTRAP] the January 2021 episode itself lasted weeks; the recognizable
+                        # machine-TYPE (leaderless retail-coordinated short-squeeze-adjacent trading)
+                        # has recurred through 2024 and is estimated at a several-decade half-life
+                        # pending further settlement-cycle or PFOF-regime change
+motor: push             # DM canonical: many independent small-scale actors converging without central
+                        # direction; per guide §B.9, do not wire causal edges FROM this push-source node
+motor_secondary: emergence   # bottom-up, self-organizing convergence; closest to EmergenceSubtype=
+                              # crowdsourced (no top-level field in schema v0.1 — see C8 note above)
+heavy_or_light: light    # no owned physical infrastructure; consumes Reddit's + brokerages' existing stacks
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: short_interest_exceeding_free_float_jan_2021
+    target_regimes: [equity-market-structure, short-selling-regulation, options-market-liquidity]
+    intensity: 0.92
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: "wave-9-atlas"
+  - name: dtcc_nscc_collateral_call_2021_01_28
+    target_regimes: [clearing-and-settlement, broker-dealer-net-capital, retail-brokerage-solvency]
+    intensity: 0.90
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: "wave-9-atlas"
+  - name: robinhood_trading_restriction_backlash
+    target_regimes: [platform-trust, retail-investor-protection, brokerage-regulation]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave-9-atlas"
+  - name: pfof_congressional_and_sec_scrutiny_2021_2022
+    target_regimes: [payment-for-order-flow, market-maker-routing, brokerage-revenue-model]
+    intensity: 0.72
+    pace_layer: governance
+    polity_scope: national
+    wave_source: "wave-9-atlas"
+  - name: meme_stock_recurrence_amc_bbby_2021_2023
+    target_regimes: [equity-market-structure, retail-participation-norms, short-selling-regulation]
+    intensity: 0.55
+    pace_layer: fashion
+    polity_scope: national
+    wave_source: "wave-9-atlas"
+pressure_response: absorb   # the system largely absorbed the shock (T+1 move, no PFOF ban, no structural
+                             # breakup) rather than fundamentally restructuring around it
+transition_pathway: de_alignment_re_alignment
+geels_level: niche   # a niche/insurgent retail-coordination practice destabilizing the incumbent regime,
+                      # not itself the dominant regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: synergy
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: disintegrative
+wallerstein_position_geographic: core        # US-centered retail-finance phenomenon
+wallerstein_position_functional: contested   # explicitly positions itself against, while operating
+                                              # entirely inside, core financial-system infrastructure
+dm_current: metamodernity   # ennervated_necromancy pathology: WSB's ironic-shitpost register and its
+                             # genuinely disruptive financial action are held in permanent oscillation,
+                             # not resolved into either pure parody or a stable institutional form —
+                             # see the telos_flow_contradiction Tension for the mechanism
+artifact_type_in_2026: ennervated_necromancy   # aligned with dm_current per guide P26
+
+# ---- 3.7 temporal ----
+t_emerge: 2019          # Keith Gill / u/DeepFuckingValue begins publishing the GME thesis (mid-2019);
+                        # precedes this card's active window per the task brief's framing instruction
+t_active_start: 2021    # the squeeze itself; per task brief this is the correct instance framing
+t_active_end: null      # ongoing: r/wallstreetbets remains active; the recurrence pattern (AMC, BBBY,
+                        # the 2024 Roaring-Kitty revival) continues past the January 2021 episode
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: "Coordinated retail conviction and due-diligence (DD) threads"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:reddit-wsb-meme-stock-instance-2021
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Mezrich, Ben"
+        work: "The Antisocial Network"
+        year: 2021
+        confidence: 0.82
+
+  - name: "Public short-interest-vs-float disclosure data (GameStop)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null    # [STUB] short-interest-percent-of-float has no Smil commodity match
+    quantity: null     # [STUB] widely reported at over 100% of float in the weeks before the
+                       # squeeze (SEC 2021 staff report); no single precise figure asserted here
+                       # per the fabrication-discipline note
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "U.S. Securities and Exchange Commission"
+        work: "Staff Report on Equity and Options Market Structure Conditions in Early 2021"
+        year: 2021
+        confidence: 0.90
+
+  - name: "Zero-commission mobile brokerage order-routing infrastructure (Robinhood and peers)"
+    flow_type: information
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2021
+        confidence: 0.88
+
+  - name: "DTCC/NSCC clearing-fund collateral requirement (pressure input, not a chosen input)"
+    flow_type: capital
+    commodity: null    # [STUB] clearing-fund collateral deposit has no Smil commodity match
+    quantity: null     # [STUB] Robinhood testified to a sudden, large overnight increase; no
+                       # single verified dollar figure is asserted here
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "U.S. House Committee on Financial Services"
+        work: "Game Stopped? hearing record (2021-02-18)"
+        year: 2021
+        confidence: 0.80
+
+outputs:
+  - name: "Coordinated 'diamond hands' (buy-and-hold) retail order flow into GME and related tickers"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null    # [STUB] SEC staff report documents large trading-volume spikes; no single
+                      # dollar figure is asserted here per fabrication discipline
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:reddit-wsb-meme-stock-instance-2021
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "U.S. Securities and Exchange Commission"
+        work: "Staff Report on Equity and Options Market Structure Conditions in Early 2021"
+        year: 2021
+        confidence: 0.90
+
+  - name: "Short-squeeze price dislocation (GME intraday and multi-day volatility, January 2021)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:reddit-wsb-meme-stock-instance-2021
+    directionality: unidirectional
+    materiality: hybrid
+    temporal_signature: "real-time"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Jakab, Spencer"
+        work: "The Revolution That Wasn't"
+        year: 2022
+        confidence: 0.82
+
+  - name: "Payment-for-order-flow revenue routed to wholesale market makers"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null    # [STUB] documented at several hundred million dollars per quarter across
+                      # 2021 in Robinhood's S-1 disclosures; precise per-quarter breakdown not
+                      # reproduced here to avoid false precision
+    unit: null
+    is_flow: true
+    programmer_machine_id: null    # routed by the brokerage layer, not programmed by this machine
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "batch"
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Robinhood Markets, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2021
+        confidence: 0.85
+
+  - name: "Regulatory and congressional scrutiny (SEC staff report; House Financial Services hearing)"
+    flow_type: information
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "U.S. House Committee on Financial Services"
+        work: "Game Stopped? hearing record (2021-02-18)"
+        year: 2021
+        confidence: 0.88
+
+  - name: "Shift in retail market-participation norms (options trading, brokerage-app usage)"
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.60
+    sources:
+      - author: "Jakab, Spencer"
+        work: "The Revolution That Wasn't"
+        year: 2022
+        confidence: 0.70
+
+target: "convert dispersed, individually-small retail conviction into coordinated buy-and-hold pressure against a structurally over-shorted equity, converting a market-microstructure vulnerability (short interest > float) into a forced short-covering rally"
+
+# ---- couplings (intra-DM era) ----
+couplings:
+  - id: coupling:wsb-instance-of-social-platform-class
+    target_id: machine:info-substrate-social-platform-1995
+    kind: instance_of
+    strength: 0.85
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    causal_kind: structural
+    wave_source: "wave-9-atlas"
+
+  - id: coupling:wsb-mutualistic-amplification-twitter
+    target_id: machine:x-twitter-public-discourse-2006
+    kind: mutualistic_coupling    # WSB DD threads cross-posted to Twitter for reach; Twitter virality
+                                    # (including high-profile tweets referencing GameStop) fed back into
+                                    # subreddit growth — both sides materially gained engagement/reach
+    strength: 0.55
+    temporal_window: [2021, null]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    wave_source: "wave-9-atlas"
+
+  - id: coupling:wsb-adversarial-counterparty-jpmorgan
+    target_id: machine:jpmorgan-chase-fortress-balance-sheet-2000
+    kind: adversarial_counterparty_of    # not a direct 1:1 trading relationship; JPMorgan-as-"fortress
+                                          # balance sheet" stands in this card for the institutional-
+                                          # finance incumbency WSB's rhetoric explicitly opposed, while
+                                          # WSB participants routed orders through brokerages whose prime-
+                                          # brokerage and clearing relationships run through firms of this type
+    strength: 0.35
+    temporal_window: [2021, null]
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    confidence: 0.55
+    causal_kind: associational
+    wave_source: "wave-9-atlas"
+
+  - id: coupling:wsb-passive-beneficiary-blackrock-vanguard
+    target_id: machine:blackrock-vanguard-passive-asset-manager
+    kind: passive_beneficiary_of    # per SEC 13F disclosures, large passive/index funds held sizeable
+                                      # GME positions going into January 2021 and benefited from the price
+                                      # spike without participating in, or coordinating with, WSB
+    strength: 0.45
+    temporal_window: [2021, null]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    causal_kind: associational
+    wave_source: "wave-9-atlas"
+
+# ---- cross-era couplings (DM → MM; ≥1 required for DM, this card carries 3) ----
+# P29 check: every `kind` below is a CrossEraCouplingKind (§11.19), not a SuccessionType.
+# §8.1 arrow-of-time: temporal_window[0]=2021 >= max(this card's t_active_start=2021,
+# target's t_active_start [1792 / 1913]) for every entry below.
+cross_era_couplings:
+  # 1. zombie_dependency → nyse-market-maker-1792 (MM; ON DISK, t_start=1792)
+  #    The entire episode existentially depends on a centralized clearing-and-settlement
+  #    lineage descending from exchange market-making infrastructure; that infrastructure
+  #    cannot reproduce the conditions of its 1792 founding (open-outcry, same-day informal
+  #    settlement) yet persists as the substrate every modern trade — including WSB-driven
+  #    retail flow — clears through.
+  - id: cross_era:wsb-zombie-dependency-clearing-settlement-lineage
+    target_id: machine:nyse-market-maker-1792
+    kind: zombie_dependency
+    path_type: technological
+    temporal_window: [2021, null]
+    strength: 0.80
+    confidence: 0.72
+    observable_signal: >-
+      Every GME/AMC trade generated by WSB-coordinated retail buying settled through the
+      modern descendant of centralized exchange clearing infrastructure (NYSE-lineage
+      market-making + DTCC/NSCC settlement); no substitute clearing path exists at
+      retail-brokerage scale. The clearing layer cannot reproduce the open-outcry, informally
+      self-settling conditions of its 1792 founding, yet remains the load-bearing substrate
+      for all DM-era retail equity trading, including this episode.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-linkage]"
+    causal_kind: structural
+    wave_source: "wave-1-cross-era-coupling-typology"
+
+  # 2. hostile_inheritance → nyse-market-maker-1792 (distinct mechanism from #1: the
+  #    clearing lineage actively imposed a cost that stopped the newer machine, rather than
+  #    merely being depended upon passively).
+  - id: cross_era:wsb-hostile-inheritance-nscc-collateral-call
+    target_id: machine:nyse-market-maker-1792
+    kind: hostile_inheritance
+    path_type: technological
+    temporal_window: [2021, null]
+    strength: 0.85
+    confidence: 0.80
+    observable_signal: >-
+      On 2021-01-28, the National Securities Clearing Corporation (a DTCC subsidiary
+      administering rules descended from centralized-exchange clearing practice) imposed a
+      sharply increased overnight collateral deposit requirement on Robinhood in response to
+      the volume and volatility of WSB-driven order flow; Robinhood's leadership testified
+      before the House Financial Services Committee (2021-02-18) that this collateral call —
+      not a regulatory or exchange directive — was the proximate cause of the same-day
+      restriction of GME/AMC to position-closing-only trades. This is distinct from #1
+      (zombie_dependency, passive/background reliance): here the older infrastructure actively
+      imposes a binding cost that halts the newer machine's operation.
+    programmer_machine_id: null
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: "wave-1-cross-era-coupling-typology"
+
+  # 3. substrate_provision → federal-reserve-system-1913 (MM; ON DISK, t_start=1913)
+  #    The dollar-denominated collateral/margin system that broker-dealer net-capital and
+  #    clearing-fund rules operate within is ultimately backstopped by, and denominated in,
+  #    the monetary substrate the Federal Reserve System administers.
+  - id: cross_era:wsb-substrate-provision-federal-reserve-monetary-substrate
+    target_id: machine:federal-reserve-system-1913
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [2021, null]
+    strength: 0.55
+    confidence: 0.62
+    observable_signal: >-
+      Broker-dealer net-capital requirements and NSCC clearing-fund collateral calls are
+      denominated in, and ultimately backstopped by, the dollar-based monetary and reserve
+      system the Federal Reserve System administers; this is a diffuse, background substrate
+      dependency rather than a direct mechanical cause (contrast with #2 above), included at
+      lower strength/confidence accordingly.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-linkage]"
+    causal_kind: structural
+    wave_source: "wave-1-cross-era-coupling-typology"
+
+# ---- 3.9 lineage ----
+# This is a named instance event, not a lineage successor of any prior Machine card.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required (successor_of empty; §12.1.11)
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: heretic_density
+    value: 0.82   # very high at peak: posters explicitly framed the trade as adversarial to Wall Street
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - {author: "Mezrich, Ben", work: "The Antisocial Network", year: 2021, confidence: 0.80}
+    wave_source: "wave-0"
+
+  - name: capture_resistance_index
+    value: 0.20   # LOW: dependence on a single brokerage's clearing relationship left the coordination
+                  # surface vulnerable to a centralized chokepoint (2021-01-28)
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - {author: "U.S. House Committee on Financial Services", work: "Game Stopped? hearing record", year: 2021, confidence: 0.82}
+    wave_source: "wave-0"
+
+  - name: opp_strength
+    value: 0.45   # moderate: real obligatory-passage-point power at peak, contested/inconsistent since
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    sources:
+      - {author: "Jakab, Spencer", work: "The Revolution That Wasn't", year: 2022, confidence: 0.72}
+    wave_source: "wave-1-latour"
+
+  - name: pluralism_index
+    value: 2.4    # moderate: diverse theses early on; "diamond hands" norm punished dissent as it intensified
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - {author: "Mezrich, Ben", work: "The Antisocial Network", year: 2021, confidence: 0.65}
+    wave_source: "wave-0"
+
+  - name: plasticity_demand
+    value: 0.78   # high: tactics and messaging pivoted rapidly across Jan 11 - Jan 28 - Feb 18 - Oct 2021
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - {author: "Jakab, Spencer", work: "The Revolution That Wasn't", year: 2022, confidence: 0.75}
+    wave_source: "wave-0"
+
+  - name: gravitational_weight
+    value: 0.42   # meaningful but episodic DM-graph node; spikes during recurrences, not sustained
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.70
+    sources:
+      - {author: "Atlas (Prime Radiant)", work: "session 3.q instance-cluster batch notes", year: 2026, confidence: 0.72}
+    wave_source: "wave-9-atlas"
+
+  - name: divergence_index
+    value: 0.70   # HIGH: paradigmatic case of retail coordination diverging from institutional-flow
+                  # assumptions baked into market infrastructure — see coupling_divergence Tension
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.62
+    sources:
+      - {author: "Rao, Venkatesh", work: "World Machines essay series", year: 2024, confidence: 0.60}
+    wave_source: "wave-0"
+
+# ---- 3.10 phase snapshots (3; C9 instance-specific arc, not the class trajectory) ----
+phase_snapshots:
+  - id: snapshot:wsb-2021-ignition
+    era: DM
+    phase: day
+    year_range: [2021, 2021]
+    year_uncertainty: 0
+    regime: complex
+    state_variables:
+      - name: heretic_density
+        value: 0.88   # peak: Jan 11-27 2021 DD-thread virality; short interest widely reported over
+                      # 100% of float; price rose roughly tenfold (rounded) within about two weeks
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources: [{author: "Mezrich, Ben", work: "The Antisocial Network", year: 2021, confidence: 0.80}]
+        wave_source: "wave-0"
+      - name: opp_strength
+        value: 0.72   # near-peak: the forum functions as a genuine obligatory passage point for ~2 weeks
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources: [{author: "Jakab, Spencer", work: "The Revolution That Wasn't", year: 2022, confidence: 0.70}]
+        wave_source: "wave-1-latour"
+      - name: gravitational_weight
+        value: 0.55
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.65
+        sources: [{author: "Atlas (Prime Radiant)", work: "session 3.q batch notes", year: 2026, confidence: 0.65}]
+        wave_source: "wave-9-atlas"
+    class_agency_delta:
+      Retail-trader-participant: 0.85     # a forum post visibly moving a stock felt novel, empowering
+      Robinhood-as-intermediary: 0.55     # significant but not yet constrained; pre-restriction
+      Wholesale-market-maker: 0.30        # under short-side pressure; not yet publicly visible actor
+    pace_layer_mismatch_stress: false     # governance hasn't reacted yet; below regulatory radar
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources: [{author: "Mezrich, Ben", work: "The Antisocial Network", year: 2021, confidence: 0.82}]
+    wave_source: "wave-9-atlas"
+
+  - id: snapshot:wsb-2021-restriction-and-hearings
+    era: DM
+    phase: day
+    year_range: [2021, 2021]
+    year_uncertainty: 0
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.15   # very low: 01-28 restriction shows the surface was one clearing decision from throttled
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.80
+        sources: [{author: "U.S. House Committee on Financial Services", work: "Game Stopped? hearing record", year: 2021, confidence: 0.85}]
+        wave_source: "wave-0"
+      - name: plasticity_demand
+        value: 0.85   # very high: narrative pivots overnight to anti-restriction political mobilization
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources: [{author: "Jakab, Spencer", work: "The Revolution That Wasn't", year: 2022, confidence: 0.78}]
+        wave_source: "wave-0"
+      - name: pluralism_index
+        value: 1.6   # LOW: post-restriction, narrative homogenizes around "hold the line" messaging
+        unit: bits
+        normalization_range: [0.0, 6.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources: [{author: "Mezrich, Ben", work: "The Antisocial Network", year: 2021, confidence: 0.62}]
+        wave_source: "wave-0"
+    class_agency_delta:
+      Retail-trader-participant: 0.35     # sharp drop: restriction shows they can't execute at will
+      Robinhood-as-intermediary: 0.20     # testified restriction was compelled, not discretionary
+      Clearing-and-settlement-layer: 0.90 # NSCC/DTCC collateral call is the most consequential actor here
+    pace_layer_mismatch_stress: true      # congressional hearings catch up within about three weeks
+    regime_fragility_counter: 1
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - {author: "U.S. House Committee on Financial Services", work: "Game Stopped? hearing record", year: 2021, confidence: 0.88}
+      - {author: "U.S. Securities and Exchange Commission", work: "Staff Report on Equity and Options Market Structure Conditions in Early 2021", year: 2021, confidence: 0.90}
+    wave_source: "wave-9-atlas"
+
+  - id: snapshot:wsb-2021-2026-aftermath-and-recurrence
+    era: DM
+    phase: day
+    year_range: [2021, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: zombie_persistence_index
+        value: 0.55   # ritual/vocabulary ("diamond hands", "apes") persists past the structural conditions
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.58
+        sources: [{author: "Rao, Venkatesh", work: "World Machines essay series", year: 2024, confidence: 0.58}]
+        wave_source: "wave-0"
+      - name: push_fragmentation_count
+        value: 4   # AMC (2021), BBBY (2022), 2024 Roaring-Kitty recurrence, plus the original episode
+        normalization_range: [1, 100]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources: [{author: "Atlas (Prime Radiant)", work: "session 3.q batch notes", year: 2026, confidence: 0.68}]
+        wave_source: "wave-9-atlas"
+      - name: opp_strength
+        value: 0.32   # declining from 2021 peak; no later episode reproduces comparable scale/disruption
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources: [{author: "Jakab, Spencer", work: "The Revolution That Wasn't", year: 2022, confidence: 0.62}]
+        wave_source: "wave-1-latour"
+      - name: gravitational_weight
+        value: 0.30
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources: [{author: "Atlas (Prime Radiant)", work: "session 3.q batch notes", year: 2026, confidence: 0.55}]
+        wave_source: "wave-9-atlas"
+    class_agency_delta:
+      Retail-trader-participant: 0.50     # partial recovery; norms persist, no repeat of peak agency
+      Clearing-and-settlement-layer: 0.55 # reduced leverage after the May 2024 T+1 move
+      Regulator-as-arbiter: 0.60          # SEC staff report + ongoing PFOF scrutiny, sustained if inconclusive
+    pace_layer_mismatch_stress: true      # governance/infrastructure keep adjusting years after the event
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.40
+      collapse: 0.10
+      disciplined: 0.30
+      transformation: 0.20
+    signposts:
+      - "sec_finalizes_pfof_restriction_or_ban_rule"
+      - "short_interest_over_100pct_float_recurs_on_another_widely_held_ticker"
+      - "a_subsequent_meme_stock_episode_produces_a_clearing_system_disruption_comparable_to_jan_2021"
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - {author: "U.S. Securities and Exchange Commission", work: "Staff Report on Equity and Options Market Structure Conditions in Early 2021", year: 2021, confidence: 0.88}
+      - {author: "Jakab, Spencer", work: "The Revolution That Wasn't", year: 2022, confidence: 0.80}
+    wave_source: "wave-9-atlas"
+
+# ---- per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.45   # moderate: subscriber/vocabulary lock-in real but low switching cost
+                                    # (no proprietary data graph the way an ad-platform has)
+delanda_coding: 0.55               # moderate: subreddit rules + mod norms code acceptable DD-post form;
+                                    # much less formally coded than a corporate platform's policy stack
+black_box_depth: 6                 # moderately opaque: Reddit's vote/sort ranking is semi-known; the
+                                    # PFOF/clearing-fund mechanics that actually stopped the episode were
+                                    # genuinely opaque to most participants until the Feb 2021 hearing
+purification_index: 0.30           # low: Robinhood's "commission-free democratization" framing obscures
+                                    # a PFOF-funded revenue relationship with the counterparties WSB
+                                    # explicitly organized against — see legitimacy_debt Tension
+double_click_error: true           # the platform's "free" framing hides the PFOF transfer that funds it;
+                                    # a textbook double-click-error pattern per guide P21
+opp_strength: 0.45
+proletarianization_risk: null      # field is LM-relevant per oq-6-14 patch; null for this DM card
+
+# ---- dynamics ----
+dynamics_model: abm   # agent-based: the episode is best modeled as many independent, small-scale
+                       # decision-makers converging under a shared structural condition (short interest
+                       # > float), not a single feedback loop (sd) or a closed causal graph (scm)
+
+# ---- schema version ----
+schema_version: v0.1
