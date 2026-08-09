@@ -57,10 +57,14 @@ orchestrator merges.
    the four stepped-disclosure levels (pronouncement → path → material → raw). Developer-facing
    proof of the provenance-UI contract; design rehearsal for Atlas phase B. **DONE 2026-08-08.**
 7. **Atlas continuity work** (plan §18, added 2026-08-09): (a) Atlas URL-state serialization +
-   `atlas_view` deep-links in prophecy sidecars and WS3 seals — prophecies link to the exact
-   Atlas view that shows how they were arrived at; (b) chat + Calvino story surfaces return in
-   Atlas phase B (preserved modes, per user direction); (c) future range ≥ generation+100y
-   (exporter DONE; UI styles the future as unsurveyed prophecy territory).
+   `atlas_view` deep-links — **DONE 2026-08-09** (constellation highlight, copy-view-link,
+   prophecy-zone styling all live); remaining: composer/WS3 seals write `atlas_view` from §16
+   bound nodes; exporter ledger.json contract gains the field. (b) **Inquiry unretired &
+   Gemma-wired** (§18.1 clarified): `inquiry/` backend becomes trunk `ask()` via CF
+   Worker/container; every answer is a kind of prophecy and links its `atlas_view`. (c) Then:
+   in-Atlas ask box + Calvino story action; (d) **trace REPLAY** — animate the recorded trace
+   over the map (cards read → tool calls → path hops → constellation → pronouncement); pure
+   playback of the trace JSONL, no re-run. (e) future range DONE (exporter + UI).
 
 ### Wave 3 — completion arc
 

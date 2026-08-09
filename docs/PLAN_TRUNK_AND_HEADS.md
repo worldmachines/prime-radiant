@@ -507,6 +507,19 @@ into details or stay at the big picture** — progressive disclosure, big pictur
    story head (WS-S — Calvino per the PRD §193–246) renders in situ: *tell this city's story*
    stays a first-class Atlas action alongside explain/predict/prophesy. Any site IA change that
    drops the chat or story affordance violates this section.
+
+   **Clarified 2026-08-09 (user, verbatim intent): `inquiry/` is UNRETIRED and gets wired to
+   Gemma** — the existing page's backend becomes the trunk API (`ask()`), not OpenAI. Inquiry
+   outputs are themselves *a kind of prophecy*: every inquiry answer links back to an
+   `atlas_view` (§18.2) showing its bound nodes. The target architecture goes further:
+   **inquiry + Calvino story generation integrated INTO the Atlas view**, such that once an
+   output is created the reader can **REPLAY the paths the agent took** — an animated playback
+   over the map of the trace (context cards lighting as they were read, tool calls stepping
+   through the KG, path hops walking hop-by-hop) culminating in the final constellation + the
+   pronouncement. The trace JSONL + `context_provenance` + §16 bound nodes already carry the
+   data; replay is a rendering of the existing record, never a re-run. Phasing: (a) wire
+   `inquiry/` to a Gemma-backed `ask()` endpoint with `atlas_view` links in answers (phase B
+   first milestone); (b) in-Atlas ask box + story action; (c) trace replay animation.
 2. **Prophecy → Atlas view deep-links.** Atlas view state — scrub year, selected machine(s),
    active layers, highlighted ontological path (grammar + bound nodes) — must serialize to a
    URL (query params on `/atlas/`). Every prophecy sidecar and every WS3 sealed entry gains an
