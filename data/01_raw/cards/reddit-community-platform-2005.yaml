@@ -1,0 +1,950 @@
+# Machine Card — Reddit Community Platform (2005)
+# Phase 1 session 3.p (decision B — Tensions-heading requirement), cluster §1.7.b DM cluster fill.
+# Schema: src/prime_radiant/schema.py (Machine model), v0.1.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B.3 (DM cross-era),
+# §B.12 (dm_current), §C.1 (DM machine pattern).
+#
+# P29 NOTE: cross_era_couplings.kind uses CrossEraCouplingKind (10 values, §11.19 / schema.py
+# CrossEraCouplingKind enum). Machine.succession_type uses SuccessionType (9 values, §11.20).
+# This card is standalone (successor_of: []) so succession_type is not set.
+#
+# MOTOR NOTE: motor=emergence (primary), motor_secondary=push. The self-chartering subreddit —
+# a volunteer-moderated micro-polity ranked by vote-aggregation over unpaid user submissions —
+# self-organizes bottom-up, same family as Wikipedia (motor=emergence, crowdsourced). What
+# differs: a load-bearing corporate push overlay (Home/Popular personalization, promoted-post
+# ads, 2023-on API-pricing + AI-licensing) redirects the emergent substrate toward
+# engagement/revenue objectives no subreddit chose. Hence motor_secondary=push, layered on top
+# of, not replacing, the emergent substrate.
+#
+# DM_CURRENT NOTE: dm_current=metamodernity (ennervated_necromancy: synthesis-attempt;
+# oscillation), against the late_modernity alternative. Unlike X/Twitter's clean late_modernity
+# case (single-owner capture complete, capture_resistance -> ~0.05), Reddit's capture is
+# diffuse and contested: shareholders hold formal power post-IPO, but the mod layer retains
+# demonstrated leverage (June 2023 blackout across >8,000 subreddits extracted real, if
+# partial, concessions before being overridden). Neither a clean divergentism success nor a
+# fully hollowed zombie state — an unresolved oscillation between commons ethos and commercial
+# capture, the textbook metamodern synthesis-attempt pathology.
+
+# ---- 3.1 identity / metadata ----
+id: machine:reddit-community-platform-2005
+name: "Reddit Community-Aggregation Platform (2005)"
+description: |
+  Class card for Reddit, the DM-Day volunteer-moderated community-aggregation platform founded
+  June 23 2005 by Steve Huffman and Alexis Ohanian (with Aaron Swartz later credited as
+  co-founder) as part of Y Combinator's first batch. Reddit's structural core is the subreddit:
+  a self-chartering micro-polity that any user can found, whose content is submitted by users,
+  ranked by a vote-aggregation algorithm, and governed day-to-day by unpaid volunteer
+  moderators who set and enforce local rules, curate wikis and AutoModerator configurations,
+  and hold removal/ban authority over their community. This volunteer-moderator labor is the
+  platform's actual production substrate — Reddit Inc. builds infrastructure and monetizes
+  attention, but does not directly produce or curate the content that makes the platform
+  valuable. This makes Reddit a genuinely emergence-motored machine (motor=emergence, in the
+  structural family of Wikipedia's crowdsourced peer production) with a push overlay from the
+  corporate layer (motor_secondary=push): Home/Popular feed personalization, promoted-post
+  advertising, and post-2023 API-pricing and AI-data-licensing mechanics redirect the emergent
+  subreddit substrate toward engagement and revenue objectives no individual subreddit chose.
+  [V2.5-style GAP, per Wikipedia-2001 precedent]: EmergenceSubtype has no top-level Machine slot
+  in schema v0.1; recorded here — Reddit's content-ranking layer is crowdsourced (any user's
+  vote counts equally toward ranking) but its governance layer is closer to
+  meritocratic_hierarchy (subreddit mod teams are typically self-selected and self-perpetuating,
+  not community-elected — the "modocracy" critique in the platform-governance literature).
+
+  Anchor history: founded 2005-06-23 (Y Combinator S05 batch); acquired by Condé Nast
+  Publications (Advance Publications) October 31 2006 as a wholly-owned subsidiary; spun out
+  September 2011 as an independent operating subsidiary of Advance Publications with its own
+  board; 2014 $50M funding round (investors including Sam Altman) marks further operational
+  independence and coincides with explosive subreddit growth. July 2015: the firing of AMA
+  coordinator Victoria Taylor triggers a coordinated moderator revolt — hundreds of major
+  subreddits go private in blackout, "Everyone Hates Chairman Pao" becomes the top post
+  site-wide, and CEO Ellen Pao resigns within days; Steve Huffman returns as CEO. January 2021:
+  r/wallstreetbets coordinates the GameStop short-squeeze, an emergent, platform-native retail-
+  trading mobilization that moves public equity markets and draws SEC and congressional
+  scrutiny, entirely outside any strategy Reddit Inc. designed or sanctioned. April-June 2023:
+  Reddit announces steep API pricing, killing the third-party-app ecosystem (Apollo, Reddit is
+  Fun, and others shut down); a coordinated blackout across more than 8,000 subreddits protests
+  the monetization of volunteer-curated, user-generated content ahead of a planned IPO — the
+  load-bearing rupture of this card: volunteer governance colliding directly with data-
+  licensing monetization. Reddit ultimately prevails; some protesting moderator teams are
+  removed and replaced by Reddit admins. March 21 2024: Reddit IPOs on NYSE as RDDT. 2024: Reddit
+  signs data-licensing deals with Google (reported ~$60M/yr, February 2024) and OpenAI (May
+  2024), monetizing the same volunteer-produced discourse corpus that the 2023 blackout
+  protested commercializing.
+
+  dm_current=metamodernity (ennervated_necromancy: synthesis-attempt oscillation between
+  volunteer-commons ethos and shareholder-driven data monetization — see header note for the
+  full argument against the late_modernity alternative). Sources: Lagorio-Chafkin, We Are the
+  Nerds (2018); Massanari, Participatory Culture, Community, and Play (2015); Gillespie,
+  Custodians of the Internet (2018); Reddit Inc. Form S-1 (2024) and subsequent 10-K filings;
+  Schneider, work on platform governance / Governable Spaces (2024); Ostrom, Governing the
+  Commons (1990) for the commons-governance frame applied to the subreddit-as-micro-polity.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: machine:reddit-community-platform-2005
+    claim: Reddit's public-market growth telos (advertising and data-licensing revenue
+      sufficient to justify a NYSE-listed market capitalization) requires ever-larger
+      monetization of a discourse corpus that is produced and policed entirely by unpaid
+      volunteer moderators, whose own telos (community stewardship, not shareholder return)
+      the monetization strategy does not serve and periodically damages.
+    rupture_signal: Recurrence of coordinated subreddit blackouts (subreddits set to private/
+      restricted) at a scale comparable to or exceeding the June 2023 episode (>8,000
+      subreddits), triggered by a subsequent monetization or policy change disclosed in an
+      8-K or shareholder letter.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:openai-foundation-model-lab-2015
+    claim: Reddit licenses its discourse corpus to AI labs whose resulting chatbot products
+      increasingly substitute for on-platform search and Q&A traffic, eroding exactly the
+      search-referral engagement Reddit needs to keep growing the user base that makes the
+      licensing corpus valuable in the first place.
+    rupture_signal: Organic search-referral traffic to reddit.com declining year-over-year
+      as a disclosed risk factor in a 10-K, concurrent with continued or expanding AI
+      data-licensing revenue in the same filing.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: machine:wikipedia-2001
+    claim: Reddit's volunteer moderators supply the platform's entire content-curation and
+      community-standards labor for free while Reddit Inc.'s executives and public
+      shareholders alone captured the IPO equity value and continue to capture licensing
+      revenue built on that labor — a legitimacy debt that Wikipedia's nonprofit WMF
+      structure structurally avoids by returning governance and mission-alignment, not
+      equity, to volunteers.
+    rupture_signal: A labor-classification complaint, shareholder-derivative suit, or
+      regulatory inquiry naming unpaid Reddit moderators as de facto uncompensated workers,
+      or a second wave of mass moderator resignations tied explicitly to AI-training-data
+      licensing without moderator consent or compensation.
+    phase: latent
+  - kind: heretic_incubation
+    counterparty: "r/wallstreetbets and successor meme-stock-coordination subreddits"
+    claim: Reddit's emergence motor lets self-organizing subreddits like r/wallstreetbets
+      coordinate retail-trader action capable of moving public equity markets, independent
+      of and sometimes adversarial to the advertiser-friendly, institutionally compliant
+      brand-safety posture Reddit Inc. needs as a public company, producing recurring
+      regulatory exposure Reddit did not design and cannot fully control.
+    rupture_signal: A new SEC investigation, congressional hearing, or FINRA enforcement
+      action explicitly naming Reddit or a named subreddit in connection with coordinated
+      market activity, comparable to the SEC's October 2021 GameStop episode report and the
+      February 2021 congressional hearings.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: true                                   # class card per brief; structural core of
+                                                     # DM-Day volunteer-moderated aggregation
+wave_source: wave-9-atlas
+canon_flag: "[CANON]"
+sources:
+  - author: "Reddit, Inc."
+    work: "Form S-1 Registration Statement"
+    year: 2024
+    confidence_class: High
+    confidence: 0.90
+  - author: "Reddit, Inc."
+    work: "Annual Report (Form 10-K)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.85
+  - author: "Lagorio-Chafkin, Christine"
+    work: "We Are the Nerds: The Birth and Tumultuous Life of Reddit, and How It Changed the Internet"
+    year: 2018
+    confidence_class: High
+    confidence: 0.88
+  - author: "Massanari, Adrienne"
+    work: "Participatory Culture, Community, and Play: Learning from Reddit"
+    year: 2015
+    confidence_class: High
+    confidence: 0.85
+  - author: "Gillespie, Tarleton"
+    work: "Custodians of the Internet: Platforms, Content Moderation, and the Hidden Decisions That Shape Social Media"
+    year: 2018
+    confidence_class: High
+    confidence: 0.85
+  - author: "Ostrom, Elinor"
+    work: "Governing the Commons: The Evolution of Institutions for Collective Action"
+    year: 1990
+    confidence_class: High
+    confidence: 0.88
+confidence: 0.84
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal
+substrate:
+  - incorporeal    # digital platform; no owned heavy substrate
+  - cognitive      # attention aggregation; vote-driven salience ranking
+  - semiotic       # subreddit culture, karma grammar, meme propagation, mod-rule codification
+  - social         # volunteer moderator corps; user-to-user discourse; community formation
+plasticity: plastic    # redesign 2018; awards system replacing Reddit Gold 2020; API-pricing
+                        # pivot 2023; AI-answer product 2025 — repeated operational-grammar shifts
+has_interiority: true   # mod-tools analytics dashboards, admin trust-and-safety monitoring,
+                         # AutoModerator rule engines, internal engagement/ads telemetry
+actant_type: organization
+mode_set:
+  - ORG   # corporate organizational form (Reddit Inc., Delaware C-corp, NYSE-listed 2024)
+  - ATT   # primary mode: aggregates and redirects public attention via vote-ranked feeds
+  - TEC   # vote-aggregation ranking algorithm; Home/Popular personalization; AutoModerator
+temporal_rate: 100000.0   # posts+comments/year scale capped at schema max [0.001, 1e5]; real
+                           # rate is in the billions/year (S-1 discloses tens of billions of
+                           # comments cumulative) but schema ceiling applies — see Wikipedia-2001
+                           # precedent for this exact cap pattern
+gravitational_weight: 0.68
+# gravitational_type DERIVED — do not set
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: culture      # organizes public discourse meaning and topical community formation;
+                          # culture-pace infrastructure, same layer as Wikipedia/X-Twitter
+regime: complex
+machine_lifespan: 45     # [EXTRAP] DM platform typological half-life; Pydantic v0.1 bracket [25,100000]
+motor: emergence         # PRIMARY — see header MOTOR NOTE; vote-aggregated, volunteer-moderated
+                          # subreddit substrate self-organizes without central editorial direction
+motor_secondary: push    # SECONDARY — corporate feed-personalization, ads, API-pricing, and
+                          # AI-licensing mechanics redirect the emergent substrate toward
+                          # engagement/revenue objectives
+heavy_or_light: light    # text + algorithm + cloud infrastructure; UGC-driven; no owned heavy substrate
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: ai_chatbot_answer_substitution_for_search_referral
+    target_regimes: [search-referral-traffic, community-driven-qa]
+    intensity: 0.70
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: third_party_developer_ecosystem_collapse_api_pricing_2023
+    target_regimes: [third-party-app-ecosystem, mobile-access-diversity]
+    intensity: 0.80
+    pace_layer: commerce
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: moderator_labor_unrest_and_burnout
+    target_regimes: [volunteer-governance-sustainability, content-moderation-capacity]
+    intensity: 0.62
+    pace_layer: culture
+    polity_scope: planetary
+    wave_source: wave-9-atlas
+  - name: sec_congressional_scrutiny_meme_stock_coordination
+    target_regimes: [financial-market-regulation, platform-liability]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave-9-atlas
+pressure_response: restructure
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+tep_paradigm_secondary: null
+tep_paradigm_contested: false
+tep_phase: maturity        # 20-year-old platform in monetization/IPO late-maturity phase
+tep_period: deployment
+kondratiev_wave: K5
+kondratiev_phase: K_B
+secular_cycle_phase: integrative    # successful IPO + market consolidation, unlike X/Twitter's
+                                     # disintegrative post-Musk trajectory
+wallerstein_position_geographic: core
+wallerstein_position_functional: core
+dm_current: metamodernity    # ennervated_necromancy: synthesis-attempt oscillation between
+                              # volunteer-commons ethos and shareholder monetization — see
+                              # header DM_CURRENT NOTE for the full argument
+artifact_type_in_2026: live
+
+# ---- 3.7 temporal ----
+t_emerge: 2005            # June 23 2005 launch, no meaningful pre-history distinct from launch
+t_active_start: 2005
+t_active_end: null        # ongoing
+
+# ---- 3.8 inputs / outputs ----
+inputs:
+  - name: unpaid_volunteer_moderator_labor
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.90
+    sources:
+      - author: "Massanari, Adrienne"
+        work: "Participatory Culture, Community, and Play: Learning from Reddit"
+        year: 2015
+        confidence: 0.88
+
+  - name: user_generated_posts_comments_votes
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:reddit-community-platform-2005    # platform's vote algorithm
+    directionality: unidirectional
+    materiality: digital
+    volume: null    # [STUB] S-1 discloses tens of billions of cumulative comments; no stable annual figure
+    temporal_signature: "near-real-time"
+    control_actor: machine:reddit-community-platform-2005
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Reddit, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2024
+        confidence: 0.88
+
+  - name: advertising_revenue
+    flow_type: capital
+    commodity: capital_florin
+    quantity: 804000000    # ~USD 804M FY2023 revenue per S-1, majority advertising
+    unit: usd/yr
+    year: 2023
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Reddit, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2024
+        confidence: 0.85
+        notes: "[STUB] total revenue, predominantly advertising; not an advertising-only line item"
+
+  - name: cloud_infrastructure_electricity
+    flow_type: energy
+    commodity: electricity
+    quantity: null    # [STUB] datacenter/cloud footprint smaller than Meta/Google peers; no disclosed figure
+    unit: TWh/yr
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "IEA"
+        work: "Electricity 2024 Report"
+        year: 2024
+        confidence: 0.65
+
+outputs:
+  - name: vote_ranked_subreddit_discourse
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:reddit-community-platform-2005
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "near-real-time"
+    origin_node: machine:reddit-community-platform-2005
+    control_actor: machine:reddit-community-platform-2005
+    is_blocked: false
+    canon_flag: "[CANON]"
+    confidence: 0.88
+    sources:
+      - author: "Massanari, Adrienne"
+        work: "Participatory Culture, Community, and Play: Learning from Reddit"
+        year: 2015
+        confidence: 0.85
+
+  - name: subreddit_governance_norms_and_moderation_policy
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Gillespie, Tarleton"
+        work: "Custodians of the Internet"
+        year: 2018
+        confidence: 0.85
+
+  - name: licensed_training_corpus_to_ai_labs
+    flow_type: information
+    is_flow: true
+    programmer_machine_id: machine:reddit-community-platform-2005    # deliberate negotiated licensing
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Reddit, Inc."
+        work: "Annual Report (Form 10-K)"
+        year: 2024
+        confidence: 0.82
+
+  - name: advertising_impressions_and_attention
+    flow_type: information
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Reddit, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2024
+        confidence: 0.82
+
+target: "aggregate and rank community-submitted content via crowd vote-aggregation across
+  self-governing, volunteer-moderated topical micro-polities (subreddits); monetize the
+  resulting attention and discourse corpus via advertising and, since 2024, direct
+  data-licensing to AI foundation-model labs."
+
+# ---- couplings (intra-DM era; 4) ----
+couplings:
+  - id: coupling:reddit-parallel-class-wikipedia
+    target_id: machine:wikipedia-2001    # ON DISK; DM
+    kind: parallel_class    # both volunteer-governed, emergence-motored commons — the closest
+                             # structural sibling in the DM catalog
+    strength: 0.72
+    temporal_window: [2005, null]
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:reddit-parallel-class-stack-overflow
+    target_id: machine:stack-overflow-developer-knowledge-2008    # ON DISK; DM; t_active_start 2008
+    kind: parallel_class    # shared vote-aggregation knowledge/discussion mechanic; structural
+                             # analogue, not asserted direct causal lineage
+    strength: 0.55
+    temporal_window: [2008, null]    # target t_active_start=2008 ⟹ window floor 2008 (arrow-of-time)
+    canon_flag: "[CANON]"
+    confidence: 0.68
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:reddit-depends-on-google-search-advertising
+    target_id: machine:google-search-advertising-1998    # ON DISK; DM
+    kind: depends_on    # search-referral traffic dependency; real and load-bearing (brief §)
+    strength: 0.70
+    temporal_window: [2005, null]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+  - id: coupling:reddit-training-data-source-for-openai
+    target_id: machine:openai-foundation-model-lab-2015    # ON DISK; DM; t_active_start 2015
+    kind: training_data_source_for    # May 2024 data-licensing deal
+    strength: 0.68
+    temporal_window: [2024, null]    # target t_active_start=2015 satisfied; deal-specific window
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    causal_kind: structural
+    wave_source: wave-9-atlas
+
+# ---- cross-era couplings (DM → MM; ≥1 required; this card has 3) ----
+# P29 CRITICAL CHECK: every kind below is a CrossEraCouplingKind (schema.py, 10 values),
+# NOT a SuccessionType (9 values). Verified against schema.py enum.
+cross_era_couplings:
+  - id: cross_era:reddit-sublimation-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830    # MM (parent_machine: MM ≠ DM ✓)
+    kind: sublimation_coupling
+    path_type: semiotic    # the MM press's letters-page / classifieds / opinion-aggregation
+                            # function is rendered passively irrelevant, not formally succeeded
+    temporal_window: [2008, null]    # by 2008 Reddit's front-page + comment-thread function
+                                      # overtakes newspaper opinion-page aggregation as the
+                                      # canonical venue for public reader discourse
+    strength: 0.68
+    confidence: 0.70
+    observable_signal: >-
+      Newspaper letters-to-the-editor and classified-ad sections, once the canonical venue for
+      reader-submitted opinion and exchange, decline in relevance through the 2000s-2010s in
+      inverse correlation with the growth of Reddit's comment-thread and subreddit-classifieds
+      functions (e.g. r/forhire, r/hardwareswap). The newspaper form persists but no longer
+      holds the canonical-venue position; Reddit's vote-ranked threads do from the late 2000s.
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:reddit-adapted-inheritance-medieval-guilds
+    target_id: machine:medieval-guilds-european-1100    # MM (parent_machine: MM ≠ DM ✓)
+    kind: adapted_inheritance    # older reterritorializes asymmetrically to serve newer's logic
+    path_type: semiotic    # the guild's self-chartering craft-governance grammar, not its
+                            # physical apparatus, is what reterritorializes
+    temporal_window: [2005, null]    # operative from founding — subreddits are self-chartering
+                                      # from day one
+    strength: 0.62
+    confidence: 0.65
+    observable_signal: >-
+      The guild's structural grammar — a self-chartering body setting its own membership
+      standards and internal discipline, answerable to no external authority for day-to-day
+      governance — reterritorializes in the subreddit: any user may found one, set its own
+      rules, and police membership via unpaid moderators. The inheritance is asymmetric:
+      subreddits gain the self-governance grammar without the guild's economic protectionism
+      or state-chartered standing; no backflow serves the extinct guild form.
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  - id: cross_era:reddit-substrate-provision-westphalian-state
+    target_id: machine:westphalian-nation-state-1648    # MM (parent_machine: MM ≠ DM ✓)
+    kind: substrate_provision    # CrossEraCoupling kind: older's outputs are foundational substrate
+    path_type: semiotic    # legal/jurisdictional substrate, not physical infrastructure
+    temporal_window: [2005, null]    # Section 230 liability shield operative from Reddit's founding
+    strength: 0.75
+    confidence: 0.78
+    observable_signal: >-
+      Reddit's volunteer-moderated UGC model depends on the intermediary-liability shield
+      (US Communications Decency Act §230), provided by the Westphalian state's statutory
+      system. Without state-backed liability protection for platform-hosted third-party
+      speech, the subreddit model does not survive; §230 reform proposals (recurring in
+      US Congress 2020-2025) are a first-order risk factor in Reddit's own SEC filings.
+    programmer_machine_id: null    # substrate_provision → null per Castells rule
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- 3.9 lineage ----
+# Reddit is standalone. No lineage chain — emergent DM machine, not a formal successor to any
+# prior card.
+successor_of: []
+preceded_by: []
+# identity_lineage_id NOT required when successor_of is empty (§12.1.11)
+
+# ---- 3.10 state variables ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.42    # MODERATE, contested: Advance Publications + public shareholders hold
+                    # formal governance power post-IPO, but the volunteer-mod layer retains
+                    # demonstrated leverage (2015 Pao revolt forced a CEO resignation; 2023
+                    # blackout extracted real, if partial, concessions before being overridden)
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - author: "Lagorio-Chafkin, Christine"
+        work: "We Are the Nerds"
+        year: 2018
+        confidence: 0.78
+    wave_source: wave-0
+
+  - name: heretic_density
+    value: 0.55    # MODERATE-HIGH: historically hosted notorious/fringe communities
+                    # (pre-2015 policy crackdowns) alongside mainstream ones; quarantine and
+                    # site-wide-ban tooling constrains but does not eliminate this
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Massanari, Adrienne"
+        work: "Participatory Culture, Community, and Play: Learning from Reddit"
+        year: 2015
+        confidence: 0.75
+    wave_source: wave-0
+
+  - name: pluralism_index
+    value: 5.1    # VERY HIGH — 100,000+ active topical communities per S-1; comparable in
+                   # diversity terms to Wikipedia's 326 language editions but organized by
+                   # topic rather than language
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: "[CANON-framing; EXTRAP-metric]"
+    confidence: 0.72
+    sources:
+      - author: "Reddit, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2024
+        confidence: 0.82
+    wave_source: wave-0
+
+  - name: push_fragmentation_count
+    value: 100000    # S-1 discloses >100,000 active communities (subreddits) as of the
+                      # registration date
+    normalization_range: [10, 1000000]
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Reddit, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2024
+        confidence: 0.88
+    wave_source: wave-9-atlas
+
+  - name: opp_strength
+    value: 0.55    # MODERATE-HIGH: a strong but non-monopolistic OPP for niche topical
+                    # discussion and aggregation; contested by Discord (real-time community),
+                    # short-video platforms, and increasingly AI chatbots for direct Q&A
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Atlas (Prime Radiant)"
+        work: "wave-1 OPP derivation — Reddit"
+        year: 2026
+        confidence: 0.70
+    wave_source: wave-1-latour
+
+  - name: gravitational_weight
+    value: 0.68
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Reddit, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2024
+        confidence: 0.80
+    wave_source: wave-9-atlas
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot:reddit-2005-2014-dm-day-founding
+    era: DM
+    phase: day
+    year_range: [2005, 2014]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: push_fragmentation_count
+        value: 2000    # [EXTRAP] approximate active-subreddit count by early 2010s; no
+                        # precise historical disclosure
+        normalization_range: [10, 1000000]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.55
+        sources:
+          - author: "Lagorio-Chafkin, Christine"
+            work: "We Are the Nerds"
+            year: 2018
+            confidence: 0.65
+        wave_source: wave-9-atlas
+      - name: capture_resistance_index
+        value: 0.65    # HIGH early on: founder-led, then Condé Nast operated at arm's length;
+                        # 2011 spin-out further reduces day-to-day corporate interference
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.68
+        sources:
+          - author: "Lagorio-Chafkin, Christine"
+            work: "We Are the Nerds"
+            year: 2018
+            confidence: 0.72
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.25    # LOW: still a niche/enthusiast platform relative to what it becomes
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.60
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2012"
+            year: 2026
+            confidence: 0.60
+        wave_source: wave-9-atlas
+    class_agency_delta:
+      User-as-poster: 0.70
+      Moderator-as-volunteer-steward: 0.72
+      CondeNast-Advance-as-owner: 0.45
+    pace_layer_mismatch_stress: false
+    canon_flag: "[CANON]"
+    confidence: 0.72
+    sources:
+      - author: "Lagorio-Chafkin, Christine"
+        work: "We Are the Nerds"
+        year: 2018
+        confidence: 0.80
+    wave_source: wave-9-atlas
+
+  - id: snapshot:reddit-2014-2022-dm-day-growth-and-revolt
+    era: DM
+    phase: day
+    year_range: [2014, 2022]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.55    # DIP-THEN-PARTIAL-RECOVERY: 2015 Pao revolt demonstrates real mod
+                        # leverage (forces CEO resignation) but the underlying corporate
+                        # governance structure is not restructured in mods' favor
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Lagorio-Chafkin, Christine"
+            work: "We Are the Nerds"
+            year: 2018
+            confidence: 0.80
+        wave_source: wave-0
+      - name: heretic_density
+        value: 0.70    # PEAK: pre-2015-crackdown notorious-subreddit era; GamerGate
+                        # coordination; content-policy tightening begins mid-period
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.75
+        sources:
+          - author: "Massanari, Adrienne"
+            work: "Participatory Culture, Community, and Play: Learning from Reddit"
+            year: 2015
+            confidence: 0.78
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.55    # RISING: r/wallstreetbets GameStop episode (Jan 2021) demonstrates
+                        # platform-native coordination moving real financial markets
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-9 gravitational ranking 2021"
+            year: 2026
+            confidence: 0.75
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.60    # PEAK: "front page of the internet" cultural centrality; GameStop
+                        # episode maximal visibility
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation 2021"
+            year: 2026
+            confidence: 0.70
+        wave_source: wave-1-latour
+    class_agency_delta:
+      Moderator-as-volunteer-steward: 0.85    # peak leverage demonstrated by the Pao revolt
+      WSB-retail-trader-as-emergent-actor: 0.90    # January 2021 GameStop episode
+      CEO-as-corporate-steward: 0.55
+    pace_layer_mismatch_stress: true    # 2015 governance crisis: culture-layer volunteer
+                                          # revolt outrunning corporate-layer response capacity
+    regime_fragility_counter: 2
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Lagorio-Chafkin, Christine"
+        work: "We Are the Nerds"
+        year: 2018
+        confidence: 0.80
+      - author: "Massanari, Adrienne"
+        work: "Participatory Culture, Community, and Play: Learning from Reddit"
+        year: 2015
+        confidence: 0.78
+    wave_source: wave-9-atlas
+
+  - id: snapshot:reddit-2023-2026-dm-day-monetization-rupture
+    era: DM
+    phase: day
+    year_range: [2023, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.35    # DECLINING: post-IPO shareholder primacy; some protesting moderator
+                        # teams removed and replaced by Reddit admins during the 2023 blackout
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Reddit, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2024
+            confidence: 0.75
+        wave_source: wave-0
+      - name: heretic_density
+        value: 0.48    # DECLINING: advertiser-brand-safety pressure ahead of and following
+                        # IPO tightens content-policy enforcement
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[EXTRAP]"
+        confidence: 0.65
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-0 DM-Day-late diagnostic"
+            year: 2026
+            confidence: 0.65
+        wave_source: wave-0
+      - name: gravitational_weight
+        value: 0.68    # continued high traffic + new AI-training-data relevance post-2024
+                        # licensing deals
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.78
+        sources:
+          - author: "Reddit, Inc."
+            work: "Form S-1 Registration Statement"
+            year: 2024
+            confidence: 0.80
+        wave_source: wave-9-atlas
+      - name: opp_strength
+        value: 0.55    # DECLINING pressure from AI-chatbot query substitution even as raw
+                        # traffic and revenue grow
+        normalization_range: [0.0, 1.0]
+        canon_flag: "[CANON]"
+        confidence: 0.72
+        sources:
+          - author: "Atlas (Prime Radiant)"
+            work: "wave-1 OPP derivation 2025"
+            year: 2026
+            confidence: 0.70
+        wave_source: wave-1-latour
+    class_agency_delta:
+      Shareholder-as-primary-stakeholder: 0.85    # post-IPO governance primacy
+      Moderator-as-volunteer-steward: 0.45    # declining leverage after the 2023 blackout was
+                                                # ultimately overridden
+      AI-lab-as-data-licensee: 0.70    # Google/OpenAI 2024 deals
+    pace_layer_mismatch_stress: true    # API-pricing revolt + AI-licensing monetization =
+                                          # governance/commerce-layer mismatch
+    regime_fragility_counter: 3
+    archetype_distribution:
+      continuation: 0.40
+      collapse: 0.10
+      disciplined: 0.25
+      transformation: 0.25
+    canon_flag: "[CANON]"
+    confidence: 0.78
+    sources:
+      - author: "Reddit, Inc."
+        work: "Form S-1 Registration Statement"
+        year: 2024
+        confidence: 0.82
+      - author: "Reddit, Inc."
+        work: "Annual Report (Form 10-K)"
+        year: 2024
+        confidence: 0.78
+    wave_source: wave-9-atlas
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: reddit-org-independent-startup-2005
+    legal_form: "Independent startup (Reddit Inc., Delaware C-corp); Y Combinator Summer 2005 batch"
+    year_start: 2005
+    year_end: 2006
+    notes: "Founded by Steve Huffman and Alexis Ohanian; Aaron Swartz later credited as co-founder."
+  - form_id: reddit-org-conde-nast-subsidiary-2006
+    legal_form: "Wholly-owned subsidiary of Condé Nast Publications (Advance Publications)"
+    year_start: 2006
+    year_end: 2011
+    notes: "Acquired October 31 2006; terms undisclosed, widely reported in the low tens of millions USD."
+  - form_id: reddit-org-advance-independent-subsidiary-2011
+    legal_form: "Independent operating subsidiary of Advance Publications, own board"
+    year_start: 2011
+    year_end: 2024
+    notes: "September 2011 spin-out from Condé Nast; 2014 $50M funding round (investors incl.
+      Sam Altman) marks further operational independence and coincides with subreddit growth."
+  - form_id: reddit-org-public-company-nyse-rddt-2024
+    legal_form: "Public company (NYSE: RDDT), dual-class share structure"
+    year_start: 2024
+    year_end: null
+    notes: "IPO March 21 2024; Advance Publications retains a significant Class B supervoting stake."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: reddit-gen-1-classic-2005-2018
+    year_range: [2005, 2018]
+    tools:
+      - karma_vote_aggregation_algorithm
+      - subreddit_self_chartering
+      - automoderator_rule_engine_2012
+      - reddit_gold_premium_2010
+      - ask_me_anything_amas
+      - old_reddit_ui
+    era: DM
+    notes: "Founding-era toolset. AutoModerator 2012 formalizes volunteer-authored rule
+      enforcement. AMAs establish Reddit as a direct-access public-figure venue."
+  - generation_id: reddit-gen-2-redesign-mobile-2018-2023
+    year_range: [2018, 2023]
+    tools:
+      - reddit_redesign_2018
+      - native_ios_android_apps
+      - reddit_video_hosting
+      - awards_system_replacing_gold_2020
+      - reddit_coins_virtual_currency
+      - chat_and_community_rooms
+    era: DM
+    notes: "Site redesign 2018; native mobile investment; awards system 2020 replaces
+      single Reddit Gold SKU with a marketplace of paid community-gifted awards."
+  - generation_id: reddit-gen-3-monetization-ai-2023-2026
+    year_range: [2023, 2026]
+    tools:
+      - api_pricing_tiers_2023
+      - contributor_program_payouts
+      - self_serve_ads_manager
+      - data_licensing_api_google_openai
+      - reddit_answers_ai_search_2025
+    era: DM
+    notes: "April-June 2023 API-pricing revolt kills third-party-app ecosystem. 2024 IPO. 2024
+      Google (~$60M/yr) and OpenAI data-licensing deals. 2025 Reddit Answers AI-search product
+      directly repositions Reddit as an AI-answer surface, not just a UGC destination."
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Reddit founding (June 23 2005)"
+    t_active_start: 2005
+    t_active_end: null
+    notes: "Founded by Steve Huffman and Alexis Ohanian, Y Combinator's first (Summer 2005)
+      batch. Aaron Swartz later credited as co-founder after his Infogami merger."
+
+  - instance_id: null
+    name: "Condé Nast acquisition (October 31 2006)"
+    t_active_start: 2006
+    t_active_end: 2011
+    notes: "Acquired by Condé Nast Publications (Advance Publications) as a wholly-owned
+      subsidiary; terms undisclosed."
+
+  - instance_id: null
+    name: "Independent spin-out from Condé Nast (September 2011)"
+    t_active_start: 2011
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: "Spun out as an independent operating subsidiary of Advance Publications with its
+      own board; sets up the 2014 funding round and subsequent subreddit growth era."
+
+  - instance_id: null
+    name: "Ellen Pao moderator revolt / blackout (July 2015)"
+    t_active_start: 2015
+    t_active_end: 2015
+    artifact_type_in_2026: historical
+    notes: "Firing of AMA coordinator Victoria Taylor triggers coordinated blackout across
+      major subreddits; 'Everyone Hates Chairman Pao' tops the site; Pao resigns days later;
+      Steve Huffman returns as CEO. Canonical demonstration of volunteer-moderator leverage."
+
+  - instance_id: null
+    name: "r/wallstreetbets GameStop short squeeze (January 2021)"
+    t_active_start: 2021
+    t_active_end: 2021
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    notes: "Emergent, platform-native retail-trader coordination moves public equity markets;
+      draws SEC report (October 2021) and congressional hearings (February 2021)."
+
+  - instance_id: null
+    name: "API-pricing revolt and mass blackout (April-June 2023)"
+    t_active_start: 2023
+    t_active_end: 2023
+    artifact_type_in_2026: historical
+    notes: "API pricing changes kill the third-party-app ecosystem (Apollo and others shut
+      down); coordinated blackout across >8,000 subreddits protests monetization of
+      volunteer-curated content ahead of IPO. Load-bearing rupture of this card. Some
+      protesting moderator teams removed and replaced by Reddit admins."
+
+  - instance_id: null
+    name: "IPO (NYSE: RDDT, March 21 2024) and AI data-licensing deals"
+    t_active_start: 2024
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: "IPO March 21 2024. 2024 data-licensing deals with Google (~$60M/yr reported,
+      February 2024) and OpenAI (May 2024) monetize the volunteer-produced discourse corpus
+      the 2023 blackout protested commercializing."
+
+# ---- per-machine indices ----
+delanda_territorialization: 0.58    # MODERATE: karma/account-history and per-community
+                                     # culture create some lock-in, but lower switching costs
+                                     # than a follower-graph platform
+delanda_coding: 0.50                # MODERATE: site-wide content policy plus per-subreddit
+                                     # rules is heterogeneous across >100,000 communities —
+                                     # less unified coding than Wikipedia's single NPOV policy
+black_box_depth: 6                  # partially opaque; Home/Popular ranking algorithm not
+                                     # fully disclosed; less black-boxed than Meta/TikTok feeds
+purification_index: 0.35            # LOW-MODERATE: claims "authentic community discourse"
+                                     # while algorithmically curating Home/Popular feeds and
+                                     # blending promoted posts into organic ranking
+double_click_error: true            # frames content as organic community-owned discourse while
+                                     # licensing that same corpus to AI labs and blending paid
+                                     # promotion into vote-ranked feeds
+opp_strength: 0.55
+proletarianization_risk: null       # LM-relevant field; null on DM card per §G P27
+
+# ---- containment / dynamics ----
+dynamics_model: hybrid    # emergent subreddit-level dynamics (abm-like) plus a directed
+                           # corporate push/ranking layer
+
+# ---- schema version ----
+schema_version: v0.1
