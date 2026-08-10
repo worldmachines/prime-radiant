@@ -447,21 +447,29 @@ async function submit() {
     $("pending-elapsed").textContent = `${Math.round((Date.now() - started) / 1000)}s`;
   }, 1000);
 
+  // One id per question, minted here and sent on every hop below. The retry
+  // sends `<id>-r2`, so a plain substring grep for the id the reader quotes
+  // finds both attempts and their timestamps tell them apart.
+  const requestId = newRequestId();
+
   try {
-    state.inFlight = fetch(`${API_BASE}/api/ask`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    const r = await state.inFlight;
-    const payload = await r.json().catch(() => null);
-    if (!r.ok) {
-      const msg = payload?.error?.message || `${r.status} ${r.statusText}`;
-      throw new Error(msg);
+    let attempt = await ask(body, requestId);
+    // One retry, and only one. A 5xx here is the container cold-starting or a
+    // hop giving up on a long run; both clear on a second try. A 4xx is the
+    // question itself, and asking it again would only waste the reader's time.
+    if (attempt.retryable) {
+      $("pending-text").textContent = "The trunk did not answer — retrying once…";
+      attempt = await ask(body, `${requestId}-r2`);
+      if (attempt.error) attempt.error.retried = true;
     }
-    renderAnswer(payload, question, Math.round((Date.now() - started) / 1000));
-    remember(question, payload);
+    if (attempt.error) {
+      attempt.error.requestId = requestId;   // the base id: greppable across both
+      throw attempt.error;
+    }
+    renderAnswer(attempt.payload, question, Math.round((Date.now() - started) / 1000));
+    remember(question, attempt.payload);
   } catch (err) {
+    if (!err.requestId) err.requestId = requestId;
     showFailure(err);
   } finally {
     clearInterval(ticker);
@@ -469,6 +477,48 @@ async function submit() {
     showPending(false);
     $("send").disabled = false;
   }
+}
+
+// One attempt at /api/ask under the given correlation id. Returns the payload,
+// or an Error plus whether the failure is worth one more go — it never throws,
+// so the caller decides about the retry without a try/catch around each go.
+async function ask(body, requestId) {
+  try {
+    state.inFlight = fetch(`${API_BASE}/api/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-pr-request-id": requestId },
+      body: JSON.stringify(body),
+    });
+    const r = await state.inFlight;
+    const payload = await r.json().catch(() => null);
+    // The id we sent is echoed by every hop; prefer whatever came back, since
+    // that is the one that reached furthest.
+    const id =
+      r.headers?.get?.("x-pr-request-id") || payload?.error?.request_id || requestId;
+    if (r.ok === false) {
+      const status = Number(r.status) || 0;
+      const err = new Error(payload?.error?.message || `${r.status} ${r.statusText || ""}`.trim());
+      err.requestId = id;
+      err.status = status;
+      // 0 covers a response with no status at all — treat it as transport.
+      return { error: err, retryable: status === 0 || status >= 500 };
+    }
+    return { payload, requestId: id };
+  } catch (err) {
+    // A network failure, an aborted fetch, a 524 that never became a Response.
+    err.requestId = requestId;
+    return { error: err, retryable: true };
+  }
+}
+
+// A v4 UUID if the browser offers one (all current ones do, over HTTPS), and
+// something unique-enough if it does not — an id that never arrives is worse
+// than an id that is merely not a UUID.
+function newRequestId() {
+  try {
+    if (crypto?.randomUUID) return crypto.randomUUID();
+  } catch { /* insecure context */ }
+  return `ui-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 function showPending(on) {
@@ -487,9 +537,17 @@ function showPending(on) {
 function showFailure(err) {
   const box = $("error");
   box.hidden = false;
+  const id = err?.requestId;
   box.innerHTML =
-    `<p class="failure__what">The trunk did not answer.</p>` +
+    `<p class="failure__what">The trunk did not answer${err?.retried ? ", twice" : ""}.</p>` +
     `<p class="failure__why mono">${esc(String(err.message || err))}</p>` +
+    // The one thing that makes this debuggable after the fact: the id is
+    // stamped on every log line from here down to the container, so quoting it
+    // turns "it broke" into one grep.
+    (id
+      ? `<p class="failure__do">Quote this id: <span class="mono">${esc(String(id))}</span> — ` +
+        `it is on every log line for this question.</p>`
+      : "") +
     `<p class="failure__do">${
       API_BASE
         ? `Check that the server is running: <span class="mono">uv run python -m prime_radiant.trunk.server --port 8787</span>`
