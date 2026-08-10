@@ -1,0 +1,1537 @@
+# =====================================================================
+# Machine Card: Public-Interest Digital Memory Custody (class) — LM-Dawn
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Status: proposed
+# Bucket: LM-Dawn §1.7.e (LM-Day mid-stage cluster) — Phase 1 session 3.s
+#
+# SCOPE: non-state, non-market institutions that take physical and legal
+#   custody of the digital record — crawling, fixity, format migration,
+#   and legal defence of preservation — and hold it against both platform
+#   decay (DM) and copyright/IP enclosure (MM). Flagship instance: Internet
+#   Archive (Brewster Kahle, 1996; Wayback Machine 2001). Extra-legal
+#   shadow-custody variant: Sci-Hub / Library Genesis.
+#
+# WHAT MAKES IT LM: MM memory custody was sovereign and territorial (legal
+#   deposit, national library, the state's archive of the state). DM memory
+#   custody is incidental and revocable (the record lives inside platforms
+#   whose retention policy is a business decision, and disappears when a
+#   service sunsets). This LM form is custody WITHOUT sovereignty and
+#   WITHOUT a business model: a fiduciary-to-the-future institution holding
+#   the record on behalf of readers who don't exist yet, funded by
+#   donation, structurally exposed on exactly two flanks — copyright law
+#   and hosting cost.
+#
+# DISTINCT FROM machine:retrieval-knowledge-commons-class: that card is
+#   the RETRIEVAL layer (query-time access, search-as-commons — indexing,
+#   embeddings, SPARQL/REST endpoints over corpora someone else holds).
+#   THIS card is the CUSTODY layer (acquisition, preservation, fixity,
+#   format migration, and legal defence of the holdings themselves). One
+#   can exist without the other: a custodian with no search interface is
+#   still a custodian (a dark archive is still an archive); a search
+#   commons built over someone else's holdings (OpenAlex over publisher
+#   metadata, a SPARQL endpoint over a corpus it does not itself preserve)
+#   is still not a custodian. Coupling between the two classes below is
+#   `substrate_provision`, not `mutualistic_coupling`, precisely because
+#   the dependency is asymmetric: retrieval needs something to index;
+#   custody does not need to be indexed to remain custody.
+#
+# HONEST CORE TENSION: the machine's legitimacy claim ("we are a library")
+#   is being adjudicated AGAINST it. Hachette Book Group, Inc. v. Internet
+#   Archive (S.D.N.Y. 2023, aff'd 2d Cir. Sept. 2024) held that Controlled
+#   Digital Lending is not fair use — a court held the core lending
+#   mechanism of the flagship instance to be copyright infringement, using
+#   exactly the library-exception authority (Section 108, the lending
+#   norm) the machine draws its legitimacy from. Second live tension: the
+#   archive is now disproportionately serving as training substrate for
+#   the DM AI labs whose crawlers it absorbs the bandwidth cost of —
+#   value flows out, cost flows in, and the machine's stated purpose
+#   (public reader access) and its actual dominant traffic (machine
+#   ingestion) are pulling apart.
+#
+# Authored: 2026-08-10 — Phase 1 session 3.s (§1.7.e LM-Day mid-stage)
+# Hard invariants: motor=null; ≥3 cross_era_couplings (this card has 6);
+#   parent_machine=LM; phase_in_parent=dawn; regime=chaotic;
+#   t_active_end=null (P10 — living machine)
+#
+# v0.2 gaps + workarounds (live patches, still binding per common brief):
+#   - Substrate.institutional does not exist → [social, semiotic, cognitive,
+#     corporeal] used instead + [STUB-substrate-enum-gap] note below.
+#   - InstanceRef uses `instance_id` (not `id`).
+#   - PolityScope.planetary (not `global`).
+#   - pace_layer is scalar; secondary pace layer noted in prose only.
+#   - `notes` / `wave_source` rejected on submodels (LandscapePressure,
+#     Throughput, Coupling, StateVariable, InstanceRef) — absorbed into
+#     description / YAML comments. SourceCitation DOES accept `notes`.
+#   - Commodity enum gaps: several throughputs use commodity: null +
+#     [STUB-commodity] note (web-captures-served, preservation-migrations,
+#     crawler-bandwidth-absorbed — none are in the closed Smil ~30-value
+#     enum).
+#   - Motor: null (LM hard rule).
+#
+# STUBS: [STUB-substrate-enum-gap] institutional substrate;
+#   [STUB-commodity] web-captures-served, preservation-migration-service,
+#   crawler-bandwidth-absorbed, case-law-byproduct.
+# [STUB-citation]: exact AI-crawler traffic-share percentages (operator
+#   disclosures vary and are evolving through 2025); exact vendor mix of
+#   Internet Archive's CDN/anti-DDoS layer (IA is known for substantial
+#   owned physical infrastructure — SF + Richmond, CA server farms, plus a
+#   Canada mirror announced 2016 — but also depends on commercial internet
+#   backbone/CDN/anti-DDoS capacity for public-facing resilience; the
+#   precise vendor split is not confidently known to this author).
+# =====================================================================
+
+id: machine:public-interest-internet-archive-class
+name: "Public-Interest Digital Memory Custody (LM-Dawn class)"
+description: |
+  Class card for the LM-Dawn cluster of non-state, non-market institutions
+  that take physical and legal custody of the digital record — crawling,
+  fixity-checking, format migration, and legal defence of preservation —
+  and hold it against both platform decay (the DM pattern, where retention
+  is a revocable business decision) and legal enclosure (the MM pattern,
+  where copyright and patent machinery treat unauthorized reproduction as
+  infringement regardless of preservation intent). The class mechanism:
+  custody without sovereignty and without a business model. No state
+  charter compels these institutions to exist (unlike MM national-library
+  legal deposit); no ad-revenue or subscription flywheel funds them
+  (unlike DM platforms). They are funded by donation and grant, and they
+  hold the record on behalf of readers, researchers, and machines that do
+  not yet exist — a fiduciary-to-the-future relationship with no fiduciary
+  counterparty who can enforce it.
+
+  DISTINCT FROM machine:retrieval-knowledge-commons-class [on disk]: that
+  card is the RETRIEVAL layer — the query-time access mechanism (indexing,
+  vector embeddings, SPARQL/REST endpoints) that makes commons corpora
+  findable and navigable. THIS card is the CUSTODY layer — the
+  acquisition, preservation, fixity, format-migration, and legal-defence
+  machinery that determines whether there is anything durable to find in
+  the first place. The two are logically separable: a dark archive with no
+  public search interface is still a custodian (most of the Internet
+  Archive's own holdings, e.g. television news captures pre-2000, are
+  custodied without being richly indexed); conversely, OpenAlex's SPARQL
+  endpoint over publisher-supplied metadata, or a search index built over
+  someone else's crawl, is a retrieval commons but not a custodian — it
+  holds no independent preservation obligation and no litigation exposure
+  if the underlying holder disappears. Retrieval-knowledge-commons-class
+  explicitly lists "web archives" inside its corpus scope; this card is
+  the machine that makes those archives exist and persist, prior to and
+  independent of whether anyone builds a retrieval layer over them. The
+  intra-era coupling to retrieval-knowledge-commons-class below is
+  deliberately typed `substrate_provision`, not `mutualistic_coupling`: the
+  dependency is asymmetric. Retrieval needs custody to have something to
+  index; custody's preservation mandate does not depend on being indexed.
+
+  Named instances [EXTRAP unless noted]:
+
+  (1) Internet Archive (Brewster Kahle, 1996; San Francisco 501(c)3;
+  Wayback Machine launched 2001; Open Library launched 2006; designated a
+  library under California law, AB 1750, 2013). The flagship instance and
+  the canonical case study for every mechanism this class card encodes.
+  [CANON]
+
+  (2) Hachette Book Group, Inc. v. Internet Archive (S.D.N.Y., Judge John
+  G. Koeltl, summary judgment for publishers March 2023; affirmed by the
+  Second Circuit Court of Appeals September 2024). The single most
+  important fact on this card: a federal court held that Internet
+  Archive's Controlled Digital Lending (CDL) — including the March 2020
+  National Emergency Library suspension of the one-scan-one-loan
+  waitlist — is not fair use and constitutes copyright infringement. The
+  ruling directly targets the mechanism (digital lending under an implied
+  library exception) that the flagship instance's legitimacy claim ("we
+  are a library") depends on. [CANON]
+
+  (3) UMG Recordings, Inc. v. Internet Archive (S.D.N.Y., filed August
+  2023) — the parallel sound-recording exposure, over the Great 78
+  Project (mass digitization of pre-1972 78rpm shellac recordings).
+  Major record labels sued over statutory damages exposure on
+  hundreds of thousands of recordings. Unresolved as of this card's
+  authoring. [CANON-framing; EXTRAP-outcome]
+
+  (4) Software Preservation Network (advocacy coalition, est. mid-2010s)
+  and the U.S. Copyright Office's triennial DMCA §1201 exemption
+  rulemaking — the legal-defence infrastructure that periodically
+  petitions for circumvention exemptions (permission to bypass DRM) for
+  preservation purposes, without which format-migration custody of
+  DRM-locked software and media is itself a §1201 violation independent of
+  §107/§108 fair-use/library-exception questions. [CANON-framing;
+  EXTRAP-detail; STUB-citation: exact founding year of SPN]
+
+  (5) 17 U.S.C. §108 — the library-and-archives reproduction exception
+  that is the statutory ground this class's legitimacy claim stands on,
+  and the ground the Hachette court held CDL falls outside of. [CANON]
+
+  (6) International Internet Preservation Consortium (IIPC, founded 2003
+  by twelve national libraries and archives including the U.S. Library of
+  Congress, the Bibliothèque nationale de France, and the British
+  Library) and national-library web archiving programs: the UK Legal
+  Deposit Libraries (Non-Print Works) Regulations 2013 (SI 2013/777,
+  extending statutory legal deposit to web/non-print works for the six UK
+  legal-deposit libraries); Bibliothèque nationale de France web
+  archiving under French legal-deposit law (extended to online
+  publications 2006); Library of Congress web archiving programs
+  (running since 2000, e.g. the MINERVA election-site captures). This is
+  the sovereign, MM-descended custody form still operating alongside the
+  non-state LM form — the two coexist and the LM instances explicitly
+  model themselves on the MM legal-deposit tradition without possessing
+  its statutory compulsion. [CANON]
+
+  (7) Sci-Hub (Alexandra Elbakyan, founded 2011) and Library Genesis
+  (LibGen; emerged circa 2008) — the extra-legal shadow-custody variant.
+  Both operate outside any library exception, bypassing publisher
+  paywalls directly rather than litigating a lending theory. Treated here
+  as a `heretic_incubation` tension rather than an endorsement: Sci-Hub
+  and LibGen are the honest heretic branch of this same machine — they do
+  by evasion what Hachette v. Internet Archive just held the legal
+  machine cannot do by claimed exception. [EXTRAP-classification;
+  CANON-existence]
+
+  (8) Link rot / reference rot literature: Zittrain, Albert & Lessig,
+  "Perma: Scoping and Addressing the Problem of Link and Reference Rot in
+  Legal Citations" (2014) — finding that roughly half of the URLs cited in
+  U.S. Supreme Court opinions no longer resolved to their original
+  content. Perma.cc (Harvard Law School Library Innovation Lab, launched
+  2013) is the institutional response: a permanent-link archiving service
+  now used by court systems and law reviews to defeat citation rot at the
+  point of citation rather than after the fact. [CANON; STUB-citation:
+  exact percentage varies slightly by study/year — "roughly half" is the
+  load-bearing qualitative finding]
+
+  (9) AI-crawler load (2024–2025): multiple public-interest and
+  reference-work operators — including the Wikimedia Foundation's own
+  infrastructure-engineering disclosures — have reported that automated
+  crawlers built to harvest training data for large language models now
+  account for a disproportionate and rapidly rising share of their total
+  backend traffic and cost, even where such crawlers are a minority of
+  raw pageviews. This is a live, in-principle-checkable throughput fact
+  distinct from litigation exposure — it is a resource-drain tension
+  rather than a legal one. [CANON-framing; STUB-citation: exact
+  traffic-share percentages differ across operator disclosures and are
+  still moving through 2025 — treat any single number as indicative, not
+  precise]
+
+  (10) The October 2024 Internet Archive data breach and distributed
+  denial-of-service (DDoS) attacks — widely reported: a compromised
+  JavaScript library exposed a database of registered-user records, and
+  the archive absorbed sustained DDoS traffic that forced partial service
+  suspensions, in the same month as the exposed-database incident. Cited
+  here as observable evidence of the cybersecurity/infrastructure-cost
+  exposure surface this class of institution carries without a
+  commercial-scale security budget. [CANON-framing; STUB-citation: exact
+  attacker attribution and account-count figures vary by source]
+
+  Mechanism pillars of the LM-class custody form:
+
+  (1) Custody is a legal posture, not just a technical one. Crawling,
+  fixity-checking (SHA hashing to detect bit rot), and format migration
+  (WARC container format for web captures; digitization pipelines for
+  physical media) are the technical core, but every one of those
+  operations is simultaneously a reproduction event under copyright law.
+  The machine's entire operational grammar routes through §108 and §1201
+  exemption law in a way that a DM platform's retention policy (a private
+  contractual choice) never has to.
+
+  (2) Sovereignty is borrowed, not held. MM national libraries hold
+  statutory legal-deposit compulsion (publishers must deposit; the state
+  backs the mandate). This LM class borrows the FORM of legal deposit
+  (systematic, comprehensive, non-selective acquisition) without the
+  SOVEREIGN BACKING (no publisher is compelled to let Internet Archive
+  crawl or lend their books; no government compels donation to fund it).
+  The result is custody that looks institutionally identical to a
+  national library from the outside while carrying none of a national
+  library's legal armor.
+
+  (3) The business model is the absence of a business model. Funded by
+  donation, grant, and (for some instances) institutional membership fee
+  rather than by advertising, subscription, or data-sale. This is
+  simultaneously the source of capture-resistance (nobody can acquire the
+  Internet Archive by buying a controlling stake; there is no stock) and
+  the source of structural fragility (donation and grant funding is
+  categorically more volatile than a platform's recurring-revenue
+  flywheel, and it does not scale automatically with the bandwidth cost
+  the institution absorbs).
+
+  (4) Litigation as an ordinary operating cost, not an edge case. Two
+  simultaneous federal lawsuits (Hachette on lending, UMG on sound
+  recordings) targeting the flagship instance in the same multi-year
+  window is not an anomaly for this class — it is close to the
+  structural default. A custody institution that is doing its job
+  (acquiring and making available material whose rightsholders have not
+  authorized the specific access it provides) will generate legal
+  exposure by design, in a way a retrieval-only commons over
+  already-open corpora (arXiv, Common Crawl) mostly does not.
+
+  Capture-resistance [EXTRAP]: capture_resistance_index is genuinely HIGH
+  (0.78). No single actor can acquire a 501(c)3 with no equity structure;
+  donation-based funding diffuses control across a large, unconcentrated
+  donor base; California library designation provides an additional
+  institutional-identity anchor that a purely contractual entity would
+  lack. This is class-defining: it is precisely BECAUSE nobody can buy the
+  archive that the only remaining attack surfaces are litigation and
+  bandwidth cost — capture-resistance and legal/financial fragility rise
+  together rather than trading off.
+
+  Zombie/legal exposure [EXTRAP]: zombie_persistence_index is also HIGH
+  (0.62) in a distinctive sense — not that the institution is functionally
+  hollow (it plainly is not; Wayback Machine handles hundreds of millions
+  of daily lookups), but that its founding legal theory (library-exception
+  lending) has now been judicially rejected while the institution
+  continues operating essentially unchanged in every other respect. The
+  Hachette ruling did not shut down Internet Archive; it hollowed out one
+  load-bearing legal justification while the archive persists on the
+  strength of everything else it does (bare crawling/hosting under §108,
+  donor goodwill, and simple continuation).
+
+  LM mechanism signatures: capture_resistance_index 0.78 [EXTRAP];
+  zombie_persistence_index 0.62 [EXTRAP]; proletarianization_risk 0.35
+  [EXTRAP] (moderate — crawling/fixity/digitization competence is
+  specialized and currently concentrated in a small number of
+  institutions, but the mission's donor/volunteer base has proven
+  durable across three decades); coordination_yield_index 0.58 [EXTRAP]
+  (IIPC and consortial national-library web-archiving arrangements share
+  crawling standards (WARC, the Heritrix crawler) and reduce duplicated
+  preservation effort across member institutions).
+
+  Cross-era position [EXTRAP]: the class draws `adapted_inheritance` from
+  the MM print-culture / legal-deposit form (machine:info-substrate-print-
+  gutenberg-1450) and from the MM public-collection-in-trust form
+  (machine:smithsonian-institution-1846) — both reterritorialized into
+  digital custody without the state backing either MM form possessed.
+  It experiences `hostile_inheritance` from the MM intellectual-property
+  enclosure apparatus (proxied on-disk by machine:industrial-era-patent-
+  system-1790, the closest available MM card for the patent-and-copyright
+  IP-enclosure lineage; a dedicated MM copyright-regime card does not yet
+  exist on disk) — the Hachette and UMG rulings are that hostile
+  inheritance made concrete. It experiences `parasitic_extraction` from
+  DM foundation-model labs (machine:openai-foundation-model-lab-2015) via
+  uncompensated AI-training-crawler load, and carries a `zombie_dependency`
+  on DM hyperscale internet infrastructure (proxied on-disk by
+  machine:aws-cloud-infrastructure-2006, representing the commercial
+  CDN/anti-DDoS/bandwidth-transit complex the archive depends on for
+  public-facing resilience even where its storage plant is self-owned).
+  It carries a `mutualistic_coupling` with DM Wikipedia
+  (machine:wikipedia-2001) via InternetArchiveBot, which since the
+  mid-2010s has systematically repaired dead citation links across
+  Wikipedia language editions by substituting Wayback Machine captures —
+  a symmetric relationship in which Wikipedia gains citation durability
+  and the archive gains a structured, high-value discovery channel into
+  its own holdings.
+
+  All quantitative state-variable values are [EXTRAP]. CANON framing
+  applies to: Internet Archive 1996+ existence and Wayback Machine 2001+
+  launch; Hachette v. Internet Archive 2023 S.D.N.Y. ruling and September
+  2024 Second Circuit affirmance; UMG Recordings v. Internet Archive 2023
+  filing; 17 U.S.C. §108; IIPC 2003 founding; UK Legal Deposit Libraries
+  (Non-Print Works) Regulations 2013; Sci-Hub 2011 founding; the Perma
+  link-rot finding (Zittrain, Albert & Lessig 2014) and Perma.cc 2013
+  launch; the October 2024 Internet Archive breach/DDoS incident (as
+  cited, exact figures uncertain).
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:industrial-era-patent-system-1790
+    claim: The machine draws its operating legitimacy from the MM library exception (17 U.S.C. §108, the lending norm) while the Hachette v. Internet Archive ruling (S.D.N.Y. 2023, aff'd 2d Cir. Sept. 2024) held that its core lending mechanism falls outside that exception and constitutes infringement under the same IP-enclosure machinery it claims descent from.
+    rupture_signal: A subsequent circuit split, a Supreme Court certiorari grant revisiting the Second Circuit's September 2024 affirmance, or conversely a legislative amendment to Section 108 that creates a statutory safe harbor for the controlled-digital-lending practice the courts rejected.
+    phase: rupturing
+  - kind: telos_flow_contradiction
+    counterparty: machine:openai-foundation-model-lab-2015
+    claim: The machine's stated telos is universal public reader access to the record, but its actual dominant and fastest-growing traffic flow by 2024-2025 is uncompensated machine ingestion by AI-training crawlers, absorbing bandwidth and infrastructure cost the donor-funded model was not built to carry.
+    rupture_signal: A published operator disclosure (Internet Archive or a comparably-situated public-interest memory institution) reporting AI-crawler traffic crossing a majority share of total backend requests without a corresponding, proportional increase in AI-lab financial or infrastructure support to that institution.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: Sci-Hub / Library Genesis (extra-legal shadow-custody instances; no card on disk)
+    claim: Where the legal custody machine's claimed exception has just been judicially narrowed, the extra-legal shadow-custody branch already performs the equivalent preservation-and-access function by evasion rather than by claimed authority, positioned to absorb legitimacy and users if the legal branch's access model is further constrained.
+    rupture_signal: A formal citation, partnership, or holdings acknowledgment by an IIPC-member or legal-deposit institution of Sci-Hub- or LibGen-sourced material, or a court ruling anywhere that extends some form of preservation-exception legitimacy to extra-legal shadow archives.
+    phase: latent
+  - kind: coupling_divergence
+    counterparty: machine:aws-cloud-infrastructure-2006
+    claim: The founding premise of self-hosted, donor-funded independence from commercial platform infrastructure is eroding as DDoS resilience and AI-crawler-driven bandwidth cost push the machine toward reliance on the same commercial hyperscale CDN/anti-DDoS market it was structurally built apart from.
+    rupture_signal: Internet Archive's own post-incident infrastructure disclosures (following episodes such as the October 2024 breach/DDoS event) showing an increasing share of its public-facing delivery stack routed through commercial hyperscale CDN or anti-DDoS services rather than its own colocated server farms.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: true
+wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+canon_flag: "[EXTRAP]"
+confidence: 0.44
+sources:
+  - author: "Kahle, Brewster"
+    work: "Internet Archive — About / Wayback Machine overview"
+    year: 2024
+    confidence_class: High
+    confidence: 0.85
+    notes: "Founding 1996; Wayback Machine 2001; San Francisco 501(c)3; California-designated library (AB 1750, 2013)."
+  - author: "Koeltl, John G. (S.D.N.Y.); Second Circuit Court of Appeals"
+    work: "Hachette Book Group, Inc. v. Internet Archive"
+    year: 2024
+    confidence_class: High
+    confidence: 0.88
+    notes: "S.D.N.Y. summary judgment for publishers March 2023; affirmed by the Second Circuit September 2024. Held Controlled Digital Lending not fair use."
+  - author: "UMG Recordings, Inc. et al."
+    work: "UMG Recordings, Inc. v. Internet Archive (complaint)"
+    year: 2023
+    confidence_class: High
+    confidence: 0.78
+    notes: "Filed S.D.N.Y. August 2023 over the Great 78 Project sound-recording digitization; outcome unresolved as of authoring."
+  - author: "U.S. Congress"
+    work: "17 U.S.C. §108 — Limitations on exclusive rights: Reproduction by libraries and archives"
+    year: 1976
+    confidence_class: High
+    confidence: 0.85
+  - author: "International Internet Preservation Consortium"
+    work: "IIPC founding charter and member list"
+    year: 2003
+    confidence_class: High
+    confidence: 0.80
+    notes: "Founded by twelve national libraries/archives including LOC, BnF, British Library."
+  - author: "UK Legislation"
+    work: "The Legal Deposit Libraries (Non-Print Works) Regulations 2013 (SI 2013/777)"
+    year: 2013
+    confidence_class: High
+    confidence: 0.80
+  - author: "Elbakyan, Alexandra"
+    work: "Sci-Hub (founding and operating history)"
+    year: 2011
+    confidence_class: High
+    confidence: 0.75
+    notes: "Founded 2011; extra-legal paywall-bypass shadow library. Library Genesis emerged circa 2008 as a parallel book/journal shadow archive; less certain on precise founding details."
+  - author: "Zittrain, Jonathan; Albert, Kendra; Lessig, Lawrence"
+    work: "Perma: Scoping and Addressing the Problem of Link and Reference Rot in Legal Citations"
+    year: 2014
+    confidence_class: High
+    confidence: 0.78
+    notes: "Found roughly half of URLs cited in U.S. Supreme Court opinions no longer resolved. Perma.cc (Harvard Law School Library Innovation Lab) launched 2013 as the institutional response. [STUB-citation] exact percentage varies slightly across follow-up studies."
+  - author: "Software Preservation Network"
+    work: "DMCA §1201 triennial exemption advocacy (U.S. Copyright Office rulemaking)"
+    year: 2024
+    confidence_class: Medium
+    confidence: 0.55
+    notes: "[STUB-citation] exact founding year and specific rulemaking-cycle outcomes not confidently known to this author; general mission and existence are well established."
+  - author: "Wikimedia Foundation"
+    work: "Infrastructure-engineering disclosures on AI-crawler traffic load (Diff engineering blog, 2024-2025)"
+    year: 2025
+    confidence_class: Medium
+    confidence: 0.55
+    notes: "[STUB-citation] exact traffic-share percentages differ across disclosures and are still moving; qualitative finding (crawlers disproportionate relative to pageview share) is the load-bearing claim."
+  - author: "Multiple press outlets (contemporaneous reporting)"
+    work: "Internet Archive data breach and DDoS incidents, October 2024"
+    year: 2024
+    confidence_class: Medium
+    confidence: 0.60
+    notes: "[STUB-citation] exact account-exposure counts and attacker attribution vary by source; the general fact of a database exposure plus sustained DDoS in the same month is well corroborated."
+  - author: "Rao"
+    work: "World Machines — civilizational-era framing (LM-Dawn)"
+    year: 2024
+    confidence_class: High
+    confidence: 0.80
+
+# ---- §3.2 Discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal
+  # The class-level operational grammar is legal/institutional (statutory
+  # exception law, non-profit governance, litigation posture) rather than
+  # a single corporeal plant. Individual instances (Internet Archive) do
+  # own substantial physical infrastructure (SF + Richmond, CA server
+  # farms; a Canada mirror announced 2016 as political-risk hedge), which
+  # is why `corporeal` is included in substrate below even though the
+  # class itself is typed incorporeal — the distinguishing grammar from
+  # the retrieval-commons sibling card is legal/custodial, not physical.
+substrate:
+  - corporeal
+    # Physical storage plant, server farms, digitization hardware
+    # (book-scanning robots, 78rpm turntable digitization rigs) — the
+    # thing that makes this class distinct from a pure protocol/retrieval
+    # layer: custody is partly instantiated in owned hardware holding
+    # fixity-checked bits, not just in governance documents.
+  - cognitive
+    # Living technical competence: crawl-engineering (Heritrix), fixity
+    # verification, WARC format maintenance, digitization-pipeline
+    # operation, DMCA §1201 exemption-petition drafting.
+  - semiotic
+    # Statutory exception law (§108, §1201 exemptions), legal-deposit
+    # regulations (UK Non-Print Works Regs 2013), WARC/ISO 28500
+    # preservation-format standard, IIPC crawling and metadata standards.
+  - social
+    # Non-profit governance boards, donor communities, IIPC member-
+    # institution consortium, volunteer digitization/metadata programs.
+    # [STUB-substrate-enum-gap: `institutional` substrate not in the
+    # closed enum; modeled as social here pending schema-extension
+    # request, per the common brief's live-patch guidance]
+plasticity: rigid
+  # Lower plasticity than the retrieval-commons sibling: custody
+  # obligations (fixity commitments already made, litigation postures
+  # already taken, legal-deposit relationships already established) are
+  # comparatively hard to unwind once undertaken. A retrieval index can be
+  # rebuilt from scratch; a custody relationship broken (a court closing a
+  # lending model, a funder withdrawing) cannot simply be re-established
+  # by rewriting code.
+has_interiority: true
+  # Internet Archive monitors crawl coverage, fixity-check failure rates,
+  # legal-threat exposure, and donor-funding trajectory. IIPC monitors
+  # member-institution web-archiving coverage gaps. The class has
+  # institutional self-knowledge about the health of its own custody
+  # function distinct from its retrieval function.
+actant_type: infrastructure
+  # Custody IS infrastructure in the sense that researchers, journalists,
+  # courts (via Perma.cc), and increasingly AI-training pipelines treat
+  # the persistence of the record as a taken-for-granted substrate — but
+  # unlike a pure technical-infrastructure actant, this class's
+  # infrastructural status is contingent on legal permission it does not
+  # unconditionally hold, which the Hachette ruling underlines.
+mode_set:
+  - TEC   # crawling, fixity-checking, digitization, format-migration pipelines
+  - ORG   # non-profit/consortial governance (Internet Archive 501(c)3; IIPC)
+  - LAW   # litigation IS a structural mode here, not an edge case — Hachette,
+          # UMG, and DMCA §1201 exemption rulemaking are ordinary operating
+          # terrain for this class in a way it is not for the retrieval-
+          # commons sibling card.
+gravitational_weight: 0.62
+  # MEDIUM-HIGH [EXTRAP]: the flagship instance is deeply embedded as
+  # citation infrastructure (journalism, Wikipedia, legal citation via
+  # Perma.cc, and now AI training pipelines), giving real structural
+  # gravity — but lower than DM hyperscale infrastructure (AWS-class)
+  # because the class does not control the substrate it depends on for
+  # delivery resilience, only the substrate of what is preserved.
+
+# ---- §3.4 Era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: infrastructure
+  # Primary: like the retrieval-commons sibling, custody is taken-for-
+  # granted substrate rather than something subject to pricing pressure
+  # as its binding constraint. Secondary (prose-only per pace_layer being
+  # scalar): governance — the legal-defence function operates at
+  # governance-pace-layer speed (multi-year litigation cycles), which is
+  # itself the source of `pace_layer_mismatch_stress` between the
+  # infrastructure-pace crawling function and the governance-pace
+  # litigation function.
+regime: chaotic
+  # Cynefin LM canonical. 2026 position: an adverse appellate ruling
+  # against the flagship instance's core legal theory, an unresolved
+  # second lawsuit, rising AI-crawler cost, and a recent security breach
+  # simultaneously in play — no stable coordination form has re-settled
+  # after the Hachette ruling. chaotic is accurate at class level.
+machine_lifespan: 300
+  # [CANON-trend; EXTRAP-LM-value] Wave 0 LM trend. Custody instances have
+  # already demonstrated real persistence (Internet Archive 28+ years;
+  # IIPC 20+ years; the underlying MM legal-deposit tradition it partially
+  # inherits from has persisted for centuries) — infrastructure-pace-layer
+  # machines trend toward longer lifespans than culture/fashion-pace ones.
+motor: null
+  # HARD INVARIANT §12.1.2 — LM machines MUST set motor=null (Wave 0 Q2).
+  # Custody is constituted by fiduciary-to-the-future obligation and
+  # donor/mission commitment, not an extrinsic telos of Progress.
+heavy_or_light: heavy_light_asymmetric
+  # The legal/governance layer is light (statutory text, non-profit
+  # bylaws, litigation filings); the physical custody layer is heavy
+  # (petabytes of owned storage, digitization hardware, server farms).
+  # Unlike the retrieval-commons sibling (uniformly light), custody's
+  # defining feature is that it carries real heavy-infrastructure
+  # exposure alongside its light legal/governance grammar.
+dm_current: null
+  # LM card — DM-Day-specific field not applicable.
+
+# ---- §3.5 Stress / pressure / pathway ----
+landscape_pressure:
+  - name: copyright_litigation_against_digital_lending_and_sound_preservation
+    target_regimes: [internet-archive-controlled-digital-lending, internet-archive-great78-sound-preservation]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: national
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+    # Hachette v. Internet Archive (2023 defeat, 2024 Second Circuit
+    # affirmance) plus the unresolved UMG Recordings suit (2023) are the
+    # primary structural pressure on the flagship instance's legal
+    # viability. U.S.-jurisdiction litigation with global reputational and
+    # operational ramifications for the whole class.
+  - name: ai_training_crawler_load_without_reciprocal_funding
+    target_regimes: [wayback-machine-crawl-and-storage-infrastructure, public-interest-archive-bandwidth-budget]
+    intensity: 0.78
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+    # AI labs' training crawlers extract public-interest custody
+    # holdings as training substrate at industrial scale without
+    # proportional financial support to the custodial institution —
+    # the same `parasitic_extraction` dynamic the sibling retrieval-
+    # commons card documents against Common Crawl, applied here to the
+    # custody layer's own bandwidth/storage budget.
+  - name: donor_and_grant_funding_fragility_for_nonprofit_memory_institutions
+    target_regimes: [internet-archive-operating-budget, iipc-member-library-web-archiving-budgets]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+    # Litigation defence cost, rising bandwidth cost, and post-breach
+    # security-hardening cost all land on a donation/grant funding base
+    # that is structurally more volatile than a platform's recurring-
+    # revenue model and does not scale automatically with cost drivers.
+  - name: cybersecurity_and_ddos_exposure_of_public_interest_archives
+    target_regimes: [internet-archive-security-infrastructure, public-facing-delivery-resilience]
+    intensity: 0.60
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+    # The October 2024 data-breach-plus-DDoS episode is observable
+    # evidence that a donor-funded custody institution carries a
+    # commercial-grade attack surface without a commercial-grade
+    # security budget.
+pressure_response: reform
+  # Internet Archive responds to litigation with continued appeal and
+  # public advocacy rather than full retreat from digital lending;
+  # Software Preservation Network responds to §1201 exposure with
+  # periodic triennial exemption petitions; the class as a whole responds
+  # to funding fragility with expanded donor-development campaigns rather
+  # than structural business-model change (there is no flywheel to pivot
+  # to without abandoning the non-profit/capture-resistance posture).
+transition_pathway: reconfiguration
+  # MM legal-deposit and public-collection-in-trust infrastructure
+  # (national libraries, the Smithsonian public-trust model) is
+  # reconfigured around donor-funded digital-custody practice, borrowing
+  # the FORM of sovereign memory custody without its statutory backing.
+geels_level: regime
+  # Wayback Machine is deeply embedded as citation and verification
+  # infrastructure across journalism, Wikipedia, and now court systems
+  # (via Perma.cc) — regime-level embeddedness, even though the legal
+  # theory underpinning part of its function (CDL) has just been
+  # narrowed by the courts. Regime in technical/citation-substrate terms;
+  # contested in governance-legitimacy terms.
+
+# ---- §3.6 Cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+  # ICT paradigm: web crawling, digital preservation formats (WARC), and
+  # distributed digitization pipelines are ICT-native.
+tep_paradigm_secondary: tep6_ai_biotech
+  # Rising: AI-training-data extraction from custody holdings (Common
+  # Crawl-adjacent, Internet Archive-adjacent corpora used in major LLM
+  # training runs) makes this class increasingly central to, and
+  # increasingly burdened by, the AI paradigm.
+tep_paradigm_contested: true
+  # ICT paradigm provides the preservation/crawling protocols; AI/biotech
+  # paradigm provides the extraction demand that is now the class's
+  # dominant emergent stressor.
+tep_phase: turning_point
+  # 2026 position: the Hachette Second Circuit affirmance (Sept. 2024)
+  # is a genuine institutional turning point for the class's legal
+  # self-conception, still being absorbed.
+tep_period: deployment
+  # Mature, deployed infrastructure (Internet Archive 28+ years; IIPC 20+
+  # years) rather than early installation-phase infrastructure — contrast
+  # with the DESCI-class sibling, which is still installation-phase.
+wallerstein_position_geographic: core
+  # Internet Archive (San Francisco); IIPC founding members concentrated
+  # in the US/EU (Library of Congress, BnF, British Library); Perma.cc
+  # (Harvard Law School). Sci-Hub/LibGen are a partial exception,
+  # operating from jurisdictionally ambiguous/shifting hosting locations
+  # specifically to evade core-jurisdiction enforcement.
+wallerstein_position_functional: semi_periphery
+  # The class does not control the primary DM platform/AI value chain
+  # that increasingly depends on it (foundation-model labs, hyperscale
+  # cloud) — it is functionally semi-peripheral even though its
+  # substrate role is close to foundational for those DM machines.
+
+# ---- §3.7 Temporal ----
+t_emerge: 1996
+  # Internet Archive 1996: the first LM-class custody instance at scale.
+  # MM national-library web-archiving programs (LOC from 2000; BnF from
+  # 2006; IIPC formalized 2003) are contemporaneous MM-descended parallel
+  # forms, not LM-class precursors.
+t_active_start: 1996
+  # LM-class framing crystallizes with Internet Archive's 1996 founding;
+  # Wayback Machine 2001; Sci-Hub 2011; Perma.cc 2013 are subsequent
+  # instances/responses within the class.
+t_active_end: null
+
+# ---- §3.8 Inputs / outputs ----
+inputs:
+  - name: "Philanthropic donations, grants, and individual-donor support"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.75
+    sources:
+      - author: "Kahle, Brewster"
+        work: "Internet Archive — About / Wayback Machine overview"
+        year: 2024
+        confidence: 0.80
+    # Internet Archive operates on a donation- and grant-funded budget
+    # with no advertising or subscription revenue; IIPC member
+    # institutions fund web-archiving programs from library/national
+    # budgets and grants.
+
+  - name: "Web, software, and audio-visual crawl/deposit source material"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.82
+    sources:
+      - author: "Kahle, Brewster"
+        work: "Internet Archive — About / Wayback Machine overview"
+        year: 2024
+        confidence: 0.85
+    # Web pages crawled by Heritrix; books/software/78rpm recordings
+    # physically digitized; national-library web-domain crawls under
+    # legal-deposit mandate.
+
+  - name: "Crawl, storage, and fixity-preservation compute energy"
+    flow_type: energy
+    commodity: electricity
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.65
+    sources:
+      - author: "Kahle, Brewster"
+        work: "Internet Archive — About / Wayback Machine overview"
+        year: 2024
+        confidence: 0.70
+    # Continuous crawl compute plus petabyte-scale storage (SF + Richmond,
+    # CA server farms; Canada mirror) requires ongoing electricity input
+    # distinct from the capital input that funds it.
+
+  - name: "Legal-deposit statutory mandate and library-exception case law (§108; UK Non-Print Works Regulations 2013)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "U.S. Congress"
+        work: "17 U.S.C. §108"
+        year: 1976
+        confidence: 0.85
+      - author: "UK Legislation"
+        work: "The Legal Deposit Libraries (Non-Print Works) Regulations 2013"
+        year: 2013
+        confidence: 0.80
+    # The statutory/legal substrate the class's legitimacy claim rests
+    # on — and, per the Hachette ruling, the substrate that has just been
+    # judicially narrowed for one core mechanism (lending).
+
+  - name: "Volunteer, archivist, and preservation-engineering labor"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.68
+    sources:
+      - author: "International Internet Preservation Consortium"
+        work: "IIPC founding charter and member list"
+        year: 2003
+        confidence: 0.75
+    # Digitization-program volunteers, metadata contributors, and
+    # specialist preservation engineers (crawl-engineering, fixity
+    # verification, format-migration competence).
+
+outputs:
+  - name: "Persistent web/media captures served on demand (Wayback Machine snapshots) [STUB: commodity enum gap]"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: null
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "continuous; on-demand retrieval of historical web/media state"
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    sources:
+      - author: "Kahle, Brewster"
+        work: "Internet Archive — About / Wayback Machine overview"
+        year: 2024
+        confidence: 0.85
+
+  - name: "Digitized book, software, and audio corpus available for research or (contested) lending access"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: null
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "continuous digitization pipeline; lending-access mode now legally contested per Hachette ruling"
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.75
+    sources:
+      - author: "Koeltl, John G. (S.D.N.Y.); Second Circuit Court of Appeals"
+        work: "Hachette Book Group, Inc. v. Internet Archive"
+        year: 2024
+        confidence: 0.85
+
+  - name: "Preservation format-migration and fixity-verification service for partner institutions [STUB: commodity enum gap]"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: null
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "ongoing; shared standards work through IIPC consortium"
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "International Internet Preservation Consortium"
+        work: "IIPC founding charter and member list"
+        year: 2003
+        confidence: 0.70
+
+  - name: "Legal precedent and case record generated by custody-defense litigation [STUB: commodity enum gap]"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: "Koeltl, John G. (S.D.N.Y.); Second Circuit Court of Appeals"
+        work: "Hachette Book Group, Inc. v. Internet Archive"
+        year: 2024
+        confidence: 0.85
+    # An unintended byproduct output rather than a purposed one: the
+    # litigation the machine did not seek nonetheless generates binding
+    # case law (now adverse) that reshapes the legal terrain for every
+    # other instance of this class. Grounds the telos_flow_contradiction
+    # and legitimacy_debt tensions above.
+
+  - name: "Bandwidth and storage capacity absorbed by third-party AI-training crawlers (largely uncompensated) [STUB: commodity enum gap]"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:openai-foundation-model-lab-2015
+    directionality: unidirectional
+    materiality: digital
+    temporal_signature: "continuous and rising 2023-2026 per multiple operator disclosures"
+    canon_flag: "[CANON-framing; EXTRAP-quantity]"
+    confidence: 0.55
+    sources:
+      - author: "Wikimedia Foundation"
+        work: "Infrastructure-engineering disclosures on AI-crawler traffic load"
+        year: 2025
+        confidence: 0.55
+        notes: "[STUB-citation] exact percentages uncertain; qualitative disproportion is the load-bearing claim."
+    # The output that grounds the telos_flow_contradiction tension: the
+    # dominant and fastest-growing actual traffic flow, absorbed without
+    # the reciprocal support that would make it a sustaining relationship
+    # rather than an extractive one.
+
+target: |
+  Take physical and legal custody of the digital and physical-media record
+  on behalf of readers, researchers, and machines who do not yet exist —
+  crawling, fixity-checking, format-migrating, and legally defending
+  preservation — without state sovereignty and without a business model.
+  Motor=null: constituted by fiduciary-to-the-future obligation and
+  donor/mission commitment, not by extrinsic telos of Progress or by
+  shareholder accountability. The class is the LM-Dawn institutional
+  template for memory custody that is capture-resistant precisely because
+  it is unowned, and precisely for that reason structurally exposed on the
+  two flanks no ownership structure can buy its way out of: copyright/IP
+  law and hosting cost. [EXTRAP — LM-Dawn target form]
+
+# ---- §12.1.6 Intra-LM couplings (same parent_machine=LM) ----
+couplings:
+  - id: coupling:custody-to-retrieval-knowledge-commons-class
+    target_id: machine:retrieval-knowledge-commons-class
+    # parent_machine: LM — VERIFIED; intra-LM coupling
+    kind: substrate_provision
+    # Deliberately asymmetric, NOT mutualistic_coupling — per this card's
+    # DISTINCT FROM paragraph. Custody's preserved holdings are
+    # foundational substrate for retrieval commons to index (OpenAlex,
+    # Wikidata, Common Crawl all depend on custody-layer institutions
+    # existing and persisting); custody's own preservation mandate does
+    # not depend on being indexed by a retrieval layer to remain valid.
+    strength: 0.80
+    confidence: 0.72
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+
+  - id: coupling:custody-to-decentralized-science-platform-class
+    target_id: machine:decentralized-science-platform-class
+    # parent_machine: LM — VERIFIED; intra-LM coupling
+    kind: mutualistic_coupling
+    # Both sides gain: custody preserves DeSci's born-digital deposits
+    # (OSF preregistrations, Lean/Mathlib proof-repository snapshots,
+    # citizen-science observational data) against link rot and platform
+    # sunset risk; DeSci's growing corpus of open, born-digital scholarly
+    # artifacts is exactly the kind of at-risk material this class exists
+    # to custody, giving the custody class a steady stream of mission-
+    # aligned acquisition targets.
+    strength: 0.55
+    confidence: 0.48
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+
+  - id: coupling:custody-to-wikipedia-as-lm-commons-instance-2001
+    target_id: machine:wikipedia-as-lm-commons-instance-2001
+    # parent_machine: LM — VERIFIED; intra-LM coupling
+    kind: mutualistic_coupling
+    # Distinct from the DM-era cross_era_coupling to machine:wikipedia-
+    # 2001 below (which covers the InternetArchiveBot citation-repair
+    # mechanics). This coupling is about the LM-commons governance
+    # reading of Wikipedia: its constitutional dispute-resolution process
+    # (NPOV, Verifiability, ArbCom precedent) depends on cited sources
+    # remaining checkable over time, which custody underwrites by
+    # preserving what Wikipedia cites; in turn, Wikipedia's edit-history
+    # and consensus record is itself an object this custody class has an
+    # interest in preserving as a record of a functioning LM-commons
+    # precedent system.
+    strength: 0.60
+    confidence: 0.50
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+
+  - id: coupling:custody-to-university-open-knowledge-LM-EXTRAP
+    target_id: machine:university-open-knowledge-LM-EXTRAP
+    # parent_machine: LM — VERIFIED; intra-LM coupling
+    kind: mutualistic_coupling
+    # University open-knowledge outputs (open textbooks, open courseware,
+    # open-access institutional repositories) require long-term custody
+    # against institutional platform churn and repository sunsets;
+    # custody gains a steady, mission-aligned, already-open acquisition
+    # stream that carries lower legal exposure than commercially
+    # published material.
+    strength: 0.48
+    confidence: 0.42
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+
+# ---- Cross-era couplings (§12.2.2: LM REQUIRES ≥3; this card has 6) ----
+# P29 CHECK: all kinds below are CrossEraCouplingKind (§11.19, 10 values).
+# No SuccessionType values used here. Verified.
+cross_era_couplings:
+
+  # Coupling 1: hostile_inheritance ← MM industrial-era patent system (ON DISK)
+  - id: cross_era:custody-hostile-inheritance-industrial-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    # parent_machine: MM — cross-era rule satisfied
+    kind: hostile_inheritance
+    # Used here as the closest on-disk MM proxy for the broader MM
+    # intellectual-property enclosure apparatus (patent and copyright
+    # share institutional lineage as statutory monopoly-grant regimes; a
+    # dedicated MM copyright-regime card does not yet exist on disk).
+    # The MM IP-enclosure machine actively blocks/taxes the newer LM
+    # custody form: Hachette v. Internet Archive and UMG Recordings v.
+    # Internet Archive are that hostile inheritance made concrete — the
+    # older machine's legal apparatus does not merely fail to help the
+    # newer one, it actively litigates against its core operating
+    # mechanism.
+    path_type: semiotic
+    temporal_window: [2011, null]
+    strength: 0.75
+    severity_scalar: 0.70
+    confidence: 0.60
+    observable_signal: >-
+      Internet Archive's Open Library Controlled Digital Lending program
+      began around 2011; Hachette Book Group, Inc. v. Internet Archive
+      (S.D.N.Y. 2023, aff'd 2d Cir. Sept. 2024) held CDL infringing;
+      UMG Recordings, Inc. v. Internet Archive (filed Aug. 2023) targets
+      the parallel Great 78 Project sound-recording digitization under
+      the same IP-enclosure logic. [STUB-note: machine:industrial-era-
+      patent-system-1790 is used as the best available on-disk MM proxy
+      for the copyright/IP-enclosure lineage; a dedicated MM copyright-
+      regime card would be a more precise target.]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # Coupling 2: adapted_inheritance ← MM print/legal-deposit substrate (ON DISK)
+  - id: cross_era:custody-adapted-inheritance-print-gutenberg
+    target_id: machine:info-substrate-print-gutenberg-1450
+    # parent_machine: MM — cross-era rule satisfied
+    kind: adapted_inheritance
+    # The MM print-culture / legal-deposit tradition (systematic,
+    # comprehensive, non-selective acquisition of the printed record)
+    # provides the FORM this LM class reterritorializes into digital
+    # custody — without the sovereign statutory backing MM legal deposit
+    # possessed. asymmetric: the MM print-substrate form serves the newer
+    # era's custody logic without depending on it.
+    path_type: semiotic
+    temporal_window: [1996, null]
+    strength: 0.68
+    severity_scalar: null
+    confidence: 0.65
+    observable_signal: >-
+      Internet Archive's founding mission statement ("universal access to
+      all knowledge") and its comprehensive, non-selective web-crawling
+      practice directly mirror the legal-deposit tradition's
+      comprehensiveness norm, absent the statutory compulsion that backs
+      MM national-library legal deposit.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # Coupling 3: adapted_inheritance ← MM public-collection-in-trust form (ON DISK)
+  - id: cross_era:custody-adapted-inheritance-smithsonian
+    target_id: machine:smithsonian-institution-1846
+    # parent_machine: MM — cross-era rule satisfied
+    kind: adapted_inheritance
+    # The Smithsonian's public-collection-in-trust model ("the increase
+    # and diffusion of knowledge") provides the trust-custody FORM this
+    # class reterritorializes: a mission-chartered institution holding
+    # material on behalf of the public rather than for profit, without
+    # the federal-trust statutory backing (and the modest federal
+    # appropriation) the Smithsonian itself possesses.
+    path_type: semiotic
+    temporal_window: [1996, null]
+    strength: 0.60
+    severity_scalar: null
+    confidence: 0.58
+    observable_signal: >-
+      Internet Archive's 501(c)3 non-profit, mission-chartered structure
+      and its explicit "library" self-designation (formalized in
+      California law, AB 1750, 2013) parallel the Smithsonian's public-
+      trust institutional form, adapted into a donor-funded rather than
+      federally-appropriated custody model.
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # Coupling 4: parasitic_extraction → DM OpenAI foundation model lab (ON DISK)
+  - id: cross_era:custody-parasitic-extraction-openai
+    target_id: machine:openai-foundation-model-lab-2015
+    # parent_machine: DM — cross-era rule satisfied
+    kind: parasitic_extraction
+    # AI labs extract custody holdings (Internet Archive-adjacent
+    # corpora, book/web archives) as training substrate at industrial
+    # scale, absorbing bandwidth and storage-egress cost, without
+    # providing proportional funding back to the custodial institution.
+    path_type: technological
+    temporal_window: [2020, null]
+    strength: 0.72
+    severity_scalar: 0.68
+    confidence: 0.55
+    observable_signal: >-
+      Public-interest memory and reference institutions (Wikimedia
+      Foundation infrastructure-engineering disclosures, 2024-2025)
+      report a disproportionate and rising share of backend traffic and
+      cost attributable to AI-training crawlers relative to their share
+      of raw pageviews; OpenAI is the on-disk representative DM
+      foundation-model lab for this extraction pattern, consistent with
+      the same dynamic already documented against Common Crawl on the
+      sibling retrieval-commons card. Castells: AI labs' engineers
+      deliberately route training-data-collection pipelines through
+      public-interest archives — parasitic_extraction, not
+      substrate_provision.
+    programmer_machine_id: machine:openai-foundation-model-lab-2015
+    # parasitic_extraction + technological path → programmer non-null
+    # (Castells rule).
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+
+  # Coupling 5: zombie_dependency → DM hyperscale cloud/CDN infrastructure (ON DISK)
+  - id: cross_era:custody-zombie-dependency-aws-cloud
+    target_id: machine:aws-cloud-infrastructure-2006
+    # parent_machine: DM — cross-era rule satisfied
+    kind: zombie_dependency
+    # Used as the on-disk representative for the DM hyperscale
+    # cloud/CDN/anti-DDoS/bandwidth-transit complex. Internet Archive is
+    # unusual among DM-adjacent institutions for owning substantial
+    # physical storage infrastructure directly (SF + Richmond, CA server
+    # farms; a Canada mirror announced 2016), which is a genuine
+    # difference from Common-Crawl-style pure-cloud custody — but public-
+    # facing delivery resilience against traffic surges and DDoS attack
+    # (as in the October 2024 incident) still depends on commercial
+    # hyperscale-class CDN/anti-DDoS capacity the class cannot reproduce
+    # under its own non-profit governance form at equivalent scale.
+    path_type: technological
+    temporal_window: [2010, null]
+    strength: 0.55
+    severity_scalar: 0.50
+    confidence: 0.52
+    observable_signal: >-
+      The October 2024 Internet Archive DDoS episode forced partial
+      service suspensions, evidencing dependency on internet-backbone/
+      CDN-class capacity for resilience against attack traffic at a
+      scale a donor-funded non-profit's own infrastructure struggled to
+      absorb unassisted. [STUB-citation: exact vendor mix of Internet
+      Archive's CDN/anti-DDoS layer is not confidently known to this
+      author; the general dependency claim is grounded in the observed
+      incident rather than a specific vendor relationship.]
+    programmer_machine_id: null
+    # zombie_dependency → null per Castells rule (matches sibling
+    # retrieval-commons card's treatment of the same target).
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+  # Coupling 6: mutualistic_coupling ↔ DM Wikipedia (ON DISK)
+  - id: cross_era:custody-mutualistic-wikipedia
+    target_id: machine:wikipedia-2001
+    # parent_machine: DM — cross-era rule satisfied
+    kind: mutualistic_coupling
+    # InternetArchiveBot (deployed across English Wikipedia and other
+    # language editions from the mid-2010s) systematically repairs dead
+    # citation links by substituting Wayback Machine captures. Symmetric:
+    # Wikipedia gains citation durability and a defense against link rot
+    # in its sourcing; the archive gains a structured, high-value
+    # discovery channel that drives crawl-priority signal and public
+    # visibility into its own holdings.
+    path_type: semiotic
+    temporal_window: [2015, null]
+    strength: 0.75
+    severity_scalar: null
+    confidence: 0.72
+    observable_signal: >-
+      InternetArchiveBot (successor to earlier link-rot bots) became a
+      standard citation-repair tool across major Wikipedia language
+      editions from the mid-2010s, replacing dead external links with
+      Wayback Machine capture URLs at scale. This directly parallels
+      the Perma.cc pattern in legal citation (Zittrain, Albert & Lessig
+      2014) applied to encyclopedic citation.
+    programmer_machine_id: null
+    # mutualistic_coupling — symmetric; programmer_machine_id=null.
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
+# ---- §3.9 Lineage (new class; no predecessor) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+lineage_substrate: hybrid
+  # oq-6-14 patch: hybrid lineage substrate.
+  # Technical_memory component: WARC-format web captures, digitized book/
+  # audio corpora, and fixity-checked bit-preservation storage are
+  # Stiegler tertiary-retention artifacts carrying the class's holdings
+  # in inscribed digital form.
+  # Institutional component: Internet Archive's 501(c)3 non-profit
+  # incorporation and California library designation, IIPC's consortium
+  # charter, and the various national-library legal-deposit statutes are
+  # continuous institutional custody chains.
+  # hybrid because both are load-bearing and neither alone is
+  # sufficient: the inscribed digital holdings require the institutional
+  # governance (and legal defence) to remain lawfully accessible, and the
+  # institutional governance has no content to custody without the
+  # inscribed technical artifacts.
+
+# ---- §3.10 State variables ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.78
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.55
+    sources:
+      - author: "Kahle, Brewster"
+        work: "Internet Archive — About / Wayback Machine overview"
+        year: 2024
+        confidence: 0.75
+    wave_source: wave-0
+    # HIGH 0.78 [EXTRAP]: no equity structure means no controlling stake
+    # to buy; donation-based funding diffuses control across a large,
+    # unconcentrated donor base; non-profit + library designation
+    # provides institutional-identity anchoring. Genuinely higher than
+    # the retrieval-commons sibling's composite 0.65 because custody
+    # institutions (unlike HathiTrust's institutional-membership partial
+    # enclosure) have no membership-fee gate on core preservation access.
+
+  - name: zombie_persistence_index
+    value: 0.62
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.50
+    sources:
+      - author: "Koeltl, John G. (S.D.N.Y.); Second Circuit Court of Appeals"
+        work: "Hachette Book Group, Inc. v. Internet Archive"
+        year: 2024
+        confidence: 0.75
+    wave_source: wave-0
+    # HIGH 0.62 [EXTRAP], in a distinctive sense: not institutional
+    # hollowness (Wayback Machine handles hundreds of millions of daily
+    # lookups) but that the flagship instance's founding legal theory for
+    # one core mechanism (CDL lending) has been judicially rejected while
+    # the institution persists unchanged in every other respect — a
+    # legal-theory zombie rather than a functional one.
+
+  - name: proletarianization_risk
+    value: 0.35
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.48
+    sources:
+      - author: "Stiegler, Bernard"
+        work: "Automatic Society vol. 1 (oq-6-14)"
+        year: 2016
+        confidence_class: Medium
+    wave_source: wave-0
+    # MEDIUM 0.35 [EXTRAP]: crawl-engineering, fixity-verification, and
+    # digitization-pipeline competence is specialized and concentrated in
+    # a small number of institutions, but the mission's donor/volunteer
+    # base and core technical staff have proven durable across nearly
+    # three decades (Internet Archive since 1996). Lower than the DESCI
+    # sibling (0.48) because the custody mission is narrower and more
+    # singularly load-bearing (Internet Archive as the flagship instance)
+    # rather than distributed across many small, individually fragile
+    # projects.
+
+  - name: coordination_yield_index
+    value: 0.58
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.48
+    sources:
+      - author: "International Internet Preservation Consortium"
+        work: "IIPC founding charter and member list"
+        year: 2003
+        confidence: 0.72
+    wave_source: wave-0
+    # MEDIUM-HIGH 0.58 [EXTRAP]: IIPC's shared crawling standards (WARC,
+    # Heritrix) and consortial coordination among national libraries and
+    # Internet Archive reduce duplicated preservation effort across
+    # member institutions, analogous to OCLC WorldCat's cooperative-
+    # cataloging coordination surplus in the MM library tradition.
+
+  - name: gravitational_weight
+    value: 0.62
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    canon_flag: "[EXTRAP]"
+    confidence: 0.45
+    sources:
+      - author: "phase-1-session-3s"
+        work: "LM-Dawn gravitational assessment, session 3.s"
+        year: 2026
+        confidence_class: Medium
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+
+  - name: machine_lifespan
+    value: 300
+    unit: years
+    canon_flag: "[CANON-trend; EXTRAP-LM-value]"
+    confidence: 0.45
+    sources:
+      - author: "Wave-0"
+        work: "machine_lifespan LM trend"
+        year: 2026
+        confidence_class: Medium-High
+    wave_source: wave-0
+
+# ---- §3.11 Phase snapshots ----
+phase_snapshots:
+  - id: snap:custody-1996-2019-formation-and-cdl-experimentation
+    era: LM
+    phase: dawn
+    year_range: [1996, 2019]
+    year_uncertainty: 25
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.82
+        # Slightly higher pre-litigation: no adverse ruling yet
+        # narrowing the institution's legal self-conception; donor base
+        # growing without a defensive-litigation drag on resources.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.48
+        sources:
+          - {author: "Kahle, Brewster", work: "Internet Archive — About / Wayback Machine overview", year: 2024, confidence_class: High}
+        wave_source: wave-0
+      - name: zombie_persistence_index
+        value: 0.32
+        # Low in the formation era: CDL is an experimental, largely
+        # unlitigated practice (Open Library CDL from ~2011); legal
+        # theory not yet judicially tested at this point.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - {author: "Kahle, Brewster", work: "Internet Archive — About / Wayback Machine overview", year: 2024, confidence_class: High}
+        wave_source: wave-0
+      - name: coordination_yield_index
+        value: 0.50
+        canon_flag: "[EXTRAP]"
+        confidence: 0.42
+        sources:
+          - {author: "International Internet Preservation Consortium", work: "IIPC founding charter and member list", year: 2003, confidence_class: High}
+        wave_source: wave-0
+      - name: proletarianization_risk
+        value: 0.28
+        # Lower in the early period: small, cohesive, mission-driven
+        # technical staff; no post-breach security-hardening burden yet.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.40
+        sources:
+          - {author: "Stiegler, Bernard", work: "Automatic Society vol. 1", year: 2016, confidence_class: Medium}
+        wave_source: wave-0
+    archetype_distribution:
+      transformation: 0.45
+      continuation: 0.35
+      disciplined: 0.15
+      collapse: 0.05
+    class_agency_delta:
+      Independent-Digital-Memory-Institution: 0.30
+      # Internet Archive, IIPC consortium, Perma.cc all establishing the
+      # LM-class custody form as a recognized institutional category.
+      MM-Copyright-Publisher-Apparatus: -0.05
+      # Slow, mostly latent tension; not yet actively litigated at scale
+      # in this window.
+    pace_layer_mismatch_stress: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.45
+    sources:
+      - {author: "Kahle, Brewster", work: "Internet Archive — About / Wayback Machine overview", year: 2024, confidence_class: High}
+      - {author: "International Internet Preservation Consortium", work: "IIPC founding charter and member list", year: 2003, confidence_class: High}
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+
+  - id: snap:custody-2020-2026-post-hachette-litigation-and-ai-crawler-era
+    era: LM
+    phase: dawn
+    year_range: [2020, 2026]
+    year_uncertainty: 25
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.75
+        # Still high (no equity structure to buy) but contested: the
+        # legitimacy claim ("we are a library") is now under active
+        # judicial pressure even where ownership-capture remains
+        # impossible.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.50
+        sources:
+          - {author: "Koeltl, John G. (S.D.N.Y.); Second Circuit Court of Appeals", work: "Hachette Book Group, Inc. v. Internet Archive", year: 2024, confidence_class: High}
+        wave_source: wave-0
+      - name: zombie_persistence_index
+        value: 0.68
+        # Rising sharply: adverse S.D.N.Y. ruling (2023), Second Circuit
+        # affirmance (2024), unresolved UMG suit, and October 2024
+        # breach/DDoS incident compound in this window.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.52
+        sources:
+          - {author: "Koeltl, John G. (S.D.N.Y.); Second Circuit Court of Appeals", work: "Hachette Book Group, Inc. v. Internet Archive", year: 2024, confidence_class: High}
+        wave_source: wave-0
+      - name: coordination_yield_index
+        value: 0.58
+        canon_flag: "[EXTRAP]"
+        confidence: 0.46
+        sources:
+          - {author: "International Internet Preservation Consortium", work: "IIPC founding charter and member list", year: 2003, confidence_class: High}
+        wave_source: wave-0
+      - name: proletarianization_risk
+        value: 0.40
+        # Rising: post-breach security-hardening and litigation-support
+        # engineering competes for the same specialist technical staff
+        # that maintains crawling/fixity infrastructure.
+        canon_flag: "[EXTRAP]"
+        confidence: 0.44
+        sources:
+          - {author: "Stiegler, Bernard", work: "Automatic Society vol. 1", year: 2016, confidence_class: Medium}
+        wave_source: wave-0
+    archetype_distribution:
+      transformation: 0.30
+      continuation: 0.35
+      disciplined: 0.20
+      collapse: 0.15
+    class_agency_delta:
+      Independent-Digital-Memory-Institution: 0.10
+      # Slower growth in class-level agency post-adverse-ruling relative
+      # to the formation era.
+      MM-Copyright-Publisher-Apparatus: 0.25
+      # Rising: Hachette and UMG litigation success strengthens the
+      # publisher apparatus's hand against the custody class's lending
+      # and sound-preservation practices specifically.
+      DM-AI-Foundation-Model-Lab: 0.20
+      # Rising: AI labs' extraction of custody holdings as training
+      # substrate increases without a corresponding rise in labs'
+      # financial support to custody institutions.
+    pace_layer_mismatch_stress: true
+      # Infrastructure-pace crawling/preservation function under
+      # governance-pace litigation and legal-theory pressure
+      # simultaneously — the two pace layers cannot resolve at the same
+      # speed, producing structural stress.
+    signposts:
+      - "second-circuit-hachette-affirmance-september-2024"
+      - "umg-recordings-v-internet-archive-resolution"
+      - "ai-crawler-traffic-share-crossing-majority-of-backend-requests"
+      - "internet-archive-post-breach-infrastructure-disclosure"
+    canon_flag: "[EXTRAP]"
+    confidence: 0.42
+    sources:
+      - {author: "Koeltl, John G. (S.D.N.Y.); Second Circuit Court of Appeals", work: "Hachette Book Group, Inc. v. Internet Archive", year: 2024, confidence_class: High}
+      - {author: "UMG Recordings, Inc. et al.", work: "UMG Recordings, Inc. v. Internet Archive (complaint)", year: 2023, confidence_class: High}
+    wave_source: phase-1-session-3s-lm-day-mid-stage-2026-08-10
+
+# ---- §3.13 Per-machine DeLanda / Latour / pressure indices ----
+delanda_territorialization: 0.30
+  # Low-medium: the class is deliberately non-territorial in mission
+  # (universal access regardless of jurisdiction) but its instances are
+  # legally territorialized in practice — Internet Archive is subject to
+  # U.S. jurisdiction and U.S. litigation; national-library instances are
+  # explicitly territorial by statute.
+delanda_coding: 0.58
+  # MEDIUM-HIGH: WARC preservation-format standard, IIPC crawling
+  # standards, §108/§1201 statutory categories, and CDL's implied-license
+  # theory are all strongly coded rules — though the CDL coding has now
+  # been judicially rejected, illustrating that strong coding does not
+  # guarantee legal durability.
+black_box_depth: 2
+  # Shallow-medium: crawling and preservation processes are largely
+  # transparent (Internet Archive publishes its holdings and access
+  # policies); litigation strategy and donor-fund allocation carry more
+  # opacity than the pure technical operations.
+purification_index: 0.30
+  # Low-medium: the class explicitly hybridizes preservation (a technical
+  #/archival function) with legal defence (a governance function) — it
+  # does not maintain a purified separation between "just preserving" and
+  # "actively litigating to preserve," unlike a pure retrieval commons
+  # that mostly stays out of litigation.
+double_click_error: false
+  # The class does not treat preservation as a neutral, transparent
+  # transfer: every crawl/digitization event is legally marked (a
+  # reproduction event under copyright law), and the class's own
+  # description explicitly foregrounds this rather than treating custody
+  # as a frictionless technical operation.
+opp_strength: 0.55
+  # MEDIUM: Wayback Machine is close to OPP status for "look up a past
+  # state of the web"; the flagship instance's CDL lending model was
+  # asserting OPP status for a lending use case, and that specific claim
+  # has now been judicially rejected — opp_strength is composite across
+  # a strong retrieval/preservation OPP and a now-weakened lending OPP.
+proletarianization_risk: 0.35
+  # [EXTRAP] per oq-6-14 patch; mirrors the state_variables entry above.
+dynamics_model: hybrid
+  # Combines structural-causal litigation dynamics (court rulings as
+  # discrete interventions) with agent-based donor/volunteer-community
+  # dynamics — neither a pure SCM nor a pure ABM captures the class well
+  # on its own.
+
+# ---- §3.14 Containment ----
+place_id: null
+# lineage_substrate already set above (§3.9)
+
+# ---- §3.15 Notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Internet Archive (Brewster Kahle, 1996)"
+    t_active_start: 1996
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      San Francisco 501(c)3; Wayback Machine launched 2001; Open Library
+      launched 2006; designated a library under California law (AB 1750,
+      2013). The flagship instance and the canonical case study for every
+      mechanism this class card encodes, including its current legal
+      exposure (Hachette v. Internet Archive; UMG Recordings v. Internet
+      Archive) and its October 2024 data-breach/DDoS episode.
+
+  - instance_id: null
+    name: "International Internet Preservation Consortium + national web-archiving programs (IIPC, 2003)"
+    t_active_start: 2003
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      Twelve founding national libraries/archives including the U.S.
+      Library of Congress, Bibliothèque nationale de France, and the
+      British Library. Encompasses the UK Legal Deposit Libraries
+      (Non-Print Works) Regulations 2013 (SI 2013/777) and BnF/LOC web-
+      archiving programs — the sovereign, MM-descended parallel custody
+      form operating alongside the non-state LM instances on this card.
+
+  - instance_id: null
+    name: "Sci-Hub / Library Genesis (Alexandra Elbakyan, 2011 / circa 2008)"
+    t_active_start: 2011
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      Extra-legal shadow-custody variant, bypassing publisher paywalls
+      directly rather than litigating an implied library exception.
+      Grounds the heretic_incubation tension above: the honest heretic
+      branch of this same machine, doing by evasion what the legal branch
+      has just been told by a court it cannot do by claimed authority.
+      Not endorsed by this card — recorded as the class's own defection
+      path.
+
+  - instance_id: null
+    name: "Perma.cc (Harvard Law School Library Innovation Lab, 2013)"
+    t_active_start: 2013
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: semi_periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      Institutional response to the Zittrain/Albert/Lessig (2014) finding
+      that roughly half of URLs cited in U.S. Supreme Court opinions no
+      longer resolved. Creates permanent citation links at the point of
+      citation, now used by court systems and law reviews — the custody
+      class's link-rot-defense mechanism applied specifically to legal
+      citation practice.
+
+  - instance_id: null
+    name: "Software Preservation Network (advocacy coalition, mid-2010s)"
+    t_active_start: 2016
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: periphery
+    motor: null
+    artifact_type_in_2026: live
+    promotion_candidate: false
+    notes: >-
+      [STUB-citation: exact founding year uncertain] Advocacy coalition
+      that petitions in the U.S. Copyright Office's triennial DMCA §1201
+      exemption rulemaking for circumvention exemptions permitting
+      preservation of DRM-locked software and media — the legal-defence
+      infrastructure underlying format-migration custody, distinct from
+      but complementary to the §108 library-exception litigation this
+      card's flagship instance is engaged in.
+
+# ---- Schema version ----
+schema_version: "v0.1"
