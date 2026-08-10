@@ -193,7 +193,9 @@ const healthBase = () => ({
 });
 
 // --- one scenario ----------------------------------------------------------
-function scenario(health) {
+// `replyFor` may claim an /api/ask request and answer it with its own fixture;
+// anything it declines falls through to the recorded ones.
+function scenario(health, replyFor = () => undefined) {
   const dom = newDom();
   globalThis.document = dom.document;
   const sent = [];
@@ -214,7 +216,9 @@ function scenario(health) {
     if (!u.endsWith("/api/ask")) return fetchHealth(url, opts);
     const body = JSON.parse(opts.body);
     sent.push(body);
-    const reply = body.panel ? panelResult : body.head === "story" ? story : query;
+    const reply =
+      replyFor(body) ||
+      (body.panel ? panelResult : body.head === "story" ? story : query);
     return { ok: true, json: async () => reply };
   };
 
@@ -452,6 +456,11 @@ check(
   "each lens run links to its own Atlas view",
   "a lens run is missing its atlas_view link"
 );
+check(
+  /1 turn</.test(runs) && !/1 turns/.test(runs),
+  "counts in a run's summary agree with their nouns",
+  "a run's summary reads '1 turns'"
+);
 
 check(
   $1("panel-failed").hidden === false &&
@@ -468,7 +477,7 @@ check(
 );
 check(
   /5 positions checked/.test($1("panel-faith").textContent) &&
-    /1 of 2 forks carry a discriminator/.test($1("panel-faith").textContent),
+    /discriminators on 1 of 2 forks/.test($1("panel-faith").textContent),
   "the faithfulness line counts positions and discriminators",
   `faithfulness line reads "${$1("panel-faith").textContent}"`
 );
@@ -488,6 +497,16 @@ check(
   `all ${panelResult.cited_card_ids.length} union citations are listed`,
   "the union citation list is short"
 );
+
+// There is no browser here, so `PR_DUMP=1 node tests/fixtures/dom_smoke.mjs`
+// prints the branch map's markup — the closest thing to looking at it.
+if (process.env.PR_DUMP) {
+  console.log("\n--- #panel markup ---");
+  for (const id of ["panel-sub", "panel-spine", "panel-faith", "panel-branches", "panel-runs", "panel-failed-list", "panel-cost"]) {
+    console.log(`\n[${id}]\n${$1(id).innerHTML || $1(id).textContent}`);
+  }
+  console.log("--- end ---\n");
+}
 
 // --- back to a single head: the page must be exactly its old self ----------
 [0, 1, 2].forEach(clickChip);
@@ -604,6 +623,42 @@ check(
   s3.getEl("lenses").hidden === false,
   "switching to a head that accepts a panel brings the lens row back",
   "the lens row did not follow the head registry"
+);
+
+// ===========================================================================
+// Scenario 4 — a panel whose lenses agreed on nothing and diverged nowhere
+// ===========================================================================
+console.log("\n── scenario: a panel that produced no spine and no forks ──");
+const flat = structuredClone(panelResult);
+flat.sidecar.panel.consensus = [];
+flat.sidecar.panel.branches = [];
+flat.sidecar.panel.failed_lenses = [];
+flat.sidecar.panel.faithfulness = { positions: 0, branches_with_discriminator: 0 };
+
+const s4 = scenario(healthBase(), (body) => (body.panel ? flat : undefined));
+await settle();
+const chips4 = s4.document.querySelectorAll("[data-lens]");
+s4.fire(chips4[0], "click");
+s4.fire(chips4[1], "click");
+s4.getEl("question").value = "What ends the platform economy?";
+await s4.listeners.get(s4.getEl("ask-form")).submit[0]({ preventDefault() {} });
+await settle();
+
+check(
+  s4.getEl("panel").hidden === false &&
+    /recorded no shared ground/.test(s4.getEl("panel-spine").innerHTML),
+  "an empty consensus says the synthesist found no shared ground",
+  "an empty consensus rendered as a blank spine"
+);
+check(
+  /did not diverge/.test(s4.getEl("panel-branches").innerHTML),
+  "no branches reads as 'the lenses did not diverge', not as a missing section",
+  "an empty branch list rendered as nothing at all"
+);
+check(
+  s4.getEl("panel-failed").hidden === true,
+  "with no failed lens the failure section stays out of the way",
+  "the failure section showed with nothing in it"
 );
 
 // ===========================================================================

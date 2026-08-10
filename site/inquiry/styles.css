@@ -882,16 +882,26 @@ button.btn:disabled { opacity: 0.4; cursor: not-allowed; }
   border-left: 2px solid var(--rule-strong);
   background: var(--ground-inset);
 }
+/* A flex summary loses the UA's disclosure triangle, so the control is drawn
+   explicitly — in the data face, like every other instrument mark here. */
 .lens-run > summary {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   gap: var(--sp-3);
   flex-wrap: wrap;
   padding: var(--sp-3);
   cursor: pointer;
-  list-style-position: inside;
+  list-style: none;
 }
+.lens-run > summary::-webkit-details-marker { display: none; }
+.lens-run > summary::before {
+  content: "+";
+  font-family: var(--ff-data);
+  font-size: var(--fs-small);
+  color: var(--ink-mute);
+  width: 1ch;
+}
+.lens-run[open] > summary::before { content: "−"; }
 .lens-run > summary:hover { background: var(--ground-raised); }
 .lens-run__name {
   font-family: var(--ff-ui);

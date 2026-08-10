@@ -221,8 +221,10 @@ function lensTitle(key) {
   return found ? found.title : key;
 }
 
-const lensList = (keys) =>
-  (keys || []).map((k) => esc(lensTitle(k))).join(", ") || "no lens";
+// Titles go where a reader is choosing or reading a lens; keys go in the
+// data-face provenance lines, which are the trunk's own vocabulary and read
+// badly with a title's leading article ("conceded by The material lens, …").
+const lensKeys = (keys) => (keys || []).map((k) => esc(k)).join(", ") || "no lens";
 
 function syncLenses() {
   const drawer = $("lenses");
@@ -649,23 +651,21 @@ function renderCited(order, result, sidecar) {
 const ATTRIBUTION = {
   quoted: {
     badge: "quoted",
-    why: (p) => `verbatim from the ${esc(lensTitleIn(p.lens))} run`,
+    why: () => "copied word for word from this run",
   },
   paraphrase: {
     badge: "paraphrase",
     why: (p) =>
       `not a quotation — ${Math.round((p.support_score || 0) * 100)}% of the ` +
-      `claim's vocabulary appears in that run`,
+      `claim's vocabulary appears in this run`,
   },
   misattributed: {
     badge: "misattributed",
-    why: (p) =>
-      `the ${esc(lensTitleIn(p.lens))} run does not say this; ` +
-      `${lensList(p.supported_by)} does`,
+    why: (p) => `this run does not say it; ${lensKeys(p.supported_by)} does`,
   },
   unattributable: {
     badge: "unattributable",
-    why: () => "no lens run says this — it is the synthesist's own reading",
+    why: () => "no lens run says this — the synthesist's own reading",
   },
   unknown_lens: {
     badge: "lens did not run",
@@ -744,9 +744,10 @@ function renderPanel(panel, numberOf) {
 
   const cost = panel.cost || {};
   $("panel-cost").textContent =
-    `${cost.lens_runs ?? panelRoster.length} lens runs over ${cost.lens_turns ?? "?"} turns, ` +
-    `plus ${cost.synthesis_calls ?? 1} synthesis pass — ` +
-    `${cost.model_calls ?? "?"} model calls in total. ` +
+    `${plural(cost.lens_runs ?? panelRoster.length, "lens run")} over ` +
+    `${plural(cost.lens_turns ?? 0, "turn")}, plus ` +
+    `${plural(cost.synthesis_calls ?? 1, "synthesis pass", "synthesis passes")} — ` +
+    `${plural(cost.model_calls ?? 0, "model call")} in total. ` +
     `Cap: panel.max_lenses = ${cost.max_lenses ?? maxLenses()}.`;
 
   box.hidden = false;
@@ -754,12 +755,12 @@ function renderPanel(panel, numberOf) {
 
 function spinePointHTML(point) {
   const who = {
-    supported: `conceded by ${lensList(point.support)}`,
-    single_lens: `only ${lensList(point.support)} said this — a position, not a concession`,
+    supported: `conceded by ${lensKeys(point.support)}`,
+    single_lens: `only ${lensKeys(point.support)} said this — a position, not a concession`,
     synthesis_only:
       "the synthesist speaking: no lens run says this" +
       (point.claimed_lenses?.length
-        ? `, though it was attributed to ${lensList(point.claimed_lenses)}`
+        ? `, though it was attributed to ${lensKeys(point.claimed_lenses)}`
         : ""),
   }[point.attribution] || esc(point.attribution || "unlabelled");
 
@@ -834,7 +835,7 @@ function lensRunHTML(key, entry, numberOf) {
   return `<details class="lens-run">
       <summary>
         <span class="lens-run__name">${esc(entry.title || key)}</span>
-        <span class="lens-run__meta mono">${cited.length} cards · ${entry.tool_calls ?? 0} tool calls · ${entry.turn_count ?? 0} turns</span>
+        <span class="lens-run__meta mono">${plural(cited.length, "card")} · ${plural(entry.tool_calls ?? 0, "tool call")} · ${plural(entry.turn_count ?? 0, "turn")}</span>
       </summary>
       <div class="lens-run__body">
         <p class="lens-run__prior">${esc(entry.prior || "")} <span class="mono">${esc(entry.lineage || "")}</span></p>
@@ -862,7 +863,7 @@ function faithfulnessLine(f, branchCount) {
   return (
     `${positions} positions checked against the runs` +
     (parts.length ? `: ${parts.join(", ")}` : "") +
-    ` · ${withDisc} of ${branchCount} forks carry a discriminator`
+    ` · discriminators on ${withDisc} of ${branchCount} forks`
   );
 }
 
@@ -1052,6 +1053,7 @@ function esc(s) {
   );
 }
 const trim = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const plural = (n, noun, many) => `${n} ${n === 1 ? noun : many || `${noun}s`}`;
 const fmt = (n) => Number(n || 0).toLocaleString("en-US");
 const slug = (id) => String(id).split(":").slice(1).join("-");
 const prettyId = (id) =>
