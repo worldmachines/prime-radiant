@@ -1,0 +1,174 @@
+# Kedro parameters for the `salience` pipeline (WS2 — Salience Observatory).
+# Spec: docs/PLAN_TRUNK_AND_HEADS.md §7.
+#
+# The defaults here are sized for a *casual* run: a small live budget over a
+# small card set, so `uv run kedro run --pipeline=salience` is cheap and
+# repeatable. The evidence harvest was taken with an override:
+#
+#   uv run kedro run --pipeline=salience \
+#     --params salience.harvest.max_requests=200,salience.harvest.max_cards=20
+#
+# Re-running afterwards costs zero requests — every answer is replayed from the
+# committed cache at data/05_model_input/salience/harvest_cache.jsonl.
+
+salience:
+
+  # --- term derivation (salience/terms.py, rule set v1) ------------------ #
+  # Fully deterministic: no model call, no network, no clock. The rules are
+  # documented in the module docstring; these are their knobs.
+  terms:
+    # Full ranked list per card. Sources other than page-oriented ones may use
+    # all of it; only `max_title_attempts` of it can cost requests.
+    max_terms: 8
+    # Names taken from `notable_instances` — the events and sub-artifacts a
+    # card cites as its own evidence.
+    max_instance_terms: 3
+    # The hard bound on budget per card per page-oriented source. Three covers
+    # the observed shapes: full name, first slash segment, generic-tail trim.
+    max_title_attempts: 3
+    min_term_chars: 3
+    # Rule N4. Card names end in an analyst's noun ("Bretton Woods *System*",
+    # "OpenAI Foundation Model *Lab*"); the public record uses the proper noun.
+    # The trim is an extra candidate, never a replacement — both forms are kept
+    # and ranked, so a wrong entry here costs a request, not a series.
+    generic_tail_words:
+      - algorithm
+      - apparatus
+      - class
+      - company
+      - complex
+      - corporation
+      - ecosystem
+      - engine
+      - framework
+      - gig
+      - industry
+      - infrastructure
+      - initiative
+      - instance
+      - lab
+      - laboratory
+      - machine
+      - network
+      - pipeline
+      - platform
+      - product
+      - program
+      - programme
+      - project
+      - protocol
+      - rideshare
+      - service
+      - services
+      - stack
+      - standard
+      - system
+    # Terms to never ask about (case-insensitive), e.g. surface forms so
+    # generic that the answer would be about the word, not the machine.
+    drop_terms: []
+
+  # --- harvest run ------------------------------------------------------- #
+  harvest:
+    # live         — spend the budget on enabled sources
+    # cached_only  — replay the cache, spend nothing (offline reproduction)
+    # off          — plan nothing (the pipeline still writes empty artefacts)
+    mode: live
+
+    # Budget is counted in *requests reaching a transport*. Cache hits are free.
+    # A run that exhausts the budget stops cleanly and records the card it
+    # stopped at, so the next run resumes rather than restarting.
+    max_requests: 40
+    max_cards: 20
+
+    # Card priority (salience/select.py). `recent_active` matches a source whose
+    # floor is 2015: living machines are the ones it can speak about. Flip to
+    # `oldest_first` alongside a century-scale source.
+    prefer: recent_active
+
+    # Committed evidence: the append-only record of what the public record said
+    # and when. Rebuilds the whole table offline for free.
+    cache_path: data/05_model_input/salience/harvest_cache.jsonl
+
+    transport:
+      # Wikimedia's REST policy asks every client to identify itself with a
+      # contact. Replace the contact before any larger harvest.
+      user_agent: "PrimeRadiant-SalienceObservatory/0.1 (research corpus; contact via repo issues) python-requests"
+      # Deliberately far below any published ceiling — a few hundred requests
+      # of research traffic should be a quiet neighbour.
+      min_interval_s: 0.25
+      timeout_s: 30.0
+      max_attempts: 3
+      backoff_base_s: 1.0
+      backoff_max_s: 20.0
+
+  # --- sources ----------------------------------------------------------- #
+  # One live, three gated. The three gated ones are implemented, not absent:
+  # they plan real fingerprinted requests and return `not_fetched` with the
+  # reason, so the gap is reported in every run instead of forgotten.
+  #
+  # OPEN DECISION (plan §14, question 2 — the user's, not this pipeline's):
+  # "WS2 source licensing check before SalienceBench is published externally."
+  # Until it lands, `enabled: false` stays on all three. Flipping one to true is
+  # the entire change needed — fingerprint, cache, normalizer, table and report
+  # already handle their granularities and windows.
+  sources:
+
+    wikipedia_pageviews:
+      enabled: true
+      project: en.wikipedia
+      access: all-access
+      # `user` excludes spider/automated traffic. Salience means people looking.
+      agent: user
+      granularity: month
+      # The API's own floor is 2015-07-01; earlier values are clamped to it.
+      start: "2015-07"
+      end: "2026-08"
+      max_titles: 3
+      timeout_s: 30.0
+
+    books_ngrams:
+      enabled: false
+      granularity: year
+      start: "1800"
+      end: "2019"
+      corpus: en-2019
+      disabled_reason: >-
+        NOT FETCHED — dumps are CC BY 3.0 (attribution + redistribution terms)
+        and the viewer endpoint has no stated licence for programmatic use.
+        User decision, plan §14 question 2. This is the source that moves
+        corpus coverage past the §7 ≥80% bar.
+
+    gdelt:
+      enabled: false
+      granularity: month
+      start: "1979-01"
+      end: "2026-08"
+      corpus: timelinevol
+      disabled_reason: >-
+        NOT FETCHED — free for academic/non-commercial use with attribution,
+        but redistributing derived series inside a published benchmark needs
+        the user's reading of the terms. User decision, plan §14 question 2.
+
+    chronicling_america:
+      enabled: false
+      granularity: year
+      start: "1756"
+      end: "1963"
+      corpus: chroniclingamerica
+      disabled_reason: >-
+        NOT FETCHED — loc.gov publishes a bulk-access etiquette policy, and raw
+        OCR hit counts need a pages-digitized-per-year denominator before they
+        mean anything. Both are user decisions, plan §14 question 2.
+
+  # --- normalization ------------------------------------------------------ #
+  # Each row carries the raw value plus two scalings, because there are two
+  # questions: `normalized` (linear, per series) answers "when was this machine
+  # loudest relative to itself"; `normalized_global` (log, per source) answers
+  # "how loud is it next to the others". See salience/normalize.py.
+  normalize:
+    # A one-point "series" has no shape; two is the minimum that can move.
+    min_points: 2
+
+  # --- report ------------------------------------------------------------- #
+  report:
+    top_movers: 10

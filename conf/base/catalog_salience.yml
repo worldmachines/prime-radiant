@@ -1,0 +1,93 @@
+# Kedro catalog for the `salience` pipeline (WS2 — Salience Observatory).
+# Spec: docs/PLAN_TRUNK_AND_HEADS.md §7.
+#
+# Kept separate from catalog.yml for the same reason as catalog_ledger.yml and
+# catalog_autoresearch.yml — one file per workstream, so their config cannot
+# collide. Kedro's default `catalog*` config pattern picks it up automatically;
+# no settings change needed.
+#
+# WHY A SEPARATE DuckDB FILE (data/08_reporting/salience.duckdb) rather than the
+# corpus file the KG and ledger share:
+#
+#   The ledger is *derived* — a pure function of the corpus, so it lives beside
+#   the corpus and is rebuilt whenever the corpus is. Salience is *harvested*:
+#   its rows are evidence about the outside world, stamped with when they were
+#   read and which request produced them. The corpus DuckDB is routinely
+#   deleted and regenerated from the YAML cards (it is gitignored and the
+#   handoff instructs exactly that); a card edit must not take a network
+#   harvest down with it.
+#
+#   The durable evidence is really the committed harvest cache JSONL below,
+#   which rebuilds this table offline for free. `ATTACH` makes a join back to
+#   `cards` one line for WS3 and the Atlas.
+
+# --- DuckDB-backed tables ------------------------------------------------- #
+# Both tables are REPLACED on save: they are rebuilt from the cache each run,
+# so a replace loses nothing, while an upsert would leave rows from a
+# superseded term set behind and silently mix two questions in one series.
+salience_series:
+  type: prime_radiant.salience.duckdb_io.SalienceTableDataset
+  filepath: data/08_reporting/salience.duckdb
+  table: salience_series
+
+salience_terms:
+  type: prime_radiant.salience.duckdb_io.SalienceTableDataset
+  filepath: data/08_reporting/salience.duckdb
+  table: salience_terms
+
+# --- committed evidence ---------------------------------------------------- #
+# Portable twin of salience_series, read back out of DuckDB (so writing it is
+# also a round-trip check). This file plus the harvest cache are the two
+# artefacts that are committed — everything else regenerates from them.
+salience_series_parquet:
+  type: pandas.ParquetDataset
+  filepath: data/08_reporting/salience_series.parquet
+
+# The Atlas `series.json` shape, per docs/ATLAS_DATA_CONTRACT.md:
+#   {"var": "salience:<source>", "machine": "machine:…",
+#    "points": [[year, value, norm], …]}
+# Emitted so the exporter *could* adopt salience as a layer without a contract
+# change. scripts/export_atlas.py is NOT edited by this workstream.
+salience_atlas_series:
+  type: json.JSONDataset
+  filepath: data/08_reporting/salience_atlas_series.json
+
+# --- run artefacts --------------------------------------------------------- #
+# One record per harvest attempt, including 404s and gated `not_fetched`
+# answers — the evidence behind every gap in the report.
+salience_harvest_results:
+  type: json.JSONDataset
+  filepath: data/07_model_output/salience/harvest_results.json
+
+# Budget spent/remaining, cache hits, per-source counts, where a budgeted run
+# stopped (so the next run resumes there), and the disabled-source roster.
+salience_harvest_log:
+  type: json.JSONDataset
+  filepath: data/07_model_output/salience/harvest_log.json
+
+# The derived term sets, before any network call. Reviewable on its own: a bad
+# surface form is visible here without reading a single harvest result.
+salience_term_sets:
+  type: json.JSONDataset
+  filepath: data/05_model_input/salience/term_sets.json
+
+# --- SalienceBench v0 ------------------------------------------------------ #
+# Expectations are a FIXTURE, never code: each case carries its expected peak
+# decade and the rationale for it, written before the harvest ran. A miss is a
+# finding to explain, not a number to adjust.
+saliencebench_expectations:
+  type: yaml.YAMLDataset
+  filepath: benchmarks/saliencebench/expectations_v0.yaml
+
+saliencebench_results:
+  type: json.JSONDataset
+  filepath: data/08_reporting/saliencebench_v0_results.json
+
+# --- reporting ------------------------------------------------------------- #
+salience_report_md:
+  type: text.TextDataset
+  filepath: data/08_reporting/salience_report.md
+
+salience_manifest:
+  type: json.JSONDataset
+  filepath: data/08_reporting/salience_manifest.json
