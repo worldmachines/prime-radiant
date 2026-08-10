@@ -36,12 +36,18 @@ cloudflare:
 #   max_tokens: per-turn completion budget
 #   digest_char_budget: how much of the corpus index travels in the system
 #     prompt; the rest of the corpus stays reachable through the query_* tools
+#   read_timeout_s: seconds to wait for one turn's first byte. Real turns are
+#     slow — a causal_chain prophecy turn measured 93s and a story cell timed
+#     out at 98s (WS5, 2026-08-09) — so anything near 60 converts healthy runs
+#     into retries and spends the budget five times over. Raise it, don't lower
+#     it: a hung turn is caught by max_turns, not by this.
 reasoning:
   provider: cf_workers
   model: "@cf/google/gemma-4-26b-a4b-it"
   max_turns: 8
   max_tokens: 6144
   digest_char_budget: 60000
+  read_timeout_s: 180
 
 # --- Prophecy head (WS5 — plan §10, §15) ---------------------------------- #
 # publish_threshold is the §15.2 vault rule's armed fraction: what share of a

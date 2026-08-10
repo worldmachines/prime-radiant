@@ -61,6 +61,26 @@ DEFAULT_EMBEDDING_MODEL = "@cf/google/embeddinggemma-300m"
 DEFAULT_REASONING_MODEL = "@cf/google/gemma-4-26b-a4b-it"
 EXPECTED_EMBED_DIM = 768
 
+#: Seconds to wait for the *first byte* of a reasoning response.
+#:
+#: 60s was the original figure and it sits inside real turn latency: a
+#: ``causal_chain`` prophecy turn measured 93s and a story cell timed out at
+#: 98s (WS5, 2026-08-09). A read timeout below the p99 of a normal turn does
+#: not protect anything — it converts slow-but-fine runs into retries, and
+#: tenacity then spends the budget five times over. 180s is above every turn
+#: observed so far with headroom; override with ``reasoning.read_timeout_s``.
+DEFAULT_READ_TIMEOUT = 180.0
+
+#: Seconds to wait for the TCP connect. Separate from the read timeout because
+#: they fail for different reasons: a connect that hangs is a network problem,
+#: a read that hangs is a model still thinking.
+DEFAULT_CONNECT_TIMEOUT = 10.0
+
+
+def _timeout(read: float | None = None) -> tuple[float, float]:
+    """``(connect, read)`` as ``requests`` wants it."""
+    return (DEFAULT_CONNECT_TIMEOUT, float(read if read else DEFAULT_READ_TIMEOUT))
+
 
 class CFAPIError(RuntimeError):
     """Raised on non-recoverable CF responses (4xx other than 429)."""
@@ -80,7 +100,7 @@ def _creds() -> tuple[str, str]:
     return account_id, token
 
 
-def _post(model: str, payload: dict, timeout: float = 60.0) -> dict:
+def _post(model: str, payload: dict, timeout: float | tuple[float, float] = 60.0) -> dict:
     account_id, token = _creds()
     url = f"{CF_API_BASE}/{account_id}/ai/run/{model}"
     headers = {
@@ -105,7 +125,9 @@ def _post(model: str, payload: dict, timeout: float = 60.0) -> dict:
     wait=wait_exponential_jitter(initial=1.0, max=30.0, jitter=2.0),
     reraise=True,
 )
-def _post_with_retry(model: str, payload: dict, timeout: float = 60.0) -> dict:
+def _post_with_retry(
+    model: str, payload: dict, timeout: float | tuple[float, float] = 60.0
+) -> dict:
     return _post(model, payload, timeout=timeout)
 
 
@@ -196,8 +218,14 @@ def chat_with_tools(
     on_tool_call: Callable[[dict], dict] | None = None,
     tool_choice: str = "auto",
     max_tokens: int = 2048,
+    read_timeout: float | None = None,
 ) -> dict:
     """Run the multi-turn Gemma 4 tool-call loop.
+
+    ``read_timeout`` is seconds to wait for the model's first byte; ``None``
+    uses :data:`DEFAULT_READ_TIMEOUT`. It is a parameter rather than a constant
+    because turn latency scales with the packed context, and the trunk resolves
+    it from ``reasoning.read_timeout_s``.
 
     Each turn POSTs the running ``messages`` and ``tool_schemas`` (OpenAI
     envelope) to CF. Tool calls in the response are dispatched via
@@ -232,7 +260,7 @@ def chat_with_tools(
         if tool_schemas:
             payload["tools"] = tool_schemas
             payload["tool_choice"] = tool_choice
-        data = _post_with_retry(model, payload)
+        data = _post_with_retry(model, payload, timeout=_timeout(read_timeout))
         result = data.get("result") or {}
         content, calls, _reasoning = _parse_chat_response(result)
         final_text = content
