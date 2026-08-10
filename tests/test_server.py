@@ -21,6 +21,7 @@ import pytest
 from prime_radiant.reasoning.adapter import FakeAdapter, final_turn, tool_turn
 from prime_radiant.trunk.api import TrunkError, ask
 from prime_radiant.trunk.server import (
+    REQUEST_ID_HEADER,
     RequestError,
     create_server,
     parse_ask_request,
@@ -115,17 +116,23 @@ class _Server:
         host, port = httpd.server_address[:2]
         self.base = f"http://{host}:{port}"
 
-    def post(self, path: str, payload: Any) -> tuple[int, dict[str, Any], dict[str, str]]:
+    def post(
+        self, path: str, payload: Any, headers: dict[str, str] | None = None
+    ) -> tuple[int, dict[str, Any], dict[str, str]]:
         req = urllib.request.Request(
             self.base + path,
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "application/json", **(headers or {})},
             method="POST",
         )
         return self._send(req)
 
-    def get(self, path: str) -> tuple[int, dict[str, Any], dict[str, str]]:
-        return self._send(urllib.request.Request(self.base + path, method="GET"))
+    def get(
+        self, path: str, headers: dict[str, str] | None = None
+    ) -> tuple[int, dict[str, Any], dict[str, str]]:
+        return self._send(
+            urllib.request.Request(self.base + path, headers=headers or {}, method="GET")
+        )
 
     def options(self, path: str) -> tuple[int, Any, dict[str, str]]:
         return self._send(urllib.request.Request(self.base + path, method="OPTIONS"))
@@ -285,7 +292,105 @@ def test_preflight_is_answered(server) -> None:
     status, _, headers = server.options("/api/ask")
     assert status == 204
     assert "POST" in headers["Access-Control-Allow-Methods"]
-    assert headers["Access-Control-Allow-Headers"] == "Content-Type"
+    # The correlation header has to survive preflight or the browser strips it
+    # from the request, and the whole three-hop trace loses its thread.
+    assert "Content-Type" in headers["Access-Control-Allow-Headers"]
+    assert REQUEST_ID_HEADER in headers["Access-Control-Allow-Headers"]
+    assert headers["Access-Control-Expose-Headers"] == REQUEST_ID_HEADER
+
+
+# --- the correlation id (docs/SERVING_LOGS.md) ------------------------------ #
+
+
+def test_the_callers_request_id_is_echoed_on_the_answer(server) -> None:
+    server.scripts.append(_cited_script())
+    status, body, headers = server.post(
+        "/api/ask",
+        {"question": "What was Venice doing?"},
+        headers={REQUEST_ID_HEADER: "0f9c1d2e-aaaa-bbbb-cccc-1234567890ab"},
+    )
+    assert status == 200
+    assert headers[REQUEST_ID_HEADER] == "0f9c1d2e-aaaa-bbbb-cccc-1234567890ab"
+    # A 200 carries the id in the header only — the body is the HeadResult.
+    assert "error" not in body
+
+
+def test_a_request_without_an_id_is_given_one(server) -> None:
+    server.scripts.append(_cited_script())
+    _, _, headers = server.post("/api/ask", {"question": "q"})
+    assert headers[REQUEST_ID_HEADER].startswith("pr-")
+
+
+def test_health_echoes_the_request_id_too(server) -> None:
+    _, _, headers = server.get("/api/health", headers={REQUEST_ID_HEADER: "rid-health"})
+    assert headers[REQUEST_ID_HEADER] == "rid-health"
+
+
+def test_an_error_body_carries_the_id_the_reader_is_asked_to_quote(server) -> None:
+    status, body, headers = server.post(
+        "/api/ask", {"head": "query"}, headers={REQUEST_ID_HEADER: "rid-bad-request"}
+    )
+    assert status == 400
+    assert body["error"]["request_id"] == "rid-bad-request"
+    assert headers[REQUEST_ID_HEADER] == "rid-bad-request"
+
+
+def test_a_hostile_request_id_cannot_inject_a_header_or_a_log_line() -> None:
+    from prime_radiant.trunk.server import clean_request_id
+
+    assert clean_request_id("abc\r\nX-Evil: 1") == "abcX-Evil:1"
+    assert clean_request_id("  ") .startswith("pr-")
+    assert len(clean_request_id("x" * 500)) == 200
+
+
+def test_log_lines_are_one_json_object_each(server) -> None:
+    """Structured, greppable by id — the whole point of docs/SERVING_LOGS.md."""
+    import io
+    import json as _json
+
+    from prime_radiant.trunk import server as srv
+
+    stream = io.StringIO()
+    srv.configure_logging(stream=stream)
+    try:
+        server.scripts.append(_cited_script())
+        server.post("/api/ask", {"question": "q", "head": "query"},
+                    headers={REQUEST_ID_HEADER: "rid-logged"})
+    finally:
+        srv.logger.handlers = []
+
+    lines = [_json.loads(line) for line in stream.getvalue().splitlines() if line.strip()]
+    events = {line["event"]: line for line in lines}
+    assert "request.start" in events and "request.end" in events
+    assert all(line["request_id"] == "rid-logged" for line in lines)
+    assert events["request.start"]["head"] == "query"
+    end = events["request.end"]
+    assert end["status"] == 200 and isinstance(end["duration_ms"], int)
+    assert end["path"] == "/api/ask" and end["method"] == "POST"
+
+
+def test_a_failed_ask_logs_its_error_class(server) -> None:
+    import io
+    import json as _json
+
+    from prime_radiant.trunk import server as srv
+
+    stream = io.StringIO()
+    srv.configure_logging(stream=stream)
+    try:
+        status, body, _ = server.post(
+            "/api/ask", {"question": "q", "head": "story", "register": "seldon"}
+        )
+    finally:
+        srv.logger.handlers = []
+
+    assert status == 400
+    end = [
+        _json.loads(line)
+        for line in stream.getvalue().splitlines()
+        if line.strip() and _json.loads(line)["event"] == "request.end"
+    ][0]
+    assert end["error_class"] and "seldon" in end["error_message"]
 
 
 def test_a_missing_corpus_is_a_clear_startup_error(tmp_path) -> None:

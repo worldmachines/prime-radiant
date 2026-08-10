@@ -44,15 +44,33 @@ The wire contract (stable — the in-Atlas ask surface is built against it):
     whether it takes a ``panel``), the story narrators, the WS6 lens roster
     with its cap, and the configured model.
 
-Errors are ``{"error": {"code": …, "message": …}}`` with a 4xx/5xx status.
+Errors are ``{"error": {"code": …, "message": …, "request_id": …}}`` with a
+4xx/5xx status.
+
+**Correlation id.** Every request carries an ``X-PR-Request-Id``: the caller's
+if it sent one (the Pages Function mints it with ``crypto.randomUUID()`` and
+the Worker forwards it), otherwise one minted here. It is echoed on every
+response header, embedded in every error body, and stamped on every log line —
+so one id greps the whole path browser → Pages fn → Worker → container. See
+``docs/SERVING_LOGS.md``.
+
+**Logs** are one JSON object per line on stderr, which is where ``wrangler
+tail`` and the container log stream pick them up. Two lines per request:
+``request.start`` (before the head runs — this is the line that survives when
+a long run is killed upstream) and ``request.end``.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import logging
+import re
 import sys
 import threading
+import time
+import uuid
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Mapping
@@ -69,6 +87,19 @@ DEFAULT_PORT = 8787
 
 #: Cap on request bodies — a question, not an upload.
 MAX_BODY_BYTES = 256 * 1024
+
+#: The correlation-id header, shared by all three hops. Lower-cased on the
+#: wire by HTTP/2 and by the Workers runtime; ``email.message.Message`` lookups
+#: (what ``self.headers`` is) are case-insensitive, so this spelling is only
+#: what we *send*.
+REQUEST_ID_HEADER = "X-PR-Request-Id"
+
+#: An id arrives from outside, so it is treated as untrusted text: it lands in
+#: log lines and in a response header, and neither wants a newline in it.
+_ID_SAFE = re.compile(r"[^A-Za-z0-9._:-]")
+_MAX_ID_LEN = 200
+
+logger = logging.getLogger("prime_radiant.trunk.server")
 
 #: Keys ``/api/ask`` accepts. Anything else is a client error rather than a
 #: silently ignored typo (``pivot`` vs ``pivot_year`` should not fail quietly).
@@ -96,6 +127,50 @@ class RequestError(Exception):
         super().__init__(message)
         self.status = status
         self.code = code
+
+
+# --------------------------------------------------------------------------- #
+# Observability — one JSON object per line, on stderr                          #
+# --------------------------------------------------------------------------- #
+
+
+def configure_logging(level: int = logging.INFO, stream: Any = None) -> None:
+    """Send this module's log lines to stderr, one raw JSON object per line.
+
+    Called by :func:`main` and by the container entrypoint
+    (``containers/server/container/serve_trunk.py``). Importing the module
+    never configures logging — a library that shouts on import is a library
+    that cannot be embedded.
+    """
+    handler = logging.StreamHandler(stream or sys.stderr)
+    handler.setFormatter(logging.Formatter("%(message)s"))
+    logger.handlers = [handler]
+    logger.setLevel(level)
+    logger.propagate = False
+
+
+def clean_request_id(raw: str | None) -> str:
+    """A caller's correlation id, sanitised — or a fresh one if it sent none."""
+    if raw:
+        cleaned = _ID_SAFE.sub("", raw.strip())[:_MAX_ID_LEN]
+        if cleaned:
+            return cleaned
+    return f"pr-{uuid.uuid4().hex[:16]}"
+
+
+def log_event(event: str, **fields: Any) -> None:
+    """Emit one structured line. Never raises — logging must not break a reply."""
+    record: dict[str, Any] = {
+        "ts": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
+        "svc": "trunk",
+        "event": event,
+    }
+    record.update({k: v for k, v in fields.items() if v is not None})
+    try:
+        line = json.dumps(record, ensure_ascii=False, default=str)
+    except Exception:  # noqa: BLE001 — a log line is never worth a 500
+        line = json.dumps({"ts": record["ts"], "svc": "trunk", "event": event})
+    logger.info(line)
 
 
 # --------------------------------------------------------------------------- #
@@ -180,16 +255,18 @@ def parse_ask_request(payload: Any) -> dict[str, Any]:
     }
 
 
-def run_ask(payload: Any, ask_fn: AskFn) -> tuple[int, dict[str, Any]]:
+def run_ask(
+    payload: Any, ask_fn: AskFn, *, request_id: str | None = None
+) -> tuple[int, dict[str, Any]]:
     """One ``/api/ask`` round trip: validate, run the head, serialise."""
     args = parse_ask_request(payload)
     include_trace = args.pop("include_trace")
     try:
         result = ask_fn(**args)
     except NotImplementedError as exc:
-        return 501, _error("head_not_built", str(exc))
+        return 501, _error("head_not_built", str(exc), request_id)
     except (TrunkError, ValueError) as exc:
-        return 400, _error("bad_request", str(exc))
+        return 400, _error("bad_request", str(exc), request_id)
 
     body = result.model_dump(mode="json")
     if not include_trace:
@@ -197,8 +274,12 @@ def run_ask(payload: Any, ask_fn: AskFn) -> tuple[int, dict[str, Any]]:
     return 200, body
 
 
-def _error(code: str, message: str) -> dict[str, Any]:
-    return {"error": {"code": code, "message": message}}
+def _error(code: str, message: str, request_id: str | None = None) -> dict[str, Any]:
+    """The error envelope. ``request_id`` is what the reader is asked to quote."""
+    err: dict[str, Any] = {"code": code, "message": message}
+    if request_id:
+        err["request_id"] = request_id
+    return {"error": err}
 
 
 # --------------------------------------------------------------------------- #
@@ -356,15 +437,42 @@ def make_handler(
         server_version = "PrimeRadiantTrunk/1.0"
         protocol_version = "HTTP/1.1"
 
+        #: Set at the top of every do_* method; read by _send_json and by the
+        #: log lines. A default keeps a malformed request from AttributeError.
+        request_id = "pr-unset"
+
+        def log_request(self, *args: Any) -> None:  # noqa: D102
+            # The structured request.end line below is the access log; the
+            # stdlib's would only duplicate it in a shape nothing can grep.
+            pass
+
         def log_message(self, fmt: str, *args: Any) -> None:
-            sys.stderr.write(f"[trunk] {self.address_string()} - {fmt % args}\n")
+            # Reached by log_error() for protocol-level trouble (a malformed
+            # request line, a client that hung up mid-body).
+            log_event(
+                "http.error",
+                request_id=getattr(self, "request_id", None),
+                peer=self.address_string(),
+                detail=fmt % args,
+            )
 
         # -- plumbing ------------------------------------------------------- #
+
+        def _begin(self) -> tuple[str, str, float]:
+            """Per-request preamble: id, path, clock. Every do_* starts here."""
+            self.request_id = clean_request_id(self.headers.get(REQUEST_ID_HEADER))
+            path = urlparse(self.path).path.rstrip("/") or "/"
+            return self.request_id, path, time.monotonic()
 
         def _cors(self) -> None:
             self.send_header("Access-Control-Allow-Origin", cors_origin)
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header(
+                "Access-Control-Allow-Headers", f"Content-Type, {REQUEST_ID_HEADER}"
+            )
+            # Same-origin in production, cross-origin in local dev — without
+            # this the page cannot read the id it is told to quote.
+            self.send_header("Access-Control-Expose-Headers", REQUEST_ID_HEADER)
             self.send_header("Access-Control-Max-Age", "86400")
 
         def _send_json(self, status: int, body: Any) -> None:
@@ -372,6 +480,7 @@ def make_handler(
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(raw)))
+            self.send_header(REQUEST_ID_HEADER, self.request_id)
             self._cors()
             self.end_headers()
             self.wfile.write(raw)
@@ -397,46 +506,132 @@ def make_handler(
         # -- routes --------------------------------------------------------- #
 
         def do_OPTIONS(self) -> None:  # noqa: N802 — BaseHTTPRequestHandler naming
+            self._begin()
             self.send_response(204)
+            self.send_header(REQUEST_ID_HEADER, self.request_id)
             self._cors()
             self.send_header("Content-Length", "0")
             self.end_headers()
 
         def do_GET(self) -> None:  # noqa: N802
-            path = urlparse(self.path).path.rstrip("/") or "/"
+            rid, path, started = self._begin()
             if path == "/api/health":
                 try:
-                    self._send_json(200, health_fn())
+                    body, status = health_fn(), 200
                 except Exception as exc:  # noqa: BLE001
-                    self._send_json(500, _error("health_failed", str(exc)))
+                    body, status = _error("health_failed", str(exc), rid), 500
+                    log_event(
+                        "request.end",
+                        request_id=rid, method="GET", path=path, status=status,
+                        duration_ms=_ms(started),
+                        error_class=type(exc).__name__, error_message=str(exc),
+                    )
+                else:
+                    log_event(
+                        "request.end",
+                        request_id=rid, method="GET", path=path, status=status,
+                        duration_ms=_ms(started), cards=body.get("cards"),
+                    )
+                self._send_json(status, body)
                 return
+            log_event(
+                "request.end",
+                request_id=rid, method="GET", path=path, status=404,
+                duration_ms=_ms(started),
+            )
             self._send_json(
                 404,
                 _error(
                     "not_found",
                     "no such endpoint; this server serves POST /api/ask and "
                     "GET /api/health",
+                    rid,
                 ),
             )
 
         def do_POST(self) -> None:  # noqa: N802
-            path = urlparse(self.path).path.rstrip("/") or "/"
+            rid, path, started = self._begin()
             if path != "/api/ask":
-                self._send_json(404, _error("not_found", "no such endpoint"))
+                log_event(
+                    "request.end",
+                    request_id=rid, method="POST", path=path, status=404,
+                    duration_ms=_ms(started),
+                )
+                self._send_json(404, _error("not_found", "no such endpoint", rid))
                 return
+
+            asked: dict[str, Any] = {}
             try:
                 payload = self._read_json()
-                status, body = run_ask(payload, ask_fn)
+                # Logged before the head runs: a story run can outlast the
+                # proxy in front of it, and when it is killed this is the only
+                # line that says what was being asked.
+                asked = _ask_log_fields(payload)
+                log_event(
+                    "request.start",
+                    request_id=rid, method="POST", path=path, **asked,
+                )
+                status, body = run_ask(payload, ask_fn, request_id=rid)
             except RequestError as exc:
-                self._send_json(exc.status, _error(exc.code, str(exc)))
+                log_event(
+                    "request.end",
+                    request_id=rid, method="POST", path=path, status=exc.status,
+                    duration_ms=_ms(started), **asked,
+                    error_class=type(exc).__name__, error_message=str(exc),
+                )
+                self._send_json(exc.status, _error(exc.code, str(exc), rid))
                 return
             except Exception as exc:  # noqa: BLE001 — never leak a traceback
-                self.log_message("ask failed: %r", exc)
-                self._send_json(500, _error("ask_failed", f"{type(exc).__name__}: {exc}"))
+                log_event(
+                    "request.end",
+                    request_id=rid, method="POST", path=path, status=500,
+                    duration_ms=_ms(started), **asked,
+                    error_class=type(exc).__name__, error_message=str(exc),
+                )
+                self._send_json(
+                    500, _error("ask_failed", f"{type(exc).__name__}: {exc}", rid)
+                )
                 return
+
+            err = body.get("error") if isinstance(body, dict) else None
+            log_event(
+                "request.end",
+                request_id=rid, method="POST", path=path, status=status,
+                duration_ms=_ms(started), **asked,
+                turns=body.get("turn_count") if isinstance(body, dict) else None,
+                stop_reason=body.get("stop_reason") if isinstance(body, dict) else None,
+                cited=(
+                    len(body.get("cited_card_ids") or [])
+                    if isinstance(body, dict) and status == 200
+                    else None
+                ),
+                error_class=(err or {}).get("code") if err else None,
+                error_message=(err or {}).get("message") if err else None,
+            )
             self._send_json(status, body)
 
     return TrunkHandler
+
+
+def _ms(started: float) -> int:
+    return int((time.monotonic() - started) * 1000)
+
+
+def _ask_log_fields(payload: Any) -> dict[str, Any]:
+    """The few request fields worth a log line — never the question's text."""
+    if not isinstance(payload, Mapping):
+        return {}
+    panel = payload.get("panel")
+    if isinstance(panel, (list, tuple)):
+        panel = ",".join(str(name) for name in panel) or None
+    question = payload.get("question")
+    return {
+        "head": payload.get("head") or "query",
+        "register": payload.get("register"),
+        "pivot_year": payload.get("pivot_year"),
+        "panel": panel,
+        "question_chars": len(question) if isinstance(question, str) else None,
+    }
 
 
 def create_server(
@@ -483,6 +678,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    configure_logging()
+
     try:
         httpd = create_server(
             args.host, args.port, db_path=args.db, root=args.root,
@@ -511,8 +708,12 @@ __all__ = [
     "Corpus",
     "DEFAULT_HOST",
     "DEFAULT_PORT",
+    "REQUEST_ID_HEADER",
     "RequestError",
+    "clean_request_id",
+    "configure_logging",
     "create_server",
+    "log_event",
     "main",
     "make_ask_fn",
     "make_handler",
