@@ -2536,16 +2536,20 @@ def render_rail(stations: Sequence[tuple[str, str, str, str, int, int]]) -> str:
     jump the page can make, and a page opened without a fragment simply has
     nothing lit, which is the truth.
     """
+    # Every station is named outright, because the narrow rail shows the
+    # numeral alone and a link that reads "III" and nothing else is a riddle.
     cells = [
         '<a class="alm-rail__stn alm-rail__stn--top" href="#main" '
+        'aria-label="Back to the head of the edition" '
         'title="Back to the head of the edition"><span class="alm-rail__num" '
         'aria-hidden="true">&uarr;</span><span class="alm-rail__name">top</span></a>'
     ]
     for anchor, numeral, name, abbr, grow, share in stations:
         cells.append(
             f'<a class="alm-rail__stn alm-rail__stn--{esc(anchor)}" href="#{esc(anchor)}" '
-            f'style="flex-grow:{grow}" title="§ {esc(numeral)} · {esc(name)} — '
-            f'{share}% of this edition">'
+            f'style="flex-grow:{grow}" aria-label="Section {esc(numeral)}, {esc(name)}, '
+            f'{share} per cent of this edition" '
+            f'title="§ {esc(numeral)} · {esc(name)} — {share}% of this edition">'
             f'<span class="alm-rail__num">{esc(numeral)}</span>'
             f'<span class="alm-rail__name">{esc(name)}</span>'
             f'<span class="alm-rail__abbr" aria-hidden="true">{esc(abbr)}</span>'
