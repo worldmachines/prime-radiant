@@ -29,6 +29,7 @@
     <button type="button" class="tgl is-on" id="tgl-tensions" aria-pressed="true">Tensions</button>
     <button type="button" class="tgl is-on" id="tgl-horizons" aria-pressed="true">Horizons</button>
     <button type="button" class="tgl" id="tgl-walk" aria-pressed="false">Walk</button>
+    <button type="button" class="tgl tgl--ask" id="tgl-ask" aria-pressed="false"><span aria-hidden="true">◈</span> Ask</button>
     <button type="button" class="tgl is-on" id="tgl-panel" aria-pressed="true">Panel</button>
   </div>
 </header>
@@ -58,6 +59,45 @@
 </section>
 
 <div class="stage" id="stage">
+
+  <!-- The ask cartouche (plan §18.1b). A column, not a scrim: an answer that
+       covered the constellation it just lit would defeat its own purpose. -->
+  <aside class="ask" id="ask" aria-label="Ask the corpus" hidden>
+
+    <div class="ask__head">
+      <h2 class="ask__title">Ask the corpus</h2>
+      <button type="button" class="ask__close" id="ask-close" aria-label="Close the ask panel">×</button>
+    </div>
+    <p class="ask__sub">Answers are read off this map. Each one lights the machines it was
+      arrived through, and links back to the exact view it came from.</p>
+
+    <div class="ask__seg" role="group" aria-label="Which head answers">
+      <button type="button" class="seg is-on" id="ask-mode-query" aria-pressed="true">Ask</button>
+      <button type="button" class="seg" id="ask-mode-story" aria-pressed="false">Story</button>
+    </div>
+
+    <div class="ask__row" id="ask-narrator-wrap" hidden>
+      <label class="ask__lab" for="ask-narrator">narrator</label>
+      <select class="ask__select" id="ask-narrator"></select>
+      <span class="ask__note" id="ask-narrator-note"></span>
+    </div>
+
+    <div class="ask__prefill" id="ask-prefill" hidden></div>
+
+    <label class="ask__lab ask__lab--block" for="ask-q" id="ask-q-lab">question</label>
+    <textarea class="ask__in" id="ask-q" rows="3" spellcheck="false"
+              placeholder="What holds up the machines that print leading-edge logic?"></textarea>
+
+    <div class="ask__go">
+      <button type="button" class="ask__send" id="ask-send">Ask the map</button>
+      <span class="ask__ctx" id="ask-ctx"></span>
+    </div>
+
+    <p class="ask__status" id="ask-status" role="status"></p>
+
+    <div class="ask__out" id="ask-out"></div>
+  </aside>
+
   <main class="mapwrap">
 
     <div class="mapscroll" id="mapscroll" tabindex="0" role="group" aria-label="Era lanes map">

@@ -243,6 +243,7 @@
     }
 
     pendingSelect = params.get('sel') || null;
+    askOpen = params.get('ask') === '1';
 
     var grammar = params.get('grammar');
     var nodesParam = params.get('nodes');
@@ -266,7 +267,11 @@
     setToggleBtn('tgl-tensions', showTensions);
     setToggleBtn('tgl-horizons', showHorizons);
     setToggleBtn('tgl-panel', showPanel);
+    setToggleBtn('tgl-ask', askOpen);
     $('stage').classList.toggle('no-panel', !showPanel);
+    $('stage').classList.toggle('has-ask', askOpen);
+    var askHost = $('ask');
+    if (askHost) askHost.hidden = !askOpen;
   }
 
   function serializeState() {
@@ -286,6 +291,8 @@
       sp.set('grammar', constellation.grammar);
       sp.set('nodes', constellation.nodes.join(','));
     }
+    if (cur.get('mockask')) sp.set('mockask', cur.get('mockask'));
+    if (askOpen) sp.set('ask', '1');
     return sp;
   }
 
@@ -1318,18 +1325,21 @@
 
   // ------------------------------------------------------------ selection
 
-  function scrollSelectedIntoView() {
-    if (!selected || !bars[selected]) return;
+  function scrollBarIntoView(id) {
+    if (!id || !bars[id]) return;
     var host = $('mapscroll');
-    var cy = bars[selected].cy;
+    var cy = bars[id].cy;
     if (cy < host.scrollTop + 20 || cy > host.scrollTop + host.clientHeight - 20) {
       host.scrollTop = Math.max(0, cy - host.clientHeight / 2);
     }
   }
 
+  function scrollSelectedIntoView() { scrollBarIntoView(selected); }
+
   function select(id, scrollTo) {
     selected = (id && bars[id]) ? id : null;
     renderDetail();
+    renderPrefill();
     paint();
     if (selected && scrollTo) scrollSelectedIntoView();
     scheduleURLUpdate();
@@ -1339,6 +1349,8 @@
     year = clamp(Math.round(y), YMIN, YMAX);
     paint();
     if (selected) renderDetail();
+    renderAskContext();
+    renderNarratorNote();
     scheduleURLUpdate();
   }
 
@@ -1433,6 +1445,7 @@
     });
 
     wireCopyLink();
+    wireAsk();
 
     var cbClose = $('constellation-banner-close');
     if (cbClose) cbClose.addEventListener('click', function () {
@@ -1498,6 +1511,7 @@
   // ------------------------------------------------------- constellation
 
   function clearConstellation() {
+    replayStop();
     if (!constellation) return;
     constellation = null;
     constellationDismissed = false;
@@ -1589,6 +1603,807 @@
     paint();
   }
 
+  /* =====================================================================
+     The ask cartouche — in-Atlas inquiry + Calvino story (plan §18.1b)
+
+     Contract with the trunk API (built in parallel, WS0):
+       POST <endpoint>  {question, head:"query"|"story", register?, pivot_year?}
+       →  HeadResult { text, cited_card_ids[], trace_id,
+                       sidecar: { atlas_view, inline_citations:{verified,
+                                  unverified}, narrator?, ontological_path? } }
+
+     Three rules this surface holds itself to:
+       1. The map answers, not the panel. Every response applies its own
+          atlas_view to the live map at once — same constellation machinery a
+          deep link uses, no reload.
+       2. Nothing is re-run to show provenance. Replay is a rendering of the
+          record the response already carries (plan §18.1: "replay is a
+          rendering of the existing record, never a re-run").
+       3. It degrades honestly. No endpoint, no fixture, a malformed payload —
+          each says what happened and what would fix it. It never invents.
+     ===================================================================== */
+
+  /* PRD §193–246: each era narrates in the cognitive register that era
+     produced. Windows are the PRD's; the last one carries anything later. */
+  var NARRATORS = [
+    { id: 'wanderer',      name: 'The Wanderer',      from: 1000, to: 1500, note: 'traveler-chronicle' },
+    { id: 'chronicler',    name: 'The Chronicler',    from: 1500, to: 1800, note: 'encyclopedic, observational' },
+    { id: 'historian',     name: 'The Historian',     from: 1800, to: 2000, note: 'narrative-synthetic' },
+    { id: 'documentarian', name: 'The Documentarian', from: 2000, to: 2100, note: 'embedded, political' },
+    { id: 'cartographer',  name: 'The Cartographer',  from: 2100, to: 2276, note: 'temporal-geographic synthesist' }
+  ];
+
+  var askOpen = false;
+  var askMode = 'query';        // 'query' | 'story'
+  var askBusy = false;
+  var askResult = null;         // the HeadResult currently rendered
+  var replay = null;            // { stations, i, timer, playing, grammar, bannerWas }
+
+  function narratorById(id) {
+    for (var i = 0; i < NARRATORS.length; i++) if (NARRATORS[i].id === id) return NARRATORS[i];
+    return null;
+  }
+
+  function narratorForYear(y) {
+    var pick = NARRATORS[0];
+    for (var i = 0; i < NARRATORS.length; i++) if (y >= NARRATORS[i].from) pick = NARRATORS[i];
+    return pick;
+  }
+
+  function askIsMock() {
+    return new URLSearchParams(location.search).get('mockask') === '1';
+  }
+
+  /* Same-origin first. The 8642 dev server serves these static files while the
+     Worker runs separately on 8787, so that one pairing — and only that one —
+     gets a second candidate. Anywhere else, a single endpoint and an honest
+     failure is better than probing hosts nobody asked us to probe. */
+  function askEndpoints() {
+    var urls = ['/api/ask'];
+    var h = location.hostname, p = location.port;
+    if ((h === 'localhost' || h === '127.0.0.1') && p === '8642') {
+      urls.push('http://127.0.0.1:8787/api/ask');
+    }
+    return urls;
+  }
+
+  function askEndpointLabel() {
+    if (askIsMock()) return 'mock';
+    var u = askEndpoints();
+    return u.length > 1 ? u[0] + ' → :8787' : u[0];
+  }
+
+  // ---------------------------------------------------------- ask: chrome
+
+  function setAskOpen(on) {
+    askOpen = !!on;
+    var host = $('ask');
+    if (host) host.hidden = !askOpen;
+    $('stage').classList.toggle('has-ask', askOpen);
+    setToggleBtn('tgl-ask', askOpen);
+    if (!askOpen) replayStop();
+    relayout();
+    scheduleURLUpdate();
+    if (askOpen) {
+      var q = $('ask-q');
+      if (q && !q.value) q.focus();
+    }
+  }
+
+  function setAskMode(mode) {
+    askMode = (mode === 'story') ? 'story' : 'query';
+    var isStory = askMode === 'story';
+    var mq = $('ask-mode-query'), ms = $('ask-mode-story');
+    if (mq) { mq.classList.toggle('is-on', !isStory); mq.setAttribute('aria-pressed', String(!isStory)); }
+    if (ms) { ms.classList.toggle('is-on', isStory); ms.setAttribute('aria-pressed', String(isStory)); }
+    var nw = $('ask-narrator-wrap');
+    if (nw) nw.hidden = !isStory;
+    var send = $('ask-send');
+    if (send) send.textContent = isStory ? 'Tell the story' : 'Ask the map';
+    var q = $('ask-q');
+    if (q) {
+      q.placeholder = isStory
+        ? 'Tell the story of a place that learned standing is portable.'
+        : 'What holds up the machines that print leading-edge logic?';
+    }
+    var lab = $('ask-q-lab');
+    if (lab) lab.textContent = isStory ? 'what to tell' : 'question';
+    renderNarratorNote();
+    renderAskContext();
+    renderPrefill();
+  }
+
+  function renderAskContext() {
+    var el = $('ask-ctx');
+    if (!el) return;
+    el.textContent = askMode + ' head · pivot ' + Math.round(year) + ' · ' + askEndpointLabel();
+  }
+
+  function renderNarratorNote() {
+    var sel = $('ask-narrator'), note = $('ask-narrator-note');
+    if (!sel || !note) return;
+    var chosen = sel.value ? narratorById(sel.value) : null;
+    if (chosen) {
+      note.innerHTML = '<b>' + esc(chosen.name) + '</b> · ' + esc(chosen.note) +
+        ' · ' + chosen.from + '–' + chosen.to;
+    } else {
+      var auto = narratorForYear(Math.round(year));
+      note.innerHTML = Math.round(year) + ' → <b>' + esc(auto.name) + '</b> · ' + esc(auto.note);
+    }
+  }
+
+  function currentNarrator() {
+    var sel = $('ask-narrator');
+    var chosen = (sel && sel.value) ? narratorById(sel.value) : null;
+    return chosen || narratorForYear(Math.round(year));
+  }
+
+  // -------------------------------------------------------- ask: prefill
+
+  /* A selection is a question waiting to be asked. Prefill only — it fills the
+     box and hands focus back; it never sends on your behalf. */
+  function renderPrefill() {
+    var host = $('ask-prefill');
+    if (!host) return;
+    clear(host);
+    var m = selected ? byId[selected] : null;
+    if (!m) { host.hidden = true; return; }
+    host.hidden = false;
+    var isPlace = !!m.place;
+    var defs = [
+      { mode: 'query', label: isPlace ? 'explain this place' : 'explain this machine' },
+      { mode: 'story', label: isPlace ? "tell this place's story" : "tell this machine's story" }
+    ];
+    defs.forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pfill';
+      b.innerHTML = esc(d.label) +
+        '<span class="pfill__for">' + esc(truncate(m.name || m.id, 30)) + ' · ' + Math.round(year) + '</span>';
+      b.addEventListener('click', function () {
+        setAskMode(d.mode);
+        var q = $('ask-q');
+        if (q) { q.value = prefillText(d.mode, m); q.focus(); }
+        syncSendState();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function prefillText(mode, m) {
+    var name = m.name || m.id;
+    var y = Math.round(year);
+    var kind = m.place ? 'place' : 'machine';
+    if (mode === 'story') {
+      return 'Tell the story of ' + name + ' in ' + y +
+        ' — from inside it, constrained to what this ' + kind + ' had made thinkable by then.';
+    }
+    return 'Explain ' + name + ' as it stood in ' + y +
+      ' — what it does, what it is coupled to, and what strains it.';
+  }
+
+  // ------------------------------------------------------------ ask: send
+
+  function syncSendState() {
+    var send = $('ask-send'), q = $('ask-q');
+    if (!send || !q) return;
+    send.disabled = askBusy || !q.value.trim();
+  }
+
+  function askStatus(text, working) {
+    var el = $('ask-status');
+    if (!el) return;
+    el.textContent = text || '';
+    el.classList.toggle('is-work', !!working);
+  }
+
+  function doAsk() {
+    var q = $('ask-q');
+    if (!q || askBusy) return;
+    var question = q.value.trim();
+    if (!question) return;
+
+    var body = { question: question, head: askMode, pivot_year: Math.round(year) };
+    if (askMode === 'story') body.register = currentNarrator().id;
+
+    askBusy = true;
+    syncSendState();
+    replayStop();
+    askStatus(askMode === 'story' ? 'Composing…' : 'Reading the corpus…', true);
+    clear($('ask-out'));
+
+    postAsk(body).then(function (res) {
+      askBusy = false;
+      syncSendState();
+      if (!res || typeof res.text !== 'string') {
+        throw new Error('the answer service replied without a text field');
+      }
+      renderAnswer(res, body);
+      // the live region does the announcing; the answer itself is below it
+      askStatus(replay && replay.stations.length
+        ? 'Answered — the map is showing the path, ' + replay.stations.length + ' stations.'
+        : 'Answered.');
+    }).catch(function (e) {
+      askBusy = false;
+      syncSendState();
+      askStatus('');
+      renderAskFailure(e, body);
+    });
+  }
+
+  function postAsk(body) {
+    if (askIsMock()) return mockAsk(body);
+    var urls = askEndpoints();
+    var i = 0, lastErr = null;
+    function attempt() {
+      if (i >= urls.length) {
+        return Promise.reject(lastErr || new Error('no answer service reachable'));
+      }
+      var url = urls[i++];
+      return fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' from ' + url);
+        return r.json();
+      }).catch(function (e) {
+        lastErr = new Error(String(e && e.message ? e.message : e) + ' (' + url + ')');
+        return attempt();
+      });
+    }
+    return attempt();
+  }
+
+  function mockAsk(body) {
+    return fetch('./fixture/ask_responses.json', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' for fixture/ask_responses.json');
+        return r.json();
+      })
+      .then(function (j) {
+        var rec = j && j.responses && j.responses[body.head];
+        if (!rec) throw new Error('fixture/ask_responses.json carries no canned ' + body.head + ' response');
+        var d = num(j.delay_ms, 250);
+        return new Promise(function (res) { setTimeout(function () { res(rec); }, d); });
+      });
+  }
+
+  function renderAskFailure(e, body) {
+    var host = $('ask-out');
+    replay = null;                       // the traverse it belonged to is gone
+    if (!host) return;
+    var msg = String(e && e.message ? e.message : e);
+    var where = askIsMock() ? 'fixture/ask_responses.json' : askEndpoints().join(' then ');
+    host.innerHTML = '<div class="absent">' +
+      '<b>No answer.</b> The Atlas asked ' + esc(where) + ' for a ' + esc(body.head) +
+      ' response and got: ' + esc(msg) + '.<br><br>' +
+      (askIsMock()
+        ? 'Serve the site over HTTP and confirm the fixture file parses.'
+        : 'Start the trunk API on this host, or reopen this page with <b>?mockask=1</b> to work ' +
+          'from the canned responses in <b>fixture/ask_responses.json</b>.') +
+      '<br><br>The map is untouched — nothing below it depends on the answer service.' +
+      '</div>';
+  }
+
+  // -------------------------------------------------- ask: reading a result
+
+  /* Where the path lives, in order of authority: an explicit §16 ontological
+     path; else the nodes the atlas_view itself names; else citation order,
+     which is a reading order and is labelled as one, not as a path. */
+  function pathOf(res) {
+    var sc = (res && res.sidecar) || {};
+    var op = sc.ontological_path;
+    var ids = null, grammar = null;
+
+    if (op && typeof op === 'object') {
+      grammar = op.grammar || op.id || null;
+      var raw = op.nodes || op.bound_nodes;
+      if (Array.isArray(raw) && raw.length) {
+        ids = raw.map(function (n) {
+          return (typeof n === 'string') ? n : ((n && (n.id || n.card_id)) || '');
+        }).filter(Boolean);
+        if (ids.length) return { grammar: grammar || 'ontological path', nodes: ids, source: 'path' };
+      }
+    }
+
+    if (sc.atlas_view) {
+      var u = safeURL(sc.atlas_view);
+      if (u) {
+        var np = u.searchParams.get('nodes');
+        var g = u.searchParams.get('grammar');
+        if (np) {
+          ids = np.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+          if (ids.length) return { grammar: g || grammar || 'bound nodes', nodes: ids, source: 'atlas_view' };
+        }
+      }
+    }
+
+    if (Array.isArray(res && res.cited_card_ids) && res.cited_card_ids.length) {
+      return { grammar: 'citation order', nodes: res.cited_card_ids.slice(), source: 'citations' };
+    }
+    return { grammar: null, nodes: [], source: 'none' };
+  }
+
+  function safeURL(v) {
+    try { return new URL(v, location.href); } catch (e) { return null; }
+  }
+
+  /* Citation entries are normalised rather than assumed: the head contract is
+     still being written next door, so a bare id string and a {card_id, claim}
+     object are both accepted and both render. */
+  function citationEntries(list) {
+    if (!Array.isArray(list)) return [];
+    return list.map(function (c) {
+      if (typeof c === 'string') return { id: c, claim: '', reason: '', note: '' };
+      if (!c || typeof c !== 'object') return null;
+      return {
+        id: c.card_id || c.id || c.card || '',
+        claim: c.claim || c.quote || c.snippet || c.text || '',
+        reason: c.reason || c.why || '',
+        note: c.note || ''
+      };
+    }).filter(function (c) { return c && (c.id || c.claim); });
+  }
+
+  function paras(text) {
+    return String(text || '').split(/\n\s*\n/).map(function (p) { return p.trim(); })
+      .filter(Boolean).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') ||
+      '<p class="muted">The answer came back empty.</p>';
+  }
+
+  function narratorOf(res) {
+    var n = res && res.sidecar && res.sidecar.narrator;
+    if (!n) return null;
+    if (typeof n === 'string') return narratorById(n) || { id: n, name: n, note: '', from: null, to: null };
+    var known = narratorById(n.id);
+    return {
+      id: n.id || (known && known.id) || '',
+      name: n.name || (known && known.name) || n.id || 'narrator',
+      note: n.register || n.note || (known && known.note) || '',
+      from: (Array.isArray(n.window) ? n.window[0] : null) || (known && known.from) || null,
+      to: (Array.isArray(n.window) ? n.window[1] : null) || (known && known.to) || null
+    };
+  }
+
+  // ------------------------------------------------- ask: render an answer
+
+  function renderAnswer(res, body) {
+    var host = $('ask-out');
+    if (!host) return;
+    askResult = res;
+
+    var sc = res.sidecar || {};
+    var path = pathOf(res);
+    var narr = narratorOf(res);
+    var isStory = body.head === 'story';
+    var cits = sc.inline_citations || {};
+    var verified = citationEntries(cits.verified);
+    var unverified = citationEntries(cits.unverified);
+
+    var h = '<div class="ans' + (isStory ? ' ans--story' : '') + '" id="ans">';
+
+    // ---- level 0: the pronouncement
+    h += '<div class="ans__badges">';
+    h += '<span class="ans__head">' + esc(body.head) + '</span>';
+    if (askIsMock()) h += '<span class="ans__flag" title="served from fixture/ask_responses.json">canned</span>';
+    if (isStory && narr && body.register && narr.id && narr.id !== body.register) {
+      h += '<span class="ans__flag">narrator fixed at ' + esc(narr.id) + '</span>';
+    }
+    if (res.trace_id) h += '<span class="ans__trace">' + esc(res.trace_id) + '</span>';
+    h += '</div>';
+
+    if (isStory && narr) {
+      h += '<div class="ans__narr"><span class="ans__narrname">' + esc(narr.name) + '</span>' +
+        (narr.note ? '<span class="ans__narrwin">' + esc(narr.note) + '</span>' : '') +
+        (narr.from ? '<span class="ans__narrwin">' + narr.from + '–' + narr.to + '</span>' : '') +
+        '</div>';
+    }
+
+    h += '<div class="ans__text">' + paras(res.text) + '</div>';
+
+    // ---- level 1: the path
+    h += '<details class="step" open><summary>The path <span class="step__n">' +
+      (path.nodes.length ? path.nodes.length + (path.nodes.length === 1 ? ' station' : ' stations') : 'none recorded') +
+      '</span><span class="step__lvl">level 1</span></summary><div>';
+
+    h += '<p class="ans__q">' + esc(body.question) + '</p>';
+
+    if (path.nodes.length) {
+      h += '<p class="ans__grammar">' +
+        (path.source === 'citations'
+          ? '<em>no ontological path recorded — stepping the citations in the order they were made</em>'
+          : 'walked as <b>' + esc(path.grammar) + '</b>' +
+            (path.source === 'atlas_view' ? ' <em>(from the view, not a declared path)</em>' : '')) +
+        '</p>';
+      h += '<ol class="traverse" id="ask-traverse">';
+      path.nodes.forEach(function (id, i) {
+        var m = byId[id];
+        var known = !!bars[id];
+        h += '<li class="tv' + (known ? '' : ' tv--absent') + '" data-i="' + i + '"' +
+          ' tabindex="0" role="button" aria-label="Go to station ' + (i + 1) + ', ' +
+          esc(m ? (m.name || m.id) : shortName(id)) + '">' +
+          '<span class="tv__n">' + (i + 1) + '</span>' +
+          '<span class="tv__name">' + esc(m ? (m.name || m.id) : shortName(id)) + '</span>' +
+          '<span class="tv__meta">' +
+          (m ? '<i class="d-era d-era--' + esc(m.era || 'XX') + '">' + esc(m.era || '??') + '</i>' + esc(windowText(m))
+             : 'not in this corpus') +
+          '</span></li>';
+      });
+      h += '</ol>';
+
+      h += '<div class="replay">' +
+        '<div class="replay__ctl">' +
+        '<button type="button" class="rbtn" id="ask-replay-play">▶ Replay the path</button>' +
+        '<button type="button" class="rbtn rbtn--step" id="ask-replay-prev" aria-label="Previous station">‹</button>' +
+        '<button type="button" class="rbtn rbtn--step" id="ask-replay-next" aria-label="Next station">›</button>' +
+        '<span class="replay__count" id="ask-replay-count"></span>' +
+        '</div>' +
+        '<p class="replay__cap" id="ask-replay-cap" aria-live="polite"></p>' +
+        '</div>';
+    } else {
+      h += '<p class="muted">This answer records no path and cites no cards, so there is ' +
+        'nothing to walk. The map is unchanged.</p>';
+    }
+
+    if (sc.atlas_view) {
+      h += '<div class="ans__links">' +
+        '<button type="button" class="linkbtn" id="ask-copy-view" ' +
+        'title="The view this answer was arrived at, exactly as the answer recorded it">' +
+        '<span class="linkbtn__glyph" aria-hidden="true">◈</span>' +
+        '<span id="ask-copy-view-lab">Copy prophecy link</span></button>' +
+        '<a class="ans__open" href="' + esc(sc.atlas_view) + '" target="_blank" rel="noopener">open in a new tab ↗</a>' +
+        '</div>';
+    }
+    h += '</div></details>';
+
+    // ---- level 2: the material
+    var nCit = verified.length + unverified.length;
+    h += '<details class="step"><summary>The material <span class="step__n">' +
+      (nCit ? verified.length + ' verified, ' + unverified.length + ' not' : 'no citations') +
+      '</span><span class="step__lvl">level 2</span></summary><div>';
+    if (!nCit) {
+      h += '<p class="muted">This answer carries no inline citations. Treat every claim in it ' +
+        'as ungrounded.</p>';
+    } else {
+      if (verified.length) {
+        h += '<p class="cit__group">verified against the corpus</p>';
+        h += verified.map(function (c) {
+          var known = !!bars[c.id];
+          return '<div class="cit">' +
+            (c.id
+              ? (known
+                  ? '<button type="button" class="cit__id" data-goto="' + esc(c.id) + '">' + esc(shortName(c.id)) + '</button>'
+                  : '<span class="cit__name">' + esc(shortName(c.id)) + '</span>')
+              : '') +
+            (c.claim ? '<p class="cit__claim">' + esc(c.claim) + '</p>' : '') +
+            (c.note ? '<p class="cit__why">' + esc(c.note) + '</p>' : '') +
+            '</div>';
+        }).join('');
+      }
+      if (unverified.length) {
+        h += '<p class="cit__group">claimed, not grounded</p>';
+        h += unverified.map(function (c) {
+          return '<div class="cit cit--un">' +
+            (c.id ? '<span class="cit__name">' + esc(shortName(c.id)) + '</span>' : '') +
+            (c.claim ? '<p class="cit__claim">' + esc(c.claim) + '</p>' : '') +
+            (c.reason ? '<p class="cit__why">' + esc(c.reason) + '</p>' : '') +
+            '</div>';
+        }).join('');
+      }
+    }
+    h += '</div></details>';
+
+    // ---- level 3: the raw record, same idiom as the Selection pane
+    h += '<details class="step"><summary>Raw response <span class="step__lvl">level 3</span></summary>' +
+      '<pre class="raw">' + esc(JSON.stringify(res, null, 1)) + '</pre></details>';
+
+    h += '</div>';
+    host.innerHTML = h;
+
+    // ---- the map answers: apply this response's own view, live, right now
+    if (sc.atlas_view) applyAtlasView(sc.atlas_view);
+
+    // ---- arm the replay over the same path the map is now showing
+    armReplay(path);
+
+    Array.prototype.forEach.call(host.querySelectorAll('[data-goto]'), function (el) {
+      el.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        select(el.getAttribute('data-goto'), true);
+      });
+    });
+    var tv = $('ask-traverse');
+    if (tv) {
+      var jump = function (li) {
+        if (!li) return;
+        replayStop();
+        replayGoto(parseInt(li.getAttribute('data-i'), 10));
+      };
+      tv.addEventListener('click', function (ev) {
+        jump(ev.target.closest ? ev.target.closest('.tv') : null);
+      });
+      tv.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        var li = ev.target.closest ? ev.target.closest('.tv') : null;
+        if (li) { ev.preventDefault(); jump(li); }
+      });
+    }
+    var cv = $('ask-copy-view');
+    if (cv) cv.addEventListener('click', function () {
+      var u = safeURL(sc.atlas_view);
+      copyWithFeedback(u ? u.href : String(sc.atlas_view), cv, $('ask-copy-view-lab'));
+    });
+    var pb = $('ask-replay-play');
+    if (pb) pb.addEventListener('click', function () {
+      if (replay && replay.playing) replayStop(); else replayPlay();
+    });
+    var pv = $('ask-replay-prev');
+    if (pv) pv.addEventListener('click', function () { replayStop(); replayGoto((replay ? replay.i : 0) - 1); });
+    var nx = $('ask-replay-next');
+    if (nx) nx.addEventListener('click', function () { replayStop(); replayGoto((replay ? replay.i : -1) + 1); });
+  }
+
+  /* Apply an atlas_view in place — year, selection, constellation — with no
+     reload. Layer toggles in the link are deliberately ignored: which layers
+     you have on is your setting, and an answer has no business reaching in and
+     switching them off. */
+  function applyAtlasView(v) {
+    var u = safeURL(v);
+    if (!u) return false;
+    var p = u.searchParams;
+
+    stopWalk();
+
+    var qy = parseInt(p.get('y'), 10);
+    if (!isFinite(qy)) qy = parseInt(p.get('year'), 10);
+    if (isFinite(qy)) year = clamp(qy, YMIN, YMAX);
+
+    var grammar = p.get('grammar');
+    var nodesParam = p.get('nodes');
+    if (grammar && nodesParam) {
+      var ids = nodesParam.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      if (ids.length) {
+        constellation = { grammar: grammar, nodes: ids };
+        constellationDismissed = false;
+      }
+    }
+
+    var sel = p.get('sel');
+    if (sel && bars[sel]) selected = sel;
+
+    renderDetail();
+    renderPrefill();
+    applyConstellationUI();
+    paint();
+    if (selected) scrollBarIntoView(selected);
+    scheduleURLUpdate();
+    return true;
+  }
+
+  function copyWithFeedback(text, btn, labEl) {
+    if (!btn || !labEl) return;
+    var base = labEl.getAttribute('data-base') || labEl.textContent;
+    labEl.setAttribute('data-base', base);
+    var report = function (ok) {
+      labEl.textContent = ok ? 'Copied!' : 'Copy failed';
+      btn.classList.toggle('linkbtn--ok', ok);
+      setTimeout(function () {
+        labEl.textContent = base;
+        btn.classList.remove('linkbtn--ok');
+      }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { report(true); },
+        function () { fallbackCopy(text, report); });
+    } else {
+      fallbackCopy(text, report);
+    }
+  }
+
+  // ----------------------------------------------------------- ask: replay
+
+  /* Replay v0 (plan §18.1c). The stations are the response's own path; playing
+     it simply re-serves the constellation one node longer each tick, so the
+     glow, the arcs and the dimming are the exact machinery a deep link uses.
+     No fetches, no recomputation — the record is the animation. */
+  function armReplay(path) {
+    replayStop();
+    if (!path || !path.nodes.length) { replay = null; syncReplayUI(); return; }
+    replay = {
+      grammar: path.grammar || 'bound nodes',
+      stations: path.nodes.map(function (id) {
+        return { id: id, known: !!bars[id], m: byId[id] || null };
+      }),
+      i: path.nodes.length - 1,          // the answer lands on the full path
+      timer: null,
+      playing: false,
+      /* While a replay is stepping, the caption narrates and the banner would
+         only say the same thing with a smaller number, so it is suppressed.
+         `bannerWas` remembers the reader's own choice, captured once on the
+         way in — re-reading it mid-replay would latch the suppressed value
+         and the banner would never come back. */
+      suppressing: false,
+      bannerWas: constellationDismissed
+    };
+    renderCaption(null);
+    syncReplayUI();
+  }
+
+  function replayStop() {
+    if (!replay) return;
+    if (replay.timer) { clearInterval(replay.timer); replay.timer = null; }
+    replay.playing = false;
+    syncReplayUI();
+  }
+
+  function replayPlay() {
+    if (!replay || !replay.stations.length) return;
+    stopWalk();
+    if (replay.i >= replay.stations.length - 1) replay.i = -1;
+    replay.playing = true;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var everyMs = reduce ? 1500 : 950;
+    replayGoto(replay.i + 1);
+    replay.timer = setInterval(function () {
+      if (!replay) return;
+      if (replay.i >= replay.stations.length - 1) { replayFinish(); return; }
+      replayGoto(replay.i + 1);
+    }, everyMs);
+    syncReplayUI();
+  }
+
+  function replayGoto(i) {
+    if (!replay || !replay.stations.length) return;
+    replay.i = clamp(i, 0, replay.stations.length - 1);
+    var upto = replay.stations.slice(0, replay.i + 1).map(function (s) { return s.id; });
+    constellation = { grammar: replay.grammar, nodes: upto };
+    if (!replay.suppressing) {
+      replay.bannerWas = constellationDismissed;
+      replay.suppressing = true;
+    }
+    constellationDismissed = true;
+    applyConstellationUI();
+    paint();
+    var st = replay.stations[replay.i];
+    if (st.known) scrollBarIntoView(st.id);
+    renderCaption(st);
+    syncReplayUI();
+    var ans = $('ans');
+    if (ans) ans.classList.remove('ans--landed');
+  }
+
+  function replayFinish() {
+    if (!replay) return;
+    if (replay.timer) { clearInterval(replay.timer); replay.timer = null; }
+    replay.playing = false;
+    replay.i = replay.stations.length - 1;
+    constellation = { grammar: replay.grammar, nodes: replay.stations.map(function (s) { return s.id; }) };
+    if (replay.suppressing) {
+      constellationDismissed = replay.bannerWas;
+      replay.suppressing = false;
+    }
+    applyConstellationUI();
+    paint();
+    scheduleURLUpdate();
+    var cap = $('ask-replay-cap');
+    if (cap) {
+      cap.className = 'replay__cap replay__cap--done';
+      cap.textContent = 'traverse complete — the pronouncement stands on ' +
+        replay.stations.length + ' station' + (replay.stations.length === 1 ? '' : 's') + '.';
+    }
+    // it finishes on the pronouncement — bring it back into view
+    var ans = $('ans');
+    var scroller = $('ask');
+    if (ans) ans.classList.add('ans--landed');
+    if (ans && scroller && ans.offsetTop) {
+      scroller.scrollTop = Math.max(0, ans.offsetTop - 12);
+    }
+    syncReplayUI();
+  }
+
+  function renderCaption(st) {
+    var cap = $('ask-replay-cap');
+    if (!cap) return;
+    cap.className = 'replay__cap';
+    clear(cap);
+    if (!st) {
+      cap.appendChild(document.createTextNode(
+        'The map is showing the whole path. Replay walks it station by station.'));
+      return;
+    }
+    if (!st.m) {
+      var b0 = document.createElement('b');
+      b0.textContent = shortName(st.id);
+      cap.appendChild(b0);
+      var w0 = document.createElement('span');
+      w0.className = 'rc-win';
+      w0.textContent = 'not in this corpus';
+      cap.appendChild(w0);
+      return;
+    }
+    var b = document.createElement('b');
+    b.textContent = st.m.name || st.m.id;
+    cap.appendChild(b);
+    var era = document.createElement('i');
+    era.className = 'd-era d-era--' + (st.m.era || 'XX');
+    era.textContent = st.m.era || '??';
+    cap.appendChild(era);
+    var w = document.createElement('span');
+    w.className = 'rc-win';
+    w.textContent = windowText(st.m);
+    cap.appendChild(w);
+  }
+
+  function syncReplayUI() {
+    var play = $('ask-replay-play');
+    var prev = $('ask-replay-prev');
+    var next = $('ask-replay-next');
+    var count = $('ask-replay-count');
+    var n = replay ? replay.stations.length : 0;
+    if (play) {
+      play.textContent = (replay && replay.playing)
+        ? '⏸ Pause'
+        : ((replay && replay.i >= n - 1) ? '↻ Replay the path' : '▶ Replay the path');
+      play.disabled = !n;
+    }
+    if (prev) prev.disabled = !n || (replay.i <= 0);
+    if (next) next.disabled = !n || (replay.i >= n - 1);
+    if (count) count.textContent = n ? ('station ' + (replay.i + 1) + ' / ' + n) : '';
+    var tv = $('ask-traverse');
+    if (tv) {
+      Array.prototype.forEach.call(tv.querySelectorAll('.tv'), function (li) {
+        var i = parseInt(li.getAttribute('data-i'), 10);
+        li.classList.toggle('is-now', !!replay && i === replay.i);
+        li.classList.toggle('is-past', !!replay && i < replay.i);
+      });
+    }
+  }
+
+  // ------------------------------------------------------------- ask: wire
+
+  function initAsk() {
+    var sel = $('ask-narrator');
+    if (sel) {
+      var opts = '<option value="">by year — the era\'s own voice</option>';
+      NARRATORS.forEach(function (n) {
+        opts += '<option value="' + esc(n.id) + '">' + esc(n.name) + ' · ' + n.from + '–' + n.to + '</option>';
+      });
+      sel.innerHTML = opts;
+    }
+    setAskMode('query');
+    setToggleBtn('tgl-ask', askOpen);
+    $('stage').classList.toggle('has-ask', askOpen);
+    var host = $('ask');
+    if (host) host.hidden = !askOpen;
+    renderPrefill();
+    syncSendState();
+  }
+
+  function wireAsk() {
+    var t = $('tgl-ask');
+    if (t) t.addEventListener('click', function () { setAskOpen(!askOpen); });
+    var c = $('ask-close');
+    if (c) c.addEventListener('click', function () { setAskOpen(false); });
+    var mq = $('ask-mode-query');
+    if (mq) mq.addEventListener('click', function () { setAskMode('query'); });
+    var ms = $('ask-mode-story');
+    if (ms) ms.addEventListener('click', function () { setAskMode('story'); });
+    var nar = $('ask-narrator');
+    if (nar) nar.addEventListener('change', renderNarratorNote);
+    var send = $('ask-send');
+    if (send) send.addEventListener('click', doAsk);
+    var q = $('ask-q');
+    if (q) {
+      q.addEventListener('input', syncSendState);
+      // Enter makes a paragraph; ⌘/Ctrl+Enter sends. This is a form for a
+      // question, not a chat box, and it should not behave like one.
+      q.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); doAsk(); }
+      });
+    }
+  }
+
   // ------------------------------------------------------------------ boot
 
   function boot() {
@@ -1603,6 +2418,7 @@
       renderTopography();
       renderBriefs();
       renderDetail();
+      initAsk();                    // ask cartouche: narrator menu, mode, prefill
       paint();
       applyConstellationUI();       // banner for `grammar` + `nodes`, if present
       wire();
