@@ -60,6 +60,25 @@ MAX_EMERGENCE_TRIGGER_CHARS = 240
 MAX_EMERGENCE_TRIGGERS = 6
 MAX_EMERGENCE_CARDS = 8
 MAX_EMERGENCE_TENSIONS = 8
+MAX_EMERGENCE_FORMED_ON = 8
+MAX_DISCRIMINATOR_CHARS = 240
+MAX_SUCCESSOR_CHARS = 160
+
+# The Atlas is a prophecy instrument: the map reaches this far past its own
+# generation date whatever the data says, so a deep-future claim has somewhere
+# to land and the walk has somewhere to go. Raised from 100 (2026-08-11) when
+# the ledger began sealing candidates out to the 2500s.
+FUTURE_HORIZON_YEARS = 500
+
+# Registry `kind`s. The first two are Divergence Ledger entries and belong on
+# the axis rail as horizon pins; the last two are map claims — an arrival and a
+# death — and belong in their own layers, not among the pins.
+LEDGER_KINDS = ("prediction", "prophecy")
+EMERGENCE_KIND = "emergence"
+TERMINATION_KIND = "termination"
+
+EMERGENCE_DOMAINS = ("tech", "politics", "economy", "ecology", "culture")
+TERMINATION_MODES = ("sublimation", "zombie", "succession", "rupture")
 
 _LEDGER_TABLES = ("prime_movers", "tensions", "briefs")
 
@@ -448,8 +467,20 @@ def build_briefs_export(
 
 
 def build_ledger_export(registry_entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Divergence Ledger entries only.
+
+    ``registry.jsonl`` also carries ``emergence`` and ``termination`` seals —
+    map claims, exported to their own layers below. They are not ledger entries
+    and must not become horizon pins: the axis rail holds a handful of sealed
+    horizons a reader can actually click, and forty more diamonds would turn it
+    into a picket fence. An entry with no recognised ``kind`` is kept, because
+    the registry predates the field and every legacy row must still render.
+    """
     out: list[dict[str, Any]] = []
     for entry in registry_entries:
+        kind = _enum_value(entry.get("kind"))
+        if kind in (EMERGENCE_KIND, TERMINATION_KIND):
+            continue
         out.append(
             {
                 "_seq": _to_int(entry.get("seq")) or 0,  # sort key only
@@ -528,21 +559,100 @@ def _forward_year(text: Any) -> int | None:
     return int(m.group(1)) if m else None
 
 
+def _sidecar_of(entry: dict[str, Any]) -> dict[str, Any]:
+    sidecar = entry.get("sidecar")
+    return sidecar if isinstance(sidecar, dict) else {}
+
+
+def _pick(entry: dict[str, Any], *keys: str) -> Any:
+    """First non-empty value among ``keys``, looked up at the top level of the
+    seal and then inside its ``sidecar``.
+
+    WS3 seals the new fields; whether a given field lands beside ``entry_id`` or
+    inside ``sidecar`` is the sealer's business and has moved once already. This
+    exporter reads both rather than pinning a shape it does not own.
+    """
+    sidecar = _sidecar_of(entry)
+    for src in (entry, sidecar):
+        for key in keys:
+            v = src.get(key)
+            if v is not None and v != "" and v != []:
+                return v
+    return None
+
+
+def _window_of(entry: dict[str, Any]) -> dict[str, Any]:
+    w = _pick(entry, "window")
+    return w if isinstance(w, dict) else {}
+
+
+def _one_of(value: Any, allowed: tuple[str, ...]) -> str | None:
+    """A declared enum value, or ``None``. An unrecognised string is dropped
+    rather than passed through: the UI draws a lane per domain and a glyph per
+    mode, and inventing either from a typo would draw a claim nobody sealed."""
+    v = _enum_value(value)
+    if v is None:
+        return None
+    v = str(v).strip().lower()
+    return v if v in allowed else None
+
+
+def _normalize_formed_on(value: Any) -> list[str]:
+    """Rewrite ``formed_on`` references into the Atlas id space.
+
+    A seal names its parents as ``machine:<card-id>`` (a surveyed machine) or
+    ``candidate:<seal-entry-id>`` (another candidate — this is what makes a
+    chain). Candidates are exported as ``emg:<entry_id>``, so the second form is
+    rewritten here; doing it in the UI would leave two id spaces on one map.
+    """
+    if not isinstance(value, (list, tuple)):
+        return []
+    out: list[str] = []
+    for raw in value:
+        if not raw:
+            continue
+        ref = str(raw).strip()
+        if ref.startswith("candidate:"):
+            ref = "emg:" + ref[len("candidate:"):]
+        elif ref.startswith("emergence:"):
+            ref = "emg:" + ref[len("emergence:"):]
+        if ref and ref not in out:
+            out.append(ref)
+    return out[:MAX_EMERGENCE_FORMED_ON]
+
+
+def _triggers_of(entry: dict[str, Any]) -> list[str]:
+    raw = _pick(entry, "triggers", "resolution_criteria") or []
+    if not isinstance(raw, (list, tuple)):
+        raw = [raw]
+    out: list[str] = []
+    for t in raw:
+        if not t:
+            continue
+        text = _truncate(t if isinstance(t, str) else str(t), MAX_EMERGENCE_TRIGGER_CHARS)
+        if text:
+            out.append(text)
+    return out[:MAX_EMERGENCE_TRIGGERS]
+
+
 def _sealed_emergence_year(entry: dict[str, Any]) -> tuple[int | None, str | None]:
     """``(year, how_it_was_derived)`` for one sealed registry entry."""
     horizon = _to_int(entry.get("horizon_year"))
     shape = _enum_value(entry.get("shape"))
 
-    if shape == "dated" and horizon is not None:
-        return horizon, "horizon_year"
-
-    sidecar = entry.get("sidecar")
-    window = sidecar.get("window") if isinstance(sidecar, dict) else None
-    if isinstance(window, dict):
-        for key in ("year", "opening_year", "horizon_year", "opens_by"):
+    # A window block wins over the horizon: the 2026-08-11 emergence seal states
+    # its arrival as `window.opens_by` and carries no horizon at all.
+    window = _window_of(entry)
+    if window:
+        for key in ("opens_by", "year", "opening_year", "horizon_year"):
             y = _to_int(window.get(key))
             if y is not None:
                 return y, f"window.{key}"
+
+    if shape == "dated" and horizon is not None:
+        return horizon, "horizon_year"
+
+    if window:
         for key in ("opening_signal", "closing_condition"):
             y = _forward_year(window.get(key))
             if y is not None:
@@ -566,37 +676,132 @@ def _emergence_from_sealed(entry: dict[str, Any]) -> dict[str, Any] | None:
     if year is None:
         return None
 
-    sidecar = entry.get("sidecar") if isinstance(entry.get("sidecar"), dict) else {}
-    criteria = [str(c) for c in (entry.get("resolution_criteria") or []) if c]
-    window = sidecar.get("window") if isinstance(sidecar.get("window"), dict) else {}
+    sidecar = _sidecar_of(entry)
+    window = _window_of(entry)
+    triggers = _triggers_of(entry)
+    summary = window.get("opening_signal") or (triggers[0] if triggers else None)
 
-    triggers = [
-        _truncate(c, MAX_EMERGENCE_TRIGGER_CHARS)
-        for c in criteria[:MAX_EMERGENCE_TRIGGERS]
-    ]
-    summary = window.get("opening_signal") or (criteria[0] if criteria else None)
+    closes = _to_int(window.get("closes_by"))
+    # A window that shuts before it opens is a bad seal, not a zero-width claim.
+    if closes is not None and closes <= year:
+        closes = None
 
     return {
         "id": f"emg:{entry_id}",
-        "label": sidecar.get("title") or entry_id,
+        "label": _pick(entry, "label", "title") or entry_id,
         "year": year,
+        "closes": closes,
+        "domain": _one_of(_pick(entry, "domain"), EMERGENCE_DOMAINS),
+        "formed_on": _normalize_formed_on(_pick(entry, "formed_on")),
         "provenance": "sealed",
         "status": entry.get("status") or "published",
         "kind": entry.get("kind"),
         "shape": _enum_value(entry.get("shape")),
-        "target": sidecar.get("target_machine_id"),
-        "claim": _truncate(entry.get("text"), MAX_EMERGENCE_CLAIM_CHARS),
+        "target": _pick(entry, "target_machine_id", "target_card_id"),
+        "claim": _truncate(_pick(entry, "claim", "text"), MAX_EMERGENCE_CLAIM_CHARS),
         "trigger": _truncate(summary, MAX_EMERGENCE_TRIGGER_CHARS),
         "triggers": triggers,
-        "armed": _to_float(entry.get("armed_fraction")),
-        "prob": _to_float(entry.get("probability")),
+        "discriminator": _truncate(
+            _pick(entry, "discriminator", "counterfactual_discriminator"),
+            MAX_DISCRIMINATOR_CHARS,
+        ),
+        "armed": _to_float(_pick(entry, "armed_fraction")),
+        "prob": _to_float(_pick(entry, "probability")),
         "cards": sorted({str(c) for c in (entry.get("cited_card_ids") or []) if c})[
             :MAX_EMERGENCE_CARDS
         ],
         "tensions": [],
+        "atlas_view": _pick(entry, "atlas_view"),
         "source": f"registry:{entry_id}",
         "derived": derived,
     }
+
+
+# --------------------------------------------------------------------------- #
+# terminations.json                                                           #
+# --------------------------------------------------------------------------- #
+
+"""Predicted ends — the other half of a populated future.
+
+``emergence.json`` puts arrivals in the prophecy zone; without this layer every
+machine alive at the generation year runs open-ended to the right edge of the
+map forever, which is a claim in itself and not one the corpus makes. A
+``termination`` seal names a card, a window it is claimed to end inside, and the
+*mode* of that ending — which is the part worth drawing, since a machine that
+sublimates into its substrate and one that ruptures leave very different worlds
+behind them.
+
+Nothing here is a record. The UI draws all of it in the dashed, hollow grammar
+it reserves for predictions, and the exporter never manufactures a window: a
+seal with no ``opens_by`` contributes nothing.
+"""
+
+
+def _termination_from_sealed(entry: dict[str, Any]) -> dict[str, Any] | None:
+    entry_id = entry.get("entry_id")
+    if not entry_id:
+        return None
+    target = _pick(entry, "target_card_id", "target_machine_id", "target")
+    if not target:
+        return None
+
+    window = _window_of(entry)
+    opens = _to_int(window.get("opens_by"))
+    if opens is None:
+        opens = _to_int(window.get("year")) or _to_int(entry.get("horizon_year"))
+    if opens is None:
+        return None
+    closes = _to_int(window.get("closes_by"))
+    if closes is not None and closes <= opens:
+        closes = None
+
+    return {
+        "id": f"trm:{entry_id}",
+        "target": str(target),
+        "opens": opens,
+        "closes": closes,
+        "mode": _one_of(_pick(entry, "mode"), TERMINATION_MODES),
+        "successor": _truncate(
+            _pick(entry, "successor_hint", "successor"), MAX_SUCCESSOR_CHARS
+        ),
+        "claim": _truncate(_pick(entry, "claim", "text"), MAX_EMERGENCE_CLAIM_CHARS),
+        "discriminator": _truncate(
+            _pick(entry, "discriminator", "counterfactual_discriminator"),
+            MAX_DISCRIMINATOR_CHARS,
+        ),
+        "triggers": _triggers_of(entry),
+        "prob": _to_float(_pick(entry, "probability")),
+        "armed": _to_float(_pick(entry, "armed_fraction")),
+        "status": entry.get("status") or "published",
+        "atlas_view": _pick(entry, "atlas_view"),
+        "source": f"registry:{entry_id}",
+    }
+
+
+def build_terminations(registry_entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One row per sealed ``termination``, sorted by ``(opens, id)``.
+
+    A card named by two termination seals keeps only the first by that order —
+    a machine has one predicted end, and drawing two contradictory ones on the
+    same bar would say the corpus believes both.
+    """
+    out: list[dict[str, Any]] = []
+    for entry in registry_entries:
+        if _enum_value(entry.get("kind")) != TERMINATION_KIND:
+            continue
+        rec = _termination_from_sealed(entry)
+        if rec is not None:
+            out.append(rec)
+    out.sort(key=lambda r: (r["opens"], r["id"]))
+
+    seen: set[str] = set()
+    deduped: list[dict[str, Any]] = []
+    for rec in out:
+        if rec["target"] in seen:
+            continue
+        seen.add(rec["target"])
+        deduped.append(rec)
+    return deduped
 
 
 def _emergence_from_brief(
@@ -633,6 +838,13 @@ def _emergence_from_brief(
         "id": f"emg:{brief_id}",
         "label": f"{era_phase or 'brief'} — window opens",
         "year": year,
+        "closes": None,
+        "domain": None,
+        "formed_on": [],
+        "discriminator": _truncate(
+            window.get("counterfactual_discriminator"), MAX_DISCRIMINATOR_CHARS
+        ),
+        "atlas_view": None,
         "provenance": "brief",
         "status": "unsealed",
         "kind": "brief",
@@ -669,6 +881,9 @@ def build_emergence(
 
     out: list[dict[str, Any]] = []
     for entry in registry_entries:
+        # a termination is a claim about an existing card's end, not an arrival
+        if _enum_value(entry.get("kind")) == TERMINATION_KIND:
+            continue
         rec = _emergence_from_sealed(entry)
         if rec is not None:
             out.append(rec)
@@ -706,11 +921,11 @@ def build_meta(
         manifest_hash = corpus_manifest_hash(digests) if digests else None
     generated_str = generated or datetime.now(timezone.utc).date().isoformat()
     # The Atlas is a prophecy instrument, not a chronicle: the map must reach
-    # ≥100 years past the generation date (user direction 2026-08-09) so
-    # ledger horizon pins and prophecy views have somewhere to live. Data may
-    # push it further (LM cards / horizons beyond that window).
+    # FUTURE_HORIZON_YEARS past the generation date (user direction 2026-08-09,
+    # widened 2026-08-11) so ledger horizon pins, emergence windows and
+    # termination windows all have somewhere to live. Data may push it further.
     generated_year = int(generated_str[:4])
-    future_floor = generated_year + 100
+    future_floor = generated_year + FUTURE_HORIZON_YEARS
     data_max = max(years) if years else None
     return {
         "generated": generated_str,
@@ -778,7 +993,9 @@ def export_atlas(
         prime_mover_rows,
         floor_year=int(generated_str[:4]),
     )
+    terminations = build_terminations(registry_entries)
 
+    chained = sum(1 for e in emergence if e.get("formed_on"))
     counts = {
         "machines": len(machines),
         "couplings": len(couplings),
@@ -791,13 +1008,24 @@ def export_atlas(
         "emergence": len(emergence),
         "emergence_sealed": sum(1 for e in emergence if e["provenance"] == "sealed"),
         "emergence_brief": sum(1 for e in emergence if e["provenance"] == "brief"),
+        "emergence_chained": chained,
+        "terminations": len(terminations),
     }
-    # An emergence year past the +100y floor must widen the map, or the record
-    # would be pinned to the right edge with nowhere to sit.
+    # Any year a claim names must widen the map, or the record would be pinned
+    # to the right edge with nowhere to sit — window closings included.
+    horizon_years: list[int] = []
+    for e in emergence:
+        horizon_years.append(e["year"])
+        if e.get("closes") is not None:
+            horizon_years.append(e["closes"])
+    for t in terminations:
+        horizon_years.append(t["opens"])
+        if t.get("closes") is not None:
+            horizon_years.append(t["closes"])
     meta = build_meta(
         cards, machines, counts,
         generated=generated_str,
-        extra_years=[e["year"] for e in emergence],
+        extra_years=horizon_years,
     )
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -809,6 +1037,7 @@ def export_atlas(
     _write_compact(out_dir / "briefs.json", briefs)
     _write_compact(out_dir / "ledger.json", ledger)
     _write_compact(out_dir / "emergence.json", emergence)
+    _write_compact(out_dir / "terminations.json", terminations)
     _write_pretty(out_dir / "meta.json", meta)
 
     return meta
