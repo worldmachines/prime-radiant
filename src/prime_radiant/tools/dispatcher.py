@@ -42,12 +42,21 @@ class ToolContext:
         in ``data/reasoning_traces/{trace_id}.jsonl``.
     ref_year:
         Reference year used by query tools that need a "now" (see §8 of
-        docs/CARD_TO_KG.md).
+        docs/CARD_TO_KG.md). On a hindcast run the trunk sets this to the
+        pivot year, so a tool's "now" is the year the run is standing in.
+    redactor:
+        Optional post-filter over query-tool responses, duck-typed as
+        ``redact(tool_name, response) -> response``. ``None`` (the default) is
+        the normal path and costs nothing. The trunk attaches
+        :class:`prime_radiant.trunk.hindcast.HindcastRedactor` here when a run
+        is a hindcast, which is how the pivot-year filter reaches the tools
+        without ``prime_radiant.tools`` importing anything from the trunk.
     """
 
     duckdb_conn: Any
     trace_id: str
     ref_year: int = 2026
+    redactor: Any = None
 
 
 _CITE_PREFIX = "cite_"
@@ -196,4 +205,12 @@ def dispatch(tool_call: dict, context: ToolContext) -> dict:
                 "message": f"{type(exc).__name__}: {exc}",
             }
         }
-    return {"result": result}
+    envelope = {"result": result}
+    # A retrieval that reaches past the run's own horizon is filtered here, at
+    # the one point every query passes through. ``cite_*`` is exempt: it logs a
+    # claim about a card the model already named, and rewriting a citation
+    # would falsify the trace rather than protect it.
+    redactor = getattr(context, "redactor", None)
+    if redactor is not None and not name.startswith(_CITE_PREFIX):
+        envelope = redactor.redact(name, envelope)
+    return envelope
