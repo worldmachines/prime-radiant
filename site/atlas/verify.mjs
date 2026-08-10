@@ -102,6 +102,12 @@ async function load(query, opts = {}) {
   w.prompt = () => null;
   w.document.execCommand = () => true;
 
+  // Each jsdom gets its own localStorage, so "remembered across visits" is
+  // tested by seeding the store a returning reader would already have.
+  if (opts.storage) {
+    for (const [k, v] of Object.entries(opts.storage)) w.localStorage.setItem(k, v);
+  }
+
   w.eval(fs.readFileSync(path.join(HERE, 'app.js'), 'utf8'));
 
   await waitFor(() => w.document.getElementById('corpus-line').textContent !== 'loading…', 3000,
@@ -140,6 +146,28 @@ function classesOf(d, id) {
   return g ? g.getAttribute('class') : '(no such bar)';
 }
 function nBars(d) { return d.querySelectorAll('#map .m').length; }
+
+function candClasses(d, id) {
+  const g = d.querySelector('.cand[data-id="' + id + '"]');
+  return g ? g.getAttribute('class') : '(no such candidate)';
+}
+function nHere(d) { return d.querySelectorAll('#map .cand--here').length; }
+
+function setYear(w, $, y) {
+  type(w, $('year-input'), String(y));
+  $('year-input').dispatchEvent(new w.Event('change', { bubbles: true }));
+}
+
+/* jsdom has no layout engine, so a frame narrower than its content has to be
+   declared rather than measured. These shadow the zero-valued getters with the
+   numbers a 390px phone would produce against MIN_MAP_W = 760. */
+function fakeViewport(el, { clientWidth, scrollWidth, clientHeight = 400 }) {
+  Object.defineProperty(el, 'clientWidth', { value: clientWidth, configurable: true });
+  Object.defineProperty(el, 'clientHeight', { value: clientHeight, configurable: true });
+  if (scrollWidth !== undefined) {
+    Object.defineProperty(el, 'scrollWidth', { value: scrollWidth, configurable: true });
+  }
+}
 
 // ============================================================== the run
 
@@ -677,6 +705,218 @@ let queryPage = null;
   })(), p.$('ask-narrator-note').textContent);
   eq('and the pivot in the context line follows too',
     p.$('ask-ctx').textContent, 'story head · pivot 2200 · /api/ask');
+}
+
+/* ------------------------------------------------------------------------
+   11. The walk reaches the end of the map.
+
+   It did not. The walk read its position back out of `year`, which setYear
+   rounds to a whole year, so wherever one step advanced under half a year the
+   rounding cancelled it and the next tick started from the same integer. The
+   2000–2050 band is the widest allocation on the warped scale (0.48 years per
+   step), so every walk stopped dead on the doorstep of the prophecy zone.
+   ------------------------------------------------------------------------ */
+{
+  sec('11. The walk crosses the present and reaches year_max');
+  const { w, $ } = await load('?fixture=1&y=2026');
+
+  const yearNow = () => parseInt($('year-input').value, 10);
+  eq('starts on the year asked for', yearNow(), 2026);
+
+  click(w, $('tgl-walk'));
+  eq('Walk is running', $('tgl-walk').textContent, 'Stop');
+  await waitFor(() => yearNow() > 2026, 2000, 'the walk never left 2026 — it is stalling again');
+  ok('the walk leaves 2026', yearNow() > 2026, yearNow());
+  await waitFor(() => yearNow() >= 2040, 6000, 'the walk never crossed the dense 2000–2050 band');
+  ok('and crosses the dense band into the future zone', yearNow() >= 2040, yearNow());
+  click(w, $('tgl-walk'));
+  eq('pressing it again stops it', $('tgl-walk').textContent, 'Walk');
+
+  const b = await load('?fixture=1&y=2350');
+  click(b.w, b.$('tgl-walk'));
+  await waitFor(() => b.$('tgl-walk').textContent === 'Walk', 6000, 'the walk never finished');
+  eq('it ends on meta.year_max, not on the present', b.$('year-input').value, '2400');
+
+  const c = await load('?fixture=1&y=2400');
+  click(c.w, c.$('tgl-walk'));
+  await waitFor(() => parseInt(c.$('year-input').value, 10) < 2000, 2000,
+    'Walk at the far end did nothing');
+  ok('Walk pressed at the far end starts the map over',
+    parseInt(c.$('year-input').value, 10) < 2000, c.$('year-input').value);
+  click(c.w, c.$('tgl-walk'));
+}
+
+/* ------------------------------------------------------------------------
+   12. Emergence candidates — the prophecy zone gets inhabitants.
+   ------------------------------------------------------------------------ */
+{
+  sec('12. Emergence candidates appear as the walk reaches them');
+  const { w, d, $ } = await load('?fixture=1&y=1650');
+
+  eq('nine layers load, emergence among them',
+    $('layer-status').textContent, '9 layers loaded');
+  eq('three candidates drawn', d.querySelectorAll('#map .cand').length, 3);
+  eq('they get a lane of their own, marked ??',
+    d.querySelector('.lane-lab--PZ') ? d.querySelector('.lane-lab--PZ').textContent : '(none)', '??');
+  ok('the lane counts candidates, not cards',
+    Array.from(d.querySelectorAll('.lane-count')).some((t) => t.textContent === '3 candidates'),
+    Array.from(d.querySelectorAll('.lane-count')).map((t) => t.textContent).join(' | '));
+  eq('none has a machine life-bar in it', d.querySelectorAll('#map .cand .m-bar').length, 0);
+  eq('at 1650 none has been reached', nHere(d), 0);
+  eq('the fourteen life-bars are untouched', nBars(d), 14);
+
+  setYear(w, $, 2050);
+  eq('at 2050 the 2040 candidate has arrived', nHere(d), 1);
+  ok('and it is marked as freshly reached',
+    /cand--here/.test(candClasses(d, 'emg:ldg-2026-001')) &&
+    /cand--fresh/.test(candClasses(d, 'emg:ldg-2026-001')),
+    candClasses(d, 'emg:ldg-2026-001'));
+  ok('sealed provenance is on the class, not the colour alone',
+    /cand--sealed/.test(candClasses(d, 'emg:ldg-2026-001')), candClasses(d, 'emg:ldg-2026-001'));
+  ok('the future label reports the count',
+    /1 of 3 candidates reached/.test($('future-lab-text').textContent),
+    $('future-lab-text').textContent);
+  eq('and so does the readout, where the reader is looking', $('n-pred').textContent, '1 / 3');
+  eq('the readout counter is shown because there are candidates', $('pred-wrap').hidden, false);
+  // the name is written on the surveyed side; writing rightward from a
+  // right-edge pin truncated every label to a stub
+  ok('candidate labels read leftward from the pin, whole',
+    Array.from(d.querySelectorAll('#map .cand-lab')).every((t) =>
+      t.getAttribute('text-anchor') === 'end' && parseFloat(t.getAttribute('x')) > 0 &&
+      !/…/.test(t.textContent)),
+    Array.from(d.querySelectorAll('#map .cand-lab'))
+      .map((t) => t.getAttribute('text-anchor') + ':' + t.textContent).join(' | '));
+
+  setYear(w, $, 2100);
+  eq('at 2100 two have arrived', nHere(d), 2);
+  setYear(w, $, 2200);
+  eq('at 2200 all three have', nHere(d), 3);
+  ok('the brief-derived one carries its own provenance class',
+    /cand--brief/.test(candClasses(d, 'emg:brief:LM:liveness_coupling:compounding')),
+    candClasses(d, 'emg:brief:LM:liveness_coupling:compounding'));
+
+  // selecting one opens a panel that is not a machine panel
+  click(w, d.querySelector('.cand[data-id="emg:ldg-2026-001"]'));
+  const det = $('detail').textContent;
+  ok('the panel says predicted', /predicted/.test($('detail').innerHTML), det.slice(0, 80));
+  ok('names the claim', /strategic reserve/.test(det));
+  ok('warns it is not a surveyed machine', /Not a surveyed machine/.test(det));
+  eq('lists the trigger set', $('detail').querySelectorAll('.cand-trigs li').length, 3);
+  ok('shows the armed fraction', /0\.62/.test(det), det.slice(0, 200));
+  ok('and points at the machine it names',
+    /machine:capture-resistant-ai-infrastructure-class/.test($('detail').innerHTML));
+  eq('no raw card is offered — there is no card',
+    $('detail').querySelectorAll('.raw').length, 0);
+
+  click(w, $('cand-ask'));
+  eq('“ask the trunk” opens the cartouche', $('ask').hidden, false);
+  ok('with a question about this candidate, at this year',
+    /Lithography as strategic reserve/.test($('ask-q').value) && /2040/.test($('ask-q').value),
+    $('ask-q').value);
+
+  const dl = await load('?fixture=1&y=2050&sel=emg:ldg-2026-001');
+  ok('a candidate deep-links like any other selection',
+    /Lithography as strategic reserve/.test(dl.$('detail').textContent),
+    dl.$('detail').textContent.slice(0, 80));
+  await sleep(400);
+  ok('and round-trips through the URL',
+    /[?&]sel=emg(:|%3A)ldg-2026-001(&|$)/.test(dl.w.location.search), dl.w.location.search);
+}
+
+/* ------------------------------------------------------------------------
+   13. The legend folds, and stays folded.
+   ------------------------------------------------------------------------ */
+{
+  sec('13. The legend folds away and is remembered');
+  const { w, $ } = await load('?fixture=1');
+  eq('first visit on a narrow window: folded', $('legend').open, false);
+
+  $('legend').open = true;
+  $('legend').dispatchEvent(new w.Event('toggle'));
+  eq('opening it is written down', w.localStorage.getItem('atlas.legend.open'), '1');
+  $('legend').open = false;
+  $('legend').dispatchEvent(new w.Event('toggle'));
+  eq('folding it again is written down too', w.localStorage.getItem('atlas.legend.open'), '0');
+
+  const back = await load('?fixture=1', { storage: { 'atlas.legend.open': '1' } });
+  eq('a returning reader gets their own choice, not the width default',
+    back.$('legend').open, true);
+  const folded = await load('?fixture=1', { storage: { 'atlas.legend.open': '0' } });
+  eq('and a folded legend stays folded', folded.$('legend').open, false);
+}
+
+/* ------------------------------------------------------------------------
+   14. A narrow frame: the map keeps its width and the frame follows the walk.
+   ------------------------------------------------------------------------ */
+{
+  sec('14. Narrow frame — minimum map width, auto-follow, and yielding to the hand');
+  const { w, d, $ } = await load('?fixture=1&y=1650');
+
+  fakeViewport($('mapscroll'), { clientWidth: 390, scrollWidth: 760 });
+  fakeViewport($('axiswrap'), { clientWidth: 390, scrollWidth: 760, clientHeight: 64 });
+  w.dispatchEvent(new w.Event('resize'));
+  await sleep(300);
+
+  eq('the map holds MIN_MAP_W rather than shrinking', d.getElementById('map').getAttribute('width'), '760');
+  ok('and its viewBox agrees', /^0 0 760 /.test(d.getElementById('map').getAttribute('viewBox')),
+    d.getElementById('map').getAttribute('viewBox'));
+  eq('the axis is drawn to the same width', d.getElementById('axis').getAttribute('width'), '760');
+
+  setYear(w, $, 2380);
+  ok('the frame follows the year to the right', $('mapscroll').scrollLeft > 0, $('mapscroll').scrollLeft);
+  eq('and the axis rides the same offset', $('axiswrap').scrollLeft, $('mapscroll').scrollLeft);
+
+  // a pan by hand parks the follow — it must not fight the reader
+  $('mapscroll').scrollLeft = 0;
+  $('mapscroll').dispatchEvent(new w.Event('scroll'));
+  setYear(w, $, 2300);
+  eq('a hand-pan suspends auto-follow', $('mapscroll').scrollLeft, 0);
+
+  click(w, $('tgl-walk'));
+  ok('pressing Walk hands the reins back', $('mapscroll').scrollLeft > 0, $('mapscroll').scrollLeft);
+  click(w, $('tgl-walk'));
+  eq('and the walk is stopped again', $('tgl-walk').textContent, 'Walk');
+}
+
+/* ------------------------------------------------------------------------
+   15. The real export, if it is on disk: the numbers the user actually sees.
+   ------------------------------------------------------------------------ */
+if (fs.existsSync(path.join(HERE, 'data', 'meta.json'))) {
+  sec('15. The exported corpus (site/atlas/data)');
+  const meta = JSON.parse(fs.readFileSync(path.join(HERE, 'data', 'meta.json'), 'utf8'));
+  const { w, d, $ } = await load('?y=2020');
+
+  eq('the map declares the exported range',
+    $('corpus-line').textContent.indexOf(meta.year_min + '–' + meta.year_max) >= 0, true,
+    $('corpus-line').textContent);
+  eq('every exported emergence record is drawn',
+    d.querySelectorAll('#map .cand').length, meta.counts.emergence);
+  eq('none of them has been reached at 2020', nHere(d), 0);
+
+  setYear(w, $, meta.year_max);
+  eq('all of them have been reached at year_max', nHere(d), meta.counts.emergence);
+
+  setYear(w, $, meta.year_min);
+  eq('the deep past is reachable, not stacked on the gutter',
+    parseInt($('year-input').value, 10), meta.year_min);
+
+  // the warp is only honest if every place it changes is labelled
+  const axLabels = Array.from(d.querySelectorAll('#axis .ax-lab')).map((t) => t.textContent);
+  ok('the axis labels both ends of the declared range',
+    axLabels.indexOf(String(meta.year_max)) >= 0 &&
+    axLabels.indexOf(Math.abs(meta.year_min) + ' BCE') >= 0,
+    axLabels.join(' '));
+  ok('and every segment boundary in between',
+    ['1200', '1500', '1700', '1850', '1950', '2000', '2050']
+      .every((y) => axLabels.indexOf(y) >= 0),
+    axLabels.join(' '));
+
+  const walk = await load('?y=' + (meta.year_max - 40));
+  click(walk.w, walk.$('tgl-walk'));
+  await waitFor(() => walk.$('tgl-walk').textContent === 'Walk', 8000,
+    'the walk never reached the exported year_max');
+  eq('and the walk ends on the exported year_max',
+    walk.$('year-input').value, String(meta.year_max));
 }
 
 // ================================================================= report

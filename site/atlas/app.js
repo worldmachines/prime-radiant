@@ -30,7 +30,15 @@
     [2050, 2400, 0.16]
   ];
 
-  var FILES = ['meta', 'machines', 'couplings', 'tensions', 'movers', 'series', 'briefs', 'ledger'];
+  /* Data outside the band SEGMENTS describes gets its own compressed segment
+     rather than being stacked on the gutter. The 2026-08-10 export declares
+     year_min -3000 (36 cards start before 1200); without this the deep past is
+     a single unreachable pixel and the walk cannot enter it. */
+  var DEEP_PAST_WEIGHT = 0.09;
+  var DEEP_FUTURE_WEIGHT = 0.10;
+
+  var FILES = ['meta', 'machines', 'couplings', 'tensions', 'movers', 'series',
+    'briefs', 'ledger', 'emergence'];
 
   var ERAS = [
     { key: 'MM', name: 'Modernity', sub: 'dusk' },
@@ -46,6 +54,15 @@
   var PAD_R = 18;
   var AXIS_H = 64;
 
+  /* Below this the warped scale stops being a scale: 900 years of corpus
+     squeezed into a phone's width puts three centuries under one thumb. Past
+     it the map keeps its width and the frame scrolls sideways instead — which
+     is also what gives the walk something to follow. */
+  var MIN_MAP_W = 760;
+
+  var LEGEND_KEY = 'atlas.legend.open';
+  var LEGEND_WIDE_PX = 1100;    // first visit: open on a desk, folded on a phone
+
   // ----------------------------------------------------------------- state
 
   var D = {};             // loaded payloads, keyed by file name
@@ -58,8 +75,15 @@
   var lanes = [];
   var selected = null, hovered = null, openLedger = null;
   var showTensions = true, showHorizons = true, showPanel = true;
-  var walkTimer = null;
+  var walkTimer = null, walkF = 0;
   var SCALE = [];
+  var availW = 810;       // the frame's own width; mapW may exceed it
+
+  /* Horizontal auto-follow (the map is wider than the frame on small screens).
+     `followSuspended` is set the moment the reader pans the map themselves and
+     cleared when they press Walk again — the walk never wrestles the hand. */
+  var followSuspended = false;
+  var programmaticLeft = -1;
 
   /* Deep-link state (plan §18.2). `constellation` is the highlighted path a
      prophecy/deep-link arrived by: { grammar: string, nodes: [id, …] } in
@@ -116,13 +140,40 @@
     return String(id || '').replace(/^(machine|place):/, '').replace(/-/g, ' ');
   }
 
+  /* The corpus reaches back past year 1; "-1000" on an axis is a minus sign
+     waiting to be misread. Axis ticks say it in words. */
+  function yearLabel(y) {
+    y = Math.round(y);
+    return y < 0 ? (-y + ' BCE') : String(y);
+  }
+
+  function reducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function storeGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function storeSet(key, val) {
+    try { window.localStorage.setItem(key, val); } catch (e) { /* private mode; not worth a word */ }
+  }
+
   // ------------------------------------------------------------ time scale
 
   function buildScale() {
     SCALE = [];
     var kept = [], total = 0, i, s, a, b, w;
-    for (i = 0; i < SEGMENTS.length; i++) {
-      s = SEGMENTS[i];
+
+    /* SEGMENTS describes the *warp*, not the range. The corpus decides the
+       range, and it reaches outside the designed band in both directions —
+       so the band gets compressed bookends rather than a hard clip. */
+    var segs = SEGMENTS.slice();
+    var lo = segs[0][0], hi = segs[segs.length - 1][1];
+    if (YMIN < lo) segs.unshift([YMIN, lo, DEEP_PAST_WEIGHT]);
+    if (YMAX > hi) segs.push([hi, YMAX, DEEP_FUTURE_WEIGHT]);
+
+    for (i = 0; i < segs.length; i++) {
+      s = segs[i];
       a = Math.max(s[0], YMIN);
       b = Math.min(s[1], YMAX);
       if (b <= a) continue;
@@ -379,7 +430,8 @@
 
   function measure() {
     var host = $('mapscroll');
-    mapW = Math.max(360, host.clientWidth || 810);
+    availW = Math.max(320, host.clientWidth || 810);
+    mapW = Math.max(MIN_MAP_W, availW);
     GUTTER = window.innerWidth < 620 ? 58 : 92;
     document.documentElement.style.setProperty('--gutter', GUTTER + 'px');
     plotW = Math.max(160, mapW - GUTTER - PAD_R);
@@ -436,7 +488,8 @@
     var out = [];
     for (var i = 0; i < SCALE.length; i++) { out.push(SCALE[i].a); }
     out.push(SCALE[SCALE.length - 1].b);
-    var extra = [1300, 1400, 1600, 1750, 1800, 1900, 2100, 2200, 2300];
+    var extra = [-2000, -1000, 0, 500, 1000,
+      1300, 1400, 1600, 1750, 1800, 1900, 2100, 2200, 2300];
     extra.forEach(function (y) { if (y > YMIN && y < YMAX && out.indexOf(y) < 0) out.push(y); });
     out.sort(function (a, b) { return a - b; });
     return out;
@@ -451,6 +504,7 @@
 
     if (!D.machines || !D.machines.length) {
       svg.setAttribute('viewBox', '0 0 ' + mapW + ' 120');
+      svg.setAttribute('width', r2(mapW));
       svg.setAttribute('height', 120);
       svg.appendChild(S('text', {
         class: 'map-empty', x: GUTTER, y: 60
@@ -474,6 +528,18 @@
       lanes.push({ key: 'XX', name: 'unclassified', sub: '—', list: orphans, rows: packLane(orphans) });
     }
 
+    /* The prophecy zone gets a lane of its own rather than a home inside an
+       era lane. Nothing here has been surveyed into an era yet — that is the
+       claim, and a lane labelled "??" says it more honestly than a guess. */
+    var cands = candidates();
+    if (cands.length) {
+      lanes.push({
+        key: 'PZ', mark: '??', name: 'Prophecy zone', sub: 'predicted emergence',
+        list: [], cands: cands, rows: cands.length,
+        countLabel: cands.length + (cands.length === 1 ? ' candidate' : ' candidates')
+      });
+    }
+
     var total = 0;
     lanes.forEach(function (L) { total += LANE_TOP + L.rows * ROW_H + LANE_BOT; });
 
@@ -490,6 +556,7 @@
     var H = Math.max(120, y);
 
     svg.setAttribute('viewBox', '0 0 ' + mapW + ' ' + r2(H));
+    svg.setAttribute('width', r2(mapW));
     svg.setAttribute('height', r2(H));
 
     // --- defs: coupling arrowheads + the future-region hatch pattern.
@@ -517,11 +584,13 @@
     var gFuture = S('g', { id: 'g-future' });
     var gHorizon = S('g', { id: 'g-horizons' });
     var gBars = S('g', { class: 'g-bars' });
+    var gCands = S('g', { id: 'g-cands' });
     var gTension = S('g', { id: 'g-tensions' });
     var gCoup = S('g', { id: 'g-couplings' });
     var gConst = S('g', { id: 'g-constellation' });
     var gPlay = S('g', { id: 'g-play' });
-    [gLanes, gGrid, gFuture, gHorizon, gBars, gTension, gCoup, gConst, gPlay].forEach(function (g) { svg.appendChild(g); });
+    [gLanes, gGrid, gFuture, gHorizon, gBars, gCands, gTension, gCoup, gConst, gPlay]
+      .forEach(function (g) { svg.appendChild(g); });
 
     // --- lane bands + labels
     lanes.forEach(function (L, i) {
@@ -535,9 +604,10 @@
       }
       gLanes.appendChild(S('text', {
         class: 'lane-lab lane-lab--' + L.key, x: 10, y: r2(L.y0) + 15
-      }, L.key));
+      }, L.mark || L.key));
       gLanes.appendChild(S('text', { class: 'lane-sub', x: 34, y: r2(L.y0) + 15 }, L.name + ' · ' + L.sub));
-      gLanes.appendChild(S('text', { class: 'lane-count', x: 10, y: r2(L.y0) + 27 }, L.list.length + ' cards'));
+      gLanes.appendChild(S('text', { class: 'lane-count', x: 10, y: r2(L.y0) + 27 },
+        L.countLabel || (L.list.length + ' cards')));
     });
 
     // --- year grid
@@ -622,8 +692,129 @@
       });
     });
 
+    // --- emergence candidates (the prophecy zone's only inhabitants)
+    lanes.forEach(function (L) {
+      (L.cands || []).forEach(function (c, i) {
+        drawCandidate(gCands, L, c, i);
+      });
+    });
+
     // --- playhead
     gPlay.appendChild(S('line', { class: 'play-line', id: 'play-line', x1: 0, y1: 0, x2: 0, y2: r2(H) }));
+  }
+
+  // ------------------------------------------------- emergence candidates
+
+  /* Nothing in the corpus starts after the generation year — a Machine Card
+     documents a machine that exists — so walking into the future used to show
+     persistence and never arrival. These are the ledger's dated claims, drawn
+     in the grammar the map already uses for "predicted": dashed, hollow, and
+     never the solid bar of a surveyed machine. */
+  function candidates() {
+    var list = D.emergence;
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (c) {
+      return c && c.id && typeof c.year === 'number' && isFinite(c.year);
+    }).slice().sort(function (a, b) {
+      return (a.year - b.year) || String(a.id).localeCompare(String(b.id));
+    });
+  }
+
+  function candLabel(c) {
+    return c.label || shortName(c.target || c.id);
+  }
+
+  function drawCandidate(g, L, c, i) {
+    var cy = L.y0 + LANE_TOP + i * ROW_H + ROW_H / 2;
+    var x = X(clamp(c.year, YMIN, YMAX));
+    var right = GUTTER + plotW;
+
+    var node = S('g', {
+      class: 'cand',
+      'data-id': c.id,
+      tabindex: 0,
+      role: 'button',
+      'aria-label': candLabel(c) + ', predicted emergence ' + c.year + ', ' +
+        (c.provenance === 'brief' ? 'from a ledger brief' : 'sealed in the ledger') +
+        ', not a surveyed machine'
+    });
+
+    /* The name is written on the surveyed side and the claim runs into the
+       unsurveyed one: label left of the pin, tail right of it. Candidates sit
+       near the right edge by definition, so writing rightward would truncate
+       every one of them to a stub. Only if the left is somehow tight — a
+       candidate dated into the past — does it swap sides. */
+    var text = truncate(candLabel(c), 34);
+    var lw = labelW({ name: text });
+    var lx = x - 8, anchor = 'end', hitL = x - 8 - lw;
+    if (hitL < GUTTER - 2 && right - x > lw + 14) {
+      lx = x + 8; anchor = 'start'; hitL = x - 7;
+    } else if (hitL < 2) {
+      hitL = 2;
+    }
+
+    node.appendChild(S('rect', {
+      class: 'm-hit',
+      x: r2(hitL), y: r2(cy - ROW_H / 2),
+      width: r2(Math.max(14, right - hitL)), height: ROW_H
+    }));
+    // the tail runs open to the edge: the claim says "from this year on", and
+    // names no end, so the map must not draw one
+    node.appendChild(S('line', {
+      class: 'cand-tail', x1: r2(x), y1: r2(cy), x2: r2(right), y2: r2(cy)
+    }));
+    node.appendChild(S('path', {
+      class: 'cand-pin',
+      d: 'M' + r2(x) + ' ' + r2(cy - 4.4) + 'L' + r2(x + 4.4) + ' ' + r2(cy) +
+         'L' + r2(x) + ' ' + r2(cy + 4.4) + 'L' + r2(x - 4.4) + ' ' + r2(cy) + 'Z'
+    }));
+    node.appendChild(S('text', {
+      class: 'cand-lab halo', x: r2(lx), y: r2(cy + 3), 'text-anchor': anchor
+    }, text));
+
+    g.appendChild(node);
+    bars[c.id] = {
+      node: node, cy: cy, bh: 6, xs: x, xe: right, xRight: right,
+      era: 'PZ', cand: c
+    };
+  }
+
+  function candidateOf(id) {
+    var rec = id ? bars[id] : null;
+    return (rec && rec.cand) ? rec.cand : null;
+  }
+
+  function paintCandidates() {
+    var arrived = 0, total = 0;
+    var constNodes = constellationSet();
+    candidates().forEach(function (c) {
+      total++;
+      var rec = bars[c.id];
+      var here = year >= c.year;
+      if (here) arrived++;
+      if (!rec) return;
+      var cls = 'cand cand--' + (c.provenance === 'brief' ? 'brief' : 'sealed') +
+        (here ? ' cand--here' : ' cand--ahead');
+      // a candidate the walk has just reached is worth a beat of emphasis
+      if (here && year - c.year <= 15) cls += ' cand--fresh';
+      if (hovered === c.id) cls += ' cand--hot';
+      if (selected === c.id) cls += ' cand--sel';
+      if (constNodes) cls += constNodes[c.id] ? ' m--consel' : ' m--constdim';
+      rec.node.setAttribute('class', cls);
+    });
+
+    var lab = $('future-lab-text');
+    if (lab) {
+      lab.textContent = total
+        ? 'unsurveyed — the prophecy zone · ' + arrived + ' of ' + total + ' candidates reached'
+        : 'unsurveyed — the prophecy zone';
+    }
+    /* The prophecy lane is the last of four and on a 352-card map it is a long
+       scroll down — a reader walking into the future would miss every arrival.
+       The readout carries the count where the year already is. */
+    var wrap = $('pred-wrap'), n = $('n-pred');
+    if (wrap) wrap.hidden = !total;
+    if (n && total) n.textContent = arrived + ' / ' + total;
   }
 
   function windowText(m) {
@@ -657,7 +848,7 @@
     g.appendChild(S('rect', { class: 'future-tint', x: x0, y: 0, width: w, height: r2(H) }));
     g.appendChild(S('rect', { class: 'future-hatch', x: x0, y: 0, width: w, height: r2(H) }));
     g.appendChild(S('text', {
-      class: 'future-lab halo', x: x0 + 6, y: 12
+      class: 'future-lab halo', id: 'future-lab-text', x: x0 + 6, y: 12
     }, 'unsurveyed — the prophecy zone'));
   }
 
@@ -667,6 +858,7 @@
     var svg = $('axis');
     clear(svg);
     svg.setAttribute('viewBox', '0 0 ' + mapW + ' ' + AXIS_H);
+    svg.setAttribute('width', r2(mapW));
     svg.setAttribute('height', AXIS_H);
 
     var RULE_Y = 28;
@@ -687,22 +879,34 @@
     svg.appendChild(S('line', { class: 'ax-rule', x1: GUTTER, y1: RULE_Y + 0.5, x2: GUTTER + plotW, y2: RULE_Y + 0.5 }));
 
     var majors = SCALE.map(function (s) { return s.a; }).concat([SCALE[SCALE.length - 1].b]);
-    var lastLabel = -1e9;
-    tickYears().forEach(function (ty) {
-      var x = r2(X(ty)) + 0.5;
+    var ticks = tickYears();
+
+    ticks.forEach(function (ty) {
       var isMajor = majors.indexOf(ty) >= 0;
       svg.appendChild(S('line', {
         class: 'ax-tick' + (isMajor ? ' ax-tick--major' : ''),
-        x1: x, y1: RULE_Y, x2: x, y2: RULE_Y + (isMajor ? 7 : 4)
+        x1: r2(X(ty)) + 0.5, y1: RULE_Y, x2: r2(X(ty)) + 0.5, y2: RULE_Y + (isMajor ? 7 : 4)
       }));
-      if (x - lastLabel > 34) {
-        svg.appendChild(S('text', {
-          class: 'ax-lab' + (isMajor ? ' ax-lab--major' : ''),
-          x: x, y: RULE_Y + 17, 'text-anchor': 'middle'
-        }, String(ty)));
-        lastLabel = x;
-      }
     });
+
+    /* Segment boundaries are labelled first and the round years fill in around
+       them. Labelling strictly left to right dropped boundaries wherever the
+       warp compresses — and the boundaries are the one thing on this axis that
+       has to be readable, since they are where the warp changes. */
+    var placed = [];
+    function placeLabel(ty, isMajor, gap) {
+      var x = r2(X(ty)) + 0.5;
+      for (var i = 0; i < placed.length; i++) {
+        if (Math.abs(placed[i] - x) < gap) return;
+      }
+      placed.push(x);
+      svg.appendChild(S('text', {
+        class: 'ax-lab' + (isMajor ? ' ax-lab--major' : ''),
+        x: x, y: RULE_Y + 17, 'text-anchor': 'middle'
+      }, yearLabel(ty)));
+    }
+    ticks.forEach(function (ty) { if (majors.indexOf(ty) >= 0) placeLabel(ty, true, 22); });
+    ticks.forEach(function (ty) { if (majors.indexOf(ty) < 0) placeLabel(ty, false, 34); });
 
     if (PRESENT > YMIN && PRESENT < YMAX) {
       svg.appendChild(S('line', {
@@ -757,15 +961,18 @@
 
   // ---------------------------------------------------------------- paint
 
+  function constellationSet() {
+    if (!constellation || !constellation.nodes.length) return null;
+    var set = Object.create(null);
+    constellation.nodes.forEach(function (id) { set[id] = true; });
+    return set;
+  }
+
   function paint() {
     var counts = { alive: 0, gestating: 0, dead: 0, unborn: 0 };
     var eraWeight = { MM: 0, DM: 0, LM: 0 };
 
-    var constNodes = null;
-    if (constellation && constellation.nodes.length) {
-      constNodes = Object.create(null);
-      constellation.nodes.forEach(function (id) { constNodes[id] = true; });
-    }
+    var constNodes = constellationSet();
 
     (D.machines || []).forEach(function (m) {
       var st = stateOf(m, year);
@@ -819,10 +1026,12 @@
     var yi = $('year-input');
     if (document.activeElement !== yi) yi.value = Math.round(year);
 
+    paintCandidates();
     drawTensions();
     drawCouplings(selected || hovered);
     drawConstellation();
     paintSparklines();
+    followYear(false);
   }
 
   // -------------------------------------------------------------- tensions
@@ -984,6 +1193,8 @@
      always visible; path, material and raw record are each one click deeper. */
   function renderDetail() {
     var host = $('detail');
+    var cand = candidateOf(selected);
+    if (cand) { renderCandidateDetail(host, cand); return; }
     if (!selected || !byId[selected]) {
       host.innerHTML = '<p class="muted">No machine selected. Click a life-bar to open it — ' +
         'name and window first, then its tensions, its couplings, then the raw record.</p>';
@@ -1088,6 +1299,111 @@
         select(a.getAttribute('data-goto'), true);
       });
     });
+  }
+
+  // --------------------------------------------- detail: emergence candidate
+
+  /* A candidate is not a machine and its panel must never read like one. No
+     couplings, no raw card, no life window — it has none of those. What it has
+     is a date, a provenance, a trigger set and an armed fraction, and one
+     honest next move: ask the trunk. */
+  function renderCandidateDetail(host, c) {
+    var here = year >= c.year;
+    var armed = (typeof c.armed === 'number' && isFinite(c.armed)) ? clamp(c.armed, 0, 1) : null;
+    var prov = c.provenance === 'brief' ? 'from a ledger brief' : 'sealed in the ledger';
+
+    var h = '';
+    h += '<span class="d-era d-era--cand">predicted</span>';
+    h += '<h3 class="d-name">' + esc(candLabel(c)) + '</h3>';
+    h += '<p class="d-window">' + esc(c.year) + ' · ' + esc(prov) +
+      ' <span class="d-state">· ' + (here ? 'the walk has reached it' : 'still ahead of the walk') +
+      '</span></p>';
+    h += '<p class="cand-warn">Not a surveyed machine. This is a dated claim from the ' +
+      'Divergence Ledger, drawn so the future has something in it — no card in the corpus ' +
+      'starts after ' + esc(PRESENT) + '.</p>';
+    if (c.claim) h += '<p class="d-line">' + esc(c.claim) + '</p>';
+
+    var facts = [];
+    if (c.kind) facts.push(['kind', c.kind]);
+    if (c.shape) facts.push(['shape', c.shape]);
+    if (c.status) facts.push(['status', c.status]);
+    if (typeof c.prob === 'number' && isFinite(c.prob)) facts.push(['probability', c.prob.toFixed(2)]);
+    if (c.derived) facts.push(['year read from', c.derived]);
+    h += '<div class="d-facts">' + facts.map(function (f) {
+      return '<span class="d-fact">' + esc(f[0]) + ' <b>' + esc(f[1]) + '</b></span>';
+    }).join('') + '</div>';
+
+    h += '<div class="armed"><span class="armed__lab">armed</span>' +
+      '<span class="armed__bar"><span class="armed__fill" style="width:' +
+      r2((armed === null ? 0 : armed) * 100) + '%"></span></span>' +
+      '<span class="armed__n">' + (armed === null ? 'not recorded' : armed.toFixed(2)) +
+      '</span></div>';
+
+    // the trigger set — the §15.2 vault question, in the reader's hands
+    var trigs = (c.triggers && c.triggers.length) ? c.triggers : (c.trigger ? [c.trigger] : []);
+    h += '<details class="step" open><summary>Trigger set <span class="step__n">' +
+      trigs.length + '</span><span class="step__lvl">what would have to hold</span></summary><div>';
+    if (!trigs.length) {
+      h += '<p class="muted">No trigger conditions recorded against this entry.</p>';
+    } else {
+      h += '<ul class="cand-trigs">' + trigs.map(function (t) {
+        return '<li>' + esc(t) + '</li>';
+      }).join('') + '</ul>';
+    }
+    h += '</div></details>';
+
+    // where it came from — every id, linked when the corpus actually holds it
+    h += '<details class="step"><summary>Provenance <span class="step__lvl">the record</span></summary><div>';
+    if (c.target) {
+      h += '<p class="cand-target">names <b>' + esc(c.target) + '</b>' +
+        (byId[c.target]
+          ? ' — <a href="#" data-goto="' + esc(c.target) + '">on the map</a>'
+          : ' — <em>no card in this corpus yet</em>') + '</p>';
+    }
+    if ((c.cards || []).length) {
+      h += '<p class="cand-src">stands on ' + c.cards.map(function (id) {
+        return byId[id]
+          ? '<a href="#" data-goto="' + esc(id) + '">' + esc(shortName(id)) + '</a>'
+          : '<em>' + esc(id) + '</em>';
+      }).join(', ') + '</p>';
+    }
+    if ((c.tensions || []).length) {
+      h += '<p class="cand-src">tensions: ' + c.tensions.map(function (t) {
+        return '<code>' + esc(t) + '</code>';
+      }).join(' ') + '</p>';
+    }
+    h += '<p class="d-id">' + esc(c.source || c.id) + '</p>';
+    h += '</div></details>';
+
+    h += '<button type="button" class="pfill pfill--cand" id="cand-ask">Ask the trunk about this' +
+      '<span class="pfill__for">' + esc(truncate(candLabel(c), 30)) + ' · ' + esc(c.year) + '</span>' +
+      '</button>';
+
+    host.innerHTML = h;
+
+    Array.prototype.forEach.call(host.querySelectorAll('a[data-goto]'), function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        select(a.getAttribute('data-goto'), true);
+      });
+    });
+    var ask = $('cand-ask');
+    if (ask) ask.addEventListener('click', function () { askAboutCandidate(c); });
+  }
+
+  function candidateQuestion(c) {
+    return 'The Divergence Ledger dates "' + candLabel(c) + '" to ' + c.year +
+      '. What in this corpus arms it or blocks it — which machines carry the trend, ' +
+      'which tensions would have to rupture first, and what is already in place by ' +
+      Math.round(year) + '?';
+  }
+
+  function askAboutCandidate(c) {
+    setAskMode('query');
+    setAskOpen(true);
+    var q = $('ask-q');
+    if (q) { q.value = candidateQuestion(c); q.focus(); }
+    syncSendState();
   }
 
   // ------------------------------------------------------------ topography
@@ -1360,7 +1676,7 @@
     var map = $('map');
 
     map.addEventListener('pointerover', function (e) {
-      var g = e.target.closest ? e.target.closest('.m') : null;
+      var g = e.target.closest ? e.target.closest('.m,.cand') : null;
       var id = g ? g.getAttribute('data-id') : null;
       if (id !== hovered) { hovered = id; paint(); }
     });
@@ -1368,17 +1684,17 @@
       if (hovered) { hovered = null; paint(); }
     });
     map.addEventListener('click', function (e) {
-      var g = e.target.closest ? e.target.closest('.m') : null;
+      var g = e.target.closest ? e.target.closest('.m,.cand') : null;
       select(g ? g.getAttribute('data-id') : null, false);
     });
     map.addEventListener('focusin', function (e) {
-      var g = e.target.closest ? e.target.closest('.m') : null;
+      var g = e.target.closest ? e.target.closest('.m,.cand') : null;
       var id = g ? g.getAttribute('data-id') : null;
       if (id && id !== hovered) { hovered = id; paint(); }
     });
     map.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
-      var g = e.target.closest ? e.target.closest('.m') : null;
+      var g = e.target.closest ? e.target.closest('.m,.cand') : null;
       if (g) { e.preventDefault(); select(g.getAttribute('data-id'), false); }
     });
 
@@ -1446,6 +1762,8 @@
 
     wireCopyLink();
     wireAsk();
+    wireHScroll();
+    wireLegend();
 
     var cbClose = $('constellation-banner-close');
     if (cbClose) cbClose.addEventListener('click', function () {
@@ -1460,6 +1778,31 @@
       var on = !b.classList.contains('is-on');
       setToggleBtn(id, on);
       fn(on);
+    });
+  }
+
+  // --------------------------------------------------------------- legend
+
+  /* The legend is the longest thing on the page and the first thing a
+     returning reader stops needing. It folds, and the fold is remembered:
+     a reader who put it away should not have to put it away again. First
+     visit only, the width decides — open at a desk, folded on a phone. */
+  function initLegend() {
+    var el = $('legend');
+    if (!el) return;
+    var stored = storeGet(LEGEND_KEY);
+    el.open = (stored === null)
+      ? (window.innerWidth >= LEGEND_WIDE_PX)
+      : (stored === '1');
+  }
+
+  function wireLegend() {
+    var el = $('legend');
+    if (!el) return;
+    el.addEventListener('toggle', function () {
+      storeSet(LEGEND_KEY, el.open ? '1' : '0');
+      // folding it away gives the map back its height
+      relayout();
     });
   }
 
@@ -1562,19 +1905,33 @@
     }
   }
 
+  /* The walk used to read its own position back out of `year`, which setYear
+     rounds to a whole year for the readout. Wherever one step advanced less
+     than half a year the rounding cancelled it and the next tick started from
+     the same integer — a standstill, not a slow patch. That is precisely the
+     2000–2050 band, the widest allocation on the warped scale (0.48 years per
+     step), so every walk stalled on the doorstep of the prophecy zone and no
+     reader ever saw 2126. The cursor is a float now and lives here; `year` is
+     what it prints, never where it is. */
   function startWalk() {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var reduce = reducedMotion();
     var stepF = reduce ? 0.002 : 0.0022;
     var everyMs = reduce ? 160 : 60;
     var b = $('tgl-walk');
     b.classList.add('is-on');
     b.setAttribute('aria-pressed', 'true');
     b.textContent = 'Stop';
+
+    followSuspended = false;          // pressing play hands the reins back
+    walkF = frac(year);
+    if (walkF >= 1) walkF = 0;        // at the end, Walk starts the map over
+
     walkTimer = setInterval(function () {
-      var f = frac(year) + stepF;
-      if (f >= 1) { setYear(YMAX); stopWalk(); return; }
-      setYear(unfrac(f));
+      walkF += stepF;
+      if (walkF >= 1) { walkF = 1; setYear(YMAX); stopWalk(); return; }
+      setYear(unfrac(walkF));
     }, everyMs);
+    followYear(true);
   }
 
   function stopWalk() {
@@ -1589,12 +1946,56 @@
 
   /* Draw, then draw once more if the first pass changed the available width —
      a vertical scrollbar appearing on the first render would otherwise leave
-     the viewBox a few pixels wider than the box it is rendered into. */
+     the viewBox a few pixels wider than the box it is rendered into. The
+     comparison is against `availW`, the frame; `mapW` may deliberately exceed
+     it (MIN_MAP_W) and comparing to that would redraw twice, every time. */
   function fit() {
     drawMap();
     drawAxis();
     var w = $('mapscroll').clientWidth;
-    if (w && Math.abs(w - mapW) > 2) { drawMap(); drawAxis(); }
+    if (w && Math.abs(w - availW) > 2) { drawMap(); drawAxis(); }
+  }
+
+  // ------------------------------------------------- horizontal follow
+
+  /* On a narrow frame the map is wider than its window, so the year under the
+     playhead can be off to the right. The frame follows the cursor and keeps
+     it about two-fifths in — far enough left to see where the walk has been,
+     far enough right to see what is coming. No smooth-scroll: this fires on
+     every walk tick, and an animated scroll would be permanently chasing its
+     own tail (which is also what `prefers-reduced-motion` asks us not to do). */
+  function followYear(force) {
+    var host = $('mapscroll');
+    if (!host) return;
+    var view = host.clientWidth;
+    var max = (host.scrollWidth || 0) - view;
+    if (!view || max <= 1) return;                 // the map fits; nothing to follow
+    if (followSuspended && !force) return;
+    var target = clamp(X(year) - view * 0.4, 0, max);
+    if (Math.abs(host.scrollLeft - target) < 1) return;
+    programmaticLeft = target;
+    host.scrollLeft = target;
+    syncAxisScroll();
+  }
+
+  function syncAxisScroll() {
+    var host = $('mapscroll'), ax = $('axiswrap');
+    if (host && ax && ax.scrollLeft !== host.scrollLeft) ax.scrollLeft = host.scrollLeft;
+  }
+
+  function wireHScroll() {
+    var host = $('mapscroll'), ax = $('axiswrap');
+    if (!host || !ax) return;
+    host.addEventListener('scroll', function () {
+      // a pan the reader did themselves parks the auto-follow until they play
+      if (Math.abs(host.scrollLeft - programmaticLeft) > 1) followSuspended = true;
+      syncAxisScroll();
+    });
+    ax.addEventListener('scroll', function () {
+      if (host.scrollLeft === ax.scrollLeft) return;
+      followSuspended = true;
+      host.scrollLeft = ax.scrollLeft;
+    });
   }
 
   function relayout() {
@@ -1746,6 +2147,25 @@
     var host = $('ask-prefill');
     if (!host) return;
     clear(host);
+
+    var cand = candidateOf(selected);
+    if (cand) {
+      host.hidden = false;
+      var cb = document.createElement('button');
+      cb.type = 'button';
+      cb.className = 'pfill';
+      cb.innerHTML = 'ask what arms this' +
+        '<span class="pfill__for">' + esc(truncate(candLabel(cand), 30)) + ' · ' + esc(cand.year) + '</span>';
+      cb.addEventListener('click', function () {
+        setAskMode('query');
+        var qq = $('ask-q');
+        if (qq) { qq.value = candidateQuestion(cand); qq.focus(); }
+        syncSendState();
+      });
+      host.appendChild(cb);
+      return;
+    }
+
     var m = selected ? byId[selected] : null;
     if (!m) { host.hidden = true; return; }
     host.hidden = false;
@@ -2413,6 +2833,7 @@
       $('year-input').min = YMIN;
       $('year-input').max = YMAX;
       syncToggleUI();               // apply `layers` param before measure() sees the layout
+      initLegend();                 // …and the legend's own fold, same reason
       fit();
       if (pendingSelect && bars[pendingSelect]) selected = pendingSelect;
       renderTopography();
@@ -2423,7 +2844,7 @@
       applyConstellationUI();       // banner for `grammar` + `nodes`, if present
       wire();
       if (selected) scrollSelectedIntoView();
-      if (window.innerWidth >= 1100) $('legend').open = true;
+      followYear(true);             // open on the year asked for, not on 1200
     }).catch(function (e) {
       banner('The Atlas failed to start: <code>' + esc(e && e.message ? e.message : e) + '</code>');
     });
