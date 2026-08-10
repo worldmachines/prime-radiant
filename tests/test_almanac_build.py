@@ -23,6 +23,7 @@ What is load-bearing, and therefore tested:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -486,6 +487,34 @@ def test_check_mode_detects_drift(fixture_root: Path, tmp_path: Path) -> None:
     assert ba.main(["--root", str(fixture_root), "--out", str(out), "--check"]) == 0
     out.write_text("stale", encoding="utf-8")
     assert ba.main(["--root", str(fixture_root), "--out", str(out), "--check"]) == 1
+
+
+def test_the_ephemeris_stays_a_chart_at_necrology_scale() -> None:
+    """The full necrology puts 200-plus death windows below the axis.
+
+    Nearly all of them overlap in 2030–2100, so the greedy packer returns one
+    lane per record. At the original fixed 5px pitch that drew a 1,200px wall —
+    a chart that has stopped being a chart. The pitch now adapts against a
+    declared maximum height.
+    """
+    dense = [
+        {
+            "entry_id": f"future:termination:dense-{i}",
+            "window": {"opens_by": 2030 + (i % 5), "closes_by": 2060 + (i % 7)},
+        }
+        for i in range(240)
+    ]
+    svg = ba.ephemeris(None, above=[], below=dense, label="dense")  # type: ignore[arg-type]
+    height = float(re.search(r'viewBox="0 0 \d+ (\d+(?:\.\d+)?)"', svg).group(1))
+    assert height <= 400, f"the ephemeris grew to {height}px — it is a wall, not a chart"
+
+    # every window is still drawn: shrinking the pitch must not drop records
+    assert svg.count("<line") >= len(dense)
+
+    # and the sparse case is untouched — small slates keep the readable pitch
+    sparse = dense[:12]
+    small = ba.ephemeris(None, above=[], below=sparse, label="sparse")  # type: ignore[arg-type]
+    assert 'stroke-width="2.0"' in small, "a sparse ephemeris keeps its full-weight bars"
 
 
 def _slice(page: str, start_anchor: str, end_anchor: str) -> str:
