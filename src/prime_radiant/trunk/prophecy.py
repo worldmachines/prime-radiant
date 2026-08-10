@@ -58,6 +58,7 @@ from typing import Any, Iterable, Mapping, Sequence
 # Ledger rather than restated here, so the head and the seal cannot disagree:
 # §15.2's policy number exists once in the project (open question 5).
 from ..divergence.register import DEFAULT_PUBLISH_THRESHOLD
+from .blocks import balanced_object
 
 # NOTE ON IMPORTS: this module is imported by ``trunk.heads``, which
 # ``trunk.context`` imports in turn. Importing ``trunk.context`` or
@@ -1002,30 +1003,9 @@ _SIDECAR_MARKER_RE = re.compile(r"PROPHECY\s+SIDECAR", re.IGNORECASE)
 _FENCE_RE = re.compile(r"```(?:json)?\s*(\{.*?\})\s*```", re.DOTALL)
 
 
-def _balanced_object(text: str, start: int) -> str | None:
-    """The JSON object starting at ``text[start] == '{'``, brace-balanced."""
-    depth = 0
-    in_string = False
-    escaped = False
-    for index in range(start, len(text)):
-        char = text[index]
-        if in_string:
-            if escaped:
-                escaped = False
-            elif char == "\\":
-                escaped = True
-            elif char == '"':
-                in_string = False
-            continue
-        if char == '"':
-            in_string = True
-        elif char == "{":
-            depth += 1
-        elif char == "}":
-            depth -= 1
-            if depth == 0:
-                return text[start : index + 1]
-    return None
+#: Brace-balanced object extraction, shared with the panel synthesist's block
+#: parser (:mod:`prime_radiant.trunk.blocks`) — same job, one implementation.
+_balanced_object = balanced_object
 
 
 def _candidate_blocks(text: str) -> list[tuple[int, str]]:
