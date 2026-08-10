@@ -503,6 +503,11 @@ def _write_trace(
             "cited_card_ids": result.cited_card_ids,
             "turn_count": result.turn_count,
             "stop_reason": result.stop_reason,
+            # Full sidecar values (not just the key names in meta): the §17
+            # disclosure levels and Atlas replay render from the trace file
+            # alone, so atlas_view / inline_citations / ontological_path must
+            # survive into the JSONL.
+            "sidecar": result.sidecar,
         }
     )
     with path.open("w", encoding="utf-8") as handle:
