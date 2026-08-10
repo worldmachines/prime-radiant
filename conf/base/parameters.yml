@@ -45,7 +45,11 @@ reasoning:
   provider: cf_workers
   model: "@cf/google/gemma-4-26b-a4b-it"
   max_turns: 8
-  max_tokens: 6144
+  # 14000: Gemma 4 drafts in its reasoning channel and spends ~5.9k completion
+  # tokens on a hard prophecy question; at 6144 it returns finish_reason=length
+  # with empty content ("produced no final answer"). 14000 was proven across the
+  # 78-call future-slate batch (2026-08-10).
+  max_tokens: 14000
   digest_char_budget: 60000
   read_timeout_s: 180
 
