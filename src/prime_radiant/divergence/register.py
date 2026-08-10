@@ -40,6 +40,16 @@ contradicts §8's instruction to register P1–P5 immediately. So an entry has a
 Declaring ``shape="conditional"`` with an empty trigger set is allowed and
 vaults the entry: a conditional prophecy that names no conditions is exactly
 the vague hedge §15.3 rules out.
+
+Future-slate fields
+-------------------
+:class:`LedgerEntry` and :class:`SealedRecord` carry an additive block —
+``label``, ``domain``, ``formed_on``, ``triggers``, ``claim``, ``discriminator``,
+``target_card_id``, ``mode``, ``successor_hint`` — used by the ``emergence`` and
+``termination`` kinds and left null by every other kind. They are columns rather
+than ``sidecar`` keys because the Atlas exporter reads ``registry.jsonl``
+directly to render the future region of the map (§18.3). :mod:`.future` builds
+them.
 """
 
 from __future__ import annotations
@@ -166,6 +176,22 @@ class LedgerEntry(BaseModel):
     probability: float | None = None
     horizon_year: int | None = None
 
+    # --- future-slate shape (kind=emergence | termination) ------------------ #
+    # Additive: every field defaults to empty, so a prediction/prophecy/story
+    # entry seals byte-identically apart from the new null columns. See
+    # :mod:`.future` for the contract these carry and why they are top-level
+    # rather than buried in ``sidecar`` — the Atlas exporter reads
+    # ``registry.jsonl`` directly and must not have to parse a nested blob.
+    label: str | None = None
+    domain: str | None = None
+    formed_on: list[str] = Field(default_factory=list)
+    triggers: list[dict[str, Any]] = Field(default_factory=list)
+    claim: str | None = None
+    discriminator: str | None = None
+    target_card_id: str | None = None
+    mode: str | None = None
+    successor_hint: str | None = None
+
     # --- how it will be judged --------------------------------------------- #
     review_date: str
 
@@ -236,6 +262,17 @@ class SealedRecord(BaseModel):
     probability: float | None = None
     horizon_year: int | None = None
     review_date: str
+
+    # --- future-slate shape (see LedgerEntry above, and :mod:`.future`) ------ #
+    label: str | None = None
+    domain: str | None = None
+    formed_on: list[str] = Field(default_factory=list)
+    triggers: list[dict[str, Any]] = Field(default_factory=list)
+    claim: str | None = None
+    discriminator: str | None = None
+    target_card_id: str | None = None
+    mode: str | None = None
+    successor_hint: str | None = None
 
     cited_card_ids: list[str] = Field(default_factory=list)
     sidecar: dict[str, Any] = Field(default_factory=dict)
@@ -333,6 +370,15 @@ def build_record_payload(
         "probability": entry.probability,
         "horizon_year": entry.horizon_year,
         "review_date": entry.review_date,
+        "label": entry.label,
+        "domain": entry.domain,
+        "formed_on": entry.formed_on,
+        "triggers": entry.triggers,
+        "claim": entry.claim,
+        "discriminator": entry.discriminator,
+        "target_card_id": entry.target_card_id,
+        "mode": entry.mode,
+        "successor_hint": entry.successor_hint,
         "cited_card_ids": entry.cited_card_ids,
         "sidecar": entry.sidecar,
         "source": entry.source,
