@@ -1,0 +1,65 @@
+# Kedro catalog for the `autoresearch` pipeline (WS5 — tournament harness).
+# Spec: docs/PLAN_TRUNK_AND_HEADS.md §10 + §16.3.
+#
+# Kept separate from catalog.yml on purpose (same reasoning as
+# catalog_ledger.yml): tournament artefacts are round-scoped evidence layered
+# on the corpus, and the split keeps the two workstreams' config from
+# colliding. Kedro's default `catalog*` config pattern picks this file up
+# automatically — no settings change needed.
+#
+# The three reporting artefacts are `versioned: true`, so every round is kept
+# rather than overwriting the last: a tournament's whole point is comparing
+# rounds. The intermediates are unversioned because they are reproducible from
+# the content-addressed cache under `run.cache_dir` — that cache, keyed on
+# {cell, corpus manifest, model ids, prompt hash}, is the real versioning.
+
+# --- the pivot split ------------------------------------------------------ #
+pre_pivot_subgraph:
+  type: json.JSONDataset
+  filepath: data/05_model_input/autoresearch/pre_pivot_subgraph.json
+
+holdout_set:
+  type: json.JSONDataset
+  filepath: data/05_model_input/autoresearch/holdout_set.json
+
+# --- the slate ------------------------------------------------------------ #
+# One record per tournament cell: {question, head, register, grammar,
+# pivot_year, ...}. The full experimental design, including arms whose head is
+# not built yet.
+prompt_variants:
+  type: json.JSONDataset
+  filepath: data/05_model_input/autoresearch/slate.json
+
+# --- run + judge artefacts ------------------------------------------------ #
+# One record per cell run: the head's text, its citations, its determinism
+# stamps, and — when it did not run — the reason.
+raw_predictions:
+  type: json.JSONDataset
+  filepath: data/07_model_output/autoresearch/cell_runs.json
+
+# Judge tasks (payload + rubric + replica index) plus the verdicts already
+# settled for runs that cannot be judged.
+expanded_drafts:
+  type: json.JSONDataset
+  filepath: data/07_model_output/autoresearch/judge_tasks.json
+
+# One record per judgment, calibration replicas included.
+prediction_scores:
+  type: json.JSONDataset
+  filepath: data/07_model_output/autoresearch/verdicts.json
+
+# --- reporting (versioned: one directory per round) ----------------------- #
+tournament_league_table:
+  type: pandas.ParquetDataset
+  filepath: data/07_model_output/autoresearch/league_table.parquet
+  versioned: true
+
+autoresearch_manifest:
+  type: json.JSONDataset
+  filepath: data/08_reporting/autoresearch_manifest.json
+  versioned: true
+
+autoresearch_report:
+  type: text.TextDataset
+  filepath: data/08_reporting/autoresearch_report.md
+  versioned: true
