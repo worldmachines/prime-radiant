@@ -1316,6 +1316,16 @@ def emergence_question(spec: Spec, corpus: Corpus, sealed: Mapping[str, Any]) ->
 #: prompt was the prime suspect — the old wording asked, in the same breath as
 #: the mode, for "what takes over the function", which presupposes an heir and
 #: makes `succession` the path of least resistance. These glosses do not.
+#:
+#: Second correction, mid-run: the first attempt at de-biasing said "do not
+#: reach for succession … equally, do not reach for rupture", and described the
+#: other two approvingly in the same sentence ("some dissolve into
+#: infrastructure nobody credits, some are kept running by people who stopped
+#: believing in them"). That warns off two of four modes and quietly recommends
+#: the other two — and it showed: the first 19 necrology records came back 15
+#: zombie, 4 sublimation, 0 succession, 0 rupture. The bias had been inverted,
+#: not removed. The instruction now names one characteristic *reflex* per mode,
+#: so every option carries the same warning and none carries an endorsement.
 _MODE_GLOSSES: dict[str, str] = {
     "sublimation": (
         "sublimation — it succeeds so completely that it stops being visible "
@@ -1378,13 +1388,13 @@ def termination_question(spec: Spec, corpus: Corpus) -> str:
             "each:",
             *_mode_menu(target),
             "",
-            "Pick the mode the evidence supports, not the one the question "
-            "makes easiest to write. Do not reach for succession: most machines "
-            "that end are not replaced by a named heir — some dissolve into "
-            "infrastructure nobody credits, some are kept running by people who "
-            "stopped believing in them, some simply break. Equally, do not reach "
-            "for rupture because it is the dramatic answer. The mode is a "
-            "finding.",
+            "Pick the mode the evidence supports, not the one that is easiest "
+            "to write. Each of the four is right for some machines and a reflex "
+            "for most: succession is the reflex when a rival is already visible, "
+            "zombie the reflex for anything old and large, sublimation the "
+            "reflex for anything that has been successful, rupture the reflex "
+            "when the tensions read dramatically. The tensions listed above are "
+            "your evidence. The mode is a finding drawn from them, not a mood.",
             "",
             "Then give the window, what has to happen first, and what becomes of "
             "the function this machine performs — which may be a named "

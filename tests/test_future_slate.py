@@ -840,8 +840,29 @@ def test_the_termination_question_does_not_presuppose_a_successor(
     an heir before the model had chosen a mode."""
     question = gfs.termination_question(gfs.necrology_specs(corpus)[0], corpus)
     assert "what takes over the function" not in question
-    assert "Do not reach for succession" in question
     assert "ambient" in question and '"none"' in question
+
+
+def test_the_mode_instruction_warns_off_all_four_modes_equally(
+    corpus: gfs.Corpus,
+) -> None:
+    """The second bias, and the subtler one.
+
+    The first de-biasing attempt said "do not reach for succession … equally,
+    do not reach for rupture" and described the other two approvingly in the
+    same breath. That is not neutrality, it is a different thumb on the scale,
+    and the first 19 records proved it: 15 zombie, 4 sublimation, 0 succession,
+    0 rupture. Every mode must now carry its own named reflex, so the warning
+    is uniform and no mode is quietly recommended.
+    """
+    import re
+
+    question = gfs.termination_question(gfs.necrology_specs(corpus)[0], corpus)
+    named = set(re.findall(r"(\w+) (?:is )?the reflex", question))
+    assert named == set(fut.TERMINATION_MODES), (
+        "each mode needs its own named reflex — warning off a subset endorses "
+        f"the remainder; got {sorted(named)}"
+    )
 
 
 def test_the_termination_question_demands_both_window_bounds(
