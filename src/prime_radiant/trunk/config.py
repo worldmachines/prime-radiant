@@ -32,6 +32,11 @@ DEFAULT_REASONING: dict[str, Any] = {
     # channel truncates content at 2048 on real corpus questions.
     "max_tokens": 6144,
     "digest_char_budget": 60_000,
+    # Seconds to wait for one turn's first byte. The old 60s sat *inside* real
+    # turn latency (a causal_chain turn measured 93s; a story cell timed out at
+    # 98s), so it turned slow-but-healthy runs into retries. Mirrors
+    # cf_workers.DEFAULT_READ_TIMEOUT.
+    "read_timeout_s": 180,
 }
 
 DEFAULT_DUCKDB_PATH = "data/08_reporting/prime_radiant.duckdb"

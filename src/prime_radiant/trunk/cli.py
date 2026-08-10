@@ -54,6 +54,21 @@ def build_parser() -> argparse.ArgumentParser:
         "--pivot-year", type=int, default=None, help="reason as of this year"
     )
     parser.add_argument("--hearer", default=None, help="who the output addresses")
+    hindcast = parser.add_mutually_exclusive_group()
+    hindcast.add_argument(
+        "--hindcast",
+        dest="hindcast",
+        action="store_true",
+        default=None,
+        help="filter the context AND the query tools to what had begun by "
+        "--pivot-year (default: on for the prediction head, off elsewhere)",
+    )
+    hindcast.add_argument(
+        "--no-hindcast",
+        dest="hindcast",
+        action="store_false",
+        help="show the whole corpus even with a pivot year set",
+    )
     parser.add_argument(
         "--panel",
         default=None,
@@ -192,10 +207,74 @@ def _prophecy_lines(result: HeadResult) -> list[str]:
     return lines
 
 
+def _prediction_lines(result: HeadResult) -> list[str]:
+    """The numbers a reader needs beside a forecast, or nothing."""
+    sidecar = result.sidecar
+    horizon = sidecar.get("horizon")
+    if not isinstance(horizon, dict) or sidecar.get("shape") != "dated":
+        return []
+    probability = sidecar.get("probability") or {}
+    band = horizon.get("band")
+    lines = [
+        f"claim: {sidecar.get('claim') or '— none stated'}",
+        "horizon: "
+        + (str(horizon.get("year")) if horizon.get("year") is not None else "—")
+        + (f" (band {band[0]}–{band[1]})" if band else "")
+        + f"  [{horizon.get('source')}]",
+        "probability: "
+        + (
+            f"{probability.get('value'):.2f}"
+            if probability.get("value") is not None
+            else "— none stated"
+        ),
+        f"discriminator: {sidecar.get('discriminator') or '— none stated'}",
+    ]
+    signals = sidecar.get("signals") or []
+    lines.append(
+        f"signals: {len(signals)} "
+        f"({sum(1 for s in signals if s.get('vouched'))} vouched, "
+        f"{len(sidecar.get('claimed_not_vouched') or [])} claimed-not-vouched)"
+    )
+    mechanism = sidecar.get("mechanism") or {}
+    if mechanism.get("chain"):
+        lines.append(
+            f"mechanism: {mechanism.get('pathway') or 'unnamed pathway'} — "
+            + " → ".join(str(c) for c in mechanism["chain"][:6])
+            + f"  (grounded {mechanism.get('grounded_fraction')})"
+        )
+    check = sidecar.get("falsifiability") or {}
+    if check and not check.get("falsifiable", True):
+        lines.append("falsifiability: " + "; ".join(check.get("failures") or []))
+    for risk in check.get("hard_fail_risks") or ():
+        lines.append(f"rubric risk: {risk}")
+    return lines
+
+
+def _hindcast_lines(result: HeadResult) -> list[str]:
+    """What the pivot-year filter withheld from this run, if it ran."""
+    block = result.sidecar.get("hindcast")
+    if not isinstance(block, dict):
+        return []
+    redaction = block.get("tool_redaction") or {}
+    line = (
+        f"hindcast: pivot {block.get('pivot_year')} — "
+        f"{block.get('cards_visible', '?')} cards visible, "
+        f"{block.get('cards_dropped', '?')} withheld from the index"
+    )
+    if redaction:
+        line += (
+            f"; tools: {redaction.get('records_dropped', 0)} rows dropped, "
+            f"{redaction.get('payloads_redacted', 0)} payloads redacted"
+        )
+    return [line]
+
+
 def render(result: HeadResult) -> str:
     """Human-readable rendering of a head result."""
     lines = [result.text.strip(), ""]
     lines.extend(_prophecy_lines(result))
+    lines.extend(_prediction_lines(result))
+    lines.extend(_hindcast_lines(result))
     if result.cited_card_ids:
         lines.append(f"Citations ({len(result.cited_card_ids)}):")
         lines.extend(f"  - {card_id}" for card_id in result.cited_card_ids)
@@ -222,6 +301,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         from .prophecy import default_context_assembler
 
         assembler = default_context_assembler(grammar=args.grammar, brief_id=args.brief)
+    elif args.grammar:
+        # Any other head takes a bare path packer — §16.3 makes "which grammar
+        # reads best" an empirical question, so every head must be walkable.
+        from ..ontology import PathContextAssembler
+
+        assembler = PathContextAssembler(args.grammar)
 
     seal_options = {
         key: value
@@ -244,6 +329,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             adapter=_resolve_adapter(args),
             db_path=args.db,
             context_assembler=assembler,
+            hindcast=args.hindcast,
             max_turns=args.max_turns,
             trace_dir=args.trace_dir,
             seal=args.seal,

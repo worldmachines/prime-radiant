@@ -315,15 +315,18 @@ def test_coupling_citation_contributes_both_endpoints(sandbox, seeded_duckdb) ->
 # --- head registry + argument validation ------------------------------------ #
 
 
-@pytest.mark.parametrize(
-    ("head", "expected"),
-    [
-        ("prediction", "WS5 tournament harness"),
-    ],
-)
-def test_unbuilt_heads_name_their_missing_dependency(sandbox, seeded_duckdb, head, expected) -> None:
-    with pytest.raises(NotImplementedError, match=expected):
-        _ask(sandbox, seeded_duckdb, FakeAdapter([]), head=head)
+def test_unbuilt_heads_name_their_missing_dependency(
+    sandbox, seeded_duckdb, unbuilt_head
+) -> None:
+    """An unbuilt head refuses by naming the workstream it waits on.
+
+    The example is a **fake** spec injected into the registry, not a real head
+    that happens to be unbuilt today. Every real head this test used to name
+    eventually landed and turned the assertion inside out — once into a live
+    provider call. The registry is the thing under test; the head is a fixture.
+    """
+    with pytest.raises(NotImplementedError, match="WS-NEVER"):
+        _ask(sandbox, seeded_duckdb, FakeAdapter([]), head=unbuilt_head)
 
 
 def test_unknown_head_raises_value_error(sandbox, seeded_duckdb) -> None:

@@ -63,6 +63,7 @@ which is what §17.1's level-1 disclosure ("the path the system took") renders.
 
 from __future__ import annotations
 
+import dataclasses
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -70,6 +71,7 @@ from typing import Any, Mapping, Sequence
 from ..trunk import config as trunk_config
 from ..trunk import digest as digest_mod
 from ..trunk.context import ContextBundle, ContextSection
+from ..trunk.hindcast import HindcastPolicy, HindcastRedactor
 from .grammars import Grammar, Hop, get_grammar
 from .walker import BoundPath, BoundValue, WalkResult, walk
 
@@ -169,6 +171,10 @@ class PathContextAssembler:
     ) -> ContextBundle:
         root = Path(kwargs.get("root") or trunk_config.project_root())
         result = walk(self.grammar, db, max_paths=self.max_paths)
+        policy = kwargs.get("hindcast")
+        hindcast_report: dict[str, Any] | None = None
+        if isinstance(policy, HindcastPolicy):
+            result, hindcast_report = _filter_walk(result, db, policy)
         cards = _card_index(db, result)
         manifest_hash = _corpus_manifest_hash(db, root)
 
@@ -219,17 +225,25 @@ class PathContextAssembler:
         fell_back = False
         if not result.paths and self.fallback_to_digest:
             used = sum(s.char_count + 2 for s in sections)
-            fallback = _digest_fallback(db, root, self.char_budget - used)
+            fallback = _digest_fallback(db, root, self.char_budget - used, policy)
             if fallback is not None:
                 sections.append(fallback)
                 fell_back = True
         stats["fell_back_to_digest"] = fell_back
 
+        sidecar: dict[str, Any] = {
+            "ontological_path": _sidecar(self.grammar, result, fell_back),
+            "material_index": {"cards": {k: "" for k in cards}},
+        }
+        if hindcast_report is not None:
+            stats["hindcast_pivot_year"] = hindcast_report.get("pivot_year")
+            sidecar["hindcast"] = hindcast_report
+
         bundle = ContextBundle(
             sections=tuple(sections),
             corpus_manifest_hash=manifest_hash,
             stats=stats,
-            sidecar={"ontological_path": _sidecar(self.grammar, result, fell_back)},
+            sidecar=sidecar,
         )
         return _enforce_hard_cap(bundle, self.char_budget)
 
@@ -758,12 +772,57 @@ _FALLBACK_PREFIX = (
 )
 
 
-def _digest_fallback(db: Any, root: Path, budget: int) -> ContextSection | None:
+def _filter_walk(
+    result: WalkResult, db: Any, policy: HindcastPolicy
+) -> tuple[WalkResult, dict[str, Any]]:
+    """Drop bound paths that touch a card the pivot year could not see.
+
+    A path is whole-or-nothing: a chain with one hop removed is not a shorter
+    chain, it is a different (and false) claim about how the corpus connects.
+    So the unit of filtering is the path.
+
+    Scope note (see :mod:`prime_radiant.trunk.hindcast`): this filters the
+    *walk*, which removes post-pivot card slices and post-pivot chains. It does
+    not re-rank — the walk's ordering was computed over the whole corpus, so a
+    hindcast path bundle is a pivot-visible subset of a present-day ranking,
+    not the ranking a pivot-year walker would have produced.
+    """
+    gate = HindcastRedactor(db, policy)
+    kept = tuple(
+        path
+        for path in result.paths
+        if all(gate.card_visible(node_id) for node_id in path.node_ids)
+    )
+    dropped = len(result.paths) - len(kept)
+    notes = result.notes
+    if dropped:
+        notes = notes + (
+            f"hindcast({policy.pivot_year}): {dropped} of {len(result.paths)} "
+            "bound paths withheld — they touch cards that had not begun by the "
+            "pivot year",
+        )
+    report = {
+        "pivot_year": policy.pivot_year,
+        "paths_before": len(result.paths),
+        "paths_visible": len(kept),
+        "paths_dropped": dropped,
+        "dropped_sample": sorted(gate.notes.dropped_ids)[:20],
+        "scope": "paths and card slices; the walk's ranking is not re-derived",
+    }
+    return dataclasses.replace(result, paths=kept, notes=notes), report
+
+
+def _digest_fallback(
+    db: Any, root: Path, budget: int, policy: HindcastPolicy | None = None
+) -> ContextSection | None:
     """Standard corpus index, used only when the walk bound nothing.
 
     ``render_context_index`` treats its ``max_chars`` as a target for the card
     lines and overshoots it by its header, so the result is hard-truncated to
     what is actually left — the packer's budget is a cap, not a target.
+
+    ``policy`` travels through so a hindcast that falls back to the digest
+    falls back to the *filtered* digest: the fallback must not be the leak.
     """
     inner = budget - len(_FALLBACK_PREFIX)
     if inner <= 0:
@@ -772,7 +831,7 @@ def _digest_fallback(db: Any, root: Path, budget: int) -> ContextSection | None:
 
     try:
         bundle = DigestContextAssembler(char_budget=inner).assemble(
-            "", None, db, root=root
+            "", None, db, root=root, hindcast=policy
         )
     except Exception:  # noqa: BLE001 — no corpus index available; go without
         return None

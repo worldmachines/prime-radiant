@@ -50,6 +50,8 @@ from .context import (
     build_system_prompt,
 )
 from .heads import HeadSpec, resolve_head
+from .hindcast import HindcastPolicy, HindcastRedactor, build_policy
+from .prediction import finalize as prediction_finalize
 from .prophecy import DEFAULT_PUBLISH_THRESHOLD
 from .prophecy import finalize as prophecy_finalize
 from .prophecy import seal_prophecy
@@ -125,6 +127,7 @@ def ask(
     conn: Any | None = None,
     max_turns: int | None = None,
     ref_year: int | None = None,
+    hindcast: bool | None = None,
     trace_dir: str | Path | None = None,
     write_trace: bool = True,
     digest_char_budget: int | None = None,
@@ -139,13 +142,24 @@ def ask(
     question:
         The user's question, verbatim.
     head:
-        ``query`` (built) — ``prediction`` / ``prophecy`` / ``story`` raise
-        ``NotImplementedError`` naming the workstream they wait on.
+        ``query``, ``prediction``, ``prophecy`` or ``story``. A head that is
+        registered but not built raises ``NotImplementedError`` naming the
+        workstream it waits on.
     register:
         Prophecy/story register (decision G). Rejected for heads that don't
         take one.
     pivot_year:
-        Reason as of this year (hindcast instances, plan §10).
+        Reason as of this year (hindcast instances, plan §10). Under the
+        prediction head this also *enforces* the year — see ``hindcast``.
+    hindcast:
+        Filter the world to ``pivot_year``: the packed context loses every
+        card that had not begun by then, and the query tools return redaction
+        notices instead of post-pivot rows
+        (:mod:`prime_radiant.trunk.hindcast`). ``None`` (the default) resolves
+        from the head registry — on today's registry that means **on for the
+        prediction head, off for every other**. Pass ``True`` to force it on
+        for any head with a pivot year, ``False`` to force it off. It never
+        turns on without a pivot year: there is no year to stand in.
     hearer:
         Who the output addresses — the Delphic register's second person.
     panel:
@@ -200,6 +214,18 @@ def ask(
     reasoning_cfg = trunk_config.reasoning_config(root_path)
     effective_ref_year = ref_year if ref_year is not None else trunk_config.ref_year(root_path)
     effective_max_turns = max_turns if max_turns is not None else int(reasoning_cfg["max_turns"])
+
+    # The hindcast decision is made once, here, and everything downstream reads
+    # it: the assembler filters, the tools redact, and the tools' "now" becomes
+    # the pivot year (a tool asked what is current answers for the year the run
+    # is standing in, not for 2026).
+    policy: HindcastPolicy | None = build_policy(
+        pivot_year,
+        enabled=spec.hindcast_default if hindcast is None else bool(hindcast),
+    )
+    if policy is not None:
+        effective_ref_year = policy.pivot_year
+
     if context_assembler is None and spec.context_assembler_fn is not None:
         context_assembler = spec.context_assembler_fn(
             pivot_year=pivot_year, register=register, root=root_path
@@ -218,6 +244,7 @@ def ask(
             provider=str(reasoning_cfg["provider"]),
             model=str(reasoning_cfg["model"]),
             max_tokens=int(reasoning_cfg["max_tokens"]),
+            read_timeout=float(reasoning_cfg["read_timeout_s"]),
         )
 
     owned_conn = False
@@ -236,6 +263,7 @@ def ask(
             register=register,
             hearer=hearer,
             root=root_path,
+            hindcast=policy,
         )
         messages: list[dict[str, Any]] = [
             {
@@ -250,8 +278,12 @@ def ask(
             },
             {"role": "user", "content": question.strip()},
         ]
+        redactor = HindcastRedactor(conn, policy) if policy is not None else None
         tool_context = ToolContext(
-            duckdb_conn=conn, trace_id=trace_id, ref_year=effective_ref_year
+            duckdb_conn=conn,
+            trace_id=trace_id,
+            ref_year=effective_ref_year,
+            redactor=redactor,
         )
         records, assistant_turns, text, stop_reason, turn_count = _run_loop(
             adapter=adapter,
@@ -290,6 +322,29 @@ def ask(
             context_sidecar=bundle.sidecar,
             publish_threshold=trunk_config.publish_threshold(root_path),
         )
+    # The prediction head does the same for its own shape: it reads the dated
+    # claim, horizon, probability and discriminator back out of the output,
+    # vouches the signals against the corpus, and states plainly when what came
+    # back cannot be graded (plan §15.4). It rewrites ``text`` only to strip
+    # the sidecar block and, when the forecast is not falsifiable as stated, to
+    # append that finding. The raw turn is still in the trace.
+    elif spec.name == "prediction":
+        text, extra_sidecar = prediction_finalize(
+            text,
+            records=records,
+            pivot_year=pivot_year,
+            cited_card_ids=cited,
+            context_sidecar=bundle.sidecar,
+            ref_year=effective_ref_year,
+        )
+
+    if policy is not None:
+        extra_sidecar["hindcast"] = {
+            **(bundle.sidecar.get("hindcast") or {"pivot_year": policy.pivot_year}),
+            "tool_redaction": (
+                redactor.notes.as_dict() if redactor is not None else None
+            ),
+        }
 
     sidecar = _build_sidecar(
         spec,

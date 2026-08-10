@@ -23,11 +23,18 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Protocol, runtime_checkable
+from typing import Any, Protocol, Sequence, runtime_checkable
 
 from . import config as trunk_config
 from . import digest as digest_mod
 from .heads import HeadSpec
+from .hindcast import HindcastPolicy, filter_digests, render_notice
+
+#: Cap on the ``material_index`` an assembler contributes to the sidecar. It is
+#: the record of *what the model was shown* (plan §17.2) and the vocabulary a
+#: head's symbolic verification may vouch a claim against, so it is bounded
+#: rather than unbounded: a sidecar is a receipt, not a second copy of the KG.
+MAX_MATERIAL_CARDS = 400
 
 
 @dataclass(frozen=True)
@@ -108,6 +115,16 @@ class DigestContextAssembler:
     Prefers the ``corpus_digest.jsonl`` artifact written by the embeddings
     pipeline; falls back to building digests straight off the ``cards`` table
     so ``ask`` works on a freshly ingested corpus whose digest node hasn't run.
+
+    **Hindcast filtering.** When ``ask`` passes a
+    :class:`~prime_radiant.trunk.hindcast.HindcastPolicy` (a run with a pivot
+    year under a head that declares hindcast semantics), the digest list is
+    filtered to the cards visible at the pivot *before* it is rendered, and a
+    notice above the index tells the model what it is looking at. This is the
+    leak WS5 measured: without it a ``pivot_year=1963`` cell reads the
+    subject's 2026 state off the index and trips the judge's PF1 hard fail.
+    See :mod:`prime_radiant.trunk.hindcast` for why the filter lives inside the
+    assembler rather than in a wrapper around it.
     """
 
     name = "digest"
@@ -125,6 +142,12 @@ class DigestContextAssembler:
         root = Path(kwargs.get("root") or trunk_config.project_root())
         digests, manifest_hash, source = self._digests(db, root)
 
+        policy = kwargs.get("hindcast")
+        hindcast_report: dict[str, Any] | None = None
+        if isinstance(policy, HindcastPolicy):
+            digests, hindcast_report = filter_digests(digests, policy)
+            source = f"{source}|hindcast:{policy.pivot_year}"
+
         run_context = _run_context_section(
             ref_year=kwargs.get("ref_year", 2026),
             pivot_year=kwargs.get("pivot_year"),
@@ -132,8 +155,15 @@ class DigestContextAssembler:
             hearer=kwargs.get("hearer"),
             manifest_hash=manifest_hash,
             card_count=len(digests),
+            hindcast=policy if isinstance(policy, HindcastPolicy) else None,
         )
         index = digest_mod.render_context_index(digests, max_chars=self.char_budget)
+        if hindcast_report is not None and isinstance(policy, HindcastPolicy):
+            index = f"{render_notice(policy, hindcast_report)}\n\n{index}"
+
+        sidecar: dict[str, Any] = {"material_index": _material_index(digests)}
+        if hindcast_report is not None:
+            sidecar["hindcast"] = hindcast_report
 
         return ContextBundle(
             sections=(
@@ -145,7 +175,9 @@ class DigestContextAssembler:
                 "card_count": len(digests),
                 "char_budget": self.char_budget,
                 "index_chars": len(index),
+                "hindcast_pivot_year": getattr(policy, "pivot_year", None),
             },
+            sidecar=sidecar,
         )
 
     # -- internals ---------------------------------------------------------- #
@@ -196,6 +228,21 @@ def _card_rows(db: Any) -> list[dict[str, Any]]:
     return [dict(zip(cols, row)) for row in rows]
 
 
+def _material_index(digests: Sequence[digest_mod.CardDigest]) -> dict[str, Any]:
+    """``{cards: {id: name}}`` — the cards this bundle put in front of the model.
+
+    Plan §17.2 asks a ``HeadResult`` to carry enough provenance to render the
+    disclosure levels without re-running anything; this is that record for the
+    context half. Heads also use it as the vocabulary their symbolic
+    verification vouches claims against
+    (:func:`prime_radiant.trunk.prophecy.build_vocabulary`), which is why it is
+    ids the model *saw* rather than ids the corpus *has*.
+    """
+    return {
+        "cards": {d.id: (d.name or "") for d in digests[:MAX_MATERIAL_CARDS]},
+    }
+
+
 def _run_context_section(
     *,
     ref_year: int,
@@ -204,11 +251,13 @@ def _run_context_section(
     hearer: str | None,
     manifest_hash: str | None,
     card_count: int,
+    hindcast: HindcastPolicy | None = None,
 ) -> str:
     lines = [
         "RUN CONTEXT",
         f'- reference year ("now"): {ref_year}',
-        f"- cards in corpus: {card_count}",
+        f"- cards in corpus: {card_count}"
+        + (" (filtered to the pivot year — see below)" if hindcast else ""),
     ]
     if manifest_hash:
         lines.append(f"- corpus manifest: sha256:{manifest_hash[:16]}…")
@@ -216,6 +265,11 @@ def _run_context_section(
         lines.append(
             f"- pivot year: {pivot_year} — reason from the corpus as it stood at "
             f"{pivot_year}; treat later cards as not yet known."
+        )
+    if hindcast is not None:
+        lines.append(
+            "- hindcast filter: ON. The context and the query tools are both "
+            f"restricted to what had begun by {hindcast.pivot_year}."
         )
     if register:
         lines.append(f"- register: {register}")
@@ -237,6 +291,7 @@ def build_system_prompt(
 
 
 __all__ = [
+    "MAX_MATERIAL_CARDS",
     "ContextAssembler",
     "ContextBundle",
     "ContextSection",

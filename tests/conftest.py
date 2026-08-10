@@ -25,6 +25,47 @@ import duckdb
 import numpy as np
 import pytest
 
+from prime_radiant import cf_workers
+
+
+def pytest_configure(config: Any) -> None:
+    # Registered here rather than in pyproject.toml so the marker travels with
+    # the guard that reads it.
+    config.addinivalue_line(
+        "markers",
+        "live: this test performs a real provider call and is exempt from the "
+        "no-network guard in tests/conftest.py",
+    )
+
+
+@pytest.fixture(autouse=True)
+def _no_live_provider_calls(monkeypatch, request):
+    """Fail loudly rather than quietly billing a provider mid-test-run.
+
+    Learned the hard way: ``tests/test_trunk_cli.py`` asserted that
+    ``--head prediction`` exits 3 with a "not built" message. The day the
+    prediction head landed, that test stopped raising and instead ran a **live
+    Gemma turn** over the real corpus — an assertion about the registry turned
+    into a network call because nothing in the suite forbade one.
+
+    So the suite forbids one. Every test runs with
+    :func:`prime_radiant.cf_workers._post` replaced by a raiser; the whole
+    reasoning and embedding surface funnels through it, so this one patch
+    covers ``chat_with_tools``, ``embed_batch`` and anything built on them. A
+    test that genuinely wants the live path marks itself ``@pytest.mark.live``.
+    """
+    if request.node.get_closest_marker("live"):
+        return
+
+    def _refuse(model: str, payload: dict, timeout: Any = None) -> dict:
+        raise AssertionError(
+            "a test tried to make a live Cloudflare Workers AI call "
+            f"(model={model!r}). Use FakeAdapter, or mark the test "
+            "@pytest.mark.live if it really must go out."
+        )
+
+    monkeypatch.setattr(cf_workers, "_post", _refuse)
+
 # --- DDL (kept in sync with src/prime_radiant/kg/init_db.py) ---------------- #
 
 _CARDS_DDL = """
@@ -357,6 +398,37 @@ def _seed_duckdb(conn: "duckdb.DuckDBPyConnection") -> None:
             "INSERT INTO nodes (uri, kind, payload) VALUES (?, ?, ?)",
             [uri, kind, json.dumps(payload) if payload is not None else None],
         )
+
+
+#: Name of the fake head :func:`unbuilt_head` injects. Deliberately not a
+#: plausible future head name — nothing should ever build it.
+UNBUILT_HEAD_NAME = "_test_unbuilt"
+
+
+@pytest.fixture
+def unbuilt_head(monkeypatch) -> str:
+    """Inject a permanently-unbuilt head into the registry, and yield its name.
+
+    Tests about *how the trunk refuses an unbuilt head* must not use a real
+    head as their example. Every real one lands eventually, and when it does
+    the assertion silently inverts — ``prediction`` did exactly that, and the
+    CLI test that named it went from asserting an exit code to making a live
+    Gemma call. A fake spec cannot land.
+    """
+    from prime_radiant.trunk import heads as trunk_heads
+
+    monkeypatch.setitem(
+        trunk_heads.HEADS,
+        UNBUILT_HEAD_NAME,
+        trunk_heads.HeadSpec(
+            name=UNBUILT_HEAD_NAME,
+            summary="test double for an unbuilt head",
+            missing_dependency=(
+                "WS-NEVER — a workstream that exists only in tests/conftest.py"
+            ),
+        ),
+    )
+    return UNBUILT_HEAD_NAME
 
 
 @pytest.fixture

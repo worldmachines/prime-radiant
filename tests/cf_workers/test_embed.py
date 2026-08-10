@@ -13,10 +13,18 @@ import pytest
 from prime_radiant.cf_workers import EXPECTED_EMBED_DIM, embed_batch
 
 
-pytestmark = pytest.mark.skipif(
-    not (os.environ.get("CLOUDFLARE_ACCOUNT_ID") and (os.environ.get("CF_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN"))),
-    reason="CF credentials not configured",
-)
+# ``live`` exempts this file from the suite-wide no-network guard in
+# tests/conftest.py — it is one of the two tests that is *supposed* to go out.
+pytestmark = [
+    pytest.mark.live,
+    pytest.mark.skipif(
+        not (
+            os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+            and (os.environ.get("CF_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN"))
+        ),
+        reason="CF credentials not configured",
+    ),
+]
 
 
 def test_embed_three_short_strings() -> None:

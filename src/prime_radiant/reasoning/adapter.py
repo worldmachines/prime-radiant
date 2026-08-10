@@ -35,7 +35,11 @@ import json
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Protocol, Sequence, runtime_checkable
 
-from ..cf_workers import DEFAULT_REASONING_MODEL, chat_with_tools
+from ..cf_workers import (
+    DEFAULT_READ_TIMEOUT,
+    DEFAULT_REASONING_MODEL,
+    chat_with_tools,
+)
 
 # Gemma 4 emits a reasoning channel before content and hits
 # finish_reason=length with truncated (or empty) content at 2048 on real
@@ -172,6 +176,12 @@ class CFWorkersAdapter:
 
     Requires ``CLOUDFLARE_ACCOUNT_ID`` + ``CF_AI_TOKEN`` in the environment;
     :mod:`prime_radiant.cf_workers` raises ``CFAPIError`` when they are absent.
+
+    ``read_timeout`` is how long one turn may take before the HTTP client gives
+    up. It is a constructor argument rather than a constant because it is a
+    property of the *deployment*, not of the adapter: a turn's latency scales
+    with the packed context, and the trunk resolves the value from
+    ``reasoning.read_timeout_s``.
     """
 
     provider = "cf_workers"
@@ -181,9 +191,11 @@ class CFWorkersAdapter:
         model: str | None = None,
         *,
         max_tokens: int = DEFAULT_MAX_TOKENS,
+        read_timeout: float = DEFAULT_READ_TIMEOUT,
     ) -> None:
         self.model = model or DEFAULT_REASONING_MODEL
         self.max_tokens = max_tokens
+        self.read_timeout = float(read_timeout or DEFAULT_READ_TIMEOUT)
 
     def complete(
         self,
@@ -201,6 +213,7 @@ class CFWorkersAdapter:
             on_tool_call=_noop_tool_callback,
             tool_choice=tool_choice,
             max_tokens=max_tokens or self.max_tokens,
+            read_timeout=self.read_timeout,
         )
         # With max_turns=1 the log holds exactly the calls of the single turn,
         # in the order the model emitted them.
@@ -305,8 +318,11 @@ def build_adapter(
         )
     if factory is FakeAdapter:
         # The fake takes a script, not a model name; callers that want a
-        # scripted run construct it directly.
+        # scripted run construct it directly. Provider-specific knobs
+        # (``read_timeout``) are dropped rather than raising, so the same
+        # config block builds either provider.
         return FakeAdapter(kwargs.pop("turns", None), model=model or "fake-deterministic")
+    kwargs.pop("turns", None)
     return factory(model=model, **kwargs)
 
 
@@ -325,14 +341,16 @@ def get_completer(cfg: dict[str, Any] | None = None) -> Callable[[str], str]:
     prompt without knowing about providers, messages, or tool plumbing.
 
     ``cfg`` keys honoured: ``provider`` (default ``cf_workers``), ``model``,
-    ``max_tokens`` (default :data:`COMPLETER_MAX_TOKENS`), ``turns`` (fake
-    provider only). Unknown keys are ignored so a caller may pass its whole
-    config block (e.g. the ledger's ``miner`` section).
+    ``max_tokens`` (default :data:`COMPLETER_MAX_TOKENS`), ``read_timeout_s``,
+    ``turns`` (fake provider only). Unknown keys are ignored so a caller may
+    pass its whole config block (e.g. the ledger's ``miner`` section).
     """
     cfg = cfg or {}
     adapter_kwargs: dict[str, Any] = {}
     if "turns" in cfg:
         adapter_kwargs["turns"] = cfg["turns"]
+    if cfg.get("read_timeout_s"):
+        adapter_kwargs["read_timeout"] = float(cfg["read_timeout_s"])
     adapter = build_adapter(
         cfg.get("provider", "cf_workers"), model=cfg.get("model"), **adapter_kwargs
     )
@@ -353,6 +371,7 @@ __all__ = [
     "CFWorkersAdapter",
     "COMPLETER_MAX_TOKENS",
     "DEFAULT_MAX_TOKENS",
+    "DEFAULT_READ_TIMEOUT",
     "FakeAdapter",
     "ReasoningAdapter",
     "ToolCall",
