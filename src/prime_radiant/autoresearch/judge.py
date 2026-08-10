@@ -424,7 +424,13 @@ def judge_tasks(
     params: Mapping[str, Any],
     root: Path | str | None = None,
 ) -> list[Verdict]:
-    """Judge every task, honouring the cache and the call budget."""
+    """Judge every task, honouring the cache and the call budget.
+
+    ``max_calls`` is counted in *judgments*, not raw API calls: a judgment that
+    needs a repair spends two calls against one budget unit. That keeps the
+    budget aligned with what it is protecting — the number of cells scored —
+    rather than making a malformed reply steal a later cell's judgment.
+    """
     cache = JsonCache(
         Path(params.get("cache_dir", "data/07_model_output/autoresearch/cache")),
         "judgments",

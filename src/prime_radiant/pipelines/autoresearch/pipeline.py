@@ -70,6 +70,7 @@ def create_pipeline(**kwargs) -> Pipeline:
                     "prediction_scores",
                     "prompt_variants",
                     "raw_predictions",
+                    "expanded_drafts",
                     "params:autoresearch",
                 ],
                 outputs=[

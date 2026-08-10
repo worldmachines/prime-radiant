@@ -176,8 +176,11 @@ def test_rank_variants_emits_table_manifest_and_report(wired, cards, params):
     runs = nodes.run_inference_batch(slate, params)
     bundle = nodes.expand_drafts(runs, holdout, params)
     verdicts = nodes.score_predictions(bundle, params)
-    table, manifest, report_md = nodes.rank_variants(verdicts, slate, runs, params)
+    table, manifest, report_md = nodes.rank_variants(
+        verdicts, slate, runs, bundle, params
+    )
 
+    assert manifest["calibration"]["anchor_cells"] == bundle["anchor_cells"]
     assert not table.empty
     assert set(table["arm_id"]) == {"query@digest", "prophecy/seldon@digest"}
     assert manifest["slate"]["cells"] == 2
@@ -207,7 +210,7 @@ def test_report_is_timestamp_free_and_renders_identically(wired, cards, params):
     runs = nodes.run_inference_batch(slate, params)
     bundle = nodes.expand_drafts(runs, holdout, params)
     verdicts = nodes.score_predictions(bundle, params)
-    _, manifest, first = nodes.rank_variants(verdicts, slate, runs, params)
+    _, manifest, first = nodes.rank_variants(verdicts, slate, runs, bundle, params)
 
     assert report_mod.render_report(manifest) == first
     assert "20" + "26-" not in first, "no ISO date should appear in the report"
@@ -217,7 +220,7 @@ def test_report_is_timestamp_free_and_renders_identically(wired, cards, params):
     runs2 = nodes.run_inference_batch(slate, params)
     bundle2 = nodes.expand_drafts(runs2, holdout, params)
     verdicts2 = nodes.score_predictions(bundle2, params)
-    _, manifest2, _ = nodes.rank_variants(verdicts2, slate, runs2, params)
+    _, manifest2, _ = nodes.rank_variants(verdicts2, slate, runs2, bundle2, params)
     assert manifest2["league_table"] == manifest["league_table"]
     assert manifest2["runs"]["live_calls"] == 0
     assert manifest2["judging"]["live_calls"] == 0

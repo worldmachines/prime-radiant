@@ -143,6 +143,7 @@ def rank_variants(
     prediction_scores: Sequence[Mapping[str, Any]],
     prompt_variants: Sequence[Mapping[str, Any]],
     raw_predictions: Sequence[Mapping[str, Any]],
+    expanded_drafts: Mapping[str, Any],
     params: Mapping[str, Any],
 ) -> tuple[Any, dict[str, Any], str]:
     """League table, manifest, and the round's markdown report.
@@ -158,6 +159,7 @@ def rank_variants(
         runs=_runs(raw_predictions),
         verdicts=verdicts,
         params=params,
+        anchors=list((expanded_drafts or {}).get("anchor_cells", [])),
     )
     return (
         to_dataframe(manifest["league_table"]),

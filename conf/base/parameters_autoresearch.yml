@@ -97,7 +97,9 @@ autoresearch:
     max_tokens: 8000
     effort: high
     timeout: 600
-    # Live-call budget per pipeline run (calibration replicas included).
+    # Budget per pipeline run, counted in JUDGMENTS (calibration replicas
+    # included). A judgment that needs a JSON repair rides along with its own
+    # budget unit — at most two API calls, never a second judgment's worth.
     max_calls: 3
     answer_chars: 24000
     ground_truth_rows: 24
