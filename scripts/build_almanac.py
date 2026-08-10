@@ -1442,6 +1442,12 @@ def render_hero(alm: Almanac, census: Mapping[str, Any]) -> str:
 
     <nav class="alm-toc" aria-label="Contents">
       <p class="alm-toc__title">Contents</p>
+      <p class="alm-toc__gloss alm-toc__note">
+        The rail at the top of the window carries these six as a scale: each segment is as
+        wide as that section&rsquo;s share of the edition, so the necrology looks like the
+        two-thirds of the book it is. It stays there while you read, and the lit segment is
+        wherever you last jumped.
+      </p>
       <ol class="alm-toc__list">
         <li><a href="#calendar"><span class="alm-toc__num">I</span><span class="alm-toc__name">What arrives</span><span class="alm-toc__gloss">{len(alm.emergence)} machines that do not exist yet, in the order they could appear</span></a></li>
         <li><a href="#lineages"><span class="alm-toc__num">II</span><span class="alm-toc__name">The descents</span><span class="alm-toc__gloss">chains walked from a machine you can name to its distant descendant</span></a></li>
@@ -2840,6 +2846,7 @@ def stylesheet() -> str:
     .alm-toc__num { font-family: var(--ff-data); color: var(--ink-mute); font-size: var(--fs-small); }
     .alm-toc__name { font-family: var(--ff-voice); font-size: var(--fs-read); color: var(--ink); }
     .alm-toc__gloss { font-family: var(--ff-ui); font-size: var(--fs-small); color: var(--ink-mute); }
+    .alm-toc__note { max-width: 70ch; margin: 0 0 var(--sp-4); line-height: 1.6; }
 
     /* ---------- sections ---------- */
     .alm-sec { padding: var(--gap-section) 0 0; }
