@@ -320,7 +320,6 @@ def test_coupling_citation_contributes_both_endpoints(sandbox, seeded_duckdb) ->
     [
         ("prediction", "WS5 tournament harness"),
         ("prophecy", "WS1 ledger briefs"),
-        ("story", "WS-S story-head prompts"),
     ],
 )
 def test_unbuilt_heads_name_their_missing_dependency(sandbox, seeded_duckdb, head, expected) -> None:

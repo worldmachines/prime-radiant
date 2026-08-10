@@ -41,6 +41,7 @@ from ..tools import citation
 from ..tools.dispatcher import ToolContext, dispatch
 from ..tools.schemas import TOOL_SCHEMAS
 from . import config as trunk_config
+from .atlas_view import build_atlas_view
 from .citations import InlineCitationReport, verify_inline_citations
 from .context import (
     ContextAssembler,
@@ -49,6 +50,7 @@ from .context import (
     build_system_prompt,
 )
 from .heads import HeadSpec, resolve_head
+from .story import story_sidecar
 
 #: Argument keys of the ``cite_*`` tools that name a card.
 _CITED_ID_KEYS = ("id", "card_id", "src", "dst")
@@ -218,7 +220,16 @@ def ask(
             root=root_path,
         )
         messages: list[dict[str, Any]] = [
-            {"role": "system", "content": build_system_prompt(spec, bundle)},
+            {
+                "role": "system",
+                "content": build_system_prompt(
+                    spec,
+                    bundle,
+                    register=register,
+                    pivot_year=pivot_year,
+                    hearer=hearer,
+                ),
+            },
             {"role": "user", "content": question.strip()},
         ]
         tool_context = ToolContext(
@@ -243,21 +254,24 @@ def ask(
     for card_id in inline_report.verified_card_ids:
         if card_id not in cited:
             cited.append(card_id)
+    sidecar = _build_sidecar(
+        spec,
+        records=records,
+        register=register,
+        pivot_year=pivot_year,
+        hearer=hearer,
+        trace_id=trace_id,
+        inline_citations=inline_report.sidecar_entry(),
+        context_sidecar=bundle.sidecar,
+        cited_card_ids=cited,
+        ref_year=effective_ref_year,
+    )
     result = HeadResult(
         head=spec.name,
         text=text,
         cited_card_ids=cited,
         trace=records,
-        sidecar=_build_sidecar(
-            spec,
-            records=records,
-            register=register,
-            pivot_year=pivot_year,
-            hearer=hearer,
-            trace_id=trace_id,
-            inline_citations=inline_report.sidecar_entry(),
-            context_sidecar=bundle.sidecar,
-        ),
+        sidecar=sidecar,
         trace_id=trace_id,
         turn_count=turn_count,
         stop_reason=stop_reason,
@@ -383,6 +397,8 @@ def _build_sidecar(
     trace_id: str,
     inline_citations: dict[str, Any] | None = None,
     context_sidecar: dict[str, Any] | None = None,
+    cited_card_ids: Sequence[str] = (),
+    ref_year: int | None = None,
 ) -> dict[str, Any]:
     """Head-shaped structured output beside the prose.
 
@@ -394,6 +410,12 @@ def _build_sidecar(
     (:attr:`prime_radiant.trunk.context.ContextBundle.sidecar`) — WS7's path
     packer uses it to record ``ontological_path`` (plan §16.2.4). It is merged
     before the head-level keys so an explicit head parameter always wins.
+
+    Two entries are added for **every** head. The story head's narrator /
+    constraint pack (plan §12) when that is the head running, and — always —
+    ``atlas_view``, the plan §18.2 deep link back to the map showing how the
+    output was arrived at. It is built last because it reads the sidecar keys
+    the earlier steps produced (``ontological_path``).
     """
     citations = [
         {
@@ -427,6 +449,21 @@ def _build_sidecar(
         sidecar["pivot_year"] = pivot_year
     if hearer:
         sidecar["hearer"] = hearer
+    if spec.name == "story":
+        sidecar.update(
+            story_sidecar(
+                records,
+                register=register,
+                pivot_year=pivot_year,
+                cited_card_ids=cited_card_ids,
+            )
+        )
+    sidecar["atlas_view"] = build_atlas_view(
+        sidecar=sidecar,
+        cited_card_ids=cited_card_ids,
+        pivot_year=pivot_year,
+        ref_year=ref_year,
+    )
     return sidecar
 
 
