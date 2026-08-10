@@ -1818,8 +1818,11 @@
       if (!res || typeof res.text !== 'string') {
         throw new Error('the answer service replied without a text field');
       }
-      askStatus('');
       renderAnswer(res, body);
+      // the live region does the announcing; the answer itself is below it
+      askStatus(replay && replay.stations.length
+        ? 'Answered — the map is showing the path, ' + replay.stations.length + ' stations.'
+        : 'Answered.');
     }).catch(function (e) {
       askBusy = false;
       syncSendState();
@@ -1868,6 +1871,7 @@
 
   function renderAskFailure(e, body) {
     var host = $('ask-out');
+    replay = null;                       // the traverse it belonged to is gone
     if (!host) return;
     var msg = String(e && e.message ? e.message : e);
     var where = askIsMock() ? 'fixture/ask_responses.json' : askEndpoints().join(' then ');
@@ -2016,7 +2020,9 @@
       path.nodes.forEach(function (id, i) {
         var m = byId[id];
         var known = !!bars[id];
-        h += '<li class="tv' + (known ? '' : ' tv--absent') + '" data-i="' + i + '">' +
+        h += '<li class="tv' + (known ? '' : ' tv--absent') + '" data-i="' + i + '"' +
+          ' tabindex="0" role="button" aria-label="Go to station ' + (i + 1) + ', ' +
+          esc(m ? (m.name || m.id) : shortName(id)) + '">' +
           '<span class="tv__n">' + (i + 1) + '</span>' +
           '<span class="tv__name">' + esc(m ? (m.name || m.id) : shortName(id)) + '</span>' +
           '<span class="tv__meta">' +
@@ -2108,12 +2114,21 @@
       });
     });
     var tv = $('ask-traverse');
-    if (tv) tv.addEventListener('click', function (ev) {
-      var li = ev.target.closest ? ev.target.closest('.tv') : null;
-      if (!li) return;
-      replayStop();
-      replayGoto(parseInt(li.getAttribute('data-i'), 10));
-    });
+    if (tv) {
+      var jump = function (li) {
+        if (!li) return;
+        replayStop();
+        replayGoto(parseInt(li.getAttribute('data-i'), 10));
+      };
+      tv.addEventListener('click', function (ev) {
+        jump(ev.target.closest ? ev.target.closest('.tv') : null);
+      });
+      tv.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        var li = ev.target.closest ? ev.target.closest('.tv') : null;
+        if (li) { ev.preventDefault(); jump(li); }
+      });
+    }
     var cv = $('ask-copy-view');
     if (cv) cv.addEventListener('click', function () {
       var u = safeURL(sc.atlas_view);
@@ -2277,10 +2292,13 @@
       cap.textContent = 'traverse complete — the pronouncement stands on ' +
         replay.stations.length + ' station' + (replay.stations.length === 1 ? '' : 's') + '.';
     }
+    // it finishes on the pronouncement — bring it back into view
     var ans = $('ans');
+    var scroller = $('ask');
     if (ans) ans.classList.add('ans--landed');
-    var out = $('ask-out');
-    if (ans && out && out.scrollTop !== undefined) out.scrollTop = 0;
+    if (ans && scroller && ans.offsetTop) {
+      scroller.scrollTop = Math.max(0, ans.offsetTop - 12);
+    }
     syncReplayUI();
   }
 

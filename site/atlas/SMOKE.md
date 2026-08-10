@@ -20,6 +20,27 @@ regression checks against numbers this file already documented (`n-alive` at
 1650, `n-gest` at 1786) to confirm nothing existing broke. New checks are
 §10–§11 below; the closing section names what still needs human eyes.
 
+**2026-08-09 update 2 (plan §18.1b — the in-Atlas ask + Calvino story
+surface, and §18.1c replay):** a third agent, also unable to open a browser,
+added the ask cartouche, stepped-disclosure answer rendering, live
+application of a response's `atlas_view`, and path replay. This pass stopped
+throwing the shim away: **`site/atlas/verify.mjs` is committed**, runs
+`app.js` inside real jsdom against the committed fixtures, and drives the
+page the way a reader would. **175 of 175 behavioural checks pass**, nine of
+them regressions against numbers this file already documents. New checks are
+§13–§14; §10's param table gains two rows; the closing section is updated.
+Run it with:
+
+```sh
+mkdir -p /tmp/atlas-verify && cd /tmp/atlas-verify && npm i jsdom
+cd <repo> && node site/atlas/verify.mjs
+```
+
+jsdom is deliberately **not** a project dependency — nothing the Atlas ships
+needs it, and the harness looks in `/tmp/atlas-verify`, `$JSDOM_HOME`, or
+alongside itself. The harness asserts on behaviour only; no run of it can
+retire an appearance item from the needs-eyes list at the end of this file.
+
 ## 0. Serve it
 
 `fetch()` is blocked on `file://`, so the page must be served over HTTP:
@@ -270,6 +291,8 @@ shared breaks. See §10 for the full param schema.
 | `layers` | comma list of active toggles, subset of `tensions,horizons,panel` | **omitted entirely** when it equals the default (all three on) — so a plain view keeps a short URL |
 | `grammar` | ontological path grammar id (plan §16.2), e.g. `causal_chain` | opaque string — grammars are data, the Atlas does not validate against a fixed enum |
 | `nodes` | comma list of bound node ids, in traversal order | paired with `grammar`; either alone does nothing |
+| `ask` | `1` when the ask cartouche (§13) is open | omitted when closed, so a plain view keeps a short URL; set it in a link to open the panel on load |
+| `mockask` | `1` serves canned answers from `fixture/ask_responses.json` (§13) | like `fixture`, carried forward verbatim by the serializer so it survives every view change |
 | `fixture` | unchanged from phase A | carried forward verbatim by the serializer, untouched by any of the above |
 
 `Walk` is deliberately **not** persisted — it is a live animation, not a view
@@ -406,6 +429,166 @@ playhead). **Needs eyes, specifically:**
 - The constellation banner (§10b) and the ledger note's `atlas_view` link
   (§10c) are both regular focusable elements (`button`, `a`) — tab to them,
   confirm the banner's `×` is reachable and announces as a dismiss control.
+- With the ask cartouche open (§13) the tab order runs **ask panel → map →
+  right panel**, matching the visual order. Everything in the panel is a
+  native control: `button`, `select`, `textarea`, `details`. The replay
+  caption is `aria-live="polite"` so each station is announced as it lights;
+  the send status is `role="status"`.
+- Below 980px the ask cartouche stacks **above** the map rather than beside
+  it, same as the right panel stacks below. Check no horizontal scrollbar
+  appears at 375px with the panel open.
+
+---
+
+## 13. The ask cartouche — inquiry and story in the map (plan §18.1b)
+
+Open `/atlas/?fixture=1&mockask=1&ask=1`. `mockask=1` is what makes this
+section runnable with no backend: every request is served from
+`fixture/ask_responses.json` instead of the network, and answers are stamped
+with a `canned` chip so you always know which world you are in.
+
+**13a. The surface.** The masthead gains `◈ Ask`. It opens a column on the
+**left** of the map — the map narrows and re-lays out, exactly as the
+`Panel` toggle already does on the right. It is not a floating overlay, and
+that is the one real design decision here: §18.1's whole claim is that the
+answer lights up the map it came from, so a panel that covered the
+constellation would defeat its own point. Question on the left, map in the
+middle, readings on the right.
+
+Expected on open: a doubled hairline rule under the title `ASK THE CORPUS`;
+a two-segment `Ask` / `Story` switch; a question box in **monospace** (a
+question typed into an instrument is entered data, not prose); a context
+line reading `query head · pivot 1650 · /api/ask` — or `· mock` under
+`mockask=1`, which is check 13a-ii. `Esc` inside the box does nothing to the
+map; **Enter makes a paragraph and ⌘/Ctrl+Enter sends**, because this is a
+form for a question and should not behave like a chat box.
+
+**13b. Story mode and the narrator succession.** Switch to `Story`. A
+narrator dropdown appears carrying the PRD §193–246 succession — Wanderer
+(1000–1500), Chronicler (1500–1800), Historian (1800–2000), Documentarian
+(2000–2100), Cartographer (2100–2276) — above a default option, `by year —
+the era's own voice`. Left on the default, the note beneath resolves live
+against the scrub year: at 1650 it reads `1650 → The Chronicler`, at 2087
+`2087 → The Documentarian`. Scrub the year and watch it change. The chosen
+narrator is sent as `register`.
+
+**13c. Prefill from the selection.** Click any life-bar. Two dotted chips
+appear above the question box, each naming the machine and the year:
+`explain this machine` and `tell this machine's story` — or *this place* for
+a place card, which `place:amsterdam-1650` is (check both). Clicking a chip
+switches to the right mode and fills the box; it never sends for you.
+
+**13d. Ask, and watch the map answer.** With `mockask=1`, ask anything in
+`Ask` mode. Expected, in this order: the status line reads `Reading the
+corpus…` with a pulsing dot; ~250ms later the answer renders **and the map
+jumps to 2040, selects Capture-Resistant AI Infrastructure, and lights the
+ASML → AWS → Capture-Resistant constellation** — the same glow, arcs and
+dimming as the §10b deep link, applied live with no reload. The URL updates
+to match, so `Copy view link` and the browser back button both keep working.
+
+Layer toggles present in a response's `atlas_view` are **deliberately
+ignored**: which layers you have on is your setting, and an answer has no
+business switching them off. Only year, selection and constellation are
+applied.
+
+**13e. The four levels (§17).** Level 0 is always open: the head badge, the
+trace id, and the prose itself in the serif at a 46ch measure. A story adds a
+narrator badge and sets on a marginal rule, one size larger — the only thing
+distinguishing story from query, since neither gets a new colour. Level 1
+(open by default) is the path: the question echoed, the grammar, the
+traverse, the replay controls, `Copy prophecy link`. Level 2 is the material:
+verified citations, each a **button that selects that machine on the map**,
+then ungrounded claims struck through with the reason each failed. Level 3 is
+the raw payload.
+
+The fixture's ungrounded claims are worth reading — one is a real card whose
+claim the corpus does not support, one has no card at all ("a notary in
+Bruges", kept as narrative colour). This is the honesty surface; if it ever
+renders empty while the prose makes claims, that is a bug in the head, not
+here.
+
+**13f. Nothing listening.** Drop `mockask=1` and ask again with no trunk API
+running. Expected: a dashed amber notice naming the endpoint it tried, the
+real error, `?mockask=1` as the way forward, and the sentence *The map is
+untouched*. Confirm the map really is untouched — same year, same selection,
+no constellation. On `localhost:8642` only, the context line reads
+`/api/ask → :8787` and two endpoints are tried in order before the notice.
+
+**Verified headlessly:** all of 13a–13f, including both prefill wordings,
+the narrator resolving at two years, the live application of `atlas_view`
+(year, selection, per-machine glow/dim classes by id, arc count), the URL
+carrying `y` / `grammar` / `ask` / `mockask` / `fixture` afterwards, the
+`canned` chip, a citation click changing the selection, the copy-prophecy
+fallback path flipping the label to `Copied!`, the failure notice's exact
+content, a reply with no `text` field being treated as a failure rather than
+a blank answer, both `:8642` endpoints tried in order as POSTs, and a
+**live** endpoint (a stubbed 200) rendering with no canned chip and falling
+back to citation order for its path. **Needs eyes:** whether the cartouche
+reads as an instrument's margin box rather than a chat sidebar; whether the
+doubled rule and the monospace question box carry that; whether the serif
+answer at 46ch is comfortable in a 300–384px column; whether the story's
+marginal rule is enough to distinguish it from a query answer at a glance.
+
+---
+
+## 14. Replay — walking the path the agent took (plan §18.1c)
+
+In level 1 of any answer, the path is drawn as a **traverse**: a hairline
+rail with numbered stations, one per bound node, each carrying the machine
+name, its era badge and its window. The numbering is not decoration — the
+order is the information, since these are the nodes in the order the agent
+walked them.
+
+Where the stations come from, in order of authority: an explicit
+`sidecar.ontological_path` (§16); else the `nodes` named by the response's
+own `atlas_view`; else `cited_card_ids`, which is a reading order and is
+**labelled as one** — `no ontological path recorded — stepping the citations
+in the order they were made`. The fixture exercises all three: the query
+response carries its path only in `atlas_view`, the story response declares
+an `ontological_path`, and any live answer without either falls to citations.
+
+**14a. Step it.** `‹` and `›` walk one station at a time. Each step re-serves
+the constellation one node longer, so the machines light one by one, the arcs
+grow hop by hop, and everything not yet reached stays dimmed. The caption
+names the current station; the counter reads `station 2 / 3`; the rail marks
+the current station cyan and walked ones with a cyan border. Clicking any
+station jumps straight to it. The map scrolls to bring each station into
+view.
+
+**14b. Play it.** `▶ Replay the path` runs it — 950ms a station, 1500ms under
+`prefers-reduced-motion` — and flips to `⏸ Pause`. It finishes on the full
+constellation, the caption turns cyan reading `traverse complete — the
+pronouncement stands on N stations`, and the answer text gains a cyan
+marginal rule. The control then offers `↻ Replay the path`.
+
+**14c. It is playback, not a re-run.** No request is made during a replay;
+the stations, the glow and the arcs are all rendered from the payload the
+answer already delivered. Watch the network tab and confirm it stays silent.
+
+**14d. It yields.** Starting a replay stops `Walk`. `Esc` clears the
+constellation and stops the replay. Closing the panel stops it. Asking again
+stops it and arms a new traverse. While a replay is stepping the
+constellation banner is suppressed — the caption is already narrating, and
+the banner would say the same thing with a smaller number — and the reader's
+own dismissed/shown choice is restored when the traverse completes.
+
+**Verified headlessly:** stepping forward and back, the constellation node
+count and arc count at each step (1 station = 0 arcs, 2 = 2 paths, 3 = 4
+paths), per-machine glow-vs-dim by id at a partial step, the caption's
+machine name / era badge / window as separate elements, `is-now` and
+`is-past` on the right stations, prev disabled at the first and next at the
+last, jump-to-station by click *and* by `Enter` on a focused station (each
+carries `tabindex="0"` and an `aria-label` naming its number and machine), a
+full timed play-through reaching the
+completion state, the `ans--landed` marker, banner suppression and its
+restoration afterwards, zero `/api/ask` calls across the whole replay, and
+`Esc` clearing both. Story replay verified separately on the four-station
+`inheritance_walk`, including that **a spent machine in the path still
+lights** (Bills of Exchange, dead by 2087, carries `m--consel` and `m--dead`
+at once). **Needs eyes:** whether 950ms reads as a walk rather than a
+flicker; whether the growing arcs are legible as a path being traced;
+whether the rail's numbered stations rhyme with the axis rail below the map
+as intended, or just look like a list.
 
 ---
 
@@ -437,8 +620,40 @@ of those were regression checks re-running numbers this file already
 documented (`n-alive` at 1650, `n-gest` at 1786), to catch anything the new
 code might have broken in the old flow.
 
-`node --check` passes on `app.js`; all eight fixture files parse (now
-including `atlas_view` on both `ledger.json` entries).
+**Verified headlessly, end to end (2026-08-09, ask + story + replay pass,
+§13–§14):** 175 checks in ten sections, run by the committed harness
+`site/atlas/verify.mjs` against real jsdom — see the header of this file for
+how to run it. Each section is a set of independent page loads driven with
+real events. In summary: the Atlas with the panel closed is byte-for-byte
+the instrument it was; the panel opens from both the toggle and `?ask=1` and
+the map redraws all 14 bars at the narrower width; the narrator menu carries
+the PRD succession and resolves by year; both prefill wordings fire on a
+place card and a machine card; a query ask under `mockask=1` renders all four
+disclosure levels and applies its own `atlas_view` live (year, selection,
+per-machine glow/dim by id, arc count, and the resulting URL); replay steps,
+jumps, plays to completion and makes zero backend calls; the story head
+renders its narrator, its marginal rule, its four-station declared path and
+its two ungrounded claims; and four separate degradation paths behave
+(no service, a textless reply, the `:8642` two-endpoint fallback, and a live
+stubbed endpoint with no path metadata). A tenth section pins down the ways
+the panel has to yield to the map: `Esc` and the arrow keys inside the
+question box never reach the map's global handler, plain `Enter` does not
+send while `⌘/Ctrl+Enter` does, starting a replay stops `Walk`, closing the
+panel stops the replay and gives the map its full width back, asking again
+arms a fresh traverse, and the narrator note and pivot follow the scrub year
+across three eras. Arrival is announced in the `role="status"` line
+(`Answered — the map is showing the path, 3 stations.`) rather than left
+silent, and the traverse stations are keyboard-reachable.
+
+Nine of the 175 are **regression checks** on behaviour this file already
+documents — `n-alive` at 1650, `n-gest` at 1786, the 14-bar count, the §10b
+deep link's banner text, arc count, glow and dim assignment, the masthead
+`Copy view link` fallback, and the `layers` param — to confirm the new
+surface broke nothing underneath it.
+
+`node --check` passes on `app.js` and on `verify.mjs`; all nine fixture files
+parse (the eight data layers, now including `atlas_view` on both
+`ledger.json` entries, plus the new `ask_responses.json`).
 
 **Not verified — needs your eyes:** anything about *appearance*, old or new.
 Specifically: whether the era lightness ramp actually reads as dusk/day/dawn;
@@ -449,13 +664,35 @@ thing feels like an instrument — **plus, new in this pass:** whether the
 constellation glow and the future-region hatch read as intended (§10b, §11);
 whether 14% opacity is enough dimming; whether the axis's `unsurveyed →`
 label ever collides with the playhead plaque; and the real (non-fallback)
-Clipboard API path for Copy view link in an actual browser.
+Clipboard API path for Copy view link in an actual browser. **Plus, new in
+the §13–§14 pass:** whether the ask cartouche reads as an instrument's margin
+box rather than a chat sidebar; whether a 46ch serif measure is comfortable
+in a 300–384px column; whether the story's marginal rule alone distinguishes
+it from a query answer at a glance; whether 950ms a station reads as a walk
+rather than a flicker; whether the traverse rail rhymes with the axis rail
+below the map as intended or just looks like a list; and whether the map
+narrowing when the panel opens is a pleasant re-lay-out or a jarring reflow.
 
-**Not implemented — out of phase A/§18.2 scope:** clicking through to head
-actions (explain / predict / prophesy / tell this city's story) is Atlas
-phase B; branch maps are phase C; live in-place navigation when following an
-`atlas_view` link (it's a real page reload today, which is simple and
-correct but not seamless); `docs/ATLAS_DATA_CONTRACT.md` does not yet
-document `atlas_view` on `ledger.json` — that's the real exporter's contract
-to extend, out of this agent's `site/atlas/`-only scope (see the note at the
-end of §10c).
+**Not implemented — still out of scope:** the *predict* and *prophesy* head
+actions — the ask surface covers `query` and `story`, and the other two need
+their own registers and judges (plan §5, §10); branch maps (phase C);
+following a *ledger note's* `atlas_view` link is still a real page reload,
+though an *answer's* `atlas_view` is now applied live in place (§13d), so the
+machinery to make the ledger link seamless too now exists;
+`docs/ATLAS_DATA_CONTRACT.md` documents neither `atlas_view` on `ledger.json`
+nor the `/api/ask` HeadResult shape this page reads — both belong to the real
+exporter and the trunk API, out of this agent's `site/atlas/`-only scope.
+
+**One contract note for whoever owns `/api/ask`.** This page reads `text`,
+`cited_card_ids[]`, `trace_id`, `sidecar.atlas_view`,
+`sidecar.inline_citations.{verified,unverified}`, `sidecar.narrator` and
+`sidecar.ontological_path`. Everything is optional except `text`, whose
+absence is treated as a failure rather than rendered as a blank answer.
+Citation entries may be a bare card-id string or an object — `card_id` /
+`id` / `card` for the id, `claim` / `quote` / `snippet` / `text` for the
+claim, `reason` / `why` for why an unverified one failed, `note` for
+provenance — because the shape was still being written next door while this
+was built. `sidecar.narrator` may be a string id or an object with `id` /
+`name` / `window` / `register`. `sidecar.ontological_path.nodes` may hold id
+strings or objects with `id` / `card_id`. Anything unrecognised is left
+alone and still appears at level 3.

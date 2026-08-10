@@ -284,7 +284,9 @@ let queryPage = null;
   ok('status carries the working class', $('ask-status').classList.contains('is-work'));
 
   await waitFor(() => d.getElementById('ans'), 3000, 'answer never rendered');
-  eq('status clears when the answer lands', $('ask-status').textContent, '');
+  eq('the live region announces the arrival',
+    $('ask-status').textContent, 'Answered — the map is showing the path, 3 stations.');
+  ok('and stops pulsing', !$('ask-status').classList.contains('is-work'));
 
   // ---- level 0
   eq('head badge', d.querySelector('.ans__head').textContent, 'query');
@@ -411,6 +413,15 @@ let queryPage = null;
 
   click(w, $('ask-replay-next'));
   eq('next advances', $('ask-replay-count').textContent, 'station 2 / 3');
+
+  const st3 = d.querySelector('.tv[data-i="2"]');
+  eq('stations are focusable', st3.getAttribute('tabindex'), '0');
+  ok('and announce themselves',
+    /Go to station 3, Capture-Resistant AI Infrastructure/.test(st3.getAttribute('aria-label')),
+    st3.getAttribute('aria-label'));
+  key(w, st3, 'Enter');
+  eq('Enter on a station jumps there', $('ask-replay-count').textContent, 'station 3 / 3');
+  click(w, d.querySelector('.tv[data-i="1"]'));
 
   // play through to the end
   click(w, $('ask-replay-play'));
@@ -598,6 +609,74 @@ let queryPage = null;
   eq('layers param still honoured', $b('tgl-horizons').getAttribute('aria-pressed'), 'false');
   ok('panel hidden by layers, ask still open',
     db.getElementById('stage').classList.contains('no-panel') && !$b('ask').hidden);
+}
+
+/* ------------------------------------------------------------------------
+   10. The claims SMOKE.md makes about how the panel yields to the map.
+   ------------------------------------------------------------------------ */
+{
+  sec('10. The panel yields — keyboard, Walk, closing, re-asking');
+  const { w, d, $ } = await load('?fixture=1&mockask=1&ask=1');
+
+  // Esc in the question box must not reach the map's global handler
+  click(w, d.querySelector('.m[data-id="machine:aws-cloud-infrastructure-2006"] .m-hit'));
+  key(w, $('ask-q'), 'Escape');
+  ok('Esc inside the question box leaves the selection alone',
+    /AWS Cloud Infrastructure/.test(d.querySelector('.d-name').textContent),
+    d.querySelector('.d-name').textContent);
+
+  // arrow keys in the box must not scrub the year
+  const y0 = $('year-input').value;
+  key(w, $('ask-q'), 'ArrowRight');
+  eq('arrow keys in the box do not scrub the year', $('year-input').value, y0);
+
+  // Enter makes a paragraph; ⌘/Ctrl+Enter sends
+  type(w, $('ask-q'), 'a question');
+  $('ask-q').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+  await sleep(60);
+  eq('plain Enter does not send', $('ask-status').textContent, '');
+  $('ask-q').dispatchEvent(new w.KeyboardEvent('keydown',
+    { key: 'Enter', metaKey: true, bubbles: true, cancelable: true }));
+  eq('⌘/Ctrl+Enter sends', $('ask-status').textContent, 'Reading the corpus…');
+  await waitFor(() => d.getElementById('ans'), 3000, 'no answer from the keyboard send');
+
+  // replay stops Walk
+  click(w, $('tgl-walk'));
+  eq('Walk is running', $('tgl-walk').textContent, 'Stop');
+  click(w, $('ask-replay-play'));
+  eq('starting a replay stops Walk', $('tgl-walk').textContent, 'Walk');
+  ok('and the replay is the thing running now', $('ask-replay-play').textContent === '⏸ Pause');
+
+  // closing the panel stops the replay
+  click(w, $('tgl-ask'));
+  eq('closing the panel stops the replay', $('ask-replay-play').textContent, '▶ Replay the path');
+  eq('and the map is back to full width with all 14 bars', nBars(d), 14);
+
+  // re-asking arms a fresh traverse
+  click(w, $('tgl-ask'));
+  click(w, $('ask-mode-story'));
+  type(w, $('ask-q'), 'another one');
+  click(w, $('ask-send'));
+  await waitFor(() => d.querySelectorAll('.tv').length === 4, 3000, 'story traverse never armed');
+  eq('asking again arms the new path', $('ask-replay-count').textContent, 'station 4 / 4');
+
+  // the narrator note tracks the scrub year live
+  sec('10b. The narrator note follows the scrub year');
+  const p = await load('?fixture=1&ask=1&y=1300');
+  click(p.w, p.$('ask-mode-story'));
+  ok('1300 → The Wanderer', /1300 → .*The Wanderer/.test(p.$('ask-narrator-note').textContent),
+    p.$('ask-narrator-note').textContent);
+  type(p.w, p.$('year-input'), '1900');
+  p.$('year-input').dispatchEvent(new p.w.Event('change', { bubbles: true }));
+  ok('1900 → The Historian', /1900 → .*The Historian/.test(p.$('ask-narrator-note').textContent),
+    p.$('ask-narrator-note').textContent);
+  ok('2200 → The Cartographer', (() => {
+    type(p.w, p.$('year-input'), '2200');
+    p.$('year-input').dispatchEvent(new p.w.Event('change', { bubbles: true }));
+    return /2200 → .*The Cartographer/.test(p.$('ask-narrator-note').textContent);
+  })(), p.$('ask-narrator-note').textContent);
+  eq('and the pivot in the context line follows too',
+    p.$('ask-ctx').textContent, 'story head · pivot 2200 · /api/ask');
 }
 
 // ================================================================= report
