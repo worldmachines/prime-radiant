@@ -20,26 +20,41 @@ from prime_radiant.trunk import heads as trunk_heads
 REPO_ROOT_MARKER = "phase-4-TODO-reasoning"
 
 
+#: Heads pinned *unbuilt* for the harness tests. These tests assert on skip
+#: counts, budget spend and league-table shape, all of which move when a head
+#: lands — prophecy landing broke 11 of them, prediction would have broken the
+#: same ones again. The list is the registry these tests were written against,
+#: not a claim about what is built: add a head here when it lands, and the
+#: harness tests keep testing the harness.
+_PINNED_UNBUILT: tuple[str, ...] = ("prophecy", "prediction")
+
+
 @pytest.fixture(autouse=True)
-def _pin_prophecy_unbuilt(monkeypatch):
+def _pin_head_registry(monkeypatch):
     """Pin the head registry these tests were written against.
 
-    The harness reads the *live* registry, so every skip/count expectation here
-    would silently shift whenever a head lands on main (prophecy did exactly
-    that, breaking 11 tests). These tests are about the harness, not about
-    which heads happen to be built today: prophecy is pinned unbuilt, and the
-    landed-head test re-patches it built on top of this.
+    The harness reads the *live* registry on every call — that is the design
+    (``runner.head_availability``), and it is why the same slate runs more of
+    itself as heads land. It also means a harness test that counts skips is
+    really counting today's registry unless something pins it. This does.
+
+    The landed-head tests re-patch one head *built* on top of this, which is
+    the honest way round: the default is a known registry, and a test that
+    cares about a head landing says so.
     """
-    spec = trunk_heads.HEADS.get("prophecy")
-    if spec is not None and spec.implemented:
+    for name in _PINNED_UNBUILT:
+        spec = trunk_heads.HEADS.get(name)
+        if spec is None or not spec.implemented:
+            continue
         monkeypatch.setitem(
             trunk_heads.HEADS,
-            "prophecy",
+            name,
             dataclasses.replace(
                 spec,
                 missing_dependency="pinned unbuilt by tests/autoresearch/conftest.py",
                 prompt_fn=None,
                 context_assembler_fn=None,
+                hindcast_default=False,
             ),
         )
 

@@ -160,10 +160,21 @@ def test_json_output_is_a_head_result(sandbox, corpus_db, capsys) -> None:
     assert {r["name"] for r in payload["trace"]} == {"cards_active_at", "cite_machine"}
 
 
-def test_unbuilt_head_exits_three_with_the_dependency(sandbox, corpus_db, capsys) -> None:
-    code = cli.main(["q", "--head", "prediction", "--db", str(corpus_db)])
+def test_unbuilt_head_exits_three_with_the_dependency(
+    sandbox, corpus_db, capsys, unbuilt_head
+) -> None:
+    """Exit 3 + the blocking workstream on stderr, with no provider contacted.
+
+    The head is a fake spec injected into the registry (``unbuilt_head``). It
+    used to be ``prediction``; when that head landed this test stopped raising
+    and ran a live Gemma turn instead, because nothing here passes
+    ``--dry-run``. A head that cannot ever be built keeps the assertion honest,
+    and the suite-wide no-network guard catches the next version of the same
+    mistake.
+    """
+    code = cli.main(["q", "--head", unbuilt_head, "--db", str(corpus_db)])
     assert code == 3
-    assert "WS5 tournament harness" in capsys.readouterr().err
+    assert "WS-NEVER" in capsys.readouterr().err
 
 
 def test_missing_corpus_exits_two(sandbox, capsys) -> None:
