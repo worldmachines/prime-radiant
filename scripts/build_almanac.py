@@ -1819,11 +1819,16 @@ def render_necrology(alm: Almanac, linker: Linker) -> str:
     <ul class="alm-modes">{legend}</ul>
     <p class="alm-note">
       The distribution is reported, not tuned. {top_count} of {len(records)} records read the
-      ending as <em>{esc(top_mode)}</em> ({share * 100:.0f}%). The first slate ran
-      succession-heavy and the composer prompt was the suspect, so the four modes are now
-      described symmetrically, their order rotated per machine, and the question says outright
-      not to reach for a successor; whatever the spread is after that is the model&rsquo;s
-      answer rather than the question&rsquo;s shape.
+      ending as <em>{esc(top_mode)}</em> ({share * 100:.0f}%). Getting to a number worth
+      printing took two corrections. The first slate ran succession-heavy because the question
+      asked for the mode and &ldquo;what takes over the function&rdquo; in one breath, which
+      presupposes an heir. The fix for that warned against succession and rupture while
+      describing the other two approvingly &mdash; and promptly produced a run with no
+      successions and no ruptures at all, which is the same error facing the other way. The
+      question now names one characteristic reflex per mode, so every option carries the same
+      warning, and rotates their order per machine so list position is not a hidden prior.
+      Records sealed before each correction keep their original wording: the chain is
+      append-only, and a distribution that has been quietly re-rolled is not evidence.
     </p>
 
     <figure class="alm-ribbon alm-ribbon--wide"><div class="alm-ephwrap">{ribbon}</div>
