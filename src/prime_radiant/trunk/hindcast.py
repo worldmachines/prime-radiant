@@ -140,6 +140,15 @@ _NODE_PREFIXES: tuple[str, ...] = (
     "snapshot:",
 )
 
+#: Prefixes whose ids name a **card**. An id with one of these that the corpus
+#: does not carry is a dangling reference (an edge to a card nobody wrote), and
+#: under a hindcast it is treated as invisible: we cannot establish that it had
+#: begun by the pivot, and its slug usually says otherwise
+#: (``machine:astrazeneca-pharma-platform-1999`` observed live at pivot 1963).
+#: ``path:`` is deliberately absent — path nodes are not cards, and dropping
+#: them would empty every walked bundle.
+_CARD_PREFIXES: tuple[str, ...] = ("machine:", "place:", "instance:")
+
 #: Keys carrying a *start* year: a record starting after the pivot is unknown.
 _START_KEYS: tuple[str, ...] = ("t_active_start", "year_from", "t_from", "t_emerge")
 
@@ -420,13 +429,24 @@ class HindcastRedactor:
     def card_visible(self, card_id: str) -> bool:
         """Was ``card_id`` a card that had begun by the pivot?
 
-        An id the corpus does not carry (a property uri, a place stub, an id
-        the model invented) is **not** treated as a card and so never causes a
-        drop — this filter removes known futures, it does not police ids.
+        Three cases:
+
+        * a card the corpus carries — visible iff it had begun by the pivot;
+        * an id that *looks* like a card (:data:`_CARD_PREFIXES`) but that the
+          corpus does not carry — a dangling reference, treated as **not**
+          visible. We cannot establish that it had begun, and its slug is
+          usually a post-pivot year: a live 1963 run surfaced
+          ``machine:astrazeneca-pharma-platform-1999`` as the target of an edge
+          to a card nobody has written;
+        * anything else — a property uri (``:motor-pull``), a path node, an
+          edge id — passes through. This filter removes futures; it does not
+          police ids.
         """
-        if card_id not in self.starts:
-            return True
-        return self.policy.visible(self.starts[card_id])
+        if card_id in self.starts:
+            return self.policy.visible(self.starts[card_id])
+        if card_id.startswith(_CARD_PREFIXES):
+            return False
+        return True
 
     # -- the public seam ---------------------------------------------------- #
 

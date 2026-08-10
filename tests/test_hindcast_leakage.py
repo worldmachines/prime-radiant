@@ -271,6 +271,40 @@ def test_a_tool_result_has_its_post_pivot_years_masked(straddling_db) -> None:
     assert "1955" in names, "a year the pivot could know survives"
 
 
+def test_a_dangling_card_reference_is_dropped(straddling_db) -> None:
+    """An edge to a card nobody wrote leaks whatever its slug says.
+
+    Observed live at pivot 1963: a coupling target
+    ``machine:astrazeneca-pharma-platform-1999`` that resolves to no card.
+    We cannot establish it had begun, so under a hindcast it is withheld.
+    """
+    straddling_db.execute(
+        """
+        INSERT INTO edges (edge_id, src, dst, predicate, kind, weight, t_from)
+        VALUES ('edge-dangling', ?, 'machine:ghost-platform-1999', ':coupledTo',
+                'material', 0.9, 1600)
+        """,
+        [_CHURCH],
+    )
+    policy = HindcastPolicy(pivot_year=PIVOT)
+    plain = _dispatch(straddling_db, "cards_active_at", {"year": 1700})["result"]
+    assert "machine:ghost-platform-1999" in json.dumps(plain)
+
+    redacted = _dispatch(
+        straddling_db, "cards_active_at", {"year": 1700}, policy
+    )["result"]
+    assert "machine:ghost-platform-1999" not in json.dumps(redacted)
+
+
+def test_a_property_uri_is_not_policed(straddling_db) -> None:
+    """Only card-shaped ids are gated; ``:motor-pull`` is not a card."""
+    policy = HindcastPolicy(pivot_year=PIVOT)
+    gate = HindcastRedactor(straddling_db, policy)
+    assert gate.card_visible(":motor-pull") is True
+    assert gate.card_visible("path:some-walk") is True
+    assert gate.card_visible("machine:ghost-platform-1999") is False
+
+
 def test_an_id_is_never_masked(straddling_db) -> None:
     """Masking a year inside an id would break the citation it carries."""
     policy = HindcastPolicy(pivot_year=1900)

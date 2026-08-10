@@ -195,6 +195,52 @@ def test_parse_names_the_failure_rather_than_guessing() -> None:
     assert "horizon" in error
 
 
+def test_a_sidecar_cut_off_by_the_token_budget_is_recovered() -> None:
+    """Observed live: the completion budget ran out mid-``mechanism``.
+
+    The block never closed, so nothing parsed, so a run that had stated a
+    claim, a horizon, a probability *and* a discriminator was recorded as
+    having stated none of them. Losing the whole forecast to a missing brace
+    is a worse failure than reporting a partial one.
+    """
+    truncated = (
+        "The forecast prose.\n\nPREDICTION SIDECAR\n```json\n"
+        '{\n  "claim": "A distributed substrate replaces the hyperscale cloud.",\n'
+        '  "horizon": {"year": 2032, "band": [2030, 2035]},\n'
+        '  "probability": 0.65,\n'
+        '  "discriminator": "the top three providers still hold 80% of spend",\n'
+        '  "mechanism": {"pathway": "substrate_jump", "chain": ["machine:a", "mach'
+    )
+    parsed, prose, error = prediction.parse_sidecar_block(truncated)
+    assert parsed is not None
+    assert parsed["claim"].startswith("A distributed substrate")
+    assert parsed["horizon"]["year"] == 2032
+    assert parsed["probability"] == 0.65
+    assert parsed["discriminator"]
+    assert "truncated" in error
+    assert prose == "The forecast prose.", "the half-block never reaches the reader"
+
+
+def test_a_recovered_sidecar_is_reported_as_recovered() -> None:
+    truncated = (
+        "Prose.\n\nPREDICTION SIDECAR\n```json\n"
+        '{"claim": "x", "horizon": {"year": 2032}, "probability": 0.6, '
+        '"discriminator": "y", "signals": [{"signal": "convoy departures fall '
+    )
+    _, sidecar = prediction.finalize(truncated, pivot_year=2026)
+    assert sidecar["composer_sidecar_recovered"] is True
+    assert sidecar["claim"] == "x"
+    assert any("truncated" in f for f in sidecar["falsifiability"]["failures"])
+
+
+@pytest.mark.parametrize(
+    "fragment",
+    ["", "{", "not json at all", '{"a"'],
+)
+def test_repair_gives_up_rather_than_inventing(fragment) -> None:
+    assert prediction.repair_truncated_json(fragment) is None
+
+
 # --------------------------------------------------------------------------- #
 # Normalisation                                                                #
 # --------------------------------------------------------------------------- #

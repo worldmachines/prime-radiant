@@ -342,23 +342,84 @@ def _candidate_blocks(text: str) -> list[tuple[int, str]]:
     return out
 
 
+def _closers_for(fragment: str) -> str:
+    """The suffix that would balance ``fragment``: quote, then brackets."""
+    stack: list[str] = []
+    in_string = False
+    escaped = False
+    for char in fragment:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char == "{":
+            stack.append("}")
+        elif char == "[":
+            stack.append("]")
+        elif char in "}]" and stack:
+            stack.pop()
+    return ('"' if in_string else "") + "".join(reversed(stack))
+
+
+def repair_truncated_json(fragment: str) -> dict[str, Any] | None:
+    """Recover the fields of a JSON object the token budget cut in half.
+
+    Observed live 2026-08-09: a normal-mode prediction over the full corpus
+    ran out of completion budget partway through the sidecar, mid-``mechanism``.
+    The block never closed, so nothing parsed, so a run that had stated a
+    claim, a horizon, a probability *and* a discriminator was recorded as
+    having stated none of them. Losing the whole forecast to a missing brace is
+    a worse failure than reporting a partial one.
+
+    So: walk backwards from the end, cutting at each structural boundary, and
+    at every step try the fragment plus whatever closers would balance it. The
+    first parse that yields an object wins. Fields that survived the cut are
+    returned; fields that did not are simply absent, and every downstream check
+    already treats an absent field as absent rather than as an error.
+    """
+    text = (fragment or "").rstrip()
+    for _ in range(500):
+        if len(text) < 2:
+            return None
+        try:
+            parsed = json.loads(text + _closers_for(text))
+        except json.JSONDecodeError:
+            pass
+        else:
+            if isinstance(parsed, dict) and parsed:
+                return parsed
+        cut = max(text.rfind(","), text.rfind("}"), text.rfind("]"), text.rfind('"'))
+        if cut <= 0:
+            return None
+        text = text[:cut].rstrip()
+    return None
+
+
 def parse_sidecar_block(text: str) -> tuple[dict[str, Any] | None, str, str | None]:
     """Split the model's output into ``(sidecar, forecast prose, reason)``.
 
     Same tolerance as the prophecy head's reader, for the same reason: models
     emit the block fenced, bare, or with prose after it. The last parseable
     candidate wins and the forecast is everything before the marker (or before
-    the block when the marker is missing). ``reason`` is ``None`` on success and
-    names the failure otherwise — an unparsed sidecar is a fact about the run.
+    the block when the marker is missing).
+
+    A third tolerance this head needs and the prophecy head did not: the block
+    may be **truncated**, because the sidecar is long and the completion budget
+    is finite. :func:`repair_truncated_json` recovers what survived the cut,
+    and ``reason`` says so — a repaired sidecar is reported, never passed off
+    as a clean one.
+
+    ``reason`` is ``None`` on a clean parse and names what happened otherwise;
+    an unparsed sidecar is a fact about the run, recorded, never guessed at.
     """
     text = text or ""
     candidates = _candidate_blocks(text)
-    if not candidates:
-        return (
-            None,
-            text.strip(),
-            "no JSON object carrying 'horizon' or 'discriminator' in the output",
-        )
 
     for start, block in reversed(candidates):
         try:
@@ -370,13 +431,42 @@ def parse_sidecar_block(text: str) -> tuple[dict[str, Any] | None, str, str | No
                 continue
         if not isinstance(parsed, dict):
             continue
-        marker = None
-        for match in _SIDECAR_MARKER_RE.finditer(text[:start]):
-            marker = match
-        cut = marker.start() if marker else start
-        return parsed, text[:cut].strip(), None
+        return parsed, _prose_before(text, start), None
 
-    return None, text.strip(), "the sidecar block was not valid JSON"
+    # Nothing balanced. The usual cause is the token budget, so look for an
+    # object that *started* and try to recover what it managed to say.
+    marker = None
+    for match in _SIDECAR_MARKER_RE.finditer(text):
+        marker = match
+    search_from = marker.end() if marker else 0
+    brace = text.find("{", search_from)
+    if brace != -1:
+        recovered = repair_truncated_json(text[brace:])
+        if recovered:
+            return (
+                recovered,
+                _prose_before(text, brace),
+                f"the sidecar block was truncated; recovered {len(recovered)} "
+                "field(s) from the fragment",
+            )
+
+    if not candidates and brace == -1:
+        return (
+            None,
+            text.strip(),
+            "no JSON object carrying 'horizon' or 'discriminator' in the output",
+        )
+    return None, _prose_before(text, brace if brace != -1 else len(text)), (
+        "the sidecar block was not valid JSON and could not be repaired"
+    )
+
+
+def _prose_before(text: str, block_start: int) -> str:
+    """The forecast: everything before the sidecar marker, or before the block."""
+    marker = None
+    for match in _SIDECAR_MARKER_RE.finditer(text[:block_start]):
+        marker = match
+    return text[: marker.start() if marker else block_start].strip()
 
 
 # --------------------------------------------------------------------------- #
@@ -774,6 +864,11 @@ def finalize(
         s for s in (_clean(v) for v in (parsed.get("not_expected") or [])) if s
     ]
 
+    # A recovered-from-truncation sidecar is not a clean one, but it is not a
+    # missing one either: the fields that survived the cut are the composer's
+    # own words and are graded as such. The note travels to the judge.
+    recovered = bool(parsed) and bool(parse_error)
+
     check = falsifiability_check(
         claim=claim,
         horizon=horizon,
@@ -785,9 +880,13 @@ def finalize(
         mechanism=mechanism,
         pivot_year=pivot_year,
     )
-    if parse_error:
+    if parse_error and not recovered:
         check["failures"].insert(0, f"no composer sidecar was parsed: {parse_error}")
         check["falsifiable"] = False
+    elif parse_error:
+        # Recovered. Note it without forcing a verdict — whether the surviving
+        # fields are enough is what the checks above already decided.
+        check["failures"].append(parse_error)
 
     notice = None if check["falsifiable"] else unfalsifiable_notice(check)
     final_text = forecast
@@ -818,6 +917,7 @@ def finalize(
         "shape": "dated",
         "composer_sidecar": parsed or None,
         "composer_sidecar_error": parse_error,
+        "composer_sidecar_recovered": recovered,
         "cited_cards": list(cited_card_ids),
         "notice": notice,
     }
@@ -837,6 +937,7 @@ __all__ = [
     "normalise_probability",
     "parse_sidecar_block",
     "prediction_system_prompt",
+    "repair_truncated_json",
     "unfalsifiable_notice",
     "verify_couplings",
     "verify_signals",
