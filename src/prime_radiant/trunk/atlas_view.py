@@ -76,8 +76,10 @@ def build_atlas_view(
       nodes are the better payload because they are the path the reasoning
       *walked*; citations are only where it stopped.
     * **grammar** — ``sidecar["ontological_path"]["grammar"]``, emitted only
-      alongside a non-empty ``nodes`` list, because the Atlas ignores a
-      grammar it cannot bind.
+      when ``nodes`` are the grammar's own bound nodes. The Atlas renders it as
+      *"view arrived via <grammar>"*; putting that banner over a citation list
+      the grammar did not produce would be a false claim about provenance, so a
+      grammar that bound nothing is dropped rather than borrowed.
     * **sel** — the first cited id, falling back to the first bound node. What
       the reader should be looking at when the map opens.
 
@@ -96,13 +98,14 @@ def build_atlas_view(
         bound = _node_ids(path.get("bound_nodes"))
 
     cited = _node_ids(cited_card_ids)
+    from_path = bool(bound)
     nodes = (bound or cited)[:MAX_NODES]
     sel = (cited or bound or [None])[0]
 
     params: list[tuple[str, str]] = []
     if year is not None:
         params.append(("y", str(int(year))))
-    if grammar and nodes:
+    if grammar and from_path and nodes:
         params.append(("grammar", grammar))
     if nodes:
         params.append(("nodes", ",".join(nodes)))
