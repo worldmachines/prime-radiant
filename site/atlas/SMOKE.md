@@ -41,6 +41,16 @@ needs it, and the harness looks in `/tmp/atlas-verify`, `$JSDOM_HOME`, or
 alongside itself. The harness asserts on behaviour only; no run of it can
 retire an appearance item from the needs-eyes list at the end of this file.
 
+**2026-08-10 update (four reader-reported defects + the narrow-viewport pass
+they implied):** the walk reaching `meta.year_max` instead of stalling at the
+present, an emergence layer so the future region has something that *arrives*,
+a legend that folds and stays folded, and a timeline the frame slides along.
+Same harness, extended: **226 of 226 checks pass**, and one of the new
+sections drives the *real exported corpus* (`site/atlas/data/`) rather than
+only the fixture — so the numbers the user actually sees are now under test.
+New checks are §15–§18 below; §1's layer chip, §2's walk paragraph and §12's
+responsive notes are amended in place.
+
 ## 0. Serve it
 
 `fetch()` is blocked on `file://`, so the page must be served over HTTP:
@@ -66,9 +76,9 @@ exactly that — which is itself check 0b. **Expected:** banner with
 | Tab title | `The Walkable Radiant — an atlas of civilizational machines, 1200–2400` |
 | Masthead | `Prime Radiant / The Walkable Radiant` then `14 cards · 2026-08-08 · 1200–2400 · FIXTURE` |
 | Readout | year box reads **1650**; alive **4**, emerging **0**, spent **0**, unborn **10**; in season **Modernity · dusk** |
-| Readout right | one grey chip: **`8 layers loaded`** (no amber chips) |
+| Readout right | one grey chip: **`9 layers loaded`** (no amber chips) |
 | Tension tally | four chips with glyphs — diamond/triangle/cross/circle — reading `0 · 0 · 0 · 3` left to right (latent, loading, rupturing, resolved) |
-| Map | three lanes labelled **MM Modernity · dusk**, **DM Divergence · day**, **LM Liveness · dawn**, with `5 cards` / `5 cards` / `4 cards` beneath |
+| Map | three lanes labelled **MM Modernity · dusk**, **DM Divergence · day**, **LM Liveness · dawn**, with `5 cards` / `5 cards` / `4 cards` beneath, then a fourth lane **?? Prophecy zone · predicted emergence** reading `3 candidates` |
 | Map | **14** life-bars total, but only the 4 MM ones are visible at 1650 — DM and LM lanes look empty |
 | Axis | ticks with labels; a `now` label at 2026; **2** diamond pins on the rail above the axis |
 | Panel | Selection ("No machine selected…"), Topography open with 3 movers and 4 variable groups, Briefs collapsed |
@@ -85,7 +95,8 @@ cyan), not by three unrelated hues.
 Drag the slider under the axis, or type in the year box, or use the keyboard.
 
 - **Keyboard:** click the map once (or Tab to the slider), then `←` / `→` step,
-  `⇧`+arrow leaps, `Home` → 1200, `End` → 2400. The vertical playhead line and
+  `⇧`+arrow leaps, `Home` → `year_min`, `End` → `year_max` (1200 / 2400 in the
+  fixture; −3000 / 2126 on the real export). The vertical playhead line and
   the year plaque under the axis must move together with the slider thumb.
 - **The scale is warped on purpose.** Equal pixel distances are *not* equal
   spans of years: 1200–1500 gets 10% of the width, 2000–2050 gets 20%. Axis
@@ -110,7 +121,10 @@ the Bell System closes in 1984 and rewilding does not emerge until 1995. It is
 a useful check: **at 1986 every bar on the map is a grey ghost.**)
 
 **Walk** button in the masthead advances the year on its own; press again to
-stop. Any manual scrub also stops it.
+stop. Any manual scrub also stops it. It runs **all the way to `year_max`** —
+through the future region, not up to the present — and pressing it when the
+year is already at the far end starts the map over from `year_min`. See §15
+for the stall this used to have.
 
 ---
 
@@ -415,10 +429,12 @@ playhead). **Needs eyes, specifically:**
 ## 12. Layout and accessibility
 
 - **Resize** the window. The map re-lays out (row packing is recomputed, so
-  bars may re-shuffle between rows — that is expected). Nothing should overflow
-  horizontally.
+  bars may re-shuffle between rows — that is expected). The *page* never
+  scrolls horizontally; the **map frame** does, once the viewport is narrower
+  than `MIN_MAP_W` (760px) — see §18.
 - Below 980px the panel drops beneath the map; below 620px the lane gutter
-  narrows. No horizontal page scrollbar at any width.
+  narrows; below 430px the chrome, readout, legend and panel all tighten and
+  the legend body goes to a single column.
 - **Panel** toggle in the masthead hides the side panel and gives the map the
   full width.
 - Tab through the page: skip-link, masthead controls (now including **Copy
@@ -592,6 +608,181 @@ as intended, or just look like a list.
 
 ---
 
+## 15. The walk goes all the way (2026-08-10)
+
+**What was wrong.** `startWalk` advanced by reading its own position back out
+of `year` — but `setYear` rounds to a whole year for the readout. Wherever one
+step advanced less than half a year, the rounding cancelled it and the next
+tick started from the same integer. That is not a slow patch, it is a
+standstill, and it happens in exactly one place: the **2000–2050 band**, which
+is the widest allocation on the warped scale (20% of the width for 50 years =
+**0.48 years per step**). So every walk froze on the doorstep of the prophecy
+zone. Start it at 1650 and it stopped at 2000; start it at 2026 — where a
+reader naturally leaves the scrub — and it never moved at all.
+
+The cursor is a float now (`walkF`), held in the walk itself; `year` is what it
+prints, never where it is.
+
+**Check it.** Type `2026` in the year box, press **Walk**. The year must climb
+past 2026 within a second, keep climbing through 2050, and end on `year_max`
+(2400 fixture / **2126** real export) with the button back to `Walk`. Press
+`End`, then **Walk**: it starts the map over from the far left.
+
+**Related, same commit — the scale now covers the declared range.** `SEGMENTS`
+describes the *warp* over 1200–2400, but the real export declares
+`year_min: -3000` (36 cards start before 1200). Those were all stacked on the
+gutter at `frac() = 0`, unreachable by scrub or walk. `buildScale` now adds a
+compressed bookend segment at either end when the data reaches outside the
+designed band, and axis ticks in it are labelled `1000 BCE` rather than
+`-1000`. On the fixture (1200–2400) nothing changes — no bookends are added.
+
+**Verified headlessly:** the stall itself (year > 2026 after a second of
+walking), the crossing of the dense band, completion on `year_max` on both the
+fixture and the real export, and the restart-from-the-end behaviour.
+**Needs eyes:** whether ~4 years/step through the deep past and ~0.5
+years/step through the present reads as one continuous walk or as a gear
+change; and whether the BCE labels crowd at the far left.
+
+---
+
+## 16. Emergence candidates — the future acquires inhabitants (2026-08-10)
+
+**Why there was nothing there.** Every card's `t_active_start` is historical by
+construction — a Machine Card documents a machine that *exists*. So the future
+region could only ever show machines persisting, never one arriving. On the
+real export the maximum year across all 352 cards is **2026**.
+
+The exporter now emits `emergence.json` (see `docs/ATLAS_DATA_CONTRACT.md` for
+the schema and the two permitted sources). The UI draws each record in the
+grammar the map already uses for *predicted*: **a hollow diamond at the year, a
+dashed tail running open to the right edge, an italic label** — never the solid
+bar of a surveyed machine — in a lane of its own after the three era lanes,
+marked `??` / `Prophecy zone · predicted emergence`. A candidate is invisible
+until the scrub year reaches it, exactly as an unborn machine is, and carries a
+brighter pin for 15 years after (`cand--fresh`) so the walk shows *arrival*.
+
+Sealed records are dashed; brief-derived records are dotted — the line says
+whether the claim was sealed or inferred.
+
+**Check it** (`?fixture=1`, 3 hand-made records at 2040 / 2087 / 2110):
+
+| Year | candidates visible | future-region label |
+|---|---|---|
+| 1650 | 0 | `unsurveyed — the prophecy zone · 0 of 3 candidates reached` |
+| 2050 | 1 (the 2040 one, freshly reached) | `1 of 3 …` |
+| 2100 | 2 | `2 of 3 …` |
+| 2200 | 3 | `3 of 3 …` |
+
+Click one. The Selection panel must **not** read like a machine panel: a
+dashed `predicted` badge instead of an era badge, the year and provenance, an
+explicit "Not a surveyed machine" note, the claim, an armed-fraction bar
+(`not recorded` where the source records none — *not* 0.00), the **trigger
+set** as a list, a Provenance step naming the target machine and the source
+cards (linked when the corpus holds them, italicised when it does not), and no
+raw-record step, because there is no card. At the bottom, **Ask the trunk
+about this** opens the ask cartouche with a question already written, naming
+the candidate, its year and the year you are standing in.
+
+**What the current ledger actually yields: 5 records, all `sealed`, years
+2030–2040** (the five DM→LM hold-out predictions), and **0 from briefs**. That
+is honest, not a bug — and it is thin. What would enrich it, in order of
+effort:
+
+1. **Seal conditional prophecies with a window year** (WS3 + plan §15.2). The
+   conditional shape is the default and carries no date *by design*; the
+   exporter reads `sidecar.window.year` / `opening_year` / `opens_by` when one
+   is present, and today none is. One field on the seal turns every future
+   prophecy into a candidate.
+2. **Give briefs a dated window.** `briefs.window` has four prose fields and no
+   year; `horizon_options` is a *menu* (MM 25/60/150y, DM 10/30/75y, LM
+   5/15/40y), i.e. a choice not yet made. Turning a menu into a date would be
+   inventing the number, so the exporter refuses. A `window.opens_by` chosen by
+   WS3 would be read immediately.
+3. **Author LM cards with forward `t_emerge`.** If the corpus ever states that
+   a Liveness machine emerges in 2035, it lands on the map as a *machine*, not
+   a candidate, and this layer stops carrying the future on its own.
+
+Deliberately **not** used as a source: `briefs.trigger_conditions`. Three of
+them name a future year on the current corpus and all three cite a *scheduled
+external event* as evidence (Brisbane 2032, awarded in 2021; Singapore's 2061
+raw-water agreement) — never a year a machine arrives.
+
+**Verified headlessly:** the count drawn, the lane and its label, per-year
+arrival at four scrub positions, the provenance class on both kinds, the
+absence of any `.m-bar` inside a candidate, the whole selection panel
+(claim, warning, trigger count, armed value, target link, no raw step), the
+ask hand-off, a candidate deep link (`?sel=emg:…`) and its URL round trip, and
+— against the **real** export — that all 5 records draw, none is reached at
+2020, and all 5 are reached at `year_max`.
+**Needs eyes:** whether a dashed hollow diamond reads as *predicted* next to
+the solid bars rather than as a broken one; whether the `??` lane sitting
+below LM reads as "not yet surveyed" or just as a fourth era; and whether
+`cand--fresh` is a beat of emphasis or a flicker.
+
+---
+
+## 17. The legend folds, and stays folded (2026-08-10)
+
+The legend is the longest thing on the page and the first thing a returning
+reader stops needing. It has always been a `<details>`; what it lacked was
+memory.
+
+- **First visit only**, the width decides: open at ≥1100px, folded below it.
+- Every fold and unfold is written to `localStorage` under
+  `atlas.legend.open`. A returning reader gets **their** choice, at any width.
+- Folding it gives the height back to the map immediately (`relayout()` runs
+  on `toggle`), so on a phone the map roughly doubles.
+- `localStorage` is wrapped in `try/catch` — Safari private mode throws on
+  `setItem`, and a legend that will not fold is not worth an error.
+
+**Check it.** At a narrow width the legend starts folded. Open it, reload —
+still open. Fold it, reload — still folded. Widen the window past 1100px and
+reload: still folded, because you said so.
+
+**Verified headlessly:** the width default on a fresh store, both writes, and
+two returning-reader loads with the store seeded either way.
+
+---
+
+## 18. The timeline side-scrolls, and follows the walk (2026-08-10)
+
+Below 760px (`MIN_MAP_W`) the map stops shrinking. A warped 3,000-year scale
+crushed into 390 pixels puts three centuries under one thumb and stops being a
+scale at all. Instead the map keeps its width and **the frame slides along
+it**, with the axis strip locked to the same offset (its own scrollbar is
+hidden, so there is visibly one timeline, not two).
+
+- **During Walk** the frame follows the playhead, keeping it about two-fifths
+  in — far enough left to see where the walk has been, far enough right to see
+  what is coming. The follow is a direct `scrollLeft` assignment, never an
+  animated scroll: it fires every 60ms and a smooth scroll would spend the
+  whole walk chasing its own tail. That also means `prefers-reduced-motion` has
+  nothing to suppress here, which is the point.
+- **Pan the map by hand and the follow parks itself.** Scrub, type a year, use
+  the arrows — the frame will not yank back. **Pressing Walk hands the reins
+  back** and the follow resumes. That is the only thing that resumes it.
+- On load, the frame opens on the year in the URL rather than at the far left.
+
+**Check it at 390px** (device toolbar, iPhone-ish): no horizontal *page*
+scrollbar; the map frame scrolls sideways under the finger and the axis moves
+with it; press Walk near 1900 and watch the frame carry the playhead into the
+future zone; drag the map left mid-walk and confirm it stays where you put it
+until you press Walk again. Then check the rest of the narrow pass — the ask
+cartouche and the right panel stack above and below the map (they already
+did), the legend is folded, the chrome buttons wrap without clipping, and the
+year box still holds a five-character year (`-3000`).
+
+**Verified headlessly** (jsdom has no layout, so the 390px frame is declared
+rather than measured): the map and axis both drawn at 760 when the frame is
+390, the frame following a year change to the right, the axis mirroring the
+offset exactly, a hand-pan suspending the follow, and Walk resuming it.
+**Needs eyes:** everything about how it *feels* — whether the follow reads as
+the map travelling or as the map twitching; whether losing the axis scrollbar
+costs more in orientation than it saves in clutter; and whether 760px is the
+right floor or whether the map wants more.
+
+---
+
 ## What is fixture-verified vs. not
 
 **Verified headlessly, end to end (phase A, original pass):** boot with all
@@ -651,9 +842,26 @@ deep link's banner text, arc count, glow and dim assignment, the masthead
 `Copy view link` fallback, and the `layers` param — to confirm the new
 surface broke nothing underneath it.
 
-`node --check` passes on `app.js` and on `verify.mjs`; all nine fixture files
-parse (the eight data layers, now including `atlas_view` on both
-`ledger.json` entries, plus the new `ask_responses.json`).
+**Verified headlessly, end to end (2026-08-10, the four-defect pass,
+§15–§18):** the harness is now **226 checks in fourteen sections**. The four
+new sections are summarised in §15–§18 above. Two things about this pass are
+worth calling out separately:
+
+- **Section 15 of the harness drives the real export**, not the fixture — it
+  reads `site/atlas/data/meta.json` and asserts against its own numbers
+  (`counts.emergence` candidates drawn, none reached at 2020, all reached at
+  `year_max`, `year_min` reachable in the year box, and a real walk that ends
+  on the exported `year_max`). It skips itself if `data/meta.json` is absent,
+  so a checkout without an export still runs green. This is the first check in
+  this file that would have caught the walk stall as the *user* met it.
+- **The narrow-frame section declares its viewport.** jsdom has no layout
+  engine, so `clientWidth` / `scrollWidth` are shadowed with the numbers a
+  390px phone produces. That tests the wiring — minimum width, follow,
+  mirroring, suspension, resumption — and nothing about how it looks.
+
+`node --check` passes on `app.js` and on `verify.mjs`; all ten fixture files
+parse (the nine data layers — `atlas_view` on both `ledger.json` entries, and
+the new `emergence.json` — plus `ask_responses.json`).
 
 **Not verified — needs your eyes:** anything about *appearance*, old or new.
 Specifically: whether the era lightness ramp actually reads as dusk/day/dawn;
@@ -672,6 +880,11 @@ it from a query answer at a glance; whether 950ms a station reads as a walk
 rather than a flicker; whether the traverse rail rhymes with the axis rail
 below the map as intended or just looks like a list; and whether the map
 narrowing when the panel opens is a pleasant re-lay-out or a jarring reflow.
+**Plus, new in the §15–§18 pass:** whether a dashed hollow diamond reads as
+*predicted* beside the solid bars; whether the `??` lane reads as unsurveyed
+territory or as a fourth era; whether the BCE end of the axis crowds; whether
+the side-scrolling frame reads as travelling or as twitching; and whether
+hiding the axis's own scrollbar costs more orientation than it saves clutter.
 
 **Not implemented — still out of scope:** the *predict* and *prophesy* head
 actions — the ask surface covers `query` and `story`, and the other two need
@@ -681,7 +894,9 @@ though an *answer's* `atlas_view` is now applied live in place (§13d), so the
 machinery to make the ledger link seamless too now exists;
 `docs/ATLAS_DATA_CONTRACT.md` documents neither `atlas_view` on `ledger.json`
 nor the `/api/ask` HeadResult shape this page reads — both belong to the real
-exporter and the trunk API, out of this agent's `site/atlas/`-only scope.
+exporter and the trunk API, out of that agent's `site/atlas/`-only scope. (It
+*does* now document `emergence.json`, which the same agent shipped on both
+sides in the 2026-08-10 pass.)
 
 **One contract note for whoever owns `/api/ask`.** This page reads `text`,
 `cited_card_ids[]`, `trace_id`, `sidecar.atlas_view`,
