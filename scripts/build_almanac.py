@@ -89,7 +89,7 @@ BAND_YEARS = {
     "near": (2030, 2080),
     "mid": (2080, 2200),
     "far": (2200, 2526),
-    "termination": (2030, 2200),
+    "termination": (2027, 2200),
 }
 
 BAND_REGISTER = {"near": "Seldon", "mid": "Toffler", "far": "visionary"}

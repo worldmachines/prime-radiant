@@ -886,3 +886,18 @@ def test_an_emergence_may_still_be_open_ended() -> None:
     """The new rule is termination-specific and must not leak sideways."""
     gate = fut.quality_gate(make_emergence(closes_by=None), band="near")
     assert gate.ok, gate.failures
+
+
+def test_the_termination_band_reaches_nearer_than_the_emergence_bands() -> None:
+    """Empirically driven, not aesthetic.
+
+    Over the full living corpus, 14 of 23 dropped necrology records were
+    dropped solely because the head answered ``opens_by`` 2027–2029 against a
+    2030 floor — and they were the fastest-moving machines in the corpus, for
+    which "this ends inside five years" is the honest reading. A new machine
+    needs room to form before it can be claimed; an old one under load does not.
+    """
+    assert fut.TERMINATION_BAND.year_start == 2027
+    assert fut.TERMINATION_BAND.year_start < fut.band_for("near").year_start
+    near_term = make_termination(opens_by=2028, closes_by=2034)
+    assert fut.quality_gate(near_term, band="termination").ok

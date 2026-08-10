@@ -156,9 +156,17 @@ BANDS: dict[str, Band] = {
 
 #: Terminations are dated claims about machines that exist now, so they sit in
 #: the near/mid span and take the actuarial register by default.
+#: The termination band opens three years earlier than the emergence bands, and
+#: the reason is empirical. Running the necrology over the whole living corpus,
+#: 14 of 23 dropped records were dropped for one reason: the head answered
+#: ``opens_by`` 2027–2029 and the floor was 2030. They were not bad records —
+#: they were the fastest-moving machines in the corpus (ChatGPT, Claude, Gemini,
+#: Netflix, Notion, Azure), for which "this ends inside five years" is the
+#: honest reading, and the gate was refusing to hear it. A new machine needs
+#: room to form before it can be claimed; an old one under load does not.
 TERMINATION_BAND = Band(
     key="termination",
-    year_start=2030,
+    year_start=2027,
     year_end=2200,
     register="seldon",
     rationale=(
