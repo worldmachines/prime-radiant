@@ -871,3 +871,18 @@ def test_the_termination_question_demands_both_window_bounds(
     question = gfs.termination_question(gfs.necrology_specs(corpus)[0], corpus)
     assert "opens_by" in question and "closes_by" in question
     assert "Both bounds are required" in question
+
+
+def test_a_termination_without_a_closing_bound_is_gated_out() -> None:
+    """The range is the deliverable. An open-ended death window answers
+    "when does it end" with "eventually", which no outcome can miss."""
+    entry = make_termination(closes_by=None)
+    gate = fut.quality_gate(entry, band="termination")
+    assert not gate.ok
+    assert any("closes_by" in f for f in gate.failures)
+
+
+def test_an_emergence_may_still_be_open_ended() -> None:
+    """The new rule is termination-specific and must not leak sideways."""
+    gate = fut.quality_gate(make_emergence(closes_by=None), band="near")
+    assert gate.ok, gate.failures

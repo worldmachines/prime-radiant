@@ -637,6 +637,17 @@ def quality_gate(
             failures.append(
                 f"mode {entry.mode!r} is not one of {list(TERMINATION_MODES)}"
             )
+        # A termination's window IS the deliverable: the reader's question is
+        # "when is this machine likely to end, and how wide is the range?".
+        # ``opens_by`` alone answers the first half and silently drops the
+        # second, leaving an open-ended claim that no outcome can miss. The
+        # general window check above tolerates a missing ``closes_by`` because
+        # an emergence can honestly be open-ended; a death range cannot.
+        if closes is None:
+            failures.append(
+                "no closes_by: a death window needs both bounds, or it is not "
+                "a range and cannot be wrong"
+            )
     else:
         failures.append(f"{entry.kind!r} is not a slate kind {list(SLATE_KINDS)}")
 
