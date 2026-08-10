@@ -24,6 +24,13 @@ one). They seal through the same :func:`~.register.seal` door onto the same
 chain; the module supplies their field shaping and the quality gate that decides
 whether a candidate is judgeable enough to be sealed at all.
 
+:mod:`.attribution` writes the addendum at ``data/ledger/attributions.jsonl`` —
+a second append-only file that sources every trigger condition the seal left
+unvouched. Sealed records cannot be edited (the chain covers their content), so
+the attribution is a sidecar: it names the record a condition came from, binds
+it to a corpus quantity where one honestly exists, and otherwise names the class
+of real-world series that could watch it.
+
 Re-exports are lazy (PEP 562). Both submodules are runnable with ``python -m``,
 and eagerly importing them here would make the interpreter load each one twice
 — once as ``prime_radiant.divergence.register``, once as ``__main__`` — which
@@ -44,6 +51,14 @@ from typing import TYPE_CHECKING, Any
 _EXPORTS: dict[str, str] = {
     "ChainReport": "chain",
     "verify_chain": "chain",
+    "AttributionCorpus": "attribution",
+    "attribution_summary": "attribution",
+    "build_attributions": "attribution",
+    "build_grounding_attributions": "attribution",
+    "default_attributions_path": "attribution",
+    "load_attribution_corpus": "attribution",
+    "load_attributions": "attribution",
+    "write_attributions": "attribution",
     "DEFAULT_PUBLISH_THRESHOLD": "register",
     "STATUS_PUBLISHED": "register",
     "STATUS_VAULTED": "register",
@@ -75,6 +90,16 @@ _EXPORTS: dict[str, str] = {
 }
 
 if TYPE_CHECKING:  # pragma: no cover - import-time typing only
+    from .attribution import (
+        AttributionCorpus,
+        attribution_summary,
+        build_attributions,
+        build_grounding_attributions,
+        default_attributions_path,
+        load_attribution_corpus,
+        load_attributions,
+        write_attributions,
+    )
     from .chain import ChainReport, verify_chain
     from .future import (
         BANDS,
