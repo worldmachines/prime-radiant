@@ -43,6 +43,19 @@ reasoning:
   max_tokens: 6144
   digest_char_budget: 60000
 
+# --- Prophecy head (WS5 — plan §10, §15) ---------------------------------- #
+# publish_threshold is the §15.2 vault rule's armed fraction: what share of a
+# conditional prophecy's trigger set must already hold before the prophecy is
+# *published* rather than *vaulted*. 0.8 is Venkatesh's "80 of 100 variables"
+# strawman and is plan open question 5 (user-owned, undecided) — which is why
+# it lives here rather than in code. Sealing is unaffected: the vault decides
+# visibility, never whether an entry is sealed (§15.4 forbids burying one).
+# grammar names the WS7 ontological path the head walks by default;
+# causal_chain *is* §15.3's cyclical × eventful intersection as a path.
+prophecy:
+  publish_threshold: 0.8
+  grammar: causal_chain
+
 # Where `python -m prime_radiant ask` writes its per-run trace JSONL.
 trace_dir: data/08_reporting/traces
 

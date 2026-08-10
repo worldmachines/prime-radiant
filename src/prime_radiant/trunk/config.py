@@ -122,12 +122,35 @@ def ref_year(root: Path | str | None = None) -> int:
         return 2026
 
 
+def publish_threshold(root: Path | str | None = None) -> float:
+    """The §15.2 armed-fraction publication threshold (``prophecy.publish_threshold``).
+
+    Plan open question 5 is user-owned and undecided, so the number is
+    configuration rather than a constant in the head: moving the vault's
+    threshold must never require a code change. The default is the Divergence
+    Ledger's, so head and seal agree unless the config says otherwise.
+    """
+    block = load_params(root).get("prophecy") or {}
+    value = block.get("publish_threshold") if isinstance(block, dict) else None
+    if value is None:
+        from ..divergence.register import DEFAULT_PUBLISH_THRESHOLD
+
+        return float(DEFAULT_PUBLISH_THRESHOLD)
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        from ..divergence.register import DEFAULT_PUBLISH_THRESHOLD
+
+        return float(DEFAULT_PUBLISH_THRESHOLD)
+
+
 __all__ = [
     "DEFAULT_REASONING",
     "digest_paths",
     "duckdb_path",
     "load_params",
     "project_root",
+    "publish_threshold",
     "reasoning_config",
     "ref_year",
     "trace_dir",
