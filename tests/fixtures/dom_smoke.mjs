@@ -192,13 +192,27 @@ const healthBase = () => ({
   panel: { max_lenses: 4, min_lenses: 2, aliases: { braudelian: "positional" } },
 });
 
+// --- failure replies -------------------------------------------------------
+// A `replyFor` that returns one of these answers with an HTTP failure instead
+// of a HeadResult, which is how the retry and the correlation-id display get
+// exercised. `throws` models the case with no Response at all — a dropped
+// connection, or a 524 the browser never turns into a readable status.
+const httpReply = (status, payload, headers = {}) => ({
+  __http: true, status, payload, headers,
+});
+const networkFailure = (message) => ({ __http: true, throws: message });
+
 // --- one scenario ----------------------------------------------------------
-// `replyFor` may claim an /api/ask request and answer it with its own fixture;
-// anything it declines falls through to the recorded ones.
+// `replyFor(body, attempt)` may claim an /api/ask request and answer it with
+// its own fixture or an httpReply; anything it declines falls through to the
+// recorded ones. `attempt` counts /api/ask calls within the scenario, so a
+// reply can differ between the first try and the retry.
 function scenario(health, replyFor = () => undefined) {
   const dom = newDom();
   globalThis.document = dom.document;
   const sent = [];
+  const headersSent = [];
+  let attempts = 0;
   globalThis.fetch = async (url) => {
     const u = String(url);
     if (u.endsWith("/api/health")) {
@@ -216,10 +230,25 @@ function scenario(health, replyFor = () => undefined) {
     if (!u.endsWith("/api/ask")) return fetchHealth(url, opts);
     const body = JSON.parse(opts.body);
     sent.push(body);
+    headersSent.push(opts.headers || {});
+    attempts += 1;
+    const chosen = replyFor(body, attempts);
+    if (chosen && chosen.__http) {
+      if (chosen.throws) throw new Error(chosen.throws);
+      const lower = Object.fromEntries(
+        Object.entries(chosen.headers).map(([k, v]) => [k.toLowerCase(), v])
+      );
+      return {
+        ok: chosen.status >= 200 && chosen.status < 300,
+        status: chosen.status,
+        statusText: "",
+        headers: { get: (k) => lower[String(k).toLowerCase()] ?? null },
+        json: async () => chosen.payload,
+      };
+    }
     const reply =
-      replyFor(body) ||
-      (body.panel ? panelResult : body.head === "story" ? story : query);
-    return { ok: true, json: async () => reply };
+      chosen || (body.panel ? panelResult : body.head === "story" ? story : query);
+    return { ok: true, status: 200, headers: { get: () => null }, json: async () => reply };
   };
 
   try {
@@ -228,7 +257,14 @@ function scenario(health, replyFor = () => undefined) {
     fail(`app.js threw on load: ${err.stack}`);
     process.exit(1);
   }
-  return { ...dom, sent, last: () => sent[sent.length - 1] };
+  return {
+    ...dom,
+    sent,
+    headersSent,
+    attempts: () => attempts,
+    last: () => sent[sent.length - 1],
+    lastHeaders: () => headersSent[headersSent.length - 1],
+  };
 }
 
 const settle = () => new Promise((r) => setTimeout(r, 20));
@@ -659,6 +695,129 @@ check(
   s4.getEl("panel-failed").hidden === true,
   "with no failed lens the failure section stays out of the way",
   "the failure section showed with nothing in it"
+);
+
+// ===========================================================================
+// Scenario 5 — a correlation id on every ask
+// ===========================================================================
+// The 2026-08-10 incident was a 524 with nothing written down anywhere. The id
+// minted here is what stitches the three hops together; if the page stops
+// sending it, `docs/SERVING_LOGS.md` becomes fiction.
+console.log("\n── scenario: the correlation id ──");
+const s5 = scenario(healthBase());
+await settle();
+s5.getEl("question").value = "What made Amsterdam the hinge?";
+const submit5 = s5.listeners.get(s5.getEl("ask-form")).submit[0];
+await submit5({ preventDefault() {} });
+await settle();
+
+const hdr5 = s5.lastHeaders();
+const idKey = Object.keys(hdr5).find((k) => k.toLowerCase() === "x-pr-request-id");
+check(
+  Boolean(idKey) && typeof hdr5[idKey] === "string" && hdr5[idKey].length > 8,
+  `every ask carries x-pr-request-id (${hdr5[idKey]})`,
+  `the request did not carry a correlation id: ${JSON.stringify(hdr5)}`
+);
+check(
+  hdr5["Content-Type"] === "application/json",
+  "the correlation header did not displace Content-Type",
+  `Content-Type is ${hdr5["Content-Type"]}`
+);
+check(
+  s5.getEl("error").hidden === true && s5.getEl("answer").hidden === false,
+  "a successful ask still renders its answer and shows no failure",
+  "the id plumbing disturbed the success path"
+);
+
+// ===========================================================================
+// Scenario 6 — one retry on a 5xx, then the answer
+// ===========================================================================
+console.log("\n── scenario: a 5xx that clears on the retry ──");
+let pendingDuringRetry = null;
+let s6;
+s6 = scenario(healthBase(), (body, attempt) => {
+  if (attempt === 1) {
+    return httpReply(
+      502,
+      { error: { code: "container_unreachable", message: "boot timed out", request_id: "rid-1" } },
+      { "x-pr-request-id": "rid-1" }
+    );
+  }
+  // Read the page mid-retry: this is the only moment the retry state exists.
+  pendingDuringRetry = s6.getEl("pending-text").textContent;
+  return undefined; // fall through to the recorded query fixture
+});
+await settle();
+s6.getEl("question").value = "What made Amsterdam the hinge?";
+await s6.listeners.get(s6.getEl("ask-form")).submit[0]({ preventDefault() {} });
+await settle();
+
+check(s6.attempts() === 2, "a 502 is retried exactly once", `${s6.attempts()} attempts made`);
+check(
+  /retrying once/i.test(String(pendingDuringRetry)),
+  `the retry is visible while it happens: "${pendingDuringRetry}"`,
+  `the retry was silent; pending read "${pendingDuringRetry}"`
+);
+check(
+  s6.getEl("error").hidden === true && s6.getEl("answer").hidden === false,
+  "the retry's answer renders and no failure is shown",
+  "a recovered ask still showed a failure"
+);
+const ids6 = s6.headersSent.map((h) => h["x-pr-request-id"]);
+check(
+  ids6[1] === `${ids6[0]}-r2`,
+  `the retry reuses the id with an -r2 suffix (${ids6[1]}), so one grep finds both`,
+  `retry id ${ids6[1]} is unrelated to ${ids6[0]}`
+);
+
+// ===========================================================================
+// Scenario 7 — a 4xx is the question's fault: no retry
+// ===========================================================================
+console.log("\n── scenario: a 4xx is not retried ──");
+const s7 = scenario(healthBase(), () =>
+  httpReply(400, { error: { code: "bad_request", message: "unknown register 'seldon'", request_id: "rid-7" } })
+);
+await settle();
+s7.getEl("question").value = "q";
+await s7.listeners.get(s7.getEl("ask-form")).submit[0]({ preventDefault() {} });
+await settle();
+
+check(s7.attempts() === 1, "a 400 is asked once, not twice", `${s7.attempts()} attempts on a 400`);
+check(
+  /unknown register/.test(s7.getEl("error").innerHTML),
+  "the trunk's own message is what the reader sees",
+  "the 400's message was swallowed"
+);
+check(
+  !/twice/.test(s7.getEl("error").innerHTML),
+  "a failure that was not retried does not claim it was",
+  "the failure claimed a retry that never happened"
+);
+
+// ===========================================================================
+// Scenario 8 — both attempts fail: the id is on screen to quote
+// ===========================================================================
+console.log("\n── scenario: two failures, and the id to quote ──");
+const s8 = scenario(healthBase(), () => networkFailure("Failed to fetch"));
+await settle();
+s8.getEl("question").value = "Tell me a long story.";
+await s8.listeners.get(s8.getEl("ask-form")).submit[0]({ preventDefault() {} });
+await settle();
+
+const box8 = s8.getEl("error").innerHTML;
+const sentId8 = s8.headersSent[0]["x-pr-request-id"];
+check(s8.attempts() === 2, "a dropped connection is retried once", `${s8.attempts()} attempts`);
+check(s8.getEl("error").hidden === false, "the failure box is shown", "the failure was silent");
+check(/twice/.test(box8), "a failure after the retry says so", `the message reads: ${box8}`);
+check(
+  /Quote this id/i.test(box8) && box8.includes(sentId8),
+  `the failure names the id that was sent (${sentId8})`,
+  `the failure box does not carry the correlation id: ${box8}`
+);
+check(
+  s8.getEl("send").disabled === false && s8.getEl("pending").hidden === true,
+  "the page is usable again after a double failure",
+  "a double failure left the form locked or the spinner up"
 );
 
 // ===========================================================================
