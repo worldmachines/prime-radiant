@@ -37,9 +37,35 @@
     }
   ],
 
-  // Custom domain attached via CF dashboard (Workers → Settings →
-  // Domains & Routes). Keep this binding in wrangler.jsonc so future
-  // `wrangler deploy` runs don't detach it.
+  // Two routes, deliberately.
+  //
+  // 1. workers.dev — the route the Pages Function calls. A Worker on a Custom
+  //    Domain "is treated as an origin"
+  //    (developers.cloudflare.com/workers/configuration/routing/custom-domains/),
+  //    so a request to it that produces no response headers inside the zone's
+  //    Proxy Read Timeout is killed with a 524 — documented default 125s,
+  //    adjustable on Enterprise zones only
+  //    (developers.cloudflare.com/support/troubleshooting/http-status-codes/
+  //    cloudflare-5xx-errors/error-524/). Story and prophecy runs measure
+  //    45–115s, so that ceiling is inside our working range and produced the
+  //    2026-08-10 incident: "The trunk did not answer. 524", logged nowhere.
+  //    A workers.dev request never enters this zone, and HTTP-triggered
+  //    Workers have *no* documented duration limit — "As long as the client
+  //    remains connected, the Worker can continue processing"
+  //    (developers.cloudflare.com/workers/platform/limits/).
+  //    Setting `workers_dev` explicitly matters: wrangler defaults it to false
+  //    once `routes` is present, which is why the subdomain was dark.
+  //
+  // 2. The custom domain — kept, and still the documented public URL for curl
+  //    and for anything short. Custom domain attached via CF dashboard
+  //    (Workers → Settings → Domains & Routes); keeping the binding here stops
+  //    future `wrangler deploy` runs detaching it.
+  //
+  // The durable fix for both is streaming the response — Proxy Read Timeout is
+  // "a timeout value between two successive read operations", so early headers
+  // plus periodic bytes never trip it. Not done in this pass; see
+  // docs/SERVING_LOGS.md §"If runs keep growing".
+  "workers_dev": true,
   "routes": [
     {
       "pattern": "api.primeradiant.aneeshsathe.com",
@@ -47,7 +73,13 @@
     }
   ],
 
+  // Workers Logs: persists this Worker's console.log lines and makes them
+  // queryable in the dashboard (Workers & Pages → prime-radiant-server →
+  // Observability → Logs). Retention is 7 days on the Paid plan, 3 on Free.
+  // head_sampling_rate 1 = log every request; at this traffic (a handful of
+  // questions a day) sampling would only lose the one request being debugged.
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "head_sampling_rate": 1
   }
 }
