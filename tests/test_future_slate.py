@@ -58,7 +58,8 @@ def corpus_db(tmp_path: Path) -> Path:
         CREATE TABLE cards (
           id VARCHAR, name VARCHAR, description VARCHAR,
           parent_machine VARCHAR, phase_in_parent VARCHAR,
-          t_active_start INTEGER, currency_index FLOAT
+          t_active_start INTEGER, currency_index FLOAT,
+          is_currently_active BOOLEAN, t_emerge INTEGER
         )
         """
     )
@@ -71,9 +72,18 @@ def corpus_db(tmp_path: Path) -> Path:
         )
         """
     )
+    # The necrology reads these two: briefs for provenance, edges for the rank.
+    conn.execute(
+        """
+        CREATE TABLE briefs (
+          id VARCHAR, era_phase VARCHAR, rank INTEGER, tensions VARCHAR
+        )
+        """
+    )
+    conn.execute("CREATE TABLE edges (src VARCHAR, dst VARCHAR)")
     for card_id, name in ((CARD_A, "Parent A"), (CARD_B, "Parent B"), (CARD_C, "Target C")):
         conn.execute(
-            "INSERT INTO cards VALUES (?, ?, ?, 'LM', 'dawn', 2001, 1.0)",
+            "INSERT INTO cards VALUES (?, ?, ?, 'LM', 'dawn', 2001, 1.0, TRUE, 2000)",
             [card_id, name, f"{name} description."],
         )
         conn.execute("INSERT INTO nodes VALUES (?)", [card_id])
@@ -82,6 +92,11 @@ def corpus_db(tmp_path: Path) -> Path:
         "'A claim.', 'A rupture signal.', ?)",
         [json.dumps([CARD_A])],
     )
+    conn.execute(
+        "INSERT INTO briefs VALUES ('brief:LM:fixture_var:compounding', 'LM:dawn', 1, ?)",
+        [json.dumps([f"tn:{CARD_A}:abc123"])],
+    )
+    conn.execute("INSERT INTO edges VALUES (?, ?)", [CARD_A, CARD_B])
     conn.close()
     return path
 
@@ -573,7 +588,9 @@ def fake_slate(monkeypatch: pytest.MonkeyPatch) -> tuple[gfs.Spec, ...]:
         ),
     )
     monkeypatch.setattr(
-        gfs, "specs_for_band", lambda band: tuple(s for s in specs if band in (s.band, "all"))
+        gfs,
+        "specs_for_band",
+        lambda band, **_: tuple(s for s in specs if band in (s.band, "all")),
     )
     return specs
 
@@ -702,7 +719,7 @@ def test_a_spec_naming_an_unknown_parent_is_dropped_before_it_costs_a_call(
     monkeypatch.setattr(
         gfs,
         "specs_for_band",
-        lambda band: (
+        lambda band, **_: (
             gfs.Spec(
                 key="typo",
                 band="near",
@@ -748,3 +765,88 @@ def test_every_spec_declares_a_domain_in_the_enum() -> None:
 def test_terminations_target_the_machine_they_name() -> None:
     for spec in gfs.termination_specs():
         assert spec.target and spec.target in spec.parents
+
+
+# --------------------------------------------------------------------------- #
+# The necrology band                                                           #
+# --------------------------------------------------------------------------- #
+#
+# The user's ask was "every ongoing machine should have a predicted end, with an
+# expected time range". What makes that true rather than aspirational: the
+# target set comes from the DB (not a hand list that silently goes stale), a
+# machine already carrying a sealed ending is not asked twice, and the mode
+# framing does not push the answer toward the shape it is easiest to write.
+
+
+def test_the_necrology_targets_every_living_card(corpus: gfs.Corpus) -> None:
+    specs = gfs.necrology_specs(corpus)
+    assert {s.target for s in specs} == {CARD_A, CARD_B, CARD_C}
+    assert all(s.band == "termination" for s in specs)
+    assert all(s.target in s.parents for s in specs)
+
+
+def test_the_necrology_skips_targets_that_already_have_a_sealed_ending(
+    corpus: gfs.Corpus,
+) -> None:
+    specs = gfs.necrology_specs(corpus, sealed_targets={CARD_A})
+    assert {s.target for s in specs} == {CARD_B, CARD_C}
+
+
+def test_the_necrology_skips_cards_the_corpus_calls_dead(
+    corpus_db: Path, tmp_path: Path
+) -> None:
+    dead = tmp_path / "dead.duckdb"
+    dead.write_bytes(corpus_db.read_bytes())
+    conn = duckdb.connect(str(dead))
+    conn.execute("UPDATE cards SET is_currently_active = FALSE WHERE id = ?", [CARD_B])
+    conn.close()
+    assert CARD_B not in {s.target for s in gfs.necrology_specs(gfs.load_corpus(dead))}
+
+
+def test_every_necrology_spec_names_a_brief_that_exists(corpus: gfs.Corpus) -> None:
+    known = {b["id"] for b in corpus.briefs}
+    for spec in gfs.necrology_specs(corpus):
+        assert spec.brief_id in known, f"{spec.key} invented a brief id"
+
+
+def test_the_necrology_ranks_the_most_strained_machine_first(
+    corpus: gfs.Corpus,
+) -> None:
+    """CARD_A carries the fixture's only loading tension, so it leads."""
+    assert gfs.necrology_specs(corpus)[0].target == CARD_A
+
+
+def test_the_mode_menu_lists_all_four_modes_exactly_once() -> None:
+    menu = gfs._mode_menu(CARD_A)
+    assert len(menu) == len(fut.TERMINATION_MODES)
+    joined = " ".join(menu)
+    for mode in fut.TERMINATION_MODES:
+        assert joined.count(mode) == 1
+
+
+def test_the_mode_menu_rotation_is_stable_but_not_constant() -> None:
+    """Same target, same order — otherwise the cache key moves under a re-run.
+    Different targets, different first mode — otherwise list position becomes a
+    hidden prior applied uniformly across the whole corpus."""
+    assert gfs._mode_menu(CARD_A) == gfs._mode_menu(CARD_A)
+    firsts = {gfs._mode_menu(f"machine:fixture-{i}")[0] for i in range(40)}
+    assert len(firsts) == len(fut.TERMINATION_MODES)
+
+
+def test_the_termination_question_does_not_presuppose_a_successor(
+    corpus: gfs.Corpus,
+) -> None:
+    """The first slate's 12/19 succession skew traced to wording that assumed
+    an heir before the model had chosen a mode."""
+    question = gfs.termination_question(gfs.necrology_specs(corpus)[0], corpus)
+    assert "what takes over the function" not in question
+    assert "Do not reach for succession" in question
+    assert "ambient" in question and '"none"' in question
+
+
+def test_the_termination_question_demands_both_window_bounds(
+    corpus: gfs.Corpus,
+) -> None:
+    question = gfs.termination_question(gfs.necrology_specs(corpus)[0], corpus)
+    assert "opens_by" in question and "closes_by" in question
+    assert "Both bounds are required" in question
