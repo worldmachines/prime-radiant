@@ -1,5 +1,19 @@
 # Next steps toward completion — 2026-08-08
 
+> **RE-PRIORITIZED 2026-08-09 (late evening, user decision): site-functional-first.**
+> Card authoring is **PAUSED at 352/500** — sessions eat token windows; the remaining ~148
+> cards resume only after the other phases are functional, then land incrementally ("we will
+> add the cards as they come in"). Do NOT relaunch card sessions until this line is removed.
+> Revised order: (1) Atlas UX + future-emergence fixes (agent in flight: walk must continue to
+> year_max 2126; predicted-emergence candidates from ledger seals/briefs render in the prophecy
+> zone; legend folds; timeline auto-follows the walk on small screens); (2) **prophecy head
+> end-to-end** (register via the story head's `prompt_fn` pattern; composer v0.2 + prophecy
+> judge exist as prompts; sidecar carries trigger_conditions / armed_fraction / window /
+> atlas_view); (3) WS5 tournament bodies (per-head eval harness); (4) WS2 Salience, WS6 panels,
+> Almanac; (5) resume cards → 500 → Phase-1 close gate. Deployment state: trunk container LIVE
+> at api.primeradiant.aneeshsathe.com (352-card image deployed 2026-08-09 night; the 401 was
+> quoted-secret values, fixed); site live with inquiry + in-Atlas ask/story/replay.
+
 Written after re-reading `docs/HANDOFF_2026-07-18.md` and `docs/PLAN_TRUNK_AND_HEADS.md`, and
 after folding the user's 2026-08-08 prophecy ideas into the plan (new §15: conditional prophecy,
 windows of leverage, the vault rule, cyclical×eventful intersection, failure-as-material, the
