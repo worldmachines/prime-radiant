@@ -65,7 +65,13 @@
   // "a timeout value between two successive read operations", so early headers
   // plus periodic bytes never trip it. Not done in this pass; see
   // docs/SERVING_LOGS.md §"If runs keep growing".
+  //
+  // preview_urls is off deliberately: enabling workers.dev turns per-version
+  // preview URLs on by default, and each one is an unauthenticated public
+  // endpoint that can wake the container and spend Workers AI tokens. The two
+  // routes above are the whole intended surface.
   "workers_dev": true,
+  "preview_urls": false,
   "routes": [
     {
       "pattern": "api.primeradiant.aneeshsathe.com",
