@@ -739,10 +739,24 @@
         ', not a surveyed machine'
     });
 
+    /* The name is written on the surveyed side and the claim runs into the
+       unsurveyed one: label left of the pin, tail right of it. Candidates sit
+       near the right edge by definition, so writing rightward would truncate
+       every one of them to a stub. Only if the left is somehow tight — a
+       candidate dated into the past — does it swap sides. */
+    var text = truncate(candLabel(c), 34);
+    var lw = labelW({ name: text });
+    var lx = x - 8, anchor = 'end', hitL = x - 8 - lw;
+    if (hitL < GUTTER - 2 && right - x > lw + 14) {
+      lx = x + 8; anchor = 'start'; hitL = x - 7;
+    } else if (hitL < 2) {
+      hitL = 2;
+    }
+
     node.appendChild(S('rect', {
       class: 'm-hit',
-      x: r2(x - 7), y: r2(cy - ROW_H / 2),
-      width: r2(Math.max(14, right - x + 7)), height: ROW_H
+      x: r2(hitL), y: r2(cy - ROW_H / 2),
+      width: r2(Math.max(14, right - hitL)), height: ROW_H
     }));
     // the tail runs open to the edge: the claim says "from this year on", and
     // names no end, so the map must not draw one
@@ -755,8 +769,8 @@
          'L' + r2(x) + ' ' + r2(cy + 4.4) + 'L' + r2(x - 4.4) + ' ' + r2(cy) + 'Z'
     }));
     node.appendChild(S('text', {
-      class: 'cand-lab halo', x: r2(x + 8), y: r2(cy + 3)
-    }, truncate(candLabel(c), 32)));
+      class: 'cand-lab halo', x: r2(lx), y: r2(cy + 3), 'text-anchor': anchor
+    }, text));
 
     g.appendChild(node);
     bars[c.id] = {
@@ -795,6 +809,12 @@
         ? 'unsurveyed — the prophecy zone · ' + arrived + ' of ' + total + ' candidates reached'
         : 'unsurveyed — the prophecy zone';
     }
+    /* The prophecy lane is the last of four and on a 352-card map it is a long
+       scroll down — a reader walking into the future would miss every arrival.
+       The readout carries the count where the year already is. */
+    var wrap = $('pred-wrap'), n = $('n-pred');
+    if (wrap) wrap.hidden = !total;
+    if (n && total) n.textContent = arrived + ' / ' + total;
   }
 
   function windowText(m) {
@@ -859,22 +879,34 @@
     svg.appendChild(S('line', { class: 'ax-rule', x1: GUTTER, y1: RULE_Y + 0.5, x2: GUTTER + plotW, y2: RULE_Y + 0.5 }));
 
     var majors = SCALE.map(function (s) { return s.a; }).concat([SCALE[SCALE.length - 1].b]);
-    var lastLabel = -1e9;
-    tickYears().forEach(function (ty) {
-      var x = r2(X(ty)) + 0.5;
+    var ticks = tickYears();
+
+    ticks.forEach(function (ty) {
       var isMajor = majors.indexOf(ty) >= 0;
       svg.appendChild(S('line', {
         class: 'ax-tick' + (isMajor ? ' ax-tick--major' : ''),
-        x1: x, y1: RULE_Y, x2: x, y2: RULE_Y + (isMajor ? 7 : 4)
+        x1: r2(X(ty)) + 0.5, y1: RULE_Y, x2: r2(X(ty)) + 0.5, y2: RULE_Y + (isMajor ? 7 : 4)
       }));
-      if (x - lastLabel > 34) {
-        svg.appendChild(S('text', {
-          class: 'ax-lab' + (isMajor ? ' ax-lab--major' : ''),
-          x: x, y: RULE_Y + 17, 'text-anchor': 'middle'
-        }, yearLabel(ty)));
-        lastLabel = x;
-      }
     });
+
+    /* Segment boundaries are labelled first and the round years fill in around
+       them. Labelling strictly left to right dropped boundaries wherever the
+       warp compresses — and the boundaries are the one thing on this axis that
+       has to be readable, since they are where the warp changes. */
+    var placed = [];
+    function placeLabel(ty, isMajor, gap) {
+      var x = r2(X(ty)) + 0.5;
+      for (var i = 0; i < placed.length; i++) {
+        if (Math.abs(placed[i] - x) < gap) return;
+      }
+      placed.push(x);
+      svg.appendChild(S('text', {
+        class: 'ax-lab' + (isMajor ? ' ax-lab--major' : ''),
+        x: x, y: RULE_Y + 17, 'text-anchor': 'middle'
+      }, yearLabel(ty)));
+    }
+    ticks.forEach(function (ty) { if (majors.indexOf(ty) >= 0) placeLabel(ty, true, 22); });
+    ticks.forEach(function (ty) { if (majors.indexOf(ty) < 0) placeLabel(ty, false, 34); });
 
     if (PRESENT > YMIN && PRESENT < YMAX) {
       svg.appendChild(S('line', {

@@ -776,6 +776,16 @@ let queryPage = null;
   ok('the future label reports the count',
     /1 of 3 candidates reached/.test($('future-lab-text').textContent),
     $('future-lab-text').textContent);
+  eq('and so does the readout, where the reader is looking', $('n-pred').textContent, '1 / 3');
+  eq('the readout counter is shown because there are candidates', $('pred-wrap').hidden, false);
+  // the name is written on the surveyed side; writing rightward from a
+  // right-edge pin truncated every label to a stub
+  ok('candidate labels read leftward from the pin, whole',
+    Array.from(d.querySelectorAll('#map .cand-lab')).every((t) =>
+      t.getAttribute('text-anchor') === 'end' && parseFloat(t.getAttribute('x')) > 0 &&
+      !/…/.test(t.textContent)),
+    Array.from(d.querySelectorAll('#map .cand-lab'))
+      .map((t) => t.getAttribute('text-anchor') + ':' + t.textContent).join(' | '));
 
   setYear(w, $, 2100);
   eq('at 2100 two have arrived', nHere(d), 2);
@@ -889,6 +899,17 @@ if (fs.existsSync(path.join(HERE, 'data', 'meta.json'))) {
   setYear(w, $, meta.year_min);
   eq('the deep past is reachable, not stacked on the gutter',
     parseInt($('year-input').value, 10), meta.year_min);
+
+  // the warp is only honest if every place it changes is labelled
+  const axLabels = Array.from(d.querySelectorAll('#axis .ax-lab')).map((t) => t.textContent);
+  ok('the axis labels both ends of the declared range',
+    axLabels.indexOf(String(meta.year_max)) >= 0 &&
+    axLabels.indexOf(Math.abs(meta.year_min) + ' BCE') >= 0,
+    axLabels.join(' '));
+  ok('and every segment boundary in between',
+    ['1200', '1500', '1700', '1850', '1950', '2000', '2050']
+      .every((y) => axLabels.indexOf(y) >= 0),
+    axLabels.join(' '));
 
   const walk = await load('?y=' + (meta.year_max - 40));
   click(walk.w, walk.$('tgl-walk'));

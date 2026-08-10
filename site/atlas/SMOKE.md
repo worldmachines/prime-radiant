@@ -45,7 +45,7 @@ retire an appearance item from the needs-eyes list at the end of this file.
 they implied):** the walk reaching `meta.year_max` instead of stalling at the
 present, an emergence layer so the future region has something that *arrives*,
 a legend that folds and stays folded, and a timeline the frame slides along.
-Same harness, extended: **226 of 226 checks pass**, and one of the new
+Same harness, extended: **231 of 231 checks pass**, and one of the new
 sections drives the *real exported corpus* (`site/atlas/data/`) rather than
 only the fixture — so the numbers the user actually sees are now under test.
 New checks are §15–§18 below; §1's layer chip, §2's walk paragraph and §12's
@@ -636,6 +636,14 @@ compressed bookend segment at either end when the data reaches outside the
 designed band, and axis ticks in it are labelled `1000 BCE` rather than
 `-1000`. On the fixture (1200–2400) nothing changes — no bookends are added.
 
+Axis labels are now placed **boundaries first, round years second**, rather
+than strictly left to right. Labelling in reading order dropped whichever
+boundary happened to sit close behind a round year — including `1200` (where
+the surveyed band begins) and `2126` (the far end of the map) on the real
+export. Those are the labels that make the warp legible, so they win ties.
+On the real export the axis now reads: `3000 BCE · 1200 · 1500 · 1600 · 1700 ·
+1850 · 1900 · 1950 · 2000 · 2050 · 2126`.
+
 **Verified headlessly:** the stall itself (year > 2026 after a second of
 walking), the crossing of the dense band, completion on `year_max` on both the
 fixture and the real export, and the restart-from-the-end behaviour.
@@ -666,12 +674,25 @@ whether the claim was sealed or inferred.
 
 **Check it** (`?fixture=1`, 3 hand-made records at 2040 / 2087 / 2110):
 
-| Year | candidates visible | future-region label |
-|---|---|---|
-| 1650 | 0 | `unsurveyed — the prophecy zone · 0 of 3 candidates reached` |
-| 2050 | 1 (the 2040 one, freshly reached) | `1 of 3 …` |
-| 2100 | 2 | `2 of 3 …` |
-| 2200 | 3 | `3 of 3 …` |
+| Year | candidates visible | future-region label | readout |
+|---|---|---|---|
+| 1650 | 0 | `unsurveyed — the prophecy zone · 0 of 3 candidates reached` | `predicted 0 / 3` |
+| 2050 | 1 (the 2040 one, freshly reached) | `1 of 3 …` | `1 / 3` |
+| 2100 | 2 | `2 of 3 …` | `2 / 3` |
+| 2200 | 3 | `3 of 3 …` | `3 / 3` |
+
+The **`predicted` counter in the readout** is the reason arrivals are visible
+at all on the real export: the prophecy lane is the last of four and the map
+is 4,652px tall at 352 cards, so a reader walking into the future would
+otherwise miss every arrival off the bottom of the frame. The counter is
+hidden entirely when there are no candidates, and it is the one readout figure
+that counts *claims* rather than cards — hence the cyan.
+
+Each candidate's name is written **to the left of its pin, right-aligned**,
+with the dashed tail running right. Candidates sit near the right edge by
+definition; writing rightward truncated every one of them to a stub
+(`Open-Source LL…`). The name goes on the surveyed side, the claim runs into
+the unsurveyed one.
 
 Click one. The Selection panel must **not** read like a machine panel: a
 dashed `predicted` badge instead of an era badge, the year and provenance, an
@@ -843,7 +864,7 @@ deep link's banner text, arc count, glow and dim assignment, the masthead
 surface broke nothing underneath it.
 
 **Verified headlessly, end to end (2026-08-10, the four-defect pass,
-§15–§18):** the harness is now **226 checks in fourteen sections**. The four
+§15–§18):** the harness is now **231 checks in fourteen sections**. The four
 new sections are summarised in §15–§18 above. Two things about this pass are
 worth calling out separately:
 
