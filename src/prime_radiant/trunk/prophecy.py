@@ -624,6 +624,9 @@ def select_brief(
 
 
 def _fmt(value: Any) -> str:
+    """Compact rendering for the brief block; an absent number says so."""
+    if value is None:
+        return "—"
     if isinstance(value, float):
         return f"{value:.4g}"
     return str(value)
