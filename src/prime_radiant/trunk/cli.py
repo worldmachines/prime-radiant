@@ -30,6 +30,7 @@ from ..reasoning.adapter import (
 from . import config as trunk_config
 from .api import HeadResult, TrunkError, ask
 from .heads import HEADS, IMPLEMENTED_HEADS
+from .panel import lens_names
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -72,7 +73,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--panel",
         default=None,
-        help="comma-separated lens names (WS6; not built yet)",
+        help="comma-separated lens names — runs the head once per lens and "
+        "answers with where they diverge (WS6; lenses: "
+        + ", ".join(lens_names())
+        + ")",
+    )
+    parser.add_argument(
+        "--lens",
+        default=None,
+        help="run a single leg under one lens (WS6) instead of a whole panel",
     )
     parser.add_argument("--db", default=None, help="corpus DuckDB path override")
     parser.add_argument(
@@ -250,6 +259,46 @@ def _prediction_lines(result: HeadResult) -> list[str]:
     return lines
 
 
+def _panel_lines(result: HeadResult) -> list[str]:
+    """The branch map beside a panel answer, or nothing (WS6, plan §11)."""
+    block = result.sidecar.get("panel")
+    if not isinstance(block, dict):
+        return []
+    faith = block.get("faithfulness") or {}
+    cost = block.get("cost") or {}
+    lines = [
+        "panel: " + ", ".join(lens["key"] for lens in block.get("lenses") or ()),
+        f"cost: {cost.get('lens_runs', '?')} lens runs + 1 synthesis "
+        f"({cost.get('model_calls', '?')} model calls)",
+    ]
+    for failure in block.get("failed_lenses") or ():
+        lines.append(f"  ! {failure.get('lens')} failed: {failure.get('error')}")
+    for point in block.get("consensus") or ():
+        mark = "=" if point.get("attribution") == "supported" else "~"
+        lines.append(f"  {mark} {point.get('point')}")
+    for branch in block.get("branches") or ():
+        lines.append(f"  ⑂ {branch.get('question_point')}")
+        for position in branch.get("positions") or ():
+            mark = {"quoted": "“", "paraphrase": "·"}.get(
+                position.get("attribution"), "?"
+            )
+            lines.append(
+                f"      {mark} {position.get('lens')}: {position.get('claim')}"
+            )
+        if branch.get("discriminator"):
+            lines.append(f"      → discriminator: {branch['discriminator']}")
+    lines.append(
+        f"faithfulness: {faith.get('quoted', 0)} quoted / "
+        f"{faith.get('paraphrase', 0)} paraphrased / "
+        f"{faith.get('misattributed', 0)} misattributed / "
+        f"{faith.get('unattributable', 0)} unattributable "
+        f"of {faith.get('positions', 0)} positions"
+    )
+    if (block.get("synthesis") or {}).get("parse_error"):
+        lines.append(f"synthesis: {block['synthesis']['parse_error']}")
+    return lines
+
+
 def _hindcast_lines(result: HeadResult) -> list[str]:
     """What the pivot-year filter withheld from this run, if it ran."""
     block = result.sidecar.get("hindcast")
@@ -272,6 +321,7 @@ def _hindcast_lines(result: HeadResult) -> list[str]:
 def render(result: HeadResult) -> str:
     """Human-readable rendering of a head result."""
     lines = [result.text.strip(), ""]
+    lines.extend(_panel_lines(result))
     lines.extend(_prophecy_lines(result))
     lines.extend(_prediction_lines(result))
     lines.extend(_hindcast_lines(result))
@@ -326,6 +376,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             pivot_year=args.pivot_year,
             hearer=args.hearer,
             panel=panel,
+            lens=args.lens,
             adapter=_resolve_adapter(args),
             db_path=args.db,
             context_assembler=assembler,
