@@ -69,6 +69,9 @@ _ASK_KEYS = {"question", "head", "register", "pivot_year", "hearer", "include_tr
 AskFn = Callable[..., HeadResult]
 HealthFn = Callable[[], dict[str, Any]]
 
+#: Sentinel for "not computed yet" where ``None`` is a real answer.
+_UNSET = object()
+
 
 class RequestError(Exception):
     """A client error, carrying the status and code to report."""
@@ -196,6 +199,38 @@ class Corpus:
         except Exception:  # noqa: BLE001 — only retrieve_similar needs it
             pass
         self._lock = threading.Lock()
+        self._manifest: str | None | object = _UNSET
+
+    def manifest_hash(self) -> str | None:
+        """Corpus version stamp (invariant 3), computed once and cached.
+
+        Prefers the baked ``corpus_digest.jsonl``; falls back to hashing
+        digests built off the ``cards`` table — the same precedence
+        :class:`~prime_radiant.trunk.context.DigestContextAssembler` applies,
+        so ``/api/health`` reports the same stamp the answers carry.
+        """
+        if self._manifest is not _UNSET:
+            return self._manifest  # type: ignore[return-value]
+        self._manifest = None
+        try:
+            _, jsonl = trunk_config.digest_paths(self.root)
+            if jsonl.is_file():
+                head = jsonl.read_text(encoding="utf-8").splitlines()[:1]
+                if head:
+                    self._manifest = json.loads(head[0]).get("corpus_manifest_hash")
+            if not self._manifest:
+                from .context import _card_rows
+                from .digest import build_corpus_digest, corpus_manifest_hash
+
+                cur = self.cursor()
+                try:
+                    digests = build_corpus_digest(_card_rows(cur))
+                finally:
+                    cur.close()
+                self._manifest = corpus_manifest_hash(digests) if digests else None
+        except Exception:  # noqa: BLE001 — health must never fail on this
+            self._manifest = None
+        return self._manifest  # type: ignore[return-value]
 
     def cursor(self) -> Any:
         with self._lock:
@@ -241,21 +276,12 @@ def make_health_fn(corpus: Corpus) -> HealthFn:
     def _health() -> dict[str, Any]:
         stats = corpus.stats()
         reasoning = trunk_config.reasoning_config(corpus.root)
-        manifest = None
-        try:
-            _, jsonl = trunk_config.digest_paths(corpus.root)
-            if jsonl.is_file():
-                first = jsonl.read_text(encoding="utf-8").splitlines()[:1]
-                if first:
-                    manifest = json.loads(first[0]).get("corpus_manifest_hash")
-        except Exception:  # noqa: BLE001 — health must not fail on a bad artifact
-            manifest = None
         return {
             "ok": True,
             "cards": stats["cards"],
             "nodes": stats["nodes"],
             "edges": stats["edges"],
-            "corpus_manifest_hash": manifest,
+            "corpus_manifest_hash": corpus.manifest_hash(),
             "ref_year": trunk_config.ref_year(corpus.root),
             "heads": {
                 name: {
