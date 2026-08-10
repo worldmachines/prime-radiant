@@ -1959,6 +1959,13 @@ def render_colophon(alm: Almanac, census: Mapping[str, Any]) -> str:
           <dt>genesis</dt><dd><code>{esc(genesis)}</code></dd>
           <dt>tip</dt><dd><code>{esc(tip)}</code></dd>
         </dl>
+        <p class="alm-prose alm-prose--tight">
+          Sealed records are never edited. Where this edition adds something to a
+          record after the fact — a condition&rsquo;s source, a binding, a resolved
+          citation — it lives in <code>{esc(ATTRIBUTIONS.as_posix())}</code>, its own
+          append-only file, hashed in the input manifest below.
+          {len(alm.attributions)} rows.
+        </p>
         <table class="alm-table alm-table--tight">
           <thead><tr><th scope="col">record kind</th><th scope="col" class="alm-td--num">n</th></tr></thead>
           <tbody>{counts_rows}</tbody>
