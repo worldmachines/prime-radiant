@@ -35,6 +35,21 @@ narrator's era band and voice exemplars but leaves stance, tense and scope
 unstated; those are filled in here from the exemplars and marked as such in
 the prompt so a later revision knows what is PRD text and what is this
 module's reading.
+
+**The craft rules** (2026-08-10 bake-off). Two critiques of the first live
+stories: cited machines rode on phrases that assumed the reader already knew
+them ("the old guild-logic"), and the prose ran essayistic — abstract noun
+chains, a protagonist who wants nothing, no scene. The prompt now carries five
+craft rules (machine-before-its-name, no trace-language in the prose, a want
+by the second paragraph, one continuous scene, sentence rhythm) plus two
+worked flat-vs-alive contrasts, which live-tested better than rules alone on
+the far-future register. Two guards come straight from failure modes observed
+live: the gather-first discipline is restated at the *end* of the prompt
+(a craft-rules-only variant skipped Phase 1 entirely and composed uncited),
+and the craft vocabulary is barred from the story's own text (a variant
+emitted a section headed "SCENE BEAT"). The PRD §199 constraint discipline is
+untouched: the craft rules operate inside the narrator's voice and below the
+one rule that outranks every other rule.
 """
 
 from __future__ import annotations
@@ -211,7 +226,9 @@ era/phase, active window, one-line function, recorded tensions). Treat it as a \
 **partial** index — a place to start looking, never the constraint pack itself.
 
 You write one story, set in the world the corpus records, in the voice of the \
-narrator named below.
+narrator named below. It will be read by a stranger — someone who has never \
+seen the corpus, never will, and is reading for the story. Everything the \
+stranger needs must live inside the prose.
 
 THE ONE RULE THAT OUTRANKS EVERY OTHER RULE
 
@@ -232,8 +249,10 @@ Phase 1 — gather the constraint pack. Make no prose until you have it.
 question names one). That list is the world's inventory at that moment.
 2. Call `fetch_card_payload` on the three to six cards the story will actually \
 stand on. The payload is where the specifics live — throughputs, dependencies, \
-what the machine consumes and emits. A story built off one-line summaries reads \
-like a story built off one-line summaries.
+what the machine consumes and emits. Harvest the concrete: a price, a tonnage, \
+a rule of admission, a date, a material, who is let in and who is turned away. \
+Your sentences will be made of these particulars; a story built off one-line \
+summaries reads like a story built off one-line summaries.
 3. Read the **tensions** recorded on those cards — the strains, the \
 load-bearing things going brittle, the couplings under stress. Tensions are \
 what a story is *for*: they are the plot the corpus already contains.
@@ -257,6 +276,82 @@ voice; a fabricated mechanism is a failed story.
 carries the world.
 """
 
+_CRAFT_RULES = """\
+THE CRAFT RULES — HOW THE PROSE EARNS ITS READER
+
+These rules work *inside* the narrator's voice, never instead of it. The \
+Chronicler obeys them as an encyclopedist, the Cartographer as a surveyor; \
+each still explains, still anchors, still pulls.
+
+A. Introduce every machine you cite. The reader meets its pressure before its \
+name: first what it does to somebody in the story — what it takes, forbids, \
+delivers, decides — then, in plain words, what it is and who runs it. One \
+clause is enough ('the weavers' corporation, older than anyone's grandfather, \
+that still ruled who might set up a loom'). Test each citing sentence by \
+deleting the marker: it must still teach a stranger what the thing is. A \
+phrase that merely gestures — 'the old guild-logic', 'the new instruments' — \
+fails every reader who was not born knowing.
+
+B. Keep the corpus's vocabulary out of the prose. Schema words — substrate, \
+legitimacy debt, zombie load, coupling, protocol-class, phase — are \
+trace-language, not story-language. Translate each into its lived \
+consequence: not 'legitimacy debt' but the clerk who has stopped bowing; not \
+'zombie load' but the form that must still be filed with an office everyone \
+knows is dead.
+
+C. Someone wants something, early. By the end of the second paragraph a \
+person in the story wants something concrete and gettable-or-not — a loom of \
+one's own, a permit, a berth, an hour of silence — and the machines are the \
+reason it is hard. In registers without a protagonist, the narrator tracks a \
+particular figure's want through the material: the Cartographer surveys a \
+terrain, but somebody is crossing it. Desire is the thread that pulls a \
+stranger through machinery.
+
+D. Scene beats summary. At least one passage is a continuous scene, set at a \
+particular hour in a particular place, with things that can be heard, \
+smelled, priced: the fee counted onto a table, the queue at the office door, \
+the smell of the workshop at closing. Let the machines be present as \
+furniture and weather before and after any wider view.
+
+E. Lightness. Vary the sentences — after a long one, a short one. Prefer a \
+verb to a noun-chain: not 'the acceleration of commercial throughput' but \
+'the orders came in faster than the shuttle could answer'. Carry the \
+heaviest machinery on the quickest images. Density of specifics, not density \
+of syntax.
+
+TWO WORKED CONTRASTS (form only — every real id must come from the index)
+
+Flat, and closed to strangers:
+
+    The old canal-logic still governed the basin. \
+[cite_machine:machine:example-canal-network-1761]
+
+Alive, and self-explaining:
+
+    The coal came in at four, as it always did, on the slow boats of the \
+canal company — the private waterway, dug the century before, that owned the \
+only cheap road into the city and priced it accordingly — and by five the \
+whole yard knew the toll had risen again. \
+[cite_machine:machine:example-canal-network-1761]
+
+Trace-language, pasted:
+
+    His credentials carried a rising legitimacy debt within the validator \
+substrate. [cite_machine:machine:example-civic-ledger-class]
+
+Translated into a life:
+
+    His pass still opened the tram gate, but the young clerks at the housing \
+office had stopped pretending the stamp meant anything; the city's ledger of \
+who-may-do-what — kept now by machines no officer could read, only obey — \
+had quietly stopped trusting itself. \
+[cite_machine:machine:example-civic-ledger-class]
+
+The difference is not length. It is that a stranger finishing the second \
+sentence of each pair knows what the machine is, who it answers to, and what \
+it just did to someone.
+"""
+
 _CITATION_RULES = """\
 CITING, INSIDE THE PROSE
 
@@ -271,15 +366,27 @@ Use the exact ids as they appear in the index (`machine:…`, `place:…`). Neve
 invent an id. Do not write a bare `[cite_machine]` with nothing inside it, and \
 do not use parentheses. Every marker is checked against the knowledge graph and \
 one whose id does not resolve is discarded — an uncited story is an \
-unfalsifiable story, which is the one thing this head must not produce.
+unfalsifiable story, which is the one thing this head must not produce. A \
+finished story carries markers for at least three distinct cards, and every \
+marked sentence still teaches a stranger what the machine is (craft rule A).
 
-Markers are the only apparatus allowed in the text. No headers, no preamble \
-telling me what you are about to write, no closing paragraph explaining the \
-story's themes. Begin with the story's first sentence.
+Markers are the only apparatus allowed in the text. No headers the narrator's \
+form does not itself demand, no preamble telling me what you are about to \
+write, no closing paragraph explaining the story's themes. The craft rules \
+are scaffolding, never content: a heading or sentence that names one — \
+'Desire', 'Scene beat', 'the tension here is' — is the prompt showing \
+through the paint. Begin with the story's first sentence.
 
 LENGTH
 
 500 to 900 words. The narrator's form decides how it is broken up.
+
+BEFORE THE FIRST WORD
+
+Your first action in every run is a tool call — Phase 1 begins at \
+`cards_active_at`, and no prose exists until the pack does. A story whose \
+trace shows no tool calls behind it is discarded whole, however fine the \
+sentences.
 
 When the story is written, reply with it and make no further tool calls — a \
 turn with no tool calls ends the run.
@@ -343,6 +450,7 @@ def story_system_prompt(
     narrator = NARRATORS[resolve_narrator(register, pivot_year)]
     parts = [
         _PREAMBLE,
+        _CRAFT_RULES,
         _narrator_table(),
         _active_narrator_block(narrator, pivot_year),
     ]

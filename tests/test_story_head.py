@@ -160,6 +160,45 @@ def test_prompt_states_the_constraint_pack_discipline() -> None:
     assert "[cite_machine:machine:some-card-1650]" in prompt
 
 
+def test_prompt_carries_the_craft_rules() -> None:
+    """The 2026-08-10 bake-off block: cold-reader introductions + pull.
+
+    One assertion per rule that live-tested as load-bearing, plus the two
+    guards written against observed failure modes (a variant that skipped
+    Phase 1 when the craft rules displaced it, and a variant that leaked
+    'SCENE BEAT' as a section heading into the story).
+    """
+    prompt = story_system_prompt(register="historian", pivot_year=1830)
+
+    # A — machine-before-its-name, self-standing citing sentences.
+    assert "meets its pressure before its name" in prompt
+    assert "it must still teach a stranger what the thing is" in prompt
+    # B — corpus vocabulary stays in the trace.
+    assert "trace-language, not story-language" in prompt
+    # C — a want, early.
+    assert "Someone wants something, early" in prompt
+    # D + E — scene and rhythm.
+    assert "Scene beats summary" in prompt
+    assert "after a long one, a short one" in prompt
+    # The worked contrasts ride along in every narrator's prompt.
+    assert "example-canal-network-1761" in prompt
+    # Guard 1: gather-first restated at the end, after the craft rules.
+    assert "Your first action in every run is a tool call" in prompt
+    assert prompt.index("Your first action") > prompt.index("Scene beats summary")
+    # Guard 2: the craft vocabulary may not surface in the story itself.
+    assert "scaffolding, never content" in prompt
+    # The craft rules bend to the voice, not the reverse.
+    assert "the narrator's voice, never instead of it" in prompt
+
+
+def test_craft_rules_do_not_displace_the_constraint_discipline() -> None:
+    """PRD §199 survives the craft pass verbatim, for every narrator."""
+    for key in STORY_NARRATORS:
+        prompt = story_system_prompt(register=key, pivot_year=None)
+        assert "cannot think thoughts the world's machinic state has not permitted" in prompt
+        assert "at least three distinct cards" in prompt
+
+
 def test_prompt_includes_the_hearer_when_given() -> None:
     assert "a Genoese factor" in story_system_prompt(
         register="wanderer", pivot_year=1300, hearer="a Genoese factor"
