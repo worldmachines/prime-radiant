@@ -1,55 +1,38 @@
-// POST /api/llm  { messages, temperature?, model? }  →  SSE stream
+// 410 Gone — /api/llm
 //
-// Proxies OpenAI's chat-completions endpoint with stream=true. The upstream
-// SSE body is piped straight through; the browser parses it the same way it
-// would parse a direct OpenAI stream.
+// Was: POST /api/llm { messages, temperature?, model? } → SSE — a streaming
+// proxy to OpenAI chat-completions (gpt-4o-mini), which the POC inquiry page
+// drove turn by turn from the browser.
+//
+// Retired 2026-08-09 (plan §18.1). Reasoning moved server-side to the trunk
+// API, which drives the tool loop against the corpus and verifies every
+// citation against the graph before returning it:
+//
+//     POST /api/ask  { question, head?, register?, pivot_year?, hearer? }
+//
+// The file is kept rather than deleted so the route answers with a reason
+// instead of a bare 404, and so the OPENAI_API_KEY binding is removed from the
+// Pages project deliberately rather than discovered missing.
 
-const DEFAULT_MODEL = "gpt-4o-mini";
+const GONE = {
+  error: {
+    code: "endpoint_retired",
+    message:
+      "POST /api/llm was retired on 2026-08-09. The inquiry surface now calls " +
+      "POST /api/ask (the Prime Radiant trunk API), which reasons server-side " +
+      "over the card corpus and returns cited answers.",
+    replacement: "/api/ask",
+  },
+};
 
-export async function onRequestPost({ request, env }) {
-    let body;
-    try { body = await request.json(); }
-    catch { return json({ error: "invalid JSON body" }, 400); }
-
-    const messages = body.messages;
-    if (!Array.isArray(messages) || messages.length === 0) {
-        return json({ error: "missing 'messages' array" }, 400);
-    }
-    if (!env.OPENAI_API_KEY) {
-        return json({ error: "server misconfigured: OPENAI_API_KEY not bound" }, 500);
-    }
-
-    const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-            "Authorization": `Bearer ${env.OPENAI_API_KEY}`,
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-            model: body.model ?? DEFAULT_MODEL,
-            messages,
-            temperature: typeof body.temperature === "number" ? body.temperature : 0.4,
-            stream: true,
-        }),
-    });
-
-    if (!upstream.ok || !upstream.body) {
-        return json({ error: `openai ${upstream.status}`, detail: await upstream.text() }, 502);
-    }
-
-    return new Response(upstream.body, {
-        status: upstream.status,
-        headers: {
-            "Content-Type": "text/event-stream",
-            "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",
-        },
-    });
+function gone() {
+  return new Response(JSON.stringify(GONE), {
+    status: 410,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+    },
+  });
 }
 
-function json(body, status = 200) {
-    return new Response(JSON.stringify(body), {
-        status,
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-    });
-}
+export const onRequest = gone;

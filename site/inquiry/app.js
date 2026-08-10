@@ -1,946 +1,536 @@
-// Prime Radiant PoC — browser app (POC_PLAN §5, Stage 1 local-only).
+// Prime Radiant — Inquiry.
 //
-// Pipeline:
-//   1. Fetch scenarios.json (onboarding panel) + verify /api/health.
-//   2. On submit:
-//      a. Embed query via OpenAI realtime API.
-//      b. POST /api/retrieve  { qvec, qtext, k } → cards JSON.
-//      c. Stream chat-completion from OpenAI with primitive-grammar prompts.
-//      d. Highlight primitive tokens in the response panel.
+// Plan §18.1(a): this page's backend is the trunk API, not OpenAI. One call:
 //
-// Architecture note (deviation from POC_PLAN [LOCKED]): we use a same-origin
-// HTTP endpoint instead of duckdb-wasm + Quack ATTACH. Quack ATTACH did not
-// push down server-side FTS/VSS functions on DuckDB 1.5.3. See
-// site/poc/retrieval.sql header for the full rationale.
-
-import { marked } from "https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm";
-import { initMinimap, loadAndRenderMinimap, lookupCardMeta, primeCardMeta } from "./minimap.js";
-// Browser drives /api/agent (server-side agentic loop). The agent endpoint
-// handles embedding, retrieval, OpenAI streaming, and follow-up retrievals
-// in one SSE response with typed events. Local dev: scripts/_serve_app.py.
-// Prod: site/functions/api/agent.js (Pages Function).
-
-const $status        = document.getElementById("status");
-const $queryEl       = document.getElementById("query");
-const $modeEl        = document.getElementById("mode");
-const $runBtn        = document.getElementById("run");
-const $cancelBtn     = document.getElementById("cancel");
-const $form          = document.getElementById("query-form");
-const $retrieval     = document.getElementById("retrieval");
-const $scenarios     = document.getElementById("scenarios");
-const $conversation  = document.getElementById("conversation");
-const $turnCounter   = document.getElementById("turn-counter");
-const $resetBtn      = document.getElementById("reset-convo");
-const $pastInquiries = document.getElementById("past-inquiries");
-const $costMeter     = document.getElementById("cost-meter");
-const $costSession   = document.getElementById("cost-session");
-const $costDay       = document.getElementById("cost-day");
-const $costGlobal    = document.getElementById("cost-global");
-
-const MAX_TURNS = 5;
-const DAILY_BUDGET_USD = 5.00;
-const WARN_FRACTION = 0.80;
-
-// Per-session cost (resets on page reload). Cumulative across all turns.
-let sessionCostUsd = 0;
-
-// Daily cost persists in localStorage under a date key.
-const DAILY_COST_KEY = "prime-radiant-cost-by-date";
-function todayKey() { return new Date().toISOString().slice(0, 10); }
-
-function loadDailyCost() {
-    try {
-        const m = JSON.parse(localStorage.getItem(DAILY_COST_KEY) || "{}");
-        return m[todayKey()] || 0;
-    } catch { return 0; }
-}
-function addDailyCost(delta) {
-    if (!delta) return;
-    try {
-        const m = JSON.parse(localStorage.getItem(DAILY_COST_KEY) || "{}");
-        m[todayKey()] = (m[todayKey()] || 0) + delta;
-        // Prune entries older than 14 days.
-        const cutoff = new Date(Date.now() - 14*24*60*60*1000).toISOString().slice(0, 10);
-        for (const k of Object.keys(m)) if (k < cutoff) delete m[k];
-        localStorage.setItem(DAILY_COST_KEY, JSON.stringify(m));
-    } catch {}
-}
-
-function formatUsd(n) {
-    if (n < 0.001) return `$${n.toFixed(6)}`;
-    return `$${n.toFixed(4)}`;
-}
-
-function refreshCostMeter() {
-    if ($costMeter.hidden) $costMeter.hidden = false;
-    $costSession.textContent = `session: ${formatUsd(sessionCostUsd)}`;
-    const today = loadDailyCost();
-    $costDay.textContent = `today: ${formatUsd(today)} / $${DAILY_BUDGET_USD.toFixed(2)}`;
-    $costMeter.classList.toggle("cost-meter--warn", today >= DAILY_BUDGET_USD * WARN_FRACTION);
-    $costMeter.classList.toggle("cost-meter--over", today >= DAILY_BUDGET_USD);
-}
-
-function recordCost(usage) {
-    if (!usage || typeof usage.cost_usd !== "number") return;
-    sessionCostUsd += usage.cost_usd;
-    addDailyCost(usage.cost_usd);
-    refreshCostMeter();
-    // Refresh the global counter shortly after; the new write should be visible.
-    setTimeout(refreshGlobalStats, 500);
-}
-
-async function refreshGlobalStats() {
-    try {
-        const r = await fetch("/api/stats", { cache: "no-store" });
-        if (!r.ok) return;
-        const j = await r.json();
-        if (j.all_time_cost_usd == null) {
-            $costGlobal.hidden = true;
-            return;
-        }
-        $costGlobal.hidden = false;
-        $costGlobal.textContent =
-            `all users: ${formatUsd(j.all_time_cost_usd)} · ${j.all_time_queries} queries`;
-    } catch {
-        // ignore — global stats are best-effort
-    }
-}
-
-// The model name is set server-side (Pages Function / local _serve_app.py).
-// Browser only knows the abstract endpoint.
-
-// Two forms we tolerate from the model:
-//   canonical: <|machine|>CARD-ID<|/machine|>     ← proper open+close
-//   shorthand: <|machine:CARD-ID|>                 ← single-tag form the
-//                                                    model sometimes emits
-const PRIM_RE = /<\|(machine|coupling|signal|stress|transition|trace|new_machine)\|>([\s\S]*?)<\|\/\1\|>/g;
-const PRIM_SHORTHAND_RE = /<\|(machine|coupling|signal|stress|transition|trace|new_machine):([^|<>]+?)\|>/g;
-
-
-// --- status helpers ---
-function setStatus(msg, kind = "info") {
-    $status.textContent = msg;
-    $status.classList.remove("poc-status--ready", "poc-status--error");
-    if (kind === "ready") $status.classList.add("poc-status--ready");
-    if (kind === "error") $status.classList.add("poc-status--error");
-}
-
-
-let scenariosData = null;
-let activeAbort = null;
-
-// ----------------------------------------------------------------------------
-// Conversation state. `conversation` is the full history of completed turns
-// plus (during streaming) one in-progress assistant turn.
+//   POST {base}/api/ask  { question, head, register?, pivot_year? }
+//     → HeadResult JSON: { text, cited_card_ids, sidecar, trace, … }
 //
-// Shape:
-//   [{ role: "user",      content: string },
-//    { role: "assistant", content: string,
-//      retrievalSteps: [retrievalEvent], iters: number,
-//      mode: "query"|"story", streaming?: true }]
-// ----------------------------------------------------------------------------
-let conversation = [];
+// The two heads it drives:
+//   query — explain from the KG, cited.
+//   story — WS-S Calvino layer; `register` names the narrator and `pivot_year`
+//           the year. The narrator succession is a partition of time, so the
+//           picker is drawn as a time axis rather than a dropdown, and typing a
+//           year moves the narrator the way the trunk's own narrator_for_year
+//           does.
+//
+// Every answer carries sidecar.atlas_view — the §18.2 deep link showing how it
+// was arrived at. It is the page's one loud affordance.
 
-function userTurnCount() {
-    return conversation.filter(m => m.role === "user").length;
-}
-function nextTurnIndex() { return userTurnCount() + 1; }
-function reachedLimit()  { return userTurnCount() >= MAX_TURNS; }
+const $ = (id) => document.getElementById(id);
 
-function updateTurnCounter() {
-    const n = userTurnCount();
-    const next = n + 1;
-    if (reachedLimit()) {
-        $turnCounter.textContent = `Conversation full (${n}/${MAX_TURNS}) — start a new one`;
-        $turnCounter.classList.add("turn-counter--full");
-    } else {
-        $turnCounter.textContent = `Turn ${next} of ${MAX_TURNS}`;
-        $turnCounter.classList.remove("turn-counter--full");
-    }
-    $queryEl.disabled = reachedLimit();
-    if (!reachedLimit() && !activeAbort) $runBtn.disabled = false;
-    else if (reachedLimit()) $runBtn.disabled = true;
-}
+// ── endpoint ────────────────────────────────────────────────────────────────
+// Production serves the page and the API from the same origin. The local dev
+// server (python -m http.server 8642 over site/) does not, so fall back to the
+// trunk server's default port.
+const API_BASE = (() => {
+  const { hostname, port } = location;
+  const isLocal = hostname === "localhost" || hostname === "127.0.0.1";
+  if (isLocal && port !== "8787") return "http://127.0.0.1:8787";
+  return "";
+})();
 
-function resetConversation() {
-    if (activeAbort) activeAbort.abort();
-    conversation = [];
-    currentCardsById = new Map();
-    delete window.__convoId;
-    delete window.__convoStarted;
-    $conversation.innerHTML = "";
-    $retrieval.innerHTML = '<li class="poc-muted">No retrievals yet.</li>';
-    $queryEl.value = "";
-    saveDraft();
-    updateTurnCounter();
-    renderPastInquiries();
-    setStatus("New inquiry — ready.", "ready");
-}
+// ── narrator succession (mirrors src/prime_radiant/trunk/story.py) ──────────
+const NARRATORS = [
+  { key: "wanderer",      title: "The Wanderer",      from: 1000, to: 1500, gloss: "Traveller-chronicle. Knows only what he passed through." },
+  { key: "chronicler",    title: "The Chronicler",    from: 1500, to: 1800, gloss: "Encyclopedist. Catalogues an apparatus for a reader who will never see it." },
+  { key: "historian",     title: "The Historian",     from: 1800, to: 2000, gloss: "Retrospective and causal. Knows the outcome and takes a position on it." },
+  { key: "documentarian", title: "The Documentarian", from: 2000, to: 2100, gloss: "Embedded and partisan. Reports from inside while it is happening." },
+  { key: "cartographer",  title: "The Cartographer",  from: 2100, to: 2276, gloss: "Non-human synthesist. Reads centuries as terrain." },
+];
+const AXIS_FROM = 1000;
+const AXIS_TO = 2276;
 
-// Serializable history to send to /api/agent: every completed turn (drop the
-// streaming one if any), with retrievalSteps stripped (server doesn't need them).
-function buildHistoryForRequest() {
-    return conversation
-        .filter(m => !m.streaming)
-        .map(m => ({ role: m.role, content: m.content }));
-}
-
-
-// --- shared floating tooltip (hover-preview of cards) ------------------
-const $tooltip = document.createElement("div");
-$tooltip.className = "card-tooltip";
-$tooltip.hidden = true;
-document.body.appendChild($tooltip);
-
-let tooltipShowTimer = null;
-let tooltipHideTimer = null;
-
-function tooltipHtmlForCard(card) {
-    if (!card) return null;
-    const desc = (card.description || "").replace(/\s+/g, " ").trim();
-    const preview = desc.length > 320 ? desc.slice(0, 320).trimEnd() + "…" : desc;
-    const era = card.era ? `<span class="card-tooltip__era">${escapeHtml(card.era)}</span>` : "";
-    return (
-        `<header class="card-tooltip__head">` +
-          `<span class="card-tooltip__id">${escapeHtml(card.id)}</span>` +
-          era +
-        `</header>` +
-        `<div class="card-tooltip__name">${escapeHtml(card.name || "")}</div>` +
-        `<p class="card-tooltip__desc">${escapeHtml(preview)}</p>` +
-        `<footer class="card-tooltip__foot">click to open card page →</footer>`
-    );
-}
-
-function placeTooltipNear(trigger) {
-    const r = trigger.getBoundingClientRect();
-    const margin = 10;
-    $tooltip.style.maxWidth = "360px";
-    $tooltip.style.visibility = "hidden";
-    $tooltip.style.left = "0px";
-    $tooltip.style.top = "0px";
-    $tooltip.hidden = false;
-    const tt = $tooltip.getBoundingClientRect();
-
-    let top  = r.bottom + 8;
-    let left = r.left;
-    if (top + tt.height > window.innerHeight - margin) top = r.top - tt.height - 8;
-    if (top < margin) top = margin;
-    const maxLeft = window.innerWidth - tt.width - margin;
-    if (left > maxLeft) left = maxLeft;
-    if (left < margin) left = margin;
-
-    $tooltip.style.left = `${left + window.scrollX}px`;
-    $tooltip.style.top  = `${top  + window.scrollY}px`;
-    $tooltip.style.visibility = "";
-}
-
-function attachCardHover(el, card) {
-    if (!card) return;
-    el.addEventListener("mouseenter", () => {
-        clearTimeout(tooltipHideTimer);
-        clearTimeout(tooltipShowTimer);
-        tooltipShowTimer = setTimeout(() => {
-            $tooltip.innerHTML = tooltipHtmlForCard(card);
-            placeTooltipNear(el);
-        }, 180);
-    });
-    el.addEventListener("mouseleave", () => {
-        clearTimeout(tooltipShowTimer);
-        tooltipHideTimer = setTimeout(() => { $tooltip.hidden = true; }, 120);
-    });
-    el.addEventListener("focusin", () => {
-        $tooltip.innerHTML = tooltipHtmlForCard(card);
-        placeTooltipNear(el);
-    });
-    el.addEventListener("focusout", () => { $tooltip.hidden = true; });
-}
-
-
-// --- boot: health check + scenarios + draft restore ---
-async function checkHealth() {
-    setStatus("Checking /api/health…");
-    const r = await fetch("/api/health");
-    if (!r.ok) throw new Error(`/api/health ${r.status}`);
-    const j = await r.json();
-    setStatus(`Retrieval server ready — ${j.cards} cards loaded.`, "ready");
-    $runBtn.disabled = false;
-}
-
-async function loadScenarios() {
-    // User-facing onboarding questions. Committed source of truth at
-    // site/poc/onboarding.json (orientation-style phenomenology questions,
-    // distinct from tests/scenarios.yaml which is benchmark ground-truth).
-    const data = await fetch("./onboarding.json").then(r => r.json());
-    scenariosData = data;
-    renderScenarios(data.questions || []);
-}
-
-function renderScenarios(questions) {
-    const groups = new Map();
-    for (const s of questions) {
-        const cat = s.category || "uncategorized";
-        if (!groups.has(cat)) groups.set(cat, []);
-        groups.get(cat).push(s);
-    }
-    $scenarios.innerHTML = "";
-    for (const [cat, items] of groups) {
-        const grp = document.createElement("div");
-        grp.className = "scenario-group";
-        const title = document.createElement("h3");
-        title.className = "scenario-group-title";
-        title.textContent = cat;
-        grp.appendChild(title);
-        for (const s of items) {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "scenario-btn";
-            btn.dataset.scenarioId = s.id;
-            const labelEl = document.createElement("span");
-            labelEl.className = "scenario-btn-label";
-            labelEl.textContent = s.label || s.id;
-            btn.appendChild(labelEl);
-            btn.addEventListener("click", () => onScenarioClick(s));
-            grp.appendChild(btn);
-        }
-        $scenarios.appendChild(grp);
-    }
-}
-
-function markActiveScenario(id) {
-    for (const btn of $scenarios.querySelectorAll(".scenario-btn")) {
-        if (btn.dataset.scenarioId === id) btn.setAttribute("aria-current", "true");
-        else btn.removeAttribute("aria-current");
-    }
-}
-
-function onScenarioClick(s) {
-    $queryEl.value = (s.query || "").trim();
-    $modeEl.value = s.mode || "query";
-    markActiveScenario(s.id);
-    saveDraft();
-    $form.requestSubmit($runBtn);
-}
-
-
-// --- query persistence ---
-const DRAFT_KEY = "prime-radiant-poc.draft";
-function saveDraft() {
-    try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({
-            query: $queryEl.value,
-            mode: $modeEl.value,
-        }));
-    } catch {}
-}
-function loadDraft() {
-    try {
-        const raw = localStorage.getItem(DRAFT_KEY);
-        if (!raw) return;
-        const d = JSON.parse(raw);
-        if (d.query) $queryEl.value = d.query;
-        if (d.mode)  $modeEl.value  = d.mode;
-    } catch {}
-}
-$queryEl.addEventListener("input", saveDraft);
-$modeEl.addEventListener("change", saveDraft);
-
-
-// streamAgent — POSTs to /api/agent with {query, mode, k} and dispatches
-// typed events to handler callbacks. Event types from the server:
-//   { type: "retrieval", iter, query, is_initial, cards, elapsed_ms }
-//   { type: "delta",     content }
-//   { type: "done",      iters }
-//   { type: "error",     message }
-async function streamAgent(query, mode, k, history, handlers, signal, extraBody = {}) {
-    const r = await fetch("/api/agent", {
-        method: "POST",
-        signal,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query, mode, k, history, ...extraBody }),
-    });
-    if (!r.ok || !r.body) throw new Error(`/api/agent ${r.status}: ${await r.text()}`);
-    const reader = r.body.getReader();
-    const dec = new TextDecoder();
-    let buf = "";
-    while (true) {
-        const { value, done } = await reader.read();
-        if (done) break;
-        buf += dec.decode(value, { stream: true });
-        let nl;
-        while ((nl = buf.indexOf("\n")) !== -1) {
-            const line = buf.slice(0, nl).trim();
-            buf = buf.slice(nl + 1);
-            if (!line.startsWith("data:")) continue;
-            const payload = line.slice(5).trim();
-            if (!payload) continue;
-            let event;
-            try { event = JSON.parse(payload); }
-            catch { continue; }
-            const fn = handlers[event.type];
-            if (fn) fn(event);
-        }
-    }
-}
-
-
-// --- response rendering: markdown + primitive highlighting ---
-function escapeHtml(s) {
-    return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-function escapeAttr(s) {
-    return escapeHtml(s).replaceAll('"', "&quot;").replaceAll("'", "&#39;");
-}
-
-// Per-kind glyph shown as a small leading marker. We hide the raw <|kind|>
-// wrapper tags entirely and convey the type via color + glyph + tooltip.
-const PRIM_GLYPHS = {
-    machine:     "◆",
-    coupling:    "⇄",
-    signal:      "⌁",
-    stress:      "⚠",
-    transition:  "→",
-    trace:       "⇝",
-    new_machine: "✦",
+const narratorForYear = (year) => {
+  if (!Number.isFinite(year)) return NARRATORS[3];
+  for (const n of NARRATORS) if (year < n.to) return year >= n.from ? n : NARRATORS[0];
+  return NARRATORS[NARRATORS.length - 1];
 };
 
-let currentCardsById = new Map();
+// ── state ───────────────────────────────────────────────────────────────────
+const state = {
+  head: "query",
+  narrator: null,      // null = let the year decide
+  year: 1650,
+  inFlight: null,
+};
 
-function renderPrimitiveChip(kind, body) {
-    const trimmed = body.trim();
-    const glyph = PRIM_GLYPHS[kind] || "•";
-    const rawForm = `<|${kind}|>${trimmed}<|/${kind}|>`;  // for tooltip
-    const tip = escapeAttr(rawForm);
+const RECENT_KEY = "pr.inquiry.recent.v2";
 
-    if (kind === "machine") {
-        // Resolve to friendly name + link if we recognize the card id.
-        const card = currentCardsById.get(trimmed);
-        const label = card ? card.name : trimmed;
-        const href = cardHref(trimmed);
-        return (
-            `<a class="prim prim-${kind}" href="${href}" target="_blank" rel="noopener" title="${tip}">` +
-              `<span class="prim-glyph">${glyph}</span>${escapeHtml(label)}` +
-            `</a>`
-        );
-    }
+// ── boot ────────────────────────────────────────────────────────────────────
+init();
 
-    if (kind === "new_machine") {
-        // Body is JSON; render as a collapsible details block, but inline-friendly.
-        return (
-            `<span class="prim prim-${kind}" title="${tip}">` +
-              `<span class="prim-glyph">${glyph}</span>proposed: ${escapeHtml(trimmed.slice(0, 60))}` +
-              (trimmed.length > 60 ? "…" : "") +
-            `</span>`
-        );
-    }
-
-    return (
-        `<span class="prim prim-${kind}" title="${tip}">` +
-          `<span class="prim-glyph">${glyph}</span>${escapeHtml(trimmed)}` +
-        `</span>`
-    );
+function init() {
+  buildAxis();
+  syncSuccession();
+  wireHeads();
+  wireForm();
+  loadExamples();
+  renderRecent();
+  checkHealth();
 }
 
-// Three-step render: substitute primitives → placeholders, run marked, re-inject.
-// Placeholders use §§ delimiters which marked passes through as plain text.
-function renderResponse(text) {
-    const placeholders = [];
-    // Pass 1: canonical <|kind|>BODY<|/kind|>
-    PRIM_RE.lastIndex = 0;
-    let placeholderized = text.replace(PRIM_RE, (_full, kind, body) => {
-        const i = placeholders.length;
-        placeholders.push(renderPrimitiveChip(kind, body));
-        return `§§PRIM-${i}§§`;
+// ── health ──────────────────────────────────────────────────────────────────
+async function checkHealth() {
+  const dot = document.querySelector(".inq-corpus__dot");
+  const text = $("corpus-text");
+  try {
+    const r = await fetch(`${API_BASE}/api/health`);
+    if (!r.ok) throw new Error(`/api/health ${r.status}`);
+    const h = await r.json();
+    dot.dataset.state = "live";
+    const stamp = h.corpus_manifest_hash ? h.corpus_manifest_hash.slice(0, 12) : "unstamped";
+    text.innerHTML =
+      `<strong>${fmt(h.cards)} cards</strong>, ${fmt(h.nodes)} nodes, ${fmt(h.edges)} edges` +
+      ` · answering through <span class="mono">${esc(h.model || "the configured model")}</span>` +
+      ` · corpus <span class="mono">${esc(stamp)}</span>`;
+  } catch (err) {
+    dot.dataset.state = "down";
+    text.innerHTML = API_BASE
+      ? `No trunk server at <span class="mono">${esc(API_BASE)}</span>. Start one with ` +
+        `<span class="mono">uv run python -m prime_radiant.trunk.server --port 8787</span>.`
+      : "The trunk server is not answering. Questions will fail until it is back.";
+  }
+}
+
+// ── head selector ───────────────────────────────────────────────────────────
+function wireHeads() {
+  document.querySelectorAll(".head").forEach((btn) => {
+    btn.addEventListener("click", () => setHead(btn.dataset.head));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      setHead(state.head === "query" ? "story" : "query", true);
     });
-    // Pass 2: shorthand <|kind:BODY|>
-    PRIM_SHORTHAND_RE.lastIndex = 0;
-    placeholderized = placeholderized.replace(PRIM_SHORTHAND_RE, (_full, kind, body) => {
-        const i = placeholders.length;
-        placeholders.push(renderPrimitiveChip(kind, body));
-        return `§§PRIM-${i}§§`;
+  });
+}
+
+function setHead(head, focus = false) {
+  state.head = head;
+  document.querySelectorAll(".head").forEach((b) => {
+    const on = b.dataset.head === head;
+    b.classList.toggle("is-on", on);
+    b.setAttribute("aria-checked", String(on));
+    if (on && focus) b.focus();
+  });
+  $("succession").hidden = head !== "story";
+  $("send").textContent = head === "story" ? "Compose" : "Ask";
+  $("question").placeholder =
+    head === "story"
+      ? "Tell the story of a rope-maker's daughter carrying a ledger across Amsterdam."
+      : "What made Amsterdam the hinge of the seventeenth-century world economy?";
+}
+
+// ── the narrator axis ───────────────────────────────────────────────────────
+function buildAxis() {
+  const axis = $("axis");
+  const span = AXIS_TO - AXIS_FROM;
+  axis.innerHTML = "";
+  NARRATORS.forEach((n) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "band";
+    b.dataset.narrator = n.key;
+    b.setAttribute("role", "radio");
+    b.style.flexGrow = String((n.to - n.from) / span);
+    b.title = `${n.title} · ${n.from}–${n.to}. ${n.gloss}`;
+    b.innerHTML =
+      `<span class="band__name">${esc(n.title.replace("The ", ""))}</span>` +
+      `<span class="band__years mono">${n.from}</span>`;
+    b.addEventListener("click", () => {
+      // Clicking a band pins that narrator. Clicking the pinned one unpins it,
+      // handing the choice back to the year. Pinning a voice from outside the
+      // year's band is allowed — the note below says the voice is on loan.
+      state.narrator = state.narrator === n.key ? null : n.key;
+      syncSuccession();
     });
-    let html;
-    try {
-        html = marked.parse(placeholderized, { breaks: false, gfm: true });
-    } catch (e) {
-        console.warn("marked failed; falling back to plain text", e);
-        html = `<p>${escapeHtml(placeholderized)}</p>`;
+    axis.appendChild(b);
+  });
+
+  $("year").addEventListener("input", (e) => {
+    const v = parseInt(e.target.value, 10);
+    if (Number.isFinite(v)) state.year = v;
+    syncSuccession();
+  });
+}
+
+const inBand = (year, n) => year >= n.from && year < n.to;
+
+function syncSuccession() {
+  const byYear = narratorForYear(state.year);
+  const active = state.narrator
+    ? NARRATORS.find((n) => n.key === state.narrator)
+    : byYear;
+
+  document.querySelectorAll(".band").forEach((b) => {
+    const on = b.dataset.narrator === active.key;
+    b.classList.toggle("is-on", on);
+    b.classList.toggle("is-pinned", on && !!state.narrator);
+    b.setAttribute("aria-checked", String(on));
+  });
+
+  const note = $("succession-note");
+  if (!state.narrator) {
+    note.innerHTML = `The year chooses the voice: <strong>${esc(active.title)}</strong>, ${active.from}–${active.to}. ${esc(active.gloss)}`;
+    note.classList.remove("is-borrowed");
+  } else if (inBand(state.year, active)) {
+    note.innerHTML = `<strong>${esc(active.title)}</strong> pinned. ${esc(active.gloss)} <button type="button" class="linkish" data-unpin>Let the year choose</button>`;
+    note.classList.remove("is-borrowed");
+  } else {
+    note.innerHTML = `<strong>${esc(active.title)}</strong> is the voice of ${active.from}–${active.to}, telling ${state.year}. The voice is on loan, and the sidecar will say so. <button type="button" class="linkish" data-unpin>Let the year choose</button>`;
+    note.classList.add("is-borrowed");
+  }
+  const unpin = note.querySelector("[data-unpin]");
+  if (unpin) unpin.addEventListener("click", () => { state.narrator = null; syncSuccession(); });
+}
+
+// ── asking ──────────────────────────────────────────────────────────────────
+function wireForm() {
+  $("ask-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    submit();
+  });
+  $("question").addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+      e.preventDefault();
+      submit();
     }
-    html = html.replace(/§§PRIM-(\d+)§§/g, (_, i) => placeholders[Number(i)] || "");
-    return html;
-}
-// Per-turn renderers — append/update DOM in $conversation.
-function renderUserTurn(text) {
-    const li = document.createElement("li");
-    li.className = "convo-turn convo-turn--user";
-    li.innerHTML = `<div class="convo-turn__role">you</div><div class="convo-turn__body"></div>`;
-    li.querySelector(".convo-turn__body").textContent = text;
-    $conversation.appendChild(li);
-    li.scrollIntoView({ behavior: "smooth", block: "end" });
-    return li;
+  });
 }
 
-function renderAssistantTurn() {
-    const li = document.createElement("li");
-    li.className = "convo-turn convo-turn--assistant is-streaming";
-    li.innerHTML = `
-        <div class="convo-turn__role">prime radiant</div>
-        <div class="convo-turn__body response-panel"></div>
-    `;
-    $conversation.appendChild(li);
-    li.scrollIntoView({ behavior: "smooth", block: "end" });
-    return li;
-}
+async function submit() {
+  const question = $("question").value.trim();
+  if (!question || state.inFlight) return;
 
-function updateAssistantBody(li, text) {
-    const body = li.querySelector(".convo-turn__body");
-    body.innerHTML = renderResponse(text);
-    wireMachineChipHovers(body);
-}
+  const body = { question, head: state.head };
+  if (state.head === "story") {
+    body.pivot_year = state.year;
+    body.register = state.narrator || narratorForYear(state.year).key;
+  }
 
-function finishAssistantTurn(li) {
-    li.classList.remove("is-streaming");
-}
+  showPending(true);
+  $("error").hidden = true;
+  $("answer").hidden = true;
+  $("send").disabled = true;
 
+  const started = Date.now();
+  const ticker = setInterval(() => {
+    $("pending-elapsed").textContent = `${Math.round((Date.now() - started) / 1000)}s`;
+  }, 1000);
 
-// --- retrieval panel rendering ---
-function cardSlug(id) {
-    // "place:amsterdam-1650" → "amsterdam-1650"; "amazon-…" → "amazon-…"
-    const colonIdx = id.indexOf(":");
-    return colonIdx >= 0 ? id.slice(colonIdx + 1) : id;
-}
-function cardHref(id) {
-    return `../phase-1/cards/${cardSlug(id)}.html`;
-}
-function makeAnchor(text, href, className) {
-    const a = document.createElement("a");
-    a.href = href;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.className = className;
-    a.textContent = text;
-    return a;
-}
-
-// Render the full agent retrieval history. `steps` is an array of events
-// each with {iter, query, cards, elapsed_ms, is_initial}. The initial step
-// is open by default; follow-ups open by default too (so user notices that
-// the system did more work). Cards are deduped per-step.
-function renderRetrievalSteps(steps) {
-    $retrieval.innerHTML = "";
-    if (!steps.length) {
-        const li = document.createElement("li");
-        li.className = "poc-muted";
-        li.textContent = "No retrievals yet.";
-        $retrieval.appendChild(li);
-        return;
-    }
-    for (const step of steps) {
-        const wrap = document.createElement("li");
-        wrap.className = "retrieval-step";
-        const det = document.createElement("details");
-        det.open = true;
-        const sum = document.createElement("summary");
-        sum.className = "retrieval-step__summary";
-        const label = step.is_initial
-            ? `Initial retrieval (${step.cards.length} cards · ${step.elapsed_ms} ms)`
-            : `Follow-up #${step.iter} (${step.cards.length} cards · ${step.elapsed_ms} ms)`;
-        const labelEl = document.createElement("span");
-        labelEl.className = "retrieval-step__label";
-        labelEl.textContent = label;
-        sum.appendChild(labelEl);
-        if (!step.is_initial) {
-            const queryEl = document.createElement("span");
-            queryEl.className = "retrieval-step__query";
-            queryEl.textContent = `"${step.query}"`;
-            sum.appendChild(queryEl);
-        }
-        det.appendChild(sum);
-        const list = document.createElement("ol");
-        list.className = "retrieval-step__list";
-        for (const c of step.cards) list.appendChild(renderRetrievalItem(c));
-        det.appendChild(list);
-        wrap.appendChild(det);
-        $retrieval.appendChild(wrap);
-    }
-}
-
-function renderRetrievalItem(c) {
-        const li = document.createElement("li");
-        li.className = "retrieval-item";
-
-        const head = document.createElement("div");
-        head.className = "retrieval-item__head";
-        const idLink = makeAnchor(c.id, cardHref(c.id), "retrieval-item__id");
-        const scoreEl = document.createElement("span");
-        scoreEl.className = "retrieval-item__score";
-        scoreEl.textContent = `score ${Number(c.final_score).toFixed(4)}`;
-        head.appendChild(idLink);
-        head.appendChild(scoreEl);
-        li.appendChild(head);
-
-        const name = makeAnchor(c.name, cardHref(c.id), "retrieval-item__name");
-        li.appendChild(name);
-
-        const sig = document.createElement("div");
-        sig.className = "retrieval-item__signals";
-        if (c.vss_rank !== null && c.vss_rank !== undefined) {
-            const chip = document.createElement("span");
-            chip.className = "signal-chip signal-chip--vss";
-            chip.textContent = `vss #${Number(c.vss_rank)}`;
-            sig.appendChild(chip);
-        }
-        if (c.fts_rank !== null && c.fts_rank !== undefined) {
-            const chip = document.createElement("span");
-            chip.className = "signal-chip signal-chip--fts";
-            chip.textContent = `fts #${Number(c.fts_rank)}`;
-            sig.appendChild(chip);
-        }
-        if (Number(c.pgq_score) > 0) {
-            const chip = document.createElement("span");
-            chip.className = "signal-chip signal-chip--pgq";
-            chip.textContent = `graph ${Number(c.pgq_score)}`;
-            sig.appendChild(chip);
-        }
-        if (c.era) {
-            const era = document.createElement("span");
-            era.className = "signal-chip";
-            era.textContent = "era: " + c.era;
-            sig.appendChild(era);
-        }
-        li.appendChild(sig);
-
-        attachCardHover(li, c);
-        return li;
-}
-
-// After response render, wire hover-previews on <a.prim-machine> chips in a
-// given DOM scope whose card-id we know.
-function wireMachineChipHovers(scope) {
-    if (!currentCardsById.size || !scope) return;
-    for (const a of scope.querySelectorAll("a.prim-machine")) {
-        const href = a.getAttribute("href") || "";
-        const slug = href.replace("../phase-1/cards/", "").replace(".html", "");
-        let card = null;
-        for (const c of currentCardsById.values()) {
-            if (cardSlug(c.id) === slug) { card = c; break; }
-        }
-        if (card) attachCardHover(a, card);
-    }
-}
-
-
-// --- form handling ---
-async function runQuery(query, mode) {
-    if (reachedLimit()) {
-        setStatus("Conversation is full — click \"New conversation\" to start over.", "error");
-        return;
-    }
-    setStatus("Starting agent…");
-
-    // Push the user turn into state + UI; render an empty assistant turn next.
-    conversation.push({ role: "user", content: query });
-    renderUserTurn(query);
-    const asstLi = renderAssistantTurn();
-    const asstTurn = {
-        role: "assistant", content: "", mode,
-        retrievalSteps: [], iters: 0, streaming: true,
-    };
-    conversation.push(asstTurn);
-
-    // Build the history to send (everything except this in-progress turn).
-    const historyForRequest = buildHistoryForRequest()
-        // drop the user turn we just pushed; server adds it via `query`
-        .slice(0, -1);
-
-    activeAbort = new AbortController();
-    $runBtn.disabled = true;
-    $cancelBtn.hidden = false;
-    $queryEl.value = "";
-    saveDraft();
-
-    const t0 = performance.now();
-    let firstTokenAt = null;
-
-    // If this is the first turn of a branched inquiry, pass the seed card
-    // (and drop the marker so subsequent turns don't re-pin it).
-    const extraBody = {};
-    if (window.__branchedFrom && userTurnCount() === 1) {
-        extraBody.seed_cards = [window.__branchedFrom.seed_card_id];
-        asstTurn.branchedFrom = window.__branchedFrom;
-        // Keep __branchedFrom on the window so persist captures it via metadata
-        // accessors, but we don't want to re-send on later turns.
-    }
-
-    try {
-        await streamAgent(query, mode, 8, historyForRequest, {
-            retrieval: ev => {
-                asstTurn.retrievalSteps.push(ev);
-                for (const c of ev.cards) {
-                    currentCardsById.set(c.id, c);
-                    primeCardMeta(c);  // feed full meta into minimap's hover cache
-                }
-                renderRetrievalSteps(combineSteps());
-                // Update the minimap with the union of all retrieved card-ids so far.
-                loadAndRenderMinimap([...currentCardsById.keys()]);
-                if (ev.is_initial) {
-                    setStatus(`Initial retrieval: ${ev.cards.length} cards in ${ev.elapsed_ms} ms…`);
-                } else {
-                    setStatus(`Follow-up #${ev.iter}: "${ev.query}" — ${ev.cards.length} cards in ${ev.elapsed_ms} ms…`);
-                }
-            },
-            delta: ev => {
-                if (firstTokenAt === null) firstTokenAt = performance.now() - t0;
-                asstTurn.content += ev.content;
-                updateAssistantBody(asstLi, asstTurn.content);
-            },
-            done: ev => {
-                asstTurn.iters = ev.iters;
-                if (ev.usage) recordCost(ev.usage);
-                const total = performance.now() - t0;
-                const iterText = ev.iters > 0
-                    ? ` · ${ev.iters} agentic retrieval${ev.iters === 1 ? "" : "s"}` : "";
-                const costText = ev.usage
-                    ? ` · ${formatUsd(ev.usage.cost_usd)}` : "";
-                setStatus(
-                    `Done — first token ${Math.round(firstTokenAt ?? 0)} ms · total ${(total/1000).toFixed(1)} s${iterText}${costText}.`,
-                    "ready",
-                );
-            },
-            error: ev => { setStatus(`Error: ${ev.message}`, "error"); },
-        }, activeAbort.signal, extraBody);
-    } catch (err) {
-        if (err.name === "AbortError") {
-            setStatus("Cancelled.", "info");
-        } else {
-            console.error(err);
-            setStatus(`Error: ${err.message}`, "error");
-            const errEl = document.createElement("div");
-            errEl.className = "convo-turn__error";
-            errEl.textContent = err.message;
-            asstLi.appendChild(errEl);
-        }
-    } finally {
-        delete asstTurn.streaming;
-        finishAssistantTurn(asstLi);
-        $cancelBtn.hidden = true;
-        activeAbort = null;
-        updateTurnCounter();
-        persistConversation();
-        // The branch seed only applies to the first turn; clear it so
-        // subsequent turns of this same inquiry don't re-pin.
-        if (extraBody.seed_cards) delete window.__branchedFrom;
-    }
-}
-
-// All retrieval steps from all assistant turns so far, in order.
-function combineSteps() {
-    return conversation
-        .filter(m => m.role === "assistant")
-        .flatMap(m => m.retrievalSteps);
-}
-
-// --- localStorage persistence (foundation for the logbook page) ---
-const STORAGE_KEY = "prime-radiant-logbook";
-
-function loadAllInquiries() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
-    catch { return []; }
-}
-
-function formatInquiryTime(iso) {
-    try {
-        const d = new Date(iso);
-        const now = new Date();
-        if (d.toDateString() === now.toDateString()) {
-            return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-        }
-        return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-    } catch { return ""; }
-}
-
-function renderPastInquiries() {
-    const all = loadAllInquiries();
-    if (!all.length) {
-        $pastInquiries.innerHTML = '<li class="poc-muted">None yet.</li>';
-        return;
-    }
-    // Sort most-recent first; show up to 12 in the side panel.
-    const sorted = [...all].sort((a, b) =>
-        String(b.updated_at).localeCompare(String(a.updated_at)));
-    $pastInquiries.innerHTML = "";
-    for (const inq of sorted.slice(0, 12)) {
-        const firstUser = inq.messages.find(m => m.role === "user");
-        if (!firstUser) continue;
-        const turns = inq.messages.filter(m => m.role === "user").length;
-        const li = document.createElement("li");
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "past-inquiry-btn";
-        if (inq.id === window.__convoId) btn.setAttribute("aria-current", "true");
-        btn.innerHTML = `
-            <span class="past-inquiry-head">
-                <span class="past-inquiry-time">${escapeHtml(formatInquiryTime(inq.updated_at))}</span>
-                <span class="past-inquiry-turns">${turns}T</span>
-            </span>
-            <span class="past-inquiry-preview"></span>
-        `;
-        btn.querySelector(".past-inquiry-preview").textContent =
-            firstUser.content.replace(/\s+/g, " ").slice(0, 95);
-        btn.addEventListener("click", () => loadInquiry(inq.id));
-        li.appendChild(btn);
-        $pastInquiries.appendChild(li);
-    }
-}
-
-function loadInquiry(id) {
-    const inq = loadAllInquiries().find(c => c.id === id);
-    if (!inq) return;
-    if (activeAbort) activeAbort.abort();
-    window.__convoId = inq.id;
-    window.__convoStarted = inq.started_at;
-    conversation = inq.messages.map(m => ({
-        role: m.role,
-        content: m.content,
-        mode: m.mode || "query",
-        iters: m.iters || 0,
-        retrievalSteps: [],   // card details aren't persisted; show empty
-    }));
-    $conversation.innerHTML = "";
-    for (const m of conversation) {
-        if (m.role === "user") {
-            renderUserTurn(m.content);
-        } else {
-            const li = renderAssistantTurn();
-            li.classList.remove("is-streaming");
-            updateAssistantBody(li, m.content);
-        }
-    }
-    $retrieval.innerHTML =
-        '<li class="poc-muted">Past inquiry loaded. Card details from prior turns aren\'t cached; continue the inquiry to fetch fresh ones.</li>';
-    updateTurnCounter();
-    renderPastInquiries();   // update active highlight
-    setStatus(`Loaded inquiry from ${formatInquiryTime(inq.updated_at)} — continue or start new.`, "ready");
-}
-
-function persistConversation() {
-    if (conversation.length === 0) return;
-    try {
-        const all = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        // Update or insert the current conversation by session id.
-        if (!window.__convoId) window.__convoId = String(Date.now());
-        const entry = {
-            id: window.__convoId,
-            started_at: window.__convoStarted || (window.__convoStarted = new Date().toISOString()),
-            updated_at: new Date().toISOString(),
-            messages: conversation.map(m => ({
-                role: m.role,
-                content: m.content,
-                mode: m.mode,
-                iters: m.iters,
-                retrievalSteps: (m.retrievalSteps || []).map(s => ({
-                    iter: s.iter, query: s.query, is_initial: s.is_initial,
-                    elapsed_ms: s.elapsed_ms,
-                    card_ids: s.cards.map(c => c.id),
-                })),
-            })),
-        };
-        const idx = all.findIndex(c => c.id === entry.id);
-        if (idx >= 0) all[idx] = entry; else all.push(entry);
-        // Cap stored conversations to last 50 so localStorage doesn't bloat.
-        while (all.length > 50) all.shift();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-        renderPastInquiries();
-    } catch (e) {
-        console.warn("persistConversation failed:", e);
-    }
-}
-
-$form.addEventListener("submit", ev => {
-    ev.preventDefault();
-    const q = $queryEl.value.trim();
-    if (!q) return;
-    runQuery(q, $modeEl.value);
-});
-
-$cancelBtn.addEventListener("click", () => {
-    if (activeAbort) activeAbort.abort();
-});
-
-$resetBtn.addEventListener("click", () => {
-    resetConversation();
-});
-
-
-// --- branch-from-node ---
-const $branchForm = document.getElementById("branch-form");
-const $branchCardName = document.getElementById("branch-card-name");
-const $branchQuery = document.getElementById("branch-query");
-const $branchSubmit = document.getElementById("branch-submit");
-const $branchCancel = document.getElementById("branch-cancel");
-let _branchCardId = null;
-
-function openBranchForm(card) {
-    _branchCardId = card.id;
-    $branchCardName.textContent = card.name || card.id;
-    $branchQuery.value = "";
-    $branchForm.hidden = false;
-    setTimeout(() => $branchQuery.focus(), 50);
-}
-function closeBranchForm() {
-    $branchForm.hidden = true;
-    _branchCardId = null;
-}
-$branchCancel.addEventListener("click", closeBranchForm);
-$branchForm.addEventListener("click", (e) => { if (e.target === $branchForm) closeBranchForm(); });
-$branchSubmit.addEventListener("click", () => {
-    const text = $branchQuery.value.trim();
-    if (!text || !_branchCardId) return;
-    const seed = _branchCardId;
-    const parentId = window.__convoId || null;
-    closeBranchForm();
-    // close the modal if it's open, the new inquiry starts in the main panel
-    document.getElementById("minimap-modal").hidden = true;
-    // Persist current convo, then reset and start fresh with the branch metadata.
-    persistConversation();
-    resetConversation();
-    window.__branchedFrom = { parent_inquiry_id: parentId, seed_card_id: seed };
-    $queryEl.value = text;
-    $modeEl.value = "query";
-    saveDraft();
-    $form.requestSubmit($runBtn);
-});
-
-// Called by minimap.js for every node element. We wire the same hover
-// behavior that the retrieved-card list uses (proven, with show/hide
-// timers + viewport-aware positioning) instead of reinventing it.
-function attachMinimapHover(nodeEl, nodeData) {
-    const tipCard =
-        currentCardsById.get(nodeData.id) ||
-        lookupCardMeta(nodeData.id, nodeData) ||
-        nodeData;
-    attachCardHover(nodeEl, tipCard);
-}
-
-// --- boot ---
-async function main() {
-    loadDraft();
-    renderPastInquiries();
-    updateTurnCounter();
-    refreshCostMeter();
-    refreshGlobalStats();
-    initMinimap({
-        onNodeClick: ({ card }) => openBranchForm(card),
-        attachHover: attachMinimapHover,
+  try {
+    state.inFlight = fetch(`${API_BASE}/api/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
     });
-    try {
-        await Promise.all([
-            checkHealth(),
-            loadScenarios(),
-        ]);
-    } catch (e) {
-        console.error(e);
-        setStatus("Boot failed: " + e.message, "error");
-        $runBtn.disabled = true;
+    const r = await state.inFlight;
+    const payload = await r.json().catch(() => null);
+    if (!r.ok) {
+      const msg = payload?.error?.message || `${r.status} ${r.statusText}`;
+      throw new Error(msg);
     }
+    renderAnswer(payload, question, Math.round((Date.now() - started) / 1000));
+    remember(question, payload);
+  } catch (err) {
+    showFailure(err);
+  } finally {
+    clearInterval(ticker);
+    state.inFlight = null;
+    showPending(false);
+    $("send").disabled = false;
+  }
 }
-main();
+
+function showPending(on) {
+  $("pending").hidden = !on;
+  $("pending-text").textContent =
+    state.head === "story"
+      ? "Gathering the constraint pack, then composing…"
+      : "Reading the corpus…";
+  if (on) $("pending-elapsed").textContent = "0s";
+}
+
+function showFailure(err) {
+  const box = $("error");
+  box.hidden = false;
+  box.innerHTML =
+    `<p class="failure__what">The trunk did not answer.</p>` +
+    `<p class="failure__why mono">${esc(String(err.message || err))}</p>` +
+    `<p class="failure__do">${
+      API_BASE
+        ? `Check that the server is running: <span class="mono">uv run python -m prime_radiant.trunk.server --port 8787</span>`
+        : `Try again in a moment. If it keeps failing, the corpus container may be starting up.`
+    }</p>`;
+}
+
+// ── rendering the answer ────────────────────────────────────────────────────
+function renderAnswer(result, question, seconds) {
+  const sidecar = result.sidecar || {};
+  const verified = (sidecar.inline_citations?.verified) || [];
+  const unverified = (sidecar.inline_citations?.unverified) || [];
+
+  // Marker order in the prose is the numbering the reader sees.
+  const order = [];
+  const numberOf = new Map();
+  for (const c of verified) {
+    for (const id of c.ids || []) {
+      if (!numberOf.has(id)) {
+        numberOf.set(id, order.length + 1);
+        order.push(id);
+      }
+    }
+  }
+  for (const id of result.cited_card_ids || []) {
+    if (!numberOf.has(id)) {
+      numberOf.set(id, order.length + 1);
+      order.push(id);
+    }
+  }
+
+  $("answer-stamp").innerHTML = stampFor(result, seconds);
+  $("answer-title").textContent = question;
+  $("answer-body").innerHTML = renderProse(result.text || "", numberOf);
+
+  // The Atlas affordance — the one loud thing on the page.
+  const view = sidecar.atlas_view || "/atlas/";
+  const bar = $("atlas-bar");
+  bar.href = view;
+  const year = new URL(view, location.origin).searchParams.get("y");
+  const n = order.length;
+  $("atlas-detail").textContent =
+    n > 0
+      ? `${n} ${n === 1 ? "card" : "cards"} lit at ${year || "the reference year"}`
+      : `the map at ${year || "the reference year"}`;
+
+  renderCited(order, result, sidecar);
+  renderClaimed(unverified);
+  renderWorkings(result, sidecar);
+
+  $("answer").hidden = false;
+  $("answer").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function stampFor(result, seconds) {
+  const s = result.sidecar || {};
+  const bits = [];
+  if (result.head === "story" && s.narrator) {
+    bits.push(`<strong>${esc(s.narrator.title)}</strong>`);
+    bits.push(`<span class="mono">${esc(s.narrator.era_band)}</span>`);
+    if (s.pivot_year) bits.push(`telling <span class="mono">${s.pivot_year}</span>`);
+  } else {
+    bits.push("<strong>Query head</strong>");
+    if (s.pivot_year) bits.push(`as of <span class="mono">${s.pivot_year}</span>`);
+  }
+  bits.push(`${result.turn_count} turns`);
+  bits.push(`${seconds}s`);
+  return bits.join(" · ");
+}
+
+// Turn the head's [cite_machine:id] markers into numbered reference marks and
+// its blank lines into paragraphs. Everything is escaped first — the model's
+// output is never trusted as markup.
+function renderProse(text, numberOf) {
+  const marker = /\[(cite_[a-z_]+)((?::|\()[^\]]*)?\]/g;
+  const idRe = /\b((?:machine|place|path|instance|snapshot|coupling|cross_era):[A-Za-z0-9][A-Za-z0-9_.\/-]*)/g;
+
+  const withMarks = esc(text).replace(marker, (whole, _tool, payload) => {
+    const ids = [...String(payload || "").matchAll(idRe)].map((m) => m[1]);
+    const nums = ids.map((id) => numberOf.get(id)).filter(Boolean);
+    if (!nums.length) return "";
+    const label = [...new Set(nums)].sort((a, b) => a - b).join(",");
+    const target = ids.find((id) => numberOf.has(id));
+    return `<a class="mark" href="#cite-${esc(target)}" title="${esc(ids.join(", "))}">${label}</a>`;
+  });
+
+  return withMarks
+    .split(/\n{2,}/)
+    .map((para) => para.trim())
+    .filter(Boolean)
+    .map((para) => `<p>${para.replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
+
+function renderCited(order, result, sidecar) {
+  const box = $("cited");
+  const list = $("cited-list");
+  if (!order.length) {
+    box.hidden = true;
+    return;
+  }
+  const constraints = new Map(
+    (sidecar.constraints || []).map((c) => [c.id, c])
+  );
+
+  $("cited-sub").textContent =
+    result.head === "story"
+      ? `${order.length} of ${sidecar.constraints?.length ?? order.length} gathered constraints made it into the prose. Each one resolved in the graph.`
+      : `Each id below resolved against the graph before it counted as a citation.`;
+
+  list.innerHTML = order
+    .map((id, i) => {
+      const meta = constraints.get(id);
+      const name = meta?.name || prettyId(id);
+      const active = meta?.active ? `${meta.active[0] ?? "?"}–${meta.active[1] ?? "now"}` : "";
+      const desc = meta?.description ? `<p class="cite__desc">${esc(trim(meta.description, 180))}</p>` : "";
+      return `
+        <li class="cite" id="cite-${esc(id)}">
+          <span class="cite__n mono">${i + 1}</span>
+          <div class="cite__body">
+            <p class="cite__name">${esc(name)}</p>
+            <p class="cite__id mono">${esc(id)}${active ? ` <span class="cite__active">${esc(active)}</span>` : ""}</p>
+            ${desc}
+            <p class="cite__links">
+              <a href="/phase-1/cards/${esc(slug(id))}.html">Card</a>
+              <a href="/atlas/?sel=${encodeURIComponent(id)}">Locate on the Atlas</a>
+            </p>
+          </div>
+        </li>`;
+    })
+    .join("");
+  box.hidden = false;
+}
+
+function renderClaimed(unverified) {
+  const box = $("claimed");
+  if (!unverified.length) {
+    box.hidden = true;
+    return;
+  }
+  $("claimed-list").innerHTML = unverified
+    .map(
+      (c) =>
+        `<li><span class="mono">${esc(c.raw || c.tool)}</span><span class="claimed__why">${esc(c.reason || "unverifiable")}</span></li>`
+    )
+    .join("");
+  box.hidden = false;
+}
+
+function renderWorkings(result, sidecar) {
+  const calls = result.trace || [];
+  const rows = calls.length
+    ? calls
+        .map((c) => {
+          const args = Object.entries(c.arguments || {})
+            .map(([k, v]) => `${k}=${trim(String(v), 40)}`)
+            .join(" ");
+          const bad = c.response && c.response.error ? " is-bad" : "";
+          return `<li class="step${bad}"><span class="step__turn mono">${c.turn}</span><span class="step__tool mono">${esc(c.name)}</span><span class="step__args mono">${esc(args)}</span></li>`;
+        })
+        .join("")
+    : `<li class="step"><span class="step__tool">No tool calls — the head answered from the context it was given.</span></li>`;
+
+  const provenance = Object.entries(result.context_provenance || {})
+    .map(([k, v]) => `<li><span class="mono">${esc(k)}</span> ← <span class="mono">${esc(v)}</span></li>`)
+    .join("");
+
+  const pack = (sidecar.constraints || []).length;
+  const packLine = pack
+    ? `<p class="workings__label">Constraint pack</p><p class="mono workings__ids">${pack} cards gathered before composing; ${(result.cited_card_ids || []).length} reached the prose.</p>`
+    : "";
+
+  $("workings-body").innerHTML =
+    `<ol class="steps">${rows}</ol>` +
+    packLine +
+    (provenance ? `<p class="workings__label">Context came from</p><ul class="prov">${provenance}</ul>` : "") +
+    `<p class="workings__label">Run</p><p class="mono workings__ids">${esc(result.trace_id || "")} · ${esc(result.model || "")} · corpus ${esc((result.corpus_manifest_hash || "").slice(0, 12))}</p>`;
+}
+
+// ── examples ────────────────────────────────────────────────────────────────
+async function loadExamples() {
+  const box = $("examples");
+  const fallback = [
+    { head: "query", label: "What made Amsterdam the hinge of the seventeenth-century world economy?" },
+    { head: "story", year: 1650, label: "A rope-maker's daughter carries a ledger across Amsterdam." },
+    { head: "query", label: "Which machines are we inside without noticing?" },
+  ];
+  let items = fallback;
+  try {
+    const r = await fetch("./onboarding.json");
+    if (r.ok) {
+      const data = await r.json();
+      const qs = (data.questions || []).slice(0, 6).map((q) => ({
+        head: "query",
+        label: q.label || q.query,
+        query: q.query || q.label,
+        category: q.category,
+      }));
+      if (qs.length) items = [...qs, fallback[1]];
+    }
+  } catch { /* the fallback list is the point */ }
+
+  box.innerHTML = items
+    .map(
+      (q, i) =>
+        `<button type="button" class="example" data-i="${i}">
+           ${q.category ? `<span class="example__cat">${esc(q.category)}</span>` : `<span class="example__cat">${q.head === "story" ? "Story" : "Ask"}</span>`}
+           <span class="example__q">${esc(q.label)}</span>
+         </button>`
+    )
+    .join("");
+
+  box.querySelectorAll(".example").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const q = items[Number(btn.dataset.i)];
+      setHead(q.head || "query");
+      if (q.year) { state.year = q.year; $("year").value = q.year; syncSuccession(); }
+      $("question").value = q.query || q.label;
+      $("question").focus();
+    });
+  });
+}
+
+// ── recent (local only) ─────────────────────────────────────────────────────
+function remember(question, result) {
+  const entry = {
+    at: Date.now(),
+    question,
+    head: result.head,
+    narrator: result.sidecar?.narrator?.key || null,
+    atlas_view: result.sidecar?.atlas_view || null,
+    cited: (result.cited_card_ids || []).length,
+  };
+  const all = [entry, ...readRecent().filter((e) => e.question !== question)].slice(0, 8);
+  try { localStorage.setItem(RECENT_KEY, JSON.stringify(all)); } catch { /* private mode */ }
+  renderRecent();
+}
+
+function readRecent() {
+  try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]"); } catch { return []; }
+}
+
+function renderRecent() {
+  const list = $("recent");
+  const all = readRecent();
+  if (!all.length) {
+    list.innerHTML = `<li class="inq-muted">None yet.</li>`;
+    return;
+  }
+  list.innerHTML = all
+    .map(
+      (e) => `<li class="recent__item">
+        <button type="button" class="recent__q" data-q="${esc(e.question)}" data-head="${esc(e.head)}">${esc(trim(e.question, 78))}</button>
+        <span class="recent__meta mono">${esc(e.narrator || e.head)} · ${e.cited} cited</span>
+        ${e.atlas_view ? `<a class="recent__atlas" href="${esc(e.atlas_view)}">Atlas</a>` : ""}
+      </li>`
+    )
+    .join("");
+  list.querySelectorAll(".recent__q").forEach((b) =>
+    b.addEventListener("click", () => {
+      setHead(b.dataset.head || "query");
+      $("question").value = b.dataset.q;
+      $("question").focus();
+    })
+  );
+}
+
+// ── helpers ─────────────────────────────────────────────────────────────────
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])
+  );
+}
+const trim = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+const fmt = (n) => Number(n || 0).toLocaleString("en-US");
+const slug = (id) => String(id).split(":").slice(1).join("-");
+const prettyId = (id) =>
+  slug(id).replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());

@@ -4,14 +4,17 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-02-01",
 
-  // Container that hosts the Python + DuckDB retrieval server (port 8000).
-  // The .duckdb file is baked into the image by scripts/deploy_container.sh.
+  // Container that hosts the Python trunk API (port 8000): POST /api/ask,
+  // GET /api/health. The corpus .duckdb + digest and the prime_radiant
+  // package are baked into the image by scripts/deploy_container.sh.
   "containers": [
     {
       "class_name": "RetrieveServer",
       "image": "./Dockerfile",
-      // basic = 1/4 vCPU, 1 GiB RAM, 4 GB disk — comfortable for 234 cards.
-      "instance_type": "basic",
+      // standard = 1/2 vCPU, 4 GiB RAM — the trunk holds a 50 MB DuckDB open
+      // and drives a multi-turn tool loop; `basic` (1 GiB) sized the retired
+      // retrieval server, not this one.
+      "instance_type": "standard",
       "max_instances": 3
     }
   ],

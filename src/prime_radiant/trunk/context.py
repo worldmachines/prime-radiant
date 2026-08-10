@@ -224,9 +224,16 @@ def _run_context_section(
     return "\n".join(lines)
 
 
-def build_system_prompt(spec: HeadSpec, bundle: ContextBundle) -> str:
-    """Head prompt + assembled context — the system message ``ask`` sends."""
-    return f"{spec.load_prompt().rstrip()}\n\n{bundle.render()}\n"
+def build_system_prompt(
+    spec: HeadSpec, bundle: ContextBundle, **run_params: Any
+) -> str:
+    """Head prompt + assembled context — the system message ``ask`` sends.
+
+    ``run_params`` (``register``, ``pivot_year``, ``hearer``) reach heads whose
+    prompt is specialised per run — the story head builds a different prompt
+    for each narrator. Heads with a static prompt ignore them.
+    """
+    return f"{spec.load_prompt(**run_params).rstrip()}\n\n{bundle.render()}\n"
 
 
 __all__ = [

@@ -1,30 +1,56 @@
-# Prime Radiant retrieval server — runs inside a Cloudflare Container,
-# bound to the prime-radiant-server Worker via Durable Object.
+# Prime Radiant trunk API — runs inside a Cloudflare Container, bound to the
+# prime-radiant-server Worker via Durable Object.
+#
+# Serves POST /api/ask + GET /api/health (src/prime_radiant/trunk/server.py).
+# Replaces the retired POC retrieval server; container/serve_app.py is kept in
+# the repo as the POC's record but is no longer the image's entrypoint.
 #
 # Build context: containers/server/ (set by wrangler).
-# The .duckdb file is staged into container/ by scripts/deploy_container.sh
-# before `wrangler deploy` builds this image.
+# Everything under container/ except this file's own sources is STAGED by
+# scripts/deploy_container.sh immediately before `wrangler deploy`:
+#
+#   container/prime_radiant/    ← src/prime_radiant   (the package)
+#   container/corpus/conf/      ← conf/               (parameters.yml)
+#   container/corpus/data/08_reporting/prime_radiant.duckdb
+#   container/corpus/data/08_reporting/corpus_digest.jsonl
+#
+# None of those are committed — they are derived artifacts (see .gitignore).
 
 FROM python:3.13-slim
 
 WORKDIR /app
 
-# Minimum runtime: duckdb + the vss/fts extensions it auto-fetches on LOAD.
-# We pin duckdb to 1.5.3 to match what built the .duckdb file (HNSW format
-# is tied to extension version).
-RUN pip install --no-cache-dir 'duckdb==1.5.3'
+# Runtime deps only — the trunk server imports duckdb, pydantic, pyyaml,
+# requests, tenacity and python-dotenv, and nothing else. (Verified by
+# importing prime_radiant.trunk.server and diffing sys.modules: no kedro, no
+# numpy, no networkx.) duckdb is pinned to the version that built the .duckdb
+# file — the HNSW/VSS on-disk format is tied to the extension version.
+RUN pip install --no-cache-dir \
+      'duckdb==1.5.3' \
+      'pydantic>=2.13,<3' \
+      'PyYAML>=6' \
+      'requests>=2.32' \
+      'tenacity>=9' \
+      'python-dotenv>=1'
 
-# Copy server code + pre-built database.
-COPY container/serve_app.py /app/serve_app.py
-COPY container/prime_radiant_poc.duckdb /app/prime_radiant_poc.duckdb
+# Pre-fetch the vss extension so a cold start needs no download. The trunk
+# server LOADs it for retrieve_similar and degrades gracefully without it.
+RUN python -c "import duckdb; c=duckdb.connect(':memory:'); c.execute('INSTALL vss')"
 
-# Pre-fetch the vss + fts extensions into the image so cold-start doesn't
-# need internet. (Container default `enableInternet=true` would also let
-# them download on first LOAD, but baking them in is cheaper.)
-RUN python -c "import duckdb; c=duckdb.connect(':memory:'); c.execute('INSTALL vss'); c.execute('INSTALL fts')"
+# The package, then the corpus. Ordered so a corpus refresh does not rebuild
+# the (larger, slower) dependency layers.
+COPY container/prime_radiant /app/prime_radiant
+COPY container/serve_trunk.py /app/serve_trunk.py
+COPY container/corpus /app/corpus
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONPATH=/app \
+    TRUNK_HOST=0.0.0.0 \
+    TRUNK_PORT=8000 \
+    TRUNK_ROOT=/app/corpus \
+    PRIME_RADIANT_ROOT=/app/corpus
 
 EXPOSE 8000
 
-ENV PYTHONUNBUFFERED=1
-
-CMD ["python", "/app/serve_app.py"]
+CMD ["python", "/app/serve_trunk.py"]

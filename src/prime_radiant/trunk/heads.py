@@ -5,16 +5,19 @@ The trunk stays the same for all of them; a head contributes (a) a system
 prompt, (b) which of ``register`` / ``pivot_year`` / ``hearer`` / ``panel``
 are meaningful, and (c) the sidecar keys its output is expected to carry.
 
-Only the **query** head is implemented (WS0). The other three are registered
-with the dependency they are waiting on, so ``ask(head="prophecy")`` fails
-with a message that names the missing workstream instead of a bare KeyError.
+The **query** head (WS0) and the **story** head (WS-S, plan §12) are
+implemented. The other two are registered with the dependency they are waiting
+on, so ``ask(head="prophecy")`` fails with a message that names the missing
+workstream instead of a bare KeyError.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any, Callable
 
 from .config import project_root
+from .story import STORY_NARRATORS, story_system_prompt
 
 # Registers offered by the prophecy head (decision G, plan §10). Declared here
 # so the CLI can validate ``--register`` before the head itself exists.
@@ -77,6 +80,11 @@ class HeadSpec:
     summary: str
     #: Built-in system prompt, or ``None`` when the prompt lives on disk.
     system_prompt: str | None = None
+    #: Builds the prompt from the run's parameters, for heads whose prompt is
+    #: specialised per run (the story head's narrator). Takes precedence over
+    #: ``system_prompt`` / ``prompt_source`` and receives ``register``,
+    #: ``pivot_year`` and ``hearer`` as keyword arguments.
+    prompt_fn: Callable[..., str] | None = None
     #: Repo-relative path to the head's prompt file (drafted or planned).
     prompt_source: str | None = None
     #: Keys the head's ``HeadResult.sidecar`` is expected to carry.
@@ -93,8 +101,14 @@ class HeadSpec:
     def implemented(self) -> bool:
         return self.missing_dependency is None
 
-    def load_prompt(self) -> str:
-        """The head's system prompt (built-in, or read from disk)."""
+    def load_prompt(self, **run_params: Any) -> str:
+        """The head's system prompt (built per run, built-in, or read from disk).
+
+        ``run_params`` carries the run's head parameters (``register``,
+        ``pivot_year``, ``hearer``). Heads with a static prompt ignore them.
+        """
+        if self.prompt_fn is not None:
+            return self.prompt_fn(**run_params)
         if self.system_prompt is not None:
             return self.system_prompt
         if self.prompt_source:
@@ -152,15 +166,10 @@ HEADS: dict[str, HeadSpec] = {
     "story": HeadSpec(
         name="story",
         summary="Calvino layer: (era, year, place, POV) → narrated constraint pack.",
-        prompt_source=None,
+        prompt_fn=story_system_prompt,
         sidecar_fields=("constraints", "narrator", "cited_cards"),
         accepts=("register", "pivot_year", "hearer"),
-        missing_dependency=(
-            "WS-S story-head prompts — the narrator-succession register menu "
-            "(Wanderer → Chronicler → Historian → Documentarian → Cartographer) "
-            "has a PRD design (2026-04-27.md §193–246) but no prompt file and no "
-            "code (plan §12)"
-        ),
+        registers=STORY_NARRATORS,
     ),
 }
 
@@ -201,6 +210,7 @@ __all__ = [
     "IMPLEMENTED_HEADS",
     "PROPHECY_REGISTERS",
     "QUERY_SYSTEM_PROMPT",
+    "STORY_NARRATORS",
     "HeadSpec",
     "get_head",
     "resolve_head",
