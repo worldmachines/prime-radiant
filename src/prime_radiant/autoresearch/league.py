@@ -137,6 +137,10 @@ def run_summary(runs: Sequence[CellRun]) -> dict[str, Any]:
             skip_reasons[code] = skip_reasons.get(code, 0) + 1
     live = [r for r in runs if r.status in {"ok", "error"} and not r.cached]
     durations = [r.duration_s for r in live if r.duration_s is not None]
+    # Cached runs keep the duration of the call that produced them, so the
+    # per-run cost estimate survives into rounds that spend nothing — which is
+    # exactly the round you want to schedule the next slice from.
+    measured = [r.duration_s for r in runs if r.status == "ok" and r.duration_s is not None]
     return {
         "cells": len(runs),
         "by_status": dict(sorted(counts.items())),
@@ -145,6 +149,7 @@ def run_summary(runs: Sequence[CellRun]) -> dict[str, Any]:
         "cache_hits": sum(1 for r in runs if r.cached),
         "total_live_seconds": round(sum(durations), 2) if durations else 0.0,
         "mean_live_seconds": round(mean(durations), 2) if durations else None,
+        "mean_seconds_per_ok_run": round(mean(measured), 2) if measured else None,
     }
 
 

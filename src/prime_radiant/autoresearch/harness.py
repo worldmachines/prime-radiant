@@ -263,7 +263,9 @@ def _project_full_slate(
     """What finishing this slate would cost, from this round's measurements."""
     replicas = max(1, int(calib_params.get("replicas", calib.DEFAULT_REPLICAS)))
     anchors = int(calib_params.get("anchor_count", calib.DEFAULT_ANCHOR_COUNT))
-    mean_seconds = runs_summary.get("mean_live_seconds")
+    mean_seconds = runs_summary.get("mean_seconds_per_ok_run") or runs_summary.get(
+        "mean_live_seconds"
+    )
     return {
         "runnable_cells_in_slate": runnable,
         "cells_still_owed": deferred_cells,

@@ -117,6 +117,12 @@ def split_at_pivot(
     return visible, emerged
 
 
+#: Characters of a card's description kept in the projected split. A holdout
+#: artefact is a digest, not a card dump: the judge is shown a shorter slice
+#: still, and anything longer belongs behind ``fetch_card_payload``.
+DESCRIPTION_CHARS = 400
+
+
 def project(rows: Iterable[Mapping[str, Any]], *, max_rows: int | None = None) -> list[dict[str, Any]]:
     """Slim a card row down to what the harness and the judge actually need.
 
@@ -135,7 +141,9 @@ def project(rows: Iterable[Mapping[str, Any]], *, max_rows: int | None = None) -
                 "t_active_start": _int_or_none(row.get("t_active_start")),
                 "t_active_end": _int_or_none(row.get("t_active_end")),
                 "currency_index": _float_or(row.get("currency_index"), 0.0),
-                "description": (str(row.get("description") or "").strip() or None),
+                "description": (
+                    str(row.get("description") or "").strip()[:DESCRIPTION_CHARS] or None
+                ),
             }
         )
         if max_rows is not None and len(out) >= max_rows:

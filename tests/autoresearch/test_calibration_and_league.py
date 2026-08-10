@@ -180,6 +180,17 @@ def test_run_summary_counts_live_calls_separately_from_cache_hits():
     assert summary["cache_hits"] == 1
     assert summary["by_status"] == {"deferred": 1, "ok": 2, "skipped": 1}
     assert summary["skip_reasons"]["head_unbuilt"] == 1
+    # The per-run cost estimate must survive a fully-cached round.
+    assert summary["mean_seconds_per_ok_run"] == pytest.approx(2.0)
+
+
+def test_cost_estimate_survives_a_fully_cached_round():
+    cell = TournamentCell(slate_id="s", question="q", head="query")
+    runs = [CellRun(cell=cell, status="ok", cached=True, duration_s=57.25)]
+    summary = league.run_summary(runs)
+    assert summary["live_calls"] == 0
+    assert summary["mean_live_seconds"] is None
+    assert summary["mean_seconds_per_ok_run"] == pytest.approx(57.25)
 
 
 def test_judge_summary_counts_repairs_and_replicas():

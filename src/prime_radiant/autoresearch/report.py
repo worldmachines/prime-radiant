@@ -155,10 +155,11 @@ def render_report(manifest: Mapping[str, Any]) -> str:
         f"- head runs: **{runs.get('live_calls', 0)} live**, "
         f"{runs.get('cache_hits', 0)} from cache, "
         f"{_fmt(runs.get('total_live_seconds'), 1)}s wall clock\n"
-        f"- judge calls: **{judging.get('live_calls', 0)} live** "
-        f"({judging.get('calibration_replicas', 0)} of them calibration replicas), "
+        f"- judge calls: **{judging.get('live_calls', 0)} live**, "
         f"{judging.get('cache_hits', 0)} from cache, "
         f"{judging.get('repairs', 0)} needed a JSON repair\n"
+        f"- judgments in the round: {judging.get('judgments', 0)}, of which "
+        f"{judging.get('calibration_replicas', 0)} are calibration replicas\n"
         f"- cell outcomes: {runs.get('by_status', {})}\n"
         f"- judgment outcomes: {judging.get('by_status', {})}\n"
     )

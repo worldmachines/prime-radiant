@@ -540,7 +540,13 @@ class AnthropicJudge:
     def _ensure_client(self) -> Any:
         if self._client is None:
             import anthropic
+            from dotenv import load_dotenv
 
+            # CLAUDE.md documents ANTHROPIC_API_KEY as living in `.env`, and a
+            # Kedro node may reach the judge without anything else having
+            # loaded it. Existing environment variables win, as dotenv does by
+            # default.
+            load_dotenv()
             self._client = anthropic.Anthropic(timeout=self.timeout)
         return self._client
 
