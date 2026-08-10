@@ -239,12 +239,21 @@ body {
   border-right: 1px solid var(--rule);
 }
 
-.mapscroll { overflow-y: auto; overflow-x: hidden; min-height: 0; }
+/* The map keeps a minimum width (JS: MIN_MAP_W) and the frame scrolls sideways
+   when the viewport is narrower — a warped 3,000-year scale crushed into a
+   phone stops being a scale. The axis rides the same offset, driven from JS,
+   and hides its own scrollbar so there is visibly one timeline, not two. */
+.mapscroll { overflow: auto; min-height: 0; overscroll-behavior-x: contain; }
 .mapscroll:focus-visible { outline-offset: -2px; }
-#map { display: block; width: 100%; }
+#map { display: block; }
 
-.axiswrap { border-top: 1px solid var(--rule); background: var(--bg-2); }
-#axis { display: block; width: 100%; }
+.axiswrap {
+  border-top: 1px solid var(--rule); background: var(--bg-2);
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.axiswrap::-webkit-scrollbar { height: 0; width: 0; }
+#axis { display: block; }
 
 /* --------------------------------------------------------- ledger note */
 
@@ -415,6 +424,19 @@ details.pane[open] > summary.pane__h::before { content: "▾"; }
 }
 .d-fact b { color: var(--ink); font-weight: 500; }
 .d-id { font-family: var(--ff-mono); font-size: 10px; color: var(--ink-3); word-break: break-all; margin: 4px 0 0; }
+
+/* --- selection: an emergence candidate, which is not a machine --- */
+.d-era--cand { background: transparent; color: var(--lm); border: 1px dashed var(--lm); }
+.cand-warn {
+  font-size: 11.5px; line-height: 1.45; color: var(--ink-3);
+  border-left: 1px dashed var(--rule-2); padding-left: 8px; margin: 0 0 9px;
+}
+.cand-trigs { margin: 2px 0 0; padding-left: 16px; font-size: 12px; color: var(--ink-2); }
+.cand-trigs li { margin-bottom: 5px; line-height: 1.45; }
+.cand-target, .cand-src { font-size: 12px; color: var(--ink-2); margin: 0 0 4px; }
+.cand-target b { font-family: var(--ff-mono); font-size: 11px; color: var(--ink); font-weight: 500; }
+.cand-src code { font-family: var(--ff-mono); font-size: 10px; color: var(--ink-3); }
+.pfill--cand { display: block; width: 100%; margin-top: 12px; }
 
 .step { border-top: 1px solid var(--rule); margin-top: 10px; }
 .step > summary {
@@ -653,6 +675,46 @@ details.pane[open] > summary.pane__h::before { content: "▾"; }
   font-family: var(--ff-mono); font-size: 9px; font-style: italic;
   letter-spacing: 0.03em; fill: var(--ink-3); pointer-events: none;
 }
+
+/* ---------------------------------------------- emergence candidates
+
+   The prophecy zone's only inhabitants: dated claims from the Divergence
+   Ledger, drawn so that walking into the future shows arrival and not only
+   persistence. They borrow the map's existing grammar for "predicted" and
+   add nothing to it — dashed line, hollow glyph, the ledger pin's own
+   diamond — so that at a glance they can never be read as surveyed machines.
+   A brief-derived candidate is dotted rather than dashed: it was inferred
+   from a window block, not sealed, and the line says so.                    */
+
+.cand { cursor: pointer; }
+.cand .m-hit { fill: transparent; }
+.cand-tail {
+  fill: none; stroke: var(--lm); stroke-width: 1.2;
+  stroke-dasharray: 4 3; opacity: 0.55;
+}
+.cand-pin { fill: none; stroke: var(--lm); stroke-width: 1.2; }
+.cand-lab {
+  font-size: 9px; fill: var(--lm); font-style: italic; opacity: 0.85;
+}
+
+.cand--brief .cand-tail { stroke-dasharray: 1 3; opacity: 0.45; }
+.cand--brief .cand-pin { stroke-dasharray: 1.5 1.5; }
+.cand--brief .cand-lab { opacity: 0.7; }
+
+/* ahead of the walk — absent, exactly as an unborn machine is absent */
+.cand--ahead { opacity: 0; pointer-events: none; }
+.cand--here  { opacity: 1; }
+/* the walk has just reached it: the one moment it earns emphasis */
+.cand--fresh .cand-pin { fill: var(--lm); }
+.cand--fresh .cand-lab { fill: #fff; opacity: 1; font-style: normal; }
+
+.cand--hot .cand-lab { fill: var(--ink); opacity: 1; }
+.cand--hot .cand-tail { opacity: 0.85; }
+.cand--sel .cand-pin { fill: var(--lm); stroke: #fff; }
+.cand--sel .cand-lab { fill: #fff; opacity: 1; font-weight: 600; }
+.cand--sel .cand-tail { opacity: 0.9; }
+
+.lane-lab--PZ { fill: var(--ink-3); }
 
 /* axis */
 .ax-rule { stroke: var(--rule-2); stroke-width: 1; }
@@ -973,6 +1035,31 @@ details.pane[open] > summary.pane__h::before { content: "▾"; }
   .readout__stats { gap: 12px; }
 }
 
+/* A phone in portrait. Everything still fits, nothing is hidden — the map
+   simply stops pretending it can show 3,000 years in 390 pixels and lets the
+   frame slide along the timeline instead. */
+@media (max-width: 430px) {
+  .chrome { padding: 8px 10px; gap: 7px; row-gap: 6px; }
+  .chrome__title { font-size: 15px; }
+  .chrome__controls { gap: 5px; }
+  .tgl { padding: 3px 7px; letter-spacing: 0.05em; }
+  .linkbtn { padding: 3px 7px; }
+  .readout { padding: 7px 10px; gap: 13px; }
+  .readout__yearin { font-size: 22px; }
+  .readout__stats { gap: 10px; }
+  .readout__layers { margin-left: 0; }
+  .mapscroll { max-height: 52vh; }
+  .scrub { padding: 7px 12px 9px; }
+  .legend__sum { padding: 8px 10px; }
+  .legend__body { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 4px 10px 14px; }
+  .ledger-note { padding: 9px 12px; }
+  .ask { padding: 10px 10px 18px; }
+  .pane__h { padding: 9px 10px; }
+  .pane__body { padding-left: 10px; padding-right: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
+  /* the frame follows the walk by assignment, never by animated scroll */
+  .mapscroll, .axiswrap { scroll-behavior: auto !important; }
 }
