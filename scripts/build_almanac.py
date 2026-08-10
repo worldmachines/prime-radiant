@@ -1077,7 +1077,7 @@ def render_position(alm: Almanac, linker: Linker) -> str:
     bar_parts = []
     for phase in TENSION_PHASE_ORDER:
         count = phase_counts.get(phase, 0)
-        if not count:
+        if not count or not total_tensions:
             continue
         pct = count / total_tensions * 100
         bar_parts.append(
@@ -1377,10 +1377,11 @@ def render_calendar(alm: Almanac, linker: Linker) -> str:
     <section class="alm-lineages" id="lineages">
       <h3 class="alm-h3">The chains, three deep</h3>
       <p class="alm-note">
-        {deep} records stand on another record. The deepest runs go real card → near → mid →
-        far: a 2280 machine resting on a 2085 machine resting on a 2035 machine resting on
-        something with a founding date. This is a forest, not a tree — a mid-band machine may
-        form on two near-band parents, so it appears under both.
+        {deep} records stand on another record. The deepest runs are three hypothetical
+        machines deep — far resting on mid resting on near resting on a card with a founding
+        date — and the dependency is recorded in the ledger rather than left in the prose.
+        This is a forest, not a tree: a mid-band machine may form on two near-band parents,
+        so it appears under both.
       </p>
       <div class="alm-forest">{"".join(lineage_blocks)}</div>
     </section>
@@ -1897,7 +1898,7 @@ def stylesheet() -> str:
 
     /* ---------- briefs (the only place era hue appears) ---------- */
     .alm-briefs { list-style: none; margin: 0 0 var(--sp-6); padding: 0; display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--sp-4); }
+      grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: var(--sp-4); }
     .alm-brief { border-top: 3px solid var(--rule-strong); padding-top: var(--sp-3); }
     .alm-brief--mm { border-top-color: var(--mm); }
     .alm-brief--dm { border-top-color: var(--dm); }
@@ -2158,7 +2159,7 @@ def stylesheet() -> str:
 
     /* ---------- necrology ---------- */
     .alm-modes { list-style: none; margin: 0 0 var(--sp-4); padding: 0; display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--sp-4); }
+      grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--sp-4); }
     .alm-mode { border-top: var(--hair) solid var(--rule); padding-top: var(--sp-3);
       display: grid; grid-template-columns: 2.5rem 1fr auto; gap: var(--sp-2) var(--sp-3); align-items: baseline; }
     .alm-mode__glyph { color: var(--ink-mute); }
@@ -2202,7 +2203,7 @@ def stylesheet() -> str:
 
     /* ---------- colophon ---------- */
     .alm-sec--colophon { padding-bottom: var(--sp-8); }
-    .alm-colgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--sp-7); margin-bottom: var(--sp-6); }
+    .alm-colgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: var(--sp-7); margin-bottom: var(--sp-6); }
     .alm-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-2) var(--sp-4);
       margin: 0 0 var(--sp-4); font-size: var(--fs-tiny); }
     .alm-dl dt { font-family: var(--ff-data); color: var(--ink-faint); letter-spacing: 0.1em; text-transform: uppercase; }
