@@ -15,6 +15,7 @@ from .context import (
     DigestContextAssembler,
 )
 from .heads import HEADS, IMPLEMENTED_HEADS, HeadSpec, get_head, resolve_head
+from .hindcast import HindcastPolicy, HindcastRedactor
 from .prophecy import (
     PROPHECY_REGISTERS,
     ProphecyContextAssembler,
@@ -31,6 +32,8 @@ __all__ = [
     "DigestContextAssembler",
     "HeadResult",
     "HeadSpec",
+    "HindcastPolicy",
+    "HindcastRedactor",
     "ProphecyContextAssembler",
     "ToolCallRecord",
     "TrunkError",

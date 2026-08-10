@@ -5,11 +5,13 @@ The trunk stays the same for all of them; a head contributes (a) a system
 prompt, (b) which of ``register`` / ``pivot_year`` / ``hearer`` / ``panel``
 are meaningful, and (c) the sidecar keys its output is expected to carry.
 
-The **query** head (WS0), the **story** head (WS-S, plan §12) and the
-**prophecy** head (WS5, plan §10 + §15) are implemented. The remaining one is
-registered with the dependency it is waiting on, so ``ask(head="prediction")``
-fails with a message that names the missing workstream instead of a bare
-KeyError.
+All four heads are implemented: **query** (WS0), **story** (WS-S, plan §12),
+**prophecy** (WS5, plan §10 + §15) and **prediction** (plan §10 + §15.2 —
+prophecy's dated, falsifiable sibling). The registry keeps
+:attr:`HeadSpec.missing_dependency` because it is how a head that *is not* yet
+built announces itself: ``ask`` and the WS5 tournament harness both read it,
+and a future head registers here with its blocking workstream named rather
+than raising a bare ``KeyError``.
 """
 
 from __future__ import annotations
@@ -18,6 +20,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from .config import project_root
+from .prediction import prediction_system_prompt
 from .prophecy import (
     PROPHECY_REGISTERS,
     default_context_assembler as prophecy_context_assembler,
@@ -97,6 +100,12 @@ class HeadSpec:
     #: the ledger brief packed, which no tool can fetch, so it supplies its own.
     #: An assembler passed to ``ask`` always wins over this.
     context_assembler_fn: Callable[..., Any] | None = None
+    #: Whether a ``pivot_year`` on this head means "filter the world to that
+    #: year" (:mod:`prime_radiant.trunk.hindcast`) rather than merely "reason
+    #: as of it". True for the prediction head, whose whole tournament is
+    #: hindcasts; off elsewhere so the filter never turns on under a caller
+    #: who did not ask for it — ``ask(hindcast=True)`` is the explicit opt-in.
+    hindcast_default: bool = False
 
     @property
     def implemented(self) -> bool:
@@ -132,16 +141,32 @@ HEADS: dict[str, HeadSpec] = {
     ),
     "prediction": HeadSpec(
         name="prediction",
-        summary="Falsifiable forecast scored by the Opus prediction rubric.",
-        prompt_source="phase-4-TODO-reasoning/prompts/opus-prediction-judge.md",
-        sidecar_fields=("claims", "tolerance_bands", "resolution_criteria"),
-        accepts=("pivot_year", "panel"),
-        missing_dependency=(
-            "the WS5 tournament harness — the six autoresearch node bodies "
-            "(src/prime_radiant/pipelines/autoresearch/nodes.py) still raise "
-            "NotImplementedError, and there is no composer prompt beside "
-            "phase-4-TODO-reasoning/prompts/opus-prediction-judge.md (plan §10)"
+        summary="Dated, falsifiable forecast — claim, horizon, probability, "
+        "discriminator — scored by the Opus prediction rubric (plan §15.2's "
+        "dated sibling of the prophecy head).",
+        prompt_fn=prediction_system_prompt,
+        prompt_source="phase-4-TODO-reasoning/prompts/prediction-composer.md",
+        # These are the field names ``prediction.finalize`` actually writes.
+        # The pre-landing registry guessed ``claims`` / ``resolution_criteria``;
+        # the built head speaks the judge rubric's vocabulary instead, so every
+        # dimension in opus-prediction-judge.md §1 has a named place to look.
+        sidecar_fields=(
+            "claim",
+            "machine_class",
+            "horizon",
+            "probability",
+            "discriminator",
+            "mechanism",
+            "signals",
+            "couplings",
+            "not_expected",
+            "tolerance_bands",
+            "falsifiability",
         ),
+        # No registers: prediction speaks one voice. ``panel`` stays declared
+        # because WS6 will cross this head with lenses like any other.
+        accepts=("pivot_year", "panel"),
+        hindcast_default=True,
     ),
     "prophecy": HeadSpec(
         name="prophecy",
