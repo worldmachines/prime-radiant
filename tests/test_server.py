@@ -53,6 +53,7 @@ def test_defaults_are_filled_in() -> None:
         "register": None,
         "pivot_year": None,
         "hearer": None,
+        "panel": None,
         "include_trace": True,
     }
 

@@ -334,9 +334,10 @@ def test_unknown_head_raises_value_error(sandbox, seeded_duckdb) -> None:
         _ask(sandbox, seeded_duckdb, FakeAdapter([]), head="oracle")
 
 
-def test_panel_reports_ws6_as_unbuilt(sandbox, seeded_duckdb) -> None:
-    with pytest.raises(NotImplementedError, match="panels of priors"):
-        _ask(sandbox, seeded_duckdb, FakeAdapter([]), panel=["marxist"])
+def test_an_unknown_panel_lens_is_a_trunk_error(sandbox, seeded_duckdb) -> None:
+    """WS6 is built (see tests/test_panel_head.py); the names are checked."""
+    with pytest.raises(TrunkError, match="unknown lens"):
+        _ask(sandbox, seeded_duckdb, FakeAdapter([]), panel=["astrological", "material"])
 
 
 def test_query_head_rejects_a_register(sandbox, seeded_duckdb) -> None:
