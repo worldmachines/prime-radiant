@@ -93,13 +93,17 @@ salience:
       # Wikimedia's REST policy asks every client to identify itself with a
       # contact. Replace the contact before any larger harvest.
       user_agent: "PrimeRadiant-SalienceObservatory/0.1 (research corpus; contact via repo issues) python-requests"
-      # Deliberately far below any published ceiling — a few hundred requests
-      # of research traffic should be a quiet neighbour.
-      min_interval_s: 0.25
+      # Empirical, not theoretical. The first live harvest ran at 0.25s and
+      # collected 19 consecutive HTTP 429s once a burst allowance ran out —
+      # every one of them a wasted request. One second costs a 60-request run
+      # a minute and has held clean since.
+      min_interval_s: 1.0
       timeout_s: 30.0
-      max_attempts: 3
-      backoff_base_s: 1.0
-      backoff_max_s: 20.0
+      # 429s arrive in runs, so the retry budget has to outlast one. A
+      # `Retry-After` header, when sent, always wins over the computed backoff.
+      max_attempts: 5
+      backoff_base_s: 2.0
+      backoff_max_s: 60.0
 
   # --- sources ----------------------------------------------------------- #
   # One live, three gated. The three gated ones are implemented, not absent:

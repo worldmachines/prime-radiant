@@ -96,3 +96,13 @@ data/08_reporting/ledger_manifest.json
 data/08_reporting/prime_mover_skips.json
 data/08_reporting/tension_parse_failures.json
 data/08_reporting/ingest_errors.json
+
+# Salience Observatory artefacts (WS2). The split here is deliberate and is the
+# opposite of the ledger's: the ledger is derived, so none of it is tracked.
+# Salience is *harvested*, so the evidence of what the public record said —
+# data/05_model_input/salience/harvest_cache.jsonl and the series parquet — IS
+# tracked, and rebuilds every other artefact offline for free via
+# `uv run kedro run --pipeline=salience` (which then spends zero requests).
+# Only the two large regenerable intermediates are ignored.
+data/05_model_input/salience/term_sets.json
+data/07_model_output/salience/harvest_results.json

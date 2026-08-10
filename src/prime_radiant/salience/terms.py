@@ -17,12 +17,19 @@ Rule set ``v1`` (bump :data:`TERM_RULES_VERSION` on any behaviour change — the
 id folds it in, so a bump invalidates every cached series by construction):
 
 ==== ============================================================================
-N1   **dash tail** — cut ``name`` at the first spaced em/en/hyphen dash. The tail
-     of a card name is an editorial gloss ("… — World's First Formal Stock
-     Exchange"), never a surface form anyone writes.
-N2   **parentheticals** — delete every ``(...)`` span. Card names carry the
+N1   **parentheticals** — delete every ``(...)`` span. Card names carry the
      founding year and a disambiguator there ("ChatGPT (OpenAI Conversational AI
      Product, 2022)"); the public record does not.
+N2   **dash tail** — cut what remains at the first spaced em/en/hyphen dash. The
+     tail of a card name is an editorial gloss ("… — World's First Formal Stock
+     Exchange"), never a surface form anyone writes.
+
+     *Order matters, and it is this way round because of a real miss.* Cutting
+     the dash first strands an unbalanced paren whenever the dash lives inside
+     a parenthetical — "Moonshot Kimi (Beijing — 2023)" became the query term
+     ``Moonshot Kimi (Beijing``, which cost a request and could never hit.
+     Removing parentheticals first makes the dash rule see only the prose it
+     was written for. N7 also cuts any dangling unmatched bracket, as a belt.
 N3   **segments** — split the result on ``" / "``. Slash names are two machines
      sharing a card ("ByteDance / TikTok Algorithm"), and the joined form is
      never a real surface form.
@@ -45,7 +52,8 @@ N6   **id form** — the slug, minus the ``machine:`` prefix, a trailing year an
      in rank: title-casing every word is usually the wrong surface form, so
      this exists only so that a card with an unusable ``name`` still has one
      candidate.
-N7   **normalize** — NFKC, collapse whitespace, strip edge punctuation.
+N7   **normalize** — NFKC, drop any dangling unmatched bracket and everything
+     after it, collapse whitespace, strip edge punctuation.
 N8   **filter** — drop empty, shorter than ``min_term_chars``, purely numeric,
      listed in ``drop_terms``, or a case-insensitive duplicate (first wins).
 N9   **order** — for each form in ``[base] + segments``, emit the form, its
@@ -186,22 +194,34 @@ class TermSet:
 
 
 def _normalize(s: str) -> str:
-    """N7 — NFKC, collapse whitespace, strip edge punctuation."""
+    """N7 — NFKC, cut a dangling bracket, collapse whitespace, strip edges."""
     if not isinstance(s, str):
         return ""
     s = unicodedata.normalize("NFKC", s)
+    for opener in "([":
+        if opener in s and s.count(opener) > s.count(")" if opener == "(" else "]"):
+            s = s.split(opener, 1)[0]
     s = _WS_RE.sub(" ", s).strip()
     return s.strip(_EDGE_PUNCT).strip()
 
 
 def strip_dash_tail(name: str) -> str:
-    """N1 — keep the head of a spaced-dash name."""
+    """N2 — keep the head of a spaced-dash name."""
     return _DASH_TAIL_RE.split(name, maxsplit=1)[0] if name else ""
 
 
 def strip_parentheticals(name: str) -> str:
-    """N2 — delete every ``(...)`` / ``[...]`` span."""
+    """N1 — delete every ``(...)`` / ``[...]`` span."""
     return _PARENS_RE.sub("", name or "")
+
+
+def base_form(name: str) -> str:
+    """N1 then N2 then N7 — the card name reduced to a bare surface form.
+
+    Parentheticals go first: a dash *inside* a parenthetical would otherwise
+    strand an unbalanced bracket in the query term (see the module docstring).
+    """
+    return _normalize(strip_dash_tail(strip_parentheticals(name)))
 
 
 def split_segments(base: str) -> list[str]:
@@ -281,7 +301,7 @@ def derive_term_set(
     card_id = str(card.get("id") or payload.get("id") or "")
     raw_name = str(card.get("name") or payload.get("name") or "")
 
-    base = _normalize(strip_parentheticals(strip_dash_tail(raw_name)))
+    base = base_form(raw_name)
     segments = split_segments(base)
 
     # N9 — rank. `ordered` may contain duplicates and rejects; N8 cleans up.
@@ -297,9 +317,7 @@ def derive_term_set(
         for inst in instances[: max(0, int(max_instance_terms))]:
             if not isinstance(inst, Mapping):
                 continue
-            term = _normalize(
-                strip_parentheticals(strip_dash_tail(str(inst.get("name") or "")))
-            )
+            term = base_form(str(inst.get("name") or ""))
             if term:
                 instance_terms.append(term)
     ordered.extend(instance_terms)
@@ -384,6 +402,7 @@ __all__ = [
     "DEFAULT_MIN_TERM_CHARS",
     "TERM_RULES_VERSION",
     "TermSet",
+    "base_form",
     "derive_term_set",
     "derive_term_sets",
     "head_word",

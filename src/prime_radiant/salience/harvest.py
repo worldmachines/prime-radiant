@@ -78,6 +78,17 @@ class TransportError(RuntimeError):
     """A network-level failure that survived the transport's own retries."""
 
 
+def _retry_after_seconds(headers: Mapping[str, str]) -> float | None:
+    """Parse ``Retry-After`` (delta-seconds form only). ``None`` if absent."""
+    for key, value in (headers or {}).items():
+        if key.lower() == "retry-after":
+            try:
+                return max(0.0, float(str(value).strip()))
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
 @dataclass(frozen=True)
 class Response:
     """The only thing a harvester is allowed to see of the network."""
@@ -85,6 +96,7 @@ class Response:
     status_code: int
     body: str = ""
     url: str = ""
+    headers: Mapping[str, str] = field(default_factory=dict)
 
     def json(self) -> Any:
         return json.loads(self.body) if self.body else None
@@ -106,20 +118,23 @@ class RequestsTransport:
       value comes from params so it is the operator's identity, not a constant
       baked into a library.
     * **Rate limit** — a minimum interval between requests, enforced against a
-      monotonic clock. Deliberately far below any published ceiling: this is a
-      research harvest of a few hundred requests, and being a quiet neighbour
-      costs nothing.
+      monotonic clock. The default is a full second, which is slower than it
+      needs to be by any published ceiling and was still arrived at
+      empirically: the first live harvest ran at 0.25s and collected 19
+      consecutive HTTP 429s once a burst allowance ran out. A research harvest
+      of a few hundred requests loses nothing by being a quiet neighbour.
     * **Retry** — bounded exponential backoff with jitter on 429/5xx and on
-      transport exceptions. 404 is *not* retried: it is a real answer (no such
+      transport exceptions, and a ``Retry-After`` header always wins over the
+      computed backoff. 404 is *not* retried: it is a real answer (no such
       article) that the caller records as a gap.
     """
 
     user_agent: str
-    min_interval_s: float = 0.2
+    min_interval_s: float = 1.0
     timeout_s: float = 30.0
-    max_attempts: int = 3
-    backoff_base_s: float = 1.0
-    backoff_max_s: float = 20.0
+    max_attempts: int = 5
+    backoff_base_s: float = 2.0
+    backoff_max_s: float = 60.0
     sleep: Callable[[float], None] = time.sleep
     clock: Callable[[], float] = time.monotonic
     _rng: random.Random = field(default_factory=lambda: random.Random(0))
@@ -140,20 +155,29 @@ class RequestsTransport:
         last_detail = ""
         for attempt in range(1, max(1, self.max_attempts) + 1):
             self._throttle()
+            retry_after: float | None = None
             try:
                 resp = requests.get(url, headers=hdrs, timeout=timeout or self.timeout_s)
-                if resp.status_code in (429,) or 500 <= resp.status_code < 600:
+                resp_headers = dict(getattr(resp, "headers", {}) or {})
+                if resp.status_code == 429 or 500 <= resp.status_code < 600:
                     last_detail = f"HTTP {resp.status_code}"
                     if attempt >= self.max_attempts:
-                        return Response(resp.status_code, resp.text, url)
+                        return Response(
+                            resp.status_code, resp.text, url, resp_headers
+                        )
+                    retry_after = _retry_after_seconds(resp_headers)
                 else:
-                    return Response(resp.status_code, resp.text, url)
+                    return Response(resp.status_code, resp.text, url, resp_headers)
             except Exception as exc:  # noqa: BLE001 — normalized into TransportError
                 last_detail = f"{type(exc).__name__}: {exc}"
                 if attempt >= self.max_attempts:
                     raise TransportError(last_detail) from exc
             delay = min(self.backoff_max_s, self.backoff_base_s * 2 ** (attempt - 1))
-            self.sleep(delay * (0.5 + self._rng.random() / 2))
+            delay *= 0.5 + self._rng.random() / 2
+            # The server's own instruction outranks our guess.
+            if retry_after is not None:
+                delay = max(delay, min(self.backoff_max_s, retry_after))
+            self.sleep(delay)
         raise TransportError(last_detail or "exhausted retries")
 
 
@@ -337,9 +361,11 @@ class HarvestCache:
 
     Records whose status is not ``ok`` are cached too — a 404 is a real answer
     about a term, and re-asking it every run would burn the budget on a
-    question already settled. ``retry_statuses`` lets a run deliberately
-    re-ask a class of answers (``error`` by default: transport failures are
-    the only ones worth another try).
+    question already settled. What is **not** cached is a transient failure
+    (``error``): a 429 or a dropped connection says nothing about the term, so
+    persisting it would grow the committed evidence with noise and, on the next
+    run, hand back a "result" that was only ever a bad afternoon. Those are
+    re-asked, which is what ``retry_statuses`` names.
     """
 
     def __init__(self, path: str | Path) -> None:
@@ -426,6 +452,12 @@ def run_harvest(
     Within a card a source's attempts are tried **in plan order and stop at the
     first success**: the plan is a ranked list of surface forms, so a hit on
     rank 0 makes ranks 1..n pointless and the budget goes to the next card.
+
+    An exhausted budget stops **fetching**, not iterating. Cache replays are
+    free, so a run continues to land every already-harvested series after the
+    budget is gone — which is also what makes a zero budget a legitimate
+    offline mode rather than a no-op. ``stopped_at_card`` records the first
+    card that wanted a request it could not afford.
     """
     p = dict(params or {})
     retry = {s for s in retry_statuses}
@@ -455,10 +487,6 @@ def run_harvest(
         bucket[key] = bucket.get(key, 0) + n
 
     for term_set in term_sets:
-        if budget.exhausted:
-            log["budget_exhausted"] = True
-            log["stopped_at_card"] = getattr(term_set, "card_id", None)
-            break
         log["cards_attempted"] += 1
         for harvester in harvester_list:
             requests_planned = harvester.plan(term_set, p)
@@ -474,7 +502,10 @@ def run_harvest(
                     continue
                 if harvester.fetches and budget.exhausted:
                     log["budget_exhausted"] = True
-                    log["stopped_at_card"] = getattr(term_set, "card_id", None)
+                    if log["stopped_at_card"] is None:
+                        log["stopped_at_card"] = getattr(term_set, "card_id", None)
+                    # Stop *this source* for this card; later cards may still
+                    # have cached answers worth replaying for free.
                     break
                 result = harvester.fetch(request)
                 if not result.harvested_at:
@@ -483,7 +514,9 @@ def run_harvest(
                     budget.spend(result.requests_spent or 1)
                     log["requests_spent"] += result.requests_spent or 1
                     bump(harvester.name, "requests_spent", result.requests_spent or 1)
-                cache.put(result)
+                # Settled answers are evidence; transient failures are not.
+                if result.status not in retry:
+                    cache.put(result)
                 results.append(result)
                 if result.status == STATUS_OK:
                     log["fetched"] += 1
@@ -498,10 +531,6 @@ def run_harvest(
                 else:
                     log["errors"] += 1
                     bump(harvester.name, "errors")
-            if log["budget_exhausted"]:
-                break
-        if log["budget_exhausted"]:
-            break
 
     log["cache_written"] = cache.flush()
     log["cache_size"] = len(cache)

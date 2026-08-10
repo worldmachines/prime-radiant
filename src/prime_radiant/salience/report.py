@@ -286,6 +286,7 @@ def render_report(
         add("Not run (no fixture supplied).")
     else:
         hit_rate = bench.get("hit_rate")
+        baseline = bench.get("majority_baseline")
         add(
             f"**Hit rate {_fmt(hit_rate, 2) if hit_rate is not None else '—'}** "
             f"({bench.get('hits', 0)}/{bench.get('scored', 0)} scored; "
@@ -295,8 +296,33 @@ def render_report(
             f"Window decades: {bench.get('window_decades')}."
         )
         add("")
-        add("| case | expected | observed peak | status | rationale |")
-        add("| --- | ---: | --- | --- | --- |")
+        if baseline is not None:
+            verdict = (
+                "**beats** it"
+                if bench.get("beats_majority_baseline")
+                else "**does not beat** it"
+            )
+            add(
+                f"Majority-class baseline (always answer the most common "
+                f"expected decade): **{_fmt(baseline, 2)}**. The observatory "
+                f"{verdict}. With a 2015-floor source most cases expect the "
+                f"same decade, so this baseline is high by construction — "
+                f"which is an argument about the instrument, not the corpus."
+            )
+            add("")
+        disagreements = bench.get("peak_trend_disagreements")
+        if disagreements:
+            add(
+                f"**{disagreements} case(s) peak in one decade but hold their "
+                f"attention mass in another.** The peak is a max over months, "
+                f"so a single news spike outranks a decade-long plateau; the "
+                f"`mean` column below is where the mass actually sits. This is "
+                f"a property of pageviews — they measure lookup demand, which "
+                f"is event-driven, not sustained presence."
+            )
+            add("")
+        add("| case | expected | peak | mean | trend | status | rationale |")
+        add("| --- | ---: | --- | --- | --- | --- | --- |")
         for case in bench.get("cases") or []:
             expected = case.get("expected_peak_decade")
             observed = (
@@ -304,8 +330,11 @@ def render_report(
                 if case.get("peak_decade") is not None
                 else "—"
             )
+            mean_decade = case.get("mean_peak_decade")
             add(
                 f"| {case.get('label')} | {expected}s | {observed} | "
+                f"{f'{mean_decade}s' if mean_decade is not None else '—'} | "
+                f"{case.get('trend') or '—'} | "
                 f"{case.get('status')} | {case.get('rationale') or ''} |"
             )
     add("")

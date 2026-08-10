@@ -90,11 +90,11 @@ def harvest_salience(
             transport_cfg.get("user_agent")
             or "PrimeRadiant-SalienceObservatory/0.1 (research; contact: repo owner)"
         ),
-        min_interval_s=float(transport_cfg.get("min_interval_s", 0.2)),
+        min_interval_s=float(transport_cfg.get("min_interval_s", 1.0)),
         timeout_s=float(transport_cfg.get("timeout_s", 30.0)),
-        max_attempts=int(transport_cfg.get("max_attempts", 3)),
-        backoff_base_s=float(transport_cfg.get("backoff_base_s", 1.0)),
-        backoff_max_s=float(transport_cfg.get("backoff_max_s", 20.0)),
+        max_attempts=int(transport_cfg.get("max_attempts", 5)),
+        backoff_base_s=float(transport_cfg.get("backoff_base_s", 2.0)),
+        backoff_max_s=float(transport_cfg.get("backoff_max_s", 60.0)),
     )
     harvesters, disabled = build_harvesters(p, transport=transport)
 
