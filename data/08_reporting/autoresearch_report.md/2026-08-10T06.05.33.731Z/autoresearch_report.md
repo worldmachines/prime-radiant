@@ -1,5 +1,5 @@
 # Tournament round — `hindcast-1963-2026`
-- run id: `108c9e886da4`
+- run id: `77cb6938b2d7`
 - slate fingerprint: `2274713db1eee962`
 - corpus manifest: `7ba46e5d08a9339f0d9f4e331e82db1f7c5be13f53dd84b549f0185ff6e79913`
 - pivot → target: **1963 → 2026** (hindcast)
