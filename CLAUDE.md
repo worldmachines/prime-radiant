@@ -84,6 +84,17 @@ The gating that used to live here is resolved: all 30 research briefs are accept
 
 ## Subagent dispatching (load-bearing — read before launching anything)
 
+- **Every agent maintains `AGENT_STATE.md` at its worktree root, committed with every
+  chunk** (user directive 2026-08-10, after three agents died minutes from done at a token
+  wall). Format: (1) mission one-liner; (2) DONE — with commit hashes; (3) IN PROGRESS —
+  exactly where work stands, including uncommitted file paths; (4) NEXT — the remaining
+  steps in order; (5) HOW TO RESUME — the commands/reads a successor needs. The
+  orchestrator's brief to every agent must demand this file; a successor agent resumes
+  from the branch's `AGENT_STATE.md` + committed chunks, never from a dead transcript.
+  Delete the file in the final commit before reporting complete (a finished branch needs
+  no resume instructions). Uncommitted work is still lost at a wall — the state file
+  reduces the blast radius; commit-per-chunk remains the primary defense.
+
 When launching parallel `claude` subagents (research, implementation, drafter, etc.):
 
 - **ALWAYS use worktrees, NEVER tabs in the shared working tree.** Pattern: `supacode repo worktree-new --branch <name> --base main` first, then `supacode tab new -i 'claude --dangerously-skip-permissions "<prompt>"'` inside that worktree. Reason: agents in a shared worktree clobber each other's branch state via `git checkout`, silently overwriting uncommitted work. Incident: 2026-05-27 — Foundation, AI Interfaces, and Drafter all reported HEAD shifting mid-session when launched as tabs sharing a worktree; MVP_PLAN.md edits were lost when Foundation's branch operations reverted the working tree.
