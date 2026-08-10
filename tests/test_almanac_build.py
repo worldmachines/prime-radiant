@@ -366,12 +366,44 @@ def test_build_is_deterministic(fixture_root: Path) -> None:
 
 
 def test_every_section_renders_in_reading_order(fixture_root: Path) -> None:
+    """The tour leads; the instrument is an appendix.
+
+    The first edition opened on ``0 of N conditions armed``, which is correct
+    and is not a finding — every window in the book opens in the future, so
+    nothing has had the chance to come true. The reading order now walks the
+    predicted machines first and keeps the armed-fraction reading at the back,
+    where it will matter at review time.
+    """
     page = ba.build(fixture_root)
-    order = ["position", "watchlist", "calendar", "necrology", "record", "colophon"]
+    order = [
+        "calendar",   # I   — what arrives
+        "lineages",   # II  — the descents
+        "necrology",  # III — what ends
+        "record",     # IV  — the original holdouts
+        "appendix",   # A   — the instrument (position + watchlist live inside)
+        "colophon",   # B
+    ]
     positions = [page.index(f'id="{anchor}"') for anchor in order]
     assert positions == sorted(positions), "sections must render in the almanac's order"
-    for numeral in ("§&#8202;I", "§&#8202;II", "§&#8202;III", "§&#8202;IV", "§&#8202;V", "§&#8202;VI"):
+    for numeral in ("§&#8202;I", "§&#8202;II", "§&#8202;III", "§&#8202;IV", "§&#8202;A", "§&#8202;B"):
         assert numeral in page
+
+    # The instrumentation is inside the appendix, not ahead of the tour.
+    assert page.index('id="appendix"') < page.index('id="position"')
+    assert page.index('id="appendix"') < page.index('id="watchlist"')
+    assert page.index('id="calendar"') < page.index('id="position"')
+
+
+def test_the_armed_zero_is_not_the_hero(fixture_root: Path) -> None:
+    """"0 of N" may appear in the appendix, in context — never as the lede."""
+    page = ba.build(fixture_root)
+    # The hero's own markup, not everything before it: the <style> block sits
+    # above and legitimately explains where the old figure went.
+    hero = page[page.index('<section class="alm-hero">') : page.index('id="calendar"')]
+    assert "alm-thesis__figure" not in hero, "the armed-fraction hero figure is gone"
+    assert "armed" not in hero.lower(), "the hero must not lead on the armed count"
+    # and it does still appear, in the appendix, in context
+    assert "armed" in page[page.index('id="appendix"') :].lower()
 
 
 def test_record_appears_in_exactly_one_section(fixture_root: Path) -> None:
