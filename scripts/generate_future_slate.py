@@ -64,7 +64,7 @@ import time
 import traceback
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Mapping, Sequence
+from typing import Any, Callable, Collection, Mapping, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT / "src") not in sys.path:  # running as a script, not a module
@@ -108,6 +108,11 @@ SLATE_MAX_TOKENS = 14_000
 CF_TIMEOUT_SECONDS = 300.0
 
 BAND_ORDER = ("near", "mid", "far", "termination")
+
+#: The corpus's "now". Cards are judged alive against this year
+#: (``kg.currency.DEFAULT_REF_YEAR``), so the necrology's age arithmetic must
+#: use the same one or a machine's stated age drifts from its currency index.
+REF_YEAR = 2026
 
 
 # --------------------------------------------------------------------------- #
@@ -931,7 +936,118 @@ def all_specs() -> tuple[Spec, ...]:
     return SLATE + termination_specs()
 
 
-def specs_for_band(band: str) -> tuple[Spec, ...]:
+# --------------------------------------------------------------------------- #
+# The necrology — every living machine, not a curated twenty                   #
+# --------------------------------------------------------------------------- #
+#
+# The curated :data:`TERMINATIONS` list answers "which deaths are interesting".
+# The necrology answers a different question, and the user's: *every* machine
+# the corpus says is alive should carry an expected death range, because a
+# living machine with no predicted end is a machine the model has no opinion
+# about. Targets are therefore derived from the rebuilt DB rather than named
+# here — the corpus decides who is alive, and the list changes when it does.
+#
+# Order matters only for budget: if the live cap is reached before the tail,
+# the records that exist should be the consequential ones. Rank key is
+# (hot tensions, currency, degree) — the machines under the most recorded
+# strain, most current, and most coupled to everything else, first.
+
+#: Tension phases that count as "already moving" for the necrology rank.
+_HOT_PHASES = frozenset({"loading", "rupturing"})
+
+
+def _necrology_angle(card_id: str, corpus: Corpus) -> str:
+    """A factual condition line — deliberately *not* a narrative.
+
+    The curated twenty each got an evocative one-liner ("a duopoly that taxes
+    every retail transaction it touches"). At 200-plus targets those cannot be
+    hand-written, and auto-generating them would be worse than useless: a
+    generated flourish is a generated *bias*, and the mode distribution is
+    exactly what this round is trying to keep honest. So the slot carries only
+    what the corpus can vouch for — age, recorded strain, currency.
+    """
+    meta = corpus.card_meta.get(card_id, {})
+    tensions = corpus.tensions_by_machine.get(card_id, [])
+    hot = [t for t in tensions if str(t.get("phase")) in _HOT_PHASES]
+
+    bits: list[str] = []
+    since = meta.get("since")
+    if isinstance(since, int):
+        bits.append(f"running since {since} ({REF_YEAR - since} years)")
+    if tensions:
+        strain = f"{len(tensions)} tension(s) recorded against it"
+        if hot:
+            strain += f", {len(hot)} already loading or rupturing"
+        bits.append(strain)
+    currency = meta.get("currency_index")
+    if isinstance(currency, (int, float)):
+        bits.append(f"currency index {float(currency):.2f}")
+    degree = corpus.degree.get(card_id)
+    if degree:
+        bits.append(f"{degree} graph edge(s) to the rest of the corpus")
+    return "; ".join(bits) + "." if bits else "The corpus records it as alive."
+
+
+def _brief_for(card_id: str, corpus: Corpus) -> str:
+    """The best real brief to hang this target's provenance on.
+
+    Prefer a brief in the card's own era-phase whose tension set actually
+    touches this machine; fall back to era-phase alone, then to the top-ranked
+    brief. Never invents an id — every value here resolves in the ledger.
+    """
+    era = str(corpus.card_meta.get(card_id, {}).get("era", ""))
+    same_era = [b for b in corpus.briefs if b["era_phase"] == era]
+    for pool in (same_era, corpus.briefs):
+        touching = [b for b in pool if card_id in b["machines"]]
+        if touching:
+            return str(min(touching, key=lambda b: b["rank"])["id"])
+    if same_era:
+        return str(min(same_era, key=lambda b: b["rank"])["id"])
+    return str(corpus.briefs[0]["id"]) if corpus.briefs else "brief:unassigned"
+
+
+def necrology_specs(
+    corpus: Corpus, sealed_targets: Collection[str] = ()
+) -> tuple[Spec, ...]:
+    """One termination spec per living machine that has no sealed ending yet."""
+    already = set(sealed_targets)
+    rows: list[tuple[tuple[int, float, int], Spec]] = []
+    for card_id, meta in corpus.card_meta.items():
+        if not meta.get("active") or card_id in already:
+            continue
+        tensions = corpus.tensions_by_machine.get(card_id, [])
+        hot = sum(1 for t in tensions if str(t.get("phase")) in _HOT_PHASES)
+        rank = (
+            hot,
+            float(meta.get("currency_index") or 0.0),
+            corpus.degree.get(card_id, 0),
+        )
+        rows.append(
+            (
+                rank,
+                Spec(
+                    key=card_id.removeprefix("machine:").removeprefix("place:"),
+                    band="termination",
+                    brief_id=_brief_for(card_id, corpus),
+                    angle=_necrology_angle(card_id, corpus),
+                    parents=(card_id,),
+                    target=card_id,
+                ),
+            )
+        )
+    rows.sort(key=lambda r: (-r[0][0], -r[0][1], -r[0][2], r[1].key))
+    return tuple(spec for _, spec in rows)
+
+
+def specs_for_band(
+    band: str,
+    corpus: Corpus | None = None,
+    sealed_targets: Collection[str] = (),
+) -> tuple[Spec, ...]:
+    if band == "necrology":
+        if corpus is None:
+            raise ValueError("the necrology band needs a loaded corpus")
+        return necrology_specs(corpus, sealed_targets)
     if band == "all":
         return tuple(
             s for b in BAND_ORDER for s in all_specs() if s.band == b
@@ -952,6 +1068,12 @@ class Corpus:
     card_meta: dict[str, dict[str, Any]] = field(default_factory=dict)
     tensions_by_machine: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     node_ids: set[str] = field(default_factory=set)
+    #: Ledger briefs, each with the set of machine ids its tensions touch.
+    #: Used by :func:`necrology_specs` to give every derived target real
+    #: brief provenance instead of a hand-picked one.
+    briefs: list[dict[str, Any]] = field(default_factory=list)
+    #: Undirected graph degree per card id — one of the necrology's rank keys.
+    degree: dict[str, int] = field(default_factory=dict)
 
     def known(self, card_id: str) -> bool:
         return card_id in self.node_ids
@@ -971,7 +1093,7 @@ def load_corpus(db_path: Path) -> Corpus:
         corpus = Corpus()
         for row in conn.execute(
             "SELECT id, name, description, parent_machine, phase_in_parent, "
-            "t_active_start, currency_index FROM cards"
+            "t_active_start, currency_index, is_currently_active, t_emerge FROM cards"
         ).fetchall():
             corpus.card_names[row[0]] = row[1] or row[0]
             corpus.card_meta[row[0]] = {
@@ -979,6 +1101,8 @@ def load_corpus(db_path: Path) -> Corpus:
                 "era": f"{row[3]}:{row[4]}",
                 "since": row[5],
                 "currency_index": row[6],
+                "active": bool(row[7]),
+                "emerged": row[8],
             }
         corpus.node_ids = {r[0] for r in conn.execute("SELECT uri FROM nodes").fetchall()}
         corpus.node_ids |= set(corpus.card_names)
@@ -1000,6 +1124,37 @@ def load_corpus(db_path: Path) -> Corpus:
                 corpus.tensions_by_machine.setdefault(str(machine), []).append(entry)
         for entries in corpus.tensions_by_machine.values():
             entries.sort(key=lambda t: (_PHASE_RANK.get(str(t["phase"]), 9), str(t["id"])))
+
+        # Briefs, with the machine ids each one's tensions touch. Tension ids
+        # are ``tn:<machine-id>:<hash>``, so the owning machine is recoverable
+        # without a second join.
+        for row in conn.execute(
+            "SELECT id, era_phase, rank, tensions FROM briefs ORDER BY rank"
+        ).fetchall():
+            try:
+                tension_ids = json.loads(row[3]) if isinstance(row[3], str) else (row[3] or [])
+            except json.JSONDecodeError:
+                tension_ids = []
+            machines = {
+                str(t).rsplit(":", 1)[0].removeprefix("tn:")
+                for t in tension_ids
+                if isinstance(t, str) and str(t).count(":") >= 2
+            }
+            corpus.briefs.append(
+                {
+                    "id": row[0],
+                    "era_phase": row[1],
+                    "rank": row[2],
+                    "machines": machines,
+                }
+            )
+
+        for row in conn.execute(
+            "SELECT src, dst FROM edges WHERE src IS NOT NULL AND dst IS NOT NULL"
+        ).fetchall():
+            corpus.degree[row[0]] = corpus.degree.get(row[0], 0) + 1
+            corpus.degree[row[1]] = corpus.degree.get(row[1], 0) + 1
+
         return corpus
     finally:
         conn.close()
@@ -1155,6 +1310,50 @@ def emergence_question(spec: Spec, corpus: Corpus, sealed: Mapping[str, Any]) ->
     return "\n".join(parts)
 
 
+#: The four modes, described symmetrically. Each gloss says what the mode
+#: claims and nothing about whether it is likely; none is exemplified, and
+#: none names a machine. The first slate came back 12/19 succession, and the
+#: prompt was the prime suspect — the old wording asked, in the same breath as
+#: the mode, for "what takes over the function", which presupposes an heir and
+#: makes `succession` the path of least resistance. These glosses do not.
+_MODE_GLOSSES: dict[str, str] = {
+    "sublimation": (
+        "sublimation — it succeeds so completely that it stops being visible "
+        "as a machine; the function persists and nobody names it any more"
+    ),
+    "zombie": (
+        "zombie — it is dead as a project and still load-bearing as plumbing, "
+        "maintained by people who no longer believe in it"
+    ),
+    "succession": (
+        "succession — a named successor takes over its function and its "
+        "lineage; the old name becomes a brand or a memory"
+    ),
+    "rupture": (
+        "rupture — a tension discharges and it breaks, on a timescale shorter "
+        "than anyone planned for"
+    ),
+}
+
+
+def _mode_menu(target: str) -> list[str]:
+    """The four modes, rotated deterministically per target.
+
+    Position in a list is itself a prior — an option listed first is picked
+    more often than one listed last. With one fixed order across 200-plus
+    questions that bias compounds into the ledger's mode distribution, and it
+    would be indistinguishable from a finding. Rotating by a hash of the target
+    id keeps every run reproducible (same target, same order, same cache key)
+    while spreading first position evenly across the corpus.
+    """
+    modes = list(fut.TERMINATION_MODES)
+    offset = int(hashlib.sha256(target.encode("utf-8")).hexdigest()[:8], 16) % len(modes)
+    rotated = modes[offset:] + modes[:offset]
+    return [f"  {_MODE_GLOSSES[m]};" for m in rotated[:-1]] + [
+        f"  {_MODE_GLOSSES[rotated[-1]]}."
+    ]
+
+
 def termination_question(spec: Spec, corpus: Corpus) -> str:
     band = fut.TERMINATION_BAND
     target = spec.target or ""
@@ -1174,30 +1373,45 @@ def termination_question(spec: Spec, corpus: Corpus) -> str:
             tension_block(spec, corpus, limit=5),
             "",
             "THE QUESTION. Machines rarely die cleanly. Say when this one stops "
-            "being a machine and by which of four modes:",
-            "  sublimation — it succeeds so completely it stops being visible as "
-            "a machine, and nobody names it any more;",
-            "  zombie — it is dead as a project and still load-bearing as "
-            "plumbing, maintained by people who do not believe in it;",
-            "  succession — a named successor takes over its function and its "
-            "lineage, and the old name becomes a brand or a memory;",
-            "  rupture — a tension discharges and it breaks, on a timescale "
-            "shorter than anyone plans for.",
+            "being a machine, and by which of these four modes. They are "
+            "alternatives of equal standing and the corpus holds examples of "
+            "each:",
+            *_mode_menu(target),
             "",
-            "Name the mode, the window, what has to happen first, and what takes "
-            "over the function. Be precise enough to be precisely wrong: a death "
-            "window no outcome could miss is worthless.",
+            "Pick the mode the evidence supports, not the one the question "
+            "makes easiest to write. Do not reach for succession: most machines "
+            "that end are not replaced by a named heir — some dissolve into "
+            "infrastructure nobody credits, some are kept running by people who "
+            "stopped believing in them, some simply break. Equally, do not reach "
+            "for rupture because it is the dramatic answer. The mode is a "
+            "finding.",
+            "",
+            "Then give the window, what has to happen first, and what becomes of "
+            "the function this machine performs — which may be a named "
+            "successor, or unowned ambient infrastructure, or nothing at all.",
+            "",
+            "THE WINDOW IS THE POINT. Both bounds are required and they must "
+            "bracket a real expectation: `opens_by` is the first year the ending "
+            "is visible, `closes_by` the year by which it has happened. Be "
+            "precise enough to be precisely wrong — a window no outcome could "
+            "miss is worthless. An honestly wide window on something that has "
+            "already outlasted several centuries is a finding, not a hedge; a "
+            "window stretched to the end of the band on a machine under visible "
+            "strain is a dodge.",
             "",
             _addendum(
-                '  "label": "<a name for this ending, e.g. \'The sublimation of '
-                "X' — 2–6 words>\",\n"
+                '  "label": "<a name for this ending, 2–6 words, naming THIS '
+                "machine specifically so no other record could carry the same "
+                'label>",\n'
                 f'  "mode": "<one of: {", ".join(fut.TERMINATION_MODES)}>",\n'
                 f'  "opens_by": <integer year, {band.year_start}–'
                 f"{band.year_end}: when the ending first becomes visible>,\n"
                 f'  "closes_by": <integer year, after opens_by, no later than '
                 f"{band.year_end}: by this year it has happened>,\n"
-                '  "successor_hint": "<what takes over the function — a machine '
-                'id from the corpus if there is one, otherwise a description>",\n'
+                '  "successor_hint": "<what becomes of the function: a corpus '
+                "machine id if a named successor takes it; a short description "
+                "if the successor is real but unnamed; \"ambient\" if it "
+                'dissolves into infrastructure; "none" if it goes unserved>",\n'
                 '  "claim": "<one sentence, falsifiable: what is no longer true '
                 'by closes_by>",\n'
                 '  "discriminator": "<the observable separating this ending from '
@@ -1668,8 +1882,13 @@ def generate(
     }
     seen_labels = {r.label for r in fut.load_slate(registry_path) if r.label}
     known_entry_ids = set(existing)
+    sealed_targets = {
+        r.target_card_id
+        for r in fut.load_slate(registry_path)
+        if getattr(r, "target_card_id", None)
+    }
 
-    specs = specs_for_band(band)
+    specs = specs_for_band(band, corpus=corpus, sealed_targets=sealed_targets)
     if limit is not None:
         specs = specs[:limit]
 
@@ -1799,8 +2018,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--band",
         default="near",
-        choices=[*BAND_ORDER, "all"],
-        help="which band to generate (default: near). 'all' runs them in order.",
+        choices=[*BAND_ORDER, "all", "necrology"],
+        help=(
+            "which band to generate (default: near). 'all' runs the four "
+            "curated bands in order. 'necrology' derives one termination "
+            "target per living machine from the rebuilt DB — every card the "
+            "corpus says is active and that has no sealed ending yet."
+        ),
     )
     parser.add_argument("--registry", default=str(DEFAULT_REGISTRY))
     parser.add_argument("--cache-dir", default=str(DEFAULT_CACHE_DIR))
@@ -1821,9 +2045,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     if args.list:
-        for spec in specs_for_band(args.band):
+        corpus = sealed_targets = None
+        if args.band == "necrology":
+            corpus = load_corpus(Path(args.db))
+            sealed_targets = {
+                r.target_card_id
+                for r in fut.load_slate(Path(args.registry))
+                if getattr(r, "target_card_id", None)
+            }
+        specs = specs_for_band(
+            args.band, corpus=corpus, sealed_targets=sealed_targets or ()
+        )
+        for spec in specs:
             chain = f"  ← {', '.join(spec.forms_on)}" if spec.forms_on else ""
             print(f"{spec.band:<12} {spec.entry_id:<48} {spec.domain:<9}{chain}")
+        print(f"\n{len(specs)} spec(s).")
         return 0
 
     try:
