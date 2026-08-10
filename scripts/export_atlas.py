@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -53,6 +54,12 @@ MAX_TENSION_TEXT_CHARS = 240
 MAX_TENSION_CLAIM_IN_BRIEF_CHARS = 160
 MAX_LEDGER_TEXT_CHARS = 200
 DEFAULT_GRAVITATIONAL_WEIGHT = 0.3
+
+MAX_EMERGENCE_CLAIM_CHARS = 200
+MAX_EMERGENCE_TRIGGER_CHARS = 240
+MAX_EMERGENCE_TRIGGERS = 6
+MAX_EMERGENCE_CARDS = 8
+MAX_EMERGENCE_TENSIONS = 8
 
 _LEDGER_TABLES = ("prime_movers", "tensions", "briefs")
 
@@ -465,6 +472,216 @@ def build_ledger_export(registry_entries: list[dict[str, Any]]) -> list[dict[str
 
 
 # --------------------------------------------------------------------------- #
+# emergence.json                                                              #
+# --------------------------------------------------------------------------- #
+
+"""Predicted emergence — the only thing that can populate the future region.
+
+No card in the corpus starts after the generation year (every ``t_active_start``
+is historical by construction: a Machine Card documents a machine that exists).
+So a reader walking past ``now`` sees machines *persist* and never sees one
+*arrive*. The honest source for arrivals is the Divergence Ledger, which is
+where the project already commits to dated claims.
+
+Two sources, and only two:
+
+(a) **sealed** — entries in ``data/ledger/registry.jsonl``. A ``dated`` shape
+    carries its year in ``horizon_year``. A ``conditional`` shape (the §15.2
+    default) carries no year *by design*; it contributes only when its window
+    block names one explicitly.
+(b) **brief** — rows of the ledger ``briefs`` table whose §15.1 ``window``
+    block names a forward-looking year in prose ("by 2034", "before 2040").
+
+Deliberately NOT a source: ``briefs.horizon_options``. Those are a *menu* of
+horizons the era makes available (MM 25/60/150y, DM 10/30/75y, LM 5/15/40y) —
+a choice WS3 has not made. Turning a menu into a date would be inventing the
+one number this file exists to report honestly.
+
+Also deliberately not a source: ``briefs.trigger_conditions``. Inspection of
+the 2026-08-10 corpus found three trigger conditions naming a future year, and
+all three name a *scheduled external event* cited as evidence (Brisbane 2032
+having been awarded in 2021; Singapore's 2061 raw-water agreement), never the
+year a machine would arrive. The window block is the narrower, correct field.
+"""
+
+# "by 2034", "before the year 2040", "no later than 2031" — a year the text
+# points forward to, not a year it merely mentions.
+_FORWARD_YEAR_RE = re.compile(
+    r"\b(?:by|before|until|no later than|not later than|ahead of)\s+"
+    r"(?:the\s+(?:year|end\s+of)\s+)?"
+    r"((?:19|20|21)\d{2})\b",
+    re.IGNORECASE,
+)
+
+_BRIEF_WINDOW_FIELDS = (
+    "opening_signal",
+    "matched_intervention",
+    "closing_condition",
+    "counterfactual_discriminator",
+)
+
+
+def _forward_year(text: Any) -> int | None:
+    if not text:
+        return None
+    m = _FORWARD_YEAR_RE.search(str(text))
+    return int(m.group(1)) if m else None
+
+
+def _sealed_emergence_year(entry: dict[str, Any]) -> tuple[int | None, str | None]:
+    """``(year, how_it_was_derived)`` for one sealed registry entry."""
+    horizon = _to_int(entry.get("horizon_year"))
+    shape = _enum_value(entry.get("shape"))
+
+    if shape == "dated" and horizon is not None:
+        return horizon, "horizon_year"
+
+    sidecar = entry.get("sidecar")
+    window = sidecar.get("window") if isinstance(sidecar, dict) else None
+    if isinstance(window, dict):
+        for key in ("year", "opening_year", "horizon_year", "opens_by"):
+            y = _to_int(window.get(key))
+            if y is not None:
+                return y, f"window.{key}"
+        for key in ("opening_signal", "closing_condition"):
+            y = _forward_year(window.get(key))
+            if y is not None:
+                return y, f"window.{key}"
+
+    # A conditional entry with no window year contributes nothing — that is the
+    # §15.2 shape working as designed, not a gap to paper over.
+    if horizon is not None:
+        return horizon, "horizon_year"
+    review = str(entry.get("review_date") or "")[:4]
+    if review.isdigit():
+        return int(review), "review_date"
+    return None, None
+
+
+def _emergence_from_sealed(entry: dict[str, Any]) -> dict[str, Any] | None:
+    entry_id = entry.get("entry_id")
+    if not entry_id:
+        return None
+    year, derived = _sealed_emergence_year(entry)
+    if year is None:
+        return None
+
+    sidecar = entry.get("sidecar") if isinstance(entry.get("sidecar"), dict) else {}
+    criteria = [str(c) for c in (entry.get("resolution_criteria") or []) if c]
+    window = sidecar.get("window") if isinstance(sidecar.get("window"), dict) else {}
+
+    triggers = [
+        _truncate(c, MAX_EMERGENCE_TRIGGER_CHARS)
+        for c in criteria[:MAX_EMERGENCE_TRIGGERS]
+    ]
+    summary = window.get("opening_signal") or (criteria[0] if criteria else None)
+
+    return {
+        "id": f"emg:{entry_id}",
+        "label": sidecar.get("title") or entry_id,
+        "year": year,
+        "provenance": "sealed",
+        "status": entry.get("status") or "published",
+        "kind": entry.get("kind"),
+        "shape": _enum_value(entry.get("shape")),
+        "target": sidecar.get("target_machine_id"),
+        "claim": _truncate(entry.get("text"), MAX_EMERGENCE_CLAIM_CHARS),
+        "trigger": _truncate(summary, MAX_EMERGENCE_TRIGGER_CHARS),
+        "triggers": triggers,
+        "armed": _to_float(entry.get("armed_fraction")),
+        "prob": _to_float(entry.get("probability")),
+        "cards": sorted({str(c) for c in (entry.get("cited_card_ids") or []) if c})[
+            :MAX_EMERGENCE_CARDS
+        ],
+        "tensions": [],
+        "source": f"registry:{entry_id}",
+        "derived": derived,
+    }
+
+
+def _emergence_from_brief(
+    row: dict[str, Any],
+    machines_by_mover: dict[str, list[str]],
+    floor_year: int,
+) -> dict[str, Any] | None:
+    brief_id = row.get("id")
+    if not brief_id:
+        return None
+    window = row.get("window") if isinstance(row.get("window"), dict) else {}
+    year = derived = None
+    for field in _BRIEF_WINDOW_FIELDS:
+        y = _forward_year(window.get(field))
+        if y is not None and y > floor_year:
+            year, derived = y, f"window.{field}"
+            break
+    if year is None:
+        return None
+
+    cards: list[str] = []
+    for pm_id in row.get("prime_movers") or []:
+        for mid in machines_by_mover.get(str(pm_id), []):
+            if mid not in cards:
+                cards.append(mid)
+    triggers = [
+        _truncate(t.get("condition"), MAX_EMERGENCE_TRIGGER_CHARS)
+        for t in (row.get("trigger_conditions") or [])[:MAX_EMERGENCE_TRIGGERS]
+        if isinstance(t, dict) and t.get("condition")
+    ]
+    era_phase = str(row.get("era_phase") or "")
+
+    return {
+        "id": f"emg:{brief_id}",
+        "label": f"{era_phase or 'brief'} — window opens",
+        "year": year,
+        "provenance": "brief",
+        "status": "unsealed",
+        "kind": "brief",
+        "shape": "conditional",
+        "target": None,
+        "claim": _truncate(row.get("question"), MAX_EMERGENCE_CLAIM_CHARS),
+        "trigger": _truncate(window.get("opening_signal"), MAX_EMERGENCE_TRIGGER_CHARS),
+        "triggers": triggers,
+        "armed": _to_float(row.get("armed_fraction")),
+        "prob": None,
+        "cards": sorted(cards)[:MAX_EMERGENCE_CARDS],
+        "tensions": [str(t) for t in (row.get("tensions") or [])][
+            :MAX_EMERGENCE_TENSIONS
+        ],
+        "source": f"brief:{brief_id}",
+        "derived": derived,
+    }
+
+
+def build_emergence(
+    registry_entries: list[dict[str, Any]],
+    brief_rows: list[dict[str, Any]],
+    prime_mover_rows: list[dict[str, Any]],
+    *,
+    floor_year: int,
+) -> list[dict[str, Any]]:
+    machines_by_mover: dict[str, list[str]] = {}
+    for pm in prime_mover_rows:
+        pm_id = pm.get("id")
+        if pm_id:
+            machines_by_mover[str(pm_id)] = [
+                str(m) for m in (pm.get("machine_ids") or [])
+            ]
+
+    out: list[dict[str, Any]] = []
+    for entry in registry_entries:
+        rec = _emergence_from_sealed(entry)
+        if rec is not None:
+            out.append(rec)
+    for row in brief_rows:
+        rec = _emergence_from_brief(row, machines_by_mover, floor_year)
+        if rec is not None:
+            out.append(rec)
+
+    out.sort(key=lambda r: (r["year"], r["id"]))
+    return out
+
+
+# --------------------------------------------------------------------------- #
 # meta.json                                                                   #
 # --------------------------------------------------------------------------- #
 
@@ -475,8 +692,9 @@ def build_meta(
     counts: dict[str, int],
     *,
     generated: str | None = None,
+    extra_years: list[int] | None = None,
 ) -> dict[str, Any]:
-    years: list[int] = []
+    years: list[int] = list(extra_years or [])
     for m in machines:
         for key in ("t0", "t1", "emerge"):
             v = m.get(key)
@@ -553,6 +771,14 @@ def export_atlas(
     briefs = build_briefs_export(brief_rows, tension_claim_by_id)
     ledger = build_ledger_export(registry_entries)
 
+    generated_str = generated or datetime.now(timezone.utc).date().isoformat()
+    emergence = build_emergence(
+        registry_entries,
+        brief_rows,
+        prime_mover_rows,
+        floor_year=int(generated_str[:4]),
+    )
+
     counts = {
         "machines": len(machines),
         "couplings": len(couplings),
@@ -562,8 +788,17 @@ def export_atlas(
         "series": len(series),
         "briefs": len(briefs),
         "ledger": len(ledger),
+        "emergence": len(emergence),
+        "emergence_sealed": sum(1 for e in emergence if e["provenance"] == "sealed"),
+        "emergence_brief": sum(1 for e in emergence if e["provenance"] == "brief"),
     }
-    meta = build_meta(cards, machines, counts, generated=generated)
+    # An emergence year past the +100y floor must widen the map, or the record
+    # would be pinned to the right edge with nowhere to sit.
+    meta = build_meta(
+        cards, machines, counts,
+        generated=generated_str,
+        extra_years=[e["year"] for e in emergence],
+    )
 
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_compact(out_dir / "machines.json", machines)
@@ -573,6 +808,7 @@ def export_atlas(
     _write_compact(out_dir / "series.json", series)
     _write_compact(out_dir / "briefs.json", briefs)
     _write_compact(out_dir / "ledger.json", ledger)
+    _write_compact(out_dir / "emergence.json", emergence)
     _write_pretty(out_dir / "meta.json", meta)
 
     return meta
