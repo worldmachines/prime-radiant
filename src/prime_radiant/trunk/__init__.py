@@ -15,19 +15,27 @@ from .context import (
     DigestContextAssembler,
 )
 from .heads import HEADS, IMPLEMENTED_HEADS, HeadSpec, get_head, resolve_head
+from .prophecy import (
+    PROPHECY_REGISTERS,
+    ProphecyContextAssembler,
+    seal_prophecy,
+)
 
 __all__ = [
     "HEADS",
     "IMPLEMENTED_HEADS",
+    "PROPHECY_REGISTERS",
     "ContextAssembler",
     "ContextBundle",
     "ContextSection",
     "DigestContextAssembler",
     "HeadResult",
     "HeadSpec",
+    "ProphecyContextAssembler",
     "ToolCallRecord",
     "TrunkError",
     "ask",
     "get_head",
     "resolve_head",
+    "seal_prophecy",
 ]

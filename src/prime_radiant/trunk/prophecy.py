@@ -1458,6 +1458,12 @@ def finalize(
 
     parsed, pronouncement, parse_error = parse_sidecar_block(text)
     parsed = parsed or {}
+    if not pronouncement:
+        # A sidecar with no prose in front of it is a failure worth stating:
+        # the structured half is still usable, but there is no prophecy.
+        pronouncement = (
+            "(no pronouncement — the composer emitted a sidecar block and no prose)"
+        )
     vocabulary = build_vocabulary(context_sidecar, records)
 
     triggers, unvouched = verify_triggers(parsed.get("trigger_conditions") or [], vocabulary)
