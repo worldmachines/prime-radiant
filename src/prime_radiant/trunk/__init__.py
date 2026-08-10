@@ -16,6 +16,7 @@ from .context import (
 )
 from .heads import HEADS, IMPLEMENTED_HEADS, HeadSpec, get_head, resolve_head
 from .hindcast import HindcastPolicy, HindcastRedactor
+from .panel import LENSES, Lens, PanelError, lens_names, resolve_lens
 from .prophecy import (
     PROPHECY_REGISTERS,
     ProphecyContextAssembler,
@@ -25,6 +26,7 @@ from .prophecy import (
 __all__ = [
     "HEADS",
     "IMPLEMENTED_HEADS",
+    "LENSES",
     "PROPHECY_REGISTERS",
     "ContextAssembler",
     "ContextBundle",
@@ -34,11 +36,15 @@ __all__ = [
     "HeadSpec",
     "HindcastPolicy",
     "HindcastRedactor",
+    "Lens",
+    "PanelError",
     "ProphecyContextAssembler",
     "ToolCallRecord",
     "TrunkError",
     "ask",
     "get_head",
+    "lens_names",
     "resolve_head",
+    "resolve_lens",
     "seal_prophecy",
 ]

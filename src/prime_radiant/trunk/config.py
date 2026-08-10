@@ -149,9 +149,39 @@ def publish_threshold(root: Path | str | None = None) -> float:
         return float(DEFAULT_PUBLISH_THRESHOLD)
 
 
+def panel_config(root: Path | str | None = None) -> dict[str, Any]:
+    """The ``panel:`` block (WS6, plan §11), with every key defaulted.
+
+    ``max_lenses`` is a **budget** control, not a taste one: a panel of N
+    lenses costs N head runs plus one synthesis call, so the cap decides how
+    much one ``ask`` may spend. It lives in configuration because the right
+    number depends on the provider's price and latency, not on the code.
+    ``answer_char_budget`` bounds how much of each lens answer travels into
+    the synthesis prompt, which is what keeps that one call from growing with
+    the panel.
+    """
+    from .panel import DEFAULT_ANSWER_CHAR_BUDGET, DEFAULT_MAX_LENSES
+
+    block = load_params(root).get("panel") or {}
+    if not isinstance(block, dict):
+        block = {}
+    defaults = {
+        "max_lenses": DEFAULT_MAX_LENSES,
+        "answer_char_budget": DEFAULT_ANSWER_CHAR_BUDGET,
+    }
+    merged = {**defaults, **block}
+    for key, fallback in defaults.items():
+        try:
+            merged[key] = int(merged[key])
+        except (TypeError, ValueError):
+            merged[key] = fallback
+    return merged
+
+
 __all__ = [
     "DEFAULT_REASONING",
     "digest_paths",
+    "panel_config",
     "duckdb_path",
     "load_params",
     "project_root",

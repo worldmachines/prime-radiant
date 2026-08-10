@@ -137,7 +137,10 @@ HEADS: dict[str, HeadSpec] = {
         summary="Explain from the KG, cited (WS0).",
         system_prompt=QUERY_SYSTEM_PROMPT,
         sidecar_fields=("citations", "queries"),
-        accepts=("pivot_year",),
+        # ``panel`` is declared on every head: WS6 crosses a head with lenses
+        # without changing it, so a head that cannot be panelled would be a
+        # head the trunk cannot run the same way twice.
+        accepts=("pivot_year", "panel"),
     ),
     "prediction": HeadSpec(
         name="prediction",
@@ -197,7 +200,7 @@ HEADS: dict[str, HeadSpec] = {
         summary="Calvino layer: (era, year, place, POV) → narrated constraint pack.",
         prompt_fn=story_system_prompt,
         sidecar_fields=("constraints", "narrator", "cited_cards"),
-        accepts=("register", "pivot_year", "hearer"),
+        accepts=("register", "pivot_year", "hearer", "panel"),
         registers=STORY_NARRATORS,
     ),
 }

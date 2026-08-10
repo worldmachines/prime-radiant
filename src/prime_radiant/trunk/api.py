@@ -51,6 +51,15 @@ from .context import (
 )
 from .heads import HeadSpec, resolve_head
 from .hindcast import HindcastPolicy, HindcastRedactor, build_policy
+from .panel import (
+    Lens,
+    PanelError,
+    PanelOutcome,
+    lens_conditioned_prompt,
+    resolve_lens,
+    resolve_panel,
+    run_panel,
+)
 from .prediction import finalize as prediction_finalize
 from .prophecy import DEFAULT_PUBLISH_THRESHOLD
 from .prophecy import finalize as prophecy_finalize
@@ -73,6 +82,11 @@ class ToolCallRecord(BaseModel):
     arguments: dict[str, Any] = Field(default_factory=dict)
     response: dict[str, Any] = Field(default_factory=dict)
     call_id: str | None = None
+    #: Which lens's leg made this call, on a panel run (WS6, plan §11). ``None``
+    #: on an ordinary run — a merged panel trace is otherwise indistinguishable
+    #: from one long run, and the four disclosure levels need to tell the legs
+    #: apart without re-reading the per-lens trace files.
+    lens: str | None = None
 
     @property
     def ok(self) -> bool:
@@ -123,6 +137,7 @@ def ask(
     adapter: ReasoningAdapter | None = None,
     db_path: str | Path | None = None,
     *,
+    lens: str | None = None,
     context_assembler: ContextAssembler | None = None,
     conn: Any | None = None,
     max_turns: int | None = None,
@@ -163,7 +178,19 @@ def ask(
     hearer:
         Who the output addresses — the Delphic register's second person.
     panel:
-        Lens names for WS6 panels-of-priors. Not built yet.
+        Lens names for WS6 panels of priors (plan §11) — e.g.
+        ``["material", "institutional", "insurgent"]``. The head runs once per
+        lens, each leg a normal cited run, and one further call extracts where
+        the lenses diverge. The returned ``HeadResult`` is the *synthesis*:
+        its text is the consensus-plus-branches reading, its citations are the
+        union of the legs', and ``sidecar["panel"]`` carries the branch map and
+        every leg's answer (:mod:`prime_radiant.trunk.panel`). A panel of N
+        lenses costs N head runs plus one call, so the size is capped by
+        ``panel.max_lenses``.
+    lens:
+        Run a single leg under one lens. Set by the panel machinery for each
+        leg; a caller may also pass it directly to see one prior's reading on
+        its own. Mutually exclusive with ``panel``.
     adapter:
         Reasoning adapter. Defaults to the ``reasoning:`` block of
         ``conf/base/parameters.yml`` (Gemma via CF Workers AI, decision C).
@@ -193,11 +220,16 @@ def ask(
 
     spec = resolve_head(head)
 
-    if panel:
-        raise NotImplementedError(
-            "panels of priors (WS6) are not built: the lens prompts under "
-            "phase-4-TODO-reasoning/prompts/lenses/ and the divergence-extraction "
-            "pass do not exist yet (plan §11)"
+    if panel and lens:
+        raise TrunkError(
+            "panel= and lens= are mutually exclusive: a panel run sets each "
+            "leg's lens itself"
+        )
+    if panel and seal:
+        raise TrunkError(
+            "a panel result cannot be sealed: the Divergence Ledger (WS3) "
+            "seals one prophecy with one trigger set, and a panel's output is "
+            "a branch map over several. Seal a single-lens run instead."
         )
     if register and "register" not in spec.accepts:
         raise TrunkError(
@@ -214,6 +246,55 @@ def ask(
     reasoning_cfg = trunk_config.reasoning_config(root_path)
     effective_ref_year = ref_year if ref_year is not None else trunk_config.ref_year(root_path)
     effective_max_turns = max_turns if max_turns is not None else int(reasoning_cfg["max_turns"])
+
+    lens_spec: Lens | None = None
+    if lens:
+        try:
+            lens_spec = resolve_lens(lens)
+        except PanelError as exc:
+            raise TrunkError(str(exc)) from exc
+
+    # A panel is N of the runs below plus one more call over their outputs. It
+    # is dispatched here — before the assembler, the policy and the connection
+    # are resolved — so that each leg resolves its own, exactly as a lone run
+    # would: the legs must differ *only* in their lens.
+    if panel:
+        panel_cfg = trunk_config.panel_config(root_path)
+        try:
+            lenses = resolve_panel(panel, max_lenses=int(panel_cfg["max_lenses"]))
+        except PanelError as exc:
+            raise TrunkError(str(exc)) from exc
+        if adapter is None:
+            adapter = _default_adapter(reasoning_cfg)
+        return _ask_panel(
+            question,
+            spec=spec,
+            lenses=lenses,
+            adapter=adapter,
+            conn=conn,
+            db_path=db_path,
+            root_path=root_path,
+            reasoning_cfg=reasoning_cfg,
+            panel_cfg=panel_cfg,
+            ref_year=effective_ref_year,
+            trace_dir=trace_dir,
+            write_trace=write_trace,
+            leg_kwargs={
+                "head": spec.name,
+                "register": register,
+                "pivot_year": pivot_year,
+                "hearer": hearer,
+                "db_path": db_path,
+                "context_assembler": context_assembler,
+                "max_turns": max_turns,
+                "ref_year": ref_year,
+                "hindcast": hindcast,
+                "trace_dir": trace_dir,
+                "write_trace": write_trace,
+                "digest_char_budget": digest_char_budget,
+                "root": root_path,
+            },
+        )
 
     # The hindcast decision is made once, here, and everything downstream reads
     # it: the assembler filters, the tools redact, and the tools' "now" becomes
@@ -240,12 +321,7 @@ def ask(
         )
 
     if adapter is None:
-        adapter = build_adapter(
-            provider=str(reasoning_cfg["provider"]),
-            model=str(reasoning_cfg["model"]),
-            max_tokens=int(reasoning_cfg["max_tokens"]),
-            read_timeout=float(reasoning_cfg["read_timeout_s"]),
-        )
+        adapter = _default_adapter(reasoning_cfg)
 
     owned_conn = False
     if conn is None:
@@ -265,17 +341,21 @@ def ask(
             root=root_path,
             hindcast=policy,
         )
+        system_prompt = build_system_prompt(
+            spec,
+            bundle,
+            register=register,
+            pivot_year=pivot_year,
+            hearer=hearer,
+        )
+        # The lens goes on last (plan §11): same head, same tools, same corpus,
+        # one prior held for the whole run. Its prompt is read from the
+        # checkout, not from ``root`` — lens prompts are source, like the head
+        # prompts, while ``root`` points at a run's data.
+        if lens_spec is not None:
+            system_prompt = lens_conditioned_prompt(system_prompt, lens_spec)
         messages: list[dict[str, Any]] = [
-            {
-                "role": "system",
-                "content": build_system_prompt(
-                    spec,
-                    bundle,
-                    register=register,
-                    pivot_year=pivot_year,
-                    hearer=hearer,
-                ),
-            },
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": question.strip()},
         ]
         redactor = HindcastRedactor(conn, policy) if policy is not None else None
@@ -346,6 +426,18 @@ def ask(
             ),
         }
 
+    # A leg of a panel says which prior it held, so a stored leg is readable
+    # on its own — and so the panel's per-lens records are not the only place
+    # that fact exists.
+    if lens_spec is not None:
+        extra_sidecar["lens"] = {
+            "key": lens_spec.key,
+            "title": lens_spec.title,
+            "prior": lens_spec.prior,
+            "lineage": lens_spec.lineage,
+            "prompt_source": lens_spec.prompt_source,
+        }
+
     sidecar = _build_sidecar(
         spec,
         records=records,
@@ -398,6 +490,149 @@ def ask(
                 result,
                 question=question,
                 assistant_turns=assistant_turns,
+                trace_dir=Path(trace_dir) if trace_dir else trunk_config.trace_dir(root_path),
+            )
+        )
+    return result
+
+
+def _default_adapter(reasoning_cfg: dict[str, Any]) -> ReasoningAdapter:
+    """The adapter named by the ``reasoning:`` block (invariant 4)."""
+    return build_adapter(
+        provider=str(reasoning_cfg["provider"]),
+        model=str(reasoning_cfg["model"]),
+        max_tokens=int(reasoning_cfg["max_tokens"]),
+        read_timeout=float(reasoning_cfg["read_timeout_s"]),
+    )
+
+
+def _ask_panel(
+    question: str,
+    *,
+    spec: HeadSpec,
+    lenses: Sequence[Lens],
+    adapter: ReasoningAdapter,
+    conn: Any | None,
+    db_path: str | Path | None,
+    root_path: Path,
+    reasoning_cfg: dict[str, Any],
+    panel_cfg: dict[str, Any],
+    ref_year: int,
+    trace_dir: str | Path | None,
+    write_trace: bool,
+    leg_kwargs: dict[str, Any],
+) -> HeadResult:
+    """Run one head under several lenses and return the synthesis (plan §11).
+
+    The legs run sequentially through :func:`ask` itself — a leg is an
+    ordinary run that happens to carry a lens — over **one** shared corpus
+    connection, so a panel opens the DuckDB file once rather than once per
+    prior. Each leg writes its own trace; the panel writes a further trace
+    holding the merged tool calls, every leg's answer and the synthesis, which
+    is what lets §17's four levels render from the panel record alone.
+    """
+    owned_conn = False
+    if conn is None:
+        conn = _connect(db_path, root_path)
+        owned_conn = True
+
+    trace_id = uuid.uuid4().hex
+    register = leg_kwargs.get("register")
+    pivot_year = leg_kwargs.get("pivot_year")
+    hearer = leg_kwargs.get("hearer")
+    try:
+        def leg_ask(lens: Lens) -> HeadResult:
+            return ask(
+                question, lens=lens.key, adapter=adapter, conn=conn, **leg_kwargs
+            )
+
+        def synthesize(messages: list[dict[str, Any]]) -> str:
+            # No tool schemas: the synthesist reads the legs' answers and may
+            # not go back to the KG on its own. Everything it attributes is
+            # checked against what the legs actually said.
+            turn = adapter.complete(
+                messages, None, max_tokens=int(reasoning_cfg["max_tokens"])
+            )
+            return turn.content or ""
+
+        outcome: PanelOutcome = run_panel(
+            question,
+            head=spec.name,
+            lenses=lenses,
+            leg_ask=leg_ask,
+            synthesize=synthesize,
+            max_lenses=int(panel_cfg["max_lenses"]),
+            answer_char_budget=int(panel_cfg["answer_char_budget"]),
+        )
+        # The synthesis prose is checked like any other head output: a marker
+        # naming a card the KG cannot vouch for is not a citation.
+        inline_report = verify_inline_citations(outcome.text, conn)
+    except PanelError as exc:
+        raise TrunkError(str(exc)) from exc
+    finally:
+        if owned_conn:
+            conn.close()
+
+    cited = list(outcome.cited_card_ids)
+    for card_id in inline_report.verified_card_ids:
+        if card_id not in cited:
+            cited.append(card_id)
+
+    sidecar = _build_sidecar(
+        spec,
+        records=outcome.trace,
+        register=register,
+        pivot_year=pivot_year,
+        hearer=hearer,
+        trace_id=trace_id,
+        inline_citations=inline_report.sidecar_entry(),
+        cited_card_ids=cited,
+        ref_year=ref_year,
+        extra={"panel": outcome.panel_sidecar},
+    )
+    # The panel logged no claims of its own — each leg wrote its own claim log,
+    # so point at those rather than at a file the panel never created.
+    sidecar["citation_log"] = None
+    sidecar["citation_logs"] = [
+        entry["citation_log"]
+        for entry in outcome.panel_sidecar["per_lens"].values()
+        if entry.get("citation_log")
+    ]
+
+    first = outcome.first_leg
+    result = HeadResult(
+        head=spec.name,
+        text=outcome.text,
+        cited_card_ids=cited,
+        trace=list(outcome.trace),
+        sidecar=sidecar,
+        trace_id=trace_id,
+        turn_count=outcome.turn_count,
+        stop_reason=outcome.stop_reason,
+        provider=getattr(adapter, "provider", None),
+        model=getattr(adapter, "model", None),
+        corpus_manifest_hash=getattr(first, "corpus_manifest_hash", None),
+        context_assembler=getattr(first, "context_assembler", None),
+        context_provenance=getattr(first, "context_provenance", None) or {},
+    )
+    if write_trace:
+        turns = [
+            {"turn": index, "lens": leg.key, "content": leg.text}
+            for index, leg in enumerate(outcome.legs, start=1)
+        ]
+        turns.append(
+            {
+                "turn": len(outcome.legs) + 1,
+                "lens": None,
+                "role": "panel_synthesis",
+                "content": outcome.text,
+            }
+        )
+        result.trace_path = str(
+            _write_trace(
+                result,
+                question=question,
+                assistant_turns=turns,
                 trace_dir=Path(trace_dir) if trace_dir else trunk_config.trace_dir(root_path),
             )
         )

@@ -66,6 +66,18 @@ prophecy:
   publish_threshold: 0.8
   grammar: causal_chain
 
+# --- Panels of priors (WS6 — plan §11) ------------------------------------ #
+# A panel runs the SAME head once per lens and then spends one more call
+# extracting where the lenses diverge, so `ask(panel=[a, b, c])` costs one head
+# run per lens plus one synthesis call. max_lenses is therefore a budget
+# control: a request over the cap is refused with the cost it would have
+# incurred, never silently truncated. answer_char_budget bounds how much of
+# each lens answer travels into the synthesis prompt — it is what stops that
+# one call from growing with the panel.
+panel:
+  max_lenses: 4
+  answer_char_budget: 6000
+
 # Where `python -m prime_radiant ask` writes its per-run trace JSONL.
 trace_dir: data/08_reporting/traces
 
