@@ -39,6 +39,7 @@ _NIXON = "machine:central-bank-fiat-post-nixon-1971"
 _CHURCH = "machine:catholic-church"
 _MAINFRAME = "machine:mainframe-bureau"
 _PACKET = "machine:packet-network"
+_JSC_1602 = "machine:joint-stock-co-1602"
 
 #: Strings that exist only after 1963 in the fixture corpus. If any of these
 #: reaches the model under a 1963 pivot, the filter has failed.
@@ -162,6 +163,51 @@ def test_filter_digests_drops_couplings_to_the_invisible() -> None:
     assert [c.target_id for c in kept[0].couplings] == ["machine:b"]
 
 
+def test_a_year_in_a_card_name_is_masked() -> None:
+    """The leak the first live 1963 run surfaced.
+
+    ``Bell System / AT&T (1876–1984)`` handed the model the year of the
+    breakup in the one field no column clamp reaches — the name string.
+    """
+    kept, report = filter_digests(
+        [
+            _digest("machine:bell", 1876, 1984, name="Bell System / AT&T (1876–1984)"),
+        ],
+        HindcastPolicy(pivot_year=PIVOT),
+    )
+    assert "1984" not in kept[0].name
+    assert "1876" in kept[0].name, "a date the pivot year could know survives"
+    assert report["years_masked_in_text"] == 1
+
+
+def test_a_year_in_the_index_function_line_is_masked() -> None:
+    """``function`` is the card's own 2026 prose, and the index renders it."""
+    kept, _ = filter_digests(
+        [_digest("machine:a", 1900, function="Ran the wires until deregulation in 1984.")],
+        HindcastPolicy(pivot_year=PIVOT),
+    )
+    assert "1984" not in kept[0].function
+    assert "withheld" in kept[0].function
+
+
+@pytest.mark.parametrize(
+    ("text", "expect_masked"),
+    [
+        ("founded 1876, broken up 1984", ["1984"]),
+        ("no years here", []),
+        ("1963 is the pivot itself", []),
+        ("a throughput of 19840 units", []),  # five digits: not a year
+    ],
+)
+def test_year_masking_is_narrow(text, expect_masked) -> None:
+    from prime_radiant.trunk.hindcast import mask_post_pivot_years
+
+    masked, count = mask_post_pivot_years(text, PIVOT)
+    assert count == len(expect_masked)
+    for year in expect_masked:
+        assert year not in masked
+
+
 def test_undated_cards_survive_when_the_policy_says_so() -> None:
     kept, report = filter_digests(
         [_digest("machine:undated", None)],
@@ -209,6 +255,27 @@ def test_a_visible_card_keeps_its_past_and_loses_its_future(straddling_db) -> No
     )["result"]
     assert result["t_active_start"] == 1955, "the card is still there"
     assert result["t_active_end"] is None, "its death in 1995 had not happened"
+
+
+def test_a_tool_result_has_its_post_pivot_years_masked(straddling_db) -> None:
+    policy = HindcastPolicy(pivot_year=PIVOT)
+    straddling_db.execute(
+        "UPDATE cards SET name = 'mainframe bureau (1955–1995)' WHERE id = ?",
+        [_MAINFRAME],
+    )
+    result = _dispatch(
+        straddling_db, "cards_active_at", {"year": 1960}, policy
+    )["result"]
+    names = " ".join(str(row.get("name")) for row in result)
+    assert "1995" not in names
+    assert "1955" in names, "a year the pivot could know survives"
+
+
+def test_an_id_is_never_masked(straddling_db) -> None:
+    """Masking a year inside an id would break the citation it carries."""
+    policy = HindcastPolicy(pivot_year=1900)
+    result = _dispatch(straddling_db, "cards_active_at", {"year": 1700}, policy)["result"]
+    assert _JSC_1602 in {row["id"] for row in result}
 
 
 def test_knowing_your_successor_is_knowing_your_future(straddling_db) -> None:

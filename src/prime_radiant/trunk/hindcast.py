@@ -66,6 +66,12 @@ WHAT THIS CLOSES (asserted by tests/test_hindcast_leakage.py)
    the pivot, and edges whose ``t_from`` is after the pivot are dropped.
 5. **The tools' "now".** ``ToolContext.ref_year`` is set to the pivot year on a
    hindcast run, so anything computing "currently" computes it at the pivot.
+6. **Post-pivot years written into text.** Found on the first live 1963 run:
+   the card named ``Bell System / AT&T (1876–1984)`` handed the model the year
+   of the breakup in the one field no column clamp reaches. Four-digit years
+   *after* the pivot are masked in card names, digest function lines and every
+   string a query tool returns; years the pivot could know are untouched, and
+   ids are never masked.
 
 WHAT STILL LEAKS — READ THIS BEFORE QUOTING A LEAGUE NUMBER
 ------------------------------------------------------------
@@ -75,11 +81,23 @@ means re-deriving every card *as it would have been written at the pivot*,
 which is an authoring problem, not a query problem. These remain open, and a
 WS5 report over hindcast cells should caveat them:
 
-* **Prose written in hindsight.** A card's ``description`` / ``target`` is
-  written in 2026 about a machine that started in 1900. It may say "until its
-  displacement in the 1980s", name later machines, or use vocabulary that did
-  not exist at the pivot. Nothing here rewrites prose. This is the largest
-  remaining leak and it is unfixable without an LLM rewrite pass per pivot.
+* **Card ids that encode an end year.** Measured, not hypothetical: on the
+  312-card corpus at pivot 1963, filtering cuts distinct post-pivot years in
+  the packed index from **43 to 3**, and all three survivors are ids —
+  ``place:cairo-1800-2025``, ``place:seoul-1953-2020``,
+  ``place:tokyo-1960-1990``. Place cards are named ``<place>-<start>-<end>``,
+  so a place still running in 2026 announces 2025 in its own id. Ids are the
+  one thing this module must never rewrite (a masked id is a broken citation),
+  so the fix is an id convention, not a filter. Until then a hindcast leaks
+  roughly one end-year per long-lived place card.
+* **Hindsight that carries no digits.** Year masking catches dates; it cannot
+  catch a card named for a brand it did not have yet. The same live run cited
+  ``machine:visa-mastercard-payment-rails`` — legitimately visible (the card
+  starts 1958) but named for the 1976 and 1979 renamings of BankAmericard and
+  Master Charge. Prose has the same problem: "displaced by the personal
+  computer" leaks without a single digit. This is the largest remaining leak
+  and it is an **authoring** problem — unfixable at query time, and only
+  properly fixable by a per-pivot rewrite pass over the corpus.
 * **Tension phases and rupture signals.** ``phase: rupturing`` is a reading of
   the corpus's present. The digest keeps tensions on visible cards because
   removing them would gut the material a prediction stands on; their *phase*
@@ -104,6 +122,7 @@ WS5 report over hindcast cells should caveat them:
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any, Mapping, Sequence
 
@@ -143,6 +162,17 @@ _DATED_LIST_KEYS: tuple[str, ...] = (
 
 #: Cap on ids named in a redaction report — the report travels in the sidecar.
 MAX_REPORTED_IDS = 40
+
+#: A bare four-digit year in free text. Cards are written in 2026 and their
+#: *names* say so: ``Bell System / AT&T (1876–1984)`` puts the 1984 breakup in
+#: front of a model standing in 1963, and no amount of column clamping removes
+#: it, because it is a string. Observed live on the first 1963 prediction run.
+_YEAR_IN_TEXT_RE = re.compile(r"(?<!\d)([12]\d{3})(?!\d)")
+
+#: What a masked year is replaced with. Deliberately visible: the model should
+#: read "there is a date here your year cannot see", not a smooth sentence with
+#: a hole in it.
+YEAR_MASK = "[post-pivot year withheld]"
 
 
 @dataclass(frozen=True)
@@ -189,6 +219,36 @@ def _is_node_id(value: Any) -> bool:
     return isinstance(value, str) and value.startswith(_NODE_PREFIXES)
 
 
+def mask_post_pivot_years(text: str, pivot_year: int) -> tuple[str, int]:
+    """Mask four-digit years after the pivot in free text. ``(text, masked)``.
+
+    The structural filters clamp *columns*; this is for the dates that live in
+    *strings*. Every card was written in 2026, and it shows: a name like
+    ``Bell System / AT&T (1876–1984)`` hands a model standing in 1963 the year
+    of the breakup, in the one field no column clamp touches.
+
+    Deliberately narrow. It masks years **strictly after** the pivot, so every
+    date the pivot year could legitimately know survives, and it never touches
+    a card id (ids are matched and skipped by the caller) because masking one
+    would break the citation it is supposed to carry.
+
+    It does **not** and cannot catch hindsight that carries no digits — a card
+    named for a brand it did not have yet (``Visa / Mastercard Payment Rails``
+    for what was BankAmericard in 1963) reads as clean text. That class of leak
+    is authoring, not querying; see the module docstring.
+    """
+    masked = 0
+
+    def _sub(match: re.Match[str]) -> str:
+        nonlocal masked
+        if int(match.group(1)) <= pivot_year:
+            return match.group(0)
+        masked += 1
+        return YEAR_MASK
+
+    return _YEAR_IN_TEXT_RE.sub(_sub, text), masked
+
+
 # --------------------------------------------------------------------------- #
 # The digest filter — what the packed context is allowed to contain            #
 # --------------------------------------------------------------------------- #
@@ -221,6 +281,7 @@ def filter_digests(
         kept.append(digest)
 
     scrubbed: list[CardDigest] = []
+    years_masked = 0
     for digest in kept:
         update: dict[str, Any] = {}
         if digest.active_to is not None and digest.active_to > policy.pivot_year:
@@ -231,6 +292,16 @@ def filter_digests(
         couplings = [c for c in digest.couplings if c.target_id in visible_ids]
         if len(couplings) != len(digest.couplings):
             update["couplings"] = couplings
+        # The index renders ``function``, which is the card's own prose and is
+        # written in 2026. Clamping the window column and then printing "…until
+        # deregulation in 1984" beside it closes nothing.
+        for field_name in ("name", "function"):
+            value = getattr(digest, field_name, None)
+            if isinstance(value, str) and value:
+                masked_text, count = mask_post_pivot_years(value, policy.pivot_year)
+                if count:
+                    update[field_name] = masked_text
+                    years_masked += count
         scrubbed.append(digest.model_copy(update=update) if update else digest)
 
     report = {
@@ -240,6 +311,7 @@ def filter_digests(
         "cards_dropped": len(dropped),
         "undated_dropped": undated,
         "windows_clamped": clamped,
+        "years_masked_in_text": years_masked,
         "dropped_sample": sorted(dropped)[:MAX_REPORTED_IDS],
     }
     return scrubbed, report
@@ -287,6 +359,7 @@ class _Notes:
     records_dropped: int = 0
     payloads_redacted: int = 0
     fields_clamped: int = 0
+    years_masked: int = 0
     calls_touched: int = 0
     dropped_ids: list[str] = field(default_factory=list)
 
@@ -300,6 +373,7 @@ class _Notes:
             "records_dropped": self.records_dropped,
             "payloads_redacted": self.payloads_redacted,
             "fields_clamped": self.fields_clamped,
+            "years_masked": self.years_masked,
             "dropped_ids": list(self.dropped_ids),
         }
 
@@ -407,6 +481,11 @@ class HindcastRedactor:
                     continue
                 out.append(scrubbed)
             return out, False
+        if isinstance(value, str) and not _is_node_id(value):
+            masked, count = mask_post_pivot_years(value, self.policy.pivot_year)
+            if count:
+                self.notes.years_masked += count
+                return masked, False
         return value, False
 
     def _scrub_mapping(self, record: Mapping[str, Any]) -> tuple[Any, bool]:
@@ -430,6 +509,11 @@ class HindcastRedactor:
 
         out: dict[str, Any] = {}
         for key, value in record.items():
+            # Ids pass through untouched. They were visibility-checked above,
+            # and masking a year inside one would break the citation it carries.
+            if key in _ID_KEYS or key == "edge_id":
+                out[key] = value
+                continue
             # 3 — clamp the parts of a surviving record that reach past the pivot.
             if key in _END_KEYS:
                 clamped = self.policy.clamp_end(value)
