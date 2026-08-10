@@ -17,6 +17,13 @@ Two halves, two files:
 
 Both chains are append-only and self-verifying (:mod:`.chain`).
 
+:mod:`.future` adds the two record kinds that point forward rather than back —
+``emergence`` (a machine that does not exist yet, and what it forms on) and
+``termination`` (a machine alive today, and the window in which it stops being
+one). They seal through the same :func:`~.register.seal` door onto the same
+chain; the module supplies their field shaping and the quality gate that decides
+whether a candidate is judgeable enough to be sealed at all.
+
 Re-exports are lazy (PEP 562). Both submodules are runnable with ``python -m``,
 and eagerly importing them here would make the interpreter load each one twice
 — once as ``prime_radiant.divergence.register``, once as ``__main__`` — which
@@ -44,6 +51,18 @@ _EXPORTS: dict[str, str] = {
     "SealedRecord": "register",
     "load_sealed": "register",
     "seal": "register",
+    "BANDS": "future",
+    "EMERGENCE": "future",
+    "TERMINATION": "future",
+    "Band": "future",
+    "GateResult": "future",
+    "candidate_ref": "future",
+    "emergence_entry": "future",
+    "formation_chains": "future",
+    "load_slate": "future",
+    "quality_gate": "future",
+    "slate_summary": "future",
+    "termination_entry": "future",
     "PENDING": "review",
     "RENDERED_IRRELEVANT": "review",
     "RIGHT": "review",
@@ -57,6 +76,20 @@ _EXPORTS: dict[str, str] = {
 
 if TYPE_CHECKING:  # pragma: no cover - import-time typing only
     from .chain import ChainReport, verify_chain
+    from .future import (
+        BANDS,
+        EMERGENCE,
+        TERMINATION,
+        Band,
+        GateResult,
+        candidate_ref,
+        emergence_entry,
+        formation_chains,
+        load_slate,
+        quality_gate,
+        slate_summary,
+        termination_entry,
+    )
     from .register import (
         DEFAULT_PUBLISH_THRESHOLD,
         STATUS_PUBLISHED,
