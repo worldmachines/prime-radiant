@@ -18,6 +18,11 @@ What is load-bearing, and therefore tested:
   page, and the counts are the only thing this edition asks to be judged on.
 * **The chain gate.** A page built on a registry that does not verify is worse
   than no page, so the build must refuse rather than degrade.
+* **Wayfinding.** The edition is one page and most of it is census. The rail,
+  the in-section jump bars and the cross-reference graph are what make that
+  readable, and every one of them is a promise about an anchor. A dead internal
+  link in a book that cannot be edited after sealing is the worst kind of typo,
+  so the suite proves there are none — in both directions.
 """
 
 from __future__ import annotations
@@ -43,7 +48,14 @@ CARD_TARGET = "machine:fixture-target-2010"
 CARD_OTHER = "machine:fixture-other-1850"
 
 EMERGENCE_ID = "future:near:fixture-commons"
+#: A second arrival, standing on the first. It is what gives the fixture a
+#: formation chain — and therefore a §II descent, a back-link from the parent
+#: entry, and a candidate-parent link to resolve.
+EMERGENCE2_ID = "future:mid:fixture-successor"
 TERMINATION_ID = "future:termination:fixture-target-2010"
+#: A second ending, on the card the arrivals declare as substrate. Without it
+#: nothing in the fixture exercises the calendar → necrology cross-link.
+TERMINATION2_ID = "future:termination:fixture-parent-1900"
 HOLDOUT_ID = "holdout:pf-fixture-2030"
 
 #: One of the traces the page quotes. Reusing the real id keeps the fixture
@@ -180,6 +192,63 @@ def _emergence() -> dict[str, Any]:
     }
 
 
+def _emergence_second() -> dict[str, Any]:
+    """A mid-band arrival standing on the near-band one, plus a doomed card."""
+    record = _emergence()
+    record.update(
+        {
+            "entry_id": EMERGENCE2_ID,
+            "content_hash": "3" * 64,
+            "sealed_at": "2026-08-10T06:58:11.100000+00:00",
+            "label": "The Fixture Successor",
+            "claim": "By 2120 the fixture successor meters the commons that metered the substrate.",
+            "text": "The fixture successor forms on the commons.",
+            "formed_on": ["candidate:" + EMERGENCE_ID, CARD_PARENT],
+            "triggers": [],
+            "window": {"opens_by": 2085, "closes_by": 2120},
+            "horizon_year": 2100,
+            "review_date": "2120-12-31",
+            "atlas_view": None,
+            "source": {
+                "band": "mid",
+                "grounding": "cite_markers",
+                "brief_id": "brief:LM:fixture_load:compounding",
+                "trace_id": TRACE_ID,
+            },
+            "sidecar": {"prime_movers": [], "tensions": [], "publication": {"notice": "", "published": False}},
+            "notes": "Fixture slate, mid band.",
+        }
+    )
+    return record
+
+
+def _termination_second() -> dict[str, Any]:
+    """The ending of the card both arrivals declare as substrate."""
+    record = _termination()
+    record.update(
+        {
+            "entry_id": TERMINATION2_ID,
+            "content_hash": "4" * 64,
+            "sealed_at": "2026-08-10T07:52:02.400000+00:00",
+            "label": "The zombie parent",
+            "claim": "By 2044 the fixture parent is plumbing nobody maintains.",
+            "text": f"The fixture parent [cite_machine:{CARD_PARENT}] persists as plumbing.",
+            "mode": "zombie",
+            "target_card_id": CARD_PARENT,
+            "successor_hint": CARD_TARGET,
+            "triggers": [],
+            "window": {"opens_by": 2036, "closes_by": 2044},
+            "horizon_year": 2036,
+            "review_date": "2044-12-31",
+            "atlas_view": None,
+            "cited_card_ids": [CARD_PARENT],
+            "source": {"band": "termination", "grounding": "cite_markers", "brief_id": None},
+            "notes": "Fixture slate, second termination.",
+        }
+    )
+    return record
+
+
 def _termination() -> dict[str, Any]:
     return {
         "entry_id": TERMINATION_ID,
@@ -239,7 +308,13 @@ def fixture_root(tmp_path: Path) -> Path:
 
     registry = root / "data" / "ledger" / "registry.jsonl"
     registry.touch()
-    for payload in (_holdout(), _emergence(), _termination()):
+    for payload in (
+        _holdout(),
+        _emergence(),
+        _termination(),
+        _emergence_second(),
+        _termination_second(),
+    ):
         append_record(registry, payload)
 
     atlas = root / "site" / "atlas" / "data"
@@ -299,10 +374,12 @@ def fixture_root(tmp_path: Path) -> Path:
     )
     _write(
         atlas / "machines.json",
+        # Initials chosen to fall in different letter groups, so the census's
+        # A–Z bar has to prove it prints only the letters that exist.
         [
-            {"id": CARD_PARENT, "name": "Fixture Parent (1900)", "line": "a parent"},
+            {"id": CARD_PARENT, "name": "Ansible Parent (1900)", "line": "a parent"},
             {"id": CARD_TARGET, "name": "Fixture Target (2010)", "line": "a target"},
-            {"id": CARD_OTHER, "name": "Fixture Other (1850)", "line": "another"},
+            {"id": CARD_OTHER, "name": "Zenith Other (1850)", "line": "another"},
         ],
     )
 
@@ -515,6 +592,224 @@ def test_the_ephemeris_stays_a_chart_at_necrology_scale() -> None:
     sparse = dense[:12]
     small = ba.ephemeris(None, above=[], below=sparse, label="sparse")  # type: ignore[arg-type]
     assert 'stroke-width="2.0"' in small, "a sparse ephemeris keeps its full-weight bars"
+
+
+# --------------------------------------------------------------------------- #
+# Wayfinding                                                                   #
+# --------------------------------------------------------------------------- #
+
+_ID_RE = re.compile(r'\sid="([^"]+)"')
+_FRAGMENT_RE = re.compile(r'href="#([^"]+)"')
+
+
+def _ids(page: str) -> list[str]:
+    return _ID_RE.findall(page)
+
+
+def _fragments(page: str) -> list[str]:
+    return _FRAGMENT_RE.findall(page)
+
+
+def test_no_internal_link_is_dead(fixture_root: Path) -> None:
+    """Every ``href="#…"`` on the page resolves to an id on the same page.
+
+    This is the whole warrant for the cross-reference layer. The forward links
+    (an entry naming its substrate) and the back-links (the substrate naming the
+    entries that stand on it) are generated from one index, so if that index
+    ever emits an anchor for a record the page does not render, it shows up
+    here rather than under the reader's cursor.
+    """
+    page = ba.build(fixture_root)
+    ids = set(_ids(page))
+    dead = sorted(set(_fragments(page)) - ids)
+    assert dead == [], f"dead internal links: {dead}"
+
+
+def test_every_record_has_exactly_one_canonical_anchor(fixture_root: Path) -> None:
+    """One record, one id — including the holdouts, which had none."""
+    page = ba.build(fixture_root)
+    ids = _ids(page)
+    for entry_id in (
+        EMERGENCE_ID,
+        EMERGENCE2_ID,
+        TERMINATION_ID,
+        TERMINATION2_ID,
+        HOLDOUT_ID,
+    ):
+        assert ids.count(entry_id) == 1, f"{entry_id} is not anchored exactly once"
+    assert len(ids) == len(set(ids)), "duplicate ids would make a fragment ambiguous"
+
+
+def test_the_rail_carries_six_stations_and_a_way_back(fixture_root: Path) -> None:
+    """The rail is the persistent nav, and it is a scale: widths are shares."""
+    page = ba.build(fixture_root)
+    rail = page[page.index('<nav class="alm-rail"') : page.index("</header>")]
+    for anchor, numeral, name, _abbr in ba.SECTIONS:
+        assert f'alm-rail__stn--{anchor}" href="#{anchor}"' in rail
+        assert f">{numeral}</span>" in rail
+        assert name in rail
+    # the top affordance, small and persistent because it rides in the rail
+    assert 'href="#main"' in rail
+    assert 'id="main"' in page
+
+    shares = [int(pct) for pct in re.findall(r'alm-rail__pct">(\d+)%<', rail)]
+    assert len(shares) == len(ba.SECTIONS)
+    assert sum(shares) == pytest.approx(100, abs=3), "the segments must read as a whole"
+    grows = [int(g) for g in re.findall(r"flex-grow:(\d+)", rail)]
+    assert sum(grows) == pytest.approx(1000, abs=6)
+
+
+def test_the_rail_is_a_scale_not_six_equal_tabs(fixture_root: Path) -> None:
+    """Segment width is the section's share of the text, so the rail is a minimap.
+
+    Six equal tabs would be a menu. The claim this nav makes is proportional —
+    that you can see how much book is behind each numeral before you go there —
+    so the ranking of the segments must match the ranking of the sections.
+    """
+    page = ba.build(fixture_root)
+    rail = page[page.index('<nav class="alm-rail"') : page.index("</header>")]
+    grows = {
+        anchor: int(grow)
+        for anchor, grow in re.findall(
+            r'alm-rail__stn--(\w+)" href="#\w+" style="flex-grow:(\d+)"', rail
+        )
+    }
+    assert set(grows) == {anchor for anchor, _, _, _ in ba.SECTIONS}
+
+    bounds = [page.index(f'id="{anchor}"') for anchor, _, _, _ in ba.SECTIONS]
+    bounds.append(page.index('<footer class="page-footer">'))
+    measured = {
+        anchor: ba.text_length(page[bounds[i] : bounds[i + 1]])
+        for i, (anchor, _, _, _) in enumerate(ba.SECTIONS)
+    }
+    by_rail = sorted(grows, key=lambda a: (-grows[a], a))
+    by_text = sorted(measured, key=lambda a: (-measured[a], a))
+    assert by_rail == by_text, "the rail's geometry must rank the sections as they are"
+
+
+def test_the_rail_lights_by_target_without_script(fixture_root: Path) -> None:
+    """Progressive by construction: no script at all, on any page of this book."""
+    page = ba.build(fixture_root)
+    assert "<script" not in page.lower()
+    for anchor, _, _, _ in ba.SECTIONS:
+        # the section itself, and anything the reader jumped to inside it
+        assert f"body:has(#{anchor}:target)" in page
+        assert re.search(rf"body:has\(#{anchor} +:target\)", page), anchor
+
+
+def test_the_az_bar_prints_only_letters_that_exist(fixture_root: Path) -> None:
+    """A jump bar with dead letters in it is a bar that lies about the census."""
+    page = ba.build(fixture_root)
+    bar = page[page.index('class="alm-jump alm-jump--az"') :]
+    bar = bar[: bar.index("</nav>")]
+    letters = re.findall(r'href="#census-([a-z]+)">([A-Z])<', bar)
+    assert [letter for _, letter in letters] == ["A", "F"], letters
+    # the fixture has no B, and so the bar must not offer one
+    assert 'href="#census-b"' not in page
+    for anchor, _ in letters:
+        assert f'id="census-{anchor}"' in page
+    # and the finding aid is not folded behind a disclosure triangle, which is
+    # the navigation problem rather than the solution
+    assert "<details" not in page
+
+
+def test_in_section_jump_bars_exist_for_the_long_sections(fixture_root: Path) -> None:
+    """Bands in I, chains in II, A–Z and decades in III, parts in the appendix."""
+    page = ba.build(fixture_root)
+    for cls, section in (
+        ("alm-jump--bands", "calendar"),
+        ("alm-jump--chains", "lineages"),
+        ("alm-jump--az", "necrology"),
+        ("alm-jump--decades", "necrology"),
+        ("alm-jump--parts", "appendix"),
+    ):
+        assert cls in page, f"{cls} missing"
+        block = page[page.index(f'id="{section}"') :]
+        assert cls in block[: block.index("</section>") + 10], f"{cls} not inside {section}"
+    assert 'href="#band-near"' in page and 'id="band-near"' in page
+    assert 'href="#decade-2030"' in page and 'id="decade-2030"' in page
+
+
+def test_the_cross_link_graph_runs_both_ways(fixture_root: Path) -> None:
+    """Forward from a record, and back to it.
+
+    The fixture is arranged so each edge the page can draw is drawn once: an
+    arrival stands on a card the necrology condemns; a second arrival stands on
+    the first; a termination's successor names a machine with its own record.
+    """
+    page = ba.build(fixture_root)
+    calendar = _slice(page, "calendar", "lineages")
+    lineages = _slice(page, "lineages", "necrology")
+    necrology = _slice(page, "necrology", "record")
+
+    # I → III: a card in "born from" carries the record that ends it
+    assert f'href="#{TERMINATION2_ID}"' in calendar
+    # I → I: a hypothetical parent links to the arrival it names
+    assert f'href="#{EMERGENCE_ID}"' in calendar
+    # I → II: the entry says which descent it is a step in
+    assert f'href="#{ba.descent_anchor(EMERGENCE_ID)}"' in calendar
+    assert f'id="{ba.descent_anchor(EMERGENCE_ID)}"' in lineages
+    # II → I and II → III: the walk's names and its opening cards
+    assert f'href="#{EMERGENCE_ID}"' in lineages
+    assert f'href="#{TERMINATION2_ID}"' in lineages
+    # III → I: the machine's ending names the arrivals that stand on it
+    assert f'href="#{EMERGENCE_ID}"' in necrology
+    # III → III: a successor hint that names a machine with a record of its own
+    assert f'href="#{TERMINATION_ID}"' in necrology
+    # every ephemeris bar is the record it stands for
+    assert f'class="alm-eph__mark" href="#{EMERGENCE_ID}"' in page
+    # and the appendix's watchlist names its records rather than just listing them
+    appendix = page[page.index('id="appendix"') :]
+    assert f'href="#{EMERGENCE_ID}"' in appendix
+
+
+def test_cross_references_name_the_section_they_land_in(fixture_root: Path) -> None:
+    """A link that says III before its label is a cross-reference, not a trapdoor."""
+    page = ba.build(fixture_root)
+    assert '<span class="alm-xref__sec">III</span>' in page
+    assert '<span class="alm-xref__sec">I</span>' in page
+    assert '<span class="alm-xref__sec">II</span>' in page
+
+
+def test_nothing_new_can_push_the_page_sideways(fixture_root: Path) -> None:
+    """The 360px pass, guarded structurally.
+
+    A layout test needs a browser, but the two ways this page could acquire a
+    horizontal scrollbar are checkable from the stylesheet: a fixed pixel floor
+    outside a scroll container, and a nav row that cannot shrink. The ephemeris
+    is the one declared floor and it lives inside ``.alm-ephwrap``, which
+    scrolls; the rail shrinks because its cells clip rather than push.
+    """
+    page = ba.build(fixture_root)
+    style = page[page.index("<style>") : page.index("</style>")]
+
+    floors = re.findall(r"min-width:\s*(\d+)px", style)
+    assert floors == ["640"], f"a new fixed width floor appeared: {floors}"
+    assert ".alm-ephwrap { overflow-x: auto; }" in style
+
+    rail = style[style.index(".alm-rail__stn {") :]
+    rail = rail[: rail.index("}")]
+    assert "min-width: 0" in rail and "overflow: hidden" in rail
+    # and the rail sheds its labels before it could ever need to wrap
+    for query in ("max-width: 62rem", "max-width: 52rem", "max-width: 34rem"):
+        assert f"@media ({query})" in style
+
+
+def test_anchors_clear_the_sticky_header(fixture_root: Path) -> None:
+    """Two sticky rows now, so a jump has to land below both of them."""
+    page = ba.build(fixture_root)
+    assert "scroll-padding-top: var(--alm-stick)" in page
+    assert "scroll-margin-top: calc(var(--alm-stick) + 1rem)" in page
+
+
+def test_census_letter_grouping_is_pure_and_sorted() -> None:
+    """The grouping helper decides the bar, so it is tested on its own terms."""
+    assert ba.initial_of("Ansible Parent (1900)") == "A"
+    assert ba.initial_of("  ¡zebra") == "Z"
+    assert ba.initial_of("2010 platform") == "P"
+    assert ba.initial_of("1234") == "#"
+    assert ba.letter_anchor("A") == "census-a"
+    assert ba.letter_anchor("#") == "census-other"
 
 
 def _slice(page: str, start_anchor: str, end_anchor: str) -> str:

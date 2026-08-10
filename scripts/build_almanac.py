@@ -544,6 +544,15 @@ def _bars(records: Iterable[Mapping[str, Any]]) -> list[tuple[float, float, str]
     return out
 
 
+def eph_title(record: Mapping[str, Any]) -> str:
+    """What a bar says when you point at it."""
+    name = str(record.get("label") or "").strip()
+    if not name:
+        name = short_id(str(record.get("entry_id") or ""))
+    window = window_label(record)
+    return f"{name} · {window}" if window else name
+
+
 def ephemeris(
     alm: Almanac,
     *,
@@ -552,15 +561,28 @@ def ephemeris(
     lit: bool = False,
     axis: bool = True,
     label: str = "",
+    link: bool = True,
 ) -> str:
     """The signature instrument: sealed windows on a declared, compressed axis.
 
     Nothing on it is lit, because nothing is armed. That is the drawing's whole
     argument, and the reader's position marker is the only cyan on the page's
     largest object.
+
+    Every bar is also the record it stands for: it carries the record's name as
+    a tooltip and jumps to its entry when clicked, which turns the map of the
+    tour into a way of taking it. The links are held out of the accessibility
+    tree — the ``role="img"`` on the drawing already prunes them — because each
+    one is duplicated by a real text link in the calendar or the census, and 300
+    unlabelled tab stops in a chart is not an affordance.
     """
     rows_a, n_a = pack(_bars(above))
     rows_b, n_b = pack(_bars(below))
+    titles = {
+        str(record["entry_id"]): eph_title(record)
+        for record in (*above, *below)
+        if record.get("entry_id")
+    }
     # Adaptive pitch. At the first edition's ~20 termination windows a 5px lane
     # pitch is right. The full necrology puts 200-plus death windows below the
     # axis, nearly all of them overlapping in 2030–2100, so the greedy packer
@@ -594,17 +616,35 @@ def ephemeris(
             f'stroke="var(--graticule-major)" stroke-width="1"/>'
         )
 
-    for x0, x1, key in sorted(_bars(above), key=lambda b: b[2]):
-        y = axis_y - 8.0 - rows_a[key] * pitch
-        parts.append(
+    # A wider, invisible companion stroke makes a hairline bar clickable — but
+    # only where the lanes are far enough apart that it cannot steal a
+    # neighbour's click. At necrology density the bars are 1.2px apart and the
+    # alphabetical census is the finding aid, not the chart.
+    hit_w = pitch - 0.4 if pitch >= 3.0 else 0.0
+
+    def bar(x0: float, x1: float, key: str, y: float, dash: str) -> str:
+        line = (
             f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" '
-            f'stroke="{stroke}" stroke-width="{bar_w:.1f}"/>'
+            f'stroke="{stroke}" stroke-width="{bar_w:.1f}"{dash}/>'
         )
-    for x0, x1, key in sorted(_bars(below), key=lambda b: b[2]):
-        y = axis_y + 8.0 + rows_b[key] * pitch
-        parts.append(
+        if not link:
+            return line
+        hit = (
             f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" '
-            f'stroke="{stroke}" stroke-width="{bar_w:.1f}" stroke-dasharray="3 2"/>'
+            f'stroke="transparent" stroke-width="{hit_w:.1f}"/>'
+            if hit_w
+            else ""
+        )
+        return (
+            f'<a class="alm-eph__mark" href="#{esc(key)}" tabindex="-1">'
+            f"<title>{esc(titles.get(key, key))}</title>{hit}{line}</a>"
+        )
+
+    for x0, x1, key in sorted(_bars(above), key=lambda b: b[2]):
+        parts.append(bar(x0, x1, key, axis_y - 8.0 - rows_a[key] * pitch, ""))
+    for x0, x1, key in sorted(_bars(below), key=lambda b: b[2]):
+        parts.append(
+            bar(x0, x1, key, axis_y + 8.0 + rows_b[key] * pitch, ' stroke-dasharray="3 2"')
         )
 
     parts.append(
@@ -844,6 +884,161 @@ def lineage_forest(alm: Almanac) -> tuple[list[str], dict[str, list[str]], dict[
     return roots, dict(children), index
 
 
+#: Reading order, as the rail and the cross-references both use it. One tuple
+#: per station: the section's anchor, its numeral, the name it is called by, and
+#: the abbreviation the narrow rail falls back to.
+SECTIONS: tuple[tuple[str, str, str, str], ...] = (
+    ("calendar", "I", "What arrives", "arrives"),
+    ("lineages", "II", "The descents", "descents"),
+    ("necrology", "III", "What ends", "ends"),
+    ("record", "IV", "The record", "record"),
+    ("appendix", "A", "The instrument", "instrument"),
+    ("colophon", "B", "Colophon", "colophon"),
+)
+
+#: Which section each kind of record is printed in. A record is rendered in
+#: exactly one of them; everywhere else it is a cross-reference.
+SECTION_OF_KIND = {
+    "emergence": "calendar",
+    "termination": "necrology",
+    "prediction": "record",
+}
+
+NUMERAL_OF_SECTION = {anchor: numeral for anchor, numeral, _, _ in SECTIONS}
+
+
+def initial_of(name: str) -> str:
+    """The letter a census entry files under. Non-alphabetic names file under #."""
+    for char in name:
+        if char.isalpha():
+            return char.upper()
+    return "#"
+
+
+def letter_anchor(letter: str) -> str:
+    return f"census-{letter.lower()}" if letter != "#" else "census-other"
+
+
+def census_groups(alm: Almanac, linker: Linker) -> list[tuple[str, list[dict[str, Any]]]]:
+    """The necrology's alphabetical index, grouped by initial.
+
+    Only letters that have an entry get a group — and therefore only they get a
+    link in the A–Z bar. A jump bar with dead letters in it is a bar that lies
+    about the census.
+    """
+    buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for record in alm.terminations:
+        name = linker.name(str(record.get("target_card_id") or ""))
+        buckets[initial_of(name)].append(record)
+    for letter in buckets:
+        buckets[letter].sort(
+            key=lambda r: (
+                linker.name(str(r.get("target_card_id") or "")).lower(),
+                r["entry_id"],
+            )
+        )
+    return [(letter, buckets[letter]) for letter in sorted(buckets)]
+
+
+@dataclass
+class Crossrefs:
+    """The page's own citation graph, resolved once before anything renders.
+
+    Every internal link the almanac prints is drawn from this index, which is
+    what lets the build promise there are no dead ones: an anchor is emitted
+    only for a record the same index knows will be rendered, under the id that
+    record will carry. It also runs backwards — ``substrate_for`` and
+    ``stands_on`` are the inverses of ``formed_on`` — so an entry can say where
+    else it is spoken about, and the reader can walk the graph either way.
+    """
+
+    section: dict[str, str] = field(default_factory=dict)
+    label: dict[str, str] = field(default_factory=dict)
+    window: dict[str, str] = field(default_factory=dict)
+    #: card id → the termination record that ends it
+    ends_at: dict[str, str] = field(default_factory=dict)
+    #: card id → emergence records that declare it as formation substrate
+    substrate_for: dict[str, list[str]] = field(default_factory=dict)
+    #: emergence entry → emergence records that name it as a hypothetical parent
+    stands_on: dict[str, list[str]] = field(default_factory=dict)
+    #: entry → the descent walks it appears in, by root entry id
+    chains: dict[str, list[str]] = field(default_factory=dict)
+    #: entries with at least one vouched condition on the appendix watchlist
+    watchlist: set[str] = field(default_factory=set)
+    #: entries printed a second time in the appendix's nearest-windows block
+    nearest: set[str] = field(default_factory=set)
+    #: termination entry → the census letter group it files under
+    letter: dict[str, str] = field(default_factory=dict)
+
+    def numeral(self, entry_id: str) -> str:
+        return NUMERAL_OF_SECTION.get(self.section.get(entry_id, ""), "")
+
+    def known(self, entry_id: str) -> bool:
+        return entry_id in self.section
+
+
+def descent_anchor(root_id: str) -> str:
+    return f"descent-{root_id}"
+
+
+def crossrefs(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> Crossrefs:
+    refs = Crossrefs()
+    for record in alm.records:
+        entry_id = str(record["entry_id"])
+        refs.section[entry_id] = SECTION_OF_KIND.get(str(record["kind"]), "")
+        target = str(record.get("target_card_id") or "")
+        refs.label[entry_id] = str(
+            record.get("label")
+            or (linker.name(target) if target else "")
+            or short_id(entry_id)
+        )
+        refs.window[entry_id] = window_label(record) or str(
+            record.get("review_date") or ""
+        )
+        if record["kind"] == "termination" and target:
+            refs.ends_at.setdefault(target, entry_id)
+
+    substrate: dict[str, list[str]] = defaultdict(list)
+    stands_on: dict[str, list[str]] = defaultdict(list)
+    for record in sorted(alm.emergence, key=order_key):
+        entry_id = str(record["entry_id"])
+        for ref in record.get("formed_on") or []:
+            if ref.startswith("candidate:"):
+                parent = ref[len("candidate:") :]
+                if parent in refs.section:
+                    stands_on[parent].append(entry_id)
+            else:
+                substrate[ref].append(entry_id)
+    refs.substrate_for = {k: v for k, v in sorted(substrate.items())}
+    refs.stands_on = {k: v for k, v in sorted(stands_on.items())}
+
+    roots, children, _ = lineage_forest(alm)
+    chains: dict[str, list[str]] = defaultdict(list)
+    for root in roots:
+        seen: set[str] = set()
+        stack = [root]
+        while stack:
+            node = stack.pop()
+            if node in seen:
+                continue
+            seen.add(node)
+            stack.extend(children.get(node, []))
+        for node in sorted(seen):
+            chains[node].append(root)
+    refs.chains = {k: v for k, v in sorted(chains.items())}
+
+    for group in (census["by_mover"], census["by_tension"]):
+        for triggers in group.values():
+            for trigger in triggers:
+                refs.watchlist.add(str(trigger["entry_id"]))
+    refs.nearest = {str(r["entry_id"]) for r in sorted(alm.slate, key=order_key)[:6]}
+
+    for letter, group in census_groups(alm, linker):
+        for record in group:
+            refs.letter[str(record["entry_id"])] = letter_anchor(letter)
+    return refs
+
+
 def top_brief_per_era(alm: Almanac) -> list[dict[str, Any]]:
     best: dict[str, dict[str, Any]] = {}
     for brief in sorted(alm.briefs, key=lambda b: (b["rank"], b["id"])):
@@ -919,6 +1114,106 @@ def section_head(number: str, title: str, gloss: str, *, anchor: str) -> str:
     )
 
 
+def xref(numeral: str, href: str, text: str, *, title: str = "") -> str:
+    """A cross-reference, carrying the section it lands in.
+
+    The book already numbers its parts, so a link that says <em>III</em> before
+    its label tells the reader where they are about to be sent — which is the
+    difference between a cross-reference and a trapdoor.
+    """
+    attrs = f' title="{esc(title)}"' if title else ""
+    mark = f'<span class="alm-xref__sec">{esc(numeral)}</span>' if numeral else ""
+    return f'<a class="alm-xref" href="#{esc(href)}"{attrs}>{mark}{esc(text)}</a>'
+
+
+def jump_bar(items: Sequence[tuple[str, str]], *, key: str, label: str, cls: str = "") -> str:
+    """A row of in-section jumps. Only ever built from anchors that exist."""
+    if not items:
+        return ""
+    links = "".join(
+        f'<a class="alm-jump__to" href="#{esc(href)}">{text}</a>' for href, text in items
+    )
+    classes = f"alm-jump {cls}".strip()
+    return (
+        f'<nav class="{classes}" aria-label="{esc(label)}">'
+        f'<span class="alm-jump__key">{esc(key)}</span>{links}</nav>'
+    )
+
+
+def appears_in(entry_id: str, refs: Crossrefs, *, limit: int = 3) -> str:
+    """Where else on this page this record is spoken about.
+
+    The forward links (a descent naming a candidate, an entry naming its
+    substrate) were always there. Without the reverse the reader could only
+    walk the graph downhill, which is half a graph.
+    """
+    links: list[str] = []
+    for root in refs.chains.get(entry_id, [])[:limit]:
+        links.append(
+            xref(
+                "II",
+                descent_anchor(root),
+                f"descent from {refs.label.get(root, short_id(root))}",
+                title="the formation chain this record is a step in",
+            )
+        )
+    for child in refs.stands_on.get(entry_id, [])[:limit]:
+        links.append(
+            xref(
+                "I",
+                child,
+                f"{refs.label.get(child, short_id(child))} stands on it",
+                title="a later arrival that names this record as substrate",
+            )
+        )
+    letter = refs.letter.get(entry_id)
+    if letter:
+        links.append(
+            xref("III", letter, "census", title="this machine in the alphabetical census")
+        )
+    if entry_id in refs.watchlist:
+        links.append(
+            xref("A", "watch-movers", "watchlist", title="its conditions, with their sources")
+        )
+    if entry_id in refs.nearest:
+        links.append(
+            xref("A", "watch-nearest", "condition by condition", title="printed again in full in the appendix")
+        )
+    if not links:
+        return ""
+    return (
+        '<p class="alm-entry__xrefs"><span class="alm-key">also appears in</span>'
+        + "".join(links)
+        + "</p>"
+    )
+
+
+def ends_at_link(card_id: str, refs: Crossrefs) -> str:
+    """A card that the necrology condemns, linked to the record that condemns it."""
+    entry_id = refs.ends_at.get(card_id)
+    if not entry_id:
+        return ""
+    return xref(
+        "III",
+        entry_id,
+        f"ends {refs.window.get(entry_id, '')}".strip(),
+        title=f"{refs.label.get(entry_id, '')} — its termination record",
+    )
+
+
+def substrate_links(card_id: str, refs: Crossrefs, *, limit: int = 4) -> list[str]:
+    """The arrivals that stand on a given card."""
+    return [
+        xref(
+            "I",
+            entry_id,
+            refs.label.get(entry_id, short_id(entry_id)),
+            title="an arrival that declares this machine as formation substrate",
+        )
+        for entry_id in refs.substrate_for.get(card_id, [])[:limit]
+    ]
+
+
 def quote_block(quote: Mapping[str, Any] | None, linker: Linker, *, verse: bool = False) -> str:
     """A run, quoted, with its apparatus underneath.
 
@@ -952,21 +1247,40 @@ def quote_block(quote: Mapping[str, Any] | None, linker: Linker, *, verse: bool 
     )
 
 
-def formed_on_list(record: Mapping[str, Any], linker: Linker, index: Mapping[str, Any]) -> str:
-    """Real parents solid, hypothetical parents dashed. Line style is the tell."""
+def formed_on_list(
+    record: Mapping[str, Any],
+    linker: Linker,
+    index: Mapping[str, Any],
+    refs: Crossrefs | None = None,
+) -> str:
+    """Real parents solid, hypothetical parents dashed. Line style is the tell.
+
+    A real parent that the necrology also condemns carries its ending beside
+    it, because a machine descending from a machine with a death window is the
+    tour's whole argument and the reader should be able to step straight to it.
+    """
     items: list[str] = []
     for ref in record.get("formed_on") or []:
         if ref.startswith("candidate:"):
             target = ref[len("candidate:") :]
             parent = index.get(target)
-            label = parent.get("label") if parent else short_id(target)
+            if parent is None:
+                # A candidate the slate never sealed. Printing a link to it
+                # would be a dead anchor dressed as a lineage.
+                items.append(
+                    f'<span class="alm-parent alm-parent--candidate '
+                    f'alm-parent--unsealed" title="named as substrate but not '
+                    f'sealed in this edition">{esc(short_id(target))}</span>'
+                )
+                continue
             items.append(
                 f'<a class="alm-parent alm-parent--candidate" href="#{esc(target)}">'
-                f"{esc(label)}</a>"
+                f"{esc(parent.get('label') or short_id(target))}</a>"
             )
         else:
+            ends = ends_at_link(ref, refs) if refs else ""
             items.append(
-                f'<span class="alm-parent alm-parent--card">{linker.card(ref)}</span>'
+                f'<span class="alm-parent alm-parent--card">{linker.card(ref)}{ends}</span>'
             )
     if not items:
         return ""
@@ -1128,6 +1442,12 @@ def render_hero(alm: Almanac, census: Mapping[str, Any]) -> str:
 
     <nav class="alm-toc" aria-label="Contents">
       <p class="alm-toc__title">Contents</p>
+      <p class="alm-toc__gloss alm-toc__note">
+        The rail at the top of the window carries these six as a scale: each segment is as
+        wide as that section&rsquo;s share of the edition, so the necrology looks like the
+        two-thirds of the book it is. It stays there while you read, and the lit segment is
+        wherever you last jumped.
+      </p>
       <ol class="alm-toc__list">
         <li><a href="#calendar"><span class="alm-toc__num">I</span><span class="alm-toc__name">What arrives</span><span class="alm-toc__gloss">{len(alm.emergence)} machines that do not exist yet, in the order they could appear</span></a></li>
         <li><a href="#lineages"><span class="alm-toc__num">II</span><span class="alm-toc__name">The descents</span><span class="alm-toc__gloss">chains walked from a machine you can name to its distant descendant</span></a></li>
@@ -1252,7 +1572,7 @@ def render_position(alm: Almanac, linker: Linker) -> str:
       movers among {len(alm.movers)}. The whole future slate stands on {len(slate_movers)} of them.
     </p>
 
-    <h3 class="alm-h3">The top-ranked brief in each era</h3>
+    <h3 class="alm-h3" id="position-briefs">The top-ranked brief in each era</h3>
     <p class="alm-note">
       Briefs are the WS1 ledger&rsquo;s ranked questions — one integrable mover, the machines
       carrying it, and the tensions it is paired with. {len(alm.briefs)} exist, twelve per era,
@@ -1262,7 +1582,7 @@ def render_position(alm: Almanac, linker: Linker) -> str:
     </p>
     <ol class="alm-briefs">{"".join(era_rows)}</ol>
 
-    <h3 class="alm-h3">The quantities that accumulate toward discharge</h3>
+    <h3 class="alm-h3" id="position-movers">The quantities that accumulate toward discharge</h3>
     <p class="alm-note">
       Every mover here is integrable. <em>Doubles in</em> is the fitted doubling time in years,
       where one was fitted; <em>bound</em> is the declared ceiling the quantity is running at.
@@ -1298,13 +1618,15 @@ def render_position(alm: Almanac, linker: Linker) -> str:
     <div class="alm-phasebar" role="img" aria-label="{esc(", ".join(f"{phase_counts.get(p, 0)} {p}" for p in TENSION_PHASE_ORDER))}">{"".join(bar_parts)}</div>
     <ul class="alm-phaselgs">{legend}</ul>
 
-    <h3 class="alm-h3">The eight the slate leans on hardest</h3>
+    <h3 class="alm-h3" id="position-tensions">The eight the slate leans on hardest</h3>
     <ol class="alm-tensions">{"".join(tension_rows)}</ol>
 </div>
 """
 
 
-def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> str:
+def render_appendix(
+    alm: Almanac, linker: Linker, census: Mapping[str, Any], refs: Crossrefs
+) -> str:
     """The instrument reading, demoted to the back of the book.
 
     The first edition led on ``0 of 216 conditions armed``. That number is
@@ -1337,7 +1659,18 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
         var_cls = voucher.split("pm:", 1)[-1]
         var, _, cls = var_cls.rpartition(":")
         thresholds = sorted({str(t.get("threshold") or "").strip() for t in triggers} - {""})
-        watchers = sorted({t["label"] or t["entry_id"] for t in triggers})
+        # Each watcher is a record on this same slate, so it is printed as a
+        # link back to its entry rather than as a name the reader has to go
+        # hunting for. Deduped on entry id, ordered by the name shown.
+        watchers = sorted(
+            {(str(t["label"] or t["entry_id"]), str(t["entry_id"])) for t in triggers}
+        )
+        watcher_links = "".join(
+            xref(refs.numeral(entry_id), entry_id, name, title="the record this condition belongs to")
+            if refs.known(entry_id)
+            else f'<span class="alm-xref alm-xref--flat">{esc(name)}</span>'
+            for name, entry_id in watchers
+        )
         mover_rows.append(
             f'<li class="alm-watch">'
             f'<p class="alm-watch__var">{trigger_box(False)}<code>{esc(var)}</code>'
@@ -1347,7 +1680,7 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
             f'<p class="alm-watch__thresh"><span class="alm-key">thresholds</span>'
             f'{linker.prose(" · ".join(thresholds)) if thresholds else "—"}</p>'
             f'<p class="alm-watch__who"><span class="alm-key">watched by</span>'
-            f'{esc(", ".join(watchers))}</p>'
+            f"{watcher_links}</p>"
             f"</li>"
         )
 
@@ -1388,12 +1721,21 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
             f"{trigger_rows(record, linker, alm)}"
             f'<p class="alm-entry__disc"><span class="alm-key">discriminator</span>'
             f'{esc(record.get("discriminator") or "—")}</p>'
+            # This block is the record's second printing. Its canonical anchor
+            # belongs to the first, so what it carries is a way back to it.
+            f'<p class="alm-entry__xrefs"><span class="alm-key">printed in full at</span>'
+            f'{xref(refs.numeral(str(record["entry_id"])), str(record["entry_id"]), "its entry")}</p>'
             f"</div></article>"
         )
 
     grounding_rows = "".join(
-        f'<li class="alm-groundnote"><code>{esc(row["entry_id"])}</code>'
-        f'<span class="alm-groundnote__why">{esc(row["binding"]["why"])}</span>'
+        f'<li class="alm-groundnote">'
+        + (
+            xref(refs.numeral(str(row["entry_id"])), str(row["entry_id"]), str(row["entry_id"]))
+            if refs.known(str(row["entry_id"]))
+            else f'<code>{esc(row["entry_id"])}</code>'
+        )
+        + f'<span class="alm-groundnote__why">{esc(row["binding"]["why"])}</span>'
         f'<span class="alm-groundnote__cards">'
         + " ".join(linker.card(c["id"]) for c in row["binding"]["detail"]["resolved_cards"])
         + "</span></li>"
@@ -1403,7 +1745,7 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
         )
     )
     grounding_block = (
-        f'<h3 class="alm-h3">The records whose citations came back bare</h3>'
+        f'<h3 class="alm-h3" id="watch-bare">The records whose citations came back bare</h3>'
         f'<p class="alm-note">Their date rules are drawn dashed throughout, which reads as '
         f'thin grounding. It is not: the ids are there and they resolve. What the verifier '
         f'objected to was the punctuation.</p>'
@@ -1412,10 +1754,28 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
         else ""
     )
 
+    parts: list[tuple[str, str]] = [
+        ("position", "The year&rsquo;s position"),
+        ("position-briefs", "Top brief per era"),
+        ("position-movers", "Quantities that accumulate"),
+        ("position-tensions", "The eight leaned on hardest"),
+        ("watchlist", "The watchlist, with sources"),
+        ("watch-movers", "Conditions by prime mover"),
+        ("watch-unsourced", "The conditions left unsourced"),
+        ("watch-external", "The genuinely external"),
+        *(( ("watch-bare", "Citations that came back bare"),) if grounding_rows else ()),
+        ("watch-nearest", "The six nearest windows"),
+    ]
+    part_jumps = [
+        (anchor, f'<span class="alm-jump__name">{name}</span>') for anchor, name in parts
+    ]
+
     return f"""
 <section class="alm-sec alm-sec--appx" id="appendix">
   <div class="container">
     {section_head("A", "Appendix: the instrument", "Everything above is a claim about the future. This is the machine that made it, and the honest reading of how much of it the corpus can currently check.", anchor="appendix")}
+
+    {jump_bar(part_jumps, key="in this appendix", label="Parts of the appendix", cls="alm-jump--parts")}
 
     <p class="alm-status">
       <strong>Instrument status.</strong> {census["armed"]} of {census["total"]} trigger
@@ -1454,7 +1814,7 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
         prime mover, and only {len(mover_groups)} distinct movers stand behind them: the short
         list of quantities that, if they moved, would light the most of this book at once.
       </p>
-      <ol class="alm-watches">{"".join(mover_rows)}</ol>
+      <ol class="alm-watches" id="watch-movers">{"".join(mover_rows)}</ol>
 
       <p class="alm-note alm-note--after">
         Another {tension_conditions} vouched conditions wait on {len(tension_groups)} named
@@ -1462,7 +1822,7 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
         signal recorded on its card.
       </p>
 
-      <h3 class="alm-h3">The {attr["total"]} conditions the seal left unsourced</h3>
+      <h3 class="alm-h3" id="watch-unsourced">The {attr["total"]} conditions the seal left unsourced</h3>
       <p class="alm-prose">
         The first edition printed these as prose observables with no source and no binding,
         under a line that amounted to a shrug: <em>no series in this corpus can see them</em>.
@@ -1474,7 +1834,7 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
       </p>
       <ol class="alm-binds">{bound_rows}</ol>
 
-      <h3 class="alm-h3">The {attr["external"]} that really are external</h3>
+      <h3 class="alm-h3" id="watch-external">The {attr["external"]} that really are external</h3>
       <p class="alm-note">
         These need a series the corpus does not have. Naming the series is the point: it turns
         the gap into a shopping list for whoever widens the instrument next.
@@ -1483,7 +1843,7 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
 
       {grounding_block}
 
-      <h3 class="alm-h3">The six nearest windows, condition by condition</h3>
+      <h3 class="alm-h3" id="watch-nearest">The six nearest windows, condition by condition</h3>
       <p class="alm-note">
         Sorted by the year each window opens. Each box is a condition; a filled box would mean
         the corpus vouches it is holding today. Each carries its source or its named watcher.
@@ -1499,12 +1859,13 @@ def render_appendix(alm: Almanac, linker: Linker, census: Mapping[str, Any]) -> 
 """
 
 
-def render_calendar(alm: Almanac, linker: Linker) -> str:
-    roots, children, index = lineage_forest(alm)
+def render_calendar(alm: Almanac, linker: Linker, refs: Crossrefs) -> str:
+    _, _, index = lineage_forest(alm)
     quote = quote_block(pull_quote(alm, "calendar"), linker, verse=True)
     bare = [r for r in alm.slate if grounding_of(r) == "bare_ids"]
 
     band_blocks = []
+    band_jumps: list[tuple[str, str]] = []
     for band in ("near", "mid", "far"):
         records = sorted(
             [r for r in alm.emergence if band_of(r) == band], key=order_key
@@ -1525,11 +1886,19 @@ def render_calendar(alm: Almanac, linker: Linker) -> str:
         # tour should not be sent back to 2030 five times to pick up a new
         # subject heading. Domain rides along on each entry as a chip instead.
         entries = "".join(
-            render_emergence_entry(record, linker, index) for record in records
+            render_emergence_entry(record, linker, index, refs) for record in records
         )
         domains = Counter(str(r.get("domain") or "unfiled") for r in records)
         domain_line = " &middot; ".join(
             f"{count} {esc(name)}" for name, count in sorted(domains.items())
+        )
+        band_jumps.append(
+            (
+                f"band-{band}",
+                f'<span class="alm-jump__years">{y0}&ndash;{y1}</span>'
+                f'<span class="alm-jump__name">{esc(BAND_TITLE[band])}</span>'
+                f'<span class="alm-jump__n">{len(records)}</span>',
+            )
         )
 
         band_blocks.append(
@@ -1549,16 +1918,12 @@ def render_calendar(alm: Almanac, linker: Linker) -> str:
             f"</section>"
         )
 
-    deep = sum(1 for entry in index if any(entry in kids for kids in children.values()))
-
-    walks = "".join(
-        render_descent(root, children, index, alm, linker) for root in roots
-    )
-
     return f"""
 <section class="alm-sec" id="calendar">
   <div class="container">
     {section_head("I", "What arrives", f"{len(alm.emergence)} machines that do not exist yet, taken in the order they could appear. Each carries the window it opens in, what it descends from, and the thing you would have to observe for it to count as having happened.", anchor="calendar")}
+
+    {jump_bar(band_jumps, key="three bands", label="Bands of this section", cls="alm-jump--bands")}
 
     {quote}
 
@@ -1584,10 +1949,32 @@ def render_calendar(alm: Almanac, linker: Linker) -> str:
     {"".join(band_blocks)}
   </div>
 </section>
+"""
 
+
+def render_lineages(alm: Almanac, linker: Linker, refs: Crossrefs) -> str:
+    roots, children, index = lineage_forest(alm)
+    deep = sum(1 for entry in index if any(entry in kids for kids in children.values()))
+    walks = "".join(
+        render_descent(root, children, index, alm, linker, refs) for root in roots
+    )
+    steps = Counter(root for entries in refs.chains.values() for root in entries)
+    chain_jumps = [
+        (
+            descent_anchor(root),
+            f'<span class="alm-jump__years">{esc(window_label(index[root]))}</span>'
+            f'<span class="alm-jump__name">{esc(index[root].get("label") or short_id(root))}</span>'
+            f'<span class="alm-jump__n">{steps[root]}</span>',
+        )
+        for root in roots
+    ]
+
+    return f"""
 <section class="alm-sec" id="lineages">
   <div class="container">
     {section_head("II", "The descents", f"{deep} of these machines stand on another machine that does not exist yet. Walked from the bottom — from something with a founding date — each chain reads as one continuous inheritance.", anchor="lineages")}
+
+    {jump_bar(chain_jumps, key=f"{len(roots)} chains", label="Formation chains", cls="alm-jump--chains")}
 
     <p class="alm-prose">
       A formation chain is the tour's real argument. Read downward: each step is a machine
@@ -1597,6 +1984,11 @@ def render_calendar(alm: Almanac, linker: Linker) -> str:
       recorded in the ledger rather than left in the prose. This is a forest, not a tree: a
       machine may descend from two parents, and then it appears under both.
     </p>
+    <p class="alm-note">
+      Every name in a walk is a link back to that machine&rsquo;s full entry in
+      <a href="#calendar">§&#8202;I</a>, and every card a walk begins from carries its own
+      ending in <a href="#necrology">§&#8202;III</a> where the necrology condemns it.
+    </p>
 
     <div class="alm-forest">{walks}</div>
   </div>
@@ -1605,7 +1997,7 @@ def render_calendar(alm: Almanac, linker: Linker) -> str:
 
 
 def render_emergence_entry(
-    record: Mapping[str, Any], linker: Linker, index: Mapping[str, Any]
+    record: Mapping[str, Any], linker: Linker, index: Mapping[str, Any], refs: Crossrefs
 ) -> str:
     pronouncement = str(record.get("text") or "")
     domain = str(record.get("domain") or "unfiled")
@@ -1618,9 +2010,10 @@ def render_emergence_entry(
         f"{esc(domain)}</span></h5>"
         f'<p class="alm-entry__claim">{esc(record.get("claim") or "")}</p>'
         f'<div class="alm-entry__pron"><p>{linker.prose(pronouncement)}</p></div>'
-        f"{formed_on_list(record, linker, index)}"
+        f"{formed_on_list(record, linker, index, refs)}"
         f'<p class="alm-entry__disc"><span class="alm-key">how we&rsquo;d know</span>'
         f'{esc(record.get("discriminator") or "—")}</p>'
+        f'{appears_in(str(record["entry_id"]), refs)}'
         f'<p class="alm-entry__foot">'
         f'<span class="alm-entry__prob">confidence {sig(float(record.get("probability") or 0))}</span>'
         f'<span class="alm-entry__rev">first reviewed {esc(str(record.get("review_date") or ""))}</span>'
@@ -1646,6 +2039,7 @@ def render_descent(
     index: Mapping[str, Any],
     alm: Almanac,
     linker: Linker,
+    refs: Crossrefs,
     *,
     depth: int = 0,
 ) -> str:
@@ -1661,7 +2055,7 @@ def render_descent(
         return ""
     kids = children.get(entry_id, [])
     inner = "".join(
-        render_descent(kid, children, index, alm, linker, depth=depth + 1)
+        render_descent(kid, children, index, alm, linker, refs, depth=depth + 1)
         for kid in kids
     )
     kids_html = f'<div class="alm-desc__kids">{inner}</div>' if inner else ""
@@ -1670,13 +2064,14 @@ def render_descent(
         f'<div class="alm-desc alm-desc--d{depth}">'
         f'<p class="alm-desc__lead">{esc(DESCENT_LEAD[min(depth, len(DESCENT_LEAD) - 1)])}</p>'
         if depth
-        else '<div class="alm-desc alm-desc--d0">'
+        else f'<div class="alm-desc alm-desc--d0" id="{esc(descent_anchor(entry_id))}">'
     )
     body = (
         f'<p class="alm-desc__row">'
         f'<span class="alm-desc__when">{esc(window_label(record))}</span>'
         f'<a class="alm-desc__name" href="#{esc(entry_id)}">{esc(record.get("label") or "")}</a>'
-        f'<span class="alm-desc__band">{esc(band_of(record))}</span></p>'
+        f'<span class="alm-desc__band">{esc(band_of(record))}</span>'
+        f'<span class="alm-desc__sec">{xref("I", entry_id, "full entry")}</span></p>'
         f'<p class="alm-desc__claim">{esc(record.get("claim") or "")}</p>'
     )
 
@@ -1688,7 +2083,10 @@ def render_descent(
         ]
         opener = (
             '<p class="alm-desc__from"><span class="alm-key">it begins with</span>'
-            + " ".join(linker.card(c) for c in cards[:4])
+            + " ".join(
+                f'<span class="alm-desc__card">{linker.card(c)}{ends_at_link(c, refs)}</span>'
+                for c in cards[:4]
+            )
             + ("&hellip;" if len(cards) > 4 else "")
             + "</p>"
             if cards
@@ -1698,7 +2096,7 @@ def render_descent(
     return f"{step}{body}{kids_html}</div>"
 
 
-def render_necrology(alm: Almanac, linker: Linker) -> str:
+def render_necrology(alm: Almanac, linker: Linker, refs: Crossrefs) -> str:
     records = sorted(alm.terminations, key=order_key)
     quote = quote_block(pull_quote(alm, "necrology"), linker)
     series = {s["machine"]: s for s in alm.salience}
@@ -1725,18 +2123,30 @@ def render_necrology(alm: Almanac, linker: Linker) -> str:
     # The census index. At 20 records a reader scrolls; at 200-plus they arrive
     # wanting one machine, so the section opens with an alphabetical lookup of
     # every condemned machine and its range, each row jumping to the full entry.
-    index_rows = []
-    for record in sorted(
-        records, key=lambda r: linker.name(str(r.get("target_card_id") or "")).lower()
-    ):
-        target = str(record.get("target_card_id") or "")
-        opens, closes = window_of(record)
-        index_rows.append(
-            f'<li class="alm-census"><a class="alm-census__name" '
-            f'href="#{esc(record["entry_id"])}">{esc(linker.name(target))}</a>'
-            f'<span class="alm-census__range">{opens}&ndash;{closes or "—"}</span>'
-            f'<span class="alm-census__mode">{mode_glyph(str(record.get("mode") or ""))}'
-            f'{esc(str(record.get("mode") or ""))}</span></li>'
+    # The lookup is grouped by initial and preceded by a jump bar carrying only
+    # the letters that have an entry, because a bar with dead letters in it is a
+    # bar that lies about the census.
+    groups = census_groups(alm, linker)
+    az_links = [(letter_anchor(letter), esc(letter)) for letter, _ in groups]
+    letter_blocks = []
+    for letter, group in groups:
+        rows = []
+        for record in group:
+            target = str(record.get("target_card_id") or "")
+            opens, closes = window_of(record)
+            rows.append(
+                f'<li class="alm-census"><a class="alm-census__name" '
+                f'href="#{esc(record["entry_id"])}">{esc(linker.name(target))}</a>'
+                f'<span class="alm-census__range">{opens}&ndash;{closes or "—"}</span>'
+                f'<span class="alm-census__mode">{mode_glyph(str(record.get("mode") or ""))}'
+                f'{esc(str(record.get("mode") or ""))}</span></li>'
+            )
+        letter_blocks.append(
+            f'<div class="alm-censusgrp" id="{esc(letter_anchor(letter))}">'
+            f'<h4 class="alm-censusgrp__l">{esc(letter)}'
+            f'<span class="alm-censusgrp__n">{len(group)}</span>'
+            f'<a class="alm-censusgrp__back" href="#census">A&ndash;Z</a></h4>'
+            f'<ol class="alm-censuslist">{"".join(rows)}</ol></div>'
         )
 
     decades: dict[int, list[dict[str, Any]]] = defaultdict(list)
@@ -1745,6 +2155,7 @@ def render_necrology(alm: Almanac, linker: Linker) -> str:
         decades[((opens or 0) // 10) * 10].append(record)
 
     blocks = []
+    decade_jumps: list[tuple[str, str]] = []
     for decade in sorted(decades):
         entries = []
         for record in decades[decade]:
@@ -1758,6 +2169,16 @@ def render_necrology(alm: Almanac, linker: Linker) -> str:
             )
             mode = str(record.get("mode") or "")
             successor = str(record.get("successor_hint") or "")
+            # A successor named as a resolvable id, where that machine is itself
+            # sealed on this slate, is a sentence the reader can walk: the thing
+            # that takes over has its own record, and its own ending.
+            successor_xrefs = "".join(
+                ends_at_link(match.group(1), refs)
+                for match in _BARE_ID_RE.finditer(successor)
+                if match.group(1) in refs.ends_at
+                and refs.ends_at[match.group(1)] != str(record["entry_id"])
+            )
+            heirs = substrate_links(target, refs)
             blocks_line = (
                 f'<article class="alm-entry {provenance_class(record)}" id="{esc(record["entry_id"])}">'
                 f'<p class="alm-entry__when">{esc(window_label(record))}</p>'
@@ -1769,9 +2190,24 @@ def render_necrology(alm: Almanac, linker: Linker) -> str:
                 f'<p class="alm-entry__claim">{esc(record.get("claim") or "")}</p>'
                 f'<div class="alm-entry__pron"><p>{linker.prose(str(record.get("text") or ""))}</p></div>'
                 f'<p class="alm-entry__succ"><span class="alm-key">what takes over</span>'
-                f"{linker.bare(_CITE_RE.sub(r'\\1', successor)) if successor else '—'}</p>"
+                f"{linker.bare(_CITE_RE.sub(r'\\1', successor)) if successor else '—'}"
+                f"{successor_xrefs}</p>"
                 f'<p class="alm-entry__disc"><span class="alm-key">how we&rsquo;d know</span>'
                 f'{esc(record.get("discriminator") or "—")}</p>'
+                + (
+                    '<p class="alm-entry__heirs"><span class="alm-key">substrate for</span>'
+                    + "".join(heirs)
+                    + (
+                        f'<span class="alm-entry__more">and '
+                        f"{len(refs.substrate_for.get(target, [])) - len(heirs)} more</span>"
+                        if len(refs.substrate_for.get(target, [])) > len(heirs)
+                        else ""
+                    )
+                    + "</p>"
+                    if heirs
+                    else ""
+                )
+                + f'{appears_in(str(record["entry_id"]), refs)}'
                 f'<p class="alm-entry__foot">'
                 f'<span class="alm-entry__prob">confidence {sig(float(record.get("probability") or 0))}</span>'
                 f'<span class="alm-entry__rev">first reviewed {esc(str(record.get("review_date") or ""))}</span>'
@@ -1780,8 +2216,16 @@ def render_necrology(alm: Almanac, linker: Linker) -> str:
                 f"</div></article>"
             )
             entries.append(blocks_line)
+        anchor = f"decade-{decade}"
+        decade_jumps.append(
+            (
+                anchor,
+                f'<span class="alm-jump__years">{decade}s</span>'
+                f'<span class="alm-jump__n">{len(decades[decade])}</span>',
+            )
+        )
         blocks.append(
-            f'<div class="alm-decade">'
+            f'<div class="alm-decade" id="{esc(anchor)}">'
             f'<h4 class="alm-decade__title">windows opening in the {decade}s'
             f'<span class="alm-decade__n">{len(decades[decade])}</span></h4>'
             f'<div class="alm-entries">{"".join(entries)}</div></div>'
@@ -1837,10 +2281,13 @@ def render_necrology(alm: Almanac, linker: Linker) -> str:
       once. Earliest opens {esc(str(window_of(records[0])[0]))}.</figcaption>
     </figure>
 
-    <details class="alm-censusbox" id="census">
-      <summary class="alm-censusbox__sum">Find a machine &mdash; all {len(records)}, alphabetically, with their ranges</summary>
-      <ol class="alm-censuslist">{"".join(index_rows)}</ol>
-    </details>
+    <div class="alm-censusbox" id="census">
+      <p class="alm-censusbox__sum">Find a machine &mdash; all {len(records)}, alphabetically, with their ranges. Each name jumps to its full entry below.</p>
+      {jump_bar(az_links, key="A–Z", label="Census, by initial", cls="alm-jump--az")}
+      <div class="alm-censusgrps">{"".join(letter_blocks)}</div>
+    </div>
+
+    {jump_bar(decade_jumps, key="entries by decade", label="Decades in which windows open", cls="alm-jump--decades")}
 
     {"".join(blocks)}
 
@@ -1876,7 +2323,7 @@ def render_record(alm: Almanac, linker: Linker) -> str:
             f"<li>{esc(c)}</li>" for c in (record.get("resolution_criteria") or [])
         )
         blocks.append(
-            f'<article class="alm-entry alm-entry--holdout">'
+            f'<article class="alm-entry alm-entry--holdout" id="{esc(record["entry_id"])}">'
             f'<p class="alm-entry__when">{esc(str(record.get("review_date") or ""))}</p>'
             f'<div class="alm-entry__body">'
             f'<h5 class="alm-entry__label">P{record["seq"]}'
@@ -1893,10 +2340,20 @@ def render_record(alm: Almanac, linker: Linker) -> str:
         )
 
     first = holdouts[0]
+    holdout_jumps = [
+        (
+            str(record["entry_id"]),
+            f'<span class="alm-jump__years">P{record["seq"]}</span>'
+            f'<span class="alm-jump__name">due {esc(str(record.get("review_date") or ""))}</span>',
+        )
+        for record in holdouts
+    ]
     return f"""
 <section class="alm-sec" id="record">
   <div class="container">
     {section_head("IV", "The record", f"The {len(holdouts)} original holdout predictions, at seq 1–{holdouts[-1]["seq"]} of the chain, byte-for-byte as sealed on {str(first["sealed_at"])[:10]}.", anchor="record")}
+
+    {jump_bar(holdout_jumps, key=f"{len(holdouts)} holdouts", label="Holdout predictions", cls="alm-jump--holdouts")}
 
     <p class="alm-prose">
       These came first and they are the only records on the ledger that were not written by a
@@ -2050,6 +2507,61 @@ def render_colophon(alm: Almanac, census: Mapping[str, Any]) -> str:
 """
 
 
+_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def text_length(html_fragment: str) -> int:
+    """How much of the page a section actually is, in characters a reader reads.
+
+    Markup and the ephemeris's several hundred SVG elements are stripped first,
+    because the rail is a scale for the *book*, and a chart that measured its
+    own drawing instructions would be measuring the wrong quantity.
+    """
+    return len(_TAG_RE.sub("", html_fragment))
+
+
+def render_rail(stations: Sequence[tuple[str, str, str, str, int, int]]) -> str:
+    """The persistent rail: the almanac's own scale bar, for the document.
+
+    The ephemeris draws a rule, drops a tick at each division, and prints the
+    projection it used, because a chart that compresses its axis has to say so.
+    The rail is the same instrument turned on the page itself: one segment per
+    section, each as wide as that section's share of the edition's text, with
+    the share printed under it. Section III really is half the book, and the rail
+    is the only place that says so before you fall into it.
+
+    The lit segment is the section you are reading — cyan, the page's one hue,
+    kept for the reader's own position exactly as the ephemeris keeps it for
+    2026. No script: the highlight is a ``:target`` rule, so it follows every
+    jump the page can make, and a page opened without a fragment simply has
+    nothing lit, which is the truth.
+    """
+    # Every station is named outright, because the narrow rail shows the
+    # numeral alone and a link that reads "III" and nothing else is a riddle.
+    cells = [
+        '<a class="alm-rail__stn alm-rail__stn--top" href="#main" '
+        'aria-label="Back to the head of the edition" '
+        'title="Back to the head of the edition"><span class="alm-rail__num" '
+        'aria-hidden="true">&uarr;</span><span class="alm-rail__name">top</span></a>'
+    ]
+    for anchor, numeral, name, abbr, grow, share in stations:
+        cells.append(
+            f'<a class="alm-rail__stn alm-rail__stn--{esc(anchor)}" href="#{esc(anchor)}" '
+            f'style="flex-grow:{grow}" aria-label="Section {esc(numeral)}, {esc(name)}, '
+            f'{share} per cent of this edition" '
+            f'title="§ {esc(numeral)} · {esc(name)} — {share}% of this edition">'
+            f'<span class="alm-rail__num">{esc(numeral)}</span>'
+            f'<span class="alm-rail__name">{esc(name)}</span>'
+            f'<span class="alm-rail__abbr" aria-hidden="true">{esc(abbr)}</span>'
+            f'<span class="alm-rail__pct">{share}%</span></a>'
+        )
+    return (
+        '<nav class="alm-rail" aria-label="Sections of this edition; '
+        'segment widths are each section&rsquo;s share of the text">'
+        f'<div class="alm-rail__inner">{"".join(cells)}</div></nav>'
+    )
+
+
 # --------------------------------------------------------------------------- #
 # Page                                                                         #
 # --------------------------------------------------------------------------- #
@@ -2064,6 +2576,155 @@ def stylesheet() -> str:
 
     .alm { --alm-gutter: 7.5rem; --alm-measure: 66ch; }
     .alm code { font-family: var(--ff-data); font-size: 0.92em; }
+
+    /* The sticky header is two rows now — the site masthead and the almanac's
+       own rail — so every anchor on the page has to land below both. */
+    :root { --alm-stick: 5.25rem; }
+    html { scroll-padding-top: var(--alm-stick); }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    /* ---------- the rail: a scale bar for the document ---------- */
+    /* Same grammar as the ephemeris's own scale — a rule, a tick at each
+       division, the projection printed underneath. Here the axis is the book
+       and the quantity is text, so a segment is as wide as its section is long.
+       It rides inside the masthead rather than beneath it, which is what keeps
+       it stuck to the top without a hard-coded offset to go stale. */
+    .alm-rail { border-top: var(--hair) solid var(--rule); }
+    .alm-rail__inner {
+      display: flex; align-items: stretch; max-width: var(--maxw);
+      margin: 0 auto; padding: 0 var(--pad);
+    }
+    .alm-rail__stn {
+      flex: 0 1 auto; min-width: 0; display: flex; align-items: baseline;
+      gap: 0.5em; padding: 0.34rem 0.6rem 0.38rem; text-decoration: none;
+      white-space: nowrap; overflow: hidden; color: var(--ink-mute);
+      border-left: var(--hair) solid var(--rule);
+      border-top: 2px solid transparent; border-bottom: 2px solid transparent;
+      transition: color 0.12s, background 0.12s;
+    }
+    .alm-rail__stn:last-child { border-right: var(--hair) solid var(--rule); }
+    .alm-rail__stn--top { flex: 0 0 auto; }
+    .alm-rail__stn:hover, .alm-rail__stn:focus-visible {
+      color: var(--ink); background: var(--ground);
+    }
+    .alm-rail__num {
+      font-family: var(--ff-data); font-size: var(--fs-micro); letter-spacing: 0.14em;
+      color: var(--ink-soft);
+    }
+    .alm-rail__name, .alm-rail__abbr {
+      font-family: var(--ff-ui); font-size: var(--fs-tiny);
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .alm-rail__abbr { display: none; }
+    .alm-rail__pct {
+      font-family: var(--ff-data); font-size: var(--fs-micro); color: var(--ink-faint);
+      margin-left: auto; padding-left: 0.5em; font-variant-numeric: tabular-nums;
+    }
+    /* Where the reader is. Cyan is spent here and on the ephemeris's 2026 mark,
+       and nowhere else on the page — it means "you are here" in both. No
+       script: :target follows every jump the page can make, and a page opened
+       with no fragment lights nothing, which is honest. */
+    body:has(#calendar:target)  .alm-rail__stn--calendar,
+    body:has(#calendar  :target) .alm-rail__stn--calendar,
+    body:has(#lineages:target)  .alm-rail__stn--lineages,
+    body:has(#lineages  :target) .alm-rail__stn--lineages,
+    body:has(#necrology:target) .alm-rail__stn--necrology,
+    body:has(#necrology :target) .alm-rail__stn--necrology,
+    body:has(#record:target)    .alm-rail__stn--record,
+    body:has(#record   :target) .alm-rail__stn--record,
+    body:has(#appendix:target)  .alm-rail__stn--appendix,
+    body:has(#appendix  :target) .alm-rail__stn--appendix,
+    body:has(#colophon:target)  .alm-rail__stn--colophon,
+    body:has(#colophon  :target) .alm-rail__stn--colophon {
+      border-top-color: var(--dm-day); color: var(--ink); background: var(--ground);
+    }
+    body:has(#calendar:target)  .alm-rail__stn--calendar  .alm-rail__num,
+    body:has(#calendar  :target) .alm-rail__stn--calendar  .alm-rail__num,
+    body:has(#lineages:target)  .alm-rail__stn--lineages  .alm-rail__num,
+    body:has(#lineages  :target) .alm-rail__stn--lineages  .alm-rail__num,
+    body:has(#necrology:target) .alm-rail__stn--necrology .alm-rail__num,
+    body:has(#necrology :target) .alm-rail__stn--necrology .alm-rail__num,
+    body:has(#record:target)    .alm-rail__stn--record    .alm-rail__num,
+    body:has(#record   :target) .alm-rail__stn--record    .alm-rail__num,
+    body:has(#appendix:target)  .alm-rail__stn--appendix  .alm-rail__num,
+    body:has(#appendix  :target) .alm-rail__stn--appendix  .alm-rail__num,
+    body:has(#colophon:target)  .alm-rail__stn--colophon  .alm-rail__num,
+    body:has(#colophon  :target) .alm-rail__stn--colophon  .alm-rail__num {
+      color: var(--dm-day);
+    }
+
+    /* ---------- in-section jump bars ---------- */
+    .alm-jump {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2) var(--sp-3);
+      margin: 0 0 var(--sp-6); padding: var(--sp-3) 0;
+      border-top: var(--hair) solid var(--rule);
+      border-bottom: var(--hair) solid var(--rule);
+    }
+    .alm-jump__key {
+      font-family: var(--ff-data); font-size: var(--fs-micro); letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-faint); margin-right: var(--sp-2);
+      flex: 0 0 auto;
+    }
+    .alm-jump__to {
+      display: inline-flex; align-items: baseline; gap: 0.5em; text-decoration: none;
+      color: var(--ink-soft); padding: 0.15em 0.55em;
+      border: var(--hair) solid var(--rule); border-left-color: var(--rule-strong);
+    }
+    .alm-jump__to:hover, .alm-jump__to:focus-visible {
+      color: var(--ink); border-color: var(--dm-day);
+    }
+    .alm-jump__years {
+      font-family: var(--ff-data); font-size: var(--fs-micro); color: var(--ink-mute);
+      font-variant-numeric: tabular-nums;
+    }
+    .alm-jump__name { font-family: var(--ff-ui); font-size: var(--fs-tiny); }
+    .alm-jump__n { font-family: var(--ff-data); font-size: var(--fs-micro); color: var(--ink-faint); }
+    /* The A–Z bar stays with the reader while they scan 250 names. */
+    .alm-jump--az {
+      position: sticky; top: var(--alm-stick); z-index: 5;
+      background: var(--bg); margin-bottom: var(--sp-4); gap: var(--sp-2);
+    }
+    .alm-jump--az .alm-jump__to {
+      font-family: var(--ff-data); font-size: var(--fs-tiny); color: var(--ink-mute);
+      min-width: 1.75em; justify-content: center; padding: 0.1em 0.35em;
+    }
+    .alm-jump--decades .alm-jump__to, .alm-jump--holdouts .alm-jump__to { padding: 0.15em 0.5em; }
+
+    /* ---------- cross-references: the destination wears its section ---------- */
+    .alm-xref {
+      font-family: var(--ff-ui); font-size: var(--fs-micro); color: var(--ink-mute);
+      text-decoration: none; display: inline-flex; align-items: baseline; gap: 0.4em;
+      border-bottom: var(--hair) solid transparent;
+    }
+    .alm-xref:hover, .alm-xref:focus-visible {
+      color: var(--dm-day); border-bottom-color: var(--dm-day);
+    }
+    .alm-xref__sec {
+      font-family: var(--ff-data); font-size: 0.9em; letter-spacing: 0.1em;
+      color: var(--ink-faint); border: var(--hair) solid var(--rule);
+      padding: 0 0.35em; flex: 0 0 auto;
+    }
+    .alm-xref:hover .alm-xref__sec, .alm-xref:focus-visible .alm-xref__sec {
+      border-color: var(--dm-day); color: var(--dm-day);
+    }
+    .alm-xref--flat { border-bottom: none; }
+    .alm-entry__xrefs, .alm-entry__heirs {
+      display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: baseline;
+      margin: 0 0 var(--sp-2); max-width: 76ch;
+    }
+    .alm-entry__more { font-family: var(--ff-ui); font-size: var(--fs-micro); color: var(--ink-faint); }
+    .alm-desc__card { display: inline-flex; align-items: baseline; gap: var(--sp-2); }
+    .alm-desc__sec { margin-left: auto; }
+    .alm-parent--unsealed { color: var(--ink-faint); border-bottom: var(--hair) dotted var(--rule); }
+    /* A bar on the ephemeris is the record it stands for. */
+    .alm-eph__mark { cursor: pointer; }
+    .alm-eph__mark:hover line { stroke: var(--dm-day); }
+    /* The entry you were sent to, marked on its own date rule. */
+    .alm-entry:target { background: var(--ground); }
+    .alm-entry:target .alm-entry__when { border-right-color: var(--dm-day); color: var(--dm-day); }
+    .alm-censusgrp:target .alm-censusgrp__l, .alm-decade:target .alm-decade__title { color: var(--dm-day); }
 
     /* ---------- cartouche ---------- */
     .alm-hero { padding: var(--sp-8) 0 var(--sp-7); }
@@ -2189,6 +2850,7 @@ def stylesheet() -> str:
     .alm-toc__num { font-family: var(--ff-data); color: var(--ink-mute); font-size: var(--fs-small); }
     .alm-toc__name { font-family: var(--ff-voice); font-size: var(--fs-read); color: var(--ink); }
     .alm-toc__gloss { font-family: var(--ff-ui); font-size: var(--fs-small); color: var(--ink-mute); }
+    .alm-toc__note { max-width: 70ch; margin: 0 0 var(--sp-4); line-height: 1.6; }
 
     /* ---------- sections ---------- */
     .alm-sec { padding: var(--gap-section) 0 0; }
@@ -2330,7 +2992,7 @@ def stylesheet() -> str:
     .alm-entry {
       display: grid; grid-template-columns: var(--alm-gutter) 1fr; gap: var(--sp-5);
       border-top: var(--hair) solid var(--rule); padding: var(--sp-5) 0;
-      scroll-margin-top: 5rem;
+      scroll-margin-top: calc(var(--alm-stick) + 1rem);
     }
     .alm-entry:hover { background: var(--ground); }
     .alm-entry__when {
@@ -2392,6 +3054,7 @@ def stylesheet() -> str:
 
     /* ---------- parents: dashed means it does not exist yet ---------- */
     .alm-parent { font-family: var(--ff-data); font-size: var(--fs-micro); }
+    .alm-parent--card { display: inline-flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; }
     .alm-parent--candidate {
       color: var(--ink-mute); text-decoration: none;
       border-bottom: var(--hair) dashed var(--rule-strong); opacity: 0.85;
@@ -2494,7 +3157,7 @@ def stylesheet() -> str:
     }
     .alm-desc__row {
       display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: baseline; margin: 0;
-      font-family: var(--ff-ui); font-size: var(--fs-tiny);
+      font-family: var(--ff-ui); font-size: var(--fs-tiny); max-width: 54rem;
     }
     .alm-desc__when { font-family: var(--ff-data); color: var(--ink-mute); font-variant-numeric: tabular-nums; }
     .alm-desc__name { font-family: var(--ff-voice); font-size: var(--fs-base); color: var(--ink);
@@ -2515,16 +3178,33 @@ def stylesheet() -> str:
     }
 
     /* ---------- the census lookup ---------- */
+    /* 250 machines is a reference work, not a list, so the lookup is open by
+       default and filed under its initials — a disclosure triangle in front of
+       the only finding aid in the section was the navigation problem, not the
+       solution. */
     .alm-censusbox {
       margin: var(--sp-6) 0; border-top: var(--hair) solid var(--rule-strong);
       border-bottom: var(--hair) solid var(--rule-strong); padding: var(--sp-3) 0;
     }
     .alm-censusbox__sum {
       font-family: var(--ff-ui); font-size: var(--fs-tiny); color: var(--ink-soft);
-      cursor: pointer;
+      margin: 0 0 var(--sp-3); max-width: 74ch;
     }
+    .alm-censusgrp { margin: 0 0 var(--sp-4); scroll-margin-top: calc(var(--alm-stick) + 2.5rem); }
+    .alm-censusgrp__l {
+      display: flex; align-items: baseline; gap: var(--sp-3);
+      font-family: var(--ff-data); font-size: var(--fs-small); color: var(--ink);
+      letter-spacing: 0.2em; margin: 0; padding-bottom: var(--sp-1);
+      border-bottom: var(--hair) solid var(--rule-strong);
+    }
+    .alm-censusgrp__n { color: var(--ink-faint); font-size: var(--fs-micro); letter-spacing: 0; }
+    .alm-censusgrp__back {
+      margin-left: auto; font-family: var(--ff-data); font-size: var(--fs-micro);
+      letter-spacing: 0.08em; color: var(--ink-faint); text-decoration: none;
+    }
+    .alm-censusgrp__back:hover, .alm-censusgrp__back:focus-visible { color: var(--dm-day); }
     .alm-censuslist {
-      list-style: none; margin: var(--sp-4) 0 var(--sp-2); padding: 0;
+      list-style: none; margin: var(--sp-2) 0 var(--sp-2); padding: 0;
       display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
       gap: 0 var(--sp-5);
     }
@@ -2614,13 +3294,37 @@ def stylesheet() -> str:
       text-transform: uppercase; color: var(--ink); margin-right: var(--sp-2); }
 
     /* ---------- narrow ---------- */
+    /* The rail sheds a layer at a time rather than wrapping: a nav that wraps
+       to two rows on a phone eats the viewport it was meant to help you move
+       around in. Full name → abbreviation → numeral alone, and the numeral
+       alone is what the running heads of the book say anyway. */
+    @media (max-width: 62rem) {
+      .alm-rail__pct { display: none; }
+    }
+    @media (max-width: 52rem) {
+      .alm-rail__name { display: none; }
+      .alm-rail__abbr { display: block; }
+      .alm-rail__stn--top .alm-rail__name { display: none; }
+    }
+    @media (max-width: 34rem) {
+      :root { --alm-stick: 4.75rem; }
+      .alm-rail__abbr { display: none; }
+      /* Numerals alone now, so each one sits in the middle of its segment and
+         the rail reads as what it is: a scale with six divisions. */
+      .alm-rail__stn { padding-left: 0.5rem; padding-right: 0.5rem; justify-content: center; }
+      .alm-rail__inner { padding: 0 calc(var(--pad) / 2); }
+      .alm-jump { gap: var(--sp-2); }
+    }
+
     @media (max-width: 46rem) {
       .alm { --alm-gutter: 100%; }
+      .alm-desc__sec { margin-left: 0; }
       .alm-entry { grid-template-columns: 1fr; gap: var(--sp-2); }
       .alm-entry__when { text-align: left; border-right: none; padding-right: 0;
         border-bottom: var(--hair) solid var(--rule); padding-bottom: var(--sp-2); }
       .alm-entry--bare .alm-entry__when { border-bottom-style: dashed; }
       .alm-entry--holdout .alm-entry__when { border-bottom: 3px double var(--rule-strong); }
+      .alm-entry:target .alm-entry__when { border-bottom-color: var(--dm-day); }
       .alm-toc__list a { grid-template-columns: 1.75rem 1fr; }
       .alm-toc__gloss { grid-column: 2; }
       .alm-desc__kids { margin-left: var(--sp-2); padding-left: var(--sp-4); }
@@ -2639,18 +3343,36 @@ def stylesheet() -> str:
 def render(alm: Almanac) -> str:
     linker = Linker(alm)
     census = trigger_census(alm)
+    refs = crossrefs(alm, linker, census)
     # Reading order: the tour first, the instrument last. The predicted
     # machines are what this edition is for; the armed-fraction reading is how
     # it will be graded, which is a second-edition concern.
-    body = "".join(
+    rendered = {
+        "calendar": render_calendar(alm, linker, refs),
+        "lineages": render_lineages(alm, linker, refs),
+        "necrology": render_necrology(alm, linker, refs),
+        "record": render_record(alm, linker),
+        "appendix": render_appendix(alm, linker, census, refs),
+        "colophon": render_colophon(alm, census),
+    }
+    # The rail's geometry is measured off the sections it points at, so it is
+    # built last and printed first.
+    lengths = {anchor: text_length(rendered[anchor]) for anchor, _, _, _ in SECTIONS}
+    total = sum(lengths.values()) or 1
+    stations = [
         (
-            render_hero(alm, census),
-            render_calendar(alm, linker),
-            render_necrology(alm, linker),
-            render_record(alm, linker),
-            render_appendix(alm, linker, census),
-            render_colophon(alm, census),
+            anchor,
+            numeral,
+            name,
+            abbr,
+            round(lengths[anchor] * 1000 / total),
+            round(lengths[anchor] * 100 / total),
         )
+        for anchor, numeral, name, abbr in SECTIONS
+    ]
+    rail = render_rail(stations)
+    body = render_hero(alm, census) + "".join(
+        rendered[anchor] for anchor, _, _, _ in SECTIONS
     )
     generated = esc(alm.meta.get("generated", ""))
     description = (
@@ -2695,6 +3417,7 @@ def render(alm: Almanac) -> str:
         <a href="/log/">Log</a>
       </nav>
     </div>
+    {rail}
   </header>
 
   <main id="main" class="alm">{body}  </main>
