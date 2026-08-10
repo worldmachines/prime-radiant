@@ -1,0 +1,698 @@
+# Machine Card — Hijri Islamic Calendar (622 CE–present)
+# Bucket: Phase 1 session 3.t, cluster §1.7.f cultural/cosmological/ritual/festival machines
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Shared brief: pr-3t-common.md (session 3.t §1.7.f)
+# Exemplars (shape only): roman-catholic-church-tridentine-1545.yaml; second-temple-judaism-rabbinic-70.yaml
+# Sibling cards this session (referenced below as [STUB-target]): machine:hajj-saudi-administration-class,
+#   machine:eid-al-fitr-coordination-class
+# Authored: 2026-08-09
+
+# ---- 3.1 identity / metadata ----
+id: machine:hijri-islamic-calendar-622
+name: "Hijri Islamic Calendar (622 CE–present)"
+description: >-
+  Class card for the Hijri (AH, Anno Hegirae) calendar — the ritual-timing machine of the
+  Islamic world. Structurally: twelve lunar months of 29 or 30 days each (determined by the
+  synodic lunar cycle, ~29.53 days), giving a 354- or 355-day year with no leap-month
+  correction. The calendar's defining design decision, and the thing that separates it from
+  every other calendar authored in this cluster, is what it deliberately refuses to do:
+  intercalation. Pre-Islamic Arabian timekeeping was lunisolar — it inserted an occasional
+  13th month (nasī') to keep the lunar count locked to the solar/agricultural year, the same
+  strategy every other calendar in this corpus uses. The Qur'an prohibits this explicitly
+  (Sūrat al-Tawbah 9:36–37), framing the pre-Islamic intercalators' manipulation of sacred
+  months as a corruption ("increase in disbelief") to be undone. That prohibition, traditionally
+  dated to the Farewell Pilgrimage sermon (~632 CE / 10 AH), is the machine's founding rule:
+  the twelve-month lunar count runs continuously with no correction back to the sun, ever.
+
+  CONSEQUENCE — DELIBERATE DRIFT, NOT A BUG: a 354/355-day lunar year is ~10.87 days shorter
+  than the solar year. Every fixed point in the Hijri calendar therefore migrates backward
+  through the solar year at that rate, completing a full circuit of all four seasons roughly
+  every 33 lunar years (32.5 solar years). Ramadan, which was fixed relative to a harvest
+  season under the old lunisolar reckoning, now falls in every season in turn; the same is
+  true of Hajj (8–13 Dhu al-Hijjah). This is not calendrical error correction deferred — it is
+  the machine's coding (§10 delanda_coding): ritual time is built to be independent of place
+  and season, precisely so that no local agricultural or climatic condition can be read as
+  more or less "correctly timed" for worship than any other. Every other calendar card in this
+  batch is built to stay locked to the solar/agricultural year; this one is built to drift.
+
+  DUAL-CALENDAR DEPENDENCY: a purely lunar calendar cannot serve as the civil/fiscal calendar
+  of an agrarian tax state — land revenue is assessed against harvests, and harvests are
+  solar-locked, so a lunar fiscal year would walk a full month's worth of misalignment against
+  the harvest every ~3 years. Islamic empires resolved this by running the Hijri calendar for
+  ritual purposes ONLY and pairing it with a separate solar (or historically-inherited
+  lunisolar) calendar for revenue administration: the Ottomans introduced the solar Rumi
+  calendar for the fiscal year (formalized in the Tanzimat administrative reforms, 1839, later
+  standardized 1917); Mughal India used the solar Ilahi/Fasli calendar for land-revenue
+  assessment — Akbar's Tarikh-e-Ilahi (1584) was created explicitly because Hijri drift had
+  desynchronized tax collection from the kharif/rabi harvest cycles; Mamluk and earlier Islamic
+  Egypt retained the Coptic solar calendar (the Nile-flood-indexed "kharaji" tax calendar
+  inherited from pre-Islamic Egypt) for exactly the same reason. The Hijri calendar's refusal
+  to correct for the sun is therefore not an isolated fact about the ritual sphere — it
+  structurally FORCES a second, parallel timekeeping machine wherever the Islamic world needed
+  to run an agrarian fiscal state. Every dual-calendar coupling below is downstream of this
+  one design decision.
+
+  SIGHTING VS. CALCULATION — A LIVE, OBSERVABLE DISPUTE: determining exactly when a lunar
+  month begins requires either direct observation of the new crescent (ru'ya, the traditional
+  and still-dominant juristic method) or astronomical calculation predicting visibility
+  (hisāb). This tension is centuries old inside Islamic jurisprudence and astronomy alike —
+  medieval astronomers built zij tables that could in principle predict months precisely while
+  jurists mostly held that ritual observance required actual witnessed sighting. In the modern
+  period the dispute has sharpened into visible, cross-community non-agreement: Saudi Arabia
+  publishes the astronomically calculated Umm al-Qura calendar for civil administration years
+  in advance, while religious month-starts are still formally announced by sighting committees;
+  the Fiqh Council of North America adopted astronomical calculation over sighting in 2006,
+  a decision several other North American Muslim communities and organizations did not follow.
+  The result, observable every lunar year: Muslims in the same city, using the same Qur'an and
+  the same core doctrine, beginning Ramadan or celebrating Eid on different days depending on
+  which method their local or national authority follows.
+
+  ACTANT_TYPE AND MOTOR — SCHEMA STRETCH POINTS (flagged per the shared brief's table):
+  `actant_type: quasi_object` is used rather than `organization` or `document` because there is
+  no single administering body for the Hijri calendar — it is a circulating cosmological
+  standard independently applied and re-certified by hundreds of national fiqh councils, moon-
+  sighting committees, and astronomical institutes with no papacy-equivalent authority (contrast
+  the Roman Catholic Church or the Ottoman millet system, both `organization`). `motor: pull` is
+  set as the MM-canonical default, but the `Motor` enum (`pull`/`push`/`emergence`/`flywheel`)
+  encodes a DIRECTIONAL Progress-telos that does not describe this machine. The Hijri calendar's
+  pull is toward synchronization with a canonical cosmological order — correct completion of
+  each lunar month and each ~33-year seasonal-precession cycle — which then simply restarts. It
+  is a RECURRENT pull, not a pull toward any terminus; the schema has no recurrent-motor value
+  and none is invented here (see the `motor:` field comment below for the same flag inline).
+
+  `# [STUB-substrate-enum-gap]`: SubstrateType has no `institutional` value; `[social, semiotic,
+  cognitive]` is used as the honest proxy per the shared brief's stretch-point table — the
+  calendar's substrate IS the rule-set + the observation/calculation practices that reproduce
+  it, not a body of clergy or a building.
+
+  2026 STATUS: the calendar remains in full, unbroken use for Islamic ritual observance
+  worldwide — fasting (Ramadan), the two Eids, Hajj scheduling, and countless local religious
+  observances all run on it; Saudi Arabia and a handful of other states also use it (in its
+  calculated Umm al-Qura form) as an official or co-official civil calendar. artifact_type_in_2026
+  = live: the machine actively reproduces itself every lunar month via hundreds of independent
+  sighting/calculation authorities; it is not zombie or vestigial, though the sighting-vs-
+  calculation split is a genuine, still-loading internal fault line (see Tensions).
+
+  `# [STUB-target]`: machine:hajj-saudi-administration-class and machine:eid-al-fitr-coordination-class
+  (both authored this session) are downstream instruments of this card — Hajj and Eid dates are
+  both direct function-outputs of the Hijri month-determination machinery described here.
+
+    ## Tensions
+    - kind: heretic_incubation
+      counterparty: Fiqh Council of North America calculation-adoption (2006)
+      claim: The traditional ru'ya (moon-sighting) method for determining month-start is being displaced piecemeal by astronomical calculation, producing observably different Ramadan/Eid dates for communities that nominally share one calendar and one doctrine.
+      rupture_signal: A second major national or supranational Islamic authority formally replacing ru'ya with calculation as its default method, or OIC member states converging on a single calculated Hijri calendar that is actually observed uniformly rather than only proposed.
+      phase: loading
+    - kind: coupling_divergence
+      counterparty: machine:mughal-revenue-jagir-system-1556
+      claim: The founding premise of the historical dual-calendar arrangement — Hijri governs ritual, a parallel solar calendar (Rumi, Fasli, Kharaji) governs revenue, both under one sovereign administration — presumed durable co-existence, but as agrarian-tax states modernized their fiscal calendars wholesale onto the Gregorian standard, the religiously-inflected solar half of that historical pairing was discontinued rather than continuing to co-exist with Hijri.
+      rupture_signal: Turkey's 1926 wholesale adoption of the Gregorian calendar for civil and fiscal purposes, discontinuing the Rumi solar calendar that had paired with Hijri under the Ottomans since the Tanzimat era.
+      phase: resolved
+    - kind: legitimacy_debt
+      counterparty: machine:caliphate-abbasid-administration-750
+      claim: National religious authorities draw legitimacy from custody of a religiously mandated sighting-based method, while many of the same state bodies simultaneously publish pre-computed calculated calendars for civil administration years in advance — undermining the sighting-based legitimacy claim they continue to invoke publicly.
+      rupture_signal: A national ru'ya-committee-issuing state publishing its official civil Hijri calendar with pre-computed month lengths several years ahead while its religious authority continues to publicly announce the same dates as sighting-confirmed.
+      phase: loading
+    - kind: telos_flow_contradiction
+      counterparty: agrarian and high-latitude adherent populations
+      claim: The machine's stated telos is synchronization to a fixed, unchanging divine order, but the actual throughput of dates is deliberately non-stationary relative to the solar/agricultural and daylight cycles that structure most adherents' material lives, so the ritual burden (e.g. a summer-solstice Ramadan fast at high latitude) is heaviest precisely when the calendar's own logic makes it unavoidable rather than adjustable.
+      rupture_signal: Widely adopted high-latitude fatwas (e.g. rulings recommending fasting hours keyed to Mecca time or the nearest moderate-latitude location) issued by European or Scandinavian fiqh bodies to accommodate near-24-hour summer daylight during a solstice-adjacent Ramadan.
+      phase: loading
+
+lifecycle_status: proposed
+class_card: true
+wave_source: batch3-cluster-1.7.f-cultural-ritual
+canon_flag: '[CANON]'
+schema_version: v0.1
+
+sources:
+  - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence_class: High, confidence: 0.88}
+  - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence_class: High, confidence: 0.85}
+  - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence_class: High, confidence: 0.82}
+  - {author: "Peters, F. E.", work: "The Hajj: The Muslim Pilgrimage to Mecca and the Holy Places", year: 1994, confidence_class: High, confidence: 0.88}
+  - {author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence_class: High, confidence: 0.85}
+  - {author: "Dershowitz, Nachum & Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence_class: High, confidence: 0.85}
+  - {author: "Qur'an", work: "Sūrat al-Tawbah (The Repentance), 9:36–37 — prohibition of nasī'", confidence_class: High, confidence: 0.95}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal           # the machine IS the intercalation-refusal rule-set + the sighting/calculation practices that reproduce it, not a body or a building
+substrate:
+  - social                          # national fiqh councils; moon-sighting committees; astronomical institutes; congregational practice
+  - semiotic                        # Qur'an 9:36-37; hadith on ru'ya; the AH dating convention; fatwa/responsa literature on method
+  - cognitive                       # zij astronomical tables; modern ephemeris calculation; jurisprudential reasoning (hisab vs. ru'ya)
+  # [STUB-substrate-enum-gap]: SubstrateType has no `institutional` value; [social, semiotic, cognitive] is the honest proxy (see description)
+plasticity: rigid                   # the no-intercalation rule is Qur'anic and not revisable by any single authority; BUT the METHOD for determining month-start (sighting vs. calculation) is genuinely locally plastic — dual character, outer doctrine rigid, interior method contested (see heretic_density)
+has_interiority: true               # national ru'ya committees + Umm al-Qura calculation constitute a real self-monitoring/announcement apparatus that formally certifies each month's start
+actant_type: quasi_object            # no single administering body (no papacy-equivalent); a circulating cosmological/ritual standard independently re-certified by hundreds of national authorities — see description for full justification
+mode_set:
+  - REL                             # primary: religious mode — ritual telos, fasting, pilgrimage timing as divine command
+  - LAW                             # fiqh rulings on method (ru'ya vs. hisab) constitute a live juristic dispute with real legal-authority stakes
+  - TEC                             # zij tables historically, satellite/ephemeris calculation today — a genuine technical apparatus
+gravitational_weight: 0.85          # obligatory ritual-timing dependency for ~2 billion Muslims globally; very high pull despite having no single administering body
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn               # MM-Dawn: 622 CE institutional formation is early MM-Dawn religious/cosmological machinery
+world_machine_phase: dawn
+pace_layer: culture                 # ritual timing, doctrine, meaning-making; state entanglements (millet, Tanzimat fiscal pairing) are secondary couplings, not the pace layer itself
+regime: complicated                 # Cynefin-complicated: astronomically and juristically tractable within the tradition (zij tables, fiqh method); no single canonical authority, but expert-solvable — see regime shift to `complex` in the most recent phase snapshot
+machine_lifespan: 1400              # 622-2026 = 1404 years, rounded; class card lifespan spans the full continuous arc, matching the Church/Judaism precedent of long-run class lifespans
+# MOTOR FLAG (see description "ACTANT_TYPE AND MOTOR" section for full justification): `pull` is
+# the MM-canonical default, but the Motor enum encodes a DIRECTIONAL Progress-telos this machine
+# does not have. This machine's pull is RECURRENT — toward completion of each lunar month and
+# each ~33-year seasonal-precession cycle, which then simply restarts. No recurrent-motor enum
+# value exists; none is invented here.
+motor: pull
+heavy_or_light: light               # no property empire, no clergy infrastructure of its own — a rule-set/standard; contrast Church/Judaism's `heavy`
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Agrarian fiscal-administration pressure for a solar civil/tax calendar"
+    target_regimes: ["hijri-as-sole-administrative-calendar", "single-calendar-civil-fiscal-integration"]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Calculation-astronomy vs. moon-sighting method dispute (centuries-old, sharpened 20th-21st c.)"
+    target_regimes: ["ru'ya-moon-sighting-consensus", "unified-hijri-observance"]
+    intensity: 0.72
+    pace_layer: culture
+    polity_scope: planetary
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Gregorian calendar as near-universal global civil standard (20th c. nation-state administrative convergence)"
+    target_regimes: ["hijri-civil-calendar-role", "rumi-fasli-solar-fiscal-successor-calendars"]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: planetary
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+pressure_response: absorb           # the machine absorbs pressure by ceding civil/fiscal function to paired solar calendars while keeping ritual-timing function doctrinally untouched
+transition_pathway: de_alignment_re_alignment   # nation-state solar-calendar standardization de-aligns the old single-sovereign dual-calendar regime; the machine re-aligns into a pure-ritual niche
+geels_level: landscape
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_commercial   # 622 CE origin is pre-printing, pre-Atlantic, pre-industrial by a wide margin
+tep_paradigm_secondary: tep5_ict           # the sighting-vs-calculation dispute and its cross-national visibility is a distinctly ICT-era (satellite ephemeris, social-platform propagation) phenomenon
+tep_paradigm_contested: false
+artifact_type_in_2026: live         # actively reproduces every lunar month via hundreds of independent authorities; not zombie or vestigial
+
+# ---- 3.7 temporal ----
+t_emerge: 610                       # traditional start of Qur'anic revelation / Muhammad's prophethood; t_emerge != t_active_start
+# ANCHOR DECISION: t_active_start = 622 (the Hijra epoch, Year 1 AH), per the task-block
+# instruction — this is the referent the entire AH dating system counts from, and the year the
+# machine's governing rule is retrospectively anchored to. The 12-lunar-month, no-intercalation
+# STRUCTURE itself was not administratively fixed until later: the Qur'anic nasi' prohibition
+# (9:36-37) is traditionally dated to the Farewell Pilgrimage sermon (~632 CE / 10 AH), and the
+# Hijra-EPOCH DATING CONVENTION (numbering years "AH" from 622) was a separate administrative
+# innovation of Caliph Umar ibn al-Khattab, c. 638 CE / 17 AH (see notable_instances below,
+# prompted by the practical problem of undated administrative correspondence). We anchor on 622
+# rather than 638 because the epoch year is the machine's defining referent — every AH date ever
+# written counts from it — while 632 (the doctrinal prohibition) and 638 (the epoch-numbering
+# convention) are encoded below as notable_instances and phase-snapshot boundaries instead.
+t_active_start: 622
+t_active_end: null                  # ongoing
+
+# ---- 3.9 lineage ----
+# The pre-Islamic Arabian lunisolar calendar (with nasi' intercalation) is a genuine predecessor
+# in prose, but it has no card on disk and is not encoded as a formal lineage break here — the
+# Qur'anic prohibition is a doctrinal abolition, not a gradual within-tradition typological shift.
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.12    # VERY LOW: the machine's entire point is deliberate deterritorialization — no solar/seasonal/agricultural anchoring, unlike every other calendar in this cluster
+delanda_coding: 0.92                # VERY HIGH: the no-intercalation rule (Qur'an 9:36-37) is exactly the rule-set generating the machine's defining output (drift); doctrinally near-immutable
+black_box_depth: 2                  # shallow: national authority (ru'ya committee / calculation institute) -> community; no papacy-equivalent intermediate hierarchy
+double_click_error: false
+opp_strength: 0.85                  # HIGH: no Muslim fast, Eid, or Hajj can be scheduled without a Hijri date — obligatory passage point for ~2 billion people's ritual timing
+dynamics_model: hybrid              # deterministic lunar-cycle math (sd-like) + locally stochastic sighting/authority-adoption variance (abm-like)
+
+# ---- state variables ----
+state_variables:
+  - name: delanda_coding
+    value: 0.92                     # the intercalation-refusal rule is the machine's defining coding; see description
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - {author: "Qur'an", work: "Sūrat al-Tawbah 9:36–37", confidence: 0.92, notes: "Primary-source basis for the no-intercalation rule itself"}
+      - {author: "DeLanda, Manuel", work: "Assemblage Theory", year: 2016, confidence: 0.65}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: opp_strength
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.78
+    sources:
+      - {author: "Peters, F. E.", work: "The Hajj: The Muslim Pilgrimage to Mecca and the Holy Places", year: 1994, confidence: 0.85}
+      - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.72}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: mutual_intelligibility
+    value: 0.55                     # MODERATE: educated/institutional actors convert readily between Hijri and Gregorian; cross-community same-day agreement is what actually degrades (see heretic_density)
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.68}
+      - {author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.65}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: excess_complexity_index
+    value: 0.62                     # HIGH: no single method authority; competing sighting committees + calculation institutes + historical zij traditions
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.62
+    sources:
+      - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.65}
+      - {author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.62}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: heretic_density
+    value: 0.48                     # MODERATE, RISING: the sighting-vs-calculation split is a genuine, centuries-old jurisprudential fault line sharpened by 20th-21st c. institutional divergence (see Tensions)
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.60, notes: "Documents the historical hisab-vs-ru'ya jurisprudential dispute predating the modern institutional split"}
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.55}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: legibility_coverage
+    value: 0.55                     # MODERATE: calculated tables (Umm al-Qura) make schedules countable years ahead; sighting-based practice keeps the schedule locally uncertain until announcement
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.62}
+      - {author: "Dershowitz, Nachum & Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.65}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: delanda_territorialization
+    value: 0.12
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Qur'an", work: "Sūrat al-Tawbah 9:36–37", confidence: 0.85, notes: "The deterritorialization from solar/seasonal anchoring is the direct effect of the nasi' prohibition"}
+      - {author: "Zerubavel, Eviatar", work: "Hidden Rhythms: Schedules and Calendars in Social Life", year: 1981, confidence: 0.62}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: gravitational_weight
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.60
+    sources:
+      - {author: "Bryant, Levi", work: "Onto-Cartography", year: 2014, confidence: 0.60}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- inputs ----
+inputs:
+  - name: "Qur'anic prohibition of intercalation (nasī') — Sūrat al-Tawbah 9:36–37"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Qur'an", work: "Sūrat al-Tawbah (The Repentance), 9:36–37", confidence: 0.95}
+  - name: "Pre-Islamic Arabian lunisolar calendrical substrate (12 lunar months + periodic intercalary nasī' month, abolished by the Qur'anic injunction)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.78}
+  - name: "Lunar crescent observation data (ru'ya) and astronomical computation (zij tables historically; modern ephemeris today)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.85}
+      - {author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.82}
+
+# ---- outputs ----
+outputs:
+  - name: "Canonical determination of lunar month-start (Ramadan onset; Shawwal 1 / Eid al-Fitr; Dhu al-Hijjah 8-13 / Hajj)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Peters, F. E.", work: "The Hajj: The Muslim Pilgrimage to Mecca and the Holy Places", year: 1994, confidence: 0.88}
+  - name: "354/355-day lunar ritual year; ~10.87-day annual solar-precession drift; full seasonal cycle ~33 lunar years"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Dershowitz, Nachum & Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.90}
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.85}
+  - name: "AH (Anno Hegirae) epoch-dating standard for administrative and historical correspondence"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.80}
+      - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.75}
+
+target: "Recurrent synchronization of ritual observance (fasting, pilgrimage, daily prayer timing, festival dates) to a fixed lunar-month count from the Hijra epoch, independent of solar season — a cyclical pull toward correct completion and renewal of each lunar cycle, NOT a directional Progress-telos (see motor comment above); by design the ritual calendar precesses through all four solar seasons on a ~33-year cycle rather than locking to any one."
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:hijri-instrument-of-abbasid-administration
+    target_id: machine:caliphate-abbasid-administration-750    # ON DISK; MM; t_active_start 750; AH dating standard used in Abbasid administrative correspondence and coinage; Baghdad astronomers (Bayt al-Hikma) produce the classical zij tables used for month prediction
+    kind: instrument_of
+    strength: 0.80
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [750, null]    # temporal_window[0] = max(622, 750) = 750
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-instrument-of-ottoman-millet
+    target_id: machine:ottoman-millet-system-1453               # ON DISK; MM; t_active_start 1453; Hijri governs the Muslim millet's religious court dating and ritual calendar under Ottoman millet administration
+    kind: instrument_of
+    strength: 0.75
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1453, null]   # temporal_window[0] = max(622, 1453) = 1453
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-dual-calendar-ottoman-tanzimat-rumi
+    target_id: machine:ottoman-tanzimat-1839                    # ON DISK; MM; t_active_start 1839; Tanzimat reforms formalize the solar Rumi calendar for the fiscal year, run in parallel with Hijri for ritual purposes — the canonical Ottoman dual-calendar pairing
+    kind: dual_calendar_with
+    strength: 0.85
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1839, null]   # temporal_window[0] = max(622, 1839) = 1839
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-dual-calendar-safavid-persia
+    target_id: machine:safavid-persia-twelver-1501              # ON DISK; MM; t_active_start 1501; Safavid Twelver administration runs Hijri qamari for religious purposes alongside an inherited Persian solar calendar for administration/agriculture
+    kind: dual_calendar_with
+    strength: 0.62
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [1501, null]   # temporal_window[0] = max(622, 1501) = 1501
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-dual-calendar-mughal-revenue
+    target_id: machine:mughal-revenue-jagir-system-1556         # ON DISK; MM; t_active_start 1556; Akbar's Tarikh-e-Ilahi solar calendar (1584) created explicitly because Hijri lunar drift had desynchronized land-revenue assessment from the kharif/rabi solar harvest cycles — the clearest direct evidentiary case for the dual-calendar dependency claim
+    kind: dual_calendar_with
+    strength: 0.85
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    causal_kind: structural
+    temporal_window: [1556, null]   # temporal_window[0] = max(622, 1556) = 1556
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-instrument-of-mali-hajj
+    target_id: machine:mali-empire-mansa-musa-1312               # ON DISK; MM; t_active_start 1312; Mali's Islamization brings Hijri-dated ritual observance and Hajj scheduling into West African administrative practice; Mansa Musa's 1324 Hajj is the canonical instance (see notable_instances)
+    kind: instrument_of
+    strength: 0.65
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    causal_kind: structural
+    temporal_window: [1312, null]   # temporal_window[0] = max(622, 1312) = 1312
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-instrument-of-songhai
+    target_id: machine:songhai-empire-askia-1493                 # ON DISK; MM; t_active_start 1493; Askia dynasty's Islamic-bureaucratic consolidation (Timbuktu scholarly culture) runs on Hijri ritual dating
+    kind: instrument_of
+    strength: 0.60
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    causal_kind: structural
+    temporal_window: [1493, null]   # temporal_window[0] = max(622, 1493) = 1493
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-dual-calendar-mamluk-kharaji
+    target_id: machine:mamluk-egypt-bahri-1250                   # ON DISK; MM; t_active_start 1250; Mamluk Egypt retains the Coptic/kharaji solar calendar (Nile-flood-indexed, inherited from pre-Islamic Egypt) for land-tax administration alongside Hijri for ritual — a second, independent instance of the dual-calendar dependency
+    kind: dual_calendar_with
+    strength: 0.85
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1250, null]   # temporal_window[0] = max(622, 1250) = 1250
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-parallel-class-aksum-ethiopia-frontier
+    target_id: machine:aksum-solomonic-ethiopia-1270             # ON DISK; MM; t_active_start 1270; Solomonic Ethiopia's Ge'ez liturgical calendar and the Hijri-dated Muslim sultanates on its periphery (Ifat, later Adal) are rival cosmological-timing machines governing adjacent/overlapping Horn-of-Africa populations across the medieval Christian-Muslim frontier
+    kind: parallel_class
+    strength: 0.40
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    causal_kind: associational
+    temporal_window: [1270, null]   # temporal_window[0] = max(622, 1270) = 1270
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-instruments-hajj-saudi-administration
+    target_id: machine:hajj-saudi-administration-class           # [STUB-target] sibling card, this session; Hajj (8-13 Dhu al-Hijjah) is a direct function-output of Hijri month determination — Hajj scheduling cannot exist without this card's machinery
+    kind: instruments
+    strength: 0.90
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [632, null]    # first full Hajj under the Islamic calendar, traditionally 632 CE / 10 AH (Muhammad's Farewell Pilgrimage)
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:hijri-instruments-eid-al-fitr-coordination
+    target_id: machine:eid-al-fitr-coordination-class            # [STUB-target] sibling card, this session; Eid al-Fitr (Shawwal 1) date is entirely determined by Hijri month-end sighting/calculation
+    kind: instruments
+    strength: 0.88
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [624, null]    # first obligatory Ramadan fast and following Eid, traditionally 624 CE / 2 AH
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- cross-era couplings (MM -> DM) ----
+cross_era_couplings:
+  - id: cross-era:hijri-adapted-inheritance-social-platform-sighting-disputes
+    target_id: machine:info-substrate-social-platform-1995       # ON DISK; DM; t_active_start 1995
+    kind: adapted_inheritance
+    path_type: semiotic                                          # month-start announcements and disputes are pure information/semiotic content routed through platform infrastructure
+    temporal_window: [1995, null]   # temporal_window[0] = max(622, 1995) = 1995
+    strength: 0.55
+    severity_scalar: 0.45
+    confidence: 0.60
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    observable_signal: >-
+      National ru'ya-committee announcements and competing calculated (Umm al-Qura, FCNA-style)
+      Hijri dates now propagate and get contested on social platforms within minutes of issue,
+      reaching diaspora and cross-national Muslim audiences faster than the traditional
+      local-mufti-to-congregation announcement chain this machine relied on for over a thousand
+      years. Recurring annual "when is Ramadan" / moon-sighting threads make same-city
+      denominational disagreement over the start date publicly visible in a way pre-platform
+      communication never did. The older machine's core coordination function — announcing a
+      canonical date — is reterritorialized to run through the newer machine's virality and
+      engagement logic, rather than being supplanted by or extracting value from it: an
+      asymmetric adapted_inheritance, older serving newer's operational grammar.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot-mm-dawn-formation-622-750
+    era: MM
+    phase: dawn
+    year_range: [622, 750]
+    year_uncertainty: 20
+    regime: complicated
+    state_variables:
+      - {name: delanda_coding, value: 0.80, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.70, sources: [{author: "Qur'an", work: "Sūrat al-Tawbah 9:36–37", confidence: 0.85}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: delanda_territorialization, value: 0.10, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "Qur'an", work: "Sūrat al-Tawbah 9:36–37", confidence: 0.80}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.55, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.60, notes: "Early caliphate: OPP strong within newly Islamized populations, not yet universal across the still-expanding Islamic world"}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Caliph Umar ibn al-Khattab's fixing of the Hijra epoch for administrative dating, c. 638 CE (17 AH)"
+        flow_type: information
+        delanda_flow: linguistic
+        year: 638
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.80}
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Nasr, Seyyed Hossein", work: "Science and Civilization in Islam", year: 1968, confidence: 0.80}
+      - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.72}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-dawn-classical-golden-age-750-1517
+    era: MM
+    phase: dawn
+    year_range: [750, 1517]
+    year_uncertainty: 30
+    regime: complicated
+    state_variables:
+      - {name: delanda_coding, value: 0.92, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.85}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: excess_complexity_index, value: 0.55, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.60, sources: [{author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.65, notes: "Competing regional zij traditions (Baghdad, Samarkand) coexist with sighting-based practice"}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.82, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.72, sources: [{author: "Peters, F. E.", work: "The Hajj: The Muslim Pilgrimage to Mecca and the Holy Places", year: 1994, confidence: 0.78}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: mutual_intelligibility, value: 0.60, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.58, sources: [{author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.62, notes: "Educated urban centers convert between calendars via zij tables; rural/frontier variance persists"}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Zij astronomical tables (al-Khwarizmi's Zij al-Sindhind and successors) used to predict lunar visibility for religious and administrative timekeeping"
+        flow_type: information
+        delanda_flow: linguistic
+        year: 820
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.88}
+    coupling_strengths:
+      coupling:hijri-dual-calendar-mamluk-kharaji: 0.85
+      coupling:hijri-instrument-of-abbasid-administration: 0.80
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Kennedy, E. S.", work: "A Survey of Islamic Astronomical Tables", year: 1956, confidence: 0.85}
+      - {author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.82}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-ottoman-modern-1517-2026
+    era: MM
+    phase: day
+    year_range: [1517, 2026]
+    year_uncertainty: 15
+    regime: complex                 # regime shift from `complicated`: no single best-practice method exists anymore (sighting vs. calculation), contested expertise rather than tractable expert consensus
+    state_variables:
+      - {name: delanda_coding, value: 0.92, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Qur'an", work: "Sūrat al-Tawbah 9:36–37", confidence: 0.90}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: heretic_density, value: 0.48, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.58}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: legibility_coverage, value: 0.60, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.62, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.65}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: mutual_intelligibility, value: 0.50, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.58, notes: "Cross-community same-day agreement declines even as calendar-conversion tooling improves"}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Umm al-Qura calculated civil Hijri calendar (Saudi Arabia, official calculated calendar, revised periodically) published years in advance for civil administration, alongside continued ru'ya sighting announcements for religious observance"
+        flow_type: information
+        delanda_flow: linguistic
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.65
+        sources:
+          - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.62, notes: "[STUB]: exact revision year of the Umm al-Qura calculation method not confidently anchored; year field left null rather than guessed"}
+    coupling_strengths:
+      coupling:hijri-dual-calendar-ottoman-tanzimat-rumi: 0.85
+      cross-era:hijri-adapted-inheritance-social-platform-sighting-disputes: 0.55
+    pace_layer_mismatch_stress: true    # culture-pace doctrine vs. governance/technology-pace calculation adoption + social-platform-pace virality
+    regime_fragility_counter: 3
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.78}
+      - {author: "King, David A.", work: "Astronomy in the Service of Islam", year: 1993, confidence: 0.75}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- notable instances (7) ----
+notable_instances:
+  - instance_id: null
+    name: "Qur'anic prohibition of nasī' (Sūrat al-Tawbah 9:36-37), traditionally dated to the Farewell Pilgrimage sermon"
+    t_active_start: 632
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      The founding doctrinal act: abolition of the pre-Islamic practice of inserting an
+      intercalary month to keep the lunar count locked to the solar year. Still fully binding
+      doctrine in 2026; the single most load-bearing fact on this card.
+  - instance_id: null
+    name: "Caliph Umar ibn al-Khattab's fixing of the Hijra epoch (c. 638 CE / 17 AH)"
+    t_active_start: 638
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Administrative innovation prompted by the practical problem of undated official
+      correspondence (a document reportedly dated only by month, with no year). Umar's council
+      chose the Hijra (Muhammad's emigration from Mecca to Medina) rather than his birth or
+      death as the epoch year. Still the referent every AH date counts from.
+  - instance_id: null
+    name: "Institution of the first obligatory Ramadan fast (2 AH / 624 CE)"
+    t_active_start: 624
+    t_active_end: null
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      The recurring annual ritual obligation whose start-date determination is this card's
+      primary practical output; direct upstream of the [STUB-target] eid-al-fitr-coordination-class
+      sibling card.
+  - instance_id: null
+    name: "Mansa Musa's Hajj pilgrimage (724-725 AH / 1324-1325 CE)"
+    t_active_start: 1324
+    t_active_end: 1325
+    wallerstein_position_geographic: periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      The Mali emperor's Hajj, famous for gold expenditure that measurably disrupted
+      Mediterranean and Cairene gold markets, is the canonical instance tying the Mali Empire
+      coupling to this card's Hajj-scheduling function; direct evidence of trans-Saharan
+      integration into the Hijri-dated pilgrimage machine.
+  - instance_id: null
+    name: "Akbar's Tarikh-e-Ilahi solar calendar reform (1584 CE)"
+    t_active_start: 1584
+    t_active_end: 1857
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: historical
+    notes: >-
+      Created explicitly because Hijri lunar drift had desynchronized Mughal land-revenue
+      assessment from the solar kharif/rabi harvest cycles — the direct evidentiary anchor for
+      the dual-calendar-dependency coupling with machine:mughal-revenue-jagir-system-1556.
+      Fell out of formal use with the end of Mughal rule (1857).
+  - instance_id: null
+    name: "Ottoman Rumi solar fiscal calendar (formalized in the Tanzimat reforms, 1839; standardized 1917)"
+    t_active_start: 1839
+    t_active_end: 1926
+    wallerstein_position_geographic: core
+    motor: null
+    artifact_type_in_2026: historical
+    notes: >-
+      The Ottoman/Turkish solar fiscal-year calendar paired with Hijri for ritual purposes;
+      discontinued when the Turkish Republic adopted the Gregorian calendar wholesale in 1926 —
+      the observable rupture_signal for the coupling_divergence Tension above.
+  - instance_id: null
+    name: "Fiqh Council of North America's adoption of astronomical calculation over moon-sighting (2006)"
+    t_active_start: 2006
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: >-
+      Created a lasting, still-live divergence between calculation-adopting and
+      sighting-adherent North American Muslim communities on Ramadan/Eid start dates; the
+      direct anchor for the heretic_incubation Tension above.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-mm-dawn-formation-622-750
+    year_range: [622, 750]
+    era: MM
+    tools:
+      - "Naked-eye lunar crescent observation (ru'ya)"
+      - "Qur'anic injunction against nasī' (9:36-37) as binding doctrinal rule"
+      - "Umar's Hijra-epoch administrative dating convention (17 AH / 638 CE)"
+    notes: "Formation tool-set: doctrinal fixity + sighting-only observation + administrative epoch-numbering."
+  - generation_id: tools-mm-dawn-classical-750-1517
+    year_range: [750, 1517]
+    era: MM
+    tools:
+      - "Zij astronomical tables (al-Khwarizmi, al-Battani, Ulugh Beg) for predictive lunar-visibility calculation"
+      - "Dual-calendar administrative bookkeeping (Hijri ritual + Coptic/kharaji or local solar fiscal calendar)"
+      - "Qadi-certified moon-sighting testimony protocols"
+    notes: "Classical tool-set: astronomical calculation capability co-exists with, but does not replace, sighting-based religious practice."
+  - generation_id: tools-mm-day-ottoman-modern-1517-2026
+    year_range: [1517, 2026]
+    era: MM
+    tools:
+      - "Rumi solar fiscal calendar (Ottoman, formalized Tanzimat era, standardized 1917)"
+      - "Umm al-Qura calculated civil Hijri calendar (Saudi Arabia)"
+      - "National ru'ya moon-sighting committees (per-country)"
+      - "Calculation-based fiqh rulings (e.g. Fiqh Council of North America, 2006)"
+      - "Satellite/ephemeris-assisted crescent-visibility criteria (modern astronomical societies)"
+    notes: "Modern tool-set: institutional fragmentation of method (sighting vs. calculation) becomes the dominant internal dynamic, amplified by social-platform propagation."

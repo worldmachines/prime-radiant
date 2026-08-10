@@ -1,0 +1,856 @@
+# Machine Card — Ethiopian / Coptic Calendar (Alexandrian computus, Era of Martyrs 284 CE — present)
+# Session: 3.t, cluster §1.7.f (cultural/cosmological/ritual/festival machines)
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Exemplars: data/01_raw/cards/chinese-lunisolar-calendar-class.yaml (primary structural twin);
+#            data/01_raw/cards/aksum-solomonic-ethiopia-1270.yaml (on-disk Ethiopian polity — coupling target)
+# Sibling cards (this session, referenceable): machine:gregorian-calendar-1582,
+#   machine:hijri-islamic-calendar-622, machine:hindu-vedic-panchanga-calendar-class
+# On-disk peers used as coupling targets: machine:aksum-solomonic-ethiopia-1270,
+#   machine:eastern-orthodox-patriarchate-1054, machine:jesuit-society-of-jesus-1540,
+#   machine:mamluk-egypt-bahri-1250, machine:gregorian-calendar-1582, machine:hijri-islamic-calendar-622
+# Authored: 2026-08-09
+
+# ---- 3.1 identity / metadata ----
+id: machine:ethiopian-coptic-calendar-class
+name: "Ethiopian / Coptic Calendar (Alexandrian computus, Era of Martyrs 284 CE — present)"
+
+description: >-
+  Class card for the Alexandrian/Coptic calendar family and its Ethiopian (Ge'ez) form: a
+  13-month solar calendar — twelve months of 30 days (Ge'ez: Meskerem, Tikimt, Hidar, Tahsas,
+  Tir, Yekatit, Megabit, Miyazya, Ginbot, Sene, Hamle, Nehase; Coptic: Thout, Paopi, Hathor,
+  Koiak, Tobi, Meshir, Paremhat, Parmouti, Pashons, Paoni, Epip, Mesori) plus a short
+  epagomenal thirteenth month of 5 days, 6 in a leap year (Ge'ez: Pagume; Coptic: Pi Kogi
+  Enavot / Nasie) — governed by a fixed Julian-style leap rule (one intercalary day every
+  4th year, no Gregorian century exception). The structure descends from the ancient
+  Egyptian civil calendar as reformed under Augustus (ca. 25 BCE) to align permanently with
+  the Julian leap cycle, and was carried into Christian use by the Church of Alexandria, whose
+  computational authority the Council of Nicaea I (325 CE) formalized as the source of the
+  annually-announced Paschal (Easter) date for the wider Church.
+
+  Epoch discipline (per the dispatch brief's caution — get this right or state the range):
+  this card's t_active_start anchors the class at 284 CE, the accession of Diocletian, which
+  the Coptic Church's own Anno Martyrum ("Era of Martyrs") reckoning uses as year 1 — a
+  deliberately anti-imperial memorial device, dating not from an emperor's triumph but from
+  the reign under which the Diocletianic Persecution (beginning 303 CE) martyred large numbers
+  of Egyptian Christians, so that every Coptic liturgical year number is itself a standing
+  count of years since state persecution began. The Ethiopian Church, sharing the identical
+  month/leap structure, numbers its years differently: Amete Mihret ("Year of Mercy" /
+  Incarnation Era), epoched to the Alexandrian monk Annianus's 5th/6th-century computation of
+  the Incarnation — a different Alexandrian calculation from the one Dionysius Exiguus produced
+  for the Latin West (and which the Gregorian calendar inherited as Anno Domini). This is the
+  specific mechanism of the famous "Ethiopia is 7-8 years behind" gap: it is a gap against the
+  Gregorian/Western AD count, not against the Coptic Anno Martyrum count, and its exact size
+  varies within the solar year because the Ethiopian New Year (Enkutatash, 1 Meskerem) falls on
+  11 September (Gregorian) in most years — 12 September in the Gregorian year immediately
+  preceding a Gregorian leap year, because the Ethiopian leap day is added to the outgoing
+  year's Pagume before the following Gregorian 29 February resynchronizes the offset. The
+  practical rule: for a given Gregorian date between 11 September and 31 December, subtract 7
+  to get the Ethiopian year; between 1 January and 10 (or 11) September, subtract 8.
+  [CANON — Richards 1998; Dershowitz & Reingold 1997]
+
+  Bahire Hasab (Ge'ez: ባሕረ ሐሳብ, "Sea of Reckoning"): the perpetual computational tradition,
+  taught to traditionally-trained church scholars, for calculating Fasika (Easter) and the
+  other movable feasts each year from the same 19-year Metonic-cycle Alexandrian Paschal table
+  Nicaea adopted in 325 CE — the identical deep computistical lineage whose ~11-minute/year
+  overcount Pope Gregory XIII's 1582 reform (machine:gregorian-calendar-1582) corrected in the
+  West. Egypt and Ethiopia never adopted that correction; Coptic/Ethiopian Fasika continues to
+  be computed on the older Alexandrian/Julian-style cycle, generally coincident with or later
+  than Western Easter. [CANON — Neugebauer 1979; Richards 1998]
+
+  What the calendar governs: Timkat (ጥምቀት, Ethiopian Epiphany, 11 Tir ≈ 19-20 January —
+  UNESCO-inscribed on the Representative List of the Intangible Cultural Heritage of Humanity
+  in 2019, drawing mass pilgrimage crowds especially at Gondar's Fasil Ghebbi and Lalibela);
+  Meskel (መስቀል, Finding of the True Cross, 17 Meskerem ≈ 27 September); Genna (ገና, Ethiopian
+  Christmas, 29 Tahsas ≈ 7 January); Fasika (ፋሲካ, Easter, per Bahire Hasab); and the Coptic
+  fasting cycle (Great Lent/Abiy Tsom, the Advent fast, and weekly Wednesday/Friday
+  abstinence) — one of the most extensive fasting calendars in Christian practice.
+  [CANON — Meinardus 1999; UNESCO 2019]
+
+  Institutional split, 1959: under Emperor Haile Selassie's sponsorship and with the consent
+  of Coptic Pope Cyril VI, the Ethiopian Orthodox Tewahedo Church was granted autocephaly from
+  the Coptic Orthodox Patriarchate of Alexandria — ending the abun-consecration dependency
+  machine:aksum-solomonic-ethiopia-1270's own legitimacy_debt tension documents for 1270-1769
+  — and Abuna Basilios became the first Ethiopian-born Patriarch-Catholicos. The two churches
+  remain in full sacramental communion and share this card's exact calendrical structure, but
+  have administered it independently since 1959: a shared technical/liturgical artifact
+  outliving a shared administering authority. [CANON — Marcus 1994; Bahru Zewde 2001]
+
+  The calendar as battlefield, 1622-1633: during the Jesuit-sponsored Catholic interregnum
+  documented on machine:aksum-solomonic-ethiopia-1270 (Susenyos's 1622 public conversion),
+  Latin/Gregorian computation was pressed as part of the attempted wholesale substrate swap of
+  Ethiopia's religious grammar; Fasilides's 1632-33 restoration edict and Jesuit expulsion
+  reasserted Ge'ez/Alexandrian Orthodox computation alongside expelling the missionaries who
+  had tried to displace it — a direct structural parallel to the Kangxi Calendar Case documented
+  on machine:chinese-lunisolar-calendar-class, where Jesuit astronomers instead won a
+  calendar-computation contest rather than losing one. [CANON — Martinez d'Alos-Moner 2015]
+
+  Coptic institutional trajectory versus Ethiopian: for over a millennium the Coptic Church
+  administered this same calendar as a recognized-but-subordinate religious minority under
+  successive Muslim-ruled Egyptian polities (Fatimid, Ayyubid, Mamluk — represented on disk by
+  machine:mamluk-egypt-bahri-1250 — then Ottoman, then the modern Egyptian state), a
+  fundamentally different institutional position from the Ethiopian Church's historically
+  state-established, majority role inside the Solomonic and successor Ethiopian states.
+  [CANON — Meinardus 1999]
+
+  Live civil calendar, 2007 Millennium, and tourism export: the Ethiopian calendar remains
+  Ethiopia's official civil standard today — government fiscal years, national ID documents,
+  court filings, and public holidays are dated by it — while internationally-facing sectors
+  (correspondent banking, aviation, passports and visas) commonly carry dual Ethiopian/Gregorian
+  dating as a real, observable, everyday friction point rather than a settled convention. The
+  2007 Ethiopian Millennium (Meskerem 1, Ethiopian year 2000 = 12 September 2007 Gregorian) was
+  a major state-scale coordination and nation-branding event — official celebrations,
+  commemorative currency and stamp issues, and an internationally-facing tourism campaign built
+  on the slogan "Ethiopia: Thirteen Months of Sunshine," turning the calendar's extra epagomenal
+  month into a literal marketing asset. [CANON — Bahru Zewde 2001; Dershowitz & Reingold 1997]
+
+  2023 Oromia-region synod schism: in January 2023 a group of bishops within the Ethiopian
+  Orthodox Tewahedo Church declared a breakaway synod for the Oromia region, and the
+  Addis Ababa-based Holy Synod declared the move uncanonical; the schism produced church
+  closures and public unrest in several areas before a reconciliation agreement was reached
+  later in 2023. The episode — and the perennial, so-far-unrealized public pressure to switch
+  Ethiopian civil administration fully to Gregorian dating for international-interoperability
+  reasons — are this card's clearest heretic_incubation and telos_flow_contradiction material
+  respectively; see Tensions below. [CANON-framing; EXTRAP-threshold — press coverage, 2023]
+
+  Schema-fit notes (flag, don't invent — per shared brief §2): `substrate` omits
+  `institutional` (not in the enum; [STUB-substrate-enum-gap]) and uses [social, semiotic,
+  cognitive] instead, matching machine:gregorian-calendar-1582 and
+  machine:chinese-lunisolar-calendar-class. `motor: pull` is retained as the closest canonical
+  fit for a machine whose actual telos is synchronization toward a recurring cosmological-cycle
+  completion (equinox/Diocletianic-epoch-anchored solar year, correct Fasika dating) rather than
+  the MM Progress-terminus the enum's `pull` was defined around — the Motor enum has no
+  recurrent-cycle value; [STUB-motor-enum-gap]. `pace_layer: governance` is chosen as primary
+  (rather than the cluster default `culture`) because — unlike machine:gregorian-calendar-1582,
+  whose confessional origin has faded into the background of a now-dominant civil/technical
+  function — this calendar's civil-administrative function (statutory fiscal year, ID documents,
+  public holidays) and its liturgical/culture-pace function (Timkat, Meskel, Genna, Fasika, the
+  fasting cycle) remain simultaneously live and mutually reinforcing in Ethiopia today; the
+  culture-pace function is carried in `mode_set` (`REL`) and `landscape_pressure` rather than a
+  second scalar value. `actant_type: infrastructure` is chosen over `quasi_object` for the same
+  reason as the two sibling calendar cards: other machines (the Ethiopian state, the Tewahedo
+  and Coptic churches, the tourism sector) schedule against this calendar; it is not a
+  circulating standard with no administering body. Ritual-observance and tourism-brand
+  throughput (Timkat pilgrim-days, the "Thirteen Months of Sunshine" campaign) have no home in
+  the closed Commodity enum; `commodity: null` plus `[STUB-commodity-enum-gap]` is used on the
+  relevant outputs below, per the brief's handling table.
+
+    ## Tensions
+    - kind: heretic_incubation
+      counterparty: "2023 Oromia-region breakaway Ethiopian Orthodox Tewahedo synod (no card)"
+      claim: A group of bishops declaring an uncanonical parallel synod for the Oromia region
+        in January 2023 is exactly the kind of latent-successor/defection path the shared
+        cultural-ritual-cluster brief flags as this cluster's most natural heretic_incubation
+        material — a regional-representation grievance inside the church that produces a
+        standing incentive to form a rival synod administering the same Bahire Hasab computus
+        under separate authority the moment central accommodation is perceived to fail.
+      rupture_signal: A renewed formal declaration of an independent Oromia (or other
+        regional) synod administering its own ordinations and liturgical calendar without
+        Addis Ababa Holy Synod recognition, superseding or reopening the reconciliation
+        agreement reached later in 2023.
+      phase: loading
+    - kind: legitimacy_debt
+      counterparty: machine:mamluk-egypt-bahri-1250
+      claim: The calendar's founding epoch (Anno Martyrum, 284 CE) memorializes Christian
+        martyrdom under imperial Roman persecution — an anti-imperial resistance framing built
+        into the year-count itself — while the Coptic Church that maintains this epoch has for
+        most of its history operated the same calendar as a recognized but politically
+        subordinate minority faith community under successive Muslim-ruled Egyptian polities,
+        drawing legitimacy from a martyrological identity that its lived institutional position
+        has required it to negotiate rather than assert.
+      rupture_signal: A documented instance of the Coptic Patriarchate's calendrical or
+        liturgical authority being formally constrained, taxed, or made contingent on
+        Mamluk-administration approval (the pattern Meinardus 1999 catalogues for the wider
+        Mamluk-Coptic relationship), as distinct from routine coexistence.
+      phase: latent
+    - kind: coupling_divergence
+      counterparty: machine:eastern-orthodox-patriarchate-1054
+      claim: "[NOTE — as on machine:aksum-solomonic-ethiopia-1270, the historical counterparty
+        here is specifically the non-Chalcedonian Coptic Orthodox Patriarchate of Alexandria,
+        which has no separate on-disk card; the linked id is the Chalcedonian Eastern Orthodox
+        Patriarchate lineage, used only as the closest available on-disk proxy, per that card's
+        established convention.] The calendar's founding premise assumed a single Alexandrian
+        patriarchal authority administering the shared computus across both Egypt and Ethiopia
+        via the abun-consecration dependency, but the 1959 Ethiopian Orthodox Tewahedo Church
+        autocephaly severed that administrative unity while leaving the computus itself shared
+        and unchanged between the two now-independently-governed churches."
+      rupture_signal: The 1959 autocephaly agreement itself — Coptic Pope Cyril VI's consent
+        and Abuna Basilios's consecration as the first Ethiopian-born Patriarch-Catholicos,
+        ending the requirement that Ethiopia's abun be a Coptic-Egyptian-appointed cleric.
+      phase: resolved
+    - kind: telos_flow_contradiction
+      counterparty: machine:gregorian-calendar-1582
+      claim: The calendar's operative telos is a single sovereign-and-ecclesiastical Ethiopian
+        time-reckoning governing civil administration, law, and liturgy together, but the
+        observable throughput of Ethiopia's internationally-facing sectors — correspondent
+        banking, aviation, passport and visa issuance — increasingly routes through parallel
+        Gregorian dating stamped alongside (and in some back-office systems, ahead of) the
+        Ethiopian date, so the "single sovereign reckoning" telos and the actual throughput
+        pattern are pulling apart.
+      rupture_signal: A formal Ethiopian government proposal, parliamentary bill, or
+        ratified administrative directive to adopt the Gregorian calendar as Ethiopia's sole
+        civil standard (paralleling Saudi Arabia's 2016 partial switch on
+        machine:gregorian-calendar-1582), as distinct from the ad hoc dual-dating already in
+        routine use.
+      phase: loading
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: batch3-cluster-1.7.f-cultural-ritual
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.75
+
+sources:
+  - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence_class: High, confidence: 0.88}
+  - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence_class: High, confidence: 0.85}
+  - {author: "Neugebauer, Otto", work: "Ethiopic Astronomy and Computus", year: 1979, confidence_class: Medium, confidence: 0.62, notes: "Austrian Academy of Sciences monograph on the Bahire Hasab computistical tradition; cited with appropriate caution per H3."}
+  - {author: "Taddesse Tamrat", work: "Church and State in Ethiopia, 1270-1527", year: 1972, confidence_class: High, confidence: 0.85}
+  - {author: "Marcus, Harold G.", work: "A History of Ethiopia", year: 1994, confidence_class: High, confidence: 0.85}
+  - {author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence_class: High, confidence: 0.85}
+  - {author: "Meinardus, Otto F. A.", work: "Two Thousand Years of Coptic Christianity", year: 1999, confidence_class: Medium-High, confidence: 0.75}
+  - {author: "Martinez d'Alos-Moner, Andreu", work: "Envoys of a Human God: The Jesuit Mission to Christian Ethiopia, 1557-1632", year: 2015, confidence_class: High, confidence: 0.82}
+  - {author: "UNESCO", work: "Representative List of the Intangible Cultural Heritage of Humanity -- Timkat, Ethiopian Epiphany", year: 2019, confidence_class: High, confidence: 0.78}
+  - {author: "Reuters", work: "News coverage of the 2023 Ethiopian Orthodox Tewahedo Church Oromia-synod schism and its later-2023 reconciliation", year: 2023, confidence_class: Medium, confidence: 0.5}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: incorporeal            # the machine is the intercalation rule-set + dual-epoch computus itself, not any physical almanac; see description
+substrate:
+  - social                           # Ethiopian state civil administration; Tewahedo and Coptic church hierarchies; tourism-sector uptake
+  - semiotic                         # Ge'ez/Coptic month-name systems; dual epoch notation (Anno Martyrum / Amete Mihret); dual-dated civil documents
+  - cognitive                        # Bahire Hasab computistical tradition; Metonic-cycle Paschal calculation; church computistical education
+  # [STUB-substrate-enum-gap]: no `institutional` value in SubstrateType; [social, semiotic, cognitive] as proxy, matching sibling calendar cards
+plasticity: rigid                    # the intercalation rule and month structure have been unchanged since the Alexandrian reform; the Jesuit episode (1622-1633) is the one major challenge, itself repelled
+has_interiority: true                 # the annual Bahire Hasab computation of Fasika and the movable feasts is a genuine repeated self-referential computational act, distinct from a fixed rule merely applied
+actant_type: infrastructure           # chosen over quasi_object — see description schema-fit note
+mode_set:
+  - TEC                               # the intercalation algorithm and Bahire Hasab computus as technique
+  - REL                               # founding and still-live liturgical function: Fasika computus, Timkat/Meskel/Genna, the fasting cycle
+  - POL                               # state-scale coordination: Ethiopian civil administration, the 2007 Millennium as nation-branding event
+  - LAW                               # statutory Ethiopian civil-calendar status (fiscal year, ID documents, public holidays)
+gravitational_weight: 0.52            # significant but national-scale rather than planetary: the live civil-and-liturgical standard of one state plus its church's diaspora, not a global substrate
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn                 # MM-Dawn: pre-modern-through-present sovereignty/liturgical machinery; no typology break across the full span (see t_active_start discrimination-rule note above)
+world_machine_phase: dawn
+pace_layer: governance                # primary; see description schema-fit note — chosen over the cluster default `culture` because governance and culture functions remain co-live here, unlike machine:gregorian-calendar-1582's culture-to-infrastructure drift
+regime: complicated                   # Cynefin-complicated: the computus is expert-tractable within the Alexandrian/Bahire Hasab tradition; a solved problem each year re-solves
+machine_lifespan: 1742                # t_active_start 284 to ~2026
+motor: pull                           # MM canonical; NOT Progress-telos — see description [STUB-motor-enum-gap]: synchronization-pull toward a recurring cosmological-cycle completion
+heavy_or_light: heavy_light_asymmetric  # light computational/semiotic core (the leap rule + Bahire Hasab) riding on a heavy administrative apparatus (state civil administration, church hierarchy) and producing heavy mass-social effects (Timkat pilgrimage crowds)
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Christianization of the pre-Christian Alexandrian civil calendar and Era-of-Martyrs epoch adoption (284 CE onward)"
+    target_regimes: ["pre-christian-alexandrian-civil-calendar", "diocletianic-persecution-memory"]
+    intensity: 0.55
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Jesuit-led attempted Latin/Gregorian computational substitution during the Catholic interregnum (1622-1633)"
+    target_regimes: ["ethiopian-orthodox-computus-authority", "ge'ez-liturgical-calendar-legitimacy"]
+    intensity: 0.80
+    pace_layer: culture
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Global Gregorian civil-calendar standardization and international-interoperability pressure (20th-21st c.)"
+    target_regimes: ["ethiopian-civil-calendar-exclusivity", "cross-border-banking-aviation-date-compatibility"]
+    intensity: 0.65
+    pace_layer: infrastructure
+    polity_scope: planetary
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "2023 Oromia-region breakaway synod schism within the Ethiopian Orthodox Tewahedo Church"
+    target_regimes: ["ethiopian-orthodox-tewahedo-synodal-unity"]
+    intensity: 0.60
+    pace_layer: culture
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Coptic Church's continuous minority-institutional status under successive Muslim-ruled Egyptian polities"
+    target_regimes: ["coptic-patriarchate-political-autonomy"]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+pressure_response: absorb             # the machine absorbed every pressure episode (Jesuit substitution attempt, Mamluk/Ottoman-era minority status, global Gregorian standardization, 2023 schism) without a typology break
+transition_pathway: reconfiguration   # staggered internal reconfiguration (1959 administrative split while computus stays shared; routine dual-dating accommodation) within the existing calendar-and-church regime, not a punctuated break
+geels_level: landscape                # civilizational-landscape-level background structure other regime-level institutions (state administration, church, tourism sector) schedule against
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_commercial    # 284 CE predates every TEP paradigm in the enum
+tep_paradigm_secondary: tep5_ict            # most recent throughput (UNESCO digital-heritage inscription 2019; dual-dating in digital banking/aviation systems) is an ICT-era phenomenon
+tep_paradigm_contested: true                # a card spanning 1,742 years genuinely straddles every TEP paradigm in between
+secular_cycle_phase: integrative            # recent trajectory (1959 autocephaly; 2007 Millennium; 2019 UNESCO inscription) is integrative/re-legitimating; the 2023 schism is an interruption rather than a reversal of that trend
+wallerstein_position_geographic: periphery  # Horn of Africa / Nile-valley Egypt as periphery to the medieval-through-modern Mediterranean/global core circuits
+wallerstein_position_functional: periphery  # functionally periphery: unlike machine:chinese-lunisolar-calendar-class's tributary calendar-reception network, this calendar has no comparable export of computational authority to other polities
+artifact_type_in_2026: live                 # actively computed, statutorily Ethiopia's civil calendar, and observed for festivals at population scale
+
+# ---- 3.7 temporal ----
+t_emerge: -25                         # Alexandrian/Egyptian civil-calendar reform under Augustus, aligning the pre-Christian Egyptian civil year to the Julian leap cycle — the deep structural predecessor, not the active Christian-institutional machine
+t_active_start: 284                   # Diocletian's accession; epoch year 1 of the Coptic Anno Martyrum ("Era of Martyrs") reckoning — see description's discrimination-rule note
+t_active_end: null                    # ongoing; still Ethiopia's statutory civil calendar and the Coptic/Tewahedo liturgical calendar
+
+# ---- 3.9 lineage (standalone — no typology break across the full reform/adoption span) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.42      # moderate: the Ethiopian civil-administrative use is jurisdictionally coded to the Ethiopian state; the Coptic liturgical use is coded to the Church across Egypt and its diaspora, not to a single territory
+delanda_coding: 0.85                  # very high: the leap rule and month structure reduce to a closed, deterministic algorithm; slightly below Gregorian's 0.92 given the dual-epoch (Anno Martyrum / Amete Mihret) computational overhead
+black_box_depth: 3                    # Patriarch/Abuna -> Bahire Hasab-trained computists and clergy -> civil/parish promulgation
+purification_index: 0.55              # moderate: the calendar purifies the observed solar year into normative promulgated dates and feast computations, without the exclusionary criminalization machine:chinese-lunisolar-calendar-class's Bureau of Astronomy exercised
+double_click_error: true              # civil users of the Ethiopian date routinely treat it as neutral fact, with limited awareness of the dual-epoch computational and martyrological history encoded in the year count
+opp_strength: 0.75                    # high domestically: virtually all Ethiopian civil, legal, and liturgical dating routes through this calendar; lower internationally where Gregorian dominates
+dynamics_model: hybrid
+
+# ---- state variables (card-level; representative of the machine's dominant characteristics across its full run) ----
+state_variables:
+  - name: delanda_coding
+    value: 0.85
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.85}
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.82}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: opp_strength
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.68
+    sources:
+      - {author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence: 0.72}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: legibility_coverage
+    value: 0.68                       # MODERATE-HIGH: statutory civil-document dating domestically; lower internationally where dual-dating is required precisely because legibility does not transfer
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.6
+    sources:
+      - {author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence: 0.65}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: mutual_intelligibility
+    value: 0.35                       # LOW: this is the card's central empirical claim — cross-calendar translation to Gregorian is a persistent, unresolved, everyday friction requiring explicit dual-dating, much lower than machine:gregorian-calendar-1582's 0.93 or machine:chinese-lunisolar-calendar-class's 0.58
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.7}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: excess_complexity_index
+    value: 0.62                       # MODERATE-HIGH: dual epoch systems (Anno Martyrum vs. Amete Mihret) computed off the identical month structure, plus annual Bahire Hasab movable-feast calculation
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Neugebauer, Otto", work: "Ethiopic Astronomy and Computus", year: 1979, confidence: 0.62}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: coordination_yield_index
+    value: 0.72                       # HIGH: mass-synchronization payoff at national scale — Timkat, Meskel, Genna, Fasika, and the 2007 Millennium all coordinate population-scale simultaneous observance off the promulgated calendar
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    sources:
+      - {author: "UNESCO", work: "Representative List ICH -- Timkat, Ethiopian Epiphany", year: 2019, confidence: 0.7}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: self_organized_criticality_proximity
+    value: 0.45                       # MODERATE: large Timkat pilgrimage crowds at Gondar and Lalibela create real crowd-management demand, without a documented systemic capacity-cliff comparable to chunyun
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "UNESCO", work: "Representative List ICH -- Timkat, Ethiopian Epiphany", year: 2019, confidence: 0.5}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: zombie_persistence_index
+    value: 0.55                       # MODERATE-HIGH: the pre-Christian Alexandrian civil-calendar substrate (the 25 BCE Augustan reform) persists structurally invisible underneath the Christian Anno Martyrum framing, a parallel to machine:gregorian-calendar-1582's Easter-computus zombie structure
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.55}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: heretic_density
+    value: 0.30                       # MODERATE: the 2023 Oromia synod schism is real and significant but was substantially, if not permanently, reconciled within the same year
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Reuters", work: "News coverage of the 2023 Ethiopian Orthodox Tewahedo Church Oromia-synod schism", year: 2023, confidence: 0.5}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: gravitational_weight
+    value: 0.52
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence: 0.55}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- inputs ----
+inputs:
+  - name: "Ancient Egyptian/Alexandrian solar civil-calendar structure (12x30-day months + 5/6-day epagomenal month), reformed under Augustus ca. 25 BCE to align with the Julian leap-year cycle"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.85}
+  - name: "Nicaea-derived Alexandrian Paschal computus (19-year Metonic cycle), 325 CE"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Neugebauer, Otto", work: "Ethiopic Astronomy and Computus", year: 1979, confidence: 0.68}
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.8}
+  - name: "Coptic-consecrated abun / Patriarchal computational authority (pre-1959 Ethiopian dependency)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:eastern-orthodox-patriarchate-1054
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Taddesse Tamrat", work: "Church and State in Ethiopia, 1270-1527", year: 1972, confidence: 0.7}
+  - name: "Ge'ez liturgical-scholarly tradition and Bahire Hasab computistical education"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Neugebauer, Otto", work: "Ethiopic Astronomy and Computus", year: 1979, confidence: 0.65}
+  - name: "State and church treasury funding for civil-calendar administration and the 2007 Millennium commemorative program"
+    flow_type: capital
+    commodity: null                   # [STUB-commodity-enum-gap]: mixed public/ecclesiastical administrative funding not cleanly in the Commodity enum
+    quantity: null                    # [STUB]: no reliable figure located for either program
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence: 0.55}
+
+# ---- outputs ----
+outputs:
+  - name: "Ethiopian civil-and-liturgical calendar governing state administration, fiscal year, and national identity documents"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence: 0.78}
+  - name: "Coptic/Ethiopian liturgical festival calendar -- Timkat, Meskel, Genna, Fasika, and the fasting cycle"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Meinardus, Otto F. A.", work: "Two Thousand Years of Coptic Christianity", year: 1999, confidence: 0.8}
+  - name: "Timkat (Ethiopian Epiphany) pilgrimage and mass observance, UNESCO ICH-inscribed 2019. [STUB-commodity-enum-gap]: no Commodity value for ritual-observance/pilgrim-days throughput; carried as description only, no quantity claimed."
+    flow_type: matter
+    commodity: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "UNESCO", work: "Representative List ICH -- Timkat, Ethiopian Epiphany", year: 2019, confidence: 0.78}
+  - name: "'Ethiopia: Thirteen Months of Sunshine' tourism-brand export, built on the calendar's extra epagomenal month. [STUB-commodity-enum-gap]: no Commodity value for a tourism-marketing throughput."
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Dershowitz, Nachum; Reingold, Edward M.", work: "Calendrical Calculations", year: 1997, confidence: 0.5}
+  - name: "Dual-dated civil documents (national ID, passports, banking, aviation) bridging Ethiopian and Gregorian reckoning"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.6
+    sources:
+      - {author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.6}
+
+target: "Synchronize Ethiopian civil, legal, and liturgical time-reckoning under a Christian-Alexandrian computus distinct from the global Gregorian standard, memorialize Christian martyrdom through the Anno Martyrum epoch, and compute the annual Fasika date and festival calendar via the Bahire Hasab tradition; today, sustain a live civil-administrative standard alongside a growing dual-dating accommodation with Gregorian-dominated international systems."
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:calendar-grounds-aksum-solomonic-court
+    target_id: machine:aksum-solomonic-ethiopia-1270    # ON DISK; this calendar dated the Solomonic court's katama rotation, gult grants, and liturgical/coronation cycle throughout the card's 1270-1769 span
+    kind: grounds
+    strength: 0.8
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1270, 1769]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:calendar-shares-computus-coptic-patriarchate
+    target_id: machine:eastern-orthodox-patriarchate-1054    # ON DISK; MM; used as closest available proxy for the non-Chalcedonian Coptic Orthodox Patriarchate of Alexandria — see Tensions note and machine:aksum-solomonic-ethiopia-1270's identical caveat; no separate on-disk Coptic/Oriental-Orthodox card exists
+    kind: shares_computus_with
+    strength: 0.7
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5                   # lowered for the communion/target-card mismatch, not the underlying shared-computus claim
+    causal_kind: structural
+    temporal_window: [1054, null]     # floor set by the proxy card's own t_active_start (1054); the true shared-computus relationship is older (325/284 CE) but cannot be dated via this specific on-disk target
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:calendar-resisted-jesuit-latin-computation
+    target_id: machine:jesuit-society-of-jesus-1540    # ON DISK; MM; t_start=1540; see description's "calendar as battlefield" paragraph and Tensions
+    kind: resisted_by
+    strength: 0.65
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1622, 1633]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:calendar-endures-mamluk-minority-status
+    target_id: machine:mamluk-egypt-bahri-1250    # ON DISK; MM; t_start=1250, t_end=1517; representative anchor for the longer Fatimid-Ayyubid-Mamluk-Ottoman pattern of Coptic minority administration of this calendar (see Tensions legitimacy_debt)
+    kind: endures_under
+    strength: 0.5
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [1250, 1517]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:calendar-rival-gregorian-standard
+    target_id: machine:gregorian-calendar-1582    # session 3.t sibling; on disk
+    kind: rival_standard_to
+    strength: 0.6
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [1582, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:calendar-parallel-hijri-regional
+    target_id: machine:hijri-islamic-calendar-622    # session 3.t sibling; on disk; parallel lunar-calendar system used by neighboring and historically-overlapping Muslim polities in the Horn of Africa (Ifat, then Adal, per machine:aksum-solomonic-ethiopia-1270)
+    kind: parallel_class
+    strength: 0.35
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    causal_kind: associational
+    temporal_window: [1300, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- cross-era couplings (MM -> DM) ----
+cross_era_couplings:
+  - id: cross-era:calendar-adapted-inheritance-diaspora-tourism-platform
+    target_id: machine:airbnb-peer-marketplace-2008    # ON DISK
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2015, null]
+    strength: 0.42
+    severity_scalar: 0.3
+    confidence: 0.4
+    canon_flag: '[EXTRAP]'            # confidence < 0.5 -> [EXTRAP] per §12.1.7
+    observable_signal: >-
+      The 2019 UNESCO inscription of Timkat and the 2007 Millennium's "Thirteen Months of
+      Sunshine" tourism campaign raised the international visibility of Ethiopia's festival
+      calendar as a heritage-tourism draw; peer-to-peer accommodation platforms operating in
+      Gondar, Lalibela, and Addis Ababa see demand surges keyed to Timkat, Meskel, and Enkutatash
+      dates. This reterritorializes the older ritual calendar to serve DM-era platform-tourism
+      economics (asymmetric: the calendar's festival dates are the demand signal, not a
+      beneficiary), while the platform's marketing simultaneously amplifies festival visibility
+      abroad -- the same asymmetric-but-mutually-amplifying signature machine:chinese-lunisolar-
+      calendar-class's WeChat hongbao coupling documents. Confidence held below 0.5: no
+      platform-level booking data specific to festival-date seasonality was independently
+      located; [EXTRAP] per Wave 1 §P13.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: wave1-cross-era-coupling-typology
+
+# ---- phase snapshots (4) ----
+phase_snapshots:
+  - id: snapshot-mm-dawn-alexandrian-aksumite-284-1270
+    era: MM
+    phase: dawn
+    year_range: [284, 1270]
+    year_uncertainty: 50
+    regime: complicated
+    state_variables:
+      - {name: delanda_coding, value: 0.75, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.6, sources: [{author: "Neugebauer, Otto", work: "Ethiopic Astronomy and Computus", year: 1979, confidence: 0.62}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.55, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.5, sources: [{author: "Taddesse Tamrat", work: "Church and State in Ethiopia, 1270-1527", year: 1972, confidence: 0.6}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: excess_complexity_index, value: 0.4, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.5, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.55}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Aksumite Christianization under King Ezana (ca. 330 CE) -- earliest Ethiopian reception of the Alexandrian computus, via Frumentius's consecration by Athanasius of Alexandria"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        is_flow: false
+        year: 330
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Taddesse Tamrat", work: "Church and State in Ethiopia, 1270-1527", year: 1972, confidence: 0.75}
+    coupling_strengths:
+      coupling:calendar-shares-computus-coptic-patriarchate: 0.6
+    class_agency_delta:
+      Alexandria-Aksum: -0.55          # Alexandrian Patriarchal computational authority structurally dominant over the newly-Christianized Aksumite periphery through this window
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Taddesse Tamrat", work: "Church and State in Ethiopia, 1270-1527", year: 1972, confidence: 0.75}
+      - {author: "Neugebauer, Otto", work: "Ethiopic Astronomy and Computus", year: 1979, confidence: 0.62}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-dawn-solomonic-jesuit-crisis-1270-1633
+    era: MM
+    phase: dawn
+    year_range: [1270, 1633]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.4, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Taddesse Tamrat", work: "Church and State in Ethiopia, 1270-1527", year: 1972, confidence: 0.6}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.68, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.65, sources: [{author: "Taddesse Tamrat", work: "Church and State in Ethiopia, 1270-1527", year: 1972, confidence: 0.7}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: excess_complexity_index, value: 0.68, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.65, sources: [{author: "Martinez d'Alos-Moner, Andreu", work: "Envoys of a Human God", year: 2015, confidence: 0.7}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Fasilides's 1632-33 Orthodox restoration edict -- Ge'ez/Alexandrian computus reasserted over the Jesuit-pressed Latin/Gregorian alternative, alongside Jesuit expulsion"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        is_flow: false
+        year: 1633
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Martinez d'Alos-Moner, Andreu", work: "Envoys of a Human God", year: 2015, confidence: 0.85}
+    coupling_strengths:
+      coupling:calendar-grounds-aksum-solomonic-court: 0.8
+      coupling:calendar-resisted-jesuit-latin-computation: 0.75
+    class_agency_delta:
+      JesuitMission-EthiopianComputus: 0.5     # brief Jesuit-court ascendancy 1612-1622 over Ge'ez computistical authority
+      EthiopianComputus-JesuitMission: -0.7    # sharply reversed by the 1632-33 restoration; net agency swings back decisively
+    pace_layer_mismatch_stress: true    # governance-pace crisis (Susenyos's conversion, civil war) collides with culture-pace computistical/liturgical identity
+    regime_fragility_counter: 4
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Martinez d'Alos-Moner, Andreu", work: "Envoys of a Human God", year: 2015, confidence: 0.85}
+      - {author: "Taddesse Tamrat", work: "Church and State in Ethiopia, 1270-1527", year: 1972, confidence: 0.7}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-dawn-gondar-imperial-pre-autocephaly-1633-1959
+    era: MM
+    phase: dawn
+    year_range: [1633, 1959]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.55, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.58, sources: [{author: "Marcus, Harold G.", work: "A History of Ethiopia", year: 1994, confidence: 0.62}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: mutual_intelligibility, value: 0.15, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.5, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.55}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: opp_strength, value: 0.72, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.6, sources: [{author: "Marcus, Harold G.", work: "A History of Ethiopia", year: 1994, confidence: 0.65}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "Continued sole civil-and-liturgical status through Gondar, the Zemene Mesafint, and the Tewodros-to-Haile-Selassie reunification/modernization period -- no rival calendar gains civil ground domestically"
+        flow_type: information
+        delanda_flow: linguistic
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.6
+        sources:
+          - {author: "Marcus, Harold G.", work: "A History of Ethiopia", year: 1994, confidence: 0.65}
+    coupling_strengths:
+      coupling:calendar-grounds-aksum-solomonic-court: 0.3   # aksum-solomonic-ethiopia-1270 itself ends 1769; residual coupling strength reflects the calendar's continuity through and beyond that card's own successor states
+      coupling:calendar-shares-computus-coptic-patriarchate: 0.65
+    class_agency_delta:
+      EthiopianState-CopticPatriarchate: -0.3   # persistent asymmetric dependency on Coptic-appointed abun through most of this window, building toward the 1959 rupture
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 2
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    sources:
+      - {author: "Marcus, Harold G.", work: "A History of Ethiopia", year: 1994, confidence: 0.72}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-dawn-post-autocephaly-live-standard-1959-2026
+    era: MM
+    phase: dawn
+    year_range: [1959, 2026]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.35, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.62, sources: [{author: "Richards, E. G.", work: "Mapping Time: The Calendar and Its History", year: 1998, confidence: 0.68}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: coordination_yield_index, value: 0.72, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.62, sources: [{author: "UNESCO", work: "Representative List ICH -- Timkat, Ethiopian Epiphany", year: 2019, confidence: 0.72}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: heretic_density, value: 0.3, normalization_range: [0.0, 1.0], canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.5, sources: [{author: "Reuters", work: "News coverage of the 2023 Ethiopian Orthodox Tewahedo Church Oromia-synod schism", year: 2023, confidence: 0.5}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+      - {name: legibility_coverage, value: 0.68, normalization_range: [0.0, 1.0], canon_flag: '[CANON]', confidence: 0.6, sources: [{author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence: 0.65}], wave_source: batch3-cluster-1.7.f-cultural-ritual}
+    throughputs:
+      - name: "2007 Ethiopian Millennium (Meskerem 1, EC 2000 = 12 September 2007 Gregorian) -- state-scale coordination and nation-branding event"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        is_flow: false
+        year: 2007
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence: 0.7}
+      - name: "UNESCO inscription of Timkat, Ethiopian Epiphany, on the Representative List of the Intangible Cultural Heritage of Humanity (2019)"
+        flow_type: information
+        is_flow: false
+        year: 2019
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "UNESCO", work: "Representative List ICH -- Timkat, Ethiopian Epiphany", year: 2019, confidence: 0.78}
+      - name: "2023 Oromia-region breakaway synod declaration and later-2023 reconciliation"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        is_flow: false
+        year: 2023
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "Reuters", work: "News coverage of the 2023 Ethiopian Orthodox Tewahedo Church Oromia-synod schism", year: 2023, confidence: 0.5}
+    coupling_strengths:
+      coupling:calendar-shares-computus-coptic-patriarchate: 0.7
+      coupling:calendar-rival-gregorian-standard: 0.6
+      cross-era:calendar-adapted-inheritance-diaspora-tourism-platform: 0.42
+    class_agency_delta:
+      EOTC-CopticPatriarchate: 0.75     # post-1959 EOTC administrative independence, full sacramental communion retained
+      EthiopianCivilCalendar-GregorianPressure: -0.35   # gradual, still-unresolved pressure toward Gregorian civil dominance in international-facing sectors
+    pace_layer_mismatch_stress: true    # governance-pace international-interoperability pressure vs. culture-pace and statutory-governance-pace calendar retention: acute but so-far-unresolved mismatch
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.6
+      collapse: 0.03
+      disciplined: 0.22
+      transformation: 0.15
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Bahru Zewde", work: "A History of Modern Ethiopia, 1855-1991", year: 2001, confidence: 0.75}
+      - {author: "UNESCO", work: "Representative List ICH -- Timkat, Ethiopian Epiphany", year: 2019, confidence: 0.78}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Diocletian's accession and the Anno Martyrum epoch (284 CE)"
+    t_active_start: 284
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    artifact_type_in_2026: live
+    notes: >-
+      Year 1 of the Coptic "Era of Martyrs" reckoning -- an anti-imperial memorial device
+      commemorating the Diocletianic Persecution (beginning 303 CE) by anchoring the epoch to
+      the reign under which it occurred, still the Coptic Church's own liturgical year count.
+  - instance_id: null
+    name: "Council of Nicaea I Paschal computus (325 CE)"
+    t_active_start: 325
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    artifact_type_in_2026: live
+    notes: >-
+      Delegated the annual calculation of the Easter/Fasika date to the Alexandrian church,
+      the deep computistical root both the later Gregorian correction and this card's still-
+      active Bahire Hasab tradition descend from.
+  - instance_id: null
+    name: "Aksumite Christianization under King Ezana (ca. 330 CE)"
+    t_active_start: 330
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    artifact_type_in_2026: historical
+    notes: >-
+      Ezana's conversion via Frumentius (consecrated bishop by Athanasius of Alexandria) is
+      the earliest Ethiopian institutional reception of the Alexandrian Christian calendar
+      tradition, predating the Solomonic dynasty documented on machine:aksum-solomonic-ethiopia-1270
+      by roughly 940 years.
+  - instance_id: null
+    name: "Jesuit interregnum and Fasilides's Orthodox/computus restoration (1622-1633)"
+    t_active_start: 1622
+    t_active_end: 1633
+    wallerstein_position_geographic: periphery
+    artifact_type_in_2026: historical
+    notes: >-
+      Susenyos's 1622 Catholic conversion pressed a Latin/Gregorian computational substitution
+      as part of the wider attempted substrate swap documented on machine:aksum-solomonic-
+      ethiopia-1270; Fasilides's 1632-33 restoration and Jesuit expulsion reasserted the Ge'ez/
+      Alexandrian computus.
+  - instance_id: null
+    name: "Ethiopian Orthodox Tewahedo Church autocephaly (1959) -- Abuna Basilios"
+    t_active_start: 1959
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    artifact_type_in_2026: live
+    notes: >-
+      Granted under Haile Selassie's sponsorship with Coptic Pope Cyril VI's consent; ended
+      the abun-consecration dependency while leaving the shared computus this card documents
+      unchanged and jointly maintained.
+  - instance_id: null
+    name: "2007 Ethiopian Millennium (Meskerem 1, EC 2000 = 12 September 2007 Gregorian)"
+    t_active_start: 2007
+    t_active_end: 2008
+    wallerstein_position_geographic: periphery
+    artifact_type_in_2026: live
+    notes: >-
+      State-scale coordination and nation-branding event; the internationally-facing
+      "Ethiopia: Thirteen Months of Sunshine" tourism campaign turned the calendar's extra
+      epagomenal month into a marketing asset.
+  - instance_id: null
+    name: "UNESCO inscription of Timkat, Ethiopian Epiphany (2019); 2023 Oromia-region synod schism and reconciliation"
+    t_active_start: 2019
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    artifact_type_in_2026: live
+    notes: >-
+      The 2019 Intangible Cultural Heritage inscription and the January-2023 breakaway-synod
+      episode (see Tensions, heretic_incubation) bracket the most recent live phase: rising
+      international recognition alongside a real, only partially-resolved internal-unity
+      pressure.
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-calendar-alexandrian-aksumite-284-1270
+    legal_form: "Alexandrian Patriarchal computational authority extending to the newly-Christianized Aksumite kingdom via episcopal consecration (Frumentius, ca. 330 CE); no independent Ethiopian computistical authority yet exists"
+    year_start: 284
+    year_end: 1270
+    notes: "Classical-reception phase: the calendar's Christian-institutional identity (Anno Martyrum epoch, Nicene Paschal computus) is established and transmitted to Aksum, but administered entirely from Alexandria."
+  - form_id: org-form-calendar-solomonic-gondar-imperial-1270-1959
+    legal_form: "Solomonic and successor Ethiopian court/church administration of the shared computus, with abun consecration dependency on the Coptic Patriarchate of Alexandria throughout; Jesuit-pressed Latin/Gregorian substitution attempted and reversed 1622-1633"
+    year_start: 1270
+    year_end: 1959
+    notes: "Long constitutive-to-imperial phase: the calendar governs Solomonic-through-Haile-Selassie-era Ethiopian civil and liturgical life while remaining administratively dependent on Coptic Alexandria for the highest clerical authority."
+  - form_id: org-form-calendar-post-autocephaly-1959-present
+    legal_form: "Independent Ethiopian Orthodox Tewahedo Church administration of the shared computus (post-1959), alongside statutory Ethiopian state civil-calendar administration; full sacramental communion with the Coptic Patriarchate retained"
+    year_start: 1959
+    year_end: null
+    notes: "Post-autocephaly phase: administrative independence from Alexandria, growing international visibility (2007 Millennium, 2019 UNESCO inscription), routine dual-dating accommodation with the Gregorian-dominated international system, and the 2023 internal-unity episode."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-calendar-classical-284-1270
+    year_range: [284, 1270]
+    era: MM
+    tools:
+      - "Anno Martyrum epoch reckoning (284 CE)"
+      - "Nicene 19-year Metonic Paschal computus (325 CE)"
+      - "Alexandrian Patriarchal calendrical-authority apparatus"
+      - "Episcopal consecration as the transmission channel to Aksum (Frumentius, ca. 330 CE)"
+    notes: "Classical tool-set: Christian epoch adoption + Paschal computus + Alexandria-administered episcopal transmission."
+  - generation_id: tools-calendar-solomonic-imperial-1270-1959
+    year_range: [1270, 1959]
+    era: MM
+    tools:
+      - "Bahire Hasab computistical tradition (Ge'ez perpetual Paschal reckoning)"
+      - "Coptic-consecrated abun as the sole legitimate clerical-computational authority"
+      - "Katama/Gondar-era court promulgation of the liturgical-civil calendar"
+      - "Jesuit-pressed Tychonic/Latin computational alternative (1622-1633, reversed)"
+    notes: "Long imperial tool-set: indigenous Ge'ez computistical scholarship operating under continued Coptic-Alexandrian clerical-authority dependency, surviving one major externally-pressed substitution attempt."
+  - generation_id: tools-calendar-post-autocephaly-1959-present
+    year_range: [1959, 2026]
+    era: MM
+    tools:
+      - "Independent Ethiopian Orthodox Tewahedo Holy Synod computistical authority (post-1959)"
+      - "Ethiopian state statutory civil-calendar administration (fiscal year, national ID, public holidays)"
+      - "Dual Ethiopian/Gregorian civil-document dating apparatus (banking, aviation, visas)"
+      - "UNESCO Intangible Cultural Heritage inscription and international tourism-brand infrastructure"
+    notes: "Post-autocephaly tool-set: administratively independent computistical authority, routine international dual-dating accommodation, and growing heritage/tourism-sector instrumentation of the festival calendar."
