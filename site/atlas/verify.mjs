@@ -108,6 +108,10 @@ async function load(query, opts = {}) {
     for (const [k, v] of Object.entries(opts.storage)) w.localStorage.setItem(k, v);
   }
 
+  // last chance to shape the window before boot — used to declare a viewport
+  // width, which jsdom has no layout engine to produce on its own
+  if (opts.before) opts.before(w);
+
   w.eval(fs.readFileSync(path.join(HERE, 'app.js'), 'utf8'));
 
   await waitFor(() => w.document.getElementById('corpus-line').textContent !== 'loading…', 3000,
@@ -156,6 +160,48 @@ function nHere(d) { return d.querySelectorAll('#map .cand--here').length; }
 function setYear(w, $, y) {
   type(w, $('year-input'), String(y));
   $('year-input').dispatchEvent(new w.Event('change', { bubbles: true }));
+}
+
+// ------------------------------------------- deep-future helpers (§16–§19)
+
+const nArcs = (d) => d.querySelectorAll('#map .farc').length;
+const domLabels = (d) =>
+  Array.from(d.querySelectorAll('#map .dom-lab')).map((t) => t.textContent);
+const axLabels = (d) =>
+  Array.from(d.querySelectorAll('#axis .ax-lab')).map((t) => t.textContent);
+
+/* One packed row per distinct pin baseline: the y in the diamond's own path is
+   the only place the row lands in the DOM, since jsdom has no layout. */
+function candRows(d) {
+  const seen = new Set();
+  for (const g of d.querySelectorAll('#map .cand')) {
+    const pin = g.querySelector('.cand-pin');
+    if (pin) seen.add(pin.getAttribute('d').match(/^M([\d.]+) ([\d.]+)/)[2]);
+  }
+  return seen.size;
+}
+
+function candLabelsOf(d) {
+  return Array.from(d.querySelectorAll('#map .cand-lab'));
+}
+
+/* The three x-coordinates a predicted end puts on one bar: where the open tail
+   stops, where the claimed window opens, and where the mode glyph sits. */
+function termGeom(d, id) {
+  const g = d.querySelector('.m[data-id="' + id + '"]');
+  if (!g) return null;
+  const open = g.querySelector('.m-open');
+  const tick = g.querySelector('.m-term-open');
+  const band = g.querySelector('.m-term');
+  const mark = g.querySelector('.tmark');
+  return {
+    tailEnd: open ? parseFloat(open.getAttribute('x2')) : null,
+    winOpen: tick ? parseFloat(tick.getAttribute('x1')) : null,
+    bandEnd: band ? parseFloat(band.getAttribute('x2')) : null,
+    markClass: mark ? mark.getAttribute('class') : null,
+    markX: mark ? parseFloat((mark.getAttribute('d') || '').match(/M([\d.]+)/)?.[1]
+      ?? mark.getAttribute('x')) : null
+  };
 }
 
 /* jsdom has no layout engine, so a frame narrower than its content has to be
@@ -753,8 +799,8 @@ let queryPage = null;
   sec('12. Emergence candidates appear as the walk reaches them');
   const { w, d, $ } = await load('?fixture=1&y=1650');
 
-  eq('nine layers load, emergence among them',
-    $('layer-status').textContent, '9 layers loaded');
+  eq('ten layers load, emergence and terminations among them',
+    $('layer-status').textContent, '10 layers loaded');
   eq('three candidates drawn', d.querySelectorAll('#map .cand').length, 3);
   eq('they get a lane of their own, marked ??',
     d.querySelector('.lane-lab--PZ') ? d.querySelector('.lane-lab--PZ').textContent : '(none)', '??');
@@ -876,6 +922,275 @@ let queryPage = null;
   ok('pressing Walk hands the reins back', $('mapscroll').scrollLeft > 0, $('mapscroll').scrollLeft);
   click(w, $('tgl-walk'));
   eq('and the walk is stopped again', $('tgl-walk').textContent, 'Walk');
+}
+
+/* ------------------------------------------------------------------------
+   16. The map reaches generated + 500, and the walk gets there.
+   ------------------------------------------------------------------------ */
+{
+  sec('16. Five centuries of range, walkable end to end');
+  const { w, d, $ } = await load('?fixture=deep&y=2026');
+
+  ok('the deep fixture announces itself',
+    /FIXTURE · deep/.test($('corpus-line').textContent), $('corpus-line').textContent);
+  ok('the declared range runs to generated + 500',
+    $('corpus-line').textContent.indexOf('1200–2526') >= 0, $('corpus-line').textContent);
+  eq('the year box will accept the far end', $('year-input').max, '2526');
+
+  key(w, d.body, 'End');
+  eq('End lands on year_max, not on the old 2400', parseInt($('year-input').value, 10), 2526);
+  key(w, d.body, 'Home');
+  eq('Home lands on year_min', parseInt($('year-input').value, 10), 1200);
+
+  // the warp is only honest if every place it changes is labelled, and the new
+  // future bands are three of those places
+  const labs = axLabels(d);
+  ok('the axis labels the new future boundaries',
+    ['2050', '2080', '2200', '2400', '2526'].every((y) => labs.indexOf(y) >= 0),
+    labs.join(' '));
+  ok('and still labels every band of the record',
+    ['1200', '1500', '1700', '1850', '1950', '2000'].every((y) => labs.indexOf(y) >= 0),
+    labs.join(' '));
+  ok('labelling reaches the 2400s', labs.some((t) => /^24\d\d$/.test(t)), labs.join(' '));
+
+  /* The 2026-08-10 stall was a rounding cancellation in the densest band. The
+     range is now five times longer and the same walk has to cross all of it. */
+  const walk = await load('?fixture=deep&y=2026');
+  const at = () => parseInt(walk.$('year-input').value, 10);
+  click(walk.w, walk.$('tgl-walk'));
+  await waitFor(() => at() > 2026, 2000, 'the walk never left 2026');
+  ok('the walk leaves the present', at() > 2026, at());
+  await waitFor(() => at() >= 2200, 12000, 'the walk never reached the deep future');
+  ok('and crosses into the deep future', at() >= 2200, at());
+  await waitFor(() => walk.$('tgl-walk').textContent === 'Walk', 20000,
+    'the walk never finished the five centuries');
+  eq('it finishes on 2526', walk.$('year-input').value, '2526');
+}
+
+/* ------------------------------------------------------------------------
+   17. Density — forty-five candidates in one lane, and it still reads.
+   ------------------------------------------------------------------------ */
+{
+  sec('17. The prophecy zone holds dozens without collapsing');
+  const { w, d, $ } = await load('?fixture=deep&y=2026');
+
+  eq('all forty-five candidates are drawn', d.querySelectorAll('#map .cand').length, 45);
+  eq('none of them is a life-bar', d.querySelectorAll('#map .cand .m-bar').length, 0);
+  eq('the lane still counts candidates, and now domains too',
+    Array.from(d.querySelectorAll('.lane-count'))
+      .some((t) => t.textContent === '45 candidates · 5 domains'), true,
+    Array.from(d.querySelectorAll('.lane-count')).map((t) => t.textContent).join(' | '));
+
+  eq('one sub-lane per declared domain, in the contract\'s order',
+    domLabels(d).join(','), 'tech,politics,economy,ecology,culture');
+  ok('and a rule separates each from the one above it',
+    d.querySelectorAll('#map .sub-rule').length === 4,
+    d.querySelectorAll('#map .sub-rule').length);
+
+  // packing is the whole point: forty-five one-per-row is a list, not a map
+  const narrowRows = candRows(d);
+  ok('rows are packed, not one per candidate', narrowRows < 45, narrowRows);
+  ok('every candidate name is written whole',
+    candLabelsOf(d).every((t) => !/…/.test(t.textContent)),
+    candLabelsOf(d).filter((t) => /…/.test(t.textContent)).map((t) => t.textContent).join('|'));
+
+  // …and it packs harder as the map gets room, which is what makes it a design
+  // rather than a cap
+  const wide = await load('?fixture=deep&y=2026', {
+    before: (win) => fakeViewport(win.document.getElementById('mapscroll'),
+      { clientWidth: 1400, clientHeight: 700 })
+  });
+  const wideRows = candRows(wide.d);
+  ok('a wider frame packs the same claims into fewer rows',
+    wideRows < narrowRows, wideRows + ' vs ' + narrowRows);
+  eq('with nothing dropped', wide.d.querySelectorAll('#map .cand').length, 45);
+
+  // the counter is the only place a reader walking the future sees arrivals
+  eq('the readout counts none reached at 2026', $('n-pred').textContent, '0 / 45');
+  setYear(w, $, 2100);
+  eq('twenty-five by 2100', $('n-pred').textContent, '25 / 45');
+  setYear(w, $, 2526);
+  eq('all forty-five by the far end', $('n-pred').textContent, '45 / 45');
+  ok('and the future label agrees with it',
+    /45 of 45 candidates reached/.test($('future-lab-text').textContent),
+    $('future-lab-text').textContent);
+
+  // a window that has run out recedes; it does not turn into something else
+  ok('claims whose window has closed are marked as such',
+    d.querySelectorAll('#map .cand--shut').length > 0,
+    d.querySelectorAll('#map .cand--shut').length);
+  setYear(w, $, 2026);
+  eq('and nothing is marked shut before the walk gets there',
+    d.querySelectorAll('#map .cand--shut').length, 0);
+
+  // the legacy shape must be untouched: no domains, no sub-lanes, one per row
+  const legacy = await load('?fixture=1&y=2200');
+  eq('a corpus with no domains gets no sub-lanes', domLabels(legacy.d).length, 0);
+  eq('and its three candidates still draw', legacy.d.querySelectorAll('#map .cand').length, 3);
+  ok('each on its own row, tails open to the edge',
+    candRows(legacy.d) === 3 && legacy.d.querySelectorAll('#map .cand-tail').length === 3,
+    candRows(legacy.d) + ' rows / ' +
+    legacy.d.querySelectorAll('#map .cand-tail').length + ' tails');
+  ok('with their names still written leftward, whole',
+    candLabelsOf(legacy.d).every((t) =>
+      t.getAttribute('text-anchor') === 'end' && !/…/.test(t.textContent)),
+    candLabelsOf(legacy.d).map((t) => t.getAttribute('text-anchor')).join(','));
+}
+
+/* ------------------------------------------------------------------------
+   18. Chains — formed_on, drawn as the walk reaches each claim.
+   ------------------------------------------------------------------------ */
+{
+  sec('18. Formation chains grow root to leaf, and a selection lights one');
+  const { w, d, $ } = await load('?fixture=deep&y=2026');
+
+  eq('nothing has formed yet at the present', nArcs(d), 0);
+  setYear(w, $, 2040);
+  const a2040 = nArcs(d);
+  ok('arcs appear as claims are reached', a2040 > 0, a2040);
+  setYear(w, $, 2100);
+  const a2100 = nArcs(d);
+  ok('and keep appearing', a2100 > a2040, a2100 + ' vs ' + a2040);
+  setYear(w, $, 2526);
+  const aEnd = nArcs(d);
+  ok('until the whole graph is drawn', aEnd > a2100, aEnd + ' vs ' + a2100);
+  ok('every arc carries the formation arrowhead',
+    Array.from(d.querySelectorAll('#map .farc'))
+      .every((p) => p.getAttribute('marker-end') === 'url(#ahf)'), 'marker missing');
+
+  /* A three-deep chain, rooted in two real machines:
+       ASML + TSMC → c03 lithography reserve → c13 foundry commons → c19 utility */
+  click(w, d.querySelector('.cand[data-id="emg:c19-compute-as-utility"]'));
+  const lit = d.querySelectorAll('#map .farc--lit').length;
+  ok('selecting a claim lights its own chain', lit > 0, lit);
+  ok('…and dims the arcs that are not in it',
+    d.querySelectorAll('#map .farc--dim').length > 0,
+    d.querySelectorAll('#map .farc--dim').length);
+  ok('the ancestry reaches back through two candidates to the machines',
+    /m--consel/.test(candClasses(d, 'emg:c13-fab-commons')) &&
+    /m--consel/.test(candClasses(d, 'emg:c03-lithography-reserve')) &&
+    /m--consel/.test(classesOf(d, 'machine:asml-euv-lithography-monopoly-2019')) &&
+    /m--consel/.test(classesOf(d, 'machine:tsmc-foundry-model-1987')),
+    [candClasses(d, 'emg:c13-fab-commons'),
+      classesOf(d, 'machine:asml-euv-lithography-monopoly-2019')].join(' || '));
+  ok('and the rest of the map recedes',
+    /m--constdim/.test(classesOf(d, 'machine:hanseatic-league-1356')),
+    classesOf(d, 'machine:hanseatic-league-1356'));
+
+  const det = $('detail').textContent.replace(/\s+/g, ' ');
+  ok('the panel names what it stands on', /formed on/i.test(det), det.slice(0, 160));
+  ok('and what stands on it', /carries/i.test(det), det.slice(0, 260));
+  eq('formation links are live',
+    $('detail').querySelectorAll('.fl').length > 0, true);
+
+  // a formation link navigates the map, same as a citation or a coupling does
+  click(w, $('detail').querySelector('.fl'));
+  ok('clicking one selects that node',
+    /Foundry Commons|Compute Appeals|Fusion/.test($('detail').textContent),
+    $('detail').textContent.slice(0, 90));
+
+  // descendants light too — select a root machine and check downstream
+  click(w, d.querySelector('.m[data-id="machine:gpu-compute-cartel-2016"]'));
+  ok('selecting a real machine lights what is claimed to form on it',
+    /m--consel/.test(candClasses(d, 'emg:c01-compute-allocation-board')),
+    candClasses(d, 'emg:c01-compute-allocation-board'));
+
+  // the layer is the reader's, not the map's
+  click(w, $('tgl-chains'));
+  eq('the Chains toggle turns the layer off', nArcs(d), 0);
+  await sleep(420);
+  ok('and the URL says so',
+    /[?&]layers=([^&]*)/.test(w.location.search) &&
+    !/chains/.test(w.location.search.match(/[?&]layers=([^&]*)/)[1]),
+    w.location.search);
+
+  const off = await load('?fixture=deep&y=2526&layers=tensions,horizons,panel');
+  eq('a link with chains omitted opens with the layer off', nArcs(off.d), 0);
+  eq('and the toggle shows it', off.$('tgl-chains').getAttribute('aria-pressed'), 'false');
+  const on = await load('?fixture=deep&y=2526');
+  ok('while the default carries chains on', nArcs(on.d) > 0, nArcs(on.d));
+}
+
+/* ------------------------------------------------------------------------
+   19. Terminations — a living machine's predicted end, drawn as a claim.
+   ------------------------------------------------------------------------ */
+{
+  sec('19. Predicted ends stop the bar without pretending to be the record');
+  const { w, d, $ } = await load('?fixture=deep&y=2026');
+
+  eq('every sealed end is drawn', d.querySelectorAll('#map .m-term').length, 20);
+  eq('each one ends in a mode glyph', d.querySelectorAll('#map .tmark').length, 20);
+  ok('all four modes are on the map',
+    ['sublimation', 'zombie', 'succession', 'rupture']
+      .every((m) => d.querySelectorAll('#map .tmark--' + m).length > 0),
+    ['sublimation', 'zombie', 'succession', 'rupture']
+      .map((m) => m + '=' + d.querySelectorAll('#map .tmark--' + m).length).join(' '));
+
+  // the open tail hands over to the claimed window exactly where the claim starts
+  const g = termGeom(d, 'machine:aws-cloud-infrastructure-2006');
+  ok('the open tail stops where the window opens',
+    Math.abs(g.tailEnd - g.winOpen) < 0.51, g.tailEnd + ' vs ' + g.winOpen);
+  ok('the claimed window runs on from there', g.bandEnd > g.winOpen, g.bandEnd);
+  ok('and the glyph sits at the far end of it, in its declared mode',
+    Math.abs(g.markX - g.bandEnd) < 4.5 && /tmark--sublimation/.test(g.markClass),
+    g.markX + ' vs ' + g.bandEnd + ' / ' + g.markClass);
+
+  // a card with a recorded close is not open to a prediction about its close
+  eq('a machine with a declared end gets no predicted one',
+    d.querySelector('.m[data-id="machine:capture-resistant-ai-infrastructure-class"]')
+      .querySelectorAll('.m-term').length, 0);
+
+  eq('the readout counts no window open at 2026', $('n-close').textContent, '0 / 20');
+  eq('and shows the counter because there are claims', $('close-wrap').hidden, false);
+  setYear(w, $, 2100);
+  eq('thirteen windows are open by 2100', $('n-close').textContent, '13 / 20');
+  setYear(w, $, 2400);
+  eq('all twenty by 2400', $('n-close').textContent, '20 / 20');
+
+  /* The honesty check this whole section exists for: a predicted death must
+     never be styled as a recorded one. */
+  const aws = classesOf(d, 'machine:aws-cloud-infrastructure-2006');
+  ok('the machine is still alive at 2400, whatever the claim says',
+    /m--alive/.test(aws) && !/m--dead/.test(aws), aws);
+  ok('and carries only the claim marker',
+    /m--closing/.test(aws), aws);
+  setYear(w, $, 2026);
+  ok('which is absent before its window opens',
+    !/m--closing/.test(classesOf(d, 'machine:aws-cloud-infrastructure-2006')),
+    classesOf(d, 'machine:aws-cloud-infrastructure-2006'));
+
+  // the selection panel
+  click(w, d.querySelector('.m[data-id="machine:aws-cloud-infrastructure-2006"]'));
+  const det = $('detail');
+  eq('the panel opens a predicted-end step', det.querySelectorAll('.step--term').length, 1);
+  const txt = det.textContent.replace(/\s+/g, ' ');
+  ok('naming the mode', /sublimation/.test(txt), txt.slice(0, 200));
+  ok('the window', /2062–2100/.test(txt), txt.slice(0, 400));
+  ok('the claim', /duty to serve|common-carrier/.test(txt), txt.slice(0, 600));
+  ok('the successor it names', /succeeded by/.test(txt));
+  ok('what would have to hold', det.querySelectorAll('.step--term .cand-trigs li').length >= 1,
+    det.querySelectorAll('.step--term .cand-trigs li').length);
+  ok('what tells it apart', det.querySelectorAll('.step--term .term-disc').length === 1);
+  ok('and says twice over that it is a claim',
+    /a claim, not a record/.test(txt) && /Not recorded/.test(txt), txt.slice(0, 300));
+
+  click(w, $('term-ask'));
+  eq('“ask the trunk” opens the cartouche', $('ask').hidden, false);
+  ok('with a question about this end, at this year',
+    /AWS Cloud Infrastructure/.test($('ask-q').value) &&
+    /2062/.test($('ask-q').value) && /sublimation/.test($('ask-q').value),
+    $('ask-q').value);
+
+  // a zombie end names no heir, and the panel says so rather than leaving a gap
+  click(w, d.querySelector('.m[data-id="machine:carbon-offset-market-2005"]'));
+  ok('an end with no successor says so',
+    /no successor named/.test($('detail').textContent),
+    $('detail').textContent.replace(/\s+/g, ' ').slice(0, 400));
+
+  // a corpus with no terminations must not sprout an empty counter
+  const legacy = await load('?fixture=1&y=2200');
+  eq('no claims, no counter', legacy.$('close-wrap').hidden, true);
+  eq('and no marks', legacy.d.querySelectorAll('#map .m-term').length, 0);
 }
 
 /* ------------------------------------------------------------------------

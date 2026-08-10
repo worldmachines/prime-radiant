@@ -20,6 +20,11 @@
      hard after 1950, so a constant year-per-pixel would spend most of the map
      on empty centuries. Each entry is [fromYear, toYear, fractionOfWidth];
      the axis marks every boundary so the warp is visible, never hidden. */
+  /* The three future bands mirror the bands the ledger seals candidates into
+     (2030–2080, 2080–2200, 2200–2526). Weights are relative — buildScale
+     normalises them — so widening the future compresses the past rather than
+     overflowing. The near future is given the most room per year because that
+     is where the claims are dense, exactly as 2000–2050 is for the record. */
   var SEGMENTS = [
     [1200, 1500, 0.10],
     [1500, 1700, 0.12],
@@ -27,7 +32,10 @@
     [1850, 1950, 0.14],
     [1950, 2000, 0.14],
     [2000, 2050, 0.20],
-    [2050, 2400, 0.16]
+    [2050, 2080, 0.10],
+    [2080, 2200, 0.14],
+    [2200, 2400, 0.11],
+    [2400, 2526, 0.07]
   ];
 
   /* Data outside the band SEGMENTS describes gets its own compressed segment
@@ -38,7 +46,7 @@
   var DEEP_FUTURE_WEIGHT = 0.10;
 
   var FILES = ['meta', 'machines', 'couplings', 'tensions', 'movers', 'series',
-    'briefs', 'ledger', 'emergence'];
+    'briefs', 'ledger', 'emergence', 'terminations'];
 
   var ERAS = [
     { key: 'MM', name: 'Modernity', sub: 'dusk' },
@@ -48,7 +56,24 @@
 
   var PHASES = ['latent', 'loading', 'rupturing', 'resolved'];
 
+  /* The prophecy zone divides the way the surveyed map already divides: a band
+     per class, packed into rows inside it. For a machine the class is its era.
+     For a candidate the era is precisely what is not yet known — that is what
+     the `??` lane says — so the class is the one the seal does record, its
+     domain. Fixed order, so the lanes do not reshuffle as the walk moves. */
+  var DOMAINS = ['tech', 'politics', 'economy', 'ecology', 'culture'];
+
+  var MODES = ['sublimation', 'zombie', 'succession', 'rupture'];
+  var MODE_GLOSS = {
+    sublimation: 'the function dissolves into whatever carried it, and the name stops being used',
+    zombie: 'the form persists after the function it existed for has gone',
+    succession: 'something inherits the function, and the name is retired',
+    rupture: 'it breaks, and nothing inherits'
+  };
+
   var ROW_H = 14;         // one packed row of life-bars
+  var CAND_ROW_H = 20;    // …and one of candidates: a name over its window
+  var SUB_TOP = 14;       // room for a domain sub-lane label
   var LANE_TOP = 24;      // room for the lane label
   var LANE_BOT = 12;
   var PAD_R = 18;
@@ -74,7 +99,14 @@
   var bars = Object.create(null);   // machine id -> geometry record
   var lanes = [];
   var selected = null, hovered = null, openLedger = null;
-  var showTensions = true, showHorizons = true, showPanel = true;
+  var showTensions = true, showHorizons = true, showPanel = true, showChains = true;
+
+  /* Formation: `formed_on` read both ways. A candidate names its parents; the
+     reverse index is what lets a selection light its descendants too. Both are
+     built once per load, not per paint — the graph is data, not geometry. */
+  var formParents = Object.create(null);
+  var formChildren = Object.create(null);
+  var termBy = Object.create(null);   // target machine id -> termination record
   var walkTimer = null, walkF = 0;
   var SCALE = [];
   var availW = 810;       // the frame's own width; mapW may exceed it
@@ -220,8 +252,15 @@
 
   function loadAll() {
     var params = new URLSearchParams(location.search);
-    var useFixture = params.get('fixture') === '1';
-    var base = useFixture ? './fixture/' : './data/';
+    /* `?fixture=1` is the 14-card set every earlier check is written against
+       and it is deliberately frozen. `?fixture=deep` is the populated future —
+       30 cards, 45 candidates in five domains, 20 predicted ends — which is
+       what the density, chain and termination work is verified against. */
+    var fixtureKind = params.get('fixture');
+    var useFixture = !!fixtureKind && fixtureKind !== '0';
+    var base = './data/';
+    if (fixtureKind === 'deep') base = './fixture/deep/';
+    else if (useFixture) base = './fixture/';
 
     if (location.protocol === 'file:') {
       banner('This page reads JSON with <code>fetch()</code>, which browsers block on ' +
@@ -242,7 +281,8 @@
 
     return Promise.all(jobs).then(function () {
       // shape guards — a malformed file is treated exactly like a missing one
-      ['machines', 'couplings', 'tensions', 'movers', 'series', 'briefs', 'ledger']
+      ['machines', 'couplings', 'tensions', 'movers', 'series', 'briefs', 'ledger',
+        'emergence', 'terminations']
         .forEach(function (k) {
           if (D[k] && !Array.isArray(D[k])) { D[k] = null; missing[k] = 'not an array'; }
         });
@@ -262,10 +302,50 @@
       byId = Object.create(null);
       (D.machines || []).forEach(function (m) { if (m && m.id) byId[m.id] = m; });
 
+      buildFormationIndex();
+      buildTerminationIndex();
       applyURLParams(params);
 
-      chromeLine(useFixture);
+      chromeLine(useFixture, fixtureKind);
     });
+  }
+
+  /* `formed_on` is the only edge in this data set that reaches out of the
+     surveyed map and into the prophecy zone — and, when it names another
+     candidate, from one claim to the next. Both directions are indexed: a
+     selection has to light its ancestry *and* what it goes on to carry. */
+  function buildFormationIndex() {
+    formParents = Object.create(null);
+    formChildren = Object.create(null);
+    (Array.isArray(D.emergence) ? D.emergence : []).forEach(function (c) {
+      if (!c || !c.id || !Array.isArray(c.formed_on) || !c.formed_on.length) return;
+      var ps = c.formed_on.filter(function (p) { return p && p !== c.id; });
+      if (!ps.length) return;
+      formParents[c.id] = ps;
+      ps.forEach(function (p) {
+        (formChildren[p] || (formChildren[p] = [])).push(c.id);
+      });
+    });
+  }
+
+  /* One machine, one predicted end. A second seal against the same card would
+     be two contradictory claims drawn on one bar; the first by the exporter's
+     ordering wins and the rest are left in the record but off the map. */
+  function buildTerminationIndex() {
+    termBy = Object.create(null);
+    (Array.isArray(D.terminations) ? D.terminations : []).forEach(function (t) {
+      if (!t || !t.target || typeof t.opens !== 'number' || !isFinite(t.opens)) return;
+      if (!termBy[t.target]) termBy[t.target] = t;
+    });
+  }
+
+  /* A predicted end is only drawable against a machine that is still running:
+     a card with a declared close already has an end on the record, and the
+     record wins. */
+  function terminationFor(m) {
+    if (!m || !m.id) return null;
+    if (m.t1 !== null && m.t1 !== undefined) return null;
+    return termBy[m.id] || null;
   }
 
   // ------------------------------------------------------------ URL state
@@ -291,6 +371,7 @@
       showTensions = active.indexOf('tensions') >= 0;
       showHorizons = active.indexOf('horizons') >= 0;
       showPanel = active.indexOf('panel') >= 0;
+      showChains = active.indexOf('chains') >= 0;
     }
 
     pendingSelect = params.get('sel') || null;
@@ -317,6 +398,7 @@
   function syncToggleUI() {
     setToggleBtn('tgl-tensions', showTensions);
     setToggleBtn('tgl-horizons', showHorizons);
+    setToggleBtn('tgl-chains', showChains);
     setToggleBtn('tgl-panel', showPanel);
     setToggleBtn('tgl-ask', askOpen);
     $('stage').classList.toggle('no-panel', !showPanel);
@@ -331,10 +413,11 @@
     if (cur.get('fixture')) sp.set('fixture', cur.get('fixture'));
     sp.set('y', String(Math.round(year)));
     if (selected) sp.set('sel', selected);
-    if (!(showTensions && showHorizons && showPanel)) {
+    if (!(showTensions && showHorizons && showPanel && showChains)) {
       var active = [];
       if (showTensions) active.push('tensions');
       if (showHorizons) active.push('horizons');
+      if (showChains) active.push('chains');
       if (showPanel) active.push('panel');
       sp.set('layers', active.join(','));
     }
@@ -374,14 +457,14 @@
     b.hidden = false;
   }
 
-  function chromeLine(useFixture) {
+  function chromeLine(useFixture, fixtureKind) {
     var bits = [];
     if (D.meta) {
       if (D.meta.corpus_cards !== undefined && D.meta.corpus_cards !== null) bits.push(D.meta.corpus_cards + ' cards');
       if (D.meta.generated) bits.push(D.meta.generated);
     }
     bits.push(YMIN + '–' + YMAX);
-    if (useFixture) bits.push('FIXTURE');
+    if (useFixture) bits.push(fixtureKind === 'deep' ? 'FIXTURE · deep' : 'FIXTURE');
     $('corpus-line').textContent = bits.join('  ·  ');
   }
 
@@ -484,12 +567,20 @@
     return Math.max(1, rowEnds.length);
   }
 
+  function laneContentH(L) {
+    return (L.contentH !== undefined) ? L.contentH : L.rows * ROW_H;
+  }
+
   function tickYears() {
     var out = [];
     for (var i = 0; i < SCALE.length; i++) { out.push(SCALE[i].a); }
     out.push(SCALE[SCALE.length - 1].b);
+    /* The future gets ticks at the same cadence as the past, or a reader who
+       walks past 2200 has nothing to fix a year against. Crowded ones drop
+       themselves — placeLabel refuses anything inside its neighbour's gap. */
     var extra = [-2000, -1000, 0, 500, 1000,
-      1300, 1400, 1600, 1750, 1800, 1900, 2100, 2200, 2300];
+      1300, 1400, 1600, 1750, 1800, 1900,
+      2100, 2150, 2250, 2300, 2350, 2400, 2450, 2500];
     extra.forEach(function (y) { if (y > YMIN && y < YMAX && out.indexOf(y) < 0) out.push(y); });
     out.sort(function (a, b) { return a - b; });
     return out;
@@ -530,18 +621,30 @@
 
     /* The prophecy zone gets a lane of its own rather than a home inside an
        era lane. Nothing here has been surveyed into an era yet — that is the
-       claim, and a lane labelled "??" says it more honestly than a guess. */
+       claim, and a lane labelled "??" says it more honestly than a guess.
+       Inside it, one sub-lane per declared domain, each row-packed: forty-five
+       claims stacked one-per-row is a list, not a map. */
     var cands = candidates();
     if (cands.length) {
+      var groups = groupCandidates(cands);
+      var labelled = groups.length > 1 || !!groups[0].domain;
+      var gy = 0;
+      groups.forEach(function (G) {
+        G.rows = packCandidates(G.list);
+        G.dy = gy + (labelled ? SUB_TOP : 0);
+        gy = G.dy + G.rows * CAND_ROW_H;
+      });
       lanes.push({
         key: 'PZ', mark: '??', name: 'Prophecy zone', sub: 'predicted emergence',
-        list: [], cands: cands, rows: cands.length,
-        countLabel: cands.length + (cands.length === 1 ? ' candidate' : ' candidates')
+        list: [], cands: cands, groups: groups, labelled: labelled,
+        rows: 1, contentH: gy,
+        countLabel: cands.length + (cands.length === 1 ? ' candidate' : ' candidates') +
+          (labelled ? ' · ' + groups.length + (groups.length === 1 ? ' domain' : ' domains') : '')
       });
     }
 
     var total = 0;
-    lanes.forEach(function (L) { total += LANE_TOP + L.rows * ROW_H + LANE_BOT; });
+    lanes.forEach(function (L) { total += LANE_TOP + laneContentH(L) + LANE_BOT; });
 
     var avail = $('mapscroll').clientHeight || 0;
     var slack = Math.max(0, avail - total - 2);
@@ -550,7 +653,7 @@
     var y = 0;
     lanes.forEach(function (L) {
       L.y0 = y;
-      L.h = LANE_TOP + L.rows * ROW_H + LANE_BOT + perLane;
+      L.h = LANE_TOP + laneContentH(L) + LANE_BOT + perLane;
       y += L.h;
     });
     var H = Math.max(120, y);
@@ -572,6 +675,11 @@
         id: 'ahx', viewBox: '0 0 8 8', refX: 7.5, refY: 4,
         markerWidth: 8, markerHeight: 8, orient: 'auto', markerUnits: 'userSpaceOnUse'
       }, S('path', { class: 'ah ah--x', d: 'M0 0L8 4L0 8Z' })),
+      // formation arrowhead: hollow, because what it points at has not happened
+      S('marker', {
+        id: 'ahf', viewBox: '0 0 9 9', refX: 8, refY: 4.5,
+        markerWidth: 8, markerHeight: 8, orient: 'auto', markerUnits: 'userSpaceOnUse'
+      }, S('path', { class: 'ah ah--f', d: 'M0.8 0.8L8 4.5L0.8 8.2Z' })),
       S('pattern', {
         id: 'future-hatch-pattern', width: 7, height: 7,
         patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)'
@@ -584,12 +692,15 @@
     var gFuture = S('g', { id: 'g-future' });
     var gHorizon = S('g', { id: 'g-horizons' });
     var gBars = S('g', { class: 'g-bars' });
+    var gForm = S('g', { id: 'g-formation' });
     var gCands = S('g', { id: 'g-cands' });
     var gTension = S('g', { id: 'g-tensions' });
     var gCoup = S('g', { id: 'g-couplings' });
     var gConst = S('g', { id: 'g-constellation' });
     var gPlay = S('g', { id: 'g-play' });
-    [gLanes, gGrid, gFuture, gHorizon, gBars, gCands, gTension, gCoup, gConst, gPlay]
+    // formation arcs sit above the bars they leave and below the pins they
+    // arrive at, so a chain never covers the diamond that anchors it
+    [gLanes, gGrid, gFuture, gHorizon, gBars, gForm, gCands, gTension, gCoup, gConst, gPlay]
       .forEach(function (g) { svg.appendChild(g); });
 
     // --- lane bands + labels
@@ -663,10 +774,36 @@
             class: 'm-lead', x1: r2(g.xLead), y1: r2(cy), x2: r2(g.xs), y2: r2(cy)
           }));
         }
-        if (g.open !== null && g.open > g.xe + 1) {
+        /* A predicted end shortens the open tail and puts a mode glyph where
+           the claim says the machine stops. The tail keeps its own dash (no
+           declared end); the window past it gets a sparser one and a bracket,
+           because "we have no end for this" and "the ledger claims it ends
+           here" are different statements and must not share a line style. */
+        var term = terminationFor(m);
+        var xTo = null, xTc = null;
+        if (term && g.open !== null) {
+          xTo = clamp(X(clamp(term.opens, YMIN, YMAX)), g.xe, right);
+          xTc = (term.closes === null || term.closes === undefined)
+            ? xTo
+            : clamp(X(clamp(term.closes, YMIN, YMAX)), xTo, right);
+        }
+        var tailEnd = (xTo !== null) ? xTo : (g.open !== null ? Math.min(g.open, right) : null);
+
+        if (tailEnd !== null && tailEnd > g.xe + 1) {
           node.appendChild(S('line', {
-            class: 'm-open', x1: r2(g.xe), y1: r2(cy), x2: r2(Math.min(g.open, right)), y2: r2(cy)
+            class: 'm-open', x1: r2(g.xe), y1: r2(cy), x2: r2(tailEnd), y2: r2(cy)
           }));
+        }
+        if (xTo !== null) {
+          node.appendChild(S('line', {
+            class: 'm-term-open', x1: r2(xTo), y1: r2(cy - 3.6), x2: r2(xTo), y2: r2(cy + 3.6)
+          }));
+          if (xTc > xTo + 1) {
+            node.appendChild(S('line', {
+              class: 'm-term', x1: r2(xTo), y1: r2(cy), x2: r2(xTc), y2: r2(cy)
+            }));
+          }
+          node.appendChild(termGlyph(term.mode, xTc, cy));
         }
         node.appendChild(S('rect', {
           class: 'm-bar', x: r2(g.xs), y: r2(cy - bh / 2), width: r2(g.w), height: r2(bh)
@@ -683,19 +820,45 @@
           class: 'm-lab halo', x: r2(lx), y: r2(cy + 3), 'text-anchor': anchor
         }, truncate(m.name || m.id, 34)));
 
+        if (term) {
+          node.setAttribute('aria-label', node.getAttribute('aria-label') +
+            ', predicted end ' + term.opens +
+            (term.closes ? '–' + term.closes : ' onward') +
+            (term.mode ? ' by ' + term.mode : '') + ', claimed not recorded');
+        }
+
         gBars.appendChild(node);
         bars[m.id] = {
           node: node, cy: cy, bh: bh, xs: g.xs, xe: g.xe,
-          xRight: g.open !== null ? Math.min(g.open, right) : g.xe,
-          era: m.era, m: m
+          xRight: (xTc !== null) ? xTc
+            : (g.open !== null ? Math.min(g.open, right) : g.xe),
+          era: m.era, m: m, term: term || null
         };
       });
     });
 
     // --- emergence candidates (the prophecy zone's only inhabitants)
     lanes.forEach(function (L) {
-      (L.cands || []).forEach(function (c, i) {
-        drawCandidate(gCands, L, c, i);
+      if (!L.groups) return;
+      L.groups.forEach(function (G, gi) {
+        var top = L.y0 + LANE_TOP + G.dy;
+        if (L.labelled) {
+          if (gi > 0) {
+            gCands.appendChild(S('line', {
+              class: 'sub-rule', x1: 0, y1: r2(top - SUB_TOP + 2) + 0.5,
+              x2: mapW, y2: r2(top - SUB_TOP + 2) + 0.5
+            }));
+          }
+          gCands.appendChild(S('text', {
+            class: 'dom-lab', x: 22, y: r2(top - 3)
+          }, G.domain || 'unattributed'));
+          gCands.appendChild(S('text', {
+            class: 'dom-count', x: mapW - 6, y: r2(top - 3), 'text-anchor': 'end'
+          }, G.list.length));
+        }
+        G.list.forEach(function (c) {
+          drawCandidate(gCands, c, top + c._crow * CAND_ROW_H + CAND_ROW_H / 2);
+        });
       });
     });
 
@@ -724,57 +887,137 @@
     return c.label || shortName(c.target || c.id);
   }
 
-  function drawCandidate(g, L, c, i) {
-    var cy = L.y0 + LANE_TOP + i * ROW_H + ROW_H / 2;
-    var x = X(clamp(c.year, YMIN, YMAX));
+  function candDomain(c) {
+    return (c && DOMAINS.indexOf(c.domain) >= 0) ? c.domain : '';
+  }
+
+  function groupCandidates(cands) {
+    var byDom = Object.create(null);
+    cands.forEach(function (c) {
+      var d = candDomain(c);
+      (byDom[d] || (byDom[d] = [])).push(c);
+    });
+    var keys = DOMAINS.filter(function (d) { return byDom[d]; });
+    if (byDom['']) keys.push('');       // unattributed reads last, never first
+    return keys.map(function (d) { return { domain: d, list: byDom[d] }; });
+  }
+
+  /* A candidate's extent, and where its name goes.
+     One rule decides the label: it is written away from the mark's open side.
+     A seal that names `closes_by` has no open side — the claim is a bounded
+     window — so the name sits over it, reading rightward from the pin the way
+     the years do. A seal that names none runs open to the edge, and the name
+     goes left, on the surveyed side, or it would be truncated to a stub. */
+  function candGeom(c) {
     var right = GUTTER + plotW;
+    var x = X(clamp(c.year, YMIN, YMAX));
+    var closes = num(c.closes, null);
+    var xc = (closes !== null && closes > c.year)
+      ? clamp(X(clamp(closes, YMIN, YMAX)), x + 7, right)
+      : null;
+    var text = truncate(candLabel(c), 34);
+    var lw = labelW({ name: text });
+
+    if (xc === null) {
+      var hitL = x - 8 - lw;
+      var lx = x - 8, anchor = 'end';
+      if (hitL < GUTTER - 2 && right - x > lw + 14) {
+        lx = x + 8; anchor = 'start'; hitL = x - 7;
+      } else if (hitL < 2) {
+        hitL = 2;
+      }
+      return { x: x, xc: null, bounded: false, text: text,
+        lx: lx, anchor: anchor, left: hitL, right: right, sameLine: true };
+    }
+
+    var lx2 = x - 1, anchor2 = 'start';
+    var ext = Math.max(xc, x + lw);
+    if (ext > right) { anchor2 = 'end'; lx2 = right; ext = right; }
+    return {
+      x: x, xc: xc, bounded: true, text: text,
+      lx: lx2, anchor: anchor2,
+      left: Math.min(x - 5, anchor2 === 'end' ? right - lw : x - 1),
+      right: ext, sameLine: false
+    };
+  }
+
+  /* Row-packing inside a domain sub-lane. Forty-five open-ended tails could
+     never share a row — they all end at the same right edge — which is why the
+     old one-per-row layout was the only option. A bounded window ends where the
+     claim ends, and bounded marks pack. */
+  function packCandidates(list) {
+    var rowEnds = [];
+    list.forEach(function (c) {
+      var g = candGeom(c);
+      c._cg = g;
+      var r = -1;
+      for (var i = 0; i < rowEnds.length; i++) {
+        if (rowEnds[i] <= g.left - 6) { r = i; break; }
+      }
+      if (r < 0) { rowEnds.push(g.right); r = rowEnds.length - 1; }
+      else rowEnds[r] = g.right;
+      c._crow = r;
+    });
+    return Math.max(1, rowEnds.length);
+  }
+
+  function candWindowText(c) {
+    var closes = num(c.closes, null);
+    return c.year + (closes !== null ? '–' + closes : ' onward');
+  }
+
+  function drawCandidate(g, c, cy) {
+    var cg = c._cg || candGeom(c);
+    var right = GUTTER + plotW;
+    var ly = cg.sameLine ? (cy + 3) : (cy - 4);
+    var my = cg.sameLine ? cy : (cy + 4);
 
     var node = S('g', {
       class: 'cand',
       'data-id': c.id,
       tabindex: 0,
       role: 'button',
-      'aria-label': candLabel(c) + ', predicted emergence ' + c.year + ', ' +
+      'aria-label': candLabel(c) + ', predicted emergence ' + candWindowText(c) +
+        (c.domain ? ', ' + c.domain : '') + ', ' +
         (c.provenance === 'brief' ? 'from a ledger brief' : 'sealed in the ledger') +
         ', not a surveyed machine'
     });
 
-    /* The name is written on the surveyed side and the claim runs into the
-       unsurveyed one: label left of the pin, tail right of it. Candidates sit
-       near the right edge by definition, so writing rightward would truncate
-       every one of them to a stub. Only if the left is somehow tight — a
-       candidate dated into the past — does it swap sides. */
-    var text = truncate(candLabel(c), 34);
-    var lw = labelW({ name: text });
-    var lx = x - 8, anchor = 'end', hitL = x - 8 - lw;
-    if (hitL < GUTTER - 2 && right - x > lw + 14) {
-      lx = x + 8; anchor = 'start'; hitL = x - 7;
-    } else if (hitL < 2) {
-      hitL = 2;
-    }
-
     node.appendChild(S('rect', {
       class: 'm-hit',
-      x: r2(hitL), y: r2(cy - ROW_H / 2),
-      width: r2(Math.max(14, right - hitL)), height: ROW_H
+      x: r2(cg.left - 4), y: r2(cy - CAND_ROW_H / 2),
+      width: r2(Math.max(16, cg.right - cg.left + 12)), height: CAND_ROW_H
     }));
-    // the tail runs open to the edge: the claim says "from this year on", and
-    // names no end, so the map must not draw one
-    node.appendChild(S('line', {
-      class: 'cand-tail', x1: r2(x), y1: r2(cy), x2: r2(right), y2: r2(cy)
-    }));
+
+    if (cg.bounded) {
+      // the window in which the claim says it may form — and where it shuts
+      node.appendChild(S('line', {
+        class: 'cand-win', x1: r2(cg.x), y1: r2(my), x2: r2(cg.xc), y2: r2(my)
+      }));
+      node.appendChild(S('line', {
+        class: 'cand-shut', x1: r2(cg.xc), y1: r2(my - 4), x2: r2(cg.xc), y2: r2(my + 4)
+      }));
+    } else {
+      // no closing year on the seal: the claim says "from this year on" and
+      // names no end, so the map must not draw one
+      node.appendChild(S('line', {
+        class: 'cand-tail', x1: r2(cg.x), y1: r2(my), x2: r2(right), y2: r2(my)
+      }));
+    }
     node.appendChild(S('path', {
       class: 'cand-pin',
-      d: 'M' + r2(x) + ' ' + r2(cy - 4.4) + 'L' + r2(x + 4.4) + ' ' + r2(cy) +
-         'L' + r2(x) + ' ' + r2(cy + 4.4) + 'L' + r2(x - 4.4) + ' ' + r2(cy) + 'Z'
+      d: 'M' + r2(cg.x) + ' ' + r2(my - 4.4) + 'L' + r2(cg.x + 4.4) + ' ' + r2(my) +
+         'L' + r2(cg.x) + ' ' + r2(my + 4.4) + 'L' + r2(cg.x - 4.4) + ' ' + r2(my) + 'Z'
     }));
     node.appendChild(S('text', {
-      class: 'cand-lab halo', x: r2(lx), y: r2(cy + 3), 'text-anchor': anchor
-    }, text));
+      class: 'cand-lab halo', x: r2(cg.lx), y: r2(ly), 'text-anchor': cg.anchor
+    }, cg.text));
 
     g.appendChild(node);
     bars[c.id] = {
-      node: node, cy: cy, bh: 6, xs: x, xe: right, xRight: right,
+      node: node, cy: my, bh: 6, xs: cg.x,
+      xe: cg.bounded ? cg.xc : right,
+      xRight: cg.bounded ? cg.xc : right,
       era: 'PZ', cand: c
     };
   }
@@ -786,17 +1029,22 @@
 
   function paintCandidates() {
     var arrived = 0, total = 0;
-    var constNodes = constellationSet();
+    var constNodes = highlightSet();
     candidates().forEach(function (c) {
       total++;
       var rec = bars[c.id];
       var here = year >= c.year;
+      var closes = num(c.closes, null);
       if (here) arrived++;
       if (!rec) return;
       var cls = 'cand cand--' + (c.provenance === 'brief' ? 'brief' : 'sealed') +
         (here ? ' cand--here' : ' cand--ahead');
       // a candidate the walk has just reached is worth a beat of emphasis
       if (here && year - c.year <= 15) cls += ' cand--fresh';
+      // …and one whose window has run out is worth saying so: the claim named
+      // a closing year and the walk is past it. That is a fact about the claim,
+      // not a verdict on the world, so it recedes rather than changing kind.
+      if (closes !== null && year > closes) cls += ' cand--shut';
       if (hovered === c.id) cls += ' cand--hot';
       if (selected === c.id) cls += ' cand--sel';
       if (constNodes) cls += constNodes[c.id] ? ' m--consel' : ' m--constdim';
@@ -815,6 +1063,152 @@
     var wrap = $('pred-wrap'), n = $('n-pred');
     if (wrap) wrap.hidden = !total;
     if (n && total) n.textContent = arrived + ' / ' + total;
+  }
+
+  /* The second counter the populated future needs: how many machines still
+     running at this year stand inside a window the ledger says they end in.
+     Deliberately *not* a life-state — nothing here dims a bar or greys a
+     label, because that is the styling the map reserves for the record. */
+  function paintTerminations() {
+    var open = 0, total = 0;
+    (Array.isArray(D.terminations) ? D.terminations : []).forEach(function (t) {
+      if (!t || !t.target) return;
+      var m = byId[t.target];
+      if (!terminationFor(m)) return;
+      total++;
+      if (year >= t.opens) open++;
+    });
+    var wrap = $('close-wrap'), n = $('n-close');
+    if (wrap) wrap.hidden = !total;
+    if (n && total) n.textContent = open + ' / ' + total;
+  }
+
+  // --------------------------------------------------------- mode glyphs
+
+  /* Four ends, four shapes — never four hues. The same discipline the tension
+     phases hold themselves to: the mark has to survive greyscale, and a reader
+     has to be able to tell a machine that dissolved from one that broke. All
+     of them are hollow, because filled is what this map means by recorded. */
+  function termGlyph(mode, x, y) {
+    x = r2(x); y = r2(y);
+    var c = 'tmark tmark--' + (MODES.indexOf(mode) >= 0 ? mode : 'unnamed');
+    if (mode === 'sublimation') {
+      // two chevrons rising: the function leaves the plane it was drawn on
+      return S('path', { class: c, d:
+        'M' + (x - 4) + ' ' + (y + 1.4) + 'L' + x + ' ' + (y - 3) + 'L' + (x + 4) + ' ' + (y + 1.4) +
+        'M' + (x - 4) + ' ' + (y + 5.4) + 'L' + x + ' ' + (y + 1) + 'L' + (x + 4) + ' ' + (y + 5.4) });
+    }
+    if (mode === 'zombie') {
+      // an outline with nothing in it
+      return S('rect', { class: c, x: r2(x - 3.4), y: r2(y - 3.4), width: 6.8, height: 6.8 });
+    }
+    if (mode === 'succession') {
+      // a stop, then a chevron pointing at whatever inherits
+      return S('path', { class: c, d:
+        'M' + (x - 4.2) + ' ' + (y - 4) + 'L' + (x - 4.2) + ' ' + (y + 4) +
+        'M' + (x - 1) + ' ' + (y - 3.6) + 'L' + (x + 3.6) + ' ' + y + 'L' + (x - 1) + ' ' + (y + 3.6) });
+    }
+    if (mode === 'rupture') {
+      return S('path', { class: c, d:
+        'M' + (x - 3.6) + ' ' + (y - 3.6) + 'L' + (x + 3.6) + ' ' + (y + 3.6) +
+        'M' + (x + 3.6) + ' ' + (y - 3.6) + 'L' + (x - 3.6) + ' ' + (y + 3.6) });
+    }
+    // no mode on the seal — a bare stop, and the panel says the mode is absent
+    return S('path', { class: c, d: 'M' + x + ' ' + (y - 4) + 'L' + x + ' ' + (y + 4) });
+  }
+
+  function termGlyphMarkup(mode) {
+    var d;
+    if (mode === 'sublimation') d = '<path class="tmark tmark--sublimation" d="M2 7.4L6 3L10 7.4M2 11.4L6 7L10 11.4"/>';
+    else if (mode === 'zombie') d = '<rect class="tmark tmark--zombie" x="2.6" y="2.6" width="6.8" height="6.8"/>';
+    else if (mode === 'succession') d = '<path class="tmark tmark--succession" d="M1.8 2L1.8 10M5 2.4L9.6 6L5 9.6"/>';
+    else if (mode === 'rupture') d = '<path class="tmark tmark--rupture" d="M2.4 2.4L9.6 9.6M9.6 2.4L2.4 9.6"/>';
+    else d = '<path class="tmark tmark--unnamed" d="M6 2L6 10"/>';
+    return '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">' + d + '</svg>';
+  }
+
+  // ------------------------------------------------------ formation chains
+
+  /* `formed_on` is the one edge that grows: a claim standing on machines that
+     exist, or on claims that do not yet. An arc is drawn only once the walk has
+     reached the candidate at its head, so walking forward *builds* the chains
+     root to leaf instead of presenting them finished. */
+  function formationClosure(id) {
+    var set = Object.create(null);
+    set[id] = true;
+    var s = [id], cur;
+    while (s.length) {
+      cur = s.pop();
+      (formParents[cur] || []).forEach(function (p) {
+        if (!set[p]) { set[p] = true; s.push(p); }
+      });
+    }
+    s = [id];
+    while (s.length) {
+      cur = s.pop();
+      (formChildren[cur] || []).forEach(function (k) {
+        if (!set[k]) { set[k] = true; s.push(k); }
+      });
+    }
+    return set;
+  }
+
+  /* A selection lights its own formation ancestry and descendants — but an
+     explicit path (a deep link, or an answer's atlas_view) always wins: that
+     one was asked for, this one is inferred from where the cursor happens to
+     be. */
+  function formationFocusSet() {
+    if (!selected) return null;
+    if (!formParents[selected] && !formChildren[selected]) return null;
+    return formationClosure(selected);
+  }
+
+  function highlightSet() {
+    return constellationSet() || formationFocusSet();
+  }
+
+  function formationAnchorable(id) {
+    var rec = bars[id];
+    if (!rec) return null;
+    if (rec.cand) return (year >= rec.cand.year) ? rec : null;
+    if (rec.m && stateOf(rec.m, year) === 'unborn') return null;
+    return rec;
+  }
+
+  function drawFormation() {
+    var g = $('g-formation');
+    if (!g) return;
+    clear(g);
+    if (!showChains) return;
+    var focus = highlightSet();
+
+    candidates().forEach(function (c) {
+      if (year < c.year) return;                    // its chain has not grown here yet
+      var b = bars[c.id];
+      if (!b) return;
+      (formParents[c.id] || []).forEach(function (pid) {
+        var a = formationAnchorable(pid);
+        if (!a || a === b) return;
+
+        /* The parent is anchored at the year the child forms, not under the
+           playhead: the arc's claim is "this was standing when that arrived",
+           which is a fixed fact and should not slide as the reader scrubs. */
+        var ax = clamp(X(clamp(c.year, YMIN, YMAX)), a.xs, Math.max(a.xs + 2, a.xRight));
+        var bx = b.xs;
+        var ay = a.cy, by = b.cy;
+        var dx = bx - ax, dy = by - ay;
+        var len = Math.hypot(dx, dy) || 1;
+        var bow = Math.min(52, Math.max(10, len * 0.16));
+        var mx = (ax + bx) / 2 + (-dy / len) * bow;
+        var my = (ay + by) / 2 + (dx / len) * bow;
+        var cls = 'farc';
+        if (focus) cls += (focus[c.id] && focus[pid]) ? ' farc--lit' : ' farc--dim';
+        g.appendChild(S('path', {
+          class: cls, 'marker-end': 'url(#ahf)',
+          d: 'M' + r2(ax) + ' ' + r2(ay) + 'Q' + r2(mx) + ' ' + r2(my) + ' ' + r2(bx) + ' ' + r2(by)
+        }));
+      });
+    });
   }
 
   function windowText(m) {
@@ -972,7 +1366,7 @@
     var counts = { alive: 0, gestating: 0, dead: 0, unborn: 0 };
     var eraWeight = { MM: 0, DM: 0, LM: 0 };
 
-    var constNodes = constellationSet();
+    var constNodes = highlightSet();
 
     (D.machines || []).forEach(function (m) {
       var st = stateOf(m, year);
@@ -980,6 +1374,11 @@
       var rec = bars[m.id];
       if (rec) {
         var cls = 'm m--' + (m.era || 'XX') + ' m--' + st;
+        /* The playhead standing inside a predicted end-window lifts the
+           *claim*, and nothing else: no dimming, no grey, no change of life
+           state. A machine that read as spent because someone predicted its
+           death would be the map telling a lie in its own voice. */
+        if (rec.term && year >= rec.term.opens) cls += ' m--closing';
         if (hovered === m.id) cls += ' m--hot';
         if (selected === m.id) cls += ' m--sel';
         if (constNodes) cls += constNodes[m.id] ? ' m--consel' : ' m--constdim';
@@ -1027,6 +1426,8 @@
     if (document.activeElement !== yi) yi.value = Math.round(year);
 
     paintCandidates();
+    paintTerminations();
+    drawFormation();
     drawTensions();
     drawCouplings(selected || hovered);
     drawConstellation();
@@ -1225,6 +1626,9 @@
     }).join('') + '</div>';
     h += '<p class="d-id">' + esc(m.id) + '</p>';
 
+    // the predicted end, when the ledger has sealed one against this card
+    h += terminationStep(m);
+
     // level 1 — tensions
     var ts = (D.tensions || []).filter(function (t) {
       return t && (t.card === m.id || t.counterparty === m.id);
@@ -1299,6 +1703,93 @@
         select(a.getAttribute('data-goto'), true);
       });
     });
+    var tAsk = $('term-ask');
+    if (tAsk) tAsk.addEventListener('click', function () {
+      askAbout(terminationQuestion(m, terminationFor(m)));
+    });
+  }
+
+  // ------------------------------------------------ detail: a predicted end
+
+  /* A death claim on a living machine. Everything in here is a claim and the
+     panel says so twice — once in the badge, once in the warning — because the
+     rest of this panel is record and a reader arriving mid-scroll should never
+     have to work out which is which. */
+  function terminationStep(m) {
+    var t = terminationFor(m);
+    if (!t) return '';
+    var mode = MODES.indexOf(t.mode) >= 0 ? t.mode : null;
+    var reached = year >= t.opens;
+    var shut = (t.closes !== null && t.closes !== undefined) && year > t.closes;
+
+    var h = '<details class="step step--term" open><summary>Predicted end ' +
+      '<span class="step__n">' + esc(mode || 'mode not sealed') + '</span>' +
+      '<span class="step__lvl">a claim, not a record</span></summary><div>';
+    h += '<p class="cand-warn">Not recorded. The Divergence Ledger claims this machine ends ' +
+      'inside the window below; the bar is drawn dashed from there and stops where the claim ' +
+      'stops. Nothing on this map says it happened.</p>';
+    h += '<p class="d-window">' + esc(t.opens) +
+      esc(t.closes ? '–' + t.closes : ' onward') +
+      ' <span class="d-state">· ' + (shut ? 'the window has closed'
+        : (reached ? 'the window is open' : 'still ahead of the walk')) + '</span></p>';
+    h += '<p class="term-mode">' + termGlyphMarkup(mode) +
+      '<b>' + esc(mode || 'no mode sealed') + '</b>' +
+      (mode ? ' — ' + esc(MODE_GLOSS[mode]) : ' — the seal names a window but not a manner of ending') +
+      '</p>';
+    if (t.claim) h += '<p class="d-line">' + esc(t.claim) + '</p>';
+
+    var facts = [];
+    if (typeof t.prob === 'number' && isFinite(t.prob)) facts.push(['probability', t.prob.toFixed(2)]);
+    if (typeof t.armed === 'number' && isFinite(t.armed)) facts.push(['armed', t.armed.toFixed(2)]);
+    if (t.status) facts.push(['status', t.status]);
+    if (facts.length) {
+      h += '<div class="d-facts">' + facts.map(function (f) {
+        return '<span class="d-fact">' + esc(f[0]) + ' <b>' + esc(f[1]) + '</b></span>';
+      }).join('') + '</div>';
+    }
+
+    h += '<p class="term-succ">' + (t.successor
+      ? 'succeeded by <em>' + esc(t.successor) + '</em>'
+      : '<span class="muted">no successor named — the seal claims an end and not an heir</span>') +
+      '</p>';
+
+    var trigs = (t.triggers && t.triggers.length) ? t.triggers : [];
+    if (trigs.length) {
+      h += '<p class="term-sub">what would have to hold</p><ul class="cand-trigs">' +
+        trigs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }
+    if (t.discriminator) {
+      h += '<p class="term-disc"><span>tells it apart</span>' + esc(t.discriminator) + '</p>';
+    }
+    if (t.atlas_view) {
+      h += '<a class="ledger-note__view" href="' + esc(t.atlas_view) +
+        '">open the view this claim was sealed from ↗</a>';
+    }
+    h += '<p class="d-id">' + esc(t.source || t.id) + '</p>';
+    h += '<button type="button" class="pfill pfill--cand" id="term-ask">Ask the trunk about this' +
+      '<span class="pfill__for">' + esc(truncate(m.name || m.id, 26)) + ' · ends ' + esc(t.opens) +
+      '</span></button>';
+    return h + '</div></details>';
+  }
+
+  function terminationQuestion(m, t) {
+    if (!t) return '';
+    var name = m.name || m.id;
+    return 'The Divergence Ledger claims ' + name + ' ends between ' + t.opens +
+      ' and ' + (t.closes || 'an unnamed year') +
+      (t.mode ? ', by ' + t.mode : '') +
+      '. What in this corpus arms that end or holds it off — which couplings would have ' +
+      'to fail, which tensions would have to rupture — and what is already true in ' +
+      Math.round(year) + '?';
+  }
+
+  function askAbout(question) {
+    if (!question) return;
+    setAskMode('query');
+    setAskOpen(true);
+    var q = $('ask-q');
+    if (q) { q.value = question; q.focus(); }
+    syncSendState();
   }
 
   // --------------------------------------------- detail: emergence candidate
@@ -1309,14 +1800,18 @@
      honest next move: ask the trunk. */
   function renderCandidateDetail(host, c) {
     var here = year >= c.year;
+    var closes = num(c.closes, null);
+    var shut = closes !== null && year > closes;
     var armed = (typeof c.armed === 'number' && isFinite(c.armed)) ? clamp(c.armed, 0, 1) : null;
     var prov = c.provenance === 'brief' ? 'from a ledger brief' : 'sealed in the ledger';
 
     var h = '';
     h += '<span class="d-era d-era--cand">predicted</span>';
+    if (c.domain) h += '<span class="d-dom">' + esc(c.domain) + '</span>';
     h += '<h3 class="d-name">' + esc(candLabel(c)) + '</h3>';
-    h += '<p class="d-window">' + esc(c.year) + ' · ' + esc(prov) +
-      ' <span class="d-state">· ' + (here ? 'the walk has reached it' : 'still ahead of the walk') +
+    h += '<p class="d-window">' + esc(candWindowText(c)) + ' · ' + esc(prov) +
+      ' <span class="d-state">· ' + (shut ? 'its window has closed'
+        : (here ? 'the walk is inside its window' : 'still ahead of the walk')) +
       '</span></p>';
     h += '<p class="cand-warn">Not a surveyed machine. This is a dated claim from the ' +
       'Divergence Ledger, drawn so the future has something in it — no card in the corpus ' +
@@ -1325,9 +1820,11 @@
 
     var facts = [];
     if (c.kind) facts.push(['kind', c.kind]);
+    if (c.domain) facts.push(['domain', c.domain]);
     if (c.shape) facts.push(['shape', c.shape]);
     if (c.status) facts.push(['status', c.status]);
     if (typeof c.prob === 'number' && isFinite(c.prob)) facts.push(['probability', c.prob.toFixed(2)]);
+    if (closes !== null) facts.push(['window shuts', String(closes)]);
     if (c.derived) facts.push(['year read from', c.derived]);
     h += '<div class="d-facts">' + facts.map(function (f) {
       return '<span class="d-fact">' + esc(f[0]) + ' <b>' + esc(f[1]) + '</b></span>';
@@ -1350,7 +1847,13 @@
         return '<li>' + esc(t) + '</li>';
       }).join('') + '</ul>';
     }
+    if (c.discriminator) {
+      h += '<p class="term-disc"><span>tells it apart</span>' + esc(c.discriminator) + '</p>';
+    }
     h += '</div></details>';
+
+    // what it stands on, and what stands on it
+    h += formationStep(c);
 
     // where it came from — every id, linked when the corpus actually holds it
     h += '<details class="step"><summary>Provenance <span class="step__lvl">the record</span></summary><div>';
@@ -1372,6 +1875,10 @@
         return '<code>' + esc(t) + '</code>';
       }).join(' ') + '</p>';
     }
+    if (c.atlas_view) {
+      h += '<a class="ledger-note__view" href="' + esc(c.atlas_view) +
+        '">open the view this claim was sealed from ↗</a>';
+    }
     h += '<p class="d-id">' + esc(c.source || c.id) + '</p>';
     h += '</div></details>';
 
@@ -1391,19 +1898,52 @@
     if (ask) ask.addEventListener('click', function () { askAboutCandidate(c); });
   }
 
+  /* Formation, both directions, with every id resolved against the map: a
+     parent that is a real machine links into the surveyed part, a parent that
+     is another claim links along the chain, and an id this corpus does not hold
+     is italicised rather than linked. Nothing here is inferred — the arcs on
+     the map and the links in this list read the same `formed_on` array. */
+  function formationStep(c) {
+    var parents = formParents[c.id] || [];
+    var children = formChildren[c.id] || [];
+    if (!parents.length && !children.length) return '';
+
+    function link(id) {
+      var cand = (bars[id] && bars[id].cand) ? bars[id].cand : null;
+      var label = cand ? candLabel(cand) : (byId[id] ? shortName(id) : id);
+      if (!bars[id]) return '<em>' + esc(label) + '</em>';
+      return '<a href="#" data-goto="' + esc(id) + '"' +
+        (cand ? ' class="fl fl--cand"' : ' class="fl"') + '>' + esc(label) + '</a>';
+    }
+
+    var h = '<details class="step" open><summary>Formation ' +
+      '<span class="step__n">' + (parents.length + children.length) + '</span>' +
+      '<span class="step__lvl">what it stands on</span></summary><div>';
+    if (parents.length) {
+      h += '<p class="cand-src"><span class="fl-lab">formed on</span>' +
+        parents.map(link).join(', ') + '</p>';
+    } else {
+      h += '<p class="muted">Stands on nothing this seal names — a root of its chain.</p>';
+    }
+    if (children.length) {
+      h += '<p class="cand-src"><span class="fl-lab">carries</span>' +
+        children.map(link).join(', ') + '</p>';
+    }
+    h += '<p class="muted fl-note">Selecting this claim lights its whole formation ' +
+      'ancestry and everything downstream of it on the map.</p>';
+    return h + '</div></details>';
+  }
+
   function candidateQuestion(c) {
-    return 'The Divergence Ledger dates "' + candLabel(c) + '" to ' + c.year +
+    return 'The Divergence Ledger dates "' + candLabel(c) + '" to ' + candWindowText(c) +
+      (c.domain ? ' in the ' + c.domain + ' domain' : '') +
       '. What in this corpus arms it or blocks it — which machines carry the trend, ' +
       'which tensions would have to rupture first, and what is already in place by ' +
       Math.round(year) + '?';
   }
 
   function askAboutCandidate(c) {
-    setAskMode('query');
-    setAskOpen(true);
-    var q = $('ask-q');
-    if (q) { q.value = candidateQuestion(c); q.focus(); }
-    syncSendState();
+    askAbout(candidateQuestion(c));
   }
 
   // ------------------------------------------------------------ topography
@@ -1748,6 +2288,7 @@
       if (g) drawHorizons(g, parseFloat($('map').getAttribute('height')) || 200);
       scheduleURLUpdate();
     });
+    toggle('tgl-chains', function (on) { showChains = on; drawFormation(); scheduleURLUpdate(); });
     toggle('tgl-panel', function (on) { showPanel = on; $('stage').classList.toggle('no-panel', !on); relayout(); scheduleURLUpdate(); });
 
     $('tgl-walk').addEventListener('click', function () {

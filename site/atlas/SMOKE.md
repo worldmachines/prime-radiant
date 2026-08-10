@@ -51,6 +51,16 @@ only the fixture — so the numbers the user actually sees are now under test.
 New checks are §15–§18 below; §1's layer chip, §2's walk paragraph and §12's
 responsive notes are amended in place.
 
+**2026-08-11 update (the populated deep future, §19–§22):** the map now runs to
+`generated + 500` and the prophecy zone has inhabitants that form on one
+another, plus predicted ends on the machines still running. Same harness,
+extended: **307 of 307 checks pass**. The four new sections are §19–§22 below.
+This pass introduced a **second committed fixture** rather than editing the
+first — `?fixture=deep` reads `site/atlas/fixture/deep/`, and `?fixture=1` is
+byte-identical to what it was, so every number §1–§18 documents still means
+what it meant. Sections 1–18 of the harness were not touched except for one
+layer count (nine → ten, `terminations.json`).
+
 ## 0. Serve it
 
 `fetch()` is blocked on `file://`, so the page must be served over HTTP:
@@ -64,8 +74,10 @@ If you open it as a file instead, an amber banner appears at the top saying
 exactly that — which is itself check 0b. **Expected:** banner with
 `python3 -m http.server` in monospace; the rest of the page still lays out.
 
-`?fixture=1` reads `site/atlas/fixture/*.json`. Without it the page reads
-`./data/*.json`, which the exporter owns and which does not exist yet — see §8.
+`?fixture=1` reads `site/atlas/fixture/*.json` — the frozen 14-card set.
+`?fixture=deep` reads `site/atlas/fixture/deep/*.json` — 30 cards, 45
+candidates, 20 predicted ends; this is the one to open for anything in
+§19–§22. Without either, the page reads `./data/*.json`, the real export.
 
 ---
 
@@ -73,10 +85,10 @@ exactly that — which is itself check 0b. **Expected:** banner with
 
 | Where | Expected |
 |---|---|
-| Tab title | `The Walkable Radiant — an atlas of civilizational machines, 1200–2400` |
+| Tab title | `The Walkable Radiant — an atlas of civilizational machines and the futures sealed against them` |
 | Masthead | `Prime Radiant / The Walkable Radiant` then `14 cards · 2026-08-08 · 1200–2400 · FIXTURE` |
 | Readout | year box reads **1650**; alive **4**, emerging **0**, spent **0**, unborn **10**; in season **Modernity · dusk** |
-| Readout right | one grey chip: **`9 layers loaded`** (no amber chips) |
+| Readout right | one grey chip: **`10 layers loaded`** (no amber chips) |
 | Tension tally | four chips with glyphs — diamond/triangle/cross/circle — reading `0 · 0 · 0 · 3` left to right (latent, loading, rupturing, resolved) |
 | Map | three lanes labelled **MM Modernity · dusk**, **DM Divergence · day**, **LM Liveness · dawn**, with `5 cards` / `5 cards` / `4 cards` beneath, then a fourth lane **?? Prophecy zone · predicted emergence** reading `3 candidates` |
 | Map | **14** life-bars total, but only the 4 MM ones are visible at 1650 — DM and LM lanes look empty |
@@ -96,10 +108,13 @@ Drag the slider under the axis, or type in the year box, or use the keyboard.
 
 - **Keyboard:** click the map once (or Tab to the slider), then `←` / `→` step,
   `⇧`+arrow leaps, `Home` → `year_min`, `End` → `year_max` (1200 / 2400 in the
-  fixture; −3000 / 2126 on the real export). The vertical playhead line and
+  fixture; −3000 / 2526 on the real export — see §19). The vertical playhead line and
   the year plaque under the axis must move together with the slider thumb.
 - **The scale is warped on purpose.** Equal pixel distances are *not* equal
-  spans of years: 1200–1500 gets 10% of the width, 2000–2050 gets 20%. Axis
+  spans of years: 1200–1500 gets ~8% of the width, 2000–2050 ~16%, and
+  everything past 2050 about a third (the §19 pass added three future bands;
+  the weights in `SEGMENTS` are relative and normalised, so widening the
+  future compressed the past rather than overflowing). Axis
   ticks at the segment boundaries make this visible. This is stated in the
   legend — confirm the legend says so.
 
@@ -625,7 +640,8 @@ prints, never where it is.
 
 **Check it.** Type `2026` in the year box, press **Walk**. The year must climb
 past 2026 within a second, keep climbing through 2050, and end on `year_max`
-(2400 fixture / **2126** real export) with the button back to `Walk`. Press
+(2400 fixture / **2526** real export, widened from 2126 in the §19 pass) with
+the button back to `Walk`. Press
 `End`, then **Walk**: it starts the map over from the far left.
 
 **Related, same commit — the scale now covers the declared range.** `SEGMENTS`
@@ -639,10 +655,11 @@ designed band, and axis ticks in it are labelled `1000 BCE` rather than
 Axis labels are now placed **boundaries first, round years second**, rather
 than strictly left to right. Labelling in reading order dropped whichever
 boundary happened to sit close behind a round year — including `1200` (where
-the surveyed band begins) and `2126` (the far end of the map) on the real
+the surveyed band begins) and the far end of the map on the real
 export. Those are the labels that make the warp legible, so they win ties.
-On the real export the axis now reads: `3000 BCE · 1200 · 1500 · 1600 · 1700 ·
-1850 · 1900 · 1950 · 2000 · 2050 · 2126`.
+On the real export the axis reads (as amended by §19, which added the future
+bands): `3000 BCE · 1200 · 1500 · 1700 · 1850 · 1900 · 1950 · 2000 · 2050 ·
+2080 · 2200 · 2400 · 2526`.
 
 **Verified headlessly:** the stall itself (year > 2026 after a second of
 walking), the crossing of the dense band, completion on `year_max` on both the
@@ -671,6 +688,12 @@ brighter pin for 15 years after (`cand--fresh`) so the walk shows *arrival*.
 
 Sealed records are dashed; brief-derived records are dotted — the line says
 whether the claim was sealed or inferred.
+
+**Amended by §20 (2026-08-11).** A seal that names `window.closes_by` is drawn
+as a bounded window rather than an open tail, and its name sits over the window
+instead of to the left of the pin. Everything in this section still describes
+the unbounded shape exactly — which is what the five real records are, and what
+`?fixture=1` still holds.
 
 **Check it** (`?fixture=1`, 3 hand-made records at 2040 / 2087 / 2110):
 
@@ -804,6 +827,183 @@ right floor or whether the map wants more.
 
 ---
 
+## 19. The map reaches generated + 500 (2026-08-11)
+
+`meta.year_max` is now `max(data, generated_year + 500)` — **2526** on the real
+export, up from 2126. The reason is the data: WS3 seals candidates into the
+2200s and beyond, and a claim dated past the map's own edge would be pinned to
+the right margin with nowhere to sit.
+
+`SEGMENTS` gains three future bands mirroring the ones the ledger seals into:
+`2050–2080`, `2080–2200`, `2200–2400`, `2400–2526`. The weights in that table
+are **relative** — `buildScale` normalises them — so widening the future
+compresses the past instead of overflowing it. What used to be "2000–2050 gets
+20% of the width" is now closer to 16%, and the whole span past the present
+gets about a third of the map. The axis reads
+`… 1950 · 2000 · 2050 · 2080 · 2200 · 2400 · 2526`.
+
+**Check it.** Press `End`: the year box must read **2526**, not 2400 and not
+2126. Type `2026` and press **Walk**: it must climb past the present, cross
+2200, and finish on 2526 with the button back to `Walk` — about half a minute.
+Watch for a gear change: the walk covers ~0.5 years a step through 2000–2050
+and ~5 through 2400–2526, and whether that reads as one continuous journey is
+the thing only eyes can settle.
+
+**Needs eyes:** whether five centuries of prophecy zone next to eight centuries
+of record reads as a map with a future or as a map with a large empty right
+half; and whether the far-right ticks crowd the way the BCE end does.
+
+---
+
+## 20. Density — forty-five claims in one lane (2026-08-11)
+
+Open `/atlas/?fixture=deep&y=2026`.
+
+The `??` lane divides into **one sub-lane per declared domain** — `tech`,
+`politics`, `economy`, `ecology`, `culture`, in that fixed order, with an
+`unattributed` sub-lane last if any seal omits the field. The domain label sits
+in the gutter, indented past the lane's own `??`, with the sub-lane's count
+right-aligned at the far edge; a hairline rule separates each from the one
+above.
+
+Why the domain and not something else: the surveyed map is organised by era,
+and a candidate's era is *precisely what is not yet known* — that is what the
+`??` says. The domain is the one class the seal does record.
+
+**Rows are packed.** This was impossible before: forty-five open-ended tails all
+end at the same right edge, so no two can share a row, which is why the earlier
+layout was one-per-row. A seal that names `window.closes_by` is a **bounded**
+mark, and bounded marks pack. Measured on the deep fixture:
+
+| map width | prophecy rows for 45 candidates |
+|---|---|
+| 760 (the floor) | 42 |
+| 1100 | 26 |
+| 1400 | 20 |
+| 1800 | 19 |
+
+So it is a design, not a cap — it packs harder as the map gets room, and at the
+760px floor it barely packs at all, which is honest: at that width the future
+zone is narrower than one label. The frame side-scrolls there anyway (§18).
+
+**One rule places every name:** *the label is written away from the mark's open
+side.* A bounded window has no open side, so the name sits **over** it, reading
+rightward from the pin the way the years do. An unbounded tail's open side is
+the right edge, so its name goes **left**, on the surveyed side — the §16 rule,
+unchanged, for exactly the case it was written for. Nothing is truncated in
+either shape on the deep fixture; check that with your own eyes at a real width,
+since the harness measures characters and not pixels.
+
+The `predicted N / M` counter scales as it stood: `0 / 45` at 2026, `25 / 45` at
+2100, `45 / 45` at the far end, and the future-region label says the same thing
+in words. A candidate whose **window has closed** — the walk is past its
+`closes_by` — gains `cand--shut` and recedes. That is a fact about the claim
+(the years it gave itself are gone), never a verdict on the world, so it fades
+rather than changing kind.
+
+**Needs eyes:** whether five sub-lanes read as a subdivision of the prophecy
+zone or as five more eras; whether the name-over-window layout is legible at
+9px when two rows stack; and whether `cand--shut` at 45% opacity is "receded"
+or "broken".
+
+---
+
+## 21. Chains — `formed_on` (2026-08-11)
+
+A seal names what it is claimed to stand on: `machine:<card>` for a surveyed
+machine, `candidate:<entry>` for another claim. The exporter rewrites the second
+into `emg:<entry>` so the map has one id space; the UI draws each parent→child
+edge as a **dashed arc with a hollow arrowhead**. Dashed because everything at
+the head of one of these is a prediction, and dashed is what this map means by
+predicted.
+
+- **An arc appears only once the walk reaches the claim at its head.** Walk
+  forward from 2026 and the chains *grow*, root to leaf: 0 arcs at 2026, 12 at
+  2040, 35 at 2100, 68 at 2526 on the deep fixture. This is the thing the
+  section exists for — check that it reads as growth and not as clutter
+  arriving.
+- **The parent is anchored at the year the child forms**, not under the
+  playhead. The arc's claim is "this was standing when that arrived", which is
+  a fixed fact; anchoring it to the cursor would make the whole graph slide
+  every time you scrub.
+- At rest the arcs are faint (30%). At 2526 there are 68 of them and a
+  full-strength layer would be soup. **Selecting any node** — a candidate or a
+  real machine — lights its entire formation ancestry and everything downstream
+  of it, using the same glow-and-dim the constellation deep link uses. An
+  explicit path (a deep link, or an answer's `atlas_view`) always wins over an
+  inferred one: that one was asked for.
+- The **Chains** toggle in the masthead turns the layer off and joins the
+  `layers` URL param, so a view link carries it.
+
+**Check it.** `?fixture=deep&y=2526`, click *Compute as Regulated Utility*. Its
+ancestry runs back through *Foundry Commons* and *Lithography as Strategic
+Reserve* to two real machines — ASML and TSMC — in the DM lane, and those four
+must glow while the rest of the map recedes. The panel's **Formation** step
+lists the same edges as links; clicking one selects that node.
+
+**Needs eyes:** whether an arc crossing four lanes reads as a chain or as a
+stray coupling; whether 30% is faint enough at 68 arcs and bright enough at 12;
+and whether the hollow arrowhead is legible at 8px.
+
+---
+
+## 22. Predicted ends (2026-08-11)
+
+`terminations.json` (the tenth layer) puts an end on a machine that is still
+running. Without it every living machine runs open-ended to the right edge of
+the map forever, which is a claim in itself and not one the corpus makes.
+
+A living machine's bar now reads left to right as **three statements in three
+line styles**:
+
+1. **solid** — the record, from `t_active_start` to the generation year;
+2. **dashed 3/3** — "no declared end", the tail this map has always drawn,
+   running to where the claim starts;
+3. **a bracket, then dashed 1/4** — the window the ledger claims it ends inside,
+   closed by a **hollow mode glyph** at the far end.
+
+Four modes, four shapes, never four hues — the same discipline the tension
+phases hold, so the marks survive greyscale:
+
+| mode | glyph | reading |
+|---|---|---|
+| sublimation | two rising chevrons | the function dissolves into what carried it |
+| zombie | an empty square | the form outlives the function |
+| succession | a stop, then a chevron | something inherits; the name is retired |
+| rupture | a cross | it breaks, and nothing inherits |
+
+**The honesty rule, which is the whole point of the section:** nothing here
+dims the bar, greys the label or changes the life state. `m--dead` is what this
+map means by *spent*, and lending that styling to a prediction would be the map
+lying in its own voice. The only year-driven change is `m--closing`, which
+brightens **the claim** while the playhead is inside its window. A machine at
+2400 whose predicted end opened in 2062 is still drawn `m--alive`.
+
+The readout gains **`closing`** — living machines whose end-window has opened at
+this year, over all end-claims on the map: `0 / 20` at 2026, `13 / 20` at 2100,
+`20 / 20` at 2400 on the deep fixture. It hides itself entirely when there are
+no claims, exactly as `predicted` does.
+
+A card with a **recorded** close gets no predicted one, and two seals against
+one card keep only the first — a machine has one end, and drawing two
+contradictory ones would say the corpus believes both.
+
+**Select one** (`?fixture=deep`, click AWS Cloud Infrastructure). The panel
+opens a **Predicted end** step above the tensions, badged `a claim, not a
+record`, carrying: the mode with its gloss, the window and where the walk stands
+in it, the claim, probability/armed, the successor it names (or *no successor
+named — the seal claims an end and not an heir*), the trigger set, the
+discriminator, a link to the view it was sealed from, and **Ask the trunk about
+this** with a question already written naming the machine, the window, the mode
+and the year you are standing in.
+
+**Needs eyes:** whether the three line styles on one bar read as a sequence of
+statements or as a rendering artifact; whether the four glyphs are
+distinguishable at 8px against a dense DM lane; and whether a reader who has not
+read this file can tell that the second half of the bar is not history.
+
+---
+
 ## What is fixture-verified vs. not
 
 **Verified headlessly, end to end (phase A, original pass):** boot with all
@@ -880,9 +1080,20 @@ worth calling out separately:
   390px phone produces. That tests the wiring — minimum width, follow,
   mirroring, suspension, resumption — and nothing about how it looks.
 
-`node --check` passes on `app.js` and on `verify.mjs`; all ten fixture files
-parse (the nine data layers — `atlas_view` on both `ledger.json` entries, and
-the new `emergence.json` — plus `ask_responses.json`).
+**Verified headlessly, end to end (2026-08-11, the populated deep future,
+§19–§22):** the harness is now **307 checks in eighteen sections**. The four new
+sections (16–19 in the harness, §19–§22 in this file) are summarised above and
+all four run against `?fixture=deep`, with cross-checks back against
+`?fixture=1` so the legacy shape is proved unchanged rather than assumed:
+a corpus with no domains still gets no sub-lanes, its three candidates still sit
+one per row with open tails and leftward names, and a corpus with no
+terminations sprouts neither marks nor a counter. Three checks are new
+regressions in the other direction — the walk crossing five centuries rather
+than four, the layers param round-tripping with a fourth toggle, and every
+candidate name still written whole at 45 of them.
+
+`node --check` passes on `app.js` and on `verify.mjs`; all eleven files in each
+fixture directory parse (the ten data layers plus `ask_responses.json`).
 
 **Not verified — needs your eyes:** anything about *appearance*, old or new.
 Specifically: whether the era lightness ramp actually reads as dusk/day/dawn;
@@ -906,6 +1117,15 @@ narrowing when the panel opens is a pleasant re-lay-out or a jarring reflow.
 territory or as a fourth era; whether the BCE end of the axis crowds; whether
 the side-scrolling frame reads as travelling or as twitching; and whether
 hiding the axis's own scrollbar costs more orientation than it saves clutter.
+**Plus, new in the §19–§22 pass:** whether five centuries of prophecy zone reads
+as a map with a future or as a large empty right half; whether the five domain
+sub-lanes read as a subdivision or as five more eras; whether a name written
+over its window is legible at 9px when rows stack; whether a formation arc
+crossing four lanes reads as a chain or as a stray coupling, and whether 30%
+opacity holds at both 12 arcs and 68; whether the four mode glyphs are
+distinguishable at 8px in a dense lane; and — the one that matters most —
+whether a reader who has not read this file can tell at a glance that the
+second half of a terminated machine's bar is not history.
 
 **Not implemented — still out of scope:** the *predict* and *prophesy* head
 actions — the ask surface covers `query` and `story`, and the other two need
