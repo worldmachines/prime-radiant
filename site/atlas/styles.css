@@ -45,6 +45,7 @@
   --gutter: 92px;
   --pad-r: 18px;
   --panelw: 360px;
+  --askw: clamp(300px, 27vw, 384px);
 }
 
 * , *::before, *::after { box-sizing: border-box; }
@@ -219,12 +220,16 @@ body {
 
 /* ---------------------------------------------------------------- stage */
 
+/* Four column states, written out rather than derived, so the map always gets
+   `minmax(0, 1fr)` and never a track that can be pushed below its content. */
 .stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--panelw);
   min-height: 0;
 }
+.stage.has-ask { grid-template-columns: var(--askw) minmax(0, 1fr) var(--panelw); }
 .stage.no-panel { grid-template-columns: minmax(0, 1fr); }
+.stage.no-panel.has-ask { grid-template-columns: var(--askw) minmax(0, 1fr); }
 .stage.no-panel .panel { display: none; }
 
 .mapwrap {
@@ -675,11 +680,284 @@ details.pane[open] > summary.pane__h::before { content: "▾"; }
 
 .map-empty { font-family: var(--ff-mono); font-size: 12px; fill: var(--ink-3); }
 
+/* ======================= the ask cartouche (plan §18.1b) =================
+
+   An old chart carries its apparatus in a cartouche: a ruled box in the
+   margin holding the title, the scale, the dedication — never painted over
+   the survey itself. This panel is that box. It is a stage column, not a
+   scrim, because the whole point of §18.1 is that the answer lights up the
+   map it came from; an overlay would cover the constellation it just drew.
+
+   No new hue: cyan (--lm) marks what is live, amber (--t-loading) marks what
+   is unavailable — the same two meanings they already carry everywhere else.
+   ========================================================================= */
+
+.tgl--ask.is-on { color: var(--bg); background: var(--lm); border-color: var(--lm); }
+
+.ask {
+  border-right: 1px solid var(--rule);
+  background: var(--bg-2);
+  overflow-y: auto;
+  min-width: 0;
+  padding: 12px 14px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ask[hidden] { display: none; }
+
+/* the cartouche rule: doubled hairline, the one place on the page it appears */
+.ask__head {
+  display: flex; align-items: baseline; gap: 8px;
+  border-bottom: 3px double var(--rule-2);
+  padding-bottom: 6px;
+}
+.ask__title {
+  font-family: var(--ff-sans);
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-2); font-weight: 600; margin: 0; flex: 1;
+}
+.ask__close {
+  background: none; border: 0; color: var(--ink-3); cursor: pointer;
+  font-size: 15px; line-height: 1; padding: 0 2px;
+}
+.ask__close:hover { color: var(--lm); }
+
+.ask__sub {
+  font-size: 11.5px; line-height: 1.45; color: var(--ink-3); margin: 0;
+  max-width: 42ch;
+}
+
+/* --- mode switch: two segments, sharing one border --- */
+.ask__seg { display: flex; margin-top: 2px; }
+.seg {
+  flex: 1;
+  font-family: var(--ff-sans); font-size: 10.5px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-3); background: transparent;
+  border: 1px solid var(--rule-2);
+  padding: 5px 0; cursor: pointer;
+}
+.seg + .seg { border-left: 0; }
+.seg:first-child { border-radius: 2px 0 0 2px; }
+.seg:last-child  { border-radius: 0 2px 2px 0; }
+.seg:hover { color: var(--ink); }
+.seg.is-on { color: var(--bg); background: var(--ink-2); border-color: var(--ink-2); }
+
+.ask__row { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.ask__row[hidden] { display: none; }
+.ask__lab {
+  font-family: var(--ff-sans); font-size: 9.5px;
+  letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3);
+}
+.ask__lab--block { display: block; margin-top: 2px; }
+.ask__select {
+  font-family: var(--ff-mono); font-size: 11.5px;
+  color: var(--ink); background: var(--bg-3);
+  border: 1px solid var(--rule-2); border-radius: 2px;
+  padding: 3px 6px; max-width: 100%;
+}
+.ask__note {
+  font-family: var(--ff-mono); font-size: 10px; color: var(--ink-3);
+  flex-basis: 100%;
+}
+.ask__note b { color: var(--lm); font-weight: 500; }
+
+/* --- prefill chips: only there when a machine is selected --- */
+.ask__prefill { display: flex; flex-wrap: wrap; gap: 5px; }
+.ask__prefill[hidden] { display: none; }
+.pfill {
+  font-family: var(--ff-sans); font-size: 10.5px;
+  color: var(--lm); background: transparent;
+  border: 1px dotted var(--dm); border-radius: 2px;
+  padding: 3px 7px; cursor: pointer; text-align: left;
+}
+.pfill:hover { background: #0c2129; border-style: solid; }
+.pfill__for {
+  display: block; font-family: var(--ff-mono); font-size: 9px;
+  color: var(--ink-3); letter-spacing: 0.02em;
+}
+
+/* --- the question: entered data, so mono --- */
+.ask__in {
+  font-family: var(--ff-mono); font-size: 12.5px; line-height: 1.5;
+  color: var(--ink); background: var(--bg);
+  border: 1px solid var(--rule-2); border-radius: 2px;
+  padding: 7px 8px; width: 100%; resize: vertical; min-height: 62px;
+}
+.ask__in::placeholder { color: var(--ink-3); opacity: 0.75; }
+.ask__in:focus { outline: none; border-color: var(--dm); }
+
+.ask__go { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.ask__send {
+  font-family: var(--ff-sans); font-size: 11px;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--bg); background: var(--lm);
+  border: 1px solid var(--lm); border-radius: 2px;
+  padding: 5px 12px; cursor: pointer;
+}
+.ask__send:hover { background: #fff; border-color: #fff; }
+.ask__send[disabled] {
+  color: var(--ink-3); background: transparent; border-color: var(--rule-2); cursor: default;
+}
+.ask__ctx {
+  font-family: var(--ff-mono); font-size: 9.5px; color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+.ask__status { font-family: var(--ff-mono); font-size: 11px; color: var(--ink-2); margin: 0; }
+.ask__status:empty { display: none; }
+.ask__status.is-work::after {
+  content: " ·"; animation: askpulse 1s steps(1) infinite; color: var(--lm);
+}
+@keyframes askpulse { 50% { opacity: 0.15; } }
+
+.ask__out:empty { display: none; }
+
+/* --- level 0: the pronouncement --- */
+.ans__badges { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
+.ans__head {
+  font-family: var(--ff-mono); font-size: 9.5px; letter-spacing: 0.11em; text-transform: uppercase;
+  color: var(--bg); background: var(--dm); border-radius: 2px; padding: 1px 6px; font-weight: 700;
+}
+.ans__trace {
+  font-family: var(--ff-mono); font-size: 9.5px; color: var(--ink-3); margin-left: auto;
+}
+.ans__flag {
+  font-family: var(--ff-mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--t-loading); border: 1px solid #5a4622; border-radius: 2px; padding: 0 5px;
+}
+
+.ans__narr { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 5px; }
+.ans__narrname {
+  font-family: var(--ff-serif); font-size: 12px;
+  letter-spacing: 0.13em; text-transform: uppercase; color: var(--lm);
+}
+.ans__narrwin { font-family: var(--ff-mono); font-size: 10px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.ans__text { max-width: 46ch; }
+.ans__text p {
+  font-family: var(--ff-serif); font-size: 14.5px; line-height: 1.62;
+  color: var(--ink); margin: 0 0 0.7em;
+}
+.ans__text p:last-child { margin-bottom: 0; }
+/* a story is a passage, not a reading — marginal rule and a longer line */
+.ans--story .ans__text { border-left: 1px solid var(--rule-2); padding-left: 12px; }
+.ans--story .ans__text p { font-size: 15.5px; line-height: 1.7; }
+.ans--landed .ans__text { border-left: 1px solid var(--lm); padding-left: 12px; }
+
+.ans__q {
+  font-family: var(--ff-mono); font-size: 10.5px; line-height: 1.45;
+  color: var(--ink-3); margin: 0 0 8px; padding-left: 9px;
+  border-left: 1px solid var(--rule);
+}
+
+/* --- level 1: the path --- */
+.ans__grammar {
+  font-family: var(--ff-mono); font-size: 10.5px; color: var(--ink-2); margin: 2px 0 0;
+}
+.ans__grammar b { color: var(--lm); font-weight: 500; }
+.ans__grammar em { color: var(--ink-3); font-style: normal; }
+
+/* The traverse: a surveyor occupies stations in order, and the order is the
+   information — so the rail is drawn like the axis rail below the map, and
+   the stations are numbered because the number is a fact about the path. */
+.traverse {
+  list-style: none; margin: 9px 0 0; padding: 2px 0 2px 24px; position: relative;
+}
+.traverse::before {
+  content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px;
+  width: 1px; background: var(--rule-2);
+}
+.tv {
+  position: relative; padding: 4px 0; cursor: pointer;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.tv__n {
+  position: absolute; left: -24px; top: 4px;
+  width: 17px; height: 14px; border-radius: 2px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--ff-mono); font-size: 9px; font-variant-numeric: tabular-nums;
+  color: var(--ink-3); background: var(--bg-2);
+  border: 1px solid var(--rule-2);
+}
+.tv__name { font-size: 12px; color: var(--ink-2); line-height: 1.3; }
+.tv__meta {
+  display: flex; align-items: center; gap: 5px;
+  font-family: var(--ff-mono); font-size: 9.5px; color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.tv:hover .tv__name { color: var(--ink); }
+.tv.is-past .tv__n { color: var(--lm); border-color: var(--dm); }
+.tv.is-past .tv__name { color: var(--ink); }
+.tv.is-now .tv__n { color: var(--bg); background: var(--lm); border-color: var(--lm); }
+.tv.is-now .tv__name { color: #fff; font-weight: 600; }
+.tv--absent { cursor: default; }
+.tv--absent .tv__name { color: var(--ink-3); font-style: italic; }
+
+.replay { margin-top: 9px; border-top: 1px dotted var(--rule); padding-top: 8px; }
+.replay__ctl { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.rbtn {
+  font-family: var(--ff-sans); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink-2); background: transparent;
+  border: 1px solid var(--rule-2); border-radius: 2px;
+  padding: 3px 8px; cursor: pointer;
+}
+.rbtn:hover { color: var(--lm); border-color: var(--dm); }
+.rbtn--step { font-family: var(--ff-mono); font-size: 12px; line-height: 1; padding: 3px 7px; letter-spacing: 0; }
+.rbtn[disabled] { color: var(--rule-2); border-color: var(--rule); cursor: default; }
+.rbtn[disabled]:hover { color: var(--rule-2); border-color: var(--rule); }
+.replay__count {
+  font-family: var(--ff-mono); font-size: 9.5px; color: var(--ink-3);
+  margin-left: auto; font-variant-numeric: tabular-nums;
+}
+.replay__cap {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  font-size: 11.5px; color: var(--ink-2); margin: 7px 0 0; min-height: 17px; line-height: 1.35;
+}
+.replay__cap b { color: #fff; font-weight: 600; }
+.replay__cap .rc-win { font-family: var(--ff-mono); font-size: 10px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.replay__cap--done { color: var(--lm); }
+
+.ans__links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.ans__links .linkbtn { font-size: 10px; }
+.ans__open {
+  font-family: var(--ff-mono); font-size: 10px; letter-spacing: 0.02em;
+  color: var(--ink-3); text-decoration: none; align-self: center;
+  border-bottom: 1px dotted var(--rule-2);
+}
+.ans__open:hover { color: var(--lm); border-bottom-color: var(--lm); }
+
+/* --- level 2: the material --- */
+.cit { padding: 6px 0; border-top: 1px dotted var(--rule); }
+.cit:first-child { border-top: 0; }
+.cit__id { font-size: 12px; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer;
+  font-family: var(--ff-sans); text-align: left; border-bottom: 1px dotted var(--dm); }
+.cit__id:hover { color: var(--lm); }
+.cit__claim { font-family: var(--ff-serif); font-size: 12.5px; color: var(--ink-2); margin: 2px 0 0; line-height: 1.45; }
+.cit--un .cit__name { color: var(--ink-3); text-decoration: line-through; font-size: 12px; }
+.cit--un .cit__claim { color: var(--ink-3); }
+.cit__why {
+  font-family: var(--ff-mono); font-size: 9.5px; color: var(--t-loading);
+  letter-spacing: 0.02em; margin: 2px 0 0;
+}
+.cit__group {
+  font-family: var(--ff-mono); font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-3); margin: 10px 0 2px;
+}
+.cit__group:first-child { margin-top: 2px; }
+
 /* ---------------------------------------------------------- responsive */
 
 @media (max-width: 980px) {
   body { height: auto; overflow: auto; }
-  .stage { grid-template-columns: minmax(0, 1fr); }
+  .stage,
+  .stage.has-ask,
+  .stage.no-panel.has-ask { grid-template-columns: minmax(0, 1fr); }
+  .ask {
+    border-right: 0; border-bottom: 1px solid var(--rule);
+    overflow: visible; max-height: none;
+  }
   .mapwrap { border-right: 0; }
   .mapscroll { max-height: 60vh; }
   .panel { border-top: 1px solid var(--rule); max-height: none; overflow: visible; }
