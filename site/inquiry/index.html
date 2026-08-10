@@ -120,6 +120,17 @@
             <p class="succession__note" id="succession-note"></p>
           </div>
 
+          <!-- WS6 panel of priors: a set, not a partition, so it is drawn as
+               a specimen row rather than an axis. Built from /api/health. -->
+          <div class="succession lenses" id="lenses" hidden>
+            <div class="succession__head">
+              <span class="succession__label">Lenses</span>
+              <span class="succession__count mono" id="lens-count"></span>
+            </div>
+            <div class="lens-row" id="lens-row" role="group" aria-label="Lenses on the panel"></div>
+            <p class="succession__note" id="lens-note"></p>
+          </div>
+
           <label class="sr-only" for="question">Your question</label>
           <textarea id="question" name="question" rows="3" spellcheck="true" autocomplete="off"
             placeholder="What made Amsterdam the hinge of the seventeenth-century world economy?"></textarea>
@@ -145,6 +156,30 @@
           </header>
 
           <div class="answer__body voice" id="answer-body"></div>
+
+          <!-- WS6: the branch map. Level 1 (spine + forks) is open; level 2
+               (each lens's own run) is behind per-lens disclosure. -->
+          <section class="panel" id="panel" hidden aria-labelledby="panel-title">
+            <h3 class="panel__title" id="panel-title">The panel</h3>
+            <p class="panel__sub" id="panel-sub"></p>
+
+            <h4 class="panel__head">What every lens conceded</h4>
+            <ol class="spine" id="panel-spine"></ol>
+
+            <h4 class="panel__head" id="branches-head">Where they fork</h4>
+            <p class="panel__note" id="panel-faith"></p>
+            <div class="branches" id="panel-branches"></div>
+
+            <h4 class="panel__head">The runs themselves</h4>
+            <div class="lens-runs" id="panel-runs"></div>
+
+            <div class="lens-failed" id="panel-failed" hidden>
+              <h4 class="panel__head">Lenses that produced no answer</h4>
+              <ul class="lens-failed__list" id="panel-failed-list"></ul>
+            </div>
+
+            <p class="panel__cost mono" id="panel-cost"></p>
+          </section>
 
           <a class="atlas-bar" id="atlas-bar" href="/atlas/">
             <span class="atlas-bar__lede">

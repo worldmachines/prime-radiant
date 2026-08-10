@@ -318,6 +318,64 @@
   padding-left: var(--sp-3);
 }
 
+/* Drawers stack under the head selector. Only the first one is pulled up
+   against it; a second visible drawer sits flush below the first. Hidden
+   siblings do not count, which is why this is `:not([hidden]) ~`. */
+.succession:not([hidden]) ~ .succession { margin-top: 0; }
+
+/* ---------- the lens row (WS6 panel of priors) ----------
+   A panel is a SET of priors, not a partition of anything, so this is
+   deliberately not drawn as an axis: no graticule, no proportional widths,
+   no single active band. It borrows the drawer chrome and the provenance
+   convention (a solid cap = the reader chose it outright) and nothing else. */
+
+.succession__count {
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+}
+.succession__count.is-cap { color: var(--tension-loading); }
+
+.lens-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: var(--hair);
+  background: var(--rule);
+  border: var(--hair) solid var(--rule);
+}
+.lens {
+  background: var(--ground);
+  border: 0;
+  border-top: 2px solid transparent;
+  padding: var(--sp-3);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.14s;
+}
+.lens:hover { background: var(--ground-raised); }
+.lens__title {
+  display: block;
+  font-family: var(--ff-ui);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.lens__prior {
+  display: block;
+  font-size: var(--fs-micro);
+  line-height: 1.45;
+  color: var(--ink-mute);
+}
+.lens.is-on {
+  background: var(--ground-raised);
+  border-top-color: var(--signal);
+}
+.lens.is-on .lens__title { color: var(--ink); }
+.lens[aria-disabled="true"] { opacity: 0.42; cursor: not-allowed; }
+.lens[aria-disabled="true"]:hover { background: var(--ground); }
+
 .linkish {
   background: none; border: 0; padding: 0;
   font: inherit; color: var(--ink-soft);
@@ -540,6 +598,386 @@ button.btn:disabled { opacity: 0.4; cursor: not-allowed; }
   color: var(--ink-mute);
 }
 .claimed__why { color: var(--tension-loading); }
+
+/* ============================================================
+   The branch map (WS6). The console's answer-side twin: the same
+   ruled box, because both are apparatus rather than prose.
+
+   Provenance stays line style, extended one step. On the spine and
+   on every branch position the rule says how the claim was traced
+   back to a lens run:
+     SOLID  — the synthesist quoted that run, or every lens conceded it
+     DASHED — paraphrase, single-lens support, or the synthesist's
+              own reading. Colour ranks how bad the dash is; the dash
+              itself is the signal, so colour is never alone.
+   The discriminator gets the page's only cyan rule: it is the one
+   part of a branch that could be checked against the world.
+   ============================================================ */
+
+.panel {
+  margin-top: var(--sp-6);
+  background: var(--ground);
+  border: var(--hair) solid var(--rule);
+  padding: var(--sp-5);
+}
+.panel__title {
+  font-family: var(--ff-ui);
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 0 0 var(--sp-2);
+}
+.panel__sub {
+  font-size: var(--fs-tiny);
+  line-height: 1.5;
+  color: var(--ink-mute);
+  margin: 0;
+  max-width: 62ch;
+}
+.panel__sub strong { color: var(--ink-soft); font-weight: 500; }
+
+.panel__head {
+  font-family: var(--ff-ui);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding-bottom: var(--sp-2);
+  border-bottom: var(--hair) solid var(--rule);
+  margin: var(--sp-5) 0 var(--sp-3);
+}
+.panel__note {
+  font-family: var(--ff-data);
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+  margin: 0 0 var(--sp-3);
+}
+
+/* ---------- the consensus spine ---------- */
+
+.spine { list-style: none; margin: 0; padding: 0; }
+.spine__point {
+  border-left: 2px solid var(--rule-strong);
+  padding: var(--sp-2) 0 var(--sp-2) var(--sp-4);
+  margin-bottom: var(--sp-3);
+}
+.spine__point[data-attribution="supported"] { border-left-color: var(--signal-dim); }
+.spine__point[data-attribution="single_lens"] {
+  border-left-style: dashed;
+  border-left-color: var(--tension-loading);
+}
+.spine__point[data-attribution="synthesis_only"] {
+  border-left-style: dashed;
+  border-left-color: var(--tension-rupturing);
+}
+.spine__text {
+  font-family: var(--ff-voice);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+.spine__who {
+  font-family: var(--ff-data);
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+  margin: var(--sp-2) 0 0;
+}
+.spine__point[data-attribution="single_lens"] .spine__who { color: var(--tension-loading); }
+.spine__point[data-attribution="synthesis_only"] .spine__who { color: var(--tension-rupturing); }
+.spine__point[data-attribution="synthesis_only"] .spine__text { color: var(--ink-soft); }
+
+/* ---------- one branch ---------- */
+
+.branch {
+  border: var(--hair) solid var(--rule-strong);
+  background: var(--ground-raised);
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.branch__q {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: var(--sp-3);
+  align-items: baseline;
+  margin: 0 0 var(--sp-4);
+}
+.branch__n {
+  font-family: var(--ff-data);
+  font-size: var(--fs-tiny);
+  color: var(--ink-mute);
+  border-right: var(--hair) solid var(--rule-strong);
+  padding-right: var(--sp-3);
+  text-align: right;
+}
+.branch__text {
+  font-family: var(--ff-voice);
+  font-size: var(--fs-base);
+  font-style: italic;
+  line-height: var(--lh-snug);
+  color: var(--ink);
+}
+/* A branch only one lens spoke in is not a fork; say so rather than drawing
+   it like one. */
+.branch__aside {
+  font-family: var(--ff-data);
+  font-size: var(--fs-micro);
+  color: var(--tension-loading);
+  margin: 0 0 var(--sp-3);
+}
+
+/* the tines: parallel tracks, hairline-separated */
+.positions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--hair);
+  background: var(--rule);
+  border: var(--hair) solid var(--rule);
+}
+.position {
+  background: var(--ground-raised);
+  border-top: 2px solid var(--rule-strong);
+  padding: var(--sp-3);
+}
+.position[data-attribution="quoted"] { border-top-color: var(--signal-dim); }
+.position[data-attribution="paraphrase"] {
+  border-top-style: dashed;
+  border-top-color: var(--signal-dim);
+}
+.position[data-attribution="misattributed"] {
+  border-top-style: dashed;
+  border-top-color: var(--tension-loading);
+}
+.position[data-attribution="unattributable"],
+.position[data-attribution="unknown_lens"] {
+  border-top-style: dashed;
+  border-top-color: var(--tension-rupturing);
+}
+
+.position__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-2);
+}
+.position__lens {
+  font-family: var(--ff-ui);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+}
+/* Not `.badge` — the shared stylesheet owns that name for status pills, and a
+   verdict on a quotation is not a status. */
+.attribution {
+  display: inline-block;
+  font-family: var(--ff-data);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.04em;
+  padding: 1px var(--sp-2);
+  border: var(--hair) solid var(--rule-strong);
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+.attribution[data-attribution="quoted"] { color: var(--ink-soft); border-color: var(--signal-dim); }
+.attribution[data-attribution="paraphrase"] { border-style: dashed; border-color: var(--signal-dim); }
+.attribution[data-attribution="misattributed"] {
+  border-style: dashed;
+  border-color: var(--tension-loading);
+  color: var(--tension-loading);
+}
+.attribution[data-attribution="unattributable"],
+.attribution[data-attribution="unknown_lens"] {
+  border-style: dashed;
+  border-color: var(--tension-rupturing);
+  color: var(--tension-rupturing);
+}
+
+.position__claim {
+  font-family: var(--ff-voice);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.position__quote {
+  font-family: var(--ff-voice);
+  font-size: var(--fs-small);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--rule-strong);
+  padding-left: var(--sp-3);
+  margin: var(--sp-3) 0 0;
+}
+.position__why {
+  font-family: var(--ff-data);
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+  margin: var(--sp-2) 0 0;
+}
+.position[data-attribution="misattributed"] .position__why { color: var(--tension-loading); }
+.position[data-attribution="unattributable"] .position__why,
+.position[data-attribution="unknown_lens"] .position__why { color: var(--tension-rupturing); }
+
+.position__cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin: var(--sp-2) 0 0;
+}
+.position__cites a {
+  font-family: var(--ff-data);
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+}
+.position__cites a:hover { color: var(--signal); }
+.position__rejected {
+  font-family: var(--ff-data);
+  font-size: var(--fs-micro);
+  color: var(--tension-loading);
+  border-left: 2px dashed var(--tension-loading);
+  padding-left: var(--sp-3);
+  margin: var(--sp-2) 0 0;
+  word-break: break-all;
+}
+
+/* the falsifiable heart of the branch — the page's only cyan rule */
+.discriminator {
+  border-left: 3px solid var(--dm-day);
+  background: var(--ground);
+  padding: var(--sp-3) var(--sp-4);
+  margin-top: var(--sp-4);
+}
+.discriminator__label {
+  display: block;
+  font-family: var(--ff-ui);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--dm-day);
+  margin-bottom: var(--sp-2);
+}
+.discriminator__text {
+  font-family: var(--ff-voice);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0;
+}
+.discriminator.is-missing { border-left: 3px dashed var(--tension-loading); }
+.discriminator.is-missing .discriminator__label { color: var(--tension-loading); }
+.discriminator.is-missing .discriminator__text { color: var(--ink-mute); }
+
+/* ---------- level 2: each run, on its own ---------- */
+
+.lens-runs { display: flex; flex-direction: column; gap: var(--sp-2); }
+
+.lens-run {
+  border-left: 2px solid var(--rule-strong);
+  background: var(--ground-inset);
+}
+/* A flex summary loses the UA's disclosure triangle, so the control is drawn
+   explicitly — in the data face, like every other instrument mark here. */
+.lens-run > summary {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+  padding: var(--sp-3);
+  cursor: pointer;
+  list-style: none;
+}
+.lens-run > summary::-webkit-details-marker { display: none; }
+.lens-run > summary::before {
+  content: "+";
+  font-family: var(--ff-data);
+  font-size: var(--fs-small);
+  color: var(--ink-mute);
+  width: 1ch;
+}
+.lens-run[open] > summary::before { content: "−"; }
+.lens-run > summary:hover { background: var(--ground-raised); }
+.lens-run__name {
+  font-family: var(--ff-ui);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.lens-run[open] .lens-run__name { color: var(--ink); }
+.lens-run__meta {
+  font-family: var(--ff-data);
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+  margin-left: auto;
+}
+.lens-run__body {
+  padding: 0 var(--sp-4) var(--sp-4) var(--sp-4);
+  border-top: var(--hair) solid var(--rule);
+}
+.lens-run__prior {
+  font-size: var(--fs-micro);
+  line-height: 1.5;
+  color: var(--ink-mute);
+  margin: var(--sp-3) 0;
+}
+.lens-run__prior .mono { color: var(--ink-faint); }
+.lens-run__prose {
+  font-family: var(--ff-voice);
+  font-size: var(--fs-small);
+  line-height: var(--lh-read);
+  color: var(--ink-soft);
+  max-width: var(--maxw-narrow);
+}
+.lens-run__prose p { margin: 0 0 var(--sp-3); }
+.lens-run__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-4);
+  padding-top: var(--sp-3);
+  border-top: var(--hair) solid var(--graticule);
+}
+.lens-run__foot a { font-family: var(--ff-data); font-size: var(--fs-micro); color: var(--ink-mute); }
+.lens-run__foot a:hover { color: var(--signal); }
+.lens-run__atlas { color: var(--dm-day) !important; }
+
+/* ---------- a lens that never answered ---------- */
+
+.lens-failed__list { list-style: none; margin: 0; padding: 0; }
+.lens-failed__list li {
+  border-left: 2px dashed var(--tension-rupturing);
+  padding: var(--sp-2) var(--sp-3);
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-tiny);
+  color: var(--ink-mute);
+}
+.lens-failed__lens {
+  font-family: var(--ff-ui);
+  font-weight: 600;
+  color: var(--tension-rupturing);
+  margin-right: var(--sp-2);
+}
+.lens-failed__trace { font-family: var(--ff-data); font-size: var(--fs-micro); color: var(--ink-faint); }
+
+.panel__cost {
+  font-size: var(--fs-micro);
+  color: var(--ink-mute);
+  margin: var(--sp-5) 0 0;
+  padding-top: var(--sp-3);
+  border-top: var(--hair) solid var(--rule);
+}
+
+@media (max-width: 640px) {
+  .panel { padding: var(--sp-4); }
+  .branch__q { grid-template-columns: 1.5rem 1fr; }
+  .lens-row { grid-template-columns: 1fr 1fr; }
+}
 
 /* ---------- workings ---------- */
 
