@@ -152,6 +152,21 @@ def test_the_lens_block_goes_after_the_head_prompt() -> None:
     assert "energy" in conditioned.lower()
 
 
+def test_a_lens_run_is_told_its_turn_budget() -> None:
+    """A leg blind to its budget spends every turn gathering and answers nothing."""
+    one_turn = lens_conditioned_prompt(
+        "HEAD PROMPT", LENSES["material"], max_turns=1
+    )
+    assert "exactly ONE turn" in one_turn and "Do not call tools" in one_turn
+
+    four_turns = lens_conditioned_prompt(
+        "HEAD PROMPT", LENSES["material"], max_turns=4
+    )
+    assert "4 turns" in four_turns and "at most 3 of them may end in tool calls" in four_turns
+
+    assert "TURN BUDGET" not in lens_conditioned_prompt("HEAD PROMPT", LENSES["material"])
+
+
 def test_a_single_lens_run_carries_its_prior_into_the_prompt(sandbox, seeded_duckdb) -> None:
     adapter = FakeAdapter([final_turn("Energy decides it.")])
     result = ask(
@@ -161,6 +176,8 @@ def test_a_single_lens_run_carries_its_prior_into_the_prompt(sandbox, seeded_duc
     system = adapter.received[0]["messages"][0]["content"]
     assert "You are the QUERY head" in system
     assert "THE LENS YOU REASON THROUGH — THE MATERIAL LENS" in system
+    # The run's own turn budget travels with the lens.
+    assert "YOUR TURN BUDGET" in system
     # The head, the tools and the corpus are untouched by the lens.
     assert len(adapter.received[0]["tools"]) == 17
     assert result.sidecar["lens"]["key"] == "material"
@@ -466,6 +483,40 @@ def test_one_failed_leg_does_not_lose_the_others(sandbox) -> None:
         "insurgent"
     ]
     assert set(outcome.panel_sidecar["per_lens"]) == {"material", "institutional"}
+
+
+def test_a_leg_that_ran_out_of_turns_is_not_fed_to_the_synthesist() -> None:
+    """Found live (2026-08-10): the trunk's "no final answer" placeholder went
+    to the synthesist as though it were the lens speaking."""
+    seen: dict = {}
+
+    def leg_ask(lens):
+        result = _leg(lens.key, f"{lens.key} answers.").result
+        if lens.key == "material":
+            result.text = "The head produced no final answer within 1 turns."
+            result.stop_reason = "max_turns"
+            result.trace = [object()]
+            result.trace_path = "/traces/material.jsonl"
+        return result
+
+    def synthesize(messages):
+        seen["user"] = messages[1]["content"]
+        return "no block"
+
+    outcome = run_panel(
+        _QUESTION,
+        head="query",
+        lenses=resolve_panel(["material", "institutional", "insurgent"]),
+        leg_ask=leg_ask,
+        synthesize=synthesize,
+    )
+    (failure,) = outcome.panel_sidecar["failed_lenses"]
+    assert failure["lens"] == "material"
+    assert "produced no answer" in failure["error"] and "max_turns" in failure["error"]
+    # The leg's work is still findable — it failed, it was not erased.
+    assert failure["trace_path"] == "/traces/material.jsonl"
+    assert "no final answer" not in seen["user"]
+    assert "LENS: material" not in seen["user"]
 
 
 def test_too_few_surviving_legs_is_a_failed_panel() -> None:

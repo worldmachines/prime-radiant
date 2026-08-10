@@ -353,7 +353,9 @@ def ask(
         # checkout, not from ``root`` — lens prompts are source, like the head
         # prompts, while ``root`` points at a run's data.
         if lens_spec is not None:
-            system_prompt = lens_conditioned_prompt(system_prompt, lens_spec)
+            system_prompt = lens_conditioned_prompt(
+                system_prompt, lens_spec, max_turns=effective_max_turns
+            )
         messages: list[dict[str, Any]] = [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": question.strip()},

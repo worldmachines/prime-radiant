@@ -259,18 +259,53 @@ run is making their case, and the panel needs yours made as well as it can be \
 made."""
 
 
+def turn_budget_block(max_turns: int) -> str:
+    """Tell a lens run how many turns it has (see :func:`lens_conditioned_prompt`)."""
+    if max_turns <= 1:
+        return (
+            "YOUR TURN BUDGET\n\n"
+            "This run has exactly ONE turn. Do not call tools — there is no "
+            "second turn in which to read their results, and a turn spent on a "
+            "tool call is the whole run. Answer now from the corpus index "
+            "above, and cite with the inline [cite_machine:…] markers the head "
+            "described: they are checked against the knowledge graph exactly "
+            "as tool citations are, so an answer made this way is as citable "
+            "as any other."
+        )
+    return (
+        "YOUR TURN BUDGET\n\n"
+        f"This run has {max_turns} turns and the last one must be the answer, "
+        f"so at most {max_turns - 1} of them may end in tool calls. Gather what "
+        "you actually need and then write; a run that spends its budget "
+        "gathering produces no answer at all, which is worse than an answer "
+        "built on fewer cards. Cite with the inline markers as you go."
+    )
+
+
 def lens_conditioned_prompt(
-    system_prompt: str, lens: Lens, *, root: Path | str | None = None
+    system_prompt: str,
+    lens: Lens,
+    *,
+    root: Path | str | None = None,
+    max_turns: int | None = None,
 ) -> str:
     """``system_prompt`` plus the lens block, which goes last on purpose.
 
     The head's instructions and the packed corpus come first; the lens is the
     last thing the model reads before the question, because the prior has to
     survive sixty thousand characters of index without being buried by it.
+
+    ``max_turns`` appends the run's turn budget. A lone run can afford to
+    wander through several rounds of tool calls; a panel leg is one of N and
+    its wandering is multiplied by N, so the budget is a fact the leg needs —
+    a model blind to it spends every turn gathering and returns nothing, which
+    is the one outcome a panel cannot use.
     """
     body = lens.load_prompt(root)
-    block = f"{_LENS_HEADER} — {lens.title.upper()}\n\n{body}\n\n{_LENS_FOOTER}"
-    return f"{system_prompt.rstrip()}\n\n{block}\n"
+    parts = [f"{_LENS_HEADER} — {lens.title.upper()}", body, _LENS_FOOTER]
+    if max_turns is not None:
+        parts.append(turn_budget_block(int(max_turns)))
+    return f"{system_prompt.rstrip()}\n\n" + "\n\n".join(parts) + "\n"
 
 
 # --------------------------------------------------------------------------- #
@@ -698,6 +733,31 @@ def _leg_entry(leg: LensRun) -> dict[str, Any]:
     }
 
 
+def _answerless(result: Any) -> str | None:
+    """Why this leg cannot join the panel, or ``None`` if it can.
+
+    A run that hits its turn cap still returns a ``HeadResult`` — but its
+    ``text`` is the trunk's own "no final answer" notice, not the lens's
+    prose. Observed live on 2026-08-10: a one-turn leg spent its turn on a
+    tool call, and the placeholder went to the synthesist as though it were
+    the material lens speaking. A synthesist can then quote the trunk to
+    itself, and the faithfulness pass would happily verify the quote. So a
+    leg that produced no answer is a **failed** lens: its trace is kept and
+    its id recorded, and the panel proceeds without it.
+    """
+    stop = getattr(result, "stop_reason", "final")
+    text = (getattr(result, "text", "") or "").strip()
+    if stop != "final":
+        calls = len(getattr(result, "trace", []) or [])
+        return (
+            f"produced no answer: the run stopped at {stop} after {calls} tool "
+            "calls, so its turn budget went on gathering"
+        )
+    if not text:
+        return "produced no answer: the run ended with empty prose"
+    return None
+
+
 def run_panel(
     question: str,
     *,
@@ -723,9 +783,22 @@ def run_panel(
     failures: list[dict[str, Any]] = []
     for lens in lenses:
         try:
-            legs.append(LensRun(lens=lens, result=leg_ask(lens)))
+            result = leg_ask(lens)
         except Exception as exc:  # noqa: BLE001 — recorded, not swallowed
             failures.append({"lens": lens.key, "error": f"{type(exc).__name__}: {exc}"})
+            continue
+        problem = _answerless(result)
+        if problem:
+            failures.append(
+                {
+                    "lens": lens.key,
+                    "error": problem,
+                    "trace_id": getattr(result, "trace_id", None),
+                    "trace_path": getattr(result, "trace_path", None),
+                }
+            )
+            continue
+        legs.append(LensRun(lens=lens, result=result))
 
     if len(legs) < MIN_LENSES:
         detail = "; ".join(f"{f['lens']}: {f['error']}" for f in failures) or "none ran"
@@ -837,5 +910,6 @@ __all__ = [
     "run_panel",
     "support_score",
     "synthesis_messages",
+    "turn_budget_block",
     "verify_panel",
 ]
