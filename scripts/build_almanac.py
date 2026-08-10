@@ -831,15 +831,18 @@ def section_head(number: str, title: str, gloss: str, *, anchor: str) -> str:
 
 
 def quote_block(quote: Mapping[str, Any] | None, linker: Linker, *, verse: bool = False) -> str:
-    """A run, quoted clean, with its apparatus underneath.
+    """A run, quoted, with its apparatus underneath.
 
-    The citation markers come out of the quotation and go into the source note.
-    Inline they would break the line the head was composing; underneath, they
-    are what makes the quotation checkable, which is the point of printing them.
+    Verse is set clean: the composer's markers sit at line ends, where a chip
+    would break the measure, and the cited cards read perfectly well from the
+    source note. Prose keeps its markers inline, because there a marker often
+    stands where the sentence's noun belongs — lift it out and the sentence
+    loses its subject mid-clause. Either way the cards are listed below, which
+    is what makes the quotation checkable.
     """
     if not quote:
         return ""
-    body = linker.prose(quote["text"], cites=False)
+    body = linker.prose(quote["text"], cites=not verse)
     cls = "alm-quote alm-quote--verse" if verse else "alm-quote"
     cards = quote.get("cards") or []
     cards_html = (
@@ -1152,6 +1155,12 @@ def render_position(alm: Almanac, linker: Linker) -> str:
         <tbody>{"".join(mover_rows)}</tbody>
       </table>
     </div>
+    <ul class="alm-traj">{"".join(
+        f'<li class="alm-traj__item">{mover_glyph(cls)}'
+        f'<span class="alm-traj__name">{esc(cls)}</span>'
+        f'<span class="alm-traj__gloss">{esc(gloss)}</span></li>'
+        for cls, gloss in sorted(MOVER_CLASS_GLOSS.items())
+    )}</ul>
 
     {quote}
 
@@ -1532,7 +1541,7 @@ def render_necrology(alm: Almanac, linker: Linker) -> str:
     return f"""
 <section class="alm-sec" id="necrology">
   <div class="container">
-    {section_head("IV", "The necrology to come", f"{len(records)} machines alive today, the window in which each stops being one, and what takes over its function.", anchor="necrology")}
+    {section_head("IV", "The necrology to come", f"{len(records)} machines alive today, the window in which each stops being one — {BAND_YEARS['termination'][0]}–{BAND_YEARS['termination'][1]} — and what takes over its function.", anchor="necrology")}
 
     {quote}
 
@@ -1919,6 +1928,14 @@ def stylesheet() -> str:
 
     .alm-glyph { width: 28px; height: 12px; color: var(--ink-mute); flex-shrink: 0; }
     .alm-glyph--mode { width: 32px; }
+
+    .alm-traj { list-style: none; margin: 0 0 var(--sp-5); padding: 0; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--sp-3) var(--sp-5); }
+    .alm-traj__item { display: grid; grid-template-columns: 2.25rem 1fr; gap: var(--sp-2) var(--sp-3);
+      align-items: baseline; }
+    .alm-traj__name { font-family: var(--ff-data); font-size: var(--fs-tiny); color: var(--ink-soft); }
+    .alm-traj__gloss { grid-column: 2; font-family: var(--ff-ui); font-size: var(--fs-micro);
+      color: var(--ink-faint); line-height: 1.5; }
 
     /* ---------- tables ---------- */
     .alm-tablewrap { overflow-x: auto; margin: 0 0 var(--sp-5); }
