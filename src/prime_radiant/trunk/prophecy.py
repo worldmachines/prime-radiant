@@ -777,11 +777,10 @@ class ProphecyContextAssembler:
         )
         if self.brief_id:
             briefs = [b for b in briefs if str(b.get("id")) == self.brief_id] or briefs
+        walked_movers = _walked_keys(path_sidecar, ("prime_mover",))
+        walked_tensions = _walked_keys(path_sidecar, ("tension", "counter_tension"))
         brief, why = select_brief(
-            briefs,
-            era=era,
-            walked_movers=_walked_keys(path_sidecar, ("prime_mover",)),
-            walked_tensions=_walked_keys(path_sidecar, ("tension", "counter_tension")),
+            briefs, era=era, walked_movers=walked_movers, walked_tensions=walked_tensions
         )
 
         sidecar: dict[str, Any] = dict(bundle.sidecar)
@@ -796,8 +795,6 @@ class ProphecyContextAssembler:
         tensions_by_id = {str(r["id"]): r for r in _load_rows(db, "tensions", ("machines",))}
         brief_movers = list((brief or {}).get("prime_movers") or [])
         brief_tensions = list((brief or {}).get("tensions") or [])
-        walked_movers = _walked_keys(path_sidecar, ("prime_mover",))
-        walked_tensions = _walked_keys(path_sidecar, ("tension", "counter_tension"))
 
         rendered_movers = [movers_by_id[i] for i in brief_movers if i in movers_by_id]
         rendered_tensions = sorted(
