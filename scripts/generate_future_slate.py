@@ -1111,6 +1111,19 @@ def emergence_question(spec: Spec, corpus: Corpus, sealed: Mapping[str, Any]) ->
         "invention — a machine nobody could argue with is not worth sealing, and "
         "a machine nobody could trace back to the corpus is not worth reading.",
     ]
+    if band.register != "seldon":
+        # Only the Seldon register may date its claims (prophecy.py Register
+        # table); the others are told a year in the pronouncement is a failure.
+        # The slate still needs a window, so say plainly where the years go —
+        # otherwise the model obeys the register and omits them, and the gate
+        # drops a good prophecy for a formatting reason.
+        parts += [
+            "",
+            "YEARS. Your register does not date its pronouncements, and this "
+            "one must not: no years in the prose. The window still has to "
+            "exist, so put `opens_by` and `closes_by` in the sidecar block "
+            "below, where the register's rule does not reach.",
+        ]
     if band.key == "far":
         parts += [
             "",
