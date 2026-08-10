@@ -1,0 +1,1249 @@
+# =====================================================================
+# Machine Card: Platform Cooperative Federation (class)
+# id: machine:platform-cooperative-federation-class
+# Schema: src/prime_radiant/schema.py (Pydantic v2, class Machine)
+# Status: proposed
+# Authored: 2026-08-09 — Phase 1 session 3.s (§1.7.e LM-Day mid-stage cluster)
+#
+# SCOPE: the FEDERATION LAYER ABOVE platform cooperatives — the shared
+#   licences, shared software stacks, shared capital vehicles, and
+#   inter-cooperative governance bodies that let many small worker-owned
+#   platforms behave like one network without merging into one firm.
+#   Named referents: CoopCycle (France, 2016 — bicycle-courier federation,
+#   Coopyleft licence); Platform Cooperativism Consortium (PCC, The New
+#   School, 2016, Trebor Scholz); Smart.coop (Belgium, roots in SMart
+#   1998 — shared employment/invoicing federation); Up & Go (NYC, 2017 —
+#   federation of worker-owned cleaning co-ops); Fairbnb.coop (2016/2019);
+#   Resonate (music-streaming co-op, partial-failure/restructuring case);
+#   Mondragon (1956) as the deep federated-cooperativism precedent; ICA
+#   (1895) + Rochdale Principles (1844) as the shared governance grammar;
+#   .coop TLD (2001) as a minor shared-identity artifact.
+#
+# WHAT MAKES IT LM: motor=null. The federation substitutes REPLICATION
+#   for SCALE — 200 co-ops running one shared stack instead of one firm
+#   in 200 cities — as a structural response to being unable to raise
+#   venture equity (which would sell control) in a network-effects market
+#   where the incumbent buys growth with subsidized capital. The Coopyleft
+#   licence (CoopCycle) is the intellectual centerpiece: copyleft that
+#   conditions access on OWNERSHIP STRUCTURE (worker-owned / democratically
+#   governed) rather than on code redistribution — a genuinely novel
+#   licensing move built specifically to prevent a VC-backed competitor
+#   from harvesting the shared commons the federation built to escape
+#   capital dependency.
+#
+# DISTINCT FROM machine:cooperative-platform-class (on disk, LM sibling):
+#   that card's UNIT is a single worker/user-owned platform — one co-op,
+#   its own members, its own local market, its own governance. THIS
+#   card's UNIT is the INTER-COOPERATIVE BODY: its members are co-ops,
+#   not workers; its outputs are licences, shared code, shared legal
+#   templates, and (attempted) shared capital access, not a consumer-
+#   facing service; and it fails in a DIFFERENT way — federation
+#   fragmentation or licence non-adoption — than a single platform co-op
+#   does (out-competed locally, undercapitalized locally). A federation
+#   can exist with zero, one, or many single-co-op cards on disk as
+#   members; the federation is not a bigger version of the class card,
+#   it is a different tier of machine sitting above it.
+#
+# HONEST CORE TENSION: the federation has solved shared SOFTWARE cost
+#   (CoopCycle's stack amortized across dozens of city co-ops; Smart.coop's
+#   back-office amortized across freelancers in several countries) and has
+#   NOT solved shared CAPITAL. Mondragon's federation form worked because
+#   it had its own bank (Caja Laboral, 1959) and its own university;
+#   platform-cooperative federations have grants, ethical/patient loans
+#   (Shared Capital Cooperative, NASCO), and member equity — none of which
+#   can fund a multi-year subsidized customer-acquisition war against a
+#   VC-backed incumbent. The machine is real, working, and CONFINED: to
+#   markets the incumbent has not bothered to contest hard (mid-sized-city
+#   delivery and cleaning), not to the contested metropolitan core. Scale
+#   is honestly hundreds-to-low-thousands of workers per federation, not
+#   millions. Second honest tension: the Coopyleft licence buys
+#   defensibility against capital capture at the direct cost of the
+#   network effects and contributor base an ordinary permissive/copyleft
+#   open-source project enjoys — a deliberate trade-off, and a real
+#   telos_flow_contradiction with the open-source substrate (GitHub,
+#   Linux-ecosystem norms) the stack is built on and inherits expectations
+#   from.
+#
+# v0.2/schema gaps carried from sibling cards (same workarounds):
+#   Substrate.institutional does not exist -> [social, semiotic, cognitive]
+#     triple + [STUB-substrate-enum-gap].
+#   Commodity enum lacks federation-specific throughputs (licence grants,
+#     shared-code commits, member-coop dues, patient-capital loans) ->
+#     commodity: null + [STUB-commodity-*-gap] per occurrence.
+# =====================================================================
+
+# ---- §3.1 Required identity / metadata ----
+id: machine:platform-cooperative-federation-class
+name: "Platform Cooperative Federation (LM-Dawn class)"
+description: |
+  Class card for the LM-Dawn federation layer that sits ABOVE individual
+  platform cooperatives: the shared software stacks, shared licences,
+  shared legal templates, and inter-cooperative governance bodies that let
+  many small worker-owned platforms behave as one network without merging
+  into a single firm. Where machine:cooperative-platform-class models the
+  single co-op (worker/user members, one local market, one governing
+  board), this card models the INTER-COOPERATIVE BODY whose members are
+  co-ops themselves — a federation is a machine one tier up.
+
+  Named referents [EXTRAP scale figures unless noted CANON-concept]:
+  CoopCycle (Nantes/Paris, founded 2016 by Nicolas Mendez) federates
+  worker-owned bicycle-courier cooperatives across ~30-40 European cities
+  on one shared dispatch/logistics software stack; its Coopyleft licence
+  restricts use of the CoopCycle codebase to organizations that are
+  worker-owned or democratically governed, explicitly to prevent a
+  VC-backed delivery platform (Deliveroo, Uber Eats, Glovo) from forking
+  and running the software without the ownership constraint. Platform
+  Cooperativism Consortium (PCC), founded 2016 at The New School (New
+  York) by Trebor Scholz, following the 2015 "Platform Cooperativism"
+  conference; Scholz & Nathan Schneider's edited volume "Ours to Hack and
+  to Own" (2016) and Scholz's solo "Own This!" (2023) are the movement's
+  central texts; PCC functions as a convening/advocacy federation rather
+  than a shared-stack federation. Smart.coop (Belgium; roots in SMart,
+  founded 1998) federates the "shared employment" model — invoicing,
+  payroll, social-protection administration — for freelance and gig
+  workers across several European countries, the "shared back office"
+  federation form distinct from CoopCycle's "shared dispatch app" form.
+  Up & Go (New York City, launched 2017, incubated with PCC support)
+  federates roughly five worker-owned house-cleaning cooperatives on one
+  shared booking platform — the canonical small-scale US case. Fairbnb.coop
+  (concept 2016, cooperative platform launched 2019) is a cooperative
+  short-let marketplace attempting to contest Airbnb's network effect;
+  instructive on how hard incumbent lock-in is to break even with a
+  working federated-cooperative model. Resonate (music-streaming co-op,
+  "stream-to-own" model) is included honestly as a partial-failure /
+  restructuring case, not a scale success — its member/artist numbers have
+  fluctuated and it has undergone governance and funding restructuring;
+  do not read it as evidence the federation form scales past niche.
+
+  Deep historical precedent: Mondragon Cooperative Corporation (Basque
+  Country, 1956; on disk as machine:mondragon-cooperative-corporation-1956,
+  LM-parented, t_active_start=1956) is the load-bearing model for the
+  FEDERATION FORM itself — a network of worker cooperatives sharing a
+  cooperative bank (Caja Laboral Popular, founded 1959) and a cooperative
+  university (Mondragon Unibertsitatea). Platform cooperative federations
+  inherit Mondragon's federated-governance grammar but pointedly lack its
+  capital solution: none has anything resembling Caja Laboral. This
+  absence is the central honest limitation of the class (see Tensions).
+  International Co-operative Alliance (ICA, founded 1895) and the Rochdale
+  Society of Equitable Pioneers' 1844 principles supply the governance
+  grammar every entity here inherits: one-member-one-vote, limited return
+  on capital, member economic participation, cooperation among
+  cooperatives (ICA Principle 6 is literally federation-as-doctrine). The
+  .coop top-level domain (2001, administered by DotCooperation LLC) is a
+  minor but real shared-identity artifact used across the movement.
+
+  The LM mechanism: a single platform cooperative is structurally trapped
+  — its governance form (one-member-one-vote, capped return on capital)
+  is incompatible with venture-equity fundraising, because VC term sheets
+  require the control and liquidation preferences that cooperative bylaws
+  exist to foreclose. Without venture capital it cannot buy growth at the
+  rate a subsidized competitor (Uber, Deliveroo, Airbnb) can, and in a
+  network-effects market that usually means losing. The federation's move
+  is to SOCIALIZE the fixed costs that the DM incumbent pays for with
+  venture capital: one shared codebase amortized across dozens of
+  city-level co-ops (CoopCycle), one shared legal/bylaws template, one
+  shared brand and .coop identity, one shared insurance and back-office
+  function (Smart.coop). It substitutes REPLICATION for SCALE — instead
+  of one firm operating in 200 cities, 200 independently-governed
+  cooperatives running one shared stack. motor: null — no telos of
+  Progress drives this; the federation form emerges from the practical
+  necessity of amortizing fixed costs a single co-op cannot carry alone,
+  and from ICA Principle 6 doctrine that cooperatives should cooperate
+  with each other.
+
+  The Coopyleft licence is the intellectual centerpiece and the
+  mechanism that makes the shared-stack strategy defensible rather than
+  self-defeating: ordinary open-source licences (MIT, GPL) would let a
+  VC-backed competitor fork CoopCycle's dispatch software and run it
+  without the cooperative-ownership constraint, capturing the shared
+  commons the federation built specifically to escape capital dependency.
+  Coopyleft conditions the right to use and modify the software on the
+  user being itself worker-owned or democratically governed — a copyleft
+  clause keyed to ORGANIZATIONAL FORM rather than to code-redistribution
+  obligations (the axis every prior open-source licence, GPL included,
+  actually restricts). This is the honest, deliberate trade documented in
+  Tensions: it buys defensibility at the direct cost of the wider
+  contributor base and network effects an ordinary OSS licence would
+  attract, because it excludes for-profit and non-cooperative
+  contributors by design.
+
+  Substrate gap: 'institutional' is not in the Substrate enum ->
+  [social, semiotic, cognitive] triple. [STUB-substrate-enum-gap]
+  All LM quantitative state-variable values are [EXTRAP]; the CoopCycle,
+  PCC, Smart.coop, Up & Go, Fairbnb.coop, and Mondragon factual claims
+  above are [CANON-concept] at the level of "this organization exists and
+  does roughly this," with instance counts and dates marked [EXTRAP]
+  where a precise current figure is not confidently known.
+
+  ## Tensions
+  - kind: zombie_load_bearing
+    counterparty: machine:mondragon-cooperative-corporation-1956
+    claim: Platform cooperative federations inherited Mondragon's federated-governance grammar (shared standards, cooperation-among-cooperatives, one-member-one-vote) but never built its capital-solving institution — no federation here has anything resembling Caja Laboral — so the federation form is load-bearing without the financing mechanism that made it durable at Mondragon's scale.
+    rupture_signal: A platform-cooperative federation (CoopCycle, Smart.coop, or a PCC-convened successor) launching or merging with a dedicated cooperative bank or patient-capital vehicle of comparable structural role to Caja Laboral, rather than continuing to rely on grants and ethical loans.
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: machine:linux-open-source-ecosystem-1991
+    claim: The Coopyleft licence buys defensibility against VC-backed forking of the shared stack, but it does so by conditioning use on ownership structure rather than on code-redistribution terms, deliberately excluding the wider contributor base and network effects that an ordinary open-source licence built on the same DM substrate would attract.
+    rupture_signal: A measurable stagnation or decline in CoopCycle's external code-contribution rate relative to comparably-sized permissively-licensed logistics-software projects, attributable to Coopyleft's ownership-structure gate rather than to project maturity.
+    phase: latent
+  - kind: coupling_divergence
+    counterparty: machine:uber-rideshare-gig-platform-2009
+    claim: The federation was built to let cooperative platforms compete with subsidized gig-economy incumbents by socializing fixed software costs, but socializing software costs does not socialize customer-acquisition costs, so the coupling premise (shared stack closes the competitive gap) only holds in markets the incumbent has not contested hard, not in the metropolitan core where the incumbent actually subsidizes rides or deliveries below cost.
+    rupture_signal: A federation-affiliated cooperative entering direct below-cost price competition with an Uber/Deliveroo-class incumbent in a top-20-metro market and either winning sustained market share or folding within 18 months.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: machine:cooperative-platform-class
+    claim: Individual platform cooperatives that succeed on their own local terms (a Stocksy, a Drivers Cooperative) have a standing incentive to under-invest in federation-level shared infrastructure once their own platform is stable, since the federation's costs (Coopyleft licence discipline, shared governance overhead, dues) are borne locally while its capital-solving benefit remains unrealized.
+    rupture_signal: A financially stable member cooperative publicly forking away from a federation's shared stack to run its own independently-licensed platform, or ceasing federation dues while remaining operationally active.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: true
+wave_source: wave-phase1-session3s-cluster1.7e
+canon_flag: "[EXTRAP]"
+confidence: 0.36
+sources:
+  - author: Scholz, Trebor
+    work: "Platform Cooperativism: Challenging the Corporate Sharing Economy"
+    year: 2016
+    confidence_class: High
+    notes: "CANON: founding platform-cooperativism framing; PCC founding context"
+  - author: Scholz, Trebor; Schneider, Nathan
+    work: "Ours to Hack and to Own: The Rise of Platform Cooperativism"
+    year: 2016
+    confidence_class: High
+    notes: "CANON edited volume; PCC 2015 conference proceedings; movement taxonomy"
+  - author: Scholz, Trebor
+    work: "Own This! How Platform Cooperativism Can Unleash Our Collective Power"
+    year: 2023
+    confidence_class: Medium-High
+    notes: "CANON: follow-on volume; [STUB-citation] exact publication details not independently verified"
+  - author: Schneider, Nathan
+    work: "Everything for Everyone: The Radical Tradition That Is Shaping the Next Economy"
+    year: 2018
+    confidence_class: High
+    notes: "CANON: cooperative-movement history including federation forms; Up&Go case"
+  - author: ICA (International Cooperative Alliance)
+    work: "Statement on Cooperative Identity — ICA Principles (Rochdale)"
+    year: 1995
+    confidence_class: High
+    notes: "CANON: ICA founded 1895; 1995 restatement of the 7 principles; Principle 6 = cooperation among cooperatives, the doctrinal basis for federation"
+  - author: CoopCycle federation
+    work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+    year: 2024
+    confidence_class: Medium-High
+    notes: "[STUB-citation] founding year 2016 and founder attribution to Nicolas Mendez per public movement reporting; exact current member-city count not independently verified, given as an approximate range"
+  - author: Smart.coop / SMart
+    work: "Smart.coop shared-employment cooperative federation"
+    year: 2024
+    confidence_class: Medium
+    notes: "[STUB-citation] SMart founded Belgium 1998; multi-country federation structure; exact current member count not independently verified"
+  - author: Up & Go
+    work: "Up & Go — federation of NYC worker-owned cleaning cooperatives"
+    year: 2024
+    confidence_class: Medium-High
+    notes: "CANON-concept: launched 2017 with PCC support; ~5 member cooperatives"
+  - author: Fairbnb.coop
+    work: "Fairbnb.coop — cooperative short-let marketplace"
+    year: 2024
+    confidence_class: Medium
+    notes: "[STUB-citation] concept dates to 2016, cooperative platform launched 2019; scale figures not independently verified"
+  - author: Resonate
+    work: "Resonate — stream-to-own music cooperative, restructuring history"
+    year: 2024
+    confidence_class: Low
+    notes: "[STUB-citation] included honestly as a partial-failure/restructuring case; do not treat member/scale figures as current or reliable"
+  - author: Rao
+    work: "World Machines — civilizational-era framing"
+    year: 2024
+    confidence_class: High
+    notes_path: "research/00-world-machines-eras/findings.md"
+  - author: Wave-0
+    work: "world-machines-eras findings.md (LM definitions)"
+    year: 2026
+    confidence_class: High
+    notes_path: "phase-0-DONE-schema/outputs/notes/00-world-machines-eras.md"
+
+# ---- §3.2 Discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal
+  # The federation is an institutional/legal/licensing form above its
+  # member cooperatives: the Coopyleft licence text, the shared codebase's
+  # governance rules, inter-coop bylaws, and PCC's convening charter are
+  # all incorporeal semiotic/social constructs. The member cooperatives'
+  # own physical operations (bikes, vans, cleaning equipment) belong to
+  # the member-level cards, not to the federation card itself.
+substrate: [social, semiotic, cognitive]
+  # social: inter-cooperative governance bodies, federation membership
+  #   assemblies, PCC convening network, Smart.coop cross-country member
+  #   coordination.
+  # semiotic: the Coopyleft licence text itself, shared bylaws templates,
+  #   shared brand/identity (.coop TLD), shared codebase governance rules.
+  # cognitive: federation-management competence — running a multi-coop
+  #   licence-compliance process, shared-stack maintenance coordination,
+  #   inter-coop dispute resolution — distinct from and additional to the
+  #   single-coop governance competence on machine:cooperative-platform-class.
+  # NOTE: 'institutional' not in Substrate enum -> [social, semiotic,
+  # cognitive] triple. [STUB-substrate-enum-gap]
+plasticity: plastic
+  # Federation structures vary by jurisdiction and by federation: CoopCycle
+  # is a French SCIC-rooted structure with member-cooperative affiliates
+  # across borders; Smart.coop operates as parallel national cooperative
+  # entities under a shared brand; PCC is a US 501(c)(3)-hosted convening
+  # body, not a formal cooperative-of-cooperatives at all. The class card
+  # must stay plastic to cover this range.
+has_interiority: true
+  # Federations monitor their own health: CoopCycle tracks member-city
+  # count and Coopyleft licence compliance; PCC tracks convened-conference
+  # attendance and member-directory listings; Smart.coop tracks
+  # cross-country member headcount and shared-service financials.
+actant_type: organization
+mode_set: [ORG, LAW, TEC]
+  # ORG: inter-cooperative federation IS an organizational coordination
+  #   form — its operational core is the federation body itself, not any
+  #   single member's platform.
+  # LAW: the Coopyleft licence is a legal instrument; federation bylaws,
+  #   shared legal templates (member-coop incorporation templates) are
+  #   load-bearing.
+  # TEC: for the shared-stack federations (CoopCycle), the shared
+  #   codebase and its licence-compliance tooling is load-bearing
+  #   technical infrastructure; less central for convening-only
+  #   federations like PCC (kept as secondary within this shared mode_set
+  #   since the class spans both forms).
+gravitational_weight: 0.12
+  # LOWER than machine:cooperative-platform-class (0.20): the federation
+  # layer is a thinner, more specialized niche even within the already-
+  # small platform-cooperative niche — most platform co-ops (Stocksy,
+  # Drivers Cooperative, Eva Quebec) are NOT federation members of a
+  # shared-stack body; only a minority (CoopCycle's ~30-40 city co-ops,
+  # Up&Go's ~5, Smart.coop's cross-country membership) participate in a
+  # federation as this card defines it. [EXTRAP]
+
+# ---- §3.4 Era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: commerce
+  # PRIMARY: the federation exists to let its member cooperatives compete
+  # in a commerce-pace market (courier delivery, cleaning services, short-
+  # let accommodation) against subsidized DM incumbents. SECONDARY:
+  # governance — ICA-doctrine cooperation-among-cooperatives, Coopyleft
+  # licence stewardship. pace_layer is scalar; primary = commerce.
+regime: chaotic
+  # LM canonical. Empirically: CoopCycle, Smart.coop, PCC, and Fairbnb.coop
+  # are structurally independent efforts with no shared central authority;
+  # PCC provides loose convening but not command. Each federation adapts
+  # its legal form to its own jurisdiction(s). chaotic-leaning confirmed.
+machine_lifespan: 150
+  # [CANON-trend; EXTRAP-LM-value]. Shorter than Mondragon's
+  # institutional-lineage precedent (which has run since 1956 with a
+  # bank and university anchoring it) because these federations lack an
+  # equivalent capital anchor and depend on volunteer/thin-margin
+  # coordination capacity that is more fragile than a chartered bank.
+motor: null
+  # HARD INVARIANT — LM machines MUST set motor=null. The federation form
+  # emerges from the practical necessity of amortizing shared fixed costs
+  # and from ICA Principle 6 doctrine, not from a teleological motor of
+  # Progress.
+heavy_or_light: light
+  # Incorporeal coordination/licensing form; member cooperatives' physical
+  # assets belong to their own cards, not to the federation card.
+
+# ---- §3.5 Stress / pressure / pathway ----
+landscape_pressure:
+  - name: capital_gap_relative_to_vc_subsidized_incumbents
+    target_regimes: [coopcycle-city-affiliates, smart-coop-national-entities, fairbnb-coop-markets]
+    intensity: 0.85
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # The federation solved shared-software cost, not shared capital.
+    # Uber Eats, Deliveroo, and Glovo can subsidize below-cost delivery
+    # pricing for years using venture equity; CoopCycle's member
+    # cooperatives cannot, because their governance form (one-member-
+    # one-vote, capped return on capital) is structurally incompatible
+    # with the control and liquidation-preference terms venture equity
+    # requires. This is the primary structural pressure on the class.
+  - name: coopyleft_licence_adoption_and_contributor_base_friction
+    target_regimes: [coopcycle-shared-codebase, coopyleft-licence-adoption]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # Coopyleft's ownership-structure gate excludes for-profit and
+    # non-cooperative contributors that an MIT/GPL-licensed logistics
+    # stack would attract, narrowing the pool of developers who can
+    # legally contribute or fork. Trade-off is deliberate but creates
+    # real friction against growing the shared-stack contributor base.
+  - name: federation_coordination_overhead_across_jurisdictions
+    target_regimes: [smart-coop-multi-country-coordination, coopcycle-multi-city-coordination]
+    intensity: 0.60
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # Federating across national cooperative-law regimes (French SCIC,
+    # Belgian cooperative law, US worker-coop statutes) adds legal and
+    # administrative overhead absent from a single centrally-incorporated
+    # DM platform; member cooperatives must each separately maintain
+    # local legal compliance while coordinating shared-stack governance.
+pressure_response: reorganize
+  # Federations respond to capital-gap pressure by reorganizing around
+  # patient-capital alternatives (Shared Capital Cooperative, ethical
+  # loan funds, grants) and by tightening federation-level coordination
+  # (shared legal templates, shared licence-compliance tooling) rather
+  # than by reforming within venture-capital market rules, which their
+  # governance form structurally cannot access.
+transition_pathway: de_alignment_re_alignment
+  # DM gig/short-let-platform markets de-align from worker/community
+  # ownership under subsidized-growth competition; the federation
+  # re-aligns fixed-cost economics (shared stack, shared licence, shared
+  # back-office) around cooperative ownership without requiring venture
+  # capital to fund replication across markets.
+geels_level: niche
+  # LM-Dawn niche inside DM gig/platform-economy and MM cooperative-law
+  # governance regimes; smaller than the already-niche single-coop layer.
+
+# ---- §3.6 Cyclical / structural position ----
+tep_paradigm_primary: tep5_ict
+  # Shared dispatch/logistics software (CoopCycle), shared invoicing/
+  # payroll software (Smart.coop) is the enabling TEP5 ICT substrate,
+  # identical in technology paradigm to the DM platforms the federation
+  # competes against — the difference is licensing and ownership, not
+  # technology.
+tep_paradigm_secondary: tep6_ai_biotech
+  # [EXTRAP 2025+] AI-assisted dispatch optimization and moderation
+  # tooling is an emerging pressure/opportunity at the federation-shared-
+  # stack layer; CoopCycle-affiliated developers have discussed AI-
+  # dispatch tooling with the same anti-capture caution documented on
+  # the sibling cooperative-platform-class card.
+tep_paradigm_contested: true
+  # Contested for the same reason as the sibling card: shared-stack
+  # federations are wary of VC-funded AI tooling as a new capture vector,
+  # preferring auditable, cooperative-governed alternatives.
+tep_phase: irruption
+tep_period: installation
+kondratiev_wave: K6
+  # [EXTRAP]
+kondratiev_phase: K_A
+secular_cycle_phase: disintegrative
+  # Federations emerge in the same disintegrative window as single
+  # platform cooperatives, as gig-platform labor extraction intensifies
+  # and cooperative counter-mobilization looks for ways to reach scale
+  # without capital markets it cannot access.
+wallerstein_position_geographic: core
+  # CoopCycle (France/Western Europe), PCC (New York), Smart.coop
+  # (Belgium/Western Europe), Up & Go (New York) — all OECD core.
+wallerstein_position_functional: semi_periphery
+  # Functionally marginal to the commerce sectors it operates in
+  # (courier delivery, cleaning, short-let accommodation) despite
+  # geographic-core location — legally recognized, federated, but
+  # economically small relative to the incumbents it contests.
+dm_current: null
+  # LM card — not applicable (§B.12).
+artifact_type_in_2026: live
+  # CoopCycle, PCC, Smart.coop, Up & Go, Fairbnb.coop all active 2026.
+
+# ---- §3.7 Temporal ----
+t_emerge: 1998
+  # SMart (Belgium, 1998) is the earliest root of the shared-back-office
+  # federation form this class covers, predating the term "platform
+  # cooperativism" itself. Approximate emergence window: 1998-2016.
+t_active_start: 2016
+  # 2016 marks the class-level activation: CoopCycle founded, and the
+  # Platform Cooperativism Consortium founded at The New School the same
+  # year, giving the federation LAYER (as distinct from SMart's earlier
+  # single-country shared-back-office precedent) its first purpose-built,
+  # multi-organization instances.
+t_active_end: null
+  # Ongoing; LM-Dawn class card.
+
+# ---- §3.8 Inputs / outputs / couplings ----
+inputs:
+  - name: member_cooperative_dues_and_affiliation_commitments
+    flow_type: capital
+    commodity: null
+    # [STUB] Commodity enum has no value for inter-cooperative federation
+    # dues / affiliation fees. commodity: null per v0.2 gap.
+    # [STUB-commodity-federation-dues-gap]
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-concept; EXTRAP-quantity]"
+    confidence: 0.55
+    sources:
+      - author: CoopCycle federation
+        work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+        year: 2024
+        confidence_class: Medium-High
+
+  - name: shared_codebase_and_dispatch_software_infrastructure
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-concept]"
+    confidence: 0.75
+    sources:
+      - author: CoopCycle federation
+        work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+        year: 2024
+        confidence_class: Medium-High
+    # The shared dispatch/logistics stack (CoopCycle) or shared invoicing/
+    # payroll stack (Smart.coop) that member cooperatives draw on instead
+    # of building their own from scratch.
+
+  - name: ica_rochdale_governance_grammar_and_legal_templates
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.80
+    sources:
+      - author: ICA (International Cooperative Alliance)
+        work: "Statement on Cooperative Identity — ICA Principles"
+        year: 1995
+        confidence_class: High
+
+  - name: patient_capital_grants_and_ethical_loans
+    flow_type: capital
+    commodity: null
+    # [STUB] Commodity enum has no value for cooperative patient-capital /
+    # ethical-loan-fund flows (e.g., Shared Capital Cooperative, NASCO).
+    # commodity: null per v0.2 gap. [STUB-commodity-patient-capital-gap]
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[EXTRAP]"
+    confidence: 0.40
+    sources:
+      - author: Schneider, Nathan
+        work: "Everything for Everyone"
+        year: 2018
+        confidence_class: High
+
+outputs:
+  - name: coopyleft_and_shared_licences_granted_to_member_coops
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: true
+    programmer_machine_id: machine:platform-cooperative-federation-class
+    # The federation programs its member cooperatives' access rights via
+    # the Coopyleft licence grant itself.
+    canon_flag: "[CANON-concept]"
+    confidence: 0.70
+    sources:
+      - author: CoopCycle federation
+        work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+        year: 2024
+        confidence_class: Medium-High
+    # CoopCycle's Coopyleft grant to each affiliated city cooperative;
+    # the licence is the federation's primary directed output to members.
+
+  - name: shared_stack_replication_across_member_cooperatives
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-concept; EXTRAP-metric]"
+    confidence: 0.55
+    sources:
+      - author: CoopCycle federation
+        work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+        year: 2024
+        confidence_class: Medium-High
+    # ~30-40 CoopCycle-affiliated city cooperatives running the same
+    # shared stack; ~5 Up&Go-affiliated cleaning cooperatives running the
+    # same shared booking platform. The output is REPLICATION capacity,
+    # not a single scaled platform. [EXTRAP-count]
+
+  - name: shared_back_office_and_legal_administrative_services
+    flow_type: information
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-concept]"
+    confidence: 0.60
+    sources:
+      - author: Smart.coop / SMart
+        work: "Smart.coop shared-employment cooperative federation"
+        year: 2024
+        confidence_class: Medium
+    # Smart.coop's shared invoicing/payroll/social-protection
+    # administration across freelance and gig-worker members in several
+    # European countries.
+
+  - name: convening_advocacy_and_movement_legitimacy
+    flow_type: semiotic
+    delanda_flow: linguistic
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON-concept]"
+    confidence: 0.60
+    sources:
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism: Challenging the Corporate Sharing Economy"
+        year: 2016
+        confidence_class: High
+    # PCC's convening/advocacy function: annual conferences, a directory
+    # of platform cooperatives, movement legitimacy and framing (the
+    # "platform cooperativism" term itself) that individual co-ops draw
+    # on even absent a shared codebase.
+
+target: |
+  Let many small worker-owned platform cooperatives behave as one network
+  — sharing software, licences, legal templates, brand, and (where
+  possible) capital access — without merging into a single firm, so that
+  the fixed costs a DM incumbent pays for with venture capital can instead
+  be amortized across dozens of independently-governed member cooperatives.
+  Not a telos of Progress; the federation form emerges from the practical
+  necessity of a governance structure (one-member-one-vote, capped return
+  on capital) that forecloses venture-equity fundraising, and from ICA
+  Principle 6 doctrine that cooperatives should cooperate with cooperatives.
+
+# ---- Intra-era couplings (within LM — Coupling not CrossEraCoupling) ----
+couplings:
+  - id: coupling:platform-coop-federation-to-cooperative-platform-class
+    target_id: machine:cooperative-platform-class
+    # ON DISK — LM sibling; intra-LM coupling. THE load-bearing contrastive
+    # coupling for this card.
+    kind: tiered_instantiation
+    strength: 0.80
+    confidence: 0.50
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # This card sits ONE TIER ABOVE the single-platform-cooperative class:
+    # the federation's members are cooperatives (drawn from the class
+    # cooperative-platform-class describes), not workers or users
+    # directly. The single co-op depends on the federation for shared
+    # software/licence/back-office cost amortization; the federation
+    # depends on member co-ops existing and adopting its shared stack for
+    # its own relevance. NOT a duplicate of the class card: a single
+    # cooperative-platform-class instance can exist with zero federation
+    # membership (Stocksy, Drivers Cooperative NYC, Eva Quebec are not
+    # documented as federation members here), while this card's failure
+    # mode (federation fragmentation, licence non-adoption) is distinct
+    # from a single co-op's failure mode (local out-competition,
+    # undercapitalization).
+
+  - id: coupling:platform-coop-federation-to-stocksy-instance
+    target_id: machine:platform-coop-stocksy-instance-2014
+    # ON DISK — LM instance card, class_parent_id=machine:cooperative-platform-class.
+    # Intra-LM coupling.
+    kind: weak_affiliation
+    strength: 0.25
+    confidence: 0.35
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # Stocksy United is a single-platform cooperative, not a documented
+    # member of a shared-stack federation like CoopCycle. The coupling is
+    # deliberately WEAK: it exists at the level of shared ICA-doctrine
+    # movement identity and occasional PCC convening-network overlap, not
+    # at the level of a shared codebase or shared licence. Included to
+    # make the contrast with the strong CoopCycle-style federation
+    # relationship explicit rather than silent.
+
+  - id: coupling:platform-coop-federation-to-mondragon
+    target_id: machine:mondragon-cooperative-corporation-1956
+    # ON DISK — LM (verified: parent_machine=LM, t_active_start=1956,
+    # t_active_end=null). Intra-LM coupling per the arrow-of-time rule
+    # (Mondragon t_active_start=1956 <= this card's t_active_start=2016).
+    kind: adapted_inheritance
+    strength: 0.55
+    confidence: 0.45
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # Mondragon's federated-cooperative governance grammar (shared
+    # standards, cooperation among member cooperatives, ICA-doctrine
+    # federation-as-mutual-support) is the deep precedent this card's
+    # federation form draws on. The relation is honestly asymmetric and
+    # incomplete: Mondragon's federation includes a shared bank (Caja
+    # Laboral, 1959) and shared university that no platform-cooperative
+    # federation has replicated — the inheritance is of the governance
+    # FORM, explicitly not of the capital-solving INSTITUTION. See
+    # Tensions (zombie_load_bearing) for the honest gap this leaves.
+
+  - id: coupling:platform-coop-federation-to-community-land-trust
+    target_id: machine:community-land-trust-class
+    # ON DISK — LM sibling; intra-LM coupling.
+    kind: mutualistic_coupling
+    strength: 0.30
+    confidence: 0.30
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # Weak but real mutual reinforcement: CLTs provide affordable
+    # workspace and meeting space federations use for member-cooperative
+    # coordination; federations provide worker income streams CLT
+    # residents may depend on. Both are LM-Dawn forms substituting
+    # collective-legal-instrument ownership for capital-market ownership,
+    # facing structurally similar capital-access gaps.
+
+  - id: coupling:platform-coop-federation-to-public-interest-tech-collective
+    target_id: machine:public-interest-tech-collective-class
+    # ON DISK — LM sibling; intra-LM coupling.
+    kind: mutualistic_coupling
+    strength: 0.35
+    confidence: 0.30
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # Public-interest tech collectives and shared-stack cooperative
+    # federations overlap in practice and doctrine: both build
+    # non-extractive shared technical infrastructure outside VC funding
+    # models; developers and funders cross over between the two forms
+    # (e.g., PCC's convening network intersects public-interest-tech
+    # funder communities).
+
+  - id: coupling:platform-coop-federation-to-fediverse-protocol-collective
+    target_id: machine:fediverse-protocol-collective-class
+    # ON DISK — LM sibling; intra-LM coupling.
+    kind: mutualistic_coupling
+    strength: 0.40
+    confidence: 0.35
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # Structural analogue, different domain: federation-without-merger is
+    # the same organizing move the Fediverse operator-collective layer
+    # makes (many independently-governed instances/co-ops sharing a
+    # protocol/stack without central ownership). Both wrestle with the
+    # same core problem — coordinating many small autonomous units
+    # against a capital-concentrated DM incumbent — via structurally
+    # similar federation mechanics.
+
+# ---- Cross-era couplings (LM REQUIRES ≥3; this card has 5) ----
+# §12.1.6 / P29 CHECK: all kinds below are CrossEraCouplingKind (10
+# values); none are SuccessionType values.
+cross_era_couplings:
+
+  # ① ADAPTED_INHERITANCE ← MM: medieval-guilds-european-1100 (ON DISK)
+  - id: cross_era:platform-coop-federation-adapted-inheritance-medieval-guilds
+    target_id: machine:medieval-guilds-european-1100
+    # ON DISK — MM machine [1100,1835]. Cross-era rule satisfied.
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2016, null]
+    strength: 0.50
+    confidence: 0.40
+    observable_signal: >
+      Medieval guilds established the organizational grammar of
+      federated-craft-body coordination: shared standards across member
+      workshops, shared apprenticeship and quality certification, mutual
+      insurance among member masters, and inter-guild coordination bodies
+      in major trading cities. CoopCycle's shared dispatch-software
+      standard imposed across its member city-cooperatives, and its
+      Coopyleft-licence quality/eligibility gate, reterritorialize this
+      guild-federation grammar into digital-platform-cooperative
+      governance: a shared craft standard (the stack) plus a membership
+      eligibility rule (worker-ownership, analogous to guild-membership
+      eligibility by trade competence) plus mutual support across member
+      units (guild sick-funds -> federation shared back-office /
+      patient-capital access). The older MM machine's federated-craft-body
+      grammar reterritorializes asymmetrically: it serves the LM digital
+      federation without the guild form itself changing. [EXTRAP;
+      confidence < 0.5 -> EXTRAP]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: wave-phase1-session3s-cluster1.7e
+
+  # ② ADAPTED_INHERITANCE ← MM: owenite-cooperatives-1825 (ON DISK)
+  - id: cross_era:platform-coop-federation-adapted-inheritance-owenite
+    target_id: machine:owenite-cooperatives-1825
+    # ON DISK — MM machine [1825,1855]. Cross-era rule satisfied.
+    # Arrow-of-time: temporal_window[0]=2016 >= max(2016, 1825). OK.
+    kind: adapted_inheritance
+    path_type: semiotic
+    temporal_window: [2016, null]
+    strength: 0.65
+    confidence: 0.50
+    observable_signal: >
+      Owenite cooperative experiments (1825-1855) and their direct
+      Rochdale-Pioneers descendant (1844) established the organizational
+      grammar this card's federations encode in their bylaws and licence
+      terms: democratic member control (one-member-one-vote), limited
+      return on capital, member economic participation. ICA's 1995
+      restatement of these principles (direct MM lineage) is cited
+      verbatim in federation-level governing documents (CoopCycle
+      affiliate agreements, Smart.coop membership terms). Principle 6,
+      "cooperation among cooperatives," is the doctrinal basis for the
+      federation LAYER specifically, as distinct from the single-coop
+      form the sibling card (machine:cooperative-platform-class) already
+      documents inheriting Principles 2-3. The reterritorialization is
+      asymmetric: the Owenite/Rochdale grammar serves LM digital
+      federation without the historical cooperative movement itself
+      being modified. [CANON-lineage; EXTRAP-digital-federation
+      application]
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    causal_kind: structural
+    wave_source: wave-phase1-session3s-cluster1.7e
+
+  # ③ ZOMBIE_DEPENDENCY ← MM: mm-25-trade-union-act-1871 (ON DISK)
+  - id: cross_era:platform-coop-federation-zombie-dependency-trade-union-act
+    target_id: machine:mm-25-trade-union-act-1871
+    # ON DISK — MM machine [1871,–]. Cross-era rule satisfied.
+    kind: zombie_dependency
+    path_type: semiotic
+    temporal_window: [2016, null]
+    strength: 0.40
+    confidence: 0.35
+    observable_signal: >
+      Platform cooperative federations depend on MM-era legal recognition
+      of collective labour bodies (Trade Union Act 1871 and its
+      functional descendants in each federation's home jurisdiction) to
+      secure legal standing for member-cooperative bylaws, collective
+      bargaining-adjacent governance clauses, and the legal personality
+      that lets a federation hold and license shared assets (the
+      Coopyleft-licensed codebase). But the 1871-era statutory categories
+      were built for a single-employer, single-workplace bargaining unit
+      and do not natively contemplate a multi-jurisdictional federation
+      of small worker-owned firms sharing a single software licence — the
+      federation depends on legal infrastructure that cannot reproduce
+      conditions of relevance to its own multi-cooperative, cross-border
+      form. [EXTRAP; confidence < 0.5 -> EXTRAP]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-phase1-session3s-cluster1.7e
+
+  # ④ HOSTILE_INHERITANCE ← DM: joint-stock-company-platform-1980 (ON DISK)
+  - id: cross_era:platform-coop-federation-hostile-inheritance-jsc-platform
+    target_id: machine:joint-stock-company-platform-1980
+    # ON DISK — DM machine [1980,–]. Cross-era rule satisfied.
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [2016, null]
+    strength: 0.55
+    severity_scalar: 0.50
+    confidence: 0.45
+    observable_signal: >
+      The venture-equity-backed joint-stock-company-platform form is the
+      DIRECT structural rival this federation exists to route around: its
+      governance instrument (preferred-share liquidation preferences,
+      board control rights) is precisely what platform-cooperative bylaws
+      are written to foreclose, and its incumbents (Deliveroo, Glovo, Uber
+      Eats — themselves instances of this class) actively price below cost
+      in markets CoopCycle-affiliated cooperatives operate in, using
+      venture-capital subsidy the federation's member cooperatives cannot
+      access by construction of their own governance form. This is
+      hostile in the schema sense: the older-form-descended DM machine
+      actively taxes/blocks the newer LM machine's growth via subsidized
+      price competition in shared markets, not merely by passive
+      substrate provision. [EXTRAP; confidence < 0.5 -> EXTRAP]
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: structural
+    wave_source: wave-phase1-session3s-cluster1.7e
+
+  # ⑤ SUBSTRATE_PROVISION ← DM: github-code-collaboration-2008 (ON DISK)
+  - id: cross_era:platform-coop-federation-substrate-provision-github
+    target_id: machine:github-code-collaboration-2008
+    # ON DISK — DM machine [2008,–]. Cross-era rule satisfied.
+    kind: substrate_provision
+    path_type: technological
+    temporal_window: [2016, null]
+    strength: 0.75
+    severity_scalar: null
+    confidence: 0.65
+    observable_signal: >
+      CoopCycle's shared dispatch/logistics codebase, and the Coopyleft
+      licence text itself, are developed and hosted on GitHub — the
+      federation's shared-stack strategy is technically impossible at
+      its current low coordination cost without GitHub's version-control,
+      issue-tracking, and CI infrastructure. GitHub does not modify its
+      own operations to serve the federation's Coopyleft licensing model
+      specifically (distinguishing this from adapted_inheritance): the
+      federation's engineers route through GitHub's ordinary
+      code-hosting substrate exactly as any other open-source project
+      would, and GitHub's substrate is unaware of the ownership-structure
+      gate the Coopyleft licence imposes on top of it.
+      programmer_machine_id=null per Castells rule: the DM machine's
+      outputs (repository hosting, CI, issue tracking) are foundational
+      substrate assumed in the federation's software-sharing design, not
+      a relation GitHub actively programs. [CANON-mechanism;
+      EXTRAP-coupling-to-LM-federation]
+    programmer_machine_id: null
+    canon_flag: "[CANON-framing; EXTRAP-threshold]"
+    causal_kind: structural
+    wave_source: wave-phase1-session3s-cluster1.7e
+
+# ---- §3.9 Lineage (standalone class card — no predecessor) ----
+successor_of: []
+  # Standalone class card. The federation layer is a genuinely distinct
+  # LM-Dawn organizational tier: it is not a successor of
+  # machine:cooperative-platform-class (that card continues to exist
+  # unchanged; this card sits above it as a different unit of analysis,
+  # per B.2's discrimination rule — the input categories, coupling
+  # typology, and machine_type differ enough to warrant a separate card
+  # rather than a snapshot or lineage edge on the sibling).
+preceded_by: []
+identity_lineage_id: null
+  # Standalone; no shared lineage cluster declared at this stage.
+
+# ---- §3.10 State variables ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.62
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-def; EXTRAP-2026-metric]"
+    confidence: 0.42
+    sources:
+      - author: Wave-0
+        work: "capture_resistance_index definition"
+        year: 2026
+        confidence_class: High
+      - author: CoopCycle federation
+        work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+        year: 2024
+        confidence_class: Medium-High
+    wave_source: wave-0
+    # MODERATE-HIGH: the Coopyleft licence IS a capture-resistance
+    # mechanism specifically engineered against the federation-layer
+    # capture risk (a VC-backed firm forking the shared stack). LOWER
+    # than the single-coop sibling card's 0.70 because the federation
+    # layer carries an additional capture surface the single coop does
+    # not: licence non-adoption or member-cooperative defection from the
+    # shared stack (see heretic_incubation tension), which the Coopyleft
+    # clause cannot itself prevent. [EXTRAP-metric]
+
+  - name: coordination_yield_index
+    value: 0.48
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.38
+    sources:
+      - author: Wave-0
+        work: "coordination_yield_index definition"
+        year: 2026
+        confidence_class: High
+      - author: Scholz, Trebor; Schneider, Nathan
+        work: "Ours to Hack and to Own"
+        year: 2016
+        confidence_class: High
+    wave_source: wave-0
+    # LOWER than the single-coop sibling card's 0.55: cross-jurisdiction
+    # federation coordination (French SCIC + Belgian cooperative law + US
+    # worker-coop statutes, each federation operating under its own
+    # patchwork) carries real friction the class card's simpler
+    # single-jurisdiction coordination does not face. [EXTRAP]
+
+  - name: proletarianization_risk
+    value: 0.42
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Stiegler
+        work: "Automatic Society vol.1 (oq-6-14)"
+        year: 2016
+        confidence_class: Medium
+      - author: Schneider, Nathan
+        work: "Everything for Everyone"
+        year: 2018
+        confidence_class: High
+    wave_source: wave-0
+    # MODERATE-HIGH: federation-level governance competence (licence
+    # stewardship, cross-jurisdiction coordination, shared-stack
+    # maintenance) is even more tacit and less institutionally anchored
+    # than single-coop democratic-management competence (the sibling
+    # card's 0.35), because there is no equivalent to a chartered bank
+    # or university (Mondragon's anchors) reproducing it across
+    # generations of federation staff. [EXTRAP]
+
+  - name: argument_of_progress_adoption
+    value: 0.50
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism: Challenging the Corporate Sharing Economy"
+        year: 2016
+        confidence_class: High
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # MODERATE: the federation layer inherits the platform-cooperativism
+    # movement's AoP framing (worker ownership as progressive
+    # alternative) but is less politically salient on its own terms than
+    # the single-coop layer — federation-level advocacy (PCC's convening
+    # work) is real but thinner than the direct-service political
+    # salience of individual co-ops contesting gig-economy exploitation
+    # legislatively. Slightly LOWER than the sibling card's 0.60.
+    # [EXTRAP]
+
+  - name: liveness_temporal_coupling
+    value: 0.42
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.32
+    sources:
+      - author: Wave-0
+        work: "liveness_temporal_coupling definition"
+        year: 2026
+        confidence_class: High
+    wave_source: wave-0
+    # LOWER than the single-coop sibling card's 0.55: the federation
+    # itself operates at governance/legal pace (licence terms, bylaws,
+    # inter-coop agreements change slowly), whereas the sibling card's
+    # real-time character (immediate dispatch, immediate booking) belongs
+    # to the member cooperatives' own operations, one tier below this
+    # card. [EXTRAP]
+
+  - name: push_fragmentation_count
+    value: 6
+    unit: count
+    normalization_range: [0.0, 100.0]
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.30
+    sources:
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism: Challenging the Corporate Sharing Economy"
+        year: 2016
+        confidence_class: High
+    wave_source: wave-phase1-session3s-cluster1.7e
+    # MODEST: distinct federation-form attempts addressing the same
+    # capital-gap problem in different sectors/geographies — CoopCycle
+    # (courier), Smart.coop (freelance back-office), Up & Go (cleaning),
+    # Fairbnb.coop (short-let), PCC (convening-only, no shared stack),
+    # Resonate (music, partial-failure case). Lower than the single-coop
+    # sibling card's 12, reflecting that the federation TIER itself is
+    # rarer than individual platform-cooperative instances.
+    # [EXTRAP-rough-count; count of distinct live federation-form
+    # attempts 2026]
+
+phase_snapshots:
+  # Snapshot 1: LM-Dawn-early 2016-2020 (founding phase; CoopCycle + PCC launch)
+  - id: snap:platform-coop-federation-class-2016-2020-lm-dawn-founding
+    era: LM
+    phase: dawn
+    year_range: [2016, 2020]
+    year_uncertainty: 10
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.55
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources:
+          - author: CoopCycle federation
+            work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+            year: 2024
+            confidence_class: Medium-High
+        wave_source: wave-0
+        # LOWER during founding: Coopyleft licence text and enforcement
+        # practice still being worked out; fewer affiliated cities to
+        # test the licence's defensive function against.
+      - name: coordination_yield_index
+        value: 0.30
+        canon_flag: "[EXTRAP]"
+        confidence: 0.30
+        sources:
+          - author: Scholz, Trebor; Schneider, Nathan
+            work: "Ours to Hack and to Own"
+            year: 2016
+            confidence_class: High
+        wave_source: wave-0
+        # LOWER during founding: PCC newly convened (2016); CoopCycle's
+        # federation-management practices nascent; cross-jurisdiction
+        # coordination infrastructure not yet built out.
+      - name: push_fragmentation_count
+        value: 3
+        unit: count
+        canon_flag: "[EXTRAP]"
+        confidence: 0.30
+        sources:
+          - author: Scholz, Trebor
+            work: "Platform Cooperativism: Challenging the Corporate Sharing Economy"
+            year: 2016
+            confidence_class: High
+        wave_source: wave-phase1-session3s-cluster1.7e
+        # Founding-era attempts: CoopCycle, PCC, and Smart.coop's
+        # extension into digital/platform work (SMart itself predates
+        # 2016 but its platform-federation function crystallizes here).
+    class_agency_delta:
+      PlatformCoopFederation-vs-DM-JSCPlatform: 0.05
+        # Founding phase; negligible agency relative to DM incumbents.
+      PlatformCoopFederation-vs-MM-OwenitesRochdale: 0.20
+        # Federation form demonstrating digital-scale extension of MM
+        # cooperation-among-cooperatives doctrine beyond its analog form.
+    archetype_distribution:
+      transformation: 0.50
+      continuation: 0.25
+      disciplined: 0.15
+      collapse: 0.10
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    canon_flag: "[EXTRAP]"
+    confidence: 0.30
+    sources:
+      - author: Scholz, Trebor
+        work: "Platform Cooperativism: Challenging the Corporate Sharing Economy"
+        year: 2016
+        confidence_class: High
+    wave_source: wave-phase1-session3s-cluster1.7e
+
+  # Snapshot 2: LM-Dawn-mid 2020-2026 (consolidation; CoopCycle scales cities, Resonate restructures)
+  - id: snap:platform-coop-federation-class-2020-2026-lm-dawn-consolidation
+    era: LM
+    phase: dawn
+    year_range: [2020, 2026]
+    year_uncertainty: 6
+    regime: chaotic
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.62
+        canon_flag: "[CANON-def; EXTRAP-2026-metric]"
+        confidence: 0.42
+        sources:
+          - author: CoopCycle federation
+            work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+            year: 2024
+            confidence_class: Medium-High
+        wave_source: wave-0
+        # RISING: CoopCycle's Coopyleft licence has now been tested
+        # across ~30-40 city affiliates without a documented successful
+        # VC-backed fork of the codebase; licence's defensive function
+        # holding as designed. [EXTRAP]
+      - name: coordination_yield_index
+        value: 0.48
+        canon_flag: "[EXTRAP]"
+        confidence: 0.38
+        sources:
+          - author: Scholz, Trebor; Schneider, Nathan
+            work: "Ours to Hack and to Own"
+            year: 2016
+            confidence_class: High
+        wave_source: wave-0
+        # RISING: federation-management practice maturing at CoopCycle
+        # and Smart.coop; PCC directory and convening infrastructure more
+        # established. Still below single-coop-layer coordination yield
+        # due to cross-jurisdiction friction.
+      - name: push_fragmentation_count
+        value: 6
+        unit: count
+        canon_flag: "[EXTRAP]"
+        confidence: 0.30
+        sources:
+          - author: Scholz, Trebor
+            work: "Platform Cooperativism: Challenging the Corporate Sharing Economy"
+            year: 2016
+            confidence_class: High
+        wave_source: wave-phase1-session3s-cluster1.7e
+      - name: proletarianization_risk
+        value: 0.42
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources:
+          - author: Stiegler
+            work: "Automatic Society vol.1 (oq-6-14)"
+            year: 2016
+            confidence_class: Medium
+        wave_source: wave-0
+        # Included honestly: Resonate's restructuring history over this
+        # window is a documented instance of federation-form fragility
+        # even where the underlying member relationships (artist-owners)
+        # persist.
+    class_agency_delta:
+      PlatformCoopFederation-vs-DM-JSCPlatform: 0.10
+        # Growing but still modest: federation-affiliated cooperatives
+        # remain confined to markets DM incumbents have not contested
+        # hard, per the honest core tension.
+      PlatformCoopFederation-vs-MM-OwenitesRochdale: 0.30
+        # Federation form demonstrating sustained digital-federation
+        # viability across a decade, beyond the MM analog form's single-
+        # country/single-sector historical scope.
+    archetype_distribution:
+      transformation: 0.45
+      continuation: 0.30
+      disciplined: 0.15
+      collapse: 0.10
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    canon_flag: "[EXTRAP]"
+    confidence: 0.35
+    sources:
+      - author: CoopCycle federation
+        work: "CoopCycle — federated courier cooperative software and Coopyleft licence"
+        year: 2024
+        confidence_class: Medium-High
+    wave_source: wave-phase1-session3s-cluster1.7e
+
+notable_instances:
+  - name: "CoopCycle"
+    instance_id: "instance:coopcycle-federation-2016"
+    t_active_start: 2016
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: "[EXTRAP] federation of worker-owned bicycle-courier cooperatives across roughly 30-40 European cities on one shared dispatch/logistics stack; Coopyleft licence restricts use to worker-owned/democratically-governed organizations; France-rooted, founded by Nicolas Mendez"
+  - name: "Platform Cooperativism Consortium (PCC)"
+    instance_id: "instance:pcc-2016"
+    t_active_start: 2016
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: "[CANON-concept] convening/advocacy federation founded at The New School (New York) by Trebor Scholz, following the 2015 Platform Cooperativism conference; no shared codebase, functions as movement infrastructure and member directory"
+  - name: "Smart.coop"
+    instance_id: "instance:smart-coop-federation"
+    t_active_start: 1998
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: "[EXTRAP] shared-employment/invoicing/social-protection federation rooted in SMart (Belgium, 1998); operates parallel national cooperative entities under a shared brand across several European countries; the 'shared back office' federation form distinct from CoopCycle's shared-app form"
+  - name: "Up & Go"
+    instance_id: "instance:up-and-go-federation-2017"
+    t_active_start: 2017
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: "[EXTRAP] federation of roughly 5 worker-owned house-cleaning cooperatives in New York City sharing one booking platform; incubated with Platform Cooperativism Consortium support; canonical small-scale US case"
+  - name: "Fairbnb.coop"
+    instance_id: "instance:fairbnb-coop-2019"
+    t_active_start: 2019
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: "[STUB-citation] cooperative short-let marketplace, concept dating to 2016 and cooperative platform launched 2019; instructive case for how hard incumbent network-effect lock-in (Airbnb) is to contest even with a working federated-cooperative model"
+  - name: "Resonate"
+    instance_id: "instance:resonate-federation-case"
+    t_active_start: 2015
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: "[STUB-citation] music-streaming stream-to-own cooperative; included honestly as a partial-failure/restructuring case within the federation-form class, not a scale success — do not overstate current member/scale figures"
+
+proletarianization_risk: 0.42
+  # Set at Machine level per oq-6-14 patch. MODERATE-HIGH: federation-
+  # level governance competence (licence stewardship, cross-jurisdiction
+  # coordination) is more tacit and less institutionally anchored than
+  # single-coop democratic-management competence, absent a Mondragon-
+  # style bank/university anchor. [EXTRAP]

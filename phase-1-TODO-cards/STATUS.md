@@ -9,8 +9,9 @@
 
 - **Already in `data/01_raw/cards/` from Phase 0 A.3** (6 cards): `venice-1500-maritime-trade.yaml`, `joint-stock-company-mercantile-1602.yaml`, `joint-stock-company-industrial-1850.yaml`, `joint-stock-company-platform-1980.yaml`, `wikipedia-2001.yaml`, `bioregional-rewilding-2020.yaml`.
 - **Target**: ~485 (floor 200, ceiling 500) per `MVP_PLAN.md` §1.6 — revised 2026-05-27 from ~360 by user direction (lateral expansion for knowledge-graph substrate depth; see `outputs/batch-3-plan.md` §1.7 18-cluster expansion). Net new in Phase 1: ~479.
-- **Current cumulative**: **352/500 (70%)** post-session-3.r-final (2026-08-09): 14 §1.7.d Place cards (6 adopted from orphaned drafts + 8 authored), completing the Place cluster. Gates at close: `validate_card_collection` PASS 352; `ingest_cards` 0 errors (§8.1 = 0, §12.1.6 = 0); Tensions parse 352/352 cards, 1,200 entries, 0 zero-parse, 0 hard failures; `uv run pytest` 935 passed / 1 skipped / 1 xfailed. Earlier: 255/500 post-3.n (2026-06-02), plus Phase 0 §8.1 remediation (357→0 across 155 cards).
-- **Two things a merging agent must do** (see the 3.r-final commit bodies for detail): (1) run `uv run python scripts/bootstrap_aliases.py` — `canonicalize` fails CLOSED on unknown authors and this session added ~93; without it 7 `test_ingest_e2e.py` tests error out. (2) `rm -f data/08_reporting/prime_radiant.duckdb` before re-running `ingest_cards` — the pipeline is NOT idempotent against a populated DuckDB and dies with a foreign-key constraint error on re-write.
+- **Current cumulative**: **371/500 (74%)** post-session-3.s (2026-08-10): 19 §1.7.e LM-Day cards (5 adopted from orphaned drafts + 14 authored), **completing the LM-Day mid-stage cluster**. Gates at close: `validate_card_collection` PASS 371; `ingest_cards` 0 errors (§8.1 = 0, §12.1.6 = 0) after `rm -f` + fresh run; Tensions parse 371/371 cards, 1,270 entries, 0 zero-parse, 0 hard failures; `uv run pytest` 1,484 passed / 1 skipped / 1 xfailed. Earlier: 352/500 post-3.r-final (2026-08-09); 255/500 post-3.n (2026-06-02), plus Phase 0 §8.1 remediation (357→0 across 155 cards).
+- **3.s merge hazard — stale draft copies**: while 3.s was running, main banked the five raw orphaned drafts at `phase-1-TODO-cards/salvage/drafts-3s/` (commit `2b9f499`). Those are the **pre-adoption** versions and still contain the two factual defects 3.s found and fixed (Common Ground Collective founder "King" — not a founder; and Dr Catherine Day mis-listed as a chair of the 2016-2018 Irish Citizens' Assembly rather than of its 2020-2021 successor). The adopted, **repaired** versions are the ones in `data/01_raw/cards/` (see commit `abd560d`). After merging 3.s, either delete `phase-1-TODO-cards/salvage/drafts-3s/` or mark it superseded — otherwise a later session may "recover" the stale drafts and reintroduce the defects. Paths do not collide, so the merge itself is clean.
+- **Two things a merging agent must do** (unchanged from 3.r-final, and they apply again to 3.s): (1) run `uv run python scripts/bootstrap_aliases.py` — `canonicalize` fails CLOSED on unknown authors and this session added ~321 author + ~183 tool aliases; without it 7 `test_ingest_e2e.py` tests error out. **3.s deliberately did NOT commit `conf/base/aliases/`** (reverted before each commit) so the alias files stay conflict-free on main; regenerating them is a one-command, idempotent, merge-safe step. (2) `rm -f data/08_reporting/prime_radiant.duckdb` before re-running `ingest_cards` — the pipeline is NOT idempotent against a populated DuckDB and dies with a foreign-key constraint error on re-write.
 
 ## Batched-dispatch checkboxes (per `brief.md` §4)
 
@@ -80,7 +81,14 @@
 - [ ] **§1.7.b** — DM cluster fill (~32: 8 social/media + 6 SaaS/productivity + 6 fintech + 6 APAC + 4 AI/data infra + 15 non-Western DM = naspers / mtn / safaricom-m-pesa / tata / reliance-jio / petrobras / vale / embraer / aramco / saudi-pif / temasek / khazanah / byd / xiaomi / nubank)
 - [ ] **§1.7.c** — Instance cluster fill (~40: 15 DM platform + 8 LM + 7 MM-Day + 10 non-Western = grameen-yunus / sewa / shofco / bolsa-família / nrega / khan-academy / bandung-conference / wangari-maathai-greenbelt / zapatista-caracoles / standing-rock-nodapl)
 - [x] **§1.7.d** — Place cluster fill **COMPLETE** (sessions 3.r + 3.r-final). Every id on the plan's combined seed list (10 original + 15 non-Western) is now on disk. Landed in 3.r (10, commit 85ad2d0): genoa / bruges / florence / lisbon / paris / berlin / istanbul / shanghai / singapore / tokyo. Landed in 3.r-final (14 = 6 adopted + 8 authored, commits 49fcb08 / 66437aa / this one): **adopted from orphaned drafts** — cairo-1800-2025, dubai-2000-2020, hong-kong-1980-2020, johannesburg-1886-2025, lagos-2000-2025, nairobi-2000-2025; **authored, closing the plan seed list** — mumbai-1850-2025, bangalore-bengaluru-1990-2025, jakarta-1990-2025, mexico-city-1500-2025; **authored as supervisor-selected geographic expansion** (plan §1.7 explicitly licenses close-equivalent substitution; these fill real gaps — Latin American industrial-financial apex, the Korean directive-credit developmental state distinct from Tokyo's keiretsu form, the specified-not-accreted SEZ, and the apparel chain's terminus) — sao-paulo-1890-2025, seoul-1953-2020, shenzhen-1980-2020, dhaka-1971-2025. Place cards on disk: 31.
-- [ ] **§1.7.e** — LM-Day mid-stage cards (~25: 18 original + 12 non-Western = ubuntu-cooperatives / buen-vivir-andean / swadeshi-postdevelopment / community-radio-india / african-feminist-collective / indigenous-data-sovereignty / pacific-climate-resilience / agroforestry-coop / land-back-coalition / degrowth-policy / climate-emergency / extinction-rebellion)
+- [x] **§1.7.e** — LM-Day mid-stage cluster fill **COMPLETE** (sessions 3.s-dead + 3.s). Every id on the plan's combined seed list (18 original + 12 non-Western, of which 5 non-Western entries duplicate the original list) is now on disk or deliberately deduped.
+    - **Landed by the earlier, aborted 3.s attempt** (already on main at session start, 5): `climate-emergency-org-class`, `extinction-rebellion-network-class`, `agroforestry-cooperative-class`, `land-back-coalition-class`, `doughnut-economics-municipality-class`.
+    - **Adopted in 3.s from orphaned drafts** (5, commit ae9511a; 2 later repaired in abd560d): `citizens-assembly-deliberation-class`, `disaster-collectivism-network-class`, `participatory-budgeting-municipality-class`, `relocalization-currency-class`, `wellbeing-economy-government-class`.
+    - **Authored in 3.s, closing the original seed list** (7): `ecological-grief-collective-class`, `civic-data-trust-class`, `public-interest-internet-archive-class`, `ecological-debt-coordination-class`, `platform-cooperative-federation-class`, `fab-city-municipality-class`, `open-source-pharma-collective-class`.
+    - **Authored in 3.s, closing the non-Western expansion** (7): `ubuntu-cooperatives-southern-africa-class`, `buen-vivir-andean-coordination-class`, `swadeshi-postdevelopment-india-class`, `community-radio-india-class`, `african-feminist-collective-class`, `indigenous-data-sovereignty-class`, `pacific-climate-resilience-network-class`.
+    - **Deduped, not authored (1)**: `degrowth-policy-collective-class` — covered by the on-disk pair `degrowth-municipalism-class` (municipal post-growth programme) + `wellbeing-economy-government-class` (national/transnational post-growth government coordination, adopted this session). Authoring it would have produced a third card sitting between two existing ones with no distinct mechanism. Recorded here so a later session does not re-dispatch it.
+    - LM cards on disk after 3.s: **86**. Cluster total: 5 + 5 + 14 = 24 cards across the two 3.s attempts.
+    - Every 3.s card carries an explicit "DISTINCT FROM &lt;nearest on-disk neighbour&gt;" banner paragraph — the cluster is dense and near-duplication was the main authoring risk.
 - [ ] **§1.7.f** — Cultural/cosmological/ritual/festival (~25: 8 calendars + 8 festival/ritual events + 5 storytelling pipelines + 4 cuisine substrates)
 - [ ] **§1.7.g** — Care/reproduction/household (~15: cram-school systems + marriage systems + healthcare systems + childcare/elderly-care + IVF reproductive economy)
 - [ ] **§1.7.h** — Biophysical/agronomic/material (~22: 8 crops + 3 livestock + 5 water + 4 mining + 2 land/forest)
@@ -103,8 +111,55 @@ Aggregate v0.2 candidates surfaced during Phase 1 here. Per `brief.md` §7: a si
 
 **Detailed log**: `outputs/v0.2-surfaces.md` (full per-card table + cross-card §12.1.6 + id-drift sweeps).
 
+### Corpus-wide findings from session 3.s (2026-08-10) — ESCALATE, not fixed here
+
+These came out of a whole-corpus audit run during 3.s. They are **outside the §1.7.e
+cluster scope and were deliberately NOT fixed**, to avoid corpus-wide edits colliding
+with concurrent sessions. A dedicated remediation session should take them.
+
+1. **~28 dangling coupling `target_id`s are id-drift, not honest `[STUB-target]`s** (~44
+   refs). The validator emits the same soft warning for "target card not authored yet"
+   and "target id typo'd", so real breakage hides in admissible noise. Unambiguous cases
+   include wrong prefix — `machine:silk-spice-route-eastward-1500` (x7) should be
+   `path:...`, `place:venice-1500-maritime-trade` should be `machine:...` — and dropped
+   date suffixes: `machine:microsoft-azure-cloud` (x4) → `-2010`,
+   `machine:foxconn-global-assembly-platform` (x2) → `-1988`,
+   `machine:bytedance-tiktok-algorithm` (x2) → `-2012`, `machine:krupp-armaments` (x2) →
+   `-1811`, `machine:google-deepmind-ai-lab` (x2) → `-2014`,
+   `machine:cloudflare-internet-middleware` → `-2010`, `machine:east-india-company` →
+   `-1600`, `machine:brics-informal-coordination` → `-2009`. Plus word-order drift:
+   `machine:nation-state-westphalian-1648` (x7) → `machine:westphalian-nation-state-1648`,
+   and `machine:royal-navy-mm` → `machine:royal-navy-british-1660`. Total dangling refs
+   corpus-wide: 166 across 137 distinct ids, so roughly a quarter are recoverable typos.
+   **Suggested fix**: add a fuzzy-match check to `validators.py` that HARD-fails when a
+   dangling target is within a small edit distance of an on-disk id, so drift stops
+   being indistinguishable from an intentional stub.
+2. **30 cross-era relations are sitting in intra-era `couplings`.** §12.1.6 is enforced
+   in one direction only (same-era-in-`cross_era_couplings` = 0 corpus-wide, clean), but
+   nothing catches the inverse, so those 30 relations carry no `CrossEraCouplingKind` and
+   are invisible to cross-era analysis. Note this is a **judgment call, not 30 bugs** —
+   several are lineage `precedes`/`successor` links inside a shared `identity_lineage_id`
+   (e.g. `joint-stock-company-mercantile-1602` [MM] ↔ `-industrial-1850` [DM]) where the
+   intra-era field is arguably right. Needs a spec decision before any sweep.
+3. **`heretic_incubation` is materially under-used**: 111 corpus-wide vs 247–295 for each
+   of the other four tension kinds. Consistent with authors treating it as exotic. The
+   3.s dispatch prompts exemplified it explicitly and 3.s cards use it heavily; earlier
+   clusters likely under-report latent-successor tensions and would repay a re-pass.
+4. **4 tension entries parse with `phase: null`** (`bantu-iron-age-expansion-1000bce`,
+   `debian-foundation-lm-instance-1993`, `joint-stock-company-mercantile-1602`,
+   `mutual-aid-network-scale-class`). Parser-tolerated (`phase` is optional), so this is
+   hygiene rather than breakage.
+5. **Process**: this session's **WebSearch budget was already exhausted (200/200) on
+   arrival**, so the mandated citation-verification pass was knowledge-based rather than
+   search-verified. It still caught two real fabrications (see 3.s commit `abd560d`), but
+   a future session that depends on search-verified citations needs the budget raised
+   before it starts.
+
 | Date | Surfacing card(s) | Description | Action (workaround / escalate / defer) |
 |---|---|---|---|
+| 2026-08-10 | All 14 §1.7.e cards authored in 3.s | `Substrate.institutional` still absent; every LM coordination-body card needs it | Workaround `[social, semiotic, cognitive]` + `[STUB-substrate-enum-gap]`; **14-card pattern in one session — strongest v0.2 candidate to date** |
+| 2026-08-10 | Most §1.7.e cards | `Commodity` enum has no value for grant/donor capital, aid finance, cooperative dividends, pledge units, or ritual/facilitation labour | Workaround `commodity: null` + `[STUB]`; defer to v0.2 batched-absorption |
+| 2026-08-10 | open-source-pharma-collective-class | `WallersteinPosition` has no value for a multilateral body (WHO/C-TAP) | Used `contested` + inline note; single-card, defer |
 | 2026-05-25 | 10+ cards (Military-Standing, German-Imperial, Standard-Oil, British-Empire, BoE-Gold, Ford, Container-Shipping, Silk-Route, Amsterdam, Electrical-Grid…) | `Commodity` enum gaps (human-labour, byproduct/CO2, kerosene/gasoline, gilts/banknotes, silk/porcelain/indigo, glass, poly-commodity TEU) | Workaround `commodity: null + [STUB]`; defer to v0.2 batched-absorption |
 | 2026-05-25 | Amazon, Linux, ICANN, OpenAI (4) | `emergence_subtype` field missing on Machine (enum exists at schema.py L386 but not wired to Machine field) | Workaround = value in `description`; defer to v0.2 |
 | 2026-05-25 | German-Imperial (1) | `ModeCode` missing `MIL` military mode | Use `[POL, ORG, LAW]`; defer |
