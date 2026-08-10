@@ -58,9 +58,14 @@ autoresearch:
     # skipped at run time with the head registry's own reason, and the same
     # slate starts running them the day the head lands. Shorthand
     # "head/register@grammar" is also accepted.
+    #
+    # Arm order is budget order: the runner spends `run.max_runnable_cells` on
+    # the first runnable arms and defers the rest, so put the comparison you
+    # most want this round at the top.
     arms:
       - {head: query, grammar: null}
       - {head: query, grammar: causal_chain}
+      - {head: story, register: chronicler, grammar: null}
       - {head: prediction, grammar: null}
       - {head: prophecy, register: seldon, grammar: null}
       - {head: prophecy, register: visionary, grammar: causal_chain}

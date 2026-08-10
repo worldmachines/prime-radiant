@@ -1,6 +1,6 @@
 # Tournament round — `hindcast-1963-2026`
-- run id: `77cb6938b2d7`
-- slate fingerprint: `2274713db1eee962`
+- run id: `322a3d00c4b5`
+- slate fingerprint: `acb5ee3624e8fbac`
 - corpus manifest: `7ba46e5d08a9339f0d9f4e331e82db1f7c5be13f53dd84b549f0185ff6e79913`
 - pivot → target: **1963 → 2026** (hindcast)
 - reasoning model: `@cf/google/gemma-4-26b-a4b-it` · judge model: `claude-opus-5`
@@ -21,6 +21,7 @@ Mean harness-vs-model score gap: **—** (max —). A large gap means the judge 
 | — | `prophecy/visionary@causal_chain` | prophecy@v0.1 | 0/1 | — | — | — | — | — | 0 |
 | — | `query@causal_chain` | trunk_output@v1 | 0/1 | — | — | — | — | — | 0 |
 | — | `query@digest` | trunk_output@v1 | 0/1 | — | — | — | — | — | 0 |
+| — | `story/chronicler@digest` | trunk_output@v1 | 0/1 | — | — | — | — | — | 0 |
 
 **Arms that produced no score, and why:**
 
@@ -29,6 +30,7 @@ Mean harness-vs-model score gap: **—** (max —). A large gap means the judge 
 - `prophecy/visionary@causal_chain` — head_unbuilt: WS1 ledger briefs — the prophecy composer takes a brief (prime movers × tensions × era context) as input, and src/prime_radiant/ledger/ plus the `ledger` Kedro pipeline do not exist yet (plan §6, §10)
 - `query@causal_chain` — judge_unavailable: TypeError: "Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted"
 - `query@digest` — judge_unavailable: TypeError: "Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted"
+- `story/chronicler@digest` — ReadTimeout: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=60.0)
 
 ## 3. Axes
 
@@ -38,11 +40,13 @@ Mean harness-vs-model score gap: **—** (max —). A large gap means the judge 
 | prediction | 0/1 | — | — | 0 |
 | prophecy | 0/2 | — | — | 0 |
 | query | 0/2 | — | — | 0 |
+| story | 0/1 | — | — | 0 |
 
 ### by register
 | register | scored | mean | pass rate | hard fails |
 | --- | --- | --- | --- | --- |
 | (none) | 0/3 | — | — | 0 |
+| chronicler | 0/1 | — | — | 0 |
 | seldon | 0/1 | — | — | 0 |
 | visionary | 0/1 | — | — | 0 |
 
@@ -50,7 +54,7 @@ Mean harness-vs-model score gap: **—** (max —). A large gap means the judge 
 | grammar | scored | mean | pass rate | hard fails |
 | --- | --- | --- | --- | --- |
 | causal_chain | 0/2 | — | — | 0 |
-| digest | 0/3 | — | — | 0 |
+| digest | 0/4 | — | — | 0 |
 
 ## 4. Head availability at run time
 | head | built | waiting on |
@@ -61,18 +65,18 @@ Mean harness-vs-model score gap: **—** (max —). A large gap means the judge 
 | story | yes | — |
 
 ## 5. Cost and what is still owed
-- head runs: **0 live**, 2 from cache, 0.0s wall clock
+- head runs: **1 live**, 2 from cache, 98.4s wall clock
 - judge calls: **0 live**, 0 from cache, 0 needed a JSON repair
-- judgments in the round: 6, of which 1 are calibration replicas
-- cell outcomes: {'ok': 2, 'skipped': 3}
-- judgment outcomes: {'error': 3, 'skipped': 3}
+- judgments in the round: 7, of which 1 are calibration replicas
+- cell outcomes: {'error': 1, 'ok': 2, 'skipped': 3}
+- judgment outcomes: {'error': 4, 'skipped': 3}
 
 ## 6. Cost of the full slate
 | quantity | value |
 | --- | --- |
 | cells_still_owed | 0 |
-| judge_calls_for_full_slate | 3 |
+| judge_calls_for_full_slate | 4 |
 | judgments_still_owed | 0 |
 | measured_mean_seconds_per_head_run | 57.250 |
 | projected_head_run_seconds_for_remainder | 0.000 |
-| runnable_cells_in_slate | 2 |
+| runnable_cells_in_slate | 3 |

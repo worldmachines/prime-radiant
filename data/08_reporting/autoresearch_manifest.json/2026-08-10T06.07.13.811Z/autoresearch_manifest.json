@@ -1,19 +1,20 @@
 {
-  "run_id": "77cb6938b2d7",
+  "run_id": "322a3d00c4b5",
   "harness_version": "ws5-tournament/v1",
   "reasoning_model": "@cf/google/gemma-4-26b-a4b-it",
   "reasoning_provider": "cf_workers",
   "judge_model": "claude-opus-5",
   "slate": {
     "slate_id": "hindcast-1963-2026",
-    "fingerprint": "2274713db1eee962",
-    "cells": 5,
+    "fingerprint": "acb5ee3624e8fbac",
+    "cells": 6,
     "arms": [
       "prediction@digest",
       "prophecy/seldon@digest",
       "prophecy/visionary@causal_chain",
       "query@causal_chain",
-      "query@digest"
+      "query@digest",
+      "story/chronicler@digest"
     ],
     "questions": [
       "Standing in 1963, what becomes of Anglican Church Establishment (1534\u2013present) by 2026? Name the machines that succeed or absorb it, the tensions that carry it there, and what the 2026 world will and will not care about in it."
@@ -77,24 +78,26 @@
     }
   },
   "runs": {
-    "cells": 5,
+    "cells": 6,
     "by_status": {
+      "error": 1,
       "ok": 2,
       "skipped": 3
     },
     "skip_reasons": {
+      "ReadTimeout": 1,
       "head_unbuilt": 3
     },
-    "live_calls": 0,
+    "live_calls": 1,
     "cache_hits": 2,
-    "total_live_seconds": 0.0,
-    "mean_live_seconds": null,
+    "total_live_seconds": 98.4,
+    "mean_live_seconds": 98.4,
     "mean_seconds_per_ok_run": 57.25
   },
   "judging": {
-    "judgments": 6,
+    "judgments": 7,
     "by_status": {
-      "error": 3,
+      "error": 4,
       "skipped": 3
     },
     "live_calls": 0,
@@ -102,6 +105,7 @@
     "repairs": 0,
     "calibration_replicas": 1,
     "skip_reasons": {
+      "ReadTimeout": 1,
       "head_unbuilt": 3,
       "judge_unavailable": 3
     }
@@ -236,6 +240,29 @@
         "judge_unavailable: TypeError: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\""
       ],
       "rank": null
+    },
+    {
+      "arm_id": "story/chronicler@digest",
+      "head": "story",
+      "register": "chronicler",
+      "grammar": "digest",
+      "rubric_id": "trunk_output@v1",
+      "cells": 1,
+      "scored": 0,
+      "mean_score": null,
+      "median_score": null,
+      "min_score": null,
+      "max_score": null,
+      "pass_rate": null,
+      "hard_fail_cells": 0,
+      "hard_fail_codes": {},
+      "outcomes": {
+        "error": 1
+      },
+      "skip_reasons": [
+        "ReadTimeout: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=60.0)"
+      ],
+      "rank": null
     }
   ],
   "axis_rollups": {
@@ -284,6 +311,21 @@
         "outcomes": {
           "error": 2
         }
+      },
+      {
+        "head": "story",
+        "cells": 1,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "error": 1
+        }
       }
     ],
     "register": [
@@ -301,6 +343,21 @@
         "outcomes": {
           "error": 2,
           "skipped": 1
+        }
+      },
+      {
+        "register": "chronicler",
+        "cells": 1,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "error": 1
         }
       },
       {
@@ -353,7 +410,7 @@
       },
       {
         "grammar": "digest",
-        "cells": 3,
+        "cells": 4,
         "scored": 0,
         "mean_score": null,
         "median_score": null,
@@ -363,7 +420,7 @@
         "hard_fail_cells": 0,
         "hard_fail_codes": {},
         "outcomes": {
-          "error": 1,
+          "error": 2,
           "skipped": 2
         }
       }
@@ -374,10 +431,10 @@
     "judgments": 0
   },
   "projection": {
-    "runnable_cells_in_slate": 2,
+    "runnable_cells_in_slate": 3,
     "cells_still_owed": 0,
     "judgments_still_owed": 0,
-    "judge_calls_for_full_slate": 3,
+    "judge_calls_for_full_slate": 4,
     "measured_mean_seconds_per_head_run": 57.25,
     "projected_head_run_seconds_for_remainder": 0.0
   }
