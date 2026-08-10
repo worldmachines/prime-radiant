@@ -1,0 +1,441 @@
+{
+  "run_id": "322a3d00c4b5",
+  "harness_version": "ws5-tournament/v1",
+  "reasoning_model": "@cf/google/gemma-4-26b-a4b-it",
+  "reasoning_provider": "cf_workers",
+  "judge_model": "claude-opus-5",
+  "slate": {
+    "slate_id": "hindcast-1963-2026",
+    "fingerprint": "acb5ee3624e8fbac",
+    "cells": 6,
+    "arms": [
+      "prediction@digest",
+      "prophecy/seldon@digest",
+      "prophecy/visionary@causal_chain",
+      "query@causal_chain",
+      "query@digest",
+      "story/chronicler@digest"
+    ],
+    "questions": [
+      "Standing in 1963, what becomes of Anglican Church Establishment (1534\u2013present) by 2026? Name the machines that succeed or absorb it, the tensions that carry it there, and what the 2026 world will and will not care about in it."
+    ],
+    "pivot_year": 1963,
+    "target_year": 2026,
+    "mode": "hindcast",
+    "corpus_manifest_hash": "7ba46e5d08a9339f0d9f4e331e82db1f7c5be13f53dd84b549f0185ff6e79913"
+  },
+  "head_availability": {
+    "query": {
+      "implemented": true,
+      "missing_dependency": null,
+      "registers": [],
+      "accepts": [
+        "pivot_year"
+      ]
+    },
+    "prediction": {
+      "implemented": false,
+      "missing_dependency": "the WS5 tournament harness \u2014 the six autoresearch node bodies (src/prime_radiant/pipelines/autoresearch/nodes.py) still raise NotImplementedError, and there is no composer prompt beside phase-4-TODO-reasoning/prompts/opus-prediction-judge.md (plan \u00a710)",
+      "registers": [],
+      "accepts": [
+        "pivot_year",
+        "panel"
+      ]
+    },
+    "prophecy": {
+      "implemented": false,
+      "missing_dependency": "WS1 ledger briefs \u2014 the prophecy composer takes a brief (prime movers \u00d7 tensions \u00d7 era context) as input, and src/prime_radiant/ledger/ plus the `ledger` Kedro pipeline do not exist yet (plan \u00a76, \u00a710)",
+      "registers": [
+        "seldon",
+        "delphic",
+        "visionary",
+        "quatrain",
+        "mcluhan",
+        "toffler"
+      ],
+      "accepts": [
+        "register",
+        "pivot_year",
+        "hearer",
+        "panel"
+      ]
+    },
+    "story": {
+      "implemented": true,
+      "missing_dependency": null,
+      "registers": [
+        "wanderer",
+        "chronicler",
+        "historian",
+        "documentarian",
+        "cartographer"
+      ],
+      "accepts": [
+        "register",
+        "pivot_year",
+        "hearer"
+      ]
+    }
+  },
+  "runs": {
+    "cells": 6,
+    "by_status": {
+      "error": 1,
+      "ok": 2,
+      "skipped": 3
+    },
+    "skip_reasons": {
+      "ReadTimeout": 1,
+      "head_unbuilt": 3
+    },
+    "live_calls": 1,
+    "cache_hits": 2,
+    "total_live_seconds": 98.4,
+    "mean_live_seconds": 98.4,
+    "mean_seconds_per_ok_run": 57.25
+  },
+  "judging": {
+    "judgments": 7,
+    "by_status": {
+      "error": 4,
+      "skipped": 3
+    },
+    "live_calls": 0,
+    "cache_hits": 0,
+    "repairs": 0,
+    "calibration_replicas": 1,
+    "skip_reasons": {
+      "ReadTimeout": 1,
+      "head_unbuilt": 3,
+      "judge_unavailable": 3
+    }
+  },
+  "calibration": {
+    "executed": false,
+    "threshold": 0.1,
+    "anchor_pairs": [],
+    "anchor_count": 0,
+    "mean_replica_drift": null,
+    "max_replica_drift": null,
+    "mean_reported_gap": null,
+    "max_reported_gap": null,
+    "trusted": false,
+    "verdict": "NOT RUN \u2014 no anchor was judged twice, so no drift reading exists. Scores in this round are uncalibrated and must not be compared across rounds.",
+    "anchor_cells": [
+      "query@causal_chain#ffcb0db505a635a0"
+    ]
+  },
+  "league_table": [
+    {
+      "arm_id": "prediction@digest",
+      "head": "prediction",
+      "register": null,
+      "grammar": "digest",
+      "rubric_id": "prediction@v0.1/paired",
+      "cells": 1,
+      "scored": 0,
+      "mean_score": null,
+      "median_score": null,
+      "min_score": null,
+      "max_score": null,
+      "pass_rate": null,
+      "hard_fail_cells": 0,
+      "hard_fail_codes": {},
+      "outcomes": {
+        "skipped": 1
+      },
+      "skip_reasons": [
+        "head_unbuilt: the WS5 tournament harness \u2014 the six autoresearch node bodies (src/prime_radiant/pipelines/autoresearch/nodes.py) still raise NotImplementedError, and there is no composer prompt beside phase-4-TODO-reasoning/prompts/opus-prediction-judge.md (plan \u00a710)"
+      ],
+      "rank": null
+    },
+    {
+      "arm_id": "prophecy/seldon@digest",
+      "head": "prophecy",
+      "register": "seldon",
+      "grammar": "digest",
+      "rubric_id": "prophecy@v0.1",
+      "cells": 1,
+      "scored": 0,
+      "mean_score": null,
+      "median_score": null,
+      "min_score": null,
+      "max_score": null,
+      "pass_rate": null,
+      "hard_fail_cells": 0,
+      "hard_fail_codes": {},
+      "outcomes": {
+        "skipped": 1
+      },
+      "skip_reasons": [
+        "head_unbuilt: WS1 ledger briefs \u2014 the prophecy composer takes a brief (prime movers \u00d7 tensions \u00d7 era context) as input, and src/prime_radiant/ledger/ plus the `ledger` Kedro pipeline do not exist yet (plan \u00a76, \u00a710)"
+      ],
+      "rank": null
+    },
+    {
+      "arm_id": "prophecy/visionary@causal_chain",
+      "head": "prophecy",
+      "register": "visionary",
+      "grammar": "causal_chain",
+      "rubric_id": "prophecy@v0.1",
+      "cells": 1,
+      "scored": 0,
+      "mean_score": null,
+      "median_score": null,
+      "min_score": null,
+      "max_score": null,
+      "pass_rate": null,
+      "hard_fail_cells": 0,
+      "hard_fail_codes": {},
+      "outcomes": {
+        "skipped": 1
+      },
+      "skip_reasons": [
+        "head_unbuilt: WS1 ledger briefs \u2014 the prophecy composer takes a brief (prime movers \u00d7 tensions \u00d7 era context) as input, and src/prime_radiant/ledger/ plus the `ledger` Kedro pipeline do not exist yet (plan \u00a76, \u00a710)"
+      ],
+      "rank": null
+    },
+    {
+      "arm_id": "query@causal_chain",
+      "head": "query",
+      "register": null,
+      "grammar": "causal_chain",
+      "rubric_id": "trunk_output@v1",
+      "cells": 1,
+      "scored": 0,
+      "mean_score": null,
+      "median_score": null,
+      "min_score": null,
+      "max_score": null,
+      "pass_rate": null,
+      "hard_fail_cells": 0,
+      "hard_fail_codes": {},
+      "outcomes": {
+        "error": 1
+      },
+      "skip_reasons": [
+        "judge_unavailable: TypeError: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\""
+      ],
+      "rank": null
+    },
+    {
+      "arm_id": "query@digest",
+      "head": "query",
+      "register": null,
+      "grammar": "digest",
+      "rubric_id": "trunk_output@v1",
+      "cells": 1,
+      "scored": 0,
+      "mean_score": null,
+      "median_score": null,
+      "min_score": null,
+      "max_score": null,
+      "pass_rate": null,
+      "hard_fail_cells": 0,
+      "hard_fail_codes": {},
+      "outcomes": {
+        "error": 1
+      },
+      "skip_reasons": [
+        "judge_unavailable: TypeError: \"Could not resolve authentication method. Expected one of api_key, auth_token, or credentials to be set. Or for one of the `X-Api-Key` or `Authorization` headers to be explicitly omitted\""
+      ],
+      "rank": null
+    },
+    {
+      "arm_id": "story/chronicler@digest",
+      "head": "story",
+      "register": "chronicler",
+      "grammar": "digest",
+      "rubric_id": "trunk_output@v1",
+      "cells": 1,
+      "scored": 0,
+      "mean_score": null,
+      "median_score": null,
+      "min_score": null,
+      "max_score": null,
+      "pass_rate": null,
+      "hard_fail_cells": 0,
+      "hard_fail_codes": {},
+      "outcomes": {
+        "error": 1
+      },
+      "skip_reasons": [
+        "ReadTimeout: HTTPSConnectionPool(host='api.cloudflare.com', port=443): Read timed out. (read timeout=60.0)"
+      ],
+      "rank": null
+    }
+  ],
+  "axis_rollups": {
+    "head": [
+      {
+        "head": "prediction",
+        "cells": 1,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "skipped": 1
+        }
+      },
+      {
+        "head": "prophecy",
+        "cells": 2,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "skipped": 2
+        }
+      },
+      {
+        "head": "query",
+        "cells": 2,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "error": 2
+        }
+      },
+      {
+        "head": "story",
+        "cells": 1,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "error": 1
+        }
+      }
+    ],
+    "register": [
+      {
+        "register": "(none)",
+        "cells": 3,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "error": 2,
+          "skipped": 1
+        }
+      },
+      {
+        "register": "chronicler",
+        "cells": 1,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "error": 1
+        }
+      },
+      {
+        "register": "seldon",
+        "cells": 1,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "skipped": 1
+        }
+      },
+      {
+        "register": "visionary",
+        "cells": 1,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "skipped": 1
+        }
+      }
+    ],
+    "grammar": [
+      {
+        "grammar": "causal_chain",
+        "cells": 2,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "error": 1,
+          "skipped": 1
+        }
+      },
+      {
+        "grammar": "digest",
+        "cells": 4,
+        "scored": 0,
+        "mean_score": null,
+        "median_score": null,
+        "min_score": null,
+        "max_score": null,
+        "pass_rate": null,
+        "hard_fail_cells": 0,
+        "hard_fail_codes": {},
+        "outcomes": {
+          "error": 2,
+          "skipped": 2
+        }
+      }
+    ]
+  },
+  "deferred": {
+    "cells": 0,
+    "judgments": 0
+  },
+  "projection": {
+    "runnable_cells_in_slate": 3,
+    "cells_still_owed": 0,
+    "judgments_still_owed": 0,
+    "judge_calls_for_full_slate": 4,
+    "measured_mean_seconds_per_head_run": 57.25,
+    "projected_head_run_seconds_for_remainder": 0.0
+  }
+}

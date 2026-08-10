@@ -1,44 +1,180 @@
-"""Nodes for the autoresearch training-data assembly pipeline.
+"""Node bodies for the `autoresearch` pipeline — the WS5 tournament harness.
 
-Wraps ``prime_radiant.pipelines.autoresearch.assemble_training_data`` —
-see ``docs/CARD_TO_KG.md`` §14.3 for the six-step pipeline.
+Decision E (plan §10) turned these six stubs from a prediction-only loop into
+a **per-head eval harness**. The node *names* are unchanged so the DAG keeps
+its identity; what each one does now is:
 
-v0.1: signatures only.
+======================== =====================================================
+node                     tournament role
+======================== =====================================================
+``select_holdout``       split the corpus at the pivot year: what was visible
+                         then, and what the record says emerged after
+``render_prompt_variants`` assemble the slate — derive questions from the
+                         visible corpus, cross them with the arms
+                         (head × register × path grammar)
+``run_inference_batch``  run each cell through ``trunk.api.ask``, resumably
+``expand_drafts``        expand runs into judge tasks, plus the calibration
+                         replicas that make judge drift measurable
+``score_predictions``    the Opus judge: one call per cell, strict JSON
+``rank_variants``        league table + manifest + markdown report
+======================== =====================================================
+
+Each body is a thin adapter: parameter unpacking, model → JSON records, and
+delegation to :mod:`prime_radiant.autoresearch.harness`. The logic lives there
+so a round can also be driven from a script or a test with no Kedro session.
+
+Testing seam: :data:`ASK_FN` and :data:`JUDGE_CALL` are module-level hooks. Set
+them (a test monkeypatches them) and the nodes run against fakes with no
+network; leave them ``None`` and the nodes build the real trunk call and the
+real Anthropic judge from the parameters.
 """
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable, Mapping, Sequence
+
+from ...autoresearch import harness, report as report_mod
+from ...autoresearch.cells import CellRun, JudgeTask, TournamentCell, Verdict, as_records
+from ...autoresearch.league import to_dataframe
+
+#: Injected ``ask``-alike. ``None`` → the real :func:`trunk.api.ask`.
+ASK_FN: Callable[..., Any] | None = None
+
+#: Injected judge callable. ``None`` → the real Anthropic Opus judge.
+JUDGE_CALL: Any | None = None
 
 
-def select_holdout(cards: list[dict[str, Any]], pivot_year: int) -> tuple[list[dict], list[dict]]:
-    """Cards with t_active_start > pivot_year + DM/LM era become ground truth.
+def _cells(records: Sequence[Mapping[str, Any]]) -> list[TournamentCell]:
+    return [TournamentCell.model_validate(dict(r)) for r in records or []]
 
-    Returns (pre_pivot_subgraph, holdout_set).
+
+def _runs(records: Sequence[Mapping[str, Any]]) -> list[CellRun]:
+    return [CellRun.model_validate(dict(r)) for r in records or []]
+
+
+def select_holdout(
+    cards: Any, params: Mapping[str, Any]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Split the corpus at the pivot year.
+
+    Returns ``(pre_pivot_subgraph, holdout_set)``: the machines a well-informed
+    observer standing at the pivot could see, and the machines the record says
+    emerged between the pivot and the target year. The first seeds the
+    questions; the second is what the judge grades a hindcast against — it is
+    never shown to a head.
     """
-    raise NotImplementedError("CARD_TO_KG §14.3 step 1")
+    return harness.step_holdout(cards, params)
 
 
-def render_prompt_variants(seed_prompts: list[str], k_variants: int) -> list[str]:
-    """Produce N prompt variants from seed prompts via LLM-edit-mutator."""
-    raise NotImplementedError("CARD_TO_KG §14.3 step 2")
+def render_prompt_variants(
+    pre_pivot_subgraph: Sequence[Mapping[str, Any]],
+    holdout_set: Sequence[Mapping[str, Any]],
+    params: Mapping[str, Any],
+) -> list[dict[str, Any]]:
+    """Assemble the slate: questions × arms → tournament cells.
+
+    "Prompt variants" generalised: an arm is ``{head, register, grammar}``, and
+    the grammar axis is plan §16.3's ontological-path comparison. The slate is
+    the full experimental design — no availability or budget filtering happens
+    here, so the same file records what was intended long after a round has run.
+    """
+    return as_records(harness.step_slate(pre_pivot_subgraph, holdout_set, params))
 
 
-def run_inference_batch(variants: list[str], pre_pivot: list[dict], k_runs: int) -> list[dict]:
-    """For each (variant × k), call Gemma 4 with the tool layer enabled."""
-    raise NotImplementedError("CARD_TO_KG §14.3 step 3")
+def run_inference_batch(
+    prompt_variants: Sequence[Mapping[str, Any]], params: Mapping[str, Any]
+) -> list[dict[str, Any]]:
+    """Run each cell through the trunk, resumably.
+
+    Cells whose head is not built are skipped with the registry's own reason;
+    cells past the run budget are deferred with their cache key already
+    computed. Neither is an error — both are recorded outcomes.
+    """
+    return as_records(
+        harness.step_run(_cells(prompt_variants), params, ask_fn=ASK_FN)
+    )
 
 
-def expand_drafts(predictions: list[dict]) -> list[dict]:
-    """Spawn drafter subagent for each request_card_draft call."""
-    raise NotImplementedError("CARD_TO_KG §14.3 step 4")
+def expand_drafts(
+    raw_predictions: Sequence[Mapping[str, Any]],
+    holdout_set: Sequence[Mapping[str, Any]],
+    params: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Expand runs into judge tasks, plus calibration replicas.
+
+    Two things come out: one task per judgeable run (payload assembled, rubric
+    resolved from the head), and a verdict already written for every run that
+    cannot be judged, carrying the reason it could not. Anchor cells are then
+    duplicated at ``replica=1`` so the round can measure its own judge drift
+    before any score is trusted.
+    """
+    tasks, unjudged, anchors = harness.step_expand(
+        _runs(raw_predictions), holdout_set, params
+    )
+    return {
+        "tasks": as_records(tasks),
+        "unjudged": as_records(unjudged),
+        "anchor_cells": list(anchors),
+    }
 
 
-def score_predictions(predictions: list[dict], ground_truth: list[dict], weights: dict) -> list[dict]:
-    """Semantic + structural + capability + Opus plausibility, weighted sum."""
-    raise NotImplementedError("CARD_TO_KG §14.3 step 5")
+def score_predictions(
+    expanded_drafts: Mapping[str, Any], params: Mapping[str, Any]
+) -> list[dict[str, Any]]:
+    """Judge every task with Opus — one call per cell, strict JSON, one repair.
+
+    Cached judgments are free; judgments past ``max_calls`` are deferred rather
+    than dropped. The harness recomputes each weighted score from the returned
+    dimensions instead of trusting the model's own aggregate.
+    """
+    tasks = [
+        JudgeTask.model_validate(dict(r))
+        for r in (expanded_drafts or {}).get("tasks", [])
+    ]
+    unjudged = [
+        Verdict.model_validate(dict(r))
+        for r in (expanded_drafts or {}).get("unjudged", [])
+    ]
+    verdicts = harness.step_judge(tasks, params, judge_call=JUDGE_CALL)
+    return as_records(unjudged + verdicts)
 
 
-def rank_variants(scores: list[dict]) -> dict:
-    """Top quartile retained, bottom quartile mutated. Returns best_prompt + manifest."""
-    raise NotImplementedError("CARD_TO_KG §14.3 step 6")
+def rank_variants(
+    prediction_scores: Sequence[Mapping[str, Any]],
+    prompt_variants: Sequence[Mapping[str, Any]],
+    raw_predictions: Sequence[Mapping[str, Any]],
+    expanded_drafts: Mapping[str, Any],
+    params: Mapping[str, Any],
+) -> tuple[Any, dict[str, Any], str]:
+    """League table, manifest, and the round's markdown report.
+
+    Ranks arms by mean score and rolls the arms up along each axis
+    independently (head, register, path grammar) — the prophecy head's slate
+    stays unsynthesised, and "which grammar wins" is answered from the same
+    round rather than a separate one.
+    """
+    verdicts = [Verdict.model_validate(dict(r)) for r in prediction_scores or []]
+    manifest = harness.build_manifest(
+        cells=_cells(prompt_variants),
+        runs=_runs(raw_predictions),
+        verdicts=verdicts,
+        params=params,
+        anchors=list((expanded_drafts or {}).get("anchor_cells", [])),
+    )
+    return (
+        to_dataframe(manifest["league_table"]),
+        manifest,
+        report_mod.render_report(manifest),
+    )
+
+
+__all__ = [
+    "ASK_FN",
+    "JUDGE_CALL",
+    "expand_drafts",
+    "rank_variants",
+    "render_prompt_variants",
+    "run_inference_batch",
+    "score_predictions",
+    "select_holdout",
+]

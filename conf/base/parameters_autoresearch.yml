@@ -1,0 +1,124 @@
+# Kedro parameters for the `autoresearch` pipeline (WS5 — tournament harness).
+# Spec: docs/PLAN_TRUNK_AND_HEADS.md §10 (decision E) + §16.3 (grammar axis).
+#
+# Defaults are deliberately SMALL. `kedro run --pipeline=autoresearch` on a
+# clean cache spends 2 Gemma calls and 3 Opus calls; on a warm cache it spends
+# nothing. Scaling up is two numbers: `slate.max_questions` and the two budgets
+# (`run.max_runnable_cells`, `judge.max_calls`).
+#
+# Nothing here is secret. The Gemma side reads CF_AI_TOKEN via the trunk's
+# reasoning adapter; the judge reads ANTHROPIC_API_KEY via the Anthropic SDK.
+# A missing credential is recorded as a skipped judgment, not a crash.
+
+autoresearch:
+  # --- the hindcast instance ---------------------------------------------- #
+  # The canonical first slate (plan §10): 1963 -> 2026, the anti-Jetsons
+  # hindcast. Standing in 1963, the Jetsons bet that 2062 would care about the
+  # same things 1963 did, with better appliances. The tournament asks whether
+  # the trunk does better.
+  #
+  # Other instances named in the plan, runnable by changing these two numbers
+  # (and re-running: the cache is keyed on the cell, so nothing is re-spent):
+  #   1945 -> 2000  (memex),  1995 -> 2025 (vs Rao's essays), 1500 -> 1600
+  #   (Venice; set holdout.eras to [MM]).
+  pivot_year: 1963
+  target_year: 2026
+
+  holdout:
+    # Eras a post-pivot card must belong to to count as "the record". DM/LM for
+    # a 1963 pivot; MM for the Venice instance.
+    eras: [DM, LM]
+    # Caps on the persisted split. null = keep everything.
+    max_visible_rows: null
+    max_holdout_rows: null
+
+  # --- the slate ----------------------------------------------------------- #
+  slate:
+    id: hindcast-1963-2026
+    # Questions are derived from the corpus, not written by hand: the most
+    # current machines visible at the pivot become the subjects, ranked (never
+    # sampled) so the same corpus yields the same slate forever.
+    max_questions: 1
+    # Only consider subjects at or above this currency index at the pivot.
+    min_subject_currency: 0.0
+    # Restrict subjects to these eras ([] = any).
+    subject_eras: []
+    # null -> autoresearch.slate.DEFAULT_QUESTION_TEMPLATE. Placeholders:
+    # {subject}, {pivot_year}, {target_year}.
+    question_template: null
+    # How many post-pivot cards travel into the judge payload as the target
+    # year's record.
+    ground_truth_ids: 24
+
+    # An arm is {head, register, grammar}; the slate is questions x arms.
+    # `grammar: null` is the control condition (the trunk's digest assembler),
+    # not an absence — plan §16.3 compares grammars against it.
+    #
+    # Arms whose head is not built yet are KEPT here on purpose: they are
+    # skipped at run time with the head registry's own reason, and the same
+    # slate starts running them the day the head lands. Shorthand
+    # "head/register@grammar" is also accepted.
+    #
+    # Arm order is budget order: the runner spends `run.max_runnable_cells` on
+    # the first runnable arms and defers the rest, so put the comparison you
+    # most want this round at the top.
+    arms:
+      - {head: query, grammar: null}
+      - {head: query, grammar: causal_chain}
+      - {head: story, register: chronicler, grammar: null}
+      - {head: prediction, grammar: null}
+      - {head: prophecy, register: seldon, grammar: null}
+      - {head: prophecy, register: visionary, grammar: causal_chain}
+
+  # --- running cells through the trunk ------------------------------------- #
+  run:
+    enabled: true
+    # Live-call budget per pipeline run. Cache hits and skips are free and do
+    # NOT consume it; only a cell that reaches ask() does. Surplus runnable
+    # cells come back `deferred` with their cache key computed, so raising this
+    # and re-running resumes rather than restarts.
+    max_runnable_cells: 2
+    # null -> the `reasoning:` block's max_turns.
+    max_turns: 6
+    # Context budget for the default (digest) assembler and for the path packer.
+    digest_char_budget: 40000
+    path_char_budget: 24000
+    # A grammar that binds nothing falls back to the corpus index. Recorded in
+    # the sidecar either way — a path-conditioned answer must never silently
+    # become an unconditioned one.
+    path_fallback_to_digest: true
+    write_trace: true
+    cache_enabled: true
+    cache_dir: data/07_model_output/autoresearch/cache
+
+  # --- the Opus judge ------------------------------------------------------ #
+  judge:
+    enabled: true
+    # CLAUDE.md: "Claude Opus via the Anthropic SDK for autoresearch judge
+    # scoring". Part of every judgment's cache key, so changing it re-judges.
+    model: claude-opus-5
+    # Thinking is on by default on this model and max_tokens caps thinking +
+    # response together — a tight budget truncates the verdict.
+    max_tokens: 8000
+    effort: high
+    timeout: 600
+    # Budget per pipeline run, counted in JUDGMENTS (calibration replicas
+    # included). A judgment that needs a JSON repair rides along with its own
+    # budget unit — at most two API calls, never a second judgment's worth.
+    max_calls: 3
+    answer_chars: 24000
+    ground_truth_rows: 24
+    cache_enabled: true
+    cache_dir: data/07_model_output/autoresearch/cache
+
+  # --- judge calibration --------------------------------------------------- #
+  # Both rubrics (prediction §6, prophecy §6) say to calibrate before trusting
+  # scores. The always-on half of that: judge a few anchor cells twice and
+  # measure the spread. anchor_count: 0 disables it — and the report then says
+  # the round is uncalibrated rather than quietly implying it is not.
+  calibration:
+    anchor_count: 1
+    replicas: 2
+    # Below the prophecy rubric's 0.15 discrimination band: drift that large
+    # would swamp the signal that band is meant to detect.
+    drift_threshold: 0.10
