@@ -771,7 +771,10 @@ button.btn:disabled { opacity: 0.4; cursor: not-allowed; }
   font-weight: 600;
   color: var(--ink);
 }
-.badge {
+/* Not `.badge` — the shared stylesheet owns that name for status pills, and a
+   verdict on a quotation is not a status. */
+.attribution {
+  display: inline-block;
   font-family: var(--ff-data);
   font-size: var(--fs-micro);
   letter-spacing: 0.04em;
@@ -780,15 +783,15 @@ button.btn:disabled { opacity: 0.4; cursor: not-allowed; }
   color: var(--ink-mute);
   white-space: nowrap;
 }
-.badge[data-attribution="quoted"] { color: var(--ink-soft); border-color: var(--signal-dim); }
-.badge[data-attribution="paraphrase"] { border-style: dashed; border-color: var(--signal-dim); }
-.badge[data-attribution="misattributed"] {
+.attribution[data-attribution="quoted"] { color: var(--ink-soft); border-color: var(--signal-dim); }
+.attribution[data-attribution="paraphrase"] { border-style: dashed; border-color: var(--signal-dim); }
+.attribution[data-attribution="misattributed"] {
   border-style: dashed;
   border-color: var(--tension-loading);
   color: var(--tension-loading);
 }
-.badge[data-attribution="unattributable"],
-.badge[data-attribution="unknown_lens"] {
+.attribution[data-attribution="unattributable"],
+.attribution[data-attribution="unknown_lens"] {
   border-style: dashed;
   border-color: var(--tension-rupturing);
   color: var(--tension-rupturing);

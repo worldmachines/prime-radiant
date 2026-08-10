@@ -9,6 +9,12 @@
  *
  *   node tests/fixtures/dom_smoke.mjs
  *
+ * app.js has no imports or exports and its only top-level effect is init(),
+ * so a scenario is one `new Function(source)()` against a fresh stub. Three of
+ * them run here: a trunk that offers WS6 lenses, one that does not, and one
+ * where the selected head refuses panels. The last two exist because the page
+ * must degrade to exactly its pre-WS6 self, not to a half-drawn control.
+ *
  * Exits non-zero with a diagnosis on failure.
  */
 
@@ -21,189 +27,588 @@ const root = join(here, "..", "..");
 
 const html = readFileSync(join(root, "site/inquiry/index.html"), "utf8");
 const source = readFileSync(join(root, "site/inquiry/app.js"), "utf8");
-const story = JSON.parse(
-  readFileSync(join(here, "live_ask_story_wanderer_amsterdam_1650.json"), "utf8"),
-);
-const query = JSON.parse(
-  readFileSync(join(here, "live_ask_query_amsterdam_1650.json"), "utf8"),
-);
+const load = (name) => JSON.parse(readFileSync(join(here, name), "utf8"));
+
+const story = load("live_ask_story_wanderer_amsterdam_1650.json");
+const query = load("live_ask_query_amsterdam_1650.json");
+// Derived from the first live panel run; see the commit that added it.
+const panelResult = load("live_ask_panel_platform_economy.json");
+const PANEL = panelResult.sidecar.panel;
 
 // --- the ids and classes the markup actually provides ----------------------
 const idsInMarkup = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
 
+// --- scoring ---------------------------------------------------------------
+let passed = 0;
+const fail = (msg) => {
+  console.error(`FAIL: ${msg}`);
+  process.exitCode = 1;
+};
+const ok = (msg) => {
+  passed += 1;
+  console.log(`  ok  ${msg}`);
+};
+const check = (cond, good, bad) => (cond ? ok(good) : fail(bad));
+
 // --- a DOM small enough to read, large enough to run the page --------------
-const listeners = new Map(); // element -> {event: [fn]}
-const missing = new Set();
+// Rebuilt per scenario so listeners, ids and created elements never leak from
+// one run of app.js into the next.
+function newDom() {
+  const listeners = new Map();
+  const missing = new Set();
+  const created = [];
+  const byId = new Map();
+  const loose = new Map();
 
-function makeEl(tag = "div", id = "") {
-  const el = {
-    tagName: tag.toUpperCase(),
-    id,
-    dataset: {},
-    style: {},
-    children: [],
-    hidden: false,
-    disabled: false,
-    value: "",
-    textContent: "",
-    _html: "",
-    get innerHTML() { return this._html; },
-    set innerHTML(v) { this._html = String(v); },
-    classList: {
-      _s: new Set(),
-      add(c) { this._s.add(c); },
-      remove(c) { this._s.delete(c); },
-      toggle(c, on) { on ? this._s.add(c) : this._s.delete(c); },
-      contains(c) { return this._s.has(c); },
-    },
-    setAttribute() {},
-    getAttribute() { return null; },
-    appendChild(c) { this.children.push(c); return c; },
-    addEventListener(ev, fn) {
-      if (!listeners.has(this)) listeners.set(this, {});
-      (listeners.get(this)[ev] ||= []).push(fn);
-    },
-    focus() {},
-    scrollIntoView() {},
-    querySelector() { return null; },
-    querySelectorAll() { return []; },
-  };
-  return el;
-}
-
-const byId = new Map();
-function getEl(id) {
-  if (!idsInMarkup.has(id)) missing.add(id);
-  if (!byId.has(id)) byId.set(id, makeEl("div", id));
-  return byId.get(id);
-}
-
-// Stable collections: querySelectorAll must return the SAME elements each
-// call, or listeners bound on the first call are lost.
-const bands = [];
-const heads = ["query", "story"].map((h) => {
-  const el = makeEl("button");
-  el.dataset.head = h;
-  return el;
-});
-const loose = new Map();
-const lookup = (sel) => {
-  if (!loose.has(sel)) loose.set(sel, makeEl("div"));
-  return loose.get(sel);
-};
-
-globalThis.document = {
-  getElementById: getEl,
-  createElement: (t) => {
-    const el = makeEl(t);
-    if (t === "button") bands.push(el);
+  function makeEl(tag = "div", id = "") {
+    const el = {
+      tagName: tag.toUpperCase(),
+      id,
+      dataset: {},
+      style: {},
+      attrs: {},
+      children: [],
+      hidden: false,
+      disabled: false,
+      value: "",
+      textContent: "",
+      _html: "",
+      get innerHTML() { return this._html; },
+      set innerHTML(v) { this._html = String(v); },
+      classList: {
+        _s: new Set(),
+        add(c) { this._s.add(c); },
+        remove(c) { this._s.delete(c); },
+        toggle(c, on) { on ? this._s.add(c) : this._s.delete(c); },
+        contains(c) { return this._s.has(c); },
+      },
+      setAttribute(k, v) { this.attrs[k] = String(v); },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      appendChild(c) { this.children.push(c); return c; },
+      addEventListener(ev, fn) {
+        if (!listeners.has(this)) listeners.set(this, {});
+        (listeners.get(this)[ev] ||= []).push(fn);
+      },
+      focus() {},
+      scrollIntoView() {},
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+    };
     return el;
-  },
-  querySelector: lookup,
-  querySelectorAll: (sel) => {
-    if (sel === ".head") return heads;
-    if (sel === ".band") return bands;
-    return [];
-  },
-};
+  }
 
-const click = (el) => (listeners.get(el)?.click || []).forEach((fn) => fn({ preventDefault() {} }));
-globalThis.location = { hostname: "127.0.0.1", port: "8643", origin: "http://127.0.0.1:8643", search: "" };
+  function getEl(id) {
+    if (!idsInMarkup.has(id)) missing.add(id);
+    if (!byId.has(id)) byId.set(id, makeEl("div", id));
+    return byId.get(id);
+  }
+
+  // Stable collections: querySelectorAll must return the SAME elements each
+  // call, or listeners bound on the first call are lost.
+  const heads = ["query", "story", "prophecy"].map((h) => {
+    const el = makeEl("button");
+    el.dataset.head = h;
+    return el;
+  });
+
+  // Enough of a selector engine for the two forms app.js uses: a class, and
+  // an attribute-presence test on a data- attribute.
+  const matches = (sel) => {
+    if (sel.startsWith("[data-")) {
+      const key = sel
+        .slice(6, -1)
+        .replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+      return (el) => el.dataset[key] !== undefined;
+    }
+    if (sel.startsWith(".")) {
+      const want = sel.slice(1);
+      return (el) =>
+        String(el.className || "").split(/\s+/).includes(want) ||
+        el.classList.contains(want);
+    }
+    return () => false;
+  };
+
+  const document = {
+    getElementById: getEl,
+    createElement: (t) => {
+      const el = makeEl(t);
+      created.push(el);
+      return el;
+    },
+    querySelector: (sel) => {
+      if (!loose.has(sel)) loose.set(sel, makeEl("div"));
+      return loose.get(sel);
+    },
+    querySelectorAll: (sel) => {
+      if (sel === ".head") return heads;
+      return created.filter(matches(sel));
+    },
+  };
+
+  const fire = (el, ev) =>
+    (listeners.get(el)?.[ev] || []).forEach((fn) => fn({ preventDefault() {} }));
+
+  return { document, getEl, heads, created, listeners, missing, fire };
+}
+
+globalThis.location = {
+  hostname: "127.0.0.1",
+  port: "8643",
+  origin: "http://127.0.0.1:8643",
+  search: "",
+};
 globalThis.localStorage = {
   _m: new Map(),
   getItem(k) { return this._m.get(k) ?? null; },
   setItem(k, v) { this._m.set(k, v); },
 };
 
-let lastAsk = null;
-globalThis.fetch = async (url, opts) => {
-  const u = String(url);
-  if (u.endsWith("/api/health")) {
-    return { ok: true, json: async () => ({ cards: 338, nodes: 11781, edges: 28889, model: "@cf/google/gemma-4-26b-a4b-it", corpus_manifest_hash: "76ba876ce33534da" }) };
-  }
-  if (u.endsWith("/api/ask")) {
-    lastAsk = JSON.parse(opts.body);
-    return { ok: true, json: async () => (lastAsk.head === "story" ? story : query) };
-  }
-  if (u.endsWith("onboarding.json")) return { ok: false };
-  throw new Error(`unexpected fetch: ${u}`);
-};
+// --- what a WS6-capable /api/health says -----------------------------------
+// Shape and values are the trunk's: panel_lens_catalogue() for the roster,
+// HEADS[*].accepts for the capability flag, panel.max_lenses from parameters.
+const LENS_ROSTER = [
+  { key: "material", title: "The material lens", prior: "Energy and matter decide.", lineage: "Smil; DeLanda" },
+  { key: "institutional", title: "The institutional lens", prior: "Rules and succession decide.", lineage: "North; Ostrom; Scott" },
+  { key: "insurgent", title: "The insurgent lens", prior: "The heretic machines decide.", lineage: "Rao" },
+  { key: "cyclical", title: "The cyclical lens", prior: "Secular cycles decide.", lineage: "Turchin; Tainter" },
+  { key: "positional", title: "The positional lens", prior: "Position in the world-system decides.", lineage: "Wallerstein; Braudel" },
+  { key: "mediational", title: "The mediational lens", prior: "Obligatory passage points decide.", lineage: "Latour" },
+];
 
-// --- run the page ----------------------------------------------------------
-const fail = (msg) => { console.error(`FAIL: ${msg}`); process.exitCode = 1; };
-const ok = (msg) => console.log(`  ok  ${msg}`);
+const healthBase = () => ({
+  ok: true,
+  cards: 338,
+  nodes: 11781,
+  edges: 28889,
+  model: "@cf/google/gemma-4-26b-a4b-it",
+  corpus_manifest_hash: "76ba876ce33534da",
+  heads: {
+    query: { accepts: ["pivot_year", "panel"], registers: [] },
+    story: { accepts: ["register", "pivot_year", "hearer", "panel"], registers: [] },
+    prophecy: { accepts: ["register", "pivot_year", "hearer", "panel"], registers: [] },
+  },
+  lenses: LENS_ROSTER,
+  panel: { max_lenses: 4, min_lenses: 2, aliases: { braudelian: "positional" } },
+});
 
-try {
-  // app.js is a module with no imports/exports, so a function wrapper is a
-  // faithful enough scope for it.
-  new Function(source)();
-} catch (err) {
-  fail(`app.js threw on load: ${err.stack}`);
-  process.exit(1);
+// --- one scenario ----------------------------------------------------------
+function scenario(health) {
+  const dom = newDom();
+  globalThis.document = dom.document;
+  const sent = [];
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.endsWith("/api/health")) {
+      if (!health) throw new Error("health down");
+      return { ok: true, json: async () => health };
+    }
+    if (u.endsWith("onboarding.json")) return { ok: false };
+    throw new Error(`unexpected fetch: ${u}`);
+  };
+  // /api/ask needs the request in hand to choose a fixture, so it is layered
+  // on after the health call is wired.
+  const fetchHealth = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const u = String(url);
+    if (!u.endsWith("/api/ask")) return fetchHealth(url, opts);
+    const body = JSON.parse(opts.body);
+    sent.push(body);
+    const reply = body.panel ? panelResult : body.head === "story" ? story : query;
+    return { ok: true, json: async () => reply };
+  };
+
+  try {
+    new Function(source)();
+  } catch (err) {
+    fail(`app.js threw on load: ${err.stack}`);
+    process.exit(1);
+  }
+  return { ...dom, sent, last: () => sent[sent.length - 1] };
 }
+
+const settle = () => new Promise((r) => setTimeout(r, 20));
+
+// ===========================================================================
+// Scenario 1 — a trunk that offers lenses
+// ===========================================================================
+console.log("\n── scenario: a trunk with the WS6 lens roster ──");
+const s1 = scenario(healthBase());
 ok("app.js loads and init() runs");
+await settle();
 
-await new Promise((r) => setTimeout(r, 20)); // let checkHealth settle
+check(
+  s1.missing.size === 0,
+  "every getElementById target exists in index.html",
+  `app.js asks for ids the markup does not define: ${[...s1.missing].join(", ")}`
+);
+check(
+  /8787/.test(source),
+  "dev fallback endpoint is the trunk server",
+  "no dev fallback to the trunk port found"
+);
 
-if (missing.size) {
-  fail(`app.js asks for ids the markup does not define: ${[...missing].join(", ")}`);
-} else {
-  ok("every getElementById target exists in index.html");
+const $1 = s1.getEl;
+const chips = () => s1.document.querySelectorAll("[data-lens]");
+const chipOn = (el) => el.classList.contains("is-on");
+const chipsOn = () => chips().filter(chipOn);
+const clickChip = (i) => s1.fire(chips()[i], "click");
+
+// --- the chip row is built from the registry, not from a copy of it --------
+check(
+  $1("lenses").hidden === false,
+  "lens row appears once /api/health reports a roster",
+  "lens row stayed hidden under a head that accepts a panel"
+);
+check(
+  chips().length === LENS_ROSTER.length,
+  `${chips().length} chips built, one per registered lens`,
+  `expected ${LENS_ROSTER.length} chips, got ${chips().length}`
+);
+check(
+  chips()[0].innerHTML.includes("The material lens") &&
+    chips()[0].innerHTML.includes("Energy and matter decide."),
+  "a chip carries its lens title and its prior",
+  "a chip is missing the registry's title or prior"
+);
+check(
+  chips()[0].getAttribute("aria-pressed") === "false",
+  "chips start unpressed",
+  `chip aria-pressed is ${chips()[0].getAttribute("aria-pressed")}`
+);
+check(
+  $1("lens-count").textContent === "0 / 4",
+  "the count reads 0 / 4 from panel.max_lenses",
+  `count reads "${$1("lens-count").textContent}"`
+);
+
+// --- floor: one lens is not a panel ----------------------------------------
+clickChip(0);
+check(
+  chipsOn().length === 1 && chips()[0].getAttribute("aria-pressed") === "true",
+  "clicking a chip selects it",
+  "clicking a chip did not select it"
+);
+check(
+  /not a\s*\n?\s*panel|reading, not a/.test($1("lens-note").innerHTML),
+  "one lens is named as a reading rather than a panel",
+  `the note does not say a single lens is not a panel: ${$1("lens-note").innerHTML}`
+);
+
+$1("question").value = "What ends the platform economy?";
+const submitFn = s1.listeners.get($1("ask-form"))?.submit?.[0];
+if (!submitFn) fail("no submit handler bound to #ask-form");
+await submitFn({ preventDefault() {} });
+await settle();
+
+check(
+  s1.last() && !("panel" in s1.last()),
+  "a single selected lens is not sent as a panel",
+  `request carried panel=${JSON.stringify(s1.last()?.panel)} with one lens selected`
+);
+check(
+  $1("panel").hidden === true,
+  "a response with no sidecar.panel leaves the branch map hidden",
+  "the branch map rendered for a response that has no panel"
+);
+
+// --- cap: the fifth selection is refused, not silently truncated -----------
+[1, 2, 3, 4].forEach(clickChip);
+check(
+  chipsOn().length === 4,
+  "the cap holds at 4 selected lenses",
+  `${chipsOn().length} lenses selected past a cap of 4`
+);
+check(
+  $1("lens-count").textContent === "4 / 4" &&
+    $1("lens-count").classList.contains("is-cap"),
+  "the count marks itself at the cap",
+  `count reads "${$1("lens-count").textContent}" at the cap`
+);
+check(
+  chips()[5].getAttribute("aria-disabled") === "true",
+  "an unselected chip is disabled once the cap is reached",
+  "chips past the cap are still offered as selectable"
+);
+check(
+  /4 lenses/.test($1("lens-note").innerHTML) && /5 model calls/.test($1("lens-note").innerHTML),
+  "the note prices the panel at N lenses + 1 synthesis",
+  `the note does not price the panel: ${$1("lens-note").innerHTML}`
+);
+
+// --- a panel of three ------------------------------------------------------
+clickChip(3); // deselect: material, institutional, insurgent remain
+check(
+  chipsOn().length === 3,
+  "clicking a selected chip deselects it",
+  "a selected chip did not toggle off"
+);
+
+await submitFn({ preventDefault() {} });
+await settle();
+
+const askedWith = s1.last();
+check(
+  Array.isArray(askedWith.panel) && askedWith.panel.length === 3,
+  `request body carries panel: ${JSON.stringify(askedWith.panel)}`,
+  `request body panel is ${JSON.stringify(askedWith?.panel)}`
+);
+check(
+  askedWith.panel.join(",") === "material,institutional,insurgent",
+  "the panel is sent in selection order, as lens keys",
+  `panel keys are ${JSON.stringify(askedWith.panel)}`
+);
+check(
+  askedWith.head === "query" && askedWith.question,
+  "the rest of the request is unchanged by the panel",
+  "the panel disturbed the head or the question"
+);
+
+// --- the branch map --------------------------------------------------------
+check($1("panel").hidden === false, "the branch map renders", "the branch map stayed hidden");
+
+const spine = $1("panel-spine").innerHTML;
+check(
+  (spine.match(/class="spine__point"/g) || []).length === PANEL.consensus.length,
+  `consensus spine lists all ${PANEL.consensus.length} points`,
+  "the spine dropped a consensus point"
+);
+check(
+  /data-attribution="synthesis_only"/.test(spine) &&
+    /synthesist speaking/.test(spine),
+  "a synthesis_only point is marked as the synthesist speaking, not the lenses",
+  "a synthesis_only consensus point is not visibly attributed to the synthesist"
+);
+check(
+  /data-attribution="supported"/.test(spine) && /conceded by/.test(spine),
+  "a supported point names the lenses that conceded it",
+  "a supported consensus point does not name its lenses"
+);
+
+const branches = $1("panel-branches").innerHTML;
+check(
+  (branches.match(/class="branch"/g) || []).length === PANEL.branches.length,
+  `${PANEL.branches.length} branch cards rendered`,
+  "a branch was dropped"
+);
+check(
+  branches.includes(PANEL.branches[0].question_point.slice(0, 40)),
+  "each branch leads with its question_point",
+  "a branch is missing its question_point"
+);
+for (const verdict of ["quoted", "paraphrase", "misattributed", "unattributable"]) {
+  check(
+    branches.includes(`class="attribution" data-attribution="${verdict}"`),
+    `the ${verdict} attribution badge is shown`,
+    `the ${verdict} attribution badge was hidden`
+  );
 }
+check(
+  /class="position__lens">The institutional lens/.test(branches),
+  "a position names its lens by the registry's title",
+  "a position does not name its lens"
+);
+check(
+  /Dropped: machine:visa-mastercard-payment-rails/.test(branches),
+  "a citation the lens run never made is shown as dropped",
+  "a rejected citation was silently hidden"
+);
+check(
+  /class="discriminator"[\s\S]*What would settle it/.test(branches) &&
+    branches.includes(PANEL.branches[0].discriminator.slice(0, 40)),
+  "the discriminator is set apart under its branch",
+  "the discriminator is missing or not set apart"
+);
+check(
+  /class="discriminator is-missing"/.test(branches) &&
+    /Nothing to settle it/.test(branches),
+  "a branch with no discriminator says so rather than looking complete",
+  "a discriminator-less branch renders as though it had one"
+);
 
-// endpoint selection: served from :8643, so the trunk's own port is the base
-const base = source.match(/8787/) ? "http://127.0.0.1:8787" : null;
-if (!base) fail("no dev fallback to the trunk port found");
-else ok("dev fallback endpoint is the trunk server");
+const runs = $1("panel-runs").innerHTML;
+check(
+  (runs.match(/<details class="lens-run">/g) || []).length === 3,
+  "each surviving lens gets its own disclosure",
+  `expected 3 per-lens disclosures, got ${(runs.match(/<details class="lens-run">/g) || []).length}`
+);
+check(
+  /class="lens-run__prose voice"><p>/.test(runs),
+  "a lens's own answer renders as prose inside its disclosure",
+  "a lens's answer did not render as paragraphs"
+);
+check(
+  !/\[cite_machine:/.test(runs),
+  "no raw [cite_machine:…] marker leaks out of a lens run",
+  "a raw citation marker leaked into a lens run"
+);
+check(
+  (runs.match(/class="mark"/g) || []).length > 0,
+  `lens citations use the page's numbered reference marks (${(runs.match(/class="mark"/g) || []).length})`,
+  "lens citations did not use the numbered reference treatment"
+);
+check(
+  /class="lens-run__atlas" href="\/atlas\/\?/.test(runs),
+  "each lens run links to its own Atlas view",
+  "a lens run is missing its atlas_view link"
+);
 
-// --- drive a story submit --------------------------------------------------
-const form = getEl("ask-form");
-const submitFn = listeners.get(form)?.submit?.[0];
-if (!submitFn) {
-  fail("no submit handler bound to #ask-form");
-} else {
-  // Switch to the Story head the way a reader would, then send.
-  click(heads[1]);
-  if (getEl("send").textContent !== "Compose") fail("the Story head did not relabel the send button");
-  else ok("Story head selected; send button reads 'Compose'");
-  if (getEl("succession").hidden !== false) fail("the narrator axis stayed hidden under the Story head");
-  else ok("narrator axis revealed under the Story head");
+check(
+  $1("panel-failed").hidden === false &&
+    /The material lens/.test($1("panel-failed-list").innerHTML) &&
+    /produced no answer/.test($1("panel-failed-list").innerHTML),
+  "a lens that produced no answer is shown as a failure, with its reason",
+  "a failed lens rendered as a silent absence"
+);
+check(
+  /4 model calls/.test($1("panel-cost").textContent) &&
+    /max_lenses = 4/.test($1("panel-cost").textContent),
+  `the cost line reads "${$1("panel-cost").textContent}"`,
+  `the cost line does not state the model calls: ${$1("panel-cost").textContent}`
+);
+check(
+  /5 positions checked/.test($1("panel-faith").textContent) &&
+    /1 of 2 forks carry a discriminator/.test($1("panel-faith").textContent),
+  "the faithfulness line counts positions and discriminators",
+  `faithfulness line reads "${$1("panel-faith").textContent}"`
+);
+check(
+  /Panel of 3/.test($1("answer-stamp").innerHTML),
+  "the answer stamp says a panel produced this",
+  "the stamp does not mark the answer as a panel's"
+);
+check(
+  $1("atlas-bar").href === panelResult.sidecar.atlas_view,
+  "the panel's union atlas_view drives the View in Atlas bar",
+  `atlas bar points at ${$1("atlas-bar").href}`
+);
+check(
+  (($1("cited-list").innerHTML.match(/class="cite"/g) || []).length) ===
+    panelResult.cited_card_ids.length,
+  `all ${panelResult.cited_card_ids.length} union citations are listed`,
+  "the union citation list is short"
+);
 
-  getEl("question").value = "Tell the story of a rope-maker's daughter.";
-  // No narrator pinned, so the year (1650) chooses one.
-  await submitFn({ preventDefault() {} });
-  await new Promise((r) => setTimeout(r, 20));
+// --- back to a single head: the page must be exactly its old self ----------
+[0, 1, 2].forEach(clickChip);
+check(
+  chipsOn().length === 0 && $1("lens-count").textContent === "0 / 4",
+  "the panel clears back to none",
+  "clearing the panel left lenses selected"
+);
 
-  if (!lastAsk) fail("no /api/ask request was made");
-  else ok(`request sent: ${JSON.stringify(lastAsk)}`);
+s1.fire(s1.heads[1], "click"); // Story
+check(
+  $1("send").textContent === "Compose",
+  "Story head selected; send button reads 'Compose'",
+  "the Story head did not relabel the send button"
+);
+check(
+  $1("succession").hidden === false,
+  "narrator axis revealed under the Story head",
+  "the narrator axis stayed hidden under the Story head"
+);
+check(
+  $1("lenses").hidden === false,
+  "the lens row stays available under Story, which also accepts a panel",
+  "the lens row vanished under a head that accepts a panel"
+);
 
-  const body = getEl("answer-body").innerHTML;
-  if (!body.includes("<p>")) fail("answer body was not rendered as paragraphs");
-  else ok("prose rendered into paragraphs");
+$1("question").value = "Tell the story of a rope-maker's daughter.";
+await submitFn({ preventDefault() {} });
+await settle();
 
-  if (!/class="mark"/.test(body)) fail("citation markers were not turned into reference marks");
-  else ok(`reference marks rendered (${(body.match(/class="mark"/g) || []).length})`);
+check(
+  !("panel" in s1.last()),
+  `request sent without a panel: ${JSON.stringify(s1.last())}`,
+  "an empty selection was still sent as a panel"
+);
+check(
+  $1("panel").hidden === true,
+  "the branch map hides again for a non-panel answer",
+  "the branch map survived into a non-panel answer"
+);
 
-  if (/\[cite_machine:/.test(body)) fail("a raw [cite_machine:…] marker leaked into the prose");
-  else ok("no raw markers left in the prose");
+const body = $1("answer-body").innerHTML;
+check(body.includes("<p>"), "prose rendered into paragraphs", "answer body was not rendered as paragraphs");
+check(
+  /class="mark"/.test(body),
+  `reference marks rendered (${(body.match(/class="mark"/g) || []).length})`,
+  "citation markers were not turned into reference marks"
+);
+check(
+  !/\[cite_machine:/.test(body),
+  "no raw markers left in the prose",
+  "a raw [cite_machine:…] marker leaked into the prose"
+);
+const citedCount = ($1("cited-list").innerHTML.match(/class="cite"/g) || []).length;
+check(citedCount >= 3, `${citedCount} citations listed`, `expected 3+ citation entries, got ${citedCount}`);
+check(
+  $1("atlas-bar").href === story.sidecar.atlas_view,
+  `atlas link points at ${$1("atlas-bar").href}`,
+  `atlas link is ${$1("atlas-bar").href}, expected ${story.sidecar.atlas_view}`
+);
+check(
+  $1("atlas-detail").textContent.includes("1650"),
+  `atlas affordance reads "${$1("atlas-detail").textContent}"`,
+  "atlas affordance does not name the year"
+);
+check($1("answer").hidden === false, "answer revealed", "answer stayed hidden");
+check($1("pending").hidden === true, "pending indicator cleared", "pending indicator stayed visible");
 
-  const cited = getEl("cited-list").innerHTML;
-  const n = (cited.match(/class="cite"/g) || []).length;
-  if (n < 3) fail(`expected 3+ citation entries, got ${n}`);
-  else ok(`${n} citations listed`);
+// ===========================================================================
+// Scenario 2 — a trunk with no lens roster (pre-WS6, or WS6 disabled)
+// ===========================================================================
+console.log("\n── scenario: /api/health without a lens roster ──");
+const noLenses = healthBase();
+delete noLenses.lenses;
+delete noLenses.panel;
+const s2 = scenario(noLenses);
+await settle();
 
-  const bar = getEl("atlas-bar");
-  if (bar.href !== story.sidecar.atlas_view) fail(`atlas link is ${bar.href}, expected ${story.sidecar.atlas_view}`);
-  else ok(`atlas link points at ${bar.href}`);
+check(
+  s2.getEl("lenses").hidden === true,
+  "no roster on /api/health hides the lens row entirely",
+  "the lens row was offered by a trunk that reports no lenses"
+);
+check(
+  s2.document.querySelectorAll("[data-lens]").length === 0,
+  "no chips are built without a roster",
+  "chips were built from an absent roster"
+);
+s2.getEl("question").value = "What made Amsterdam the hinge?";
+await s2.listeners.get(s2.getEl("ask-form")).submit[0]({ preventDefault() {} });
+await settle();
+check(
+  s2.last() && !("panel" in s2.last()) && s2.getEl("panel").hidden === true,
+  "the page asks and renders exactly as it did before WS6",
+  "the pre-WS6 path was disturbed"
+);
 
-  if (!getEl("atlas-detail").textContent.includes("1650")) fail("atlas affordance does not name the year");
-  else ok(`atlas affordance reads "${getEl("atlas-detail").textContent}"`);
+// ===========================================================================
+// Scenario 3 — a head that does not accept a panel
+// ===========================================================================
+console.log("\n── scenario: a head whose `accepts` omits panel ──");
+const pickyHead = healthBase();
+pickyHead.heads.query.accepts = ["pivot_year"];
+const s3 = scenario(pickyHead);
+await settle();
 
-  if (getEl("answer").hidden !== false) fail("answer stayed hidden");
-  else ok("answer revealed");
+check(
+  s3.getEl("lenses").hidden === true,
+  "the lens row hides under a head that does not accept a panel",
+  "the lens row was offered for a head that refuses panels"
+);
+s3.fire(s3.heads[1], "click"); // Story, which still accepts one
+check(
+  s3.getEl("lenses").hidden === false,
+  "switching to a head that accepts a panel brings the lens row back",
+  "the lens row did not follow the head registry"
+);
 
-  if (getEl("pending").hidden !== true) fail("pending indicator stayed visible");
-  else ok("pending indicator cleared");
-}
-
-if (!process.exitCode) console.log("\nDOM smoke: all checks passed");
+// ===========================================================================
+console.log(
+  process.exitCode
+    ? `\nDOM smoke: ${passed} checks passed, and at least one failed`
+    : `\nDOM smoke: all ${passed} checks passed`
+);

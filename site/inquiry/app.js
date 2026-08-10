@@ -79,13 +79,17 @@ const state = {
   register: null,      // null = let the pivot year decide
   year: 1650,
   pivot: 2026,
+  health: null,        // /api/health, the registry every control is built from
+  lenses: [],          // WS6: selected lens keys, in the order they were picked
   inFlight: null,
 };
 
 const RECENT_KEY = "pr.inquiry.recent.v2";
 
 // ── boot ────────────────────────────────────────────────────────────────────
-init();
+// The call is at the foot of the file, not here: init() reaches helpers that
+// are `const` arrows further down, and a const is not hoisted. Booting from
+// the top threw the moment a returning reader had a saved inquiry to render.
 
 function init() {
   buildAxis();
@@ -106,6 +110,8 @@ async function checkHealth() {
     const r = await fetch(`${API_BASE}/api/health`);
     if (!r.ok) throw new Error(`/api/health ${r.status}`);
     const h = await r.json();
+    state.health = h;
+    buildLensRow();
     dot.dataset.state = "live";
     const stamp = h.corpus_manifest_hash ? h.corpus_manifest_hash.slice(0, 12) : "unstamped";
     text.innerHTML =
@@ -157,6 +163,124 @@ function setHead(head, focus = false) {
   $("registers").hidden = head !== "prophecy";
   $("send").textContent = SEND_LABEL[head] || "Ask";
   $("question").placeholder = PLACEHOLDER[head] || PLACEHOLDER.query;
+  syncLenses();
+}
+
+// ── the lens row (WS6 panels of priors) ─────────────────────────────────────
+// Everything here is read from /api/health: the roster, the cap, the floor,
+// and which heads take a panel at all. Nothing about lenses is written down
+// twice — a lens added to the trunk's registry appears here on the next load.
+
+const lensCatalogue = () => state.health?.lenses || [];
+const maxLenses = () => Number(state.health?.panel?.max_lenses) || 4;
+const minLenses = () => Number(state.health?.panel?.min_lenses) || 2;
+
+// A head takes a panel when its `accepts` says so. Reading the registry rather
+// than assuming means a head added later needs no change here.
+const headTakesPanel = () => {
+  const accepts = state.health?.heads?.[state.head]?.accepts;
+  return Array.isArray(accepts) && accepts.includes("panel");
+};
+
+// Below the floor there is nothing to diverge from, so the selection is not
+// sent — the question goes out unlensed and the note says so.
+const panelToSend = () =>
+  headTakesPanel() && state.lenses.length >= minLenses() ? [...state.lenses] : null;
+
+function buildLensRow() {
+  const row = $("lens-row");
+  const catalogue = lensCatalogue();
+  row.innerHTML = "";
+  catalogue.forEach((lens) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "lens";
+    b.dataset.lens = lens.key;
+    b.setAttribute("aria-pressed", "false");
+    b.title = `${lens.title} — ${lens.prior} (${lens.lineage})`;
+    b.innerHTML =
+      `<span class="lens__title">${esc(lens.title)}</span>` +
+      `<span class="lens__prior">${esc(lens.prior)}</span>`;
+    b.addEventListener("click", () => toggleLens(lens.key));
+    row.appendChild(b);
+  });
+  syncLenses();
+}
+
+function toggleLens(key) {
+  if (state.lenses.includes(key)) {
+    state.lenses = state.lenses.filter((k) => k !== key);
+  } else if (state.lenses.length < maxLenses()) {
+    state.lenses = [...state.lenses, key];
+  }
+  syncLenses();
+}
+
+function lensTitle(key) {
+  const found = lensCatalogue().find((l) => l.key === key);
+  return found ? found.title : key;
+}
+
+const lensList = (keys) =>
+  (keys || []).map((k) => esc(lensTitle(k))).join(", ") || "no lens";
+
+function syncLenses() {
+  const drawer = $("lenses");
+  // No roster on /api/health means a trunk without WS6: hide the control
+  // rather than offer one the server would refuse.
+  const show = lensCatalogue().length > 0 && headTakesPanel();
+  drawer.hidden = !show;
+  if (!show) return;
+
+  const cap = maxLenses();
+  const floor = minLenses();
+  const chosen = state.lenses;
+
+  document.querySelectorAll("[data-lens]").forEach((b) => {
+    const on = chosen.includes(b.dataset.lens);
+    const full = !on && chosen.length >= cap;
+    b.classList.toggle("is-on", on);
+    b.setAttribute("aria-pressed", String(on));
+    b.setAttribute("aria-disabled", String(full));
+  });
+
+  const count = $("lens-count");
+  count.textContent = `${chosen.length} / ${cap}`;
+  count.classList.toggle("is-cap", chosen.length >= cap);
+
+  const note = $("lens-note");
+  if (!chosen.length) {
+    note.classList.remove("is-borrowed");
+    note.innerHTML =
+      `No lens picked — the head answers in its own voice. Pick ${floor} or more ` +
+      `and each one answers separately, then a final pass reports where they split.`;
+  } else if (chosen.length < floor) {
+    // One prior is a reading, not a panel. Say it here rather than let the
+    // trunk refuse the request after the reader has waited for it.
+    note.classList.add("is-borrowed");
+    note.innerHTML =
+      `<strong>${esc(lensTitle(chosen[0]))}</strong> on its own is a reading, not a ` +
+      `panel — there is nothing for it to diverge from, so this question would go ` +
+      `out unlensed. Pick ${floor - chosen.length} more to run it as a panel. ` +
+      `<button type="button" class="linkish" data-clear-lenses>Clear</button>`;
+  } else {
+    note.classList.remove("is-borrowed");
+    const n = chosen.length;
+    note.innerHTML =
+      `<strong>${n} lenses</strong> · <span class="mono">${n + 1} model calls</span> — ` +
+      `one run per lens, then one pass over their answers. ` +
+      (n >= cap
+        ? `That is the cap (<span class="mono">panel.max_lenses = ${cap}</span>); deselect one to swap. `
+        : "") +
+      `<button type="button" class="linkish" data-clear-lenses>Clear</button>`;
+  }
+  const clear = note.querySelector("[data-clear-lenses]");
+  if (clear) {
+    clear.addEventListener("click", () => {
+      state.lenses = [];
+      syncLenses();
+    });
+  }
 }
 
 // ── the register axis (the prophecy menu, drawn like the narrator menu) ──────
@@ -208,9 +332,12 @@ function syncRegisters() {
   note.classList.toggle("is-borrowed", !!state.register && active !== byYear);
   note.innerHTML = state.register
     ? `Pinned: <strong>${esc(active.title)}</strong>. ${esc(active.gloss)} ` +
-      `<button type="button" class="linkish" id="unpin-register">Let the year choose</button>`
+      `<button type="button" class="linkish" data-unpin-register>Let the year choose</button>`
     : `<strong>${esc(active.title)}</strong> — the register ${state.pivot} would use. ${esc(active.gloss)}`;
-  const unpin = $("unpin-register");
+  // Scoped to the note, like the narrator's unpin: the button exists only in
+  // the pinned branch, so a document-wide lookup for it is a lookup for an id
+  // the markup does not carry.
+  const unpin = note.querySelector("[data-unpin-register]");
   if (unpin) unpin.addEventListener("click", () => { state.register = null; syncRegisters(); });
 }
 
@@ -305,6 +432,8 @@ async function submit() {
     // decides — the sidecar then records that it was the era's choice.
     if (state.register) body.register = state.register;
   }
+  const panel = panelToSend();
+  if (panel) body.panel = panel;
 
   showPending(true);
   $("error").hidden = true;
@@ -342,11 +471,14 @@ async function submit() {
 
 function showPending(on) {
   $("pending").hidden = !on;
-  $("pending-text").textContent =
-    {
-      story: "Gathering the constraint pack, then composing…",
-      prophecy: "Walking the path, reading the brief, then composing…",
-    }[state.head] || "Reading the corpus…";
+  const panel = panelToSend();
+  $("pending-text").textContent = panel
+    ? `${panel.length} lenses answering separately, then one pass over them — ` +
+      `${panel.length + 1} calls, so this takes longer than one…`
+    : {
+        story: "Gathering the constraint pack, then composing…",
+        prophecy: "Walking the path, reading the brief, then composing…",
+      }[state.head] || "Reading the corpus…";
   if (on) $("pending-elapsed").textContent = "0s";
 }
 
@@ -402,6 +534,7 @@ function renderAnswer(result, question, seconds) {
       ? `${n} ${n === 1 ? "card" : "cards"} lit at ${year || "the reference year"}`
       : `the map at ${year || "the reference year"}`;
 
+  renderPanel(sidecar.panel, numberOf);
   renderCited(order, result, sidecar);
   renderVault(sidecar);
   renderClaimed(unverified);
@@ -414,6 +547,11 @@ function renderAnswer(result, question, seconds) {
 function stampFor(result, seconds) {
   const s = result.sidecar || {};
   const bits = [];
+  if (s.panel) {
+    const keys = (s.panel.lenses || []).map((l) => l.key);
+    bits.push(`<strong>Panel of ${keys.length}</strong>`);
+    bits.push(`<span class="mono">${esc(keys.join(" · "))}</span>`);
+  }
   if (result.head === "story" && s.narrator) {
     bits.push(`<strong>${esc(s.narrator.title)}</strong>`);
     bits.push(`<span class="mono">${esc(s.narrator.era_band)}</span>`);
@@ -499,6 +637,233 @@ function renderCited(order, result, sidecar) {
     })
     .join("");
   box.hidden = false;
+}
+
+// ── the branch map (WS6) ────────────────────────────────────────────────────
+// Stepped disclosure, §17: the synthesis prose above is level 0. This is
+// level 1 (the spine and the forks) with level 2 — each lens's own run —
+// folded behind per-lens disclosure. Nothing the faithfulness pass flagged is
+// hidden: a claim no lens made is shown as the synthesist's own, and a lens
+// that never answered is shown as a failure rather than as an absence.
+
+const ATTRIBUTION = {
+  quoted: {
+    badge: "quoted",
+    why: (p) => `verbatim from the ${esc(lensTitleIn(p.lens))} run`,
+  },
+  paraphrase: {
+    badge: "paraphrase",
+    why: (p) =>
+      `not a quotation — ${Math.round((p.support_score || 0) * 100)}% of the ` +
+      `claim's vocabulary appears in that run`,
+  },
+  misattributed: {
+    badge: "misattributed",
+    why: (p) =>
+      `the ${esc(lensTitleIn(p.lens))} run does not say this; ` +
+      `${lensList(p.supported_by)} does`,
+  },
+  unattributable: {
+    badge: "unattributable",
+    why: () => "no lens run says this — it is the synthesist's own reading",
+  },
+  unknown_lens: {
+    badge: "lens did not run",
+    why: (p) => `attributed to ${esc(p.lens || "nothing")}, which is not on this panel`,
+  },
+};
+
+// Titles resolve against the panel's own roster first, then the health
+// catalogue — a failed lens is absent from the former but present in the
+// latter, and a lens the trunk has since renamed is still readable as its key.
+let panelRoster = [];
+function lensTitleIn(key) {
+  const inPanel = panelRoster.find((l) => l.key === key);
+  return inPanel ? inPanel.title : lensTitle(key);
+}
+
+// Citations keep the page's numbered-reference treatment: the same marks as
+// the prose, pointing at the same entries in "Constraints cited".
+function citeMarks(ids, numberOf) {
+  return (ids || [])
+    .map((id) =>
+      numberOf.has(id)
+        ? `<a class="mark" href="#cite-${esc(id)}" title="${esc(id)}">${numberOf.get(id)}</a>`
+        : `<span class="mono">${esc(id)}</span>`
+    )
+    .join("");
+}
+
+function renderPanel(panel, numberOf) {
+  const box = $("panel");
+  if (!panel) {
+    box.hidden = true;
+    return;
+  }
+  panelRoster = panel.lenses || [];
+  const consensus = panel.consensus || [];
+  const branches = panel.branches || [];
+  const failed = panel.failed_lenses || [];
+
+  $("panel-sub").innerHTML =
+    `<strong>${panelRoster.length} lenses</strong> answered this question over the ` +
+    `same corpus, separately, without seeing each other. Where they agree the ` +
+    `corpus is doing the constraining; where they split is the finding.`;
+
+  $("panel-spine").innerHTML = consensus.length
+    ? consensus.map(spinePointHTML).join("")
+    : `<li class="spine__point" data-attribution="synthesis_only">
+         <p class="spine__text">The synthesist recorded no shared ground.</p>
+         <p class="spine__who">Nothing here was conceded by every lens.</p>
+       </li>`;
+
+  $("panel-faith").textContent = faithfulnessLine(panel.faithfulness || {}, branches.length);
+
+  $("panel-branches").innerHTML = branches.length
+    ? branches.map((b, i) => branchHTML(b, i, numberOf)).join("")
+    : `<p class="panel__note">The lenses did not diverge — the synthesist named no branch point.</p>`;
+
+  $("panel-runs").innerHTML = Object.entries(panel.per_lens || {})
+    .map(([key, entry]) => lensRunHTML(key, entry, numberOf))
+    .join("");
+
+  $("panel-failed").hidden = !failed.length;
+  if (failed.length) {
+    $("panel-failed-list").innerHTML = failed
+      .map(
+        (f) =>
+          `<li><span class="lens-failed__lens">${esc(lensTitleIn(f.lens))}</span>` +
+          `${esc(f.error || "no reason recorded")}` +
+          (f.trace_id
+            ? `<span class="lens-failed__trace"> · trace ${esc(f.trace_id)}</span>`
+            : "") +
+          `</li>`
+      )
+      .join("");
+  }
+
+  const cost = panel.cost || {};
+  $("panel-cost").textContent =
+    `${cost.lens_runs ?? panelRoster.length} lens runs over ${cost.lens_turns ?? "?"} turns, ` +
+    `plus ${cost.synthesis_calls ?? 1} synthesis pass — ` +
+    `${cost.model_calls ?? "?"} model calls in total. ` +
+    `Cap: panel.max_lenses = ${cost.max_lenses ?? maxLenses()}.`;
+
+  box.hidden = false;
+}
+
+function spinePointHTML(point) {
+  const who = {
+    supported: `conceded by ${lensList(point.support)}`,
+    single_lens: `only ${lensList(point.support)} said this — a position, not a concession`,
+    synthesis_only:
+      "the synthesist speaking: no lens run says this" +
+      (point.claimed_lenses?.length
+        ? `, though it was attributed to ${lensList(point.claimed_lenses)}`
+        : ""),
+  }[point.attribution] || esc(point.attribution || "unlabelled");
+
+  return `<li class="spine__point" data-attribution="${esc(point.attribution || "")}">
+      <p class="spine__text">${esc(point.point)}</p>
+      <p class="spine__who">${who}</p>
+    </li>`;
+}
+
+function branchHTML(branch, index, numberOf) {
+  const positions = branch.positions || [];
+  return `<article class="branch">
+      <p class="branch__q">
+        <span class="branch__n mono">${index + 1}</span>
+        <span class="branch__text">${esc(branch.question_point || "(unstated)")}</span>
+      </p>
+      ${
+        branch.is_divergence
+          ? ""
+          : `<p class="branch__aside">Only one lens spoke here, so this is a position rather than a fork.</p>`
+      }
+      <div class="positions">${positions.map((p) => positionHTML(p, numberOf)).join("")}</div>
+      ${discriminatorHTML(branch)}
+    </article>`;
+}
+
+function positionHTML(position, numberOf) {
+  const verdict = position.attribution || "unattributable";
+  const shape = ATTRIBUTION[verdict] || ATTRIBUTION.unattributable;
+  const marks = citeMarks(position.cited, numberOf);
+  const rejected = position.cited_rejected || [];
+  return `<div class="position" data-attribution="${esc(verdict)}">
+      <p class="position__head">
+        <span class="position__lens">${esc(lensTitleIn(position.lens))}</span>
+        <span class="attribution" data-attribution="${esc(verdict)}">${esc(shape.badge)}</span>
+      </p>
+      <p class="position__claim">${esc(position.claim || "(no claim recorded)")}</p>
+      ${position.quote ? `<p class="position__quote">${esc(position.quote)}</p>` : ""}
+      <p class="position__why">${shape.why(position)}</p>
+      ${marks ? `<p class="position__cites">${marks}</p>` : ""}
+      ${
+        rejected.length
+          ? `<p class="position__rejected">Dropped: ${esc(rejected.join(", "))} — not in that run's own citations.</p>`
+          : ""
+      }
+    </div>`;
+}
+
+// The discriminator is the falsifiable heart of a branch. When the synthesist
+// named none, that absence is the finding about the branch and is drawn as
+// loudly as a present one.
+function discriminatorHTML(branch) {
+  if (branch.has_discriminator && branch.discriminator) {
+    return `<div class="discriminator">
+        <span class="discriminator__label">What would settle it</span>
+        <p class="discriminator__text">${esc(branch.discriminator)}</p>
+      </div>`;
+  }
+  return `<div class="discriminator is-missing">
+      <span class="discriminator__label">Nothing to settle it</span>
+      <p class="discriminator__text">${
+        branch.discriminator
+          ? `The synthesist offered “${esc(branch.discriminator)}”, which names no observable — no quantity, no threshold, no date.`
+          : "The synthesist named no observable that would decide this fork, so it cannot be checked against the world."
+      }</p>
+    </div>`;
+}
+
+function lensRunHTML(key, entry, numberOf) {
+  const cited = entry.cited_card_ids || [];
+  const marks = citeMarks(cited, numberOf);
+  return `<details class="lens-run">
+      <summary>
+        <span class="lens-run__name">${esc(entry.title || key)}</span>
+        <span class="lens-run__meta mono">${cited.length} cards · ${entry.tool_calls ?? 0} tool calls · ${entry.turn_count ?? 0} turns</span>
+      </summary>
+      <div class="lens-run__body">
+        <p class="lens-run__prior">${esc(entry.prior || "")} <span class="mono">${esc(entry.lineage || "")}</span></p>
+        <div class="lens-run__prose voice">${renderProse(entry.text || "", numberOf)}</div>
+        <p class="lens-run__foot">
+          ${marks ? `<span class="mono">Cited</span>${marks}` : `<span class="mono">Cited nothing</span>`}
+          ${entry.atlas_view ? `<a class="lens-run__atlas" href="${esc(entry.atlas_view)}">This run on the Atlas</a>` : ""}
+        </p>
+      </div>
+    </details>`;
+}
+
+function faithfulnessLine(f, branchCount) {
+  const parts = [
+    [f.quoted, "quoted"],
+    [f.paraphrase, "paraphrased"],
+    [f.misattributed, "misattributed"],
+    [f.unattributable, "unattributable"],
+    [f.unknown_lens, "naming a lens that did not run"],
+  ]
+    .filter(([n]) => n)
+    .map(([n, label]) => `${n} ${label}`);
+  const positions = f.positions ?? 0;
+  const withDisc = f.branches_with_discriminator ?? 0;
+  return (
+    `${positions} positions checked against the runs` +
+    (parts.length ? `: ${parts.join(", ")}` : "") +
+    ` · ${withDisc} of ${branchCount} forks carry a discriminator`
+  );
 }
 
 // The §15.2 trigger set, shown as what it is: the conditions the pronouncement
@@ -639,6 +1004,7 @@ function remember(question, result) {
     question,
     head: result.head,
     narrator: result.sidecar?.narrator?.key || null,
+    lenses: (result.sidecar?.panel?.lenses || []).map((l) => l.key),
     atlas_view: result.sidecar?.atlas_view || null,
     cited: (result.cited_card_ids || []).length,
   };
@@ -661,14 +1027,17 @@ function renderRecent() {
   list.innerHTML = all
     .map(
       (e) => `<li class="recent__item">
-        <button type="button" class="recent__q" data-q="${esc(e.question)}" data-head="${esc(e.head)}">${esc(trim(e.question, 78))}</button>
-        <span class="recent__meta mono">${esc(e.narrator || e.head)} · ${e.cited} cited</span>
+        <button type="button" class="recent__q" data-q="${esc(e.question)}" data-head="${esc(e.head)}" data-lenses="${esc((e.lenses || []).join(","))}">${esc(trim(e.question, 78))}</button>
+        <span class="recent__meta mono">${esc(e.lenses?.length ? `panel of ${e.lenses.length}` : e.narrator || e.head)} · ${e.cited} cited</span>
         ${e.atlas_view ? `<a class="recent__atlas" href="${esc(e.atlas_view)}">Atlas</a>` : ""}
       </li>`
     )
     .join("");
   list.querySelectorAll(".recent__q").forEach((b) =>
     b.addEventListener("click", () => {
+      // Re-asking a panelled question puts the same panel back, so "again"
+      // means the same instrument rather than a cheaper one.
+      state.lenses = (b.dataset.lenses || "").split(",").filter(Boolean);
       setHead(b.dataset.head || "query");
       $("question").value = b.dataset.q;
       $("question").focus();
@@ -687,3 +1056,6 @@ const fmt = (n) => Number(n || 0).toLocaleString("en-US");
 const slug = (id) => String(id).split(":").slice(1).join("-");
 const prettyId = (id) =>
   slug(id).replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+// Everything above is defined; now the page may start.
+init();
