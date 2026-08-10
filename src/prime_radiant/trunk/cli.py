@@ -18,6 +18,7 @@ import json
 import sys
 from typing import Any, Sequence
 
+from ..divergence.register import RegisterError
 from ..reasoning.adapter import (
     AssistantTurn,
     FakeAdapter,
@@ -59,6 +60,31 @@ def build_parser() -> argparse.ArgumentParser:
         help="comma-separated lens names (WS6; not built yet)",
     )
     parser.add_argument("--db", default=None, help="corpus DuckDB path override")
+    parser.add_argument(
+        "--grammar",
+        default=None,
+        help="WS7 ontological path grammar (prophecy head; default from "
+        "conf/base/parameters.yml `prophecy.grammar`)",
+    )
+    parser.add_argument(
+        "--brief",
+        default=None,
+        help="pin the prophecy head to one ledger brief id (default: the "
+        "top-ranked brief of the pivot year's era)",
+    )
+    parser.add_argument(
+        "--seal",
+        action="store_true",
+        help="seal the result into the Divergence Ledger (WS3). Off by "
+        "default: the vault rule decides visibility, you decide sealing.",
+    )
+    parser.add_argument("--entry-id", default=None, help="ledger entry id (with --seal)")
+    parser.add_argument(
+        "--review-date", default=None, help="ISO review date (with --seal)"
+    )
+    parser.add_argument(
+        "--registry", default=None, help="registry path override (with --seal)"
+    )
     parser.add_argument(
         "--max-turns", type=int, default=None, help="cap on reasoning turns"
     )
@@ -132,9 +158,44 @@ def _resolve_adapter(args: argparse.Namespace) -> ReasoningAdapter | None:
     return None  # ask() resolves from conf/base/parameters.yml
 
 
+def _prophecy_lines(result: HeadResult) -> list[str]:
+    """The §15 numbers a reader needs beside a prophecy, or nothing."""
+    sidecar = result.sidecar
+    publication = sidecar.get("publication")
+    if not isinstance(publication, dict):
+        return []
+    triggers = sidecar.get("trigger_conditions") or []
+    lines = [
+        f"register: {sidecar.get('register')} ({sidecar.get('register_source')})"
+        + (f"  brief: {(sidecar.get('brief') or {}).get('id')}" if sidecar.get("brief") else ""),
+        f"armed fraction: {publication.get('armed_fraction')} "
+        f"(threshold {publication.get('publish_threshold')}) — "
+        + ("PUBLISHED" if publication.get("published") else "VAULTED / watchlist"),
+        f"triggers: {len(triggers)} "
+        f"({sum(1 for t in triggers if t.get('vouched'))} vouched, "
+        f"{len(sidecar.get('claimed_not_vouched') or [])} claimed-not-vouched)",
+    ]
+    precision = sidecar.get("precision") or {}
+    if precision and not precision.get("precisely_wrong", True):
+        lines.append(f"precision: {'; '.join(precision.get('failures') or [])}")
+    for trigger in triggers:
+        mark = "●" if trigger.get("currently_armed") else ("○" if trigger.get("vouched") else "?")
+        lines.append(f"  {mark} {trigger.get('signal')}")
+    seal = sidecar.get("divergence_seal")
+    if seal:
+        lines.append(
+            f"sealed: seq={seal.get('seq')} {seal.get('entry_id')} "
+            f"status={seal.get('status')} review={seal.get('review_date')}"
+        )
+    if sidecar.get("atlas_view"):
+        lines.append(f"atlas: {sidecar['atlas_view']}")
+    return lines
+
+
 def render(result: HeadResult) -> str:
     """Human-readable rendering of a head result."""
     lines = [result.text.strip(), ""]
+    lines.extend(_prophecy_lines(result))
     if result.cited_card_ids:
         lines.append(f"Citations ({len(result.cited_card_ids)}):")
         lines.extend(f"  - {card_id}" for card_id in result.cited_card_ids)
@@ -156,6 +217,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(list(argv) if argv is not None else None)
     panel = [p.strip() for p in args.panel.split(",") if p.strip()] if args.panel else None
 
+    assembler = None
+    if args.head == "prophecy" and (args.grammar or args.brief):
+        from .prophecy import default_context_assembler
+
+        assembler = default_context_assembler(grammar=args.grammar, brief_id=args.brief)
+
+    seal_options = {
+        key: value
+        for key, value in (
+            ("entry_id", args.entry_id),
+            ("review_date", args.review_date),
+            ("registry_path", args.registry),
+        )
+        if value
+    }
+
     try:
         result = ask(
             args.question,
@@ -166,8 +243,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             panel=panel,
             adapter=_resolve_adapter(args),
             db_path=args.db,
+            context_assembler=assembler,
             max_turns=args.max_turns,
             trace_dir=args.trace_dir,
+            seal=args.seal,
+            seal_options=seal_options,
         )
     except NotImplementedError as exc:
         print(f"not built yet: {exc}", file=sys.stderr)
@@ -175,6 +255,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     except TrunkError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    except RegisterError as exc:
+        # The run succeeded; only the seal was refused (duplicate id/content).
+        print(f"seal refused: {exc}", file=sys.stderr)
+        return 4
 
     if args.json:
         print(json.dumps(result.model_dump(mode="json"), indent=2, ensure_ascii=False))

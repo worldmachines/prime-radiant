@@ -146,6 +146,11 @@ class LedgerEntry(BaseModel):
     #: WS7 ontological path grammar (§16.2) — "which ontology produced this
     #: worldview" is part of the claim, so it is sealed with it.
     grammar_id: str | None = None
+    #: §18.2 — the Atlas deep link showing *how* this was arrived at, as a
+    #: highlighted constellation at the relevant year. Sealed as a first-class
+    #: field rather than left inside ``sidecar`` so a reader of the registry
+    #: alone can open the map without parsing a nested blob.
+    atlas_view: str | None = None
     corpus_manifest_hash: str | None = None
     sidecar: dict[str, Any] = Field(default_factory=dict)
 
@@ -219,6 +224,7 @@ class SealedRecord(BaseModel):
     head: str | None = None
     register: str | None = None
     grammar_id: str | None = None
+    atlas_view: str | None = None
     corpus_manifest_hash: str | None = None
 
     # --- the claim ---------------------------------------------------------- #
@@ -317,6 +323,7 @@ def build_record_payload(
         "head": entry.head,
         "register": entry.register,
         "grammar_id": entry.grammar_id,
+        "atlas_view": entry.atlas_view,
         "corpus_manifest_hash": entry.corpus_manifest_hash,
         "text": entry.text,
         "trigger_conditions": entry.trigger_conditions,
@@ -417,6 +424,26 @@ def due_entries(
 # --------------------------------------------------------------------------- #
 
 
+def _tolerance_bands(value: Any) -> list[dict[str, Any]]:
+    """Coerce a head's tolerance bands into the ledger's list-of-records shape.
+
+    The prophecy composer's spec asks for one prose statement ("within two
+    decades either way"); the prediction head produces structured bands. Both
+    seal into the same field, so a bare string becomes one record rather than
+    a validation error — or, worse, a list of its own characters.
+    """
+    if value is None or value == "":
+        return []
+    if isinstance(value, Mapping):
+        return [dict(value)]
+    if isinstance(value, str):
+        return [{"statement": value}]
+    out: list[dict[str, Any]] = []
+    for item in value:
+        out.append(dict(item) if isinstance(item, Mapping) else {"statement": str(item)})
+    return out
+
+
 def _sidecar_grammar_id(sidecar: Mapping[str, Any]) -> str | None:
     path = sidecar.get("ontological_path")
     if isinstance(path, Mapping):
@@ -450,11 +477,13 @@ def from_head_result(
         "head": getattr(result, "head", None),
         "register": sidecar.get("register") or getattr(result, "register", None),
         "grammar_id": _sidecar_grammar_id(sidecar),
+        # §18.2: every sealed entry gains the Atlas view it was arrived at from.
+        "atlas_view": sidecar.get("atlas_view"),
         "corpus_manifest_hash": getattr(result, "corpus_manifest_hash", None),
         "sidecar": sidecar,
         "trigger_conditions": triggers,
         "armed_fraction": sidecar.get("armed_fraction"),
-        "tolerance_bands": list(sidecar.get("tolerance_bands") or []),
+        "tolerance_bands": _tolerance_bands(sidecar.get("tolerance_bands")),
         "resolution_criteria": list(sidecar.get("resolution_criteria") or []),
         "window": sidecar.get("window"),
         "probability": sidecar.get("probability"),
@@ -485,7 +514,13 @@ class _TraceView:
         self.provider = meta.get("provider")
         self.model = meta.get("model")
         self.context_assembler = meta.get("context_assembler")
-        self.sidecar: dict[str, Any] = dict(meta.get("sidecar") or {})
+        # The ``final`` line carries the full sidecar (trunk.api writes it
+        # there so §17's disclosure levels render from the trace alone); the
+        # ``meta`` line historically carried only its key names. Prefer the
+        # real one, keep the old location as a fallback for older traces.
+        self.sidecar: dict[str, Any] = dict(
+            final.get("sidecar") or meta.get("sidecar") or {}
+        )
         self.register = self.sidecar.get("register")
         self.trace_path: str | None = None
 
@@ -501,9 +536,11 @@ def entry_from_trace(
     """Read a trunk trace JSONL and build a sealable entry from it.
 
     The trace's ``meta`` line carries head/provider/model/corpus manifest; the
-    ``final`` line carries the answer text and the ids it actually cited. A
-    trace does not embed the full sidecar (only its keys), so trigger sets and
-    bands must be supplied as overrides — which is honest: they are claims
+    ``final`` line carries the answer text, the ids it actually cited and the
+    run's full sidecar. A prophecy trace therefore seals with its trigger set,
+    window and ``atlas_view`` already attached; for traces from heads that
+    produce none (or from older runs that did not embed the sidecar), those
+    fields must be supplied as overrides — which is honest: they are claims
     about the future, not run metadata.
     """
     path = Path(trace_path)

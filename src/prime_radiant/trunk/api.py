@@ -50,6 +50,9 @@ from .context import (
     build_system_prompt,
 )
 from .heads import HeadSpec, resolve_head
+from .prophecy import DEFAULT_PUBLISH_THRESHOLD
+from .prophecy import finalize as prophecy_finalize
+from .prophecy import seal_prophecy
 from .story import story_sidecar
 
 #: Argument keys of the ``cite_*`` tools that name a card.
@@ -126,6 +129,8 @@ def ask(
     write_trace: bool = True,
     digest_char_budget: int | None = None,
     root: Path | str | None = None,
+    seal: bool = False,
+    seal_options: Any | None = None,
 ) -> HeadResult:
     """Ask the trunk a question through one of its heads.
 
@@ -151,9 +156,18 @@ def ask(
     db_path:
         Corpus DuckDB. Defaults to the ``duckdb_path`` parameter.
     context_assembler:
-        What the model gets to see (plan §16). Defaults to
+        What the model gets to see (plan §16). Defaults to the head's own
+        assembler (:attr:`~prime_radiant.trunk.heads.HeadSpec.context_assembler_fn`
+        — the prophecy head packs a ledger brief) and otherwise to
         :class:`~prime_radiant.trunk.context.DigestContextAssembler`; WS7's
         ontological packer plugs in here.
+    seal:
+        Seal the result into the Divergence Ledger (WS3, plan §8). **Off by
+        default and never implied**: the §15.2 vault rule decides whether an
+        entry is published or vaulted, but sealing at all is the caller's
+        decision. ``seal_options`` forwards keyword arguments to
+        :func:`prime_radiant.trunk.prophecy.seal_prophecy` (``entry_id``,
+        ``review_date``, ``registry_path``, ``publish_threshold``).
 
     Keyword-only extras (beyond the plan's signature) exist for testing and
     embedding: ``conn`` (an already-open DuckDB connection — used by the test
@@ -186,6 +200,10 @@ def ask(
     reasoning_cfg = trunk_config.reasoning_config(root_path)
     effective_ref_year = ref_year if ref_year is not None else trunk_config.ref_year(root_path)
     effective_max_turns = max_turns if max_turns is not None else int(reasoning_cfg["max_turns"])
+    if context_assembler is None and spec.context_assembler_fn is not None:
+        context_assembler = spec.context_assembler_fn(
+            pivot_year=pivot_year, register=register, root=root_path
+        )
     if context_assembler is None:
         context_assembler = DigestContextAssembler(
             char_budget=(
@@ -254,6 +272,25 @@ def ask(
     for card_id in inline_report.verified_card_ids:
         if card_id not in cited:
             cited.append(card_id)
+
+    # The prophecy head reads its own structured half back out of the model's
+    # output (trigger set, window, armed fraction), verifies what the corpus
+    # can vouch for, and applies the §15.2 vault rule. It rewrites ``text``:
+    # the sidecar block leaves the prose, and an unarmed prophecy gains the
+    # §15.4 watchlist notice. The raw turn is still in the trace.
+    extra_sidecar: dict[str, Any] = {}
+    if spec.name == "prophecy":
+        text, extra_sidecar = prophecy_finalize(
+            text,
+            records=records,
+            register=register,
+            pivot_year=pivot_year,
+            hearer=hearer,
+            cited_card_ids=cited,
+            context_sidecar=bundle.sidecar,
+            publish_threshold=trunk_config.publish_threshold(root_path),
+        )
+
     sidecar = _build_sidecar(
         spec,
         records=records,
@@ -265,6 +302,7 @@ def ask(
         context_sidecar=bundle.sidecar,
         cited_card_ids=cited,
         ref_year=effective_ref_year,
+        extra=extra_sidecar,
     )
     result = HeadResult(
         head=spec.name,
@@ -281,6 +319,23 @@ def ask(
         context_assembler=getattr(context_assembler, "name", None),
         context_provenance=bundle.provenance,
     )
+
+    # Sealing before the trace is written, so the trace records the seal: a
+    # sealed prophecy and the run that produced it are one artifact.
+    if seal:
+        options = dict(seal_options or {})
+        options.setdefault("root", root_path)
+        record = seal_prophecy(result, **options)
+        result.sidecar["divergence_seal"] = {
+            "entry_id": record.entry_id,
+            "seq": record.seq,
+            "status": record.status,
+            "shape": record.shape,
+            "review_date": record.review_date,
+            "content_hash": record.content_hash,
+            "record_hash": record.record_hash,
+            "atlas_view": record.atlas_view,
+        }
 
     if write_trace:
         result.trace_path = str(
@@ -399,6 +454,7 @@ def _build_sidecar(
     context_sidecar: dict[str, Any] | None = None,
     cited_card_ids: Sequence[str] = (),
     ref_year: int | None = None,
+    extra: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Head-shaped structured output beside the prose.
 
@@ -410,6 +466,11 @@ def _build_sidecar(
     (:attr:`prime_radiant.trunk.context.ContextBundle.sidecar`) — WS7's path
     packer uses it to record ``ontological_path`` (plan §16.2.4). It is merged
     before the head-level keys so an explicit head parameter always wins.
+
+    ``extra`` is a head's own post-run block, already computed by the head
+    (the prophecy head's trigger set / armed fraction / vault verdict). It is
+    merged after the context assembler's keys and before ``atlas_view``, so a
+    head's reading of the run wins over the assembler's.
 
     Two entries are added for **every** head. The story head's narrator /
     constraint pack (plan §12) when that is the head running, and — always —
@@ -458,6 +519,8 @@ def _build_sidecar(
                 cited_card_ids=cited_card_ids,
             )
         )
+    if extra:
+        sidecar.update(extra)
     sidecar["atlas_view"] = build_atlas_view(
         sidecar=sidecar,
         cited_card_ids=cited_card_ids,

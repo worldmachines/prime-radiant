@@ -161,9 +161,9 @@ def test_json_output_is_a_head_result(sandbox, corpus_db, capsys) -> None:
 
 
 def test_unbuilt_head_exits_three_with_the_dependency(sandbox, corpus_db, capsys) -> None:
-    code = cli.main(["q", "--head", "prophecy", "--db", str(corpus_db)])
+    code = cli.main(["q", "--head", "prediction", "--db", str(corpus_db)])
     assert code == 3
-    assert "WS1 ledger briefs" in capsys.readouterr().err
+    assert "WS5 tournament harness" in capsys.readouterr().err
 
 
 def test_missing_corpus_exits_two(sandbox, capsys) -> None:

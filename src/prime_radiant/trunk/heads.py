@@ -5,10 +5,11 @@ The trunk stays the same for all of them; a head contributes (a) a system
 prompt, (b) which of ``register`` / ``pivot_year`` / ``hearer`` / ``panel``
 are meaningful, and (c) the sidecar keys its output is expected to carry.
 
-The **query** head (WS0) and the **story** head (WS-S, plan §12) are
-implemented. The other two are registered with the dependency they are waiting
-on, so ``ask(head="prophecy")`` fails with a message that names the missing
-workstream instead of a bare KeyError.
+The **query** head (WS0), the **story** head (WS-S, plan §12) and the
+**prophecy** head (WS5, plan §10 + §15) are implemented. The remaining one is
+registered with the dependency it is waiting on, so ``ask(head="prediction")``
+fails with a message that names the missing workstream instead of a bare
+KeyError.
 """
 
 from __future__ import annotations
@@ -17,18 +18,12 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from .config import project_root
-from .story import STORY_NARRATORS, story_system_prompt
-
-# Registers offered by the prophecy head (decision G, plan §10). Declared here
-# so the CLI can validate ``--register`` before the head itself exists.
-PROPHECY_REGISTERS = (
-    "seldon",
-    "delphic",
-    "visionary",
-    "quatrain",
-    "mcluhan",
-    "toffler",
+from .prophecy import (
+    PROPHECY_REGISTERS,
+    default_context_assembler as prophecy_context_assembler,
+    prophecy_system_prompt,
 )
+from .story import STORY_NARRATORS, story_system_prompt
 
 
 QUERY_SYSTEM_PROMPT = """\
@@ -96,6 +91,12 @@ class HeadSpec:
     missing_dependency: str | None = None
     #: Registers this head accepts, if it is register-conditioned.
     registers: tuple[str, ...] = field(default_factory=tuple)
+    #: Builds this head's *default* context assembler when ``ask`` was given
+    #: none (plan §16.4's ``ContextAssembler`` seam). The query and story heads
+    #: leave it ``None`` and get the digest assembler; the prophecy head needs
+    #: the ledger brief packed, which no tool can fetch, so it supplies its own.
+    #: An assembler passed to ``ask`` always wins over this.
+    context_assembler_fn: Callable[..., Any] | None = None
 
     @property
     def implemented(self) -> bool:
@@ -144,24 +145,27 @@ HEADS: dict[str, HeadSpec] = {
     ),
     "prophecy": HeadSpec(
         name="prophecy",
-        summary="Conditional prophecy slate over six registers (decision G).",
+        summary="Conditional, trigger-based prophecy in one of six registers "
+        "(decision G; plan §15's vault rule gates publication).",
+        prompt_fn=prophecy_system_prompt,
         prompt_source="phase-4-TODO-reasoning/prompts/prophecy-composer.md",
+        # §10 called the trigger set ``trigger_set``; §15.2 and the composer
+        # spec v0.2 both settled on ``trigger_conditions``, which is also what
+        # ``divergence.register.from_head_result`` reads. The later name wins.
         sidecar_fields=(
+            "brief",
             "prime_movers",
             "tensions",
-            "trigger_set",
+            "trigger_conditions",
             "armed_fraction",
             "window",
+            "publication",
+            "ontological_path",
             "reflexivity",
         ),
         accepts=("register", "pivot_year", "hearer", "panel"),
         registers=PROPHECY_REGISTERS,
-        missing_dependency=(
-            "WS1 ledger briefs — the prophecy composer takes a brief "
-            "(prime movers × tensions × era context) as input, and "
-            "src/prime_radiant/ledger/ plus the `ledger` Kedro pipeline do not "
-            "exist yet (plan §6, §10)"
-        ),
+        context_assembler_fn=prophecy_context_assembler,
     ),
     "story": HeadSpec(
         name="story",
