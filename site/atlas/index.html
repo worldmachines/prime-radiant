@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Walkable Radiant — an atlas of civilizational machines, 1200–2400</title>
-<meta name="description" content="A time-scrubbed map of the Modern, Divergent and Live world-machines: life-bars, tension fields, coupling flows and sealed horizons across 1200–2400.">
+<title>The Walkable Radiant — an atlas of civilizational machines and the futures sealed against them</title>
+<meta name="description" content="A time-scrubbed map of the Modern, Divergent and Live world-machines — life-bars, tension fields, coupling flows, sealed horizons — walkable from the deep past to five centuries past the survey, where predicted arrivals form on one another and living machines carry the ends the ledger claims for them.">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -28,6 +28,7 @@
     </button>
     <button type="button" class="tgl is-on" id="tgl-tensions" aria-pressed="true">Tensions</button>
     <button type="button" class="tgl is-on" id="tgl-horizons" aria-pressed="true">Horizons</button>
+    <button type="button" class="tgl is-on" id="tgl-chains" aria-pressed="true" title="Formation arcs — what each predicted arrival is claimed to form on">Chains</button>
     <button type="button" class="tgl" id="tgl-walk" aria-pressed="false">Walk</button>
     <button type="button" class="tgl tgl--ask" id="tgl-ask" aria-pressed="false"><span aria-hidden="true">◈</span> Ask</button>
     <button type="button" class="tgl is-on" id="tgl-panel" aria-pressed="true">Panel</button>
@@ -53,6 +54,8 @@
     <div><dt>spent</dt><dd id="n-dead">–</dd></div>
     <div><dt>unborn</dt><dd id="n-unborn">–</dd></div>
     <div class="readout__pred" id="pred-wrap" hidden><dt>predicted</dt><dd id="n-pred">–</dd></div>
+    <div class="readout__pred" id="close-wrap" hidden
+         title="Machines still running whose predicted end-window has opened at this year, of all end-claims on this map"><dt>closing</dt><dd id="n-close">–</dd></div>
     <div class="readout__dom"><dt>in season</dt><dd id="n-dom">–</dd></div>
   </dl>
   <div class="readout__tally" id="tension-tally" aria-label="Tensions at this year"></div>
@@ -197,13 +200,50 @@
                 <line class="cand-tail" x1="8" y1="7" x2="44" y2="7"/>
                 <path class="cand-pin" d="M8 2.6 12.4 7 8 11.4 3.6 7Z"/>
               </svg>
-              <b>emergence candidate</b> — a dated claim from the ledger, not a surveyed machine. Dashed if sealed, dotted if read off a brief's window. It appears only once the walk reaches its year, and runs open-ended after it.
+              <b>emergence candidate</b> — a dated claim from the ledger, not a surveyed machine. Dashed if sealed, dotted if read off a brief's window. It appears only once the walk reaches its year, and runs open-ended when the seal names no closing year.
             </li>
             <li>
               <svg class="gl" viewBox="0 0 46 14" aria-hidden="true"><path class="cons-glow" d="M3 11 C 14 1, 32 1, 43 11"/><path class="cons-arc" d="M3 11 C 14 1, 32 1, 43 11"/></svg>
               <b>constellation link</b> — machines bound by an ontological path (e.g. from a prophecy). Named ones glow; the rest of the map dims.
             </li>
             <li><b>Copy view link</b> in the masthead puts the year, selection and layers into the URL — paste it anywhere to reopen this exact view.</li>
+          </ul>
+        </div>
+
+        <div class="legend__col">
+          <h3>The populated future</h3>
+          <p class="legend__note">Past the survey the map is all claim, and every mark in it is hollow or dashed. Nothing below is a record of anything.</p>
+          <ul class="legend__list">
+            <li>
+              <svg class="gl" viewBox="0 0 46 14" aria-hidden="true">
+                <line class="cand-win" x1="8" y1="9" x2="38" y2="9"/>
+                <line class="cand-shut" x1="38" y1="5" x2="38" y2="13"/>
+                <path class="cand-pin" d="M8 4.6 12.4 9 8 13.4 3.6 9Z"/>
+              </svg>
+              <b>window</b> — a candidate whose seal names a closing year is drawn between the two: it may arrive anywhere inside, and the map claims nothing past the shut mark. Its name sits over the window.
+            </li>
+            <li>
+              <svg class="gl" viewBox="0 0 46 14" aria-hidden="true"><path class="farc" d="M3 12 C 16 1, 30 1, 42 9" marker-end=""/></svg>
+              <b>formation arc</b> — <code>formed_on</code>: what this claim is said to stand on. It reaches out of the surveyed map when the parent is a real machine, and along the chain when the parent is another claim. An arc appears only once the walk reaches the claim at its head, so walking forward grows the chains root to leaf. Select any node to light its whole ancestry and everything downstream. <b>Chains</b> in the masthead turns the layer off.
+            </li>
+            <li>
+              <svg class="gl" viewBox="0 0 46 14" aria-hidden="true">
+                <rect class="gl-alive" x="2" y="5" width="14" height="4"/>
+                <line class="m-open gl-open" x1="16" y1="7" x2="26" y2="7"/>
+                <line class="m-term-open" x1="26" y1="3.4" x2="26" y2="10.6"/>
+                <line class="m-term" x1="26" y1="7" x2="40" y2="7"/>
+                <path class="tmark tmark--rupture" d="M36.6 3.6 43.4 10.4M43.4 3.6 36.6 10.4"/>
+              </svg>
+              <b>predicted end</b> — a living machine's tail stops where the ledger says it stops. Solid is the record, the first dash is "no declared end", the sparser dash after the bracket is the claimed window, and the glyph is the manner of ending.
+            </li>
+            <li class="legend__modes">
+              <span><svg class="gl gl--sm" viewBox="0 0 12 12" aria-hidden="true"><path class="tmark tmark--sublimation" d="M2 7.4L6 3L10 7.4M2 11.4L6 7L10 11.4"/></svg> <b>sublimation</b> — dissolves into what carried it</span>
+              <span><svg class="gl gl--sm" viewBox="0 0 12 12" aria-hidden="true"><rect class="tmark tmark--zombie" x="2.6" y="2.6" width="6.8" height="6.8"/></svg> <b>zombie</b> — form outlives function</span>
+              <span><svg class="gl gl--sm" viewBox="0 0 12 12" aria-hidden="true"><path class="tmark tmark--succession" d="M1.8 2L1.8 10M5 2.4L9.6 6L5 9.6"/></svg> <b>succession</b> — something inherits</span>
+              <span><svg class="gl gl--sm" viewBox="0 0 12 12" aria-hidden="true"><path class="tmark tmark--rupture" d="M2.4 2.4L9.6 9.6M9.6 2.4L2.4 9.6"/></svg> <b>rupture</b> — it breaks, nothing inherits</span>
+            </li>
+            <li>The <b>??</b> lane divides into sub-lanes by the domain each seal declares — <i>tech, politics, economy, ecology, culture</i> — because a candidate's era is exactly what is not yet known. Rows inside a sub-lane are packed, so read vertical position as room-making, never as rank.</li>
+            <li><b>predicted</b> and <b>closing</b> in the readout count arrivals reached and end-windows opened at this year — the prophecy lane is a long way down a full map, and the counts sit where the year already is.</li>
           </ul>
         </div>
 
