@@ -19,7 +19,13 @@ The wire contract (stable — the in-Atlas ask surface is built against it):
 
 ``POST /api/ask``
     Request  ``{"question": str, "head"?: str, "register"?: str,
-    "pivot_year"?: int, "hearer"?: str, "include_trace"?: bool}``
+    "pivot_year"?: int, "hearer"?: str, "panel"?: list[str] | str,
+    "include_trace"?: bool}``
+
+    ``panel`` (WS6, plan §11) runs the head once per lens and answers with the
+    divergence synthesis; the branch map is in ``sidecar.panel``. It accepts a
+    list or a comma-separated string, and the lens roster plus the cap are
+    advertised by ``/api/health`` so a client never hardcodes them.
 
     Response ``200`` — the ``HeadResult`` model dumped to JSON, verbatim:
     ``head``, ``text``, ``cited_card_ids``, ``trace``, ``sidecar`` (including
@@ -34,8 +40,9 @@ The wire contract (stable — the in-Atlas ask surface is built against it):
 
 ``GET /api/health``
     Corpus stats + what this server can serve: card/node/edge counts, the
-    corpus manifest hash, the head registry, the story narrators, and the
-    configured model.
+    corpus manifest hash, the head registry (each head's ``accepts`` says
+    whether it takes a ``panel``), the story narrators, the WS6 lens roster
+    with its cap, and the configured model.
 
 Errors are ``{"error": {"code": …, "message": …}}`` with a 4xx/5xx status.
 """
@@ -54,6 +61,7 @@ from urllib.parse import urlparse
 from . import config as trunk_config
 from .api import HeadResult, TrunkError, ask
 from .heads import HEADS, IMPLEMENTED_HEADS
+from .panel import LENS_ALIASES, MIN_LENSES, panel_lens_catalogue
 from .story import STORY_NARRATORS
 
 DEFAULT_HOST = "127.0.0.1"
@@ -64,7 +72,15 @@ MAX_BODY_BYTES = 256 * 1024
 
 #: Keys ``/api/ask`` accepts. Anything else is a client error rather than a
 #: silently ignored typo (``pivot`` vs ``pivot_year`` should not fail quietly).
-_ASK_KEYS = {"question", "head", "register", "pivot_year", "hearer", "include_trace"}
+_ASK_KEYS = {
+    "question",
+    "head",
+    "register",
+    "pivot_year",
+    "hearer",
+    "panel",
+    "include_trace",
+}
 
 AskFn = Callable[..., HeadResult]
 HealthFn = Callable[[], dict[str, Any]]
@@ -134,6 +150,21 @@ def parse_ask_request(payload: Any) -> dict[str, Any]:
     ):
         raise RequestError("'pivot_year' must be an integer")
 
+    # A panel arrives either as a list (JSON client) or as a comma-separated
+    # string (an HTML form or a URL), and an empty one means "no panel" rather
+    # than "a panel of nothing".
+    panel = payload.get("panel")
+    if isinstance(panel, str):
+        panel = [name.strip() for name in panel.split(",") if name.strip()]
+    elif isinstance(panel, (list, tuple)):
+        if not all(isinstance(name, str) for name in panel):
+            raise RequestError("'panel' must be a list of lens names")
+        panel = [name.strip() for name in panel if name.strip()]
+    elif panel is not None:
+        raise RequestError(
+            "'panel' must be a list of lens names or a comma-separated string"
+        )
+
     include_trace = payload.get("include_trace", True)
     if not isinstance(include_trace, bool):
         raise RequestError("'include_trace' must be a boolean")
@@ -144,6 +175,7 @@ def parse_ask_request(payload: Any) -> dict[str, Any]:
         "register": (register or None) or None,
         "pivot_year": pivot_year,
         "hearer": (hearer or None) or None,
+        "panel": panel or None,
         "include_trace": include_trace,
     }
 
@@ -294,6 +326,15 @@ def make_health_fn(corpus: Corpus) -> HealthFn:
             },
             "implemented_heads": list(IMPLEMENTED_HEADS),
             "narrators": list(STORY_NARRATORS),
+            # WS6: the lens roster and the budget cap, so a client builds its
+            # panel selector from the registry rather than from a copy of it.
+            # A head takes a panel when its `accepts` above lists "panel".
+            "lenses": panel_lens_catalogue(),
+            "panel": {
+                "max_lenses": trunk_config.panel_config(corpus.root)["max_lenses"],
+                "min_lenses": MIN_LENSES,
+                "aliases": dict(LENS_ALIASES),
+            },
             "provider": reasoning["provider"],
             "model": reasoning["model"],
         }

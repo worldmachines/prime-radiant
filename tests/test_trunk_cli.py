@@ -62,13 +62,13 @@ def test_parser_accepts_the_documented_flags() -> None:
             "--hearer",
             "a central banker",
             "--panel",
-            "marxist,hayekian",
+            "material,institutional",
         ]
     )
     assert args.head == "prophecy" and args.register == "seldon"
     assert args.pivot_year == 1963
     assert args.hearer == "a central banker"
-    assert args.panel == "marxist,hayekian"
+    assert args.panel == "material,institutional"
 
 
 def test_parser_rejects_an_unregistered_head() -> None:
