@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prime Radiant — primitive-grammar retrieval inquiry (retired)</title>
+  <title>Prime Radiant — Inquiry</title>
+  <meta name="description" content="Ask the Prime Radiant trunk a question, or have it tell a city's story in one of five narrator voices. Every claim cites a Machine Card.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,9 +16,9 @@
 
   <header class="masthead">
     <div class="masthead__inner">
-      <a class="masthead__home" href="../">
+      <a class="masthead__home" href="/">
         <div class="masthead__mark">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
             <circle cx="10" cy="10" r="4" fill="currentColor" opacity="0.3"/>
             <circle cx="10" cy="10" r="1.5" fill="currentColor"/>
@@ -25,158 +26,144 @@
         </div>
         <div class="masthead__text">
           <span class="masthead__project">Prime Radiant</span>
-          <span class="masthead__page">PoC</span>
+          <span class="masthead__page">Inquiry</span>
         </div>
       </a>
       <nav class="masthead__nav" aria-label="Site">
-        <a href="../index.html">Home</a>
-        <a href="../phase-1/cards/index.html">Cards</a>
+        <a href="/atlas/">Atlas</a>
+        <a href="/legend/">Legend</a>
+        <a href="/phase-1/cards/">Cards</a>
+        <a href="/log/">Log</a>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="poc-main">
+  <main id="main" class="inq">
 
-    <div class="notice notice--retired" role="status">
-      <p class="notice__title">This proof of concept is retired.</p>
-      <p class="notice__body voice">
-        The retrieval server behind this page is switched off. It is kept as a record of the first
-        end-to-end run of the reasoning loop, in early 2026. Its replacement is the
-        <a href="/atlas/">Atlas</a> — the same corpus, walkable.
-      </p>
-    </div>
-
-    <section class="poc-intro container">
-      <p class="kicker kicker--accent">Retired proof of concept · Prime Radiant</p>
-      <h1 class="poc-title">Reasoning with civilizational machine primitives</h1>
+    <section class="inq-intro">
+      <p class="kicker kicker--accent">Trunk API · query and story heads</p>
+      <h1 class="inq-title voice">Ask the corpus. Or ask it to tell you a story.</h1>
       <p class="lede">
-        Ask the system a question about how machines couple, succeed, or
-        decay across the Modernity Machine, Divergence Machine, and Liveness
-        Machine eras. Retrieval pulls the relevant cards from a 234-card
-        corpus; the reasoning model cites each
-        machine inline via the typed primitive grammar:
-        <code>&lt;|machine|&gt;</code>, <code>&lt;|coupling|&gt;</code>,
-        <code>&lt;|stress|&gt;</code>, <code>&lt;|transition|&gt;</code>,
-        <code>&lt;|signal|&gt;</code>, <code>&lt;|trace|&gt;</code>,
-        <code>&lt;|new_machine|&gt;</code>.
+        Both answers come out of the same trunk: the corpus of Machine Cards, a
+        seventeen-tool query layer, and a reasoning model that must cite what it
+        leans on. Nothing here is retrieved from the open web, and a claim whose
+        card does not exist is dropped before you see it.
       </p>
-      <p class="poc-status" id="status">Connecting to retrieval server…</p>
-      <p class="cost-meter" id="cost-meter" hidden>
-        <span class="cost-meter__session" id="cost-session">session: $0.0000</span>
-        <span class="cost-meter__day" id="cost-day">today: $0.0000 / $5</span>
-        <span class="cost-meter__global" id="cost-global" hidden>all users: —</span>
+      <p class="inq-corpus" id="corpus-line" aria-live="polite">
+        <span class="inq-corpus__dot" data-state="connecting"></span>
+        <span id="corpus-text">Reaching the trunk…</span>
       </p>
     </section>
 
-    <section class="poc-grid container">
-      <aside class="poc-scenarios" aria-labelledby="scenarios-title">
-        <h2 id="scenarios-title" class="poc-section-title">Try a scenario</h2>
-        <p class="poc-section-sub">Hand-curated examples that exercise each
-          reasoning mode. Click one to load and run.</p>
-        <div id="scenarios" class="scenarios-list" aria-live="polite">
-          <p class="poc-muted">Loading scenarios…</p>
-        </div>
+    <div class="inq-grid">
 
-        <h2 class="poc-section-title">Past inquiries</h2>
-        <p class="poc-section-sub">Saved in this browser only. <a href="logbook.html">Open logbook →</a></p>
-        <ul id="past-inquiries" class="past-inquiries" aria-live="polite">
-          <li class="poc-muted">None yet.</li>
+      <!-- ── left rail ──────────────────────────────────────────────── -->
+      <aside class="inq-rail" aria-labelledby="examples-title">
+        <h2 id="examples-title" class="inq-rail__title">Questions to start from</h2>
+        <p class="inq-rail__sub">Written to exercise different parts of the graph. Pick one to load it.</p>
+        <div id="examples" class="examples"></div>
+
+        <h2 class="inq-rail__title">This browser's inquiries</h2>
+        <p class="inq-rail__sub">Kept locally, never uploaded.</p>
+        <ul id="recent" class="recent">
+          <li class="inq-muted">None yet.</li>
         </ul>
       </aside>
 
-      <section class="poc-workbench" aria-labelledby="query-title">
-        <div class="workbench-head">
-          <h2 id="query-title" class="poc-section-title">Inquiry</h2>
-          <div class="workbench-meta">
-            <span id="turn-counter" class="turn-counter">Turn 1 of 5</span>
-            <button type="button" id="reset-convo" class="btn btn--mini">New inquiry</button>
-            <a class="btn btn--mini" href="logbook.html">Logbook</a>
-          </div>
-        </div>
+      <!-- ── console + answer ───────────────────────────────────────── -->
+      <section class="inq-main" aria-labelledby="console-title">
+        <h2 id="console-title" class="sr-only">Ask</h2>
 
-        <ol id="conversation" class="conversation" aria-live="polite"></ol>
+        <form id="ask-form" class="console">
 
-        <form id="query-form" class="query-form">
-          <textarea
-            id="query"
-            name="query"
-            rows="4"
-            placeholder="e.g. What machine are we inside without realizing it?"
-            autocomplete="off"
-            spellcheck="true"></textarea>
-          <div class="query-controls">
-            <label class="mode-toggle">
-              Mode:
-              <select id="mode" name="mode">
-                <option value="query" selected>Query — explain / analyze</option>
-                <option value="story">Story — Calvino narrative</option>
-              </select>
-            </label>
-            <button type="submit" id="run" class="btn btn--accent" disabled>
-              Send
+          <!-- head selector: two instruments, not two options -->
+          <div class="heads" role="radiogroup" aria-label="Which head answers">
+            <button type="button" class="head is-on" role="radio" aria-checked="true" data-head="query">
+              <span class="head__name">Ask</span>
+              <span class="head__gloss">Explain what the corpus records, with citations.</span>
             </button>
-            <button type="button" id="cancel" class="btn" hidden>Cancel</button>
+            <button type="button" class="head" role="radio" aria-checked="false" data-head="story">
+              <span class="head__name">Story</span>
+              <span class="head__gloss">Narrate one year inside the machines that were running.</span>
+            </button>
+          </div>
+
+          <!-- narrator succession: the picker IS the time axis -->
+          <div class="succession" id="succession" hidden>
+            <div class="succession__head">
+              <span class="succession__label">Narrator</span>
+              <label class="succession__year">
+                <span>Year</span>
+                <input type="number" id="year" name="year" min="1000" max="2276" step="1"
+                       value="1650" inputmode="numeric" autocomplete="off">
+              </label>
+            </div>
+            <div class="axis" id="axis" role="radiogroup" aria-label="Narrator"></div>
+            <p class="succession__note" id="succession-note"></p>
+          </div>
+
+          <label class="sr-only" for="question">Your question</label>
+          <textarea id="question" name="question" rows="3" spellcheck="true" autocomplete="off"
+            placeholder="What made Amsterdam the hinge of the seventeenth-century world economy?"></textarea>
+
+          <div class="console__actions">
+            <button type="submit" id="send" class="btn btn--primary">Ask</button>
+            <span class="console__hint" id="hint">Ctrl + Enter to send</span>
           </div>
         </form>
-      </section>
 
-      <aside class="poc-retrieval" aria-labelledby="retrieval-title">
-        <h2 class="poc-section-title">Minimap</h2>
-        <p class="poc-section-sub">Retrieved cards as a graph;
-          <em>greyed nodes</em> are shortest-path bridges. Click to expand.</p>
-        <div id="minimap" class="minimap">
-          <p class="poc-muted minimap__empty">No retrievals yet.</p>
+        <div id="pending" class="pending" hidden aria-live="polite">
+          <span class="pending__pulse" aria-hidden="true"></span>
+          <span id="pending-text">Reading the corpus…</span>
+          <span class="pending__elapsed" id="pending-elapsed">0s</span>
         </div>
 
-        <h2 id="retrieval-title" class="poc-section-title">Retrieved cards</h2>
-        <p class="poc-section-sub">Ranked top-10 from a hybrid VSS+FTS+1-hop-graph
-          pipeline. Each row shows which signal surfaced it.</p>
-        <ol id="retrieval" class="retrieval-list">
-          <li class="poc-muted">No query run yet.</li>
-        </ol>
-      </aside>
+        <div id="error" class="failure" hidden role="alert"></div>
 
-      <!-- Click-to-expand minimap modal -->
-      <div id="minimap-modal" class="minimap-modal" hidden role="dialog" aria-modal="true" aria-labelledby="minimap-modal-title">
-        <div class="minimap-modal__inner">
-          <header class="minimap-modal__head">
-            <h2 id="minimap-modal-title" class="poc-section-title">Inquiry minimap</h2>
-            <button type="button" id="minimap-modal-close" class="btn btn--mini" aria-label="Close minimap">Close ✕</button>
+        <article id="answer" class="answer" hidden>
+          <header class="answer__head">
+            <p class="answer__stamp" id="answer-stamp"></p>
+            <h2 class="answer__title" id="answer-title"></h2>
           </header>
-          <div class="minimap-modal__legend">
-            <span class="legend-chip legend-chip--mm">MM</span>
-            <span class="legend-chip legend-chip--dm">DM</span>
-            <span class="legend-chip legend-chip--lm">LM</span>
-            <span class="legend-chip legend-chip--bridge">bridge</span>
-            <span class="legend-chip legend-chip--semantic">semantic</span>
-            <span class="legend-note">Scroll to zoom · drag to pan · click a node to ask about it.</span>
-          </div>
-          <div id="minimap-big" class="minimap minimap--big"></div>
-        </div>
-      </div>
 
-      <!-- Branch-from-node inline form -->
-      <div id="branch-form" class="branch-form" hidden role="dialog" aria-labelledby="branch-form-title">
-        <div class="branch-form__inner">
-          <h3 id="branch-form-title">Ask about <span id="branch-card-name">this card</span></h3>
-          <p class="branch-form__sub">Starts a new inquiry seeded with this card.</p>
-          <textarea id="branch-query" rows="3" placeholder="What specifically about this machine? E.g. 'How does it couple to AWS?'"></textarea>
-          <div class="branch-form__actions">
-            <button type="button" id="branch-cancel" class="btn btn--mini">Cancel</button>
-            <button type="button" id="branch-submit" class="btn btn--accent btn--mini">Start branched inquiry</button>
-          </div>
-        </div>
-      </div>
-    </section>
+          <div class="answer__body voice" id="answer-body"></div>
 
-    <footer class="poc-footer container">
-      <p class="poc-muted">
-        New to Prime Radiant? Start with the scenarios on the left — the system
-        reasons in inline primitives referencing the curated card corpus. See
-        <a href="../phase-1/cards/index.html">Cards</a> for the underlying data.
+          <a class="atlas-bar" id="atlas-bar" href="/atlas/">
+            <span class="atlas-bar__lede">
+              <span class="atlas-bar__verb">View in Atlas</span>
+              <span class="atlas-bar__detail" id="atlas-detail"></span>
+            </span>
+            <span class="atlas-bar__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <section class="cited" id="cited" hidden aria-labelledby="cited-title">
+            <h3 class="cited__title" id="cited-title">Constraints cited</h3>
+            <p class="cited__sub" id="cited-sub"></p>
+            <ol class="cited__list" id="cited-list"></ol>
+          </section>
+
+          <section class="claimed" id="claimed" hidden aria-labelledby="claimed-title">
+            <h3 class="claimed__title" id="claimed-title">Claimed, not vouched</h3>
+            <p class="cited__sub">The head marked these as sources. The graph could not confirm them, so they were dropped from the citation list.</p>
+            <ul class="claimed__list" id="claimed-list"></ul>
+          </section>
+
+          <details class="workings" id="workings">
+            <summary>How it got here</summary>
+            <div class="workings__body" id="workings-body"></div>
+          </details>
+        </article>
+      </section>
+    </div>
+
+    <footer class="inq-foot">
+      <p class="inq-muted">
+        Answers are generated by a reasoning model over a fixed corpus; the
+        citations are checked against the graph, the prose is not.
+        Browse the <a href="/phase-1/cards/">cards</a> or read the
+        <a href="/legend/">legend</a> for how citation works.
       </p>
     </footer>
-
   </main>
 
   <script type="module" src="./app.js"></script>
