@@ -80,7 +80,7 @@ def test_unbuilt_head_is_skipped_with_the_registry_reason(
     )
     assert record.status == "skipped"
     assert record.skip_reason.startswith(runner.SKIP_HEAD_UNBUILT)
-    assert "ledger" in record.skip_reason  # the dependency the registry names
+    assert "pinned unbuilt" in record.skip_reason  # the dependency the registry names
     assert fake_ask.calls == [], "an unbuilt head must not reach ask()"
 
 

@@ -8,13 +8,40 @@ the property the budgets and the cache exist to control.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
 
+from prime_radiant.trunk import heads as trunk_heads
+
 REPO_ROOT_MARKER = "phase-4-TODO-reasoning"
+
+
+@pytest.fixture(autouse=True)
+def _pin_prophecy_unbuilt(monkeypatch):
+    """Pin the head registry these tests were written against.
+
+    The harness reads the *live* registry, so every skip/count expectation here
+    would silently shift whenever a head lands on main (prophecy did exactly
+    that, breaking 11 tests). These tests are about the harness, not about
+    which heads happen to be built today: prophecy is pinned unbuilt, and the
+    landed-head test re-patches it built on top of this.
+    """
+    spec = trunk_heads.HEADS.get("prophecy")
+    if spec is not None and spec.implemented:
+        monkeypatch.setitem(
+            trunk_heads.HEADS,
+            "prophecy",
+            dataclasses.replace(
+                spec,
+                missing_dependency="pinned unbuilt by tests/autoresearch/conftest.py",
+                prompt_fn=None,
+                context_assembler_fn=None,
+            ),
+        )
 
 
 @pytest.fixture
