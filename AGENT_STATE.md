@@ -25,15 +25,17 @@ fifa-world-cup-1930, kumbh-mela-12-yearly-class.
 - SB4 (cuisine): indian-mughlai-cuisine-substrate-class, japanese-washoku-substrate-class
 
 ## DONE
-(nothing yet)
+- `37986ff` session state file.
+- **SB1 (4 festival machines) — gated 0 hard / committed**: hajj-saudi-administration-class,
+  eid-al-fitr-coordination-class, lunar-new-year-coordination-class, carnival-rio-trinidad-class.
+  Gate: 4/4 round-trip; 0 §8.1; 0 §12.1.6; 4 Tensions rows each, 0 error-failures;
+  DISTINCT FROM banner on all 4. Full collection `validate_card_collection` PASS at **375**.
 
 ## IN PROGRESS
-Session bootstrap. No uncommitted card files.
+Nothing uncommitted.
 
 ## NEXT
-1. Dispatch SB1 (4 Sonnet sub-agents, one card each).
-2. Gate SB1 (round-trip, §8.1, §12.1.6, Tensions parse, DISTINCT-FROM banner) → commit.
-3. Repeat for SB2, SB3, SB4.
+1. Dispatch SB2, gate, commit.
 4. Session-close gate: full-collection validate + Opus judge spot-check on 3–5 cards.
 5. Append a 3.t section to `phase-1-TODO-cards/STATUS.md`; delete this file in the final commit.
 

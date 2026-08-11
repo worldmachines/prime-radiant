@@ -1,0 +1,1084 @@
+# Machine Card — Lunar New Year Coordination Machine (Chunyun Mass-Mobilization Class)
+# Bucket: session 3.t, cluster §1.7.f cultural/cosmological/ritual/festival machines
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Exemplars: kumbh-mela-12-yearly-class.yaml (cluster exemplar; genealogy-problem device,
+#            H3 attendance-figure discipline), chinese-lunisolar-calendar-class.yaml
+#            (sibling — owns the RECKONING; this card owns the MOBILIZATION the reckoning
+#            triggers), olympic-games-modern-1896.yaml (skimmed for organized-recurring-event
+#            structure)
+# Authored: 2026-08-10
+
+# ---- 3.1 identity / metadata ----
+id: machine:lunar-new-year-coordination-class
+name: "Lunar New Year Coordination Machine (Chunyun Mass-Mobilization Class)"
+description: |
+  Class card for Lunar New Year as a coordination machine — specifically as the annual
+  mobilization machinery the festival's date triggers, at a scale no other scheduled
+  human-mobility event on Earth approaches. The card's signature throughput is chunyun
+  (春運, "spring transport"), the roughly 40-day travel period bracketing the festival
+  during which China's transport system processes inter-regional passenger-trips on an
+  order-of-magnitude scale China's Ministry of Transport has reported in the billions per
+  season in recent years — figures this card treats explicitly as state-reported
+  estimates, not independently audited counts, and as counting TRIPS, not PEOPLE (a
+  single migrant worker typically generates at least two trips, outbound and return)
+  [CANON-framing; EXTRAP-threshold]. The card's organizing claim, matching the brief's
+  distinction between machinery and custom: the festival's DATE is astronomically
+  computed and undisputed years in advance (see the `instrumented_by` coupling below to
+  machine:chinese-lunisolar-calendar-class), which is precisely why this machine's
+  coordination load falls on LOGISTICS CAPACITY rather than on CONTESTED AUTHORITY —
+  contrast the sighting-dependent, authority-contested Eid al-Fitr case discussed in the
+  DISTINCT FROM banner below.
+
+  STRUCTURAL MECHANISM: LUNISOLAR DATE COMPUTATION (via the calendar card's spine
+  reckoning) → STATE COUNCIL GREGORIAN-DATED STATUTORY HOLIDAY PROCLAMATION (converting
+  the undisputed lunisolar anchor into an officially announced multi-day leave window,
+  itself administratively adjustable year to year — see the `depends_on` coupling to
+  machine:gregorian-calendar-1582 below) → ~40-DAY CHUNYUN WINDOW DECLARATION (the
+  Ministry of Transport announces the operative travel-rush period, conventionally
+  ~15 days before through ~25 days after the festival) → HUKOU-STRUCTURED
+  DISPERSAL-AND-RETURN SURGE (hundreds of millions of workers and students registered
+  under rural or other-provincial household registration, employed or enrolled in cities
+  where they hold no durable residency claim, converge homeward across rail, road, air,
+  and waterway capacity simultaneously) → DIGITAL TICKET ALLOCATION (12306's real-name-
+  verified online release windows, which replaced the pre-2010s physical ticket-window
+  queue and, in doing so, converted a queueing-fairness problem into a bot-and-scalping
+  problem — see below) → PEAK-DAY CAPACITY STRAIN AND RESPONSE (station crowd management,
+  weather contingency, scalping countermeasures) → THE NEW YEAR'S EVE REUNION DINNER
+  (nianyefan 年夜飯) AS THE OPERATIVE TELOS-MOMENT → REVERSAL (the same population returns
+  to work-cities across the window's second half, resetting the migrant-labor arrangement
+  for another year). [STUB-motor-enum-gap]: as with the calendar sibling's own
+  [STUB-motor-enum-gap] note, the Motor enum has no dedicated recurrent-cycle value; this
+  card sets `motor: pull` (the reunion telos genuinely draws voluntary travel) with
+  `motor_secondary: push` (the state's transport-capacity apparatus increasingly actively
+  plans, subsidizes, and manages the surge rather than merely absorbing it).
+
+  THE GENEALOGY PROBLEM (mirroring the Kumbh sibling's central honesty device): the
+  custom of returning home to mark the new year among officials, merchants, and the
+  well-off in imperial China is old, but contemporary press treatment of the phenomenon
+  has explicitly characterized pre-modern homeward travel at the New Year as a practice
+  available mainly to "the rich and powerful" [CANON-framing — South China Morning Post
+  2026], not a mass phenomenon: ordinary rural households, tied to agricultural land and,
+  under most imperial, Republican, and early-PRC registration and settlement regimes, not
+  free to relocate for wage labor at anything resembling modern scale, did not generate a
+  comparable travel surge. The specific named phenomenon this card models — "chunyun"
+  (春運) as a recognized, state-tracked, capacity-planned mass-migration event — dates the
+  TERM itself to 1980, first used in People's Daily coverage of the new travel pattern
+  emerging directly out of the Deng-era reform-and-opening relaxation of restrictions on
+  rural-to-urban labor movement [CANON-framing; EXTRAP-threshold — China Daily 2025,
+  secondary source; the originating 1980 People's Daily article itself is not
+  independently verified in this session]. This card therefore anchors `t_active_start`
+  at 1980 rather than at any deeper point in the festival's ritual history: the reckoning
+  (the lunisolar date itself, and the "return home for the New Year" cultural norm more
+  generally) is centuries old and is the sibling calendar card's domain
+  (machine:chinese-lunisolar-calendar-class, `t_active_start`=-104); the MOBILIZATION
+  MACHINE this card models — a state-tracked, capacity-planned, named phenomenon
+  generating measurable multi-billion-trip throughput against a finite transport-capacity
+  ceiling — is a specific, dateable, reform-era consolidation. The calendar card would
+  exist if nobody traveled; this card would not exist without the reform-era migrant-labor
+  system chunyun makes visible twice a year.
+
+  HUKOU AND THE MIGRANT-LABOR SYSTEM (the card's structural precondition): the
+  mobilization's precondition is the hukou (戶口) household-registration system, which
+  since 1958 has bound most Chinese citizens' formal residency status — and access to
+  local public services including education, healthcare, and pensions — to a specific
+  registered place, typically a rural county of origin, regardless of where they actually
+  live and work. No dedicated on-disk Machine Card for the hukou system itself exists in
+  this corpus as of this authoring session; it is named here as a free-text counterparty
+  per the corpus's schema-gap workaround for concepts without their own card.
+  Kam Wing Chan's foundational scholarship on China's internal "invisible walls" argues
+  that this registration architecture, not merely distance or cost, is what makes
+  hundreds of millions of urban workers structurally NON-RESIDENT where they are
+  employed: a factory worker in Shenzhen or Dongguan holding rural hukou from Sichuan or
+  Henan has no durable claim to urban-resident status regardless of years worked in the
+  city, and the annual return trip is therefore not simply a preference but close to the
+  only mechanism by which that worker maintains standing — land-use rights, household
+  registration, in many cases a child's registered local schooling — in the place where
+  their formal rights actually reside [CANON-framing; EXTRAP-threshold — Chan, Kam Wing,
+  1994; not independently re-verified via live search this session]. See the
+  `substrate_provision` cross-era coupling to machine:place:shenzhen-1980-2020 below,
+  which models this from the demand side: Shenzhen's SEZ assembly-labor model is durable
+  specifically because its workforce can be treated as rotating/temporary rather than
+  requiring full urban settlement, and the annual chunyun return trip is the release
+  valve that makes that arrangement sustainable rather than a standing settlement crisis.
+
+  TICKETING DIGITIZATION: FROM PHYSICAL QUEUE TO BOT-AND-SCALPING PROBLEM: through the
+  1980s and 1990s, tickets were sold almost exclusively through physical station ticket
+  windows, producing the queueing crowds that became chunyun's iconic pre-digital image.
+  The 12306.cn national railway ticketing platform launched in 2010 (initially schedule
+  and fare lookup), added e-ticket sales in 2011, and shipped a dedicated mobile app in
+  late 2013 [CANON-framing; EXTRAP-threshold — secondary web sourcing, not a primary
+  China State Railway Group document]. Real-name ticket verification was phased in around
+  the same period specifically to suppress professional scalping (黄牛, "yellow cattle")
+  [EXTRAP — exact rollout year not independently verified this session]. The digital
+  platform solved the physical-queueing-fairness problem but did not eliminate scalping:
+  it moved the contest onto 12306's own release-window architecture, where bot-driven
+  bulk-purchase software and resale services have persistently formed around each new
+  anti-scalping measure the platform has shipped — the queueing problem the brief
+  anticipates becoming "a bot-and-scalping problem" [EXTRAP — this specific persistence
+  pattern, while widely covered in Chinese technology-press reporting in the author's
+  general knowledge, could not be independently re-verified via search this session
+  before the session's search budget was exhausted; downgraded accordingly rather than
+  cited as an audited fact]. See the `zombie_load_bearing` tension below.
+
+  MULTI-STATE, MULTI-DIASPORA SCOPE (this is explicitly not only a Chinese machine): the
+  Vietnamese Tết Nguyên Đán and Korean Seollal (설날) observe the same or a closely related
+  lunisolar new-year date, and overseas Chinese, Vietnamese, and Korean diaspora
+  communities across Southeast Asia, North America, and elsewhere observe their own
+  version simultaneously — but the traditions diverge rather than reducing to "Chinese
+  New Year." Korean Seollal is calculated independently by Korean astronomical
+  convention on Korea Standard Time; because the precise moment of a new moon can fall on
+  different calendar dates depending on which country's local time zone is used for the
+  computation, Seollal and the Chinese festival, while normally the same date, have on
+  occasion diverged by a single day [CANON-framing — general astronomical-calendar
+  reference; the specific historical years of divergence are not cited here to avoid
+  asserting unverified specifics]. Vietnamese Tết is computed against Vietnam's own
+  lunisolar convention, which has historically been anchored to Vietnam's own meridian
+  rather than China's, and can in principle diverge from the Chinese date by a full
+  intercalary month in years where the two traditions place the leap month differently
+  [EXTRAP — general historical claim about the mechanism; no specific divergence year is
+  asserted here, and this has not been independently re-verified via search this
+  session]. Each of these observances carries its own COORDINATION LOAD distinct from
+  chunyun's: Tết and Seollal both generate their own domestic travel surges and public
+  holiday schedules set independently by the Vietnamese and Korean states respectively,
+  and diaspora communities generate cross-border remittance and gift-shipping corridors
+  (formal banking/card-network rails plus informal channels) that are a materially
+  different coordination problem from mainland China's domestic hukou-driven return
+  migration — this card does not model Tết's or Seollal's domestic transport machinery in
+  their own right (each would be its own card if authored to this card's depth); it flags
+  their shared calendrical root and structurally distinct coordination loads honestly
+  rather than flattening all three into "Chinese New Year."
+
+  THE RED-ENVELOPE DIGITIZATION AND THE MODERN CONSUMPTION PULSE: hongbao (紅包,
+  "red envelope") gifting — cash gifts, traditionally handed over in red paper envelopes
+  by elders to juniors and by employers to staff — is one of the festival's oldest
+  continuously practiced customs. Its modern digitization is this card's clearest
+  cross-era coupling story: Tencent's WeChat Pay shipped a digital hongbao feature for
+  Chinese New Year 2014, explicitly designed to drive WeChat-bank-card bindings by
+  piggybacking on the pre-existing gift obligation, and is widely credited with
+  catalyzing a substantial share of China's subsequent mobile-payment shift within a
+  single festival season — Tencent reported 2.3 billion red-envelope transactions in a
+  single day (1 January 2016) at the practice's post-launch peak, and Alibaba's own
+  founder characterized WeChat's move as a "Pearl Harbor attack" on Alipay's prior
+  mobile-payments dominance [CANON — TechCrunch 2016; Wikipedia "WeChat red envelope"].
+  Alipay answered in kind from 2016 with its own annual "Collect Five Blessings" (集五福)
+  QR-scanning campaign, timed to the same festival window [CANON-framing — Dao Insights;
+  exact annual prize-pool figures not verified here]. See the cross-era couplings below
+  to machine:tencent-superapp-platform-1998 and machine:alibaba-commerce-ecosystem-1999.
+  Beyond the gift ritual, the pre-festival nianhuo (年貨, "New Year goods") shopping and
+  food-supply surge is a genuine, large, dated retail and logistics event in its own
+  right, running in the weeks immediately before the travel window and placing its own
+  demand on the same road and rail freight capacity chunyun's passenger throughput is
+  simultaneously saturating [EXTRAP — general seasonal-retail claim; not independently
+  quantified here].
+
+  EPIDEMIOLOGICAL COUPLING (well-attested structural fact, stated carefully): mass
+  simultaneous internal migration is a recognized amplification channel for
+  respiratory-disease spread, and the January 2020 chunyun is the clearest documented
+  instance of this structural coupling activating. Chunyun 2020 began 10 January 2020;
+  Wuhan's transport lockdown was announced 23 January 2020, two days before that year's
+  Lunar New Year, by which point roughly 5 million people had already left the city;
+  nationwide, the 40-day travel window's total passenger trips collapsed to
+  1.476 billion — a five-year low, and roughly half the prior year's total — as millions
+  of people nationwide cancelled or curtailed travel plans in the outbreak's immediate
+  aftermath [CANON — CGTN 2020]. This card states the structural coupling as exactly
+  that — a well-attested amplification-channel mechanism and a well-documented 2020
+  disruption to the machine's own throughput — WITHOUT asserting any specific
+  chunyun-attributable case count or mortality figure, which this card does not claim to
+  know and which remains contested in the epidemiological literature generally.
+
+  ATTENDANCE FIGURES ARE OFFICIAL ESTIMATES, NOT MEASURED FACT (H3 discipline applied
+  deliberately, matching the Kumbh sibling's own device): the Ministry of Transport has
+  reported strongly rising, record-setting inter-regional trip totals across recent
+  cycles — 8.4 billion trips in 2024; 9.02 billion trips in 2025 (a reported +7.1% year
+  on year increase); 9.41 billion trips in 2026 [CANON-framing; EXTRAP-threshold —
+  Xinhua 2026; Government of the PRC gov.cn releases, 2025] — figures this card
+  deliberately declines to present as an audited or independently measured count. Two
+  honesty points are load-bearing here rather than incidental. First, "trips" is not
+  "people": a single worker's round trip alone generates two counted trips, and any
+  intermediate travel during the 40-day window adds more; the headline total is a
+  trip-count, not a headcount, and this card does not convert one into the other.
+  Second, the post-2020 headline totals are not straightforwardly comparable to
+  pre-2020 baselines (2019: roughly 2.98 billion trips) [CANON-framing — Government of
+  the PRC gov.cn]: government reporting in recent years attributes roughly 80% of total
+  trips, on the order of 7.2 billion, to PRIVATE VEHICLES [CANON-framing — Government of
+  the PRC gov.cn], strongly suggesting the counting methodology broadened at some point
+  after 2019 to fold in private-car trip estimates that earlier rail/collective-transport-
+  centric baselines did not capture at comparable scale [EXTRAP — the exact year and
+  mechanics of any methodology change are not independently verified in the sources
+  consulted this session; the inference is drawn from the magnitude of the jump and the
+  private-vehicle share, not from a located methodology document]. This card therefore
+  declines to characterize the 2019-to-2026 trip-count trajectory as evidence of a
+  roughly threefold real increase in mobilization scale.
+
+  DISTINCT FROM machine:chinese-lunisolar-calendar-class: that sibling card owns the
+  RECKONING — the astronomical intercalation rule, the sovereignty-through-promulgation
+  history, the calendar's own multi-dynasty administering apparatus. This card owns the
+  ANNUAL MOBILIZATION the reckoning triggers: the transport-capacity machinery, the
+  hukou-structured migrant-labor dispersal-and-return pattern, the 12306 ticketing
+  system, and the digital-hongbao/retail-consumption pulse. The calendar card treats
+  chunyun as one throughput line among many on an otherwise sovereignty-and-computation
+  focused card; this card models chunyun's own inputs, outputs, couplings, snapshot
+  trajectory, and tensions as the machine's primary subject. The calendar card would
+  exist even if the festival generated no travel at all (it did, for most of its
+  documented history, generate very little); this card would not exist without the
+  reform-era migrant-labor system.
+
+  DISTINCT FROM machine:eid-al-fitr-coordination-class (a sibling card being authored in
+  parallel by another agent in this session, not yet on disk as of this authoring
+  session): both are enormous lunar-calendar-anchored mass-coordination machines, but the
+  discriminator this card leads with above is exactly the Eid contrast: Lunar New Year's
+  date is computed from an undisputed astronomical rule, knowable years in advance, so
+  its coordination load is almost entirely PHYSICAL TRANSPORT CAPACITY — how many people
+  can move on how much rail, road, air, and water capacity in a fixed 40-day window. Eid
+  al-Fitr's date depends on lunar-crescent sighting (contested across jurisdictions,
+  moon-sighting committees, and competing astronomical-versus-observational methods), so
+  its coordination load is substantially RELIGIOUS AND JURISDICTIONAL AUTHORITY — whose
+  sighting determination is binding, and for whom. Where this card's machine strains
+  against a finite transport-capacity ceiling on a known date, the Eid sibling's machine
+  (per its own brief) strains against a finite AUTHORITY-RESOLUTION window on an uncertain
+  date.
+
+  DISTINCT FROM machine:kumbh-mela-12-yearly-class: both are enormous periodic
+  human-movement machines and both cards use the same genealogy-problem honesty device
+  (an ancient custom vs. a modern, dateable, named consolidation), but the underlying
+  movement TOPOLOGY is opposite. The Kumbh Mela CONVERGES tens to hundreds of millions of
+  people onto one riverbank site roughly every three years (staggered across four
+  rotation sites on a 12-year-per-site cycle) and, in doing so, BUILDS a genuine temporary
+  megacity that is then dismantled. Chunyun DISPERSES hundreds of millions of people
+  outward from a relatively small number of coastal/urban work-centers to a very large
+  number of rural/provincial home-villages, EVERY YEAR without exception, and then
+  REVERSES the same flow within the same 40-day window. The Kumbh Mela stresses a single
+  floodplain's capacity to host a pop-up city; chunyun stresses an entire national rail,
+  road, and air network's capacity to move a convergence-and-dispersal pattern that
+  covers the whole country simultaneously in both directions. Convergence-and-construction
+  versus dispersal-and-return is the mechanism difference, not merely a difference of
+  scale or geography.
+
+  # [STUB-substrate-enum-gap]: Substrate enum lacks `institutional`; using [corporeal,
+  # social, semiotic] per the carry-forward workaround — the machine is constitutively a
+  # physical mass-transport mobilization (corporeal) organized around hukou-structured
+  # migrant-labor social relations and state transport-administration organizations
+  # (social), around a family-reunion meaning-system and gift-ritual semiotics
+  # (semiotic).
+  # [STUB-commodity-enum-gap]: passenger-trips, digital-hongbao transaction volume, and
+  # nianhuo retail revenue are not cleanly in the Commodity enum (Smil-derived: energy
+  # carriers, materials, agriculture, pre-modern capital); commodity fields are set to
+  # null with this note where encountered below, per the cluster's standing workaround.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: "hukou household-registration system (no on-disk card; free-text counterparty)"
+    claim: The machine's entire coordination burden — moving billions of trips against a
+      finite transport-capacity ceiling, twice a year, at enormous state expense — exists
+      because the hukou system structurally denies migrant workers durable urban
+      residency rights where they actually live and work; the state invests heavily in
+      moving this population efficiently rather than in resolving the underlying
+      registration-status barrier that necessitates the movement in the first place.
+    rupture_signal: A nationally applied hukou or residency-rights reform that measurably
+      converts a substantial share of currently non-resident migrant workers to durable
+      local urban-resident status, reported in National Bureau of Statistics or Ministry
+      of Public Security data, accompanied by a measurable structural decline in
+      chunyun's per-capita return-trip rate relative to registered urban population.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: "'reverse chunyun' (反向春运) — parents traveling to adult children's work cities instead of the traditional homeward direction"
+    claim: A documented, growing alternative travel-direction pattern has formed inside
+      the machine itself — rather than migrant workers traveling home, some families now
+      have older relatives travel TO the migrant's work city for the reunion, reversing
+      the machine's assumed peak-flow direction — which, if it continues to grow, could
+      reshape the capacity-planning assumptions (peak outbound corridors, ticket-release
+      prioritization) the whole system is currently built around.
+    rupture_signal: Chinese rail or civil-aviation authorities formally rebalancing
+      peak-day capacity allocation or fare-discount incentives between traditional
+      outbound (worker-to-hometown) and reverse (relative-to-worker's-city) directions in
+      response to a measured, sustained shift in reverse-direction ticket-sales share.
+    phase: latent
+  - kind: zombie_load_bearing
+    counterparty: "12306 real-name digital ticketing platform's anti-scalping architecture"
+    claim: The platform's real-name verification and release-window design was built to
+      deliver fair, queue-free ticket access, but professional scalping persists around
+      each successive anti-scalping measure the platform ships — the fairness claim the
+      digital system was built to deliver is repeatedly hollowed out by bot-driven
+      bulk-purchase and resale activity, yet the release-window architecture that makes
+      this exploitable is never redesigned away from a fixed-moment release, because a
+      fixed release moment is what the fairness claim itself depends on.
+    rupture_signal: A 12306 platform redesign that abandons the fixed-moment
+      release-window model in favor of a fundamentally different allocation mechanism
+      (e.g., a lottery or waiting-list system) specifically to eliminate the scalping
+      incentive, reported by China State Railway Group or in Chinese technology press,
+      rather than another iteration of the existing anti-bot arms race.
+    phase: rupturing
+  - kind: coupling_divergence
+    counterparty: "China's national epidemic-response apparatus (no dedicated on-disk card)"
+    claim: The machine's foundational design — synchronizing the largest possible number
+      of simultaneous long-distance reunions in the shortest practical window — is
+      structurally the same pattern epidemiologists identify as a mass-gathering
+      disease-amplification channel; the January 2020 chunyun (begun 10 January 2020)
+      directly overlapped the initial COVID-19 outbreak, and the state's countervailing
+      public-health response (the 23 January 2020 Wuhan transport lockdown) forced the
+      machine's own throughput to collapse to a five-year low within days of its own
+      designed peak-load event, showing that the machine's mobilization telos and the
+      state's public-health telos can pull directly against each other during exactly the
+      machine's own highest-load moment.
+    rupture_signal: A subsequent chunyun cycle in which national or regional authorities
+      again suspend or materially curtail scheduled transport capacity mid-season in
+      direct response to a public-health/disease-outbreak determination, rather than for
+      routine weather or ordinary capacity reasons.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: batch3-cluster-1.7.f-cultural-ritual
+canon_flag: '[CANON-framing; EXTRAP-threshold]'
+confidence: 0.58
+schema_version: v0.1
+
+sources:
+  - {author: "Chan, Kam Wing", work: "Cities with Invisible Walls: Reinterpreting Urbanization in Post-1949 China", year: 1994, confidence_class: Medium, confidence: 0.60, notes: "Foundational hukou/rural-urban-migration structural argument; cited consistently with the chinese-lunisolar-calendar-class sibling card's own reference to Chan Kam Wing 1994; not independently re-verified via live search this session"}
+  - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence_class: Medium, confidence: 0.60, notes: "General chunyun history; source for the 1980 People's Daily term-coinage claim and the ticketing-modernization arc"}
+  - {author: "South China Morning Post", work: "Spring Festival travel rush dates back to ancient China but only for rich and powerful", year: 2026, confidence_class: Medium, confidence: 0.55, notes: "Genealogy-problem source: pre-modern homeward travel as an elite/well-off practice, not a mass phenomenon"}
+  - {author: "Xinhua (english.news.cn)", work: "China sees record-high inter-regional trips in Spring Festival travel rush", year: 2026, confidence_class: Medium-High, confidence: 0.68, notes: "2026 chunyun figure (9.41 billion inter-regional trips)"}
+  - {author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush / Spring Festival travel expected to reach record high", year: 2025, confidence_class: Medium-High, confidence: 0.65, notes: "2024 (8.4bn) and 2025 (9.02bn, +7.1% YoY) official Ministry of Transport-sourced figures; also source for 2019 baseline (~2.98bn) and the ~80%/7.2bn private-vehicle trip share used in the H3 methodology-caution discussion"}
+  - {author: "CGTN", work: "2020 Spring Festival travel rush in numbers", year: 2020, confidence_class: High, confidence: 0.78, notes: "2020 COVID-era chunyun collapse to 1.476 billion trips; chunyun 2020 start date (10 January); Wuhan lockdown timing (23 January 2020) and ~5 million pre-lockdown departures"}
+  - {author: "Wikipedia", work: "Chunyun", year: 2026, confidence_class: Medium, confidence: 0.50, notes: "General cross-check reference"}
+  - {author: "Wikipedia", work: "WeChat red envelope", year: 2026, confidence_class: Medium-High, confidence: 0.62, notes: "WeChat Pay digital hongbao 2014 launch; 2.3 billion transactions reported 1 January 2016"}
+  - {author: "TechCrunch", work: "Traditional Red Envelopes Are Going Digital Thanks To China's Largest Internet Companies", year: 2016, confidence_class: Medium-High, confidence: 0.65, notes: "WeChat/Alipay digital-hongbao competitive dynamic; Jack Ma 'Pearl Harbor attack' characterization"}
+  - {author: "Dao Insights", work: "Alipay's Successful 'Scan Fu' Campaign Returns", year: 2023, confidence_class: Low, confidence: 0.45, notes: "Alipay 'Collect Five Blessings' (集五福) campaign, annual since 2016; exact annual prize-pool figures not verified here"}
+  - {author: "UNESCO", work: "Spring Festival, social practices of the Chinese people in celebrating traditional new year — Representative List of the Intangible Cultural Heritage of Humanity", year: 2024, confidence_class: High, confidence: 0.85, notes: "Formal ICH inscription, December 2024; fact already established on the chinese-lunisolar-calendar-class sibling card"}
+  - {author: "Wikipedia", work: "Korean New Year", year: 2026, confidence_class: Medium, confidence: 0.50, notes: "Seollal/Chinese New Year occasional one-day divergence via timezone-dependent astronomical calculation"}
+  - {author: "The China Academy (thechinaacademy.org)", work: "Unveiling the secrets of the 2024 Chunyun through big data", year: 2024, confidence_class: Low, confidence: 0.42, notes: "Big-data crowd-forecasting/legibility apparatus context; low-confidence secondary source"}
+  - {author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008, confidence_class: Low, confidence: 0.38, notes: "General, non-specific citation for the 2008 Guangzhou-area winter-storm chunyun crisis; exact stranded-traveler figures NOT independently verified this session — WebSearch budget was exhausted before this fact could be checked; downgraded to [EXTRAP-threshold] accordingly wherever cited"}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal             # the card's signature claim is the physical mass-transport mobilization itself (billions of passenger-trips across rail/road/air/water capacity), not merely the ritual meaning-system the calendar sibling schedules against
+substrate:
+  - corporeal                       # bodies in transit; rail/road/air/water transport-capacity infrastructure
+  - social                          # hukou-structured migrant-labor relations; Ministry of Transport / China State Railway Group / 12306 administrative apparatus
+  - semiotic                        # family-reunion (nianyefan) meaning-system; hongbao gift-ritual symbolism
+  # [STUB-substrate-enum-gap]: Substrate.institutional missing from enum; [corporeal, social, semiotic] triple per carry-forward workaround
+plasticity: plastic                 # the system has evolved substantially across its documented history (physical ticket queues -> 12306 online booking -> mobile app -> real-name anti-scalping architecture -> big-data crowd forecasting; rail-dominant -> high-speed-rail-and-private-car-dominant modal mix) — unlike the fixed astrological/ritual grammar the calendar sibling schedules against, this machine's own operational form is genuinely plastic
+has_interiority: true               # Ministry of Transport / 12306 big-data crowd-density forecasting and real-name tracking constitute active self-monitoring of the machine's own peak-load state, expanded substantially after the 2008 winter-storm crisis and the 2020 COVID disruption
+actant_type: infrastructure         # the defining machine-property is a periodic, pulsed, national-scale transport-and-social-reproduction infrastructure system (not a standing organization or single document); the Ministry of Transport administers it but does not define what kind of machine it is
+mode_set:
+  - TEC                             # technical mode: 12306 ticketing/real-name/anti-scalping systems; multi-modal transport-capacity engineering
+  - ORG                             # organizational mode: Ministry of Transport, China State Railway Group, provincial transport administration
+  - ATT                             # attachment mode: family-reunion obligation; hongbao gift-relation maintenance across distance
+gravitational_weight: 0.87          # VERY HIGH: state-reported the largest annual periodic human-mobility event on Earth, higher than the Kumbh sibling's 0.78 given ANNUAL (not 12-yearly) recurrence at comparable-or-greater absolute scale; held below 0.90 given the H3 caution that headline trip-count figures are unaudited official estimates using a broadened, not-directly-comparable counting methodology in recent years
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                # 1980 (chunyun as named, tracked phenomenon) onward sits within MM-Day, matching the container-shipping-sealand-1956 and us-interstate-highway-system-1956 sibling cards' own MM-Day placement for comparably dated mass-infrastructure machines
+world_machine_phase: day
+pace_layer: infrastructure          # deliberate contrast with the calendar sibling's pace_layer=culture: this card's own claim is that the coordination load is LOGISTICS/INFRASTRUCTURE-pace, not culture-pace — the field assignment itself encodes the DISTINCT FROM argument; secondary governance-layer and fashion/commerce-layer pressures are encoded via landscape_pressure entries below rather than a second pace_layer value (pace_layer is scalar per schema)
+regime: complicated                 # Cynefin-complicated: multi-modal, multi-agency (rail/road/air/water; Ministry of Transport, China State Railway Group, Civil Aviation Administration, provincial governments) capacity-planning is expert-tractable engineering-and-logistics practice, not genuinely unknowable, even though its scale is enormous
+machine_lifespan: 46                # conservative "years documented so far" floor (2026 - t_active_start=1980), matching the corpus convention used on the Kumbh and calendar sibling cards; NOT a claimed total future lifespan — the underlying reunion custom is durable, but this SPECIFIC hukou-linked, state-capacity-planned coordination-machine form could be substantially reconfigured within decades if hukou reform materially changes the underlying migrant-labor pattern (see the legitimacy_debt tension above) [EXTRAP]
+motor: pull                         # MM canonical; the family-reunion telos (nianyefan) gravitationally draws voluntary travel — workers are not compelled to return, though social and familial obligation is strong
+motor_secondary: push               # the Ministry of Transport / 12306 / China State Railway Group apparatus increasingly actively plans, forecasts, subsidizes (e.g., reverse-chunyun fare incentives), and manages the surge rather than merely absorbing it — a genuine secondary push component, mirroring the Kumbh sibling's own motor_secondary=push for its state Mela Authority
+heavy_or_light: heavy               # the machine's defining output is billions of passenger-trips physically moved across national rail/road/air/water capacity every year — an intensely heavy corporeal throughput, not a portable rule (contrast the calendar sibling, which is a light computational rule that merely schedules this heavy mobilization)
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Hukou-structured non-resident migrant-labor status compelling annual return migration rather than durable urban settlement"
+    target_regimes: ["hukou-residency-status", "urban-settlement-rights-access"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Multi-modal transport-capacity scaling (high-speed rail buildout, private-car ownership growth, civil-aviation expansion) racing against peak-window demand"
+    target_regimes: ["peak-day-transport-capacity", "modal-share-allocation"]
+    intensity: 0.72
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "12306 digital-ticketing bot-and-scalping arms race pressure on release-window fairness"
+    target_regimes: ["ticket-allocation-fairness", "12306-platform-integrity"]
+    intensity: 0.60
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: "Mass-simultaneous-movement epidemiological amplification-channel risk (activated acutely in January 2020)"
+    target_regimes: ["synchronized-peak-travel-window", "public-health-containment-capacity"]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: national
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+pressure_response: reform           # repeated capacity/technology/policy reform following crises (2008 winter storm, 2020 COVID) and scale growth, while the core reunion-mobilization structure persists unchanged
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: tep4_oil_auto        # mass road/rail/air transport-capacity buildout matches Perez's oil-and-mass-transport paradigm; the 1980 formation anchor sits within this paradigm's late-deployment phase in China
+tep_paradigm_secondary: tep5_ict           # the ticketing digitization (12306), real-name/anti-scalping systems, big-data crowd forecasting, and digital-hongbao/mobile-payment layer are all tep5_ict-paradigm phenomena that arrived on top of the tep4 transport-capacity substrate
+tep_paradigm_contested: false
+secular_cycle_phase: integrative    # attendance/trip-count scale (on the state's own reporting), transport-capacity sophistication, and digital-payment integration are all rising and consolidating at the whole-machine level, even as specific tensions (legitimacy_debt, zombie_load_bearing) load beneath that growth trajectory — matching the Kumbh sibling's own integrative framing
+wallerstein_position_geographic: semi_periphery   # matches the corpus convention for China-anchored DM/MM cards in this batch (shenzhen-1980-2020, tencent-superapp-platform-1998 both use semi_periphery geographic)
+wallerstein_position_functional: core       # functionally core to Chinese domestic social reproduction (the mechanism by which the migrant-labor system renews its own household/family ties annually) and, via the digital-hongbao coupling, increasingly core to Chinese digital-commerce engagement patterns
+artifact_type_in_2026: live                 # in continuous, growing, operational use; most recent complete cycle the February-March 2026 chunyun (9.41 billion reported trips)
+
+# ---- 3.7 temporal ----
+t_active_start: 1980                # People's Daily coinage of "chunyun" amid the first Deng-era reform-driven rural-to-urban labor migration surge — see the extensive genealogy-problem discussion above for the honest caveat that "returning home for the New Year" as a general custom is centuries older, but the state-tracked, capacity-planned, NAMED mass-mobilization machine this card models is not
+t_active_end: null                  # ongoing; live machine as of 2026
+
+# ---- 3.9 lineage (standalone — no on-disk predecessor card; the genealogy-problem discussion above is deliberately not modeled as a lineage break, since no single earlier card represents "pre-1980 elite New Year travel" as a distinct predecessor machine) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.55    # MODERATE: the pattern/rule (return home for the reunion within the ~40-day window) is portable nationwide and works the same regardless of origin/destination province, but each year's actual flows re-territorialize intensely onto specific origin-destination migrant-labor corridors (e.g. Guangdong <-> Sichuan/Henan/Anhui)
+delanda_coding: 0.68                # MODERATE-HIGH: the lunisolar date computation, the State Council Gregorian-dated holiday proclamation, and the 12306 real-name booking-window rules are all well-codified across cycles; less absolutely coded than the calendar sibling's own five-limb astronomical derivation
+black_box_depth: 4                  # migrant worker -> hukou-tied home-registration place -> employer/factory release schedule -> Ministry of Transport / 12306 capacity-and-ticketing planning -> lunisolar calendar computation as the ultimate scheduling authority
+purification_index: 0.40            # MODERATE-LOW: the hukou rural/urban registration categories are fairly hard-bounded bureaucratic categories, but lived migrant experience is genuinely syncretic (working urban, socially and administratively still tied rural) — mirrors the Kumbh sibling's reasoning pattern for a different underlying category system
+double_click_error: false           # "Lunar New Year coordination machine" / chunyun accurately names a real, physically instantiated mass-mobilization machine; no metaphor slippage
+opp_strength: 0.62                  # MODERATE-HIGH: the New Year's Eve reunion dinner (nianyefan) is a strong obligatory-passage-point claim, but a genuinely more substitutable one than the Kumbh sibling's harder soteriological OPP (video calls, "reverse chunyun," and remote digital-hongbao gifting all provide partial substitutes for physical co-presence, per the heretic_incubation tension above)
+dynamics_model: hybrid
+
+# ---- state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources:
+      - {author: "The China Academy (thechinaacademy.org)", work: "Unveiling the secrets of the 2024 Chunyun through big data", year: 2024, confidence: 0.45, notes: "MODERATE: real-name ticketing and big-data crowd forecasting since ~2011-2013 give substantial visibility into rail-booked travel, but private-vehicle trips (the majority of recent headline totals) are far less legible to the state than rail bookings"}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: excess_complexity_index
+    value: 0.82
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - {author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush", year: 2025, confidence: 0.60, notes: "HIGH: simultaneous multi-modal (rail/road/air/water), multi-agency (MOT, China State Railway Group, Civil Aviation Administration, provincial governments) coordination at billions-of-trips scale adds substantial operational overhead"}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: coordination_yield_index
+    value: 0.72
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Xinhua (english.news.cn)", work: "China sees record-high inter-regional trips in Spring Festival travel rush", year: 2026, confidence: 0.55, notes: "The system reliably moves a multi-billion-trip synchronized dispersal-and-return pattern nationwide across a fixed 40-day window without systemic collapse in most years"}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: self_organized_criticality_proximity
+    value: 0.68
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources:
+      - {author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008, confidence: 0.42, notes: "Real, recurring capacity-cliff risk at peak-day stations, most visibly during the 2008 winter-storm crisis; exact figures not independently verified this session"}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: capture_resistance_index
+    value: 0.38
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    sources:
+      - {author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008, confidence: 0.38, notes: "LOW-MODERATE: professional ticket-scalping/bot-resale activity has persistently reformed around each successive 12306 anti-scalping measure per the author's general knowledge of Chinese technology-press coverage; NOT independently verified this session (search budget exhausted) — see the zombie_load_bearing tension"}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: heretic_density
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40
+    sources:
+      - {author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008, confidence: 0.35, notes: "LOW-MODERATE: 'reverse chunyun' direction-reversal, video-call/remote-hongbao substitution, and growing private-car mode share are latent alternative patterns forming inside the machine; not independently verified this session — see the heretic_incubation tension"}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: pluralism_index
+    value: 3.2
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources:
+      - {author: "Wikipedia", work: "Korean New Year", year: 2026, confidence: 0.45, notes: "MODERATE on the [0,6] on-disk scale: four transport modes, multiple regional migrant-labor corridors, and three structurally distinct diaspora/sibling-state observances (Tet, Seollal, overseas Chinese diaspora) constitute genuine plurality, though the underlying calendrical anchor is singular per cycle"}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: narrative_coherence
+    value: 0.58
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.52
+    sources:
+      - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.55, notes: "MODERATE-HIGH: the state's unified 'going home for reunion' narrative is fairly strong and consistently promoted, though hukou-status stratification and the emerging 'reverse chunyun' pattern complicate a fully coherent single story"}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - name: gravitational_weight
+    value: 0.87
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Xinhua (english.news.cn)", work: "China sees record-high inter-regional trips in Spring Festival travel rush", year: 2026, confidence: 0.55}
+    wave_source: wave1-bryant
+  - name: opp_strength
+    value: 0.62
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources:
+      - {author: "Chan, Kam Wing", work: "Cities with Invisible Walls: Reinterpreting Urbanization in Post-1949 China", year: 1994, confidence: 0.50, notes: "The nianyefan reunion-dinner obligation is a genuine but increasingly substitutable obligatory-passage-point, unlike a harder soteriological claim"}
+    wave_source: wave1-latour
+  - name: delanda_territorialization
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources:
+      - {author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush", year: 2025, confidence: 0.48}
+    wave_source: wave1-delanda
+  - name: delanda_coding
+    value: 0.68
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush", year: 2025, confidence: 0.52, notes: "State Council Gregorian-dated holiday proclamation and 12306 real-name booking-window rules are both well-codified"}
+    wave_source: wave1-delanda
+  - name: legibility_overhead
+    value: 0.60
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "The China Academy (thechinaacademy.org)", work: "Unveiling the secrets of the 2024 Chunyun through big data", year: 2024, confidence: 0.42, notes: "The state's real-name-ticketing, big-data crowd-forecasting, and anti-scalping monitoring apparatus represents substantial operational overhead layered onto the base transport function"}
+    wave_source: wave0-mm
+
+# ---- inputs ----
+inputs:
+  - name: "Lunisolar-calendar-computed New Year date and 24-solar-term reckoning (via the instrumented_by coupling to machine:chinese-lunisolar-calendar-class)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Wikipedia", work: "Chunyun", year: 2026, confidence: 0.70}
+  - name: "Hukou-structured, structurally non-resident migrant-labor and student population whose annual return-migration the machine coordinates"
+    flow_type: matter
+    delanda_flow: biotic
+    quantity: null                  # [STUB]: no independently audited headcount; see H3 attendance-figures caution in description
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Chan, Kam Wing", work: "Cities with Invisible Walls: Reinterpreting Urbanization in Post-1949 China", year: 1994, confidence: 0.58}
+  - name: "Multi-modal transport capacity (national railway network incl. high-speed rail, road/highway network, civil aviation, coastal and river waterway) allocated to the ~40-day travel window"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null                 # [STUB-commodity-enum-gap]: no Commodity value for allocated multi-modal transport capacity
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    sources:
+      - {author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush", year: 2025, confidence: 0.58}
+  - name: "12306 centralized ticketing platform's real-name-verification and release-window computational capacity"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.52
+    sources:
+      - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.52}
+  - name: "State Council Gregorian-dated statutory holiday-schedule proclamation converting the lunisolar anchor date into officially recognized leave/travel days (via the depends_on coupling to machine:gregorian-calendar-1582)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.65}
+
+# ---- outputs ----
+outputs:
+  - name: "Chunyun (春運) inter-regional passenger-trip throughput across the ~40-day travel window — official Ministry of Transport reporting. [STUB-commodity-enum-gap]: no Commodity value for human bodies in motion; count carried in quantity/unit at the phase_snapshot level, not here."
+    flow_type: matter
+    delanda_flow: biotic
+    commodity: null
+    quantity: null                  # [STUB]: deliberately unquantified at the root-card level; see the H3 attendance-figures caution in description. Dated per-cycle figures appear in phase_snapshots below.
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources:
+      - {author: "Xinhua (english.news.cn)", work: "China sees record-high inter-regional trips in Spring Festival travel rush", year: 2026, confidence: 0.55}
+      - {author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush", year: 2025, confidence: 0.55, notes: "H3 methodology caution: 'trips' not 'people'; post-2020 totals broadened to include private-vehicle estimates, not directly comparable to pre-2020 baselines"}
+  - name: "Digital hongbao (red-envelope) gift-transaction volume concentrated in the New Year gift-giving window, across WeChat Pay and Alipay"
+    flow_type: capital
+    commodity: null                 # [STUB-commodity-enum-gap]: no Commodity value for digital gift-transaction volume
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia", work: "WeChat red envelope", year: 2026, confidence: 0.62}
+      - {author: "TechCrunch", work: "Traditional Red Envelopes Are Going Digital Thanks To China's Largest Internet Companies", year: 2016, confidence: 0.65}
+  - name: "Nianhuo (年貨, 'New Year goods') pre-festival retail and food-supply consumption surge"
+    flow_type: capital
+    commodity: null                 # [STUB-commodity-enum-gap]: no Commodity value for seasonal retail-consumption surge
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    sources:
+      - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.40}
+  - name: "Ticket-scalping/bot-resale activity and 12306 anti-scalping enforcement actions"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.38
+    sources:
+      - {author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008, confidence: 0.35, notes: "General non-specific citation; not independently re-verified this session"}
+  - name: "Official cumulative chunyun passenger-trip estimate press releases (Ministry of Transport / China State Railway Group)"
+    flow_type: information
+    quantity: null                  # [STUB]: deliberately unquantified at the root-card level; see H3 caution above
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush", year: 2025, confidence: 0.45}
+  - name: "Family-reunion ritual completion (nianyefan, New Year's Eve reunion dinner) — the telos-moment the mobilization exists to deliver"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Chan, Kam Wing", work: "Cities with Invisible Walls: Reinterpreting Urbanization in Post-1949 China", year: 1994, confidence: 0.60}
+      - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.62}
+
+target: "Coordinate the return of hundreds of millions of hukou-structured migrant workers and students to their registered home households for the New Year's Eve reunion, across a ~40-day multi-modal transport-capacity window anchored to an astronomically computed, undisputed lunisolar date, then reverse the flow back to work-cities — while sustaining a parallel digital-hongbao and retail-consumption pulse across mainland China and adjacent Tet/Seollal/diaspora calendars."
+
+# ---- intra-era couplings (MM <-> MM) ----
+# Arrow-of-time check: this card t_active_start = 1980; all targets below verified on disk
+# and their own t_active_start/t_active_end confirmed to overlap [1980, null] before
+# authoring a temporal_window. machine:qing-imperial-examination-1644 (t_active_end=1905)
+# and machine:qing-republican-modernization-1861 (t_active_end=1949) are discussed as
+# genealogical/structural antecedents in prose above ONLY, and are deliberately NOT
+# encoded as formal Coupling entries here, because neither machine's own active window
+# overlaps this card's t_active_start=1980 — a formal Coupling with a valid
+# temporal_window (t_from >= both endpoints' t_active_start) cannot honestly be
+# constructed to a machine that had already ceased to exist decades before this card's
+# own machine began.
+couplings:
+  - id: coupling:lunar-new-year-instrumented-by-calendar
+    target_id: machine:chinese-lunisolar-calendar-class   # ON DISK; MM; t_active_start=-104, t_active_end=null; the calendar's computation is what determines the undisputed festival date; temporal_window = max(1980, -104) = 1980
+    kind: instrumented_by
+    strength: 0.90
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1980, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:lunar-new-year-depends-on-gregorian-holiday-schedule
+    target_id: machine:gregorian-calendar-1582   # ON DISK; MM; t_active_start=1582, t_active_end=null; the statutory holiday window and the chunyun period itself are officially announced and administratively bounded in Gregorian dates even though the anchor date is lunisolar; temporal_window = max(1980, 1582) = 1980
+    kind: depends_on
+    strength: 0.60
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    causal_kind: structural
+    temporal_window: [1980, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:lunar-new-year-parallel-class-kumbh-mela
+    target_id: machine:kumbh-mela-12-yearly-class   # ON DISK; MM; t_active_start=643, t_active_end=null; both are enormous periodic human-movement machines with opposite topology (convergence-and-construction vs. dispersal-and-return), per the DISTINCT FROM banner above; temporal_window = max(1980, 643) = 1980
+    kind: parallel_class
+    strength: 0.45
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    causal_kind: associational
+    temporal_window: [1980, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  - id: coupling:lunar-new-year-parallel-class-container-shipping
+    target_id: machine:container-shipping-sealand-1956   # ON DISK; MM; t_active_start=1956, t_active_end=null; deliberate cross-domain structural-typology comparison, NOT a causal link: both are candidates for the largest scheduled-capacity logistics machine of their kind (chunyun for periodic PASSENGER throughput; containerized shipping for CONTINUOUS freight-unit throughput) — periodic-surge vs. continuous-flow is the mechanism contrast; temporal_window = max(1980, 1956) = 1980
+    kind: parallel_class
+    strength: 0.30
+    canon_flag: '[EXTRAP]'
+    confidence: 0.35
+    causal_kind: associational
+    temporal_window: [1980, null]
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- cross-era couplings (MM -> DM) ----
+# 4 cross-era couplings authored — genuinely apt, distinct mechanisms (MM cards have no
+# minimum, but the brief's guidance is 2-4 defensible entries).
+cross_era_couplings:
+  # TARGET: machine:tencent-superapp-platform-1998 — parent_machine: DM; t_active_start=1998
+  # temporal_window[0] = max(1980, 1998) = 1998
+  - id: cross-era:lunar-new-year-adapted-inheritance-tencent-hongbao
+    target_id: machine:tencent-superapp-platform-1998   # DM; ON DISK; t_active_start=1998
+    kind: adapted_inheritance
+    path_type: technological
+    temporal_window: [1998, null]
+    strength: 0.65
+    severity_scalar: 0.45
+    confidence: 0.68
+    canon_flag: '[CANON]'
+    observable_signal: >-
+      WeChat Pay's digital hongbao feature, shipped for Chinese New Year 2014,
+      reterritorializes the mobilization machine's own peak-attention, family-separation
+      moment — the specific week when the largest number of people are simultaneously
+      thinking about reunion and gift obligation even though many have not yet physically
+      arrived home — to serve Tencent's platform-engagement and bank-card-binding logic.
+      This card's own emphasis differs from the sibling calendar card's version of this
+      same coupling (which frames the reterritorialization around the GIFT RITUAL itself):
+      here the mechanism is that digital hongbao functions partly as a substitute/
+      complement for physical co-presence during the pre-arrival days of the mobilization
+      window, which is why adoption concentrated so sharply in exactly this card's own
+      40-day operative period. 2.3 billion red-envelope transactions were reported in a
+      single day (1 January 2016) at the practice's post-launch peak.
+    programmer_machine_id: null
+    causal_kind: structural
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  # TARGET: machine:alibaba-commerce-ecosystem-1999 — parent_machine: DM; t_active_start=1999
+  # temporal_window[0] = max(1980, 1999) = 1999
+  - id: cross-era:lunar-new-year-parasitic-extraction-alibaba-nianhuo-logistics
+    target_id: machine:alibaba-commerce-ecosystem-1999   # DM; ON DISK; t_active_start=1999
+    kind: parasitic_extraction
+    path_type: technological
+    temporal_window: [1999, null]
+    strength: 0.42
+    severity_scalar: 0.35
+    confidence: 0.44
+    canon_flag: '[EXTRAP]'          # confidence < 0.5 -> [EXTRAP] per §12.1.7
+    observable_signal: >-
+      Alibaba's Taobao/Tmall e-commerce platforms and Alipay's own annual 'Collect Five
+      Blessings' (集五福) campaign concentrate high-volume pre-festival nianhuo shopping
+      and gift-giving retail activity into the same window this card models, driving
+      warehousing and last-mile-delivery freight demand that competes for the same road
+      and rail freight capacity chunyun's passenger throughput is simultaneously
+      saturating — a genuinely distinct mechanism from the WeChat coupling above
+      (freight-capacity contention and retail-timing capture, not gift-ritual
+      digitization), extracted as a concentrated commercial event without itself
+      sustaining the underlying reunion tradition. Confidence held below 0.5 because the
+      lunar-New-Year-specific share of Alibaba's freight/retail surge is not isolated
+      from its other major sales events (e.g. 11.11/12.12) in the sources consulted here.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  # TARGET: machine:bytedance-tiktok-algorithm-2012 — parent_machine: DM; t_active_start=2012
+  # temporal_window[0] = max(1980, 2012) = 2012
+  - id: cross-era:lunar-new-year-parasitic-extraction-tiktok-spectacle
+    target_id: machine:bytedance-tiktok-algorithm-2012   # DM; ON DISK; t_active_start=2012
+    kind: parasitic_extraction
+    path_type: technological
+    temporal_window: [2012, null]
+    strength: 0.38
+    severity_scalar: 0.32
+    confidence: 0.40
+    canon_flag: '[EXTRAP]'          # confidence < 0.5 -> [EXTRAP] per §12.1.7
+    observable_signal: >-
+      Short-form video clips of chunyun's own iconic imagery — crowded station platforms,
+      migrant workers' multi-day journeys home, family-reunion moments — circulate widely
+      on Douyin/TikTok's algorithmic feeds as viral spectacle content via creator-economy
+      participants, extracting attention and engagement value from the mobilization's own
+      visual drama without sustaining or reproducing the underlying migrant-labor system,
+      transport infrastructure, or hukou structure the imagery depends on. Confidence
+      held below 0.5 because the specific extraction channel varies by creator and
+      platform-algorithm change and is not independently audited here; mirrors the
+      structurally identical coupling the Kumbh Mela sibling card records against the
+      same target machine.
+    programmer_machine_id: machine:tiktok-creator-economy-instance-2019   # DM; ON DISK; per the Castells convention for technological parasitic_extraction, reused from the Kumbh sibling card's identical coupling structure
+    causal_kind: associational
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  # TARGET: place:shenzhen-1980-2020 — parent_machine: DM; t_active_start=1980
+  # temporal_window[0] = max(1980, 1980) = 1980
+  - id: cross-era:lunar-new-year-substrate-provision-shenzhen-migrant-labor
+    target_id: place:shenzhen-1980-2020   # DM; ON DISK (Place-Machine); t_active_start=1980
+    kind: substrate_provision
+    path_type: corporeal
+    temporal_window: [1980, null]
+    strength: 0.62
+    severity_scalar: 0.50
+    confidence: 0.58
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    observable_signal: >-
+      Shenzhen's SEZ assembly-labor model — a population "assembled by migration rather
+      than reproduced in place" per that card's own description — depends structurally on
+      being able to treat its workforce as rotating and hukou-tied-elsewhere rather than
+      requiring full urban settlement and residency-linked public-service provision. The
+      annual chunyun return-migration capability this card models is the release valve
+      that makes that non-resident labor arrangement politically and socially durable
+      year over year rather than a standing settlement crisis: the older machine's
+      (this card's) outputs — a reliable, repeatable, state-facilitated channel for
+      workers to maintain standing in their registered home place — function as
+      foundational substrate the newer machine's (Shenzhen's) labor model runs on. Both
+      cards share the same 1980 formation anchor (Shenzhen's SEZ designation and
+      chunyun's naming both date to 1980), which is itself notable rather than
+      coincidental: both are direct products of the same reform-era policy shift.
+    programmer_machine_id: null
+    causal_kind: structural
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot-mm-day-formation-reform-era-1980-2000
+    era: MM
+    phase: day
+    year_range: [1980, 2000]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.15, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Chan, Kam Wing", work: "Cities with Invisible Walls: Reinterpreting Urbanization in Post-1949 China", year: 1994}], wave_source: wave0-mm}
+      - {name: narrative_coherence, value: 0.35, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, notes: "LOW-MODERATE: the phenomenon is newly named and newly recognized in this period, not yet a fully consolidated state narrative"}], wave_source: wave0-mm}
+      - {name: excess_complexity_index, value: 0.45, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025}], wave_source: wave0-mm}
+    throughputs:
+      - name: "1980 People's Daily coinage of 'chunyun' amid the first Deng-era reform-driven rural-to-urban labor migration surge"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1980
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.55}
+      - name: "Physical ticket-window queue system as the sole booking channel (pre-digital era)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.48
+        sources:
+          - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.48}
+    coupling_strengths:
+      coupling:lunar-new-year-instrumented-by-calendar: 0.90
+    pace_layer_mismatch_stress: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.50}
+      - {author: "Chan, Kam Wing", work: "Cities with Invisible Walls: Reinterpreting Urbanization in Post-1949 China", year: 1994, confidence: 0.55}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-early-digitization-strain-2000-2013
+    era: MM
+    phase: day
+    year_range: [2000, 2013]
+    year_uncertainty: 3
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.35, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [{author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, notes: "12306 launch (2010) and e-ticketing (2011) substantially increase state visibility into rail-booked travel volume"}], wave_source: wave0-mm}
+      - {name: self_organized_criticality_proximity, value: 0.75, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.45, sources: [{author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008}], wave_source: wave0-mm}
+      - {name: excess_complexity_index, value: 0.70, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025}], wave_source: wave0-mm}
+    throughputs:
+      - name: "2008 southern-China winter-storm chunyun disruption — widely reported at the time as stranding an exceptionally large number of travelers at Guangzhou-area railway stations during the pre-holiday peak (exact figures not independently verified this session)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2008
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.38
+        sources:
+          - {author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008, confidence: 0.38}
+      - name: "12306.cn online ticketing platform launch (2010) and e-ticket sales rollout (2011)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2010
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.52}
+      - name: "Beijing-Shanghai high-speed rail line opening (2011), substantially expanding chunyun's highest-capacity rail corridor"
+        flow_type: matter
+        delanda_flow: material
+        commodity: null
+        quantity: null
+        unit: null
+        year: 2011
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.48
+        sources:
+          - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.45, notes: "Not independently re-verified this session"}
+    coupling_strengths:
+      coupling:lunar-new-year-instrumented-by-calendar: 0.90
+      coupling:lunar-new-year-depends-on-gregorian-holiday-schedule: 0.58
+    pace_layer_mismatch_stress: true    # infrastructure-pace digitization/capacity buildout racing against culture-pace reunion-obligation constancy: sustained mismatch visible in the 2008 crisis
+    regime_fragility_counter: 1
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources:
+      - {author: "China Daily (chinadaily.com.cn)", work: "Chunyun: Tradition on the fast track", year: 2025, confidence: 0.52}
+      - {author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008, confidence: 0.40}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+  - id: snapshot-mm-day-digital-hongbao-covid-record-2013-2026
+    era: MM
+    phase: day
+    year_range: [2013, 2026]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.55, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "The China Academy (thechinaacademy.org)", work: "Unveiling the secrets of the 2024 Chunyun through big data", year: 2024}], wave_source: wave0-mm}
+      - {name: excess_complexity_index, value: 0.82, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.58, sources: [{author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush", year: 2025}], wave_source: wave0-mm}
+      - {name: gravitational_weight, value: 0.87, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Xinhua (english.news.cn)", work: "China sees record-high inter-regional trips in Spring Festival travel rush", year: 2026}], wave_source: wave1-bryant}
+      - {name: heretic_density, value: 0.35, canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Contemporaneous international and Chinese press coverage (general, non-specific)", work: "2008 southern-China winter-storm chunyun disruption reporting", year: 2008}], wave_source: wave0-mm}
+    throughputs:
+      - name: "WeChat Pay digital hongbao (red envelope) launch, January 2014, catalyzing a substantial share of China's mobile-payment mass-adoption within a single festival season"
+        flow_type: capital
+        commodity: null
+        quantity: null
+        unit: null
+        year: 2014
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia", work: "WeChat red envelope", year: 2026, confidence: 0.62}
+      - name: "January 2020 chunyun (begun 10 January 2020) overlapping the initial COVID-19 outbreak; Wuhan transport lockdown announced 23 January 2020, two days before Lunar New Year, after roughly 5 million residents had already departed the city; total 40-day nationwide passenger trips collapsed to 1.476 billion, a five-year low, roughly half the prior year's total"
+        flow_type: matter
+        delanda_flow: biotic
+        commodity: null
+        quantity: 1.476
+        unit: "billion passenger-trips / 40-day chunyun period"
+        year: 2020
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "CGTN", work: "2020 Spring Festival travel rush in numbers", year: 2020, confidence: 0.78}
+      - name: "2024-2026 record-scale chunyun reporting (8.4bn trips 2024; 9.02bn trips +7.1% YoY 2025; 9.41bn trips 2026) — official Ministry of Transport figures, methodologically broadened since the pre-2020 baseline to include private-vehicle trip estimates (private cars ~80%, ~7.2bn of a recent year's total), not directly comparable to pre-2020 rail/collective-transport-centric baselines"
+        flow_type: matter
+        delanda_flow: biotic
+        commodity: null
+        quantity: 9.41
+        unit: "billion passenger-trips / 40-day chunyun period (2026, official estimate, methodology-broadened, see H3 caution)"
+        year: 2026
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.48
+        sources:
+          - {author: "Xinhua (english.news.cn)", work: "China sees record-high inter-regional trips in Spring Festival travel rush", year: 2026, confidence: 0.55}
+          - {author: "Government of the People's Republic of China (english.www.gov.cn)", work: "China sees record-breaking inter-regional trips in Spring Festival travel rush", year: 2025, confidence: 0.50}
+    coupling_strengths:
+      coupling:lunar-new-year-instrumented-by-calendar: 0.90
+      coupling:lunar-new-year-depends-on-gregorian-holiday-schedule: 0.60
+      cross-era:lunar-new-year-adapted-inheritance-tencent-hongbao: 0.65
+      cross-era:lunar-new-year-substrate-provision-shenzhen-migrant-labor: 0.62
+    class_agency_delta:
+      MigrantWorker-DigitalPlatform: 0.35   # digital-hongbao and 12306-app-mediated interaction share of the reunion window rises relative to purely physical/offline engagement across this period
+    pace_layer_mismatch_stress: true     # governance-pace public-health-response capability vs. culture-pace reunion-obligation constancy: acute, high mismatch visible in the January 2020 rupture
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.05
+      disciplined: 0.20
+      transformation: 0.20
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "CGTN", work: "2020 Spring Festival travel rush in numbers", year: 2020, confidence: 0.75}
+      - {author: "Xinhua (english.news.cn)", work: "China sees record-high inter-regional trips in Spring Festival travel rush", year: 2026, confidence: 0.55}
+      - {author: "Wikipedia", work: "WeChat red envelope", year: 2026, confidence: 0.60}
+    wave_source: batch3-cluster-1.7.f-cultural-ritual
+
+# ---- notable instances (5) ----
+notable_instances:
+  - instance_id: null
+    name: "2008 Southern-China Winter-Storm Chunyun Crisis"
+    t_active_start: 2008
+    t_active_end: 2008
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Severe winter storms disrupted rail and road capacity across southern China
+      immediately before the festival, stranding an exceptionally large number of
+      travelers at Guangzhou-area stations per contemporaneous press coverage.
+      [EXTRAP-threshold] on exact stranded-traveler and duration figures — not
+      independently re-verified via search this session.
+  - instance_id: null
+    name: "2014 WeChat Red Envelope Launch Chunyun"
+    t_active_start: 2014
+    t_active_end: 2014
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      The instance during which Tencent's WeChat Pay shipped its digital hongbao
+      feature, the inflection point for China's subsequent mobile-payment mass adoption.
+      See the adapted_inheritance cross-era coupling to machine:tencent-superapp-platform-1998.
+  - instance_id: null
+    name: "2020 COVID-19-Disrupted Chunyun"
+    t_active_start: 2020
+    t_active_end: 2020
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Begun 10 January 2020; Wuhan transport lockdown announced 23 January 2020, two
+      days before Lunar New Year, after roughly 5 million residents had already
+      departed; total 40-day passenger trips collapsed to 1.476 billion, a five-year
+      low. The card's clearest documented epidemiological-coupling rupture event.
+  - instance_id: null
+    name: "2025 Chunyun (record 9.02 billion reported trips)"
+    t_active_start: 2025
+    t_active_end: 2025
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Official Ministry of Transport reporting: 9.02 billion inter-regional trips,
+      a reported +7.1% year-on-year increase over 2024's 8.4 billion. Unaudited
+      official estimate per the H3 attendance-figures caution above.
+  - instance_id: null
+    name: "2026 Chunyun (record 9.41 billion reported trips)"
+    t_active_start: 2026
+    t_active_end: 2026
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Most recent complete instance as of this card's authoring (August 2026): official
+      Ministry of Transport reporting of 9.41 billion inter-regional trips, again an
+      unaudited official estimate using the post-2020 broadened, private-vehicle-inclusive
+      counting methodology discussed in the H3 caution above.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-mm-1980-2000-formation-physical-queue
+    year_range: [1980, 2000]
+    era: MM
+    tools:
+      - "Physical station ticket-window queues as the sole booking channel"
+      - "Rail-dominant modal mix; road and air capacity a small share of total throughput"
+      - "State media (People's Daily) naming and tracking of the newly emergent chunyun phenomenon"
+      - "Hukou-structured migrant-labor registration as the unremarked structural backdrop"
+    notes: "Formation-era tool-set: reform-era migrant-labor surge newly named and newly tracked, but still organized entirely through pre-digital, physical-queue ticketing."
+  - generation_id: tools-mm-2000-2013-early-digitization
+    year_range: [2000, 2013]
+    era: MM
+    tools:
+      - "12306.cn online ticketing platform (2010) and e-ticket sales (2011)"
+      - "Post-2008-winter-storm-crisis capacity-and-contingency-planning upgrades"
+      - "High-speed rail network expansion (incl. the 2011 Beijing-Shanghai line)"
+      - "Early real-name ticket-verification measures aimed at scalping suppression"
+    notes: "Early-digitization tool-set: the pivotal period in which ticketing moved online and high-speed rail began substantially expanding peak-window capacity."
+  - generation_id: tools-mm-2013-2026-digital-hongbao-bigdata-covid
+    year_range: [2013, 2026]
+    era: MM
+    tools:
+      - "12306 mobile app (late 2013) and iterated anti-scalping/real-name architecture"
+      - "WeChat Pay and Alipay digital-hongbao mass-adoption ecosystem"
+      - "Big-data crowd-density forecasting and station crowd-management systems"
+      - "COVID-era emergency transport-suspension protocols and post-2020 recovery-and-record-scale reporting"
+      - "'Reverse chunyun' fare-incentive and capacity-rebalancing pilot programs"
+    notes: "Current tool-set: full digital-payment and big-data-forecasting layer on top of the physical transport substrate, tested acutely by the 2020 COVID disruption and now operating at record reported scale — see cross-era couplings and the Tensions block above."
