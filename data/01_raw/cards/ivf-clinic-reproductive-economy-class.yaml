@@ -73,9 +73,12 @@ description: >-
   Nepal, Cambodia, Mexico, and Ukraine each functioned as successive hub
   jurisdictions as earlier hubs closed — described generically rather than as a
   manufactured country-by-country timeline. Ukraine's ART/surrogacy sector, a major
-  hub through the 2010s, was severely disrupted following the Russian invasion
-  beginning February 2022 — a real, checkable illustration of a reproductive supply
-  chain exposed to war.
+  hub through the 2010s, was disrupted following the Russian invasion beginning
+  February 2022 — though notably NOT halted: over a thousand surrogate births were
+  reported in Ukraine between February 2022 and July 2023, with commissioning parents
+  travelling into an active war zone to collect infants. A real, checkable illustration
+  of a reproductive supply chain exposed to war, and of how little disruption it takes
+  to relocate versus how much to stop.
 
   SEX SELECTION AND THE DOWRY COUPLING ([CANON] statutory anchor; mechanism hedged):
   preimplantation genetic testing (PGT) raises the sex-selection question directly,
@@ -128,8 +131,9 @@ description: >-
   low-success-rate clinical service to individual households, cycle by cycle.
   DISTINCT FROM machine:indian-aanganwadi-childcare-1975 [DM, 1975, session sibling]:
   that machine supports children who already exist; this machine produces the
-  children in the first place — no coupling is authored between the two for lack of
-  a direct mechanism (see the declined-coupling note in the authoring reply).
+  children in the first place. The two are coupled reciprocally as an intra-era
+  `parallel_class` pair at deliberately low strength (0.25) — a typological contrast
+  across the DM reproductive economy, not a causal mechanism.
   DISTINCT FROM machine:dowry-system-south-asia-class [MM, 1860, ON DISK]: a
   non-chartered household wealth-transfer equilibrium that prices marriage; this
   machine is the clinical market its documented son-preference demand-side pressure
@@ -441,7 +445,8 @@ wallerstein_position_functional: core
   # Regardless of where performed, the service is a high-value,
   # capital-intensive activity functionally at the core of the global
   # health economy.
-dm_current: metamodernity
+# (dm_current is declared once, in §3.4 above — a duplicate declaration was
+#  removed here at the 3.u judge pass; PyYAML silently kept the last of the two.)
 
 # ---- 3.7 temporal ----
 t_emerge: null
@@ -552,6 +557,25 @@ target: >-
 
 # ---- Intra-era (DM <-> DM) couplings ----
 couplings:
+  # Added at the 3.u judge pass: machine:indian-aanganwadi-childcare-1975 already carried a
+  # parallel_class edge INTO this card, while this card's prose claimed no coupling existed
+  # between the two. That is the 3.t "one-way hub" defect. Both machines are DM, so the
+  # intra-era parallel_class kind is available and honest here (unlike the cross-era case,
+  # where no homology kind exists). Reciprocated at matching strength/confidence.
+  - id: coupling:ivf-clinic-parallel-class-aanganwadi
+    target_id: machine:indian-aanganwadi-childcare-1975   # ON DISK, session sibling; DM
+    kind: parallel_class
+    strength: 0.25
+    temporal_window: [1978, null]   # max(1978, 1975) per §8.1 arrow-of-time
+    confidence: 0.35
+    canon_flag: '[EXTRAP]'
+    causal_kind: associational
+    wave_source: "session-3u-care-reproduction-cluster-1.7.g"
+    # Typological contrast, not a causal link: the two machines sit at opposite ends of the
+    # DM-era reproductive economy — state-universal, means-neutral early-childhood delivery
+    # versus private, market-priced fertility provision. One supports children who already
+    # exist; the other produces them. Strength and confidence held deliberately low.
+
   - id: coupling:ivf-clinic-adjacent-legal-gate-gay-marriage
     target_id: machine:gay-marriage-legalization-2015-class   # ON DISK, session sibling; DM
     kind: adjacent_legal_gate
@@ -655,7 +679,8 @@ cross_era_couplings:
     canon_flag: '[CANON-mechanism; EXTRAP-generality]'
     observable_signal: >
       Louise Brown's founding 1978 birth occurred in an NHS-affiliated
-      hospital (Dr Kershaw's Cottage Hospital, Oldham), and the UK's
+      hospital (Oldham General Hospital, Oldham — the IVF procedure itself
+      having been performed at Dr Kershaw's Cottage Hospital, Royton), and the UK's
       clinical-training pipeline and (from 1991) HFEA-licensed provider
       network sit substantially inside or alongside NHS corporeal
       infrastructure. NHS-funded IVF provision — real, ongoing, and
@@ -911,7 +936,7 @@ phase_snapshots:
         confidence: 0.80
         sources:
           - {author: "Government of India", work: "The Surrogacy (Regulation) Act, 2021", year: 2021}
-      - name: "Thailand restricts commercial surrogacy for foreign parents following 2014 controversies (hedged citation); Ukraine's ART/surrogacy sector, a major hub through the 2010s, is severely disrupted following the Russian invasion beginning February 2022"
+      - name: "Thailand restricts commercial surrogacy for foreign parents following 2014 controversies (Protection of Children Born from Assisted Reproductive Technologies Act, 30 July 2015); Ukraine's ART/surrogacy sector, a major hub through the 2010s, is disrupted but not halted following the Russian invasion beginning February 2022 (1,000+ surrogate births reported Feb 2022 - Jul 2023)"
         flow_type: information
         is_flow: false
         year: 2022
@@ -929,7 +954,7 @@ phase_snapshots:
     class_agency_delta:
       Indian-Cross-Border-Surrogacy-Clinic-Sector: -0.20
       Donor-Conceived-Persons-Rights: 0.20
-      Ukraine-ART-Sector: -0.60
+      Ukraine-ART-Sector: -0.35   # softened at the 3.u judge pass: sector disrupted, not halted (1,000+ surrogate births Feb 2022 - Jul 2023)
       Successor-Hub-Jurisdictions-Nepal-Cambodia-Mexico: 0.30
     pace_layer_mismatch_stress: true
       # Statutory/licensing layer (HFE Act 1990, PCPNDT 1994/2003, India
@@ -975,7 +1000,7 @@ dynamics_model: sd
 # ---- notable instances ----
 notable_instances:
   - instance_id: null
-    name: "Louise Brown — first human birth following in-vitro fertilisation (25 July 1978, Dr Kershaw's Cottage Hospital, Oldham, England)"
+    name: "Louise Brown — first human birth following in-vitro fertilisation (25 July 1978, Oldham General Hospital, Oldham, England; the IVF procedure itself was performed at Dr Kershaw's Cottage Hospital, Royton)"
     t_active_start: 1978
     t_active_end: 1978
     notes: "Following clinical work by Patrick Steptoe and Robert Edwards. The founding, Nobel-confirmed event this card's t_active_start is anchored to."

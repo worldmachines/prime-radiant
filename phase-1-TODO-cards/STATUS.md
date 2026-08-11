@@ -16,7 +16,10 @@
   15/15 new cards × 4 entries, all 15 carry `heretic_incubation`; DISTINCT FROM banner 15/15.
   The final sub-batch gated with **zero soft warnings as well as zero hard** — every
   session-sibling reference authored across the four sub-batches resolves on disk, so the batch
-  contributes no new dangling `[STUB-target]`s. Prior: **385/500** post-session-3.t (2026-08-10): 14 §1.7.f cultural/ritual
+  contributes no new dangling `[STUB-target]`s. **Opus judge 4/4 PASS** (≥6/7 dims, zero
+  hard-fails; **215 source entries checked → 58 distinct tuples, zero fabrications, zero
+  misattributions, zero wrong years** — a second consecutive clean session); 9 judge defects
+  fixed in-session. Prior: **385/500** post-session-3.t (2026-08-10): 14 §1.7.f cultural/ritual
   cards, **closing the §1.7.f cluster at 25/25**. Era split MM 193 / DM 106 / LM 86. Gates at close:
   `validate_card_collection` PASS 385; Pydantic round-trip 14/14; §8.1 arrow-of-time 0; §12.1.6 0;
   Tensions parse 14/14 cards × 4 rows, 0 error-severity failures, all 14 carry `heretic_incubation`;
@@ -162,6 +165,44 @@
 Aggregate v0.2 candidates surfaced during Phase 1 here. Per `brief.md` §7: a single-card edge case is not a v0.2 trigger; ≥3-card pattern in a single batch escalates to user for schema-bump approval.
 
 **Detailed log**: `outputs/v0.2-surfaces.md` (full per-card table + cross-card §12.1.6 + id-drift sweeps).
+
+### Corpus-wide findings from session 3.u (2026-08-11) — ESCALATE, not fixed here
+
+All four came out of the 3.u Opus judge pass. They are outside §1.7.g scope and were deliberately
+NOT patched, to avoid corpus-wide edits colliding with concurrent sessions.
+
+1. **`parasitic_extraction` direction is ambiguous corpus-wide, and roughly a third of its uses
+   invert the definition.** §11.19 defines it as "newer extracts older's value flows without
+   sustaining", with the signal "older's throughput declines; newer's grows in same niche". The
+   judge surveyed every cross-era `parasitic_extraction` edge in the corpus and found a consistent
+   split: a majority follow the definition (`bollywood-mumbai-cinema-1913` → Netflix,
+   `chatgpt-instance-2022` → newspapers) while a minority describe the **older** party as the
+   extractor (`african-feminist-collective-class` → Meta, `community-land-trust-class` →
+   BlackRock, and now the 3.u NHS ↔ Filipina-OFW pair, where the NHS is the older party recruiting
+   clinicians trained elsewhere). **The 3.u pair is reciprocally consistent and its relation is
+   real — do not patch this batch in isolation.** Fix: either §11.19 gains a sentence saying the
+   kind names the extractor in prose rather than by era position, or a corpus-wide repair pass is
+   owed. Until one or the other happens, any query that assumes direction from the edge alone is
+   wrong about a third of the time.
+2. **Same-named state variables carry divergent semantics AND divergent normalization ranges.**
+   `push_fragmentation_count` is 51 with `normalization_range: [1, 100000]` on
+   `cuban-medical-internationalism-class` (counting *deployment destinations*) and 7 with
+   `[0, 20]` on `ivf-clinic-reproductive-economy-class` (counting *competing institutional
+   pathways*). Both pass HF2 because the registry closes the **name** set and says nothing about
+   semantics or scale. If this variable feeds `state_emb`, the two cards are not comparable along
+   that axis. Registry-level fix (pin a definition and a range per variable), not a card fix.
+3. **Source-string variants fragment the citation graph within single cards.** The same work
+   appears under two or three different strings inside one card: Klein short/full (13+1), Timmins
+   short/full (6+1), Beveridge (1+1), Bloch & Rao (3+1), Rao (6+1), the GoI Dowry Prohibition Act
+   (9+1+1), *Donum vitae* (1+1), ICMART (3+1). Post-shred each variant becomes a distinct source
+   node, so provenance queries under-count. Worth a normalization pass over the whole 400 before
+   the next ingest — mechanical and high-value.
+4. **Process: the WebSearch budget was exhausted on arrival for the THIRD consecutive session.**
+   Authors fell back to direct Wikipedia, OpenLibrary, DuckDuckGo Lite and CrossRef, and the
+   fabrication hunt came back clean, so the instruction held again. But the standing escalation
+   from 3.s and 3.t is now three sessions old: **raise the budget before any session that depends
+   on search-verified citations.** Note the judge itself needed the same fallbacks to verify 58
+   distinct source tuples.
 
 ### Corpus-wide findings from session 3.t (2026-08-10) — ESCALATE, not fixed here
 
@@ -353,6 +394,50 @@ with concurrent sessions. A dedicated remediation session should take them.
   Tensions grammar, and the DISTINCT FROM banner — then `validate_card_collection` over the whole
   corpus. It caught every defect in the batch and it is ~150 lines. A future session should
   re-derive it rather than eyeballing cards; the shape is described in the 3.u dispatch brief.
+- **Opus judge spot-check: 4/4 PASS** (nhs 7/7, dowry 7/7, ivf 7/7, cuban 6/7 — the one dimension
+  miss is `provenance_honesty` on *adequacy*, not truth: 42 of the Cuban card's 47 source entries
+  resolve to a single tertiary source. Threshold ≥6/7, **zero hard-fails**, HF1–HF13 all checked
+  explicitly). **Fabrication hunt: 215 source entries checked, resolving to 58 distinct
+  (author, work, year) tuples, every one verified against Wikipedia / OpenLibrary / CrossRef /
+  DuckDuckGo. Zero fabrications, zero misattributions, zero wrong years on real works.** That is
+  now two consecutive clean sessions; hedge-first authoring plus naming the two failure modes in
+  the dispatch brief is a reliable recipe and should be kept verbatim.
+  - The judge singled out three things as batch strengths: **named-person discipline was followed
+    to the letter** (zero role errors across four cards; the Cuban card declines even to name the
+    physician who led the 1963 Algeria brigade, and the IVF card states it will name only three
+    people and holds to it); **statistics vintage is clean on all four** (zero bare numbers
+    presented as current fact); and the **declined couplings are the batch's strongest feature**.
+  - The Cuban card's numbers were re-fetched and **matched verbatim, all of them** — brigade
+    composition, the 2006 US$2,312M export figure, the Mais Médicos wage split, the parole-programme
+    dates, the 2017 WHO Dr Lee Jong-wook Memorial Prize citation. Its weakness is source *thinness*,
+    not accuracy: it wants a scholarly-source pass, not a correctness pass.
+- **9 judge defects fixed in-session** (all in commit `fbb0e9f`), of which four were genuine
+  factual errors worth recording: Louise Brown was born at **Oldham General Hospital**, not
+  Dr Kershaw's Cottage Hospital (Dr Kershaw's is where the procedure was performed); Cuba
+  **withdrew** from the World Bank (1960) and IMF (1964) rather than being excluded, and the
+  medical-export programme began in 1963, *before* the withdrawal completed, so non-membership
+  reinforced the strategy rather than originating it; coparcenary equality came via the **Hindu
+  Succession (Amendment) Act 2005**, not the Hindu Marriage Act, and the dowry card contradicted
+  its own reciprocal partner on this; and the Care Act 2014 care-cost cap was **formally cancelled
+  in July 2024**, not merely deferred again, which made an NHS rupture_signal unreachable via the
+  route it named. The other five were structural: two composite multi-work source tuples split
+  into their component years (the wrong-vintage failure mode escalated from 3.t — four UK statutes
+  spanning 1946–2022 had been folded into one tuple stamped 2022), a duplicate `dm_current` key,
+  a `substrate_provision` edge whose kind failed the no-substitute-path test (see below), and one
+  broken reciprocity claim.
+- **Two coupling corrections at the judge pass, both instructive:**
+  - The dowry↔Anganwadi pair was authored on both sides as `substrate_provision`, which requires
+    the older machine's outputs to be a foundational substrate whose disruption *halts* the newer
+    machine. Dissolving the dowry equilibrium would make ICDS's job **easier**, not stop it. Both
+    sides re-kinded to `hostile_inheritance` (the older equilibrium taxes the newer machine's
+    effective throughput at the household allocation step) and the unsupported design-intent claim
+    — that ICDS's targeting was "calibrated against" dowry-driven daughter-discounting — was struck
+    from both signals. **A reciprocal pair authored from a shared brief can be wrong in the same
+    way on both sides; reciprocity is not corroboration.**
+  - The IVF card's prose asserted that no coupling existed with the Anganwadi card while that card
+    already carried a `parallel_class` edge into it — the 3.t one-way-hub defect, in-session.
+    Reciprocated rather than dropped (both are DM, so the intra-era `parallel_class` kind is
+    available and honest — precisely the option the cross-era vocabulary lacks).
 - **The batch's one real defect class was coupling honesty, and it showed up twice from opposite
   directions** — this is the session's most useful finding:
   1. At the sub-batch-1 gate the supervisor **removed two cross-era `parasitic_extraction`

@@ -154,15 +154,17 @@ description: >-
     claim: The Hindu Marriage Act's founding premise — that statutory monogamy and
       judicial exit rights would offset the material asymmetry dowry prices into marriage
       — has diverged from the coupling's actual behaviour: the Act's 1976 mutual-consent
-      and 2005 coparcenary-equality amendments made marriage more legible and more
-      exitable without making dowry demand-side pressure measurably recede.
+      amendment and the companion Hindu Succession (Amendment) Act 2005's
+      coparcenary-equality reform made marriage more legible and more exitable, and
+      daughters' inheritance rights formally equal, without making dowry demand-side
+      pressure measurably recede.
     rupture_signal: Multi-year NCRB "Crime in India" Section 304B (dowry death) case
       counts that fail to show a structural decline correlated with the Hindu Marriage
       Act's 1976 and 2005 amendment cycles or with the post-2006 compulsory-registration
       push (Seema v. Ashwani Kumar).
     phase: loading
   - kind: telos_flow_contradiction
-    counterparty: "Indian state child-welfare and nutrition programmes (e.g. machine:indian-aanganwadi-childcare-1975, no direct card-level coupling authored)"
+    counterparty: machine:indian-aanganwadi-childcare-1975
     claim: The state's welfare telos — universal, sex-neutral investment in child health
       and nutrition — flows against household-level investment decisions this machine's
       anticipated future dowry-cost structure produces, where a minority of households
@@ -266,13 +268,29 @@ sources:
     confidence_class: Medium
     confidence: 0.55
     notes: "Series cited by name only; no specific national dowry-death count or year-over-year trend is asserted on this card per session citation discipline."
+  # Split into three entries at the 3.u judge pass: a single tuple folding three distinct
+  # articles under one wiki_path becomes one misleading source node after shredding.
   - author: "Wikipedia"
-    work: "Dowry system in India / Dowry Prohibition Act, 1961 / Mahr"
+    work: "Dowry system in India"
     year: 2024
     wiki_path: "Dowry_system_in_India"
     confidence_class: Medium
     confidence: 0.65
     notes: "Secondary reference for chronology cross-checks only."
+  - author: "Wikipedia"
+    work: "Dowry Prohibition Act, 1961"
+    year: 2024
+    wiki_path: "Dowry_Prohibition_Act,_1961"
+    confidence_class: Medium
+    confidence: 0.65
+    notes: "Secondary reference for chronology cross-checks only."
+  - author: "Wikipedia"
+    work: "Mahr"
+    year: 2024
+    wiki_path: "Mahr"
+    confidence_class: Medium
+    confidence: 0.65
+    notes: "Secondary reference for the contrast with Islamic marriage payment, which runs in the opposite direction."
 
 # ---- 3.2 discriminators ----
 is_place: false
@@ -613,23 +631,33 @@ couplings:
 
 # ---- cross-era couplings (MM -> DM) ----
 cross_era_couplings:
-  - id: cross-era:dowry-system-substrate-provision-aanganwadi-childcare
-    target_id: machine:indian-aanganwadi-childcare-1975    # session sibling [STUB-target]; DM 1975
-    kind: substrate_provision
+  # Kind corrected at the 3.u judge pass: this was authored as substrate_provision, which
+  # requires the older machine's outputs to be a foundational substrate with no substitute
+  # path, such that disruption HALTS the newer machine. Dissolving the dowry equilibrium
+  # would not halt ICDS — it would make its job easier. The signal also asserted that ICDS's
+  # targeting design was "calibrated against" dowry-driven daughter-discounting, a
+  # design-intent claim no source supports (ICDS 1975 was a general child-nutrition and
+  # pre-school programme). Restated below without the design-intent claim and without the
+  # foundational-precondition framing. Reciprocal edge on the Anganwadi card corrected to match.
+  - id: cross-era:dowry-system-hostile-inheritance-aanganwadi-childcare
+    target_id: machine:indian-aanganwadi-childcare-1975    # session sibling; DM 1975
+    kind: hostile_inheritance
     path_type: corporeal
     temporal_window: [1975, null]                          # >= max(1860, 1975)
-    strength: 0.40
-    severity_scalar: null
-    confidence: 0.50
-    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    strength: 0.35
+    severity_scalar: 0.3
+    confidence: 0.45
+    canon_flag: '[EXTRAP]'
     observable_signal: >-
-      This machine's documented tendency (contested in magnitude, not asserted with a
-      figure here) to discount household investment in daughters relative to sons is the
-      material condition/problem-space the DM-era Anganwadi supplementary-nutrition,
-      health, and pre-school programme's sex-neutral targeting design is calibrated
-      against. The older machine's byproduct is a foundational precondition — a
-      documented gap the newer welfare-delivery machine's mandate responds to — without
-      the newer machine sustaining or depending on the older one's continued operation.
+      This machine's documented tendency (contested in magnitude, not asserted with a figure
+      here) to discount household investment in daughters relative to sons operates on the
+      same children the DM-era Anganwadi supplementary-nutrition, health, and pre-school
+      programme delivers to, and partially negates that delivery at the household allocation
+      step: nutrition and care reaching a household are redistributed inside it on terms this
+      older equilibrium helps set. The older machine therefore taxes the newer machine's
+      effective throughput without depending on it in turn — hostile_inheritance rather than
+      substrate_provision, since ICDS would function better, not cease, if the dowry
+      equilibrium dissolved. No claim is made that ICDS was designed with dowry in view.
     programmer_machine_id: null
     causal_kind: associational
     wave_source: "session-3u-mm-household-reproduction-machines"
@@ -902,7 +930,7 @@ phase_snapshots:
       Self-Arranged-Marriage-Defection-Path: 0.15   # heretic_incubation tension: civil-registration/love-marriage route slowly gaining share
     coupling_strengths:
       coupling:dowry-system-complements-hindu-marriage-act-1955: 0.60
-      cross-era:dowry-system-substrate-provision-aanganwadi-childcare: 0.40
+      cross-era:dowry-system-hostile-inheritance-aanganwadi-childcare: 0.35
       cross-era:dowry-system-parasitic-extraction-ivf-clinic-reproductive-economy: 0.30
     pace_layer_mismatch_stress: true          # governance-layer PCPNDT/IPC apparatus continues to outpace culture-layer practice change
     regime_fragility_counter: 2

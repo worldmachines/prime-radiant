@@ -95,10 +95,10 @@ description: >-
   contributory-insurance system; Britain never built an equivalent settlement for its
   tax-funded one. Repeated UK attempts have not landed: the Dilnot Commission (Commission on
   Funding of Care and Support, reporting 2011) proposed a lifetime cap on individual care
-  costs; the cap was legislated (Care Act 2014) but its commencement date has been
-  repeatedly deferred by successive governments rather than brought into force, and as of
-  2026 no funded universal long-term-care settlement analogous to the NHS's own founding
-  entitlement exists. This is the card's sharpest telos_flow_contradiction (see below): a
+  costs; the cap was legislated (Care Act 2014) but its commencement was repeatedly deferred
+  by successive governments and then formally cancelled in July 2024 without ever being
+  brought into force, and as of 2026 no funded universal long-term-care settlement analogous
+  to the NHS's own founding entitlement exists. This is the card's sharpest telos_flow_contradiction (see below): a
   machine whose founding telos was comprehensive, cradle-to-grave provision structurally
   excludes exactly the care need that a rapidly ageing population makes most acute.
 
@@ -186,12 +186,12 @@ description: >-
         means-tested local-authority administration — precisely the gap Germany's 1995
         Pflegeversicherung was purpose-built to close within its own contributory system,
         while Britain's own repeated attempts at an equivalent settlement (Dilnot
-        Commission 2011, Care Act 2014 cap) have been legislated but never brought into
-        force.
-      rupture_signal: The Care Act 2014 lifetime care-cost cap actually commencing on a
-        fixed date and taking legal effect, rather than being deferred again by a
-        subsequent government — or, short of that, a funded universal long-term-care
-        settlement being enacted through new primary legislation.
+        Commission 2011, Care Act 2014 cap) were legislated, never brought into force, and
+        in the cap's case formally cancelled in July 2024.
+      rupture_signal: New primary legislation enacting a funded universal long-term-care
+        settlement in the UK and commencing on a fixed date — the Care Act 2014 cap route
+        having been closed by its formal cancellation in July 2024, so revival would itself
+        require fresh primary legislation rather than a commencement order.
       phase: loading
     - kind: legitimacy_debt
       counterparty: private medical insurance sector (BUPA and peers; no card on disk)
@@ -254,7 +254,13 @@ sources:
   - {author: "Beveridge, William", work: "Social Insurance and Allied Services (the Beveridge Report)", year: 1942, confidence_class: High, confidence: 0.95}
   - {author: "Ham, Christopher", work: "Health Policy in Britain", year: 2009, confidence_class: High, confidence: 0.85}
   - {author: "Commission on Funding of Care and Support (Dilnot Commission)", work: "Fairer Care Funding", year: 2011, confidence_class: High, confidence: 0.88}
-  - {author: "UK Parliament", work: "National Health Service Act 1946 / National Health Service (Scotland) Act 1947 / Health and Social Care Act 2012 / Health and Care Act 2022", year: 2022, confidence_class: High, confidence: 0.90}
+  # Split into four entries at the 3.u judge pass: the four statutes span 1946-2022 and were
+  # folded into a single tuple stamped 2022, which after shredding attaches a 2022-dated source
+  # to 1946-era claims — the wrong-vintage failure mode escalated from session 3.t.
+  - {author: "UK Parliament", work: "National Health Service Act 1946", year: 1946, confidence_class: High, confidence: 0.90}
+  - {author: "UK Parliament", work: "National Health Service (Scotland) Act 1947", year: 1947, confidence_class: High, confidence: 0.88}
+  - {author: "UK Parliament", work: "Health and Social Care Act 2012", year: 2012, confidence_class: High, confidence: 0.90}
+  - {author: "UK Parliament", work: "Health and Care Act 2022", year: 2022, confidence_class: High, confidence: 0.90}
   - {author: "Wikipedia", work: "National Health Service (England)", year: 2024, wiki_path: "National_Health_Service_(England)", confidence_class: Medium, confidence: 0.72}
 
 # ---- 3.2 discriminators ----
@@ -375,7 +381,7 @@ inputs:
     flow_type: matter
     commodity: null                    # [STUB-commodity-enum-gap]: no hospital-estate value in Commodity enum
     quantity: 2688                     # commonly cited figure for hospitals nationalised under the 1946 Act
-    unit: "hospitals nationalised (1948)"
+    unit: "hospitals nationalised in England and Wales (1948)"
     year: 1948
     is_flow: false
     canon_flag: '[CANON]'
@@ -676,7 +682,7 @@ phase_snapshots:
       - name: "Hospitals nationalised at launch"
         flow_type: matter
         quantity: 2688
-        unit: "hospitals"
+        unit: "hospitals (England and Wales)"
         year: 1948
         is_flow: false
         canon_flag: '[CANON]'
