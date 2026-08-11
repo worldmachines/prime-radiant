@@ -1,0 +1,56 @@
+# Search-verified citation audit — session 3.s batch (§1.7.e)
+
+**Why**: HANDOFF_2026-08-10 escalation #1 — no session has search-verified 3.s's ~93
+citations; two prior sessions exhausted WebSearch budgets and fell back to
+knowledge-only auditing. The single citation that WAS externally verified had a year
+error, and 3.s itself caught two outright fabrications during authoring
+(Common Ground Collective: "King" listed as a founder — not a founder; and
+Dr Catherine Day listed as chair of the 2016–2018 Irish Citizens' Assembly when she
+chaired the 2020–2021 successor). Calibrate your skepticism to that base rate.
+
+## What to audit
+
+For each assigned card in `data/01_raw/cards/<id>.yaml`:
+
+1. Collect every entry in the `sources:` lists (they appear under multiple fields)
+   whose `notes:` field marks it **CANON** (starts with "CANON" or contains
+   "[CANON…]"). **Skip** entries whose notes carry `[STUB-citation]` / `[STUB]` —
+   those are already flagged uncertain by design.
+2. For each CANON source, verify with WebSearch (and WebFetch of an authoritative
+   page when needed):
+   - the work exists under approximately that title;
+   - the author(s)/institution attribution is correct;
+   - the `year` is correct;
+   - the factual claim made in `notes:` is actually supported.
+3. Also verify any **load-bearing named fact** in CANON-marked prose comments
+   (founding years, named people/roles, headline figures) when you see one —
+   people-and-role claims are where both known fabrications occurred.
+
+## Verdicts (one per source entry)
+
+- `VERIFIED` — all four checks pass; give the confirming URL.
+- `MINOR-DISCREPANCY` — right work, small error (year off by one, title variant,
+  co-author missing); state the correction + URL.
+- `NOT-FOUND` — you could not locate the work after a genuine search; say what you
+  searched.
+- `CONTRADICTED` — the source exists but the claim in notes is wrong, or the work
+  appears fabricated; state the correct fact + URL. **These are the defects that
+  matter most.**
+
+## Output discipline (token-wall protection — non-negotiable)
+
+- Write your findings file **incrementally: append the completed card's section
+  before starting the next card**. Never hold results only in memory.
+- File format: one `## <card-id>` section per card; under it a table
+  `| # | author | work | year | verdict | evidence URL | correction |`, then a
+  one-line card summary (`N sources: V verified / M minor / X not-found / C contradicted`).
+- End the file with `## SLICE SUMMARY` (totals + list of CONTRADICTED/NOT-FOUND
+  items) and a `STATUS: COMPLETE` or `STATUS: PARTIAL (stopped after <card-id>)` line.
+- If WebSearch quota runs out: write `STATUS: PARTIAL` with the exact stopping
+  point and return immediately — a successor resumes from your file.
+
+## Hard rules
+
+- Do NOT edit any card YAML. Findings only — fixes happen at orchestrator merge duty.
+- Do NOT run any git commands.
+- Write ONLY to your own assigned findings file in this directory.
