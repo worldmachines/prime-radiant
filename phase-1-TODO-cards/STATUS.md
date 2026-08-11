@@ -9,7 +9,12 @@
 
 - **Already in `data/01_raw/cards/` from Phase 0 A.3** (6 cards): `venice-1500-maritime-trade.yaml`, `joint-stock-company-mercantile-1602.yaml`, `joint-stock-company-industrial-1850.yaml`, `joint-stock-company-platform-1980.yaml`, `wikipedia-2001.yaml`, `bioregional-rewilding-2020.yaml`.
 - **Target**: ~485 (floor 200, ceiling 500) per `MVP_PLAN.md` §1.6 — revised 2026-05-27 from ~360 by user direction (lateral expansion for knowledge-graph substrate depth; see `outputs/batch-3-plan.md` §1.7 18-cluster expansion). Net new in Phase 1: ~479.
-- **Current cumulative**: **371/500 (74%)** post-session-3.s (2026-08-10): 19 §1.7.e LM-Day cards (5 adopted from orphaned drafts + 14 authored), **completing the LM-Day mid-stage cluster**. Gates at close: `validate_card_collection` PASS 371; `ingest_cards` 0 errors (§8.1 = 0, §12.1.6 = 0) after `rm -f` + fresh run; Tensions parse 371/371 cards, 1,270 entries, 0 zero-parse, 0 hard failures; `uv run pytest` 1,484 passed / 1 skipped / 1 xfailed. Earlier: 352/500 post-3.r-final (2026-08-09); 255/500 post-3.n (2026-06-02), plus Phase 0 §8.1 remediation (357→0 across 155 cards).
+- **Current cumulative**: **385/500 (77%)** post-session-3.t (2026-08-10): 14 §1.7.f cultural/ritual
+  cards, **closing the §1.7.f cluster at 25/25**. Era split MM 193 / DM 106 / LM 86. Gates at close:
+  `validate_card_collection` PASS 385; Pydantic round-trip 14/14; §8.1 arrow-of-time 0; §12.1.6 0;
+  Tensions parse 14/14 cards × 4 rows, 0 error-severity failures, all 14 carry `heretic_incubation`;
+  Opus judge 4/4 PASS (≥6/7 dims, zero hard-fails, **zero fabricated citations found** across 48
+  checked source entries — materially better than 3.s). Prior: **371/500** post-session-3.s: 19 §1.7.e LM-Day cards (5 adopted from orphaned drafts + 14 authored), **completing the LM-Day mid-stage cluster**. Gates at close: `validate_card_collection` PASS 371; `ingest_cards` 0 errors (§8.1 = 0, §12.1.6 = 0) after `rm -f` + fresh run; Tensions parse 371/371 cards, 1,270 entries, 0 zero-parse, 0 hard failures; `uv run pytest` 1,484 passed / 1 skipped / 1 xfailed. Earlier: 352/500 post-3.r-final (2026-08-09); 255/500 post-3.n (2026-06-02), plus Phase 0 §8.1 remediation (357→0 across 155 cards).
 - **3.s merge hazard — stale draft copies**: while 3.s was running, main banked the five raw orphaned drafts at `phase-1-TODO-cards/salvage/drafts-3s/` (commit `2b9f499`). Those are the **pre-adoption** versions and still contain the two factual defects 3.s found and fixed (Common Ground Collective founder "King" — not a founder; and Dr Catherine Day mis-listed as a chair of the 2016-2018 Irish Citizens' Assembly rather than of its 2020-2021 successor). The adopted, **repaired** versions are the ones in `data/01_raw/cards/` (see commit `abd560d`). After merging 3.s, either delete `phase-1-TODO-cards/salvage/drafts-3s/` or mark it superseded — otherwise a later session may "recover" the stale drafts and reintroduce the defects. Paths do not collide, so the merge itself is clean.
 - **Two things a merging agent must do** (unchanged from 3.r-final, and they apply again to 3.s): (1) run `uv run python scripts/bootstrap_aliases.py` — `canonicalize` fails CLOSED on unknown authors and this session added ~321 author + ~183 tool aliases; without it 7 `test_ingest_e2e.py` tests error out. **3.s deliberately did NOT commit `conf/base/aliases/`** (reverted before each commit) so the alias files stay conflict-free on main; regenerating them is a one-command, idempotent, merge-safe step. (2) `rm -f data/08_reporting/prime_radiant.duckdb` before re-running `ingest_cards` — the pipeline is NOT idempotent against a populated DuckDB and dies with a foreign-key constraint error on re-write.
 
@@ -89,7 +94,32 @@
     - **Deduped, not authored (1)**: `degrowth-policy-collective-class` — covered by the on-disk pair `degrowth-municipalism-class` (municipal post-growth programme) + `wellbeing-economy-government-class` (national/transnational post-growth government coordination, adopted this session). Authoring it would have produced a third card sitting between two existing ones with no distinct mechanism. Recorded here so a later session does not re-dispatch it.
     - LM cards on disk after 3.s: **86**. Cluster total: 5 + 5 + 14 = 24 cards across the two 3.s attempts.
     - Every 3.s card carries an explicit "DISTINCT FROM &lt;nearest on-disk neighbour&gt;" banner paragraph — the cluster is dense and near-duplication was the main authoring risk.
-- [ ] **§1.7.f** — Cultural/cosmological/ritual/festival (~25: 8 calendars + 8 festival/ritual events + 5 storytelling pipelines + 4 cuisine substrates)
+- [x] **§1.7.f** — Cultural/cosmological/ritual/festival **COMPLETE at 25/25** (two sessions, both
+    labelled 3.t). Every id on the plan's seed list is on disk; nothing deferred, nothing deduped.
+    - **3.t-partial (11, merged as `bf55a3b`)**: all 8 calendar systems — `gregorian-calendar-1582`,
+      `hijri-islamic-calendar-622`, `hindu-vedic-panchanga-calendar-class`,
+      `mayan-long-count-calendar-class`, `chinese-lunisolar-calendar-class`,
+      `persian-jalali-calendar-1079`, `ethiopian-coptic-calendar-class`,
+      `hebrew-jewish-calendar-class` — plus the first 3 festival machines
+      (`olympic-games-modern-1896`, `fifa-world-cup-1930`, `kumbh-mela-12-yearly-class`).
+      **Note for future sessions: this STATUS file's §1.7.f checkbox was still unticked when 3.t
+      resumed, and the count line still read 371.** The resuming supervisor found the 11 on disk
+      only by grepping `data/01_raw/cards/`. Tick the checkbox in the same commit as the cards.
+    - **3.t continuation (14)**: festival/ritual block closed — `hajj-saudi-administration-class`,
+      `eid-al-fitr-coordination-class`, `lunar-new-year-coordination-class`,
+      `carnival-rio-trinidad-class`, `day-of-the-dead-dia-de-muertos-class`; storytelling block
+      closed — `hollywood-studio-system-1920`, `bollywood-mumbai-cinema-1913`,
+      `nollywood-nigerian-cinema-1992` [DM], `hong-kong-cinema-shaw-1958`,
+      `k-pop-trainee-system-sm-1995` [DM]; cuisine block closed —
+      `italian-cuisine-substrate-class`, `chinese-cuisine-eight-regional-substrate-class`,
+      `indian-mughlai-cuisine-substrate-class`, `japanese-washoku-substrate-class`.
+    - Every 3.t-continuation card carries the "DISTINCT FROM &lt;nearest on-disk neighbour&gt;" banner
+      (the 3.s rule). The Opus judge checked this specifically and found **none of the sampled
+      cards mergeable** — differentiation is mechanism-level throughout, and it is the batch's
+      strongest property. The four cuisine cards were deliberately authored as a *spectrum of
+      authenticity-enforcement mechanisms* (Italian statutory-IP consortia → Japanese state
+      certification → Indian single contested GI → Chinese no enforcement organ at all), which is
+      what keeps four "cuisine" cards from collapsing into one.
 - [ ] **§1.7.g** — Care/reproduction/household (~15: cram-school systems + marriage systems + healthcare systems + childcare/elderly-care + IVF reproductive economy)
 - [ ] **§1.7.h** — Biophysical/agronomic/material (~22: 8 crops + 3 livestock + 5 water + 4 mining + 2 land/forest)
 - [ ] **§1.7.i** — Criminal/shadow-economy (~12: cartels + mafias + hawala + offshore + cybercrime + trafficking)
@@ -110,6 +140,65 @@
 Aggregate v0.2 candidates surfaced during Phase 1 here. Per `brief.md` §7: a single-card edge case is not a v0.2 trigger; ≥3-card pattern in a single batch escalates to user for schema-bump approval.
 
 **Detailed log**: `outputs/v0.2-surfaces.md` (full per-card table + cross-card §12.1.6 + id-drift sweeps).
+
+### Corpus-wide findings from session 3.t (2026-08-10) — ESCALATE, not fixed here
+
+Two are new and mechanical (a validator can catch both today); two are judge findings.
+
+1. **202 couplings corpus-wide have an EMPTY temporal window** — `temporal_window[0]` is greater
+   than the target's `t_active_end`, so there is no year in which source and target are jointly
+   active. §8.1 enforces the lower bound (`t_from >= both endpoints' t_active_start`) and nothing
+   enforces the upper one, so a coupling to a machine that died centuries earlier passes clean.
+   Root cause is a dispatch convention several sessions have used verbatim:
+   `temporal_window[0] = max(own_start, target_start)`, which is correct for live targets and
+   silently wrong for dead ones. Session 3.t fixed 3 of its own 4 instances
+   (`hajj-saudi-administration-class`: two `succeeds` couplings to
+   `caliphate-abbasid-administration-750` (ended 1258) and `ottoman-millet-system-1453` (ended
+   1839), plus a `parallel_class` to the latter — all removed, the genealogy kept in prose).
+   **Suggested fix**: add `t_from <= target.t_active_end` to `validators.py` as a HARD check, then
+   sweep. Scanner used: a 30-line script comparing each coupling's `temporal_window[0]` against the
+   target's `t_active_end`; trivially re-derivable.
+2. **`adapted_inheritance` to a dead antecedent needs a spec decision before that sweep runs.**
+   The one empty-window coupling 3.t deliberately did NOT fix is
+   `k-pop-trainee-system-sm-1995` → `korean-joseon-yangban-1392` (ended 1897), because
+   `place:seoul-1953-2020` already encodes the *identical* relation the same way
+   (`cross-era:seoul-adapted-inheritance-yangban-credential-order`). Inheritance-from-a-dead-
+   predecessor is arguably what the kind is *for*, so a blind sweep would delete legitimate
+   semantics. Decide whether `adapted_inheritance` / `zombie_dependency` are exempt from the
+   overlap rule before sweeping — this is the same shape as 3.s finding #2.
+3. **Wrong-vintage sources are indistinguishable from fabrication at the tool layer** (Opus judge,
+   highest-value recommendation). Authors repeatedly attach a source published years before the
+   event it is cited for, with an honest prose note ("corpus source predates this event; cited for
+   context only"). Instances found in a 4-card sample: Onishi 2002 → a 2018 event; Anderson 1988 →
+   a 2016 programme; Long 1979 → a 2006 rebuild; Gomery 2005 → a 2022 acquisition. **The note is
+   not in the citation tuple** — `cite_*`, the KG edge, and every provenance query see a clean
+   `(author, work, year, confidence)` that looks exactly like a real citation. Given the open
+   fabricated-citation escalation, this manufactures artifacts that *look* fabricated while every
+   author involved was being scrupulous. **Suggested fix**: authoring-guide §B.7 should mandate
+   `sources: []` + `[STUB]` in the field name + `confidence <= 0.35` when no right-vintage source
+   exists, never a wrong-vintage source with an apology. Then sweep for `source.year > claim.year`
+   — a one-line check.
+4. **`machine_lifespan` has drifted to mean two different things** (Opus judge). The schema and
+   guide mean a *class lifespan estimate* (Westphalian state 800 at 378 elapsed; JSC-platform 50).
+   But many cards now set it to *elapsed years to 2026*: kumbh 1383, eid 1400, italian 135,
+   bollywood 113, hong-kong-cinema 68, hollywood 106, chinese-cuisine 177. Hajj (300) and nollywood
+   (60) in the same batch use the correct semantics. Hollywood's 106 implies the machine expires
+   this year, on a card that says its classical form ended in 1968. Not fixed per-card because the
+   drift predates this session (the cluster exemplar established it); needs a corpus-wide decision.
+5. **Proxy-targeting is systemic and invisible to the KG** (Opus judge). Where the right target has
+   no card, authors couple to the nearest available one and disclose it in a YAML comment — which
+   the shredder discards. Found in the sample: hajj → `ottoman-millet-system-1453` standing in for
+   Ottoman Haramayn custodianship (removed this session); hollywood →
+   `mm-25-trade-union-act-1871`, a *British* statute, standing in for the NLRA as the substrate for
+   the 1933 Screen Actors Guild, at strength 0.58; hollywood → `general-electric-edison-1892`
+   standing in for RCA. The graph will assert "Hollywood constrained_by UK Trade Union Act 1871".
+   Left in place (they are judgment calls, not schema errors) but they need either a real target
+   card or a machine-readable `is_proxy_for` field.
+6. **Process**: the WebSearch budget was **already exhausted (200/200) on arrival again** — the
+   second consecutive session. Nine of fourteen authors confirmed it independently. Every one
+   downgraded rather than fabricated, and the judge's fabrication hunt across 48 source entries
+   came back clean, so the instruction held. But 3.s's escalation stands unaddressed: **raise the
+   budget before any session that depends on search-verified citations.**
 
 ### Corpus-wide findings from session 3.s (2026-08-10) — ESCALATE, not fixed here
 
@@ -157,6 +246,11 @@ with concurrent sessions. A dedicated remediation session should take them.
 
 | Date | Surfacing card(s) | Description | Action (workaround / escalate / defer) |
 |---|---|---|---|
+| 2026-08-10 | 3 of 14 §1.7.f cards in 3.t (nollywood, hong-kong-cinema, italian-cuisine) | **`canon_flag` rejects a bare `[STUB]`** on `phase_snapshots[].throughputs[]`. Three independent authors hit it in one session; each self-caught at round-trip. Valid values are `[CANON]`, `[EXTRAP]`, and the hybrid `[CANON-…]`/`[EXTRAP-…]` forms. | Workaround: `canon_flag: '[EXTRAP]'` + move the `[STUB]` language into the throughput `name`. **3-card pattern in one session — add an explicit line to authoring-guide §B.6/§G.** |
+| 2026-08-10 | chinese-cuisine-eight-regional-substrate-class (3.t) | `InstanceRef` has **no `motor_secondary` field** (only `Machine` does). Caught at round-trip. Same family as the standing `instance_id`-not-`id` slip. | Stripped the field; fold into the §B.4 `InstanceRef` reminder alongside `instance_id`. |
+| 2026-08-10 | All 14 §1.7.f cards in 3.t | `Substrate.institutional` still absent — now the dominant recurring gap across three consecutive clusters (14 cards in 3.s, 14 more here). | Workaround `[social, semiotic, cognitive]` / `[corporeal, social, semiotic]` + `[STUB-substrate-enum-gap]`. **Strongest v0.2 candidate in the log; ~28 cards in two sessions.** |
+| 2026-08-10 | All 14 §1.7.f cards in 3.t | `Commodity` enum has no value for ritual/cultural/culinary throughputs: pilgrims-transported, festival-attendances, films-released, box-office, trainee-years, restaurant-covers, certified-product tonnage, marketer capital advances, blank-media stock, bluefin tuna, dairy, cured meat, soy, tea. | Workaround `commodity: null` + `[STUB-commodity-enum-gap]`; `grain` and `spice` used where the enum genuinely covers it. Defer to v0.2 batched absorption. |
+| 2026-08-10 | k-pop-trainee-system-sm-1995, hajj-saudi-administration-class (3.t) | **Empty temporal windows** — `temporal_window[0] > target.t_active_end`. 202 instances corpus-wide; §8.1 checks only the lower bound. | 3 of 4 fixed in-session; see "Corpus-wide findings from session 3.t" items 1–2. **Escalated: needs a validator check plus a spec decision on `adapted_inheritance` to dead antecedents.** |
 | 2026-08-10 | All 14 §1.7.e cards authored in 3.s | `Substrate.institutional` still absent; every LM coordination-body card needs it | Workaround `[social, semiotic, cognitive]` + `[STUB-substrate-enum-gap]`; **14-card pattern in one session — strongest v0.2 candidate to date** |
 | 2026-08-10 | Most §1.7.e cards | `Commodity` enum has no value for grant/donor capital, aid finance, cooperative dividends, pledge units, or ritual/facilitation labour | Workaround `commodity: null` + `[STUB]`; defer to v0.2 batched-absorption |
 | 2026-08-10 | open-source-pharma-collective-class | `WallersteinPosition` has no value for a multilateral body (WHO/C-TAP) | Used `contested` + inline note; single-card, defer |
@@ -194,6 +288,59 @@ with concurrent sessions. A dedicated remediation session should take them.
 ## Notes
 
 (Append observations, blockers, decisions here as they arise. Per `brief.md` §9, user check-ins reserved for: schema-bump escalation, Batch 1 gate FAIL, Phase-1-close.)
+
+### Batch 3.t session (2026-08-10) — §1.7.f cultural/ritual cluster CLOSED at 25/25
+
+- **14/14 cards landed**, taking the corpus 371 → **385/500 (77%)** and closing §1.7.f. Dispatched
+  as four sub-batches of ≤4 Sonnet sub-agents (one card each) via the Agent tool, gated and
+  committed per sub-batch: `1db69ad` (4 festival), `b44dcf3` (1 festival + 3 cinema), `e22b80f`
+  (2 cinema + 2 cuisine), plus the close commit (2 cuisine + judge fixes + this entry).
+- **Session-open finding**: 11 §1.7.f cards were **already on disk** from an earlier 3.t attempt
+  (`4626cbd` + `d33f623`, merged `bf55a3b`) that STATUS.md never recorded — the checkbox was
+  unticked and the count line still read 371. Found by grepping `data/01_raw/cards/` before
+  dispatching, which is why nothing was double-authored. **Tick the checkbox in the same commit as
+  the cards** so the next resumer does not have to rediscover this.
+- **Gates**: Pydantic round-trip 14/14 PASS. §8.1 arrow-of-time **0 violations**. §12.1.6 **0
+  same-era-in-`cross_era_couplings`** — notable because two cards are DM
+  (`nollywood-nigerian-cinema-1992`, `k-pop-trainee-system-sm-1995`) and both correctly routed
+  their Netflix/YouTube/Spotify/TikTok/place relations to intra-era `couplings` while reserving
+  cross-era for MM antecedents. That split was called out as the #1 gate check in both dispatch
+  prompts and it held. Tensions parse 14/14 cards × 4 rows, 0 error-severity failures; **all 14
+  carry `heretic_incubation`** (3.s finding #3 said the kind was corpus-wide under-used; exemplifying
+  it in the dispatch prompt fixes that reliably). `validate_card_collection` PASS 385.
+- **Opus judge spot-check: 4/4 PASS** (hajj 6/7, hollywood 7/7, nollywood 6/7, chinese-cuisine 6/7;
+  threshold ≥6/7, **zero hard-fails**, no HF1–HF13 triggered). **Fabrication hunt clean**: all 48
+  source entries in the sample checked against the literature — every author, title, and legal
+  citation real and correctly attributed, including *334 U.S. 131* (1948), *De Havilland v. Warner
+  Bros.* (Cal. Ct. App. 1944) + Labor Code §2855, Kwok's 1968 NEJM letter, and
+  Helbing/Johansson/Al-Abideen (*Phys. Rev. E* 2007). No invented works, no misattributed authors.
+  Residual: two probable year errors on real works (McCall *Nollywood Confidential* dated 2007,
+  likely *Transition* 95, 2004; Haynes & Okome *Cinema and Social Change in West Africa* dated
+  1998, likely 1995) — **verify at the citation-audit pass, do not guess**.
+- **Judge defects fixed in-session**: (D1) three empty-window couplings removed from
+  `hajj-saudi-administration-class`, two of which were also proxy-target errors (millet system
+  standing in for Ottoman Haramayn custodianship); (D2) `chinese-cuisine-eight-regional-substrate-class`
+  conflated General Tso's chicken *invention* (Peng Chang-kuei, Taiwan, 1950s) with its *New York
+  popularization* (1973) and dated the throughput to the latter — throughput renamed to name both
+  events and their separation. Everything else the judge raised is corpus-wide and escalated above
+  rather than patched per-card.
+- **Authoring behaviour worth propagating**: three authors independently **declined** a coupling
+  the dispatch prompt suggested, because the target's `t_active_end` predated this card's
+  `t_active_start`, and put the relation in DISTINCT FROM / genealogy prose instead
+  (`italian-cuisine` → medieval-guilds and medici; `chinese-cuisine` → medieval-guilds, silk road,
+  mongol-yuan; `nollywood` → british-empire and info-substrate-newspaper). One author corrected a
+  factual error in its own dispatch brief (the Sambadrome (1984) is the Niemeyer design, not the
+  Cidade do Samba (2006)). Both behaviours were explicitly licensed by the shared brief's
+  "don't force it, don't fabricate" framing and both improved the cards.
+- **Known weak spot the judge flagged and this session did not fix**: the cluster's cards
+  differentiate themselves from their neighbours in *prose* but mostly did not author a *coupling*
+  to the neighbour they named. `hollywood-studio-system-1920` in particular now has inbound
+  `parallel_class` edges from `hong-kong-cinema-shaw-1958` but no outbound edges to any sibling
+  cinema card, so the sub-cluster is a hub with one-way traffic. A cheap, high-value follow-up:
+  a small edit pass adding reciprocal intra-era `parallel_class` couplings across the four cinema
+  cards and the four cuisine cards.
+- **Next**: §1.7.g care/reproduction/household (~15; seed list at
+  `outputs/batch-3-plan.md` §1.7.g, starting `gaokao-chinese-college-exam-1952`).
 
 ### Batch 3.m session (2026-05-27) — §1.7.a MM cluster fill start (10 pre-modern empires + religious institutions)
 

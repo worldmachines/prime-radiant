@@ -634,33 +634,18 @@ couplings:
     causal_kind: associational
     temporal_window: [1926, null]
     wave_source: batch3-cluster-1.7.f-cultural-ritual
-  - id: coupling:hajj-succeeds-abbasid-pilgrim-route-administration
-    target_id: machine:caliphate-abbasid-administration-750   # ON DISK; MM; t_active_start=750, end=1258; the Darb Zubaydah pilgrim-route infrastructure (wells, cisterns, waystations, Kufa-Mecca) is the earliest sovereign-administered Hajj-logistics precedent on this card's own genealogy — NOT modeled as formal lineage (no successor_of), a loose historical-precedent coupling only
-    kind: succeeds
-    strength: 0.35
-    canon_flag: '[CANON-framing; EXTRAP-threshold]'
-    confidence: 0.48
-    causal_kind: associational
-    temporal_window: [1926, null]
-    wave_source: batch3-cluster-1.7.f-cultural-ritual
-  - id: coupling:hajj-succeeds-ottoman-custodian-title
-    target_id: machine:ottoman-millet-system-1453   # ON DISK; MM; t_active_start=1453, end=1839; Sultan Selim I's 1517 adoption of "Khadim al-Haramayn al-Sharifayn" after the Mamluk conquest is the direct titular precedent for the modern Saudi "Custodian of the Two Holy Mosques" style — a legitimacy-title lineage, not an institutional-continuity lineage
-    kind: succeeds
-    strength: 0.45
-    canon_flag: '[CANON-framing; EXTRAP-threshold]'
-    confidence: 0.52
-    causal_kind: associational
-    temporal_window: [1926, null]
-    wave_source: batch3-cluster-1.7.f-cultural-ritual
-  - id: coupling:hajj-parallel-class-millet-community-routing
-    target_id: machine:ottoman-millet-system-1453   # ON DISK; MM; second, distinct coupling to the same target: structural parallel between millet (administer subjects by religious-community affiliation) and the mutawwif/muassasah system (administer pilgrims by country/language-of-origin) as both being state-mediated community-of-origin routing apparatuses
-    kind: parallel_class
-    strength: 0.32
-    canon_flag: '[EXTRAP]'
-    confidence: 0.42
-    causal_kind: associational
-    temporal_window: [1926, null]
-    wave_source: batch3-cluster-1.7.f-cultural-ritual
+  # REMOVED at the 3.t session gate (Opus judge defect D1 + empty-window scan): three couplings
+  # to machine:caliphate-abbasid-administration-750 (t_active_end 1258) and
+  # machine:ottoman-millet-system-1453 (t_active_end 1839) all carried temporal_window
+  # [1926, null]. There is no year in which this card and either target are jointly active, so
+  # the windows were empty and the relations were not synchronic couplings at all. Two of them
+  # were also proxy-targeted: the "Khadim al-Haramayn al-Sharifayn" title precedent runs through
+  # Ottoman Haramayn custodianship, NOT through the millet system (which administers non-Muslim
+  # confessional communities). The Darb Zubaydah pilgrim-route precedent and the Ottoman
+  # custodian-title precedent are both genealogy, and are carried in `description` prose above.
+  # The one substantively defensible relation — millet community-of-origin routing as a
+  # structural parallel to the mutawwif/muassasah system — is likewise an analogy across dead
+  # time, not a coupling, and is stated in prose rather than encoded as a graph edge.
   - id: coupling:hajj-dual-calendar-with-gregorian
     target_id: machine:gregorian-calendar-1582   # ON DISK; MM; t_active_start=1582; the Ministry, foreign missions, airlines, and international press all coordinate Hajj-season logistics on the Gregorian calendar even though the rite dates themselves are computed on the Hijri calendar — a genuine dual-calendar administrative bureaucracy
     kind: dual_calendar_with
