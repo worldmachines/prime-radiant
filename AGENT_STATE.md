@@ -31,11 +31,15 @@ fifa-world-cup-1930, kumbh-mela-12-yearly-class.
   Gate: 4/4 round-trip; 0 §8.1; 0 §12.1.6; 4 Tensions rows each, 0 error-failures;
   DISTINCT FROM banner on all 4. Full collection `validate_card_collection` PASS at **375**.
 
+- **SB2 (1 festival + 3 cinema) — gated 0 hard / committed**: day-of-the-dead-dia-de-muertos-class,
+  hollywood-studio-system-1920, bollywood-mumbai-cinema-1913, nollywood-nigerian-cinema-1992 (DM).
+  Full collection PASS at **379**.
+
 ## IN PROGRESS
 Nothing uncommitted.
 
 ## NEXT
-1. Dispatch SB2, gate, commit.
+1. Dispatch SB3, gate, commit.
 4. Session-close gate: full-collection validate + Opus judge spot-check on 3–5 cards.
 5. Append a 3.t section to `phase-1-TODO-cards/STATUS.md`; delete this file in the final commit.
 
