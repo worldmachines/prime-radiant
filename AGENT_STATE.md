@@ -24,7 +24,14 @@ Branch: `worktree-agent-a550d6cf9c85b5f33`, based on `7ecb584`.
   Flag for the close judge: `cuban-medical-internationalism-class` is the batch's
   highest-statistics-density card (export-earnings, barrels/day, wage-split figures) — sample it.
 
-## IN PROGRESS
+- **SB4 (4) — gate PASS, 0 hard, 0 SOFT.** medisave / filipina-ofw / aanganwadi / ivf.
+  Corpus 396 → **400/500**. §1.7.g CLOSED at 15/15. Every session sibling reference now
+  resolves on disk — the batch has no dangling [STUB-target]s at all.
+  Era split at 400: MM 199 / DM 115 / LM 86. Tensions heading: 400/400 corpus-wide.
+
+## IN PROGRESS — session close
+- Remaining: Opus judge spot-check (3–5 cards), STATUS.md + PROGRESS.md rows, final commit
+  that DELETES this file.
 - Shared authoring brief (NOT in git — scratchpad, survived the wall):
   `/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/800a5fe2-1f2a-47a4-8d30-10640cd8b6e5/scratchpad/pr-author-common-3u.md`
   It carries the supervisor-verified era/lifespan tables, citation discipline, schema-gap
