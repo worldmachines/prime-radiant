@@ -6,7 +6,12 @@ taking the corpus 385 → 400/500. STOP after §1.7.g; the orchestrator merges.
 Branch: `worktree-agent-a550d6cf9c85b5f33`, based on `7ecb584`.
 
 ## DONE
-- (nothing committed yet beyond this file)
+- `bd4d438` — this state file (session plan).
+- **SB1 (4 exam cards) — gate PASS, 0 hard.** gaokao / jee-iit / grandes-ecoles / hagwon.
+  Corpus 385 → **389**. Supervisor edit at gate: removed 2 cross-national
+  `parasitic_extraction` cross-era couplings from the gaokao card (gaokao→hagwon, gaokao→juku)
+  — the kind asserts a value flow that does not exist between Chinese and Korean/Japanese
+  institutions; CrossEraCouplingKind has no cross-era homology value (v0.2 surface).
 
 ## IN PROGRESS
 - Session setup complete. Disk grep confirms **none of the 15 seed ids exist** and no
