@@ -9,7 +9,14 @@
 
 - **Already in `data/01_raw/cards/` from Phase 0 A.3** (6 cards): `venice-1500-maritime-trade.yaml`, `joint-stock-company-mercantile-1602.yaml`, `joint-stock-company-industrial-1850.yaml`, `joint-stock-company-platform-1980.yaml`, `wikipedia-2001.yaml`, `bioregional-rewilding-2020.yaml`.
 - **Target**: ~485 (floor 200, ceiling 500) per `MVP_PLAN.md` §1.6 — revised 2026-05-27 from ~360 by user direction (lateral expansion for knowledge-graph substrate depth; see `outputs/batch-3-plan.md` §1.7 18-cluster expansion). Net new in Phase 1: ~479.
-- **Current cumulative**: **385/500 (77%)** post-session-3.t (2026-08-10): 14 §1.7.f cultural/ritual
+- **Current cumulative**: **400/500 (80%)** post-session-3.u (2026-08-11): 15 §1.7.g
+  care/reproduction/household cards, **closing the §1.7.g cluster at 15/15**. Era split
+  **MM 199 / DM 115 / LM 86**. Gates at close: `validate_card_collection` PASS 400; Pydantic
+  round-trip 15/15; §8.1 arrow-of-time 0; §12.1.6 0; Tensions heading 400/400 corpus-wide,
+  15/15 new cards × 4 entries, all 15 carry `heretic_incubation`; DISTINCT FROM banner 15/15.
+  The final sub-batch gated with **zero soft warnings as well as zero hard** — every
+  session-sibling reference authored across the four sub-batches resolves on disk, so the batch
+  contributes no new dangling `[STUB-target]`s. Prior: **385/500** post-session-3.t (2026-08-10): 14 §1.7.f cultural/ritual
   cards, **closing the §1.7.f cluster at 25/25**. Era split MM 193 / DM 106 / LM 86. Gates at close:
   `validate_card_collection` PASS 385; Pydantic round-trip 14/14; §8.1 arrow-of-time 0; §12.1.6 0;
   Tensions parse 14/14 cards × 4 rows, 0 error-severity failures, all 14 carry `heretic_incubation`;
@@ -120,7 +127,22 @@
       authenticity-enforcement mechanisms* (Italian statutory-IP consortia → Japanese state
       certification → Indian single contested GI → Chinese no enforcement organ at all), which is
       what keeps four "cuisine" cards from collapsing into one.
-- [ ] **§1.7.g** — Care/reproduction/household (~15: cram-school systems + marriage systems + healthcare systems + childcare/elderly-care + IVF reproductive economy)
+- [x] **§1.7.g** — Care/reproduction/household **COMPLETE at 15/15** (session 3.u, 2026-08-11).
+    Every id on the plan's seed list (`outputs/batch-3-plan.md` lines 521–539) is on disk; nothing
+    deferred, nothing deduped, no near-duplicate found on the pre-flight disk grep.
+    - **Exam/credential block (5)**: `gaokao-chinese-college-exam-1952` [MM],
+      `jee-iit-indian-engineering-exam-1961` [MM], `grandes-ecoles-concours-france-1794` [MM],
+      `hagwon-korean-cram-school-class` [DM], `juku-japanese-cram-school-class` [DM].
+    - **Kinship/marriage block (3)**: `dowry-system-south-asia-class` [MM],
+      `hindu-marriage-act-india-1955` [MM], `gay-marriage-legalization-2015-class` [DM].
+    - **Health-financing/delivery block (4)**: `nhs-uk-national-health-service-1948` [MM],
+      `bismarckian-pflegeversicherung-1995` [DM], `cuban-medical-internationalism-class` [DM],
+      `singaporean-medisave-1984` [DM].
+    - **Care-labour/reproduction block (3)**: `filipina-ofw-domestic-worker-network-1974` [DM],
+      `indian-aanganwadi-childcare-1975` [DM], `ivf-clinic-reproductive-economy-class` [DM].
+    - Every card carries the "DISTINCT FROM &lt;nearest on-disk neighbour&gt;" banner (the 3.s rule).
+      The exam sub-cluster was the dense-near-duplication risk and each of its five cards
+      differentiates against the other four **and** against `qing-imperial-examination-1644`.
 - [ ] **§1.7.h** — Biophysical/agronomic/material (~22: 8 crops + 3 livestock + 5 water + 4 mining + 2 land/forest)
 - [ ] **§1.7.i** — Criminal/shadow-economy (~12: cartels + mafias + hawala + offshore + cybercrime + trafficking)
 - [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
@@ -246,6 +268,10 @@ with concurrent sessions. A dedicated remediation session should take them.
 
 | Date | Surfacing card(s) | Description | Action (workaround / escalate / defer) |
 |---|---|---|---|
+| 2026-08-11 | 7 of 15 §1.7.g cards in 3.u (gaokao, juku, nhs, pflegeversicherung, cuban-medical, medisave, aanganwadi) | **`CrossEraCouplingKind` has no value for a relation of STRUCTURAL HOMOLOGY / TYPOLOGICAL CONTRAST between machines that do not interact.** The intra-era `CouplingKind` vocabulary has `parallel_class` for exactly this and it has no cross-era twin. Seen from both sides in one session: two cards forced `parasitic_extraction` onto a cross-national analogy (removed at the gate — the kind asserts a value flow that does not exist, and the honest prose caveat does not survive shredding), and five authors independently DECLINED a coupling rather than force a kind, losing the relation from the graph entirely. Both outcomes are bad: one manufactures a false edge, the other drops a true one. | Workaround this session: force nothing — carry the relation in DISTINCT FROM prose (and, in one case, as a `telos_flow_contradiction` tension). **7-card pattern in a single session, arising in both directions. Escalate: add `parallel_class` (or `structural_homologue`) to `CrossEraCouplingKind`.** Strongest NEW v0.2 candidate this session; `Substrate.institutional` remains the strongest overall. |
+| 2026-08-11 | `gay-marriage-legalization-2015-class` (3.u) | **`Coupling.temporal_window` is OPTIONAL and its absence passes Pydantic silently.** Two intra-era couplings were authored with no `temporal_window` at all; the round-trip printed OK and only the session's own gate script caught it. §8.1 cannot be evaluated on a coupling with no window, so a missing window is an arrow-of-time check that never runs — strictly worse than a wrong one, because nothing reports it. | Fixed in-session (windows added: meta 2004, x-twitter 2006). **Escalate: make `temporal_window` required on `Coupling`/`CrossEraCoupling`, or add a validator that HARD-fails a coupling without one.** Cheap, mechanical, and it closes a silent hole in the §8.1 guarantee — worth pairing with the standing 3.t proposal to add the `t_from <= target.t_active_end` upper-bound check. |
+| 2026-08-11 | All 15 §1.7.g cards in 3.u | `Substrate.institutional` still absent — now the dominant recurring gap across **four** consecutive clusters (14 in 3.s, 14 in 3.t, 15 here). | Workaround `[social, semiotic, cognitive]` / `[corporeal, social, semiotic]` (the corporeal variant used where bodies are central — care work, medicine, reproduction) + `[STUB-substrate-enum-gap]`. **~43 cards across three sessions. This has been the top v0.2 candidate for three sessions running and should simply be adopted.** |
+| 2026-08-11 | All 15 §1.7.g cards in 3.u | `Commodity` enum has no value for care/education/reproduction throughputs: exam sittings, tutoring-hours, care-hours, remittances, doctor-years exported, IVF cycles, hospital episodes, supplementary-nutrition meals, marriage registrations, dowry transfers. | Workaround `commodity: null` + quantity/unit set honestly + `[STUB-commodity-enum-gap]`. Defer to v0.2 batched absorption — the enum needs a service/care family, not ten more values. |
 | 2026-08-10 | 3 of 14 §1.7.f cards in 3.t (nollywood, hong-kong-cinema, italian-cuisine) | **`canon_flag` rejects a bare `[STUB]`** on `phase_snapshots[].throughputs[]`. Three independent authors hit it in one session; each self-caught at round-trip. Valid values are `[CANON]`, `[EXTRAP]`, and the hybrid `[CANON-…]`/`[EXTRAP-…]` forms. | Workaround: `canon_flag: '[EXTRAP]'` + move the `[STUB]` language into the throughput `name`. **3-card pattern in one session — add an explicit line to authoring-guide §B.6/§G.** |
 | 2026-08-10 | chinese-cuisine-eight-regional-substrate-class (3.t) | `InstanceRef` has **no `motor_secondary` field** (only `Machine` does). Caught at round-trip. Same family as the standing `instance_id`-not-`id` slip. | Stripped the field; fold into the §B.4 `InstanceRef` reminder alongside `instance_id`. |
 | 2026-08-10 | All 14 §1.7.f cards in 3.t | `Substrate.institutional` still absent — now the dominant recurring gap across three consecutive clusters (14 cards in 3.s, 14 more here). | Workaround `[social, semiotic, cognitive]` / `[corporeal, social, semiotic]` + `[STUB-substrate-enum-gap]`. **Strongest v0.2 candidate in the log; ~28 cards in two sessions.** |
@@ -288,6 +314,78 @@ with concurrent sessions. A dedicated remediation session should take them.
 ## Notes
 
 (Append observations, blockers, decisions here as they arise. Per `brief.md` §9, user check-ins reserved for: schema-bump escalation, Batch 1 gate FAIL, Phase-1-close.)
+
+### Batch 3.u session (2026-08-11) — §1.7.g care/reproduction/household cluster CLOSED at 15/15
+
+- **15/15 cards landed**, taking the corpus 385 → **400/500 (80%)** and closing §1.7.g. Dispatched
+  as four sub-batches of ≤4 Sonnet sub-agents (one card each) via the Agent tool, gated and
+  committed per sub-batch: `5ebb082` (4 exam/credential), `e322560` (3 cram-school/marriage),
+  `d2a0b47` (dowry + 3 health-system), `448ec8d` (4 care/reproduction, cluster close).
+- **Session-open finding: the disk was clean.** Unlike 3.t, the pre-flight grep over
+  `data/01_raw/cards/` found **none** of the 15 seed ids and no near-duplicate under a different
+  id. The grep is still worth doing every time — it cost two minutes and 3.t's version of it saved
+  eleven cards of duplicate work.
+- **The session was killed mid-flight by the 5-hour usage wall** partway through sub-batch 2 and
+  resumed from `AGENT_STATE.md` + the branch. The state file did its job: three sub-agent-written
+  cards were sitting uncommitted on disk and were recovered, gated, and committed intact. **One
+  card was lost** — `dowry-system-south-asia-class`, whose sub-agent died before writing its file —
+  and was simply re-dispatched into sub-batch 3. Net cost of the wall: one card re-authored.
+  Commit-per-sub-batch plus the state file kept the blast radius to that.
+- **Gates**: Pydantic round-trip 15/15. §8.1 arrow-of-time **0**. §12.1.6 **0
+  same-era-in-`cross_era_couplings`** across 9 DM cards and 6 MM cards. Tensions 15/15 cards × 4
+  entries, 0 error-severity failures, **all 15 carry `heretic_incubation`** (the 3.s under-use
+  finding stays fixed when the dispatch prompt exemplifies the kind). DISTINCT FROM banner 15/15.
+  `validate_card_collection` PASS 400. Sub-batch 4 gated with **zero soft warnings too**.
+- **Process hazard caught late — file existence is NOT a completion signal.** The supervisor
+  waited on sub-batches by polling for the card files to appear on disk, then gated. For the last
+  sub-batch two agents were **still writing** when the poll fired: `indian-aanganwadi-childcare-1975`
+  was 721 lines and `ivf-clinic-reproductive-economy-class` was 1324 lines mid-revision. Both
+  **passed the gate anyway** — a partially written card is still valid YAML that round-trips — and
+  were committed, then rewritten underneath the commit (final: 1107 and 1005 lines). Caught only
+  because `git status` showed the two files dirty afterwards; both final versions were re-gated
+  (PASS, 0 hard, 0 soft) and committed. **A future session must wait on the sub-agent's own
+  completion notification, not on the output file appearing**, or it will silently commit
+  half-written cards that validate. Poll-on-file is fine as a *backstop*, never as the trigger.
+
+- **The gate script is worth keeping.** This session ran a single reusable checker over each
+  sub-batch covering round-trip, §8.1 in both directions, the empty-window scan, §12.1.6 in both
+  directions, cross-era `kind`+`path_type` presence, the §B.3 DM/LM cross-era density rules, the
+  Tensions grammar, and the DISTINCT FROM banner — then `validate_card_collection` over the whole
+  corpus. It caught every defect in the batch and it is ~150 lines. A future session should
+  re-derive it rather than eyeballing cards; the shape is described in the 3.u dispatch brief.
+- **The batch's one real defect class was coupling honesty, and it showed up twice from opposite
+  directions** — this is the session's most useful finding:
+  1. At the sub-batch-1 gate the supervisor **removed two cross-era `parasitic_extraction`
+     couplings** from `gaokao-chinese-college-exam-1952` (→ `hagwon-korean-cram-school-class`,
+     → `juku-japanese-cram-school-class`). Both had been authored scrupulously — low strength,
+     `[EXTRAP]`, and an explicit "this is a class-level structural parallel, not a documented
+     causal link" disclosure in `observable_signal`. They were still wrong: `parasitic_extraction`
+     asserts a **value flow**, and no value flows between the Chinese state examination and the
+     Korean or Japanese private-tutoring markets, which extract from their own national exams. The
+     edge reaches the graph; the caveat does not. Root cause was **supervisor-side**: the dispatch
+     prompt suggested those targets as "parallel_class-flavoured cross-era relations".
+  2. Independently, **five authors across sub-batches 3 and 4 declined couplings** on exactly the
+     mirror-image ground — NHS↔Pflegeversicherung, Cuban↔NHS, Cuban↔Medisave, Medisave↔NHS,
+     Medisave↔Hong-Kong — each reporting that no `CrossEraCouplingKind` fits a *same-generation
+     typological contrast between non-interacting systems*, and putting the relation in DISTINCT
+     FROM prose (in one case as a `telos_flow_contradiction` tension) instead of forcing a kind.
+  Together these are one gap seen from two sides, and it is this session's strongest v0.2
+  candidate — see the surfaces table.
+- **The 3.t "one-way hub" weakness was addressed.** The brief required a *coupling*, not just
+  prose, to any neighbour a card differentiates itself from, and the cluster's hub card
+  `filipina-ofw-domestic-worker-network-1974` now carries reciprocal edges to the Cuban
+  `structural_inverse_of`, the Pflegeversicherung `parallel_class`, and the NHS
+  `parasitic_extraction`. The global care chain is a connected subgraph rather than a set of
+  parallel prose assertions. The exam sub-cluster likewise carries reciprocal `parallel_class`
+  edges (juku↔hagwon, grandes-écoles↔gaokao/JEE).
+- **Citation discipline held.** The dispatch brief led with hedge-first authoring, named the two
+  failure modes (named people/roles, undated statistics), and pre-authorised downgrading. Authors
+  reported omitting a contribution rate entirely rather than dating it wrong, describing the NCRB
+  and NFHS series by name without asserting a figure, refusing to name the domestic worker whose
+  1995 execution preceded RA 8042, and leaving a Northern Ireland founding statute unpinned.
+  WebSearch was quota-exhausted on arrival for the **third consecutive session**.
+- **Next**: §1.7.h biophysical/agronomic/material (~22; seed list at
+  `outputs/batch-3-plan.md` §1.7.h, starting the 8 crop machines).
 
 ### Batch 3.t session (2026-08-10) — §1.7.f cultural/ritual cluster CLOSED at 25/25
 

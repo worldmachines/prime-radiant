@@ -719,3 +719,389 @@ cross_era_couplings:
     causal_kind: associational
     wave_source: session-3u-care-cluster
 
+# ---- phase snapshots (4: founding / right-to-food litigation / NFSA statutory / Poshan-digitisation) ----
+phase_snapshots:
+  - id: snapshot:aanganwadi-1975-2001-founding-and-expansion
+    era: DM
+    phase: day
+    year_range: [1975, 2001]
+    year_uncertainty: 3
+    regime: complex
+    state_variables:
+      - name: legibility_coverage
+        value: 0.15                  # early, limited-block rollout; far from national coverage
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.45
+        sources:
+          - {author: "Government of India, Ministry of Women and Child Development", work: "Integrated Child Development Services (ICDS) Scheme — guidelines and six-service framework", year: 1975, confidence: 0.65}
+        wave_source: session-3u-care-cluster
+      - name: opp_strength
+        value: 0.35
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.45
+        sources:
+          - {author: "Government of India, Ministry of Women and Child Development", work: "Integrated Child Development Services (ICDS) Scheme — guidelines and six-service framework", year: 1975, confidence: 0.65}
+        wave_source: wave1-latour
+      - name: argument_of_progress_adoption
+        value: 0.65                  # founding-era optimism: a genuinely new, integrated six-service delivery model where none existed
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.50
+        sources:
+          - {author: "Government of India", work: "National Policy for Children, 1974", year: 1974, confidence: 0.60}
+        wave_source: session-3u-care-cluster
+      - name: delanda_coding
+        value: 0.40
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.45
+        sources:
+          - {author: "Government of India, Ministry of Women and Child Development", work: "Integrated Child Development Services (ICDS) Scheme — guidelines and six-service framework", year: 1975, confidence: 0.65}
+        wave_source: wave1-delanda
+    throughputs:
+      - name: "ICDS launched (2 October 1975) in an initial, limited set of blocks"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        year: 1975
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Government of India, Ministry of Women and Child Development", work: "Integrated Child Development Services (ICDS) Scheme — guidelines and six-service framework", year: 1975, confidence: 0.85}
+      - name: "Block-level coverage expansion through the 1980s-1990s (no specific year-by-year count asserted)"
+        flow_type: information
+        year: 1990
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Integrated Child Development Services / Anganwadi / Poshan Abhiyaan / Mission Poshan 2.0", year: 2024, confidence: 0.60}
+    class_agency_delta:
+      Children-and-Mothers-Under-Six: 0.35     # positive: a new, integrated service floor where none existed before 1975
+      Anganwadi-Workers-and-Helpers: -0.05     # honorary-only compensation structure baked in from launch
+      State-Administrative-Capacity: 0.25
+    coupling_strengths:
+      cross-era:aanganwadi-substrate-provision-hindu-marriage-act: 0.40
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Government of India, Ministry of Women and Child Development", work: "Integrated Child Development Services (ICDS) Scheme — guidelines and six-service framework", year: 1975, confidence: 0.75}
+    wave_source: session-3u-care-cluster
+
+  - id: snapshot:aanganwadi-2001-2018-right-to-food-and-nfsa-statutory-era
+    era: DM
+    phase: day
+    year_range: [2001, 2018]
+    year_uncertainty: 2
+    regime: complex
+    state_variables:
+      - name: legibility_coverage
+        value: 0.55                  # rising across the window: court-compelled universalisation (2000s) into NFSA statutory footing (2013)
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.52
+        sources:
+          - {author: "Government of India", work: "The National Food Security Act, 2013", year: 2013, confidence: 0.85}
+        wave_source: session-3u-care-cluster
+      - name: opp_strength
+        value: 0.60
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.50
+        sources:
+          - {author: "Drèze, Jean; Sen, Amartya", work: "An Uncertain Glory: India and Its Contradictions", year: 2013, confidence: 0.75}
+        wave_source: wave1-latour
+      - name: zombie_persistence_index
+        value: 0.40                  # honorary-worker pay stagnation persists across the window even as beneficiary entitlement is upgraded to statutory
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.50
+        sources:
+          - {author: "Palriwala, Rajni; Neetha, N.", work: "Care Arrangements and Bargains: Anganwadi and Paid Domestic Workers in India", year: 2011, confidence: 0.58}
+        wave_source: session-3u-care-cluster
+      - name: delanda_coding
+        value: 0.55                  # statutory footing (NFSA 2013) raises codification relative to the founding scheme-only era
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "Government of India", work: "The National Food Security Act, 2013", year: 2013, confidence: 0.85}
+        wave_source: wave1-delanda
+    throughputs:
+      - name: "PUCL v. Union of India right-to-food PIL filed (2001)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        year: 2001
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.68
+        sources:
+          - {author: "Supreme Court of India", work: "People's Union for Civil Liberties (PUCL) v. Union of India & Ors., Writ Petition (Civil) No. 196 of 2001", year: 2001, confidence: 0.70}
+      - name: "Supreme Court interim orders directing ICDS and mid-day-meal universalisation (through the 2000s; individual order dates not separately asserted)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Drèze, Jean; Sen, Amartya", work: "An Uncertain Glory: India and Its Contradictions", year: 2013, confidence: 0.70}
+      - name: "National Food Security Act, 2013 enacted — nutritional entitlements for children and for pregnant/lactating women placed on statutory footing"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        year: 2013
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.90
+        sources:
+          - {author: "Government of India", work: "The National Food Security Act, 2013", year: 2013, confidence: 0.90}
+    class_agency_delta:
+      Children-and-Mothers-Under-Six: 0.50     # court-compelled universalisation (2000s) plus a statutory-entitlement upgrade (NFSA 2013)
+      Anganwadi-Workers-and-Helpers: -0.08     # expanded coverage and a stronger beneficiary legal claim, neither reaching worker compensation status
+    coupling_strengths:
+      cross-era:aanganwadi-substrate-provision-dowry-system: 0.40
+      cross-era:aanganwadi-substrate-provision-hindu-marriage-act: 0.45
+      cross-era:aanganwadi-adapted-inheritance-statistical-public-health-farr: 0.30
+      cross-era:aanganwadi-substrate-provision-world-bank-imf-complex: 0.30
+    pace_layer_mismatch_stress: true           # judicial/statutory-governance pace outstrips administrative/staffing capacity across the window
+    regime_fragility_counter: 1
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - {author: "Supreme Court of India", work: "People's Union for Civil Liberties (PUCL) v. Union of India & Ors., Writ Petition (Civil) No. 196 of 2001", year: 2001, confidence: 0.70}
+      - {author: "Government of India", work: "The National Food Security Act, 2013", year: 2013, confidence: 0.90}
+      - {author: "Drèze, Jean; Sen, Amartya", work: "An Uncertain Glory: India and Its Contradictions", year: 2013, confidence: 0.75}
+    wave_source: session-3u-care-cluster
+
+  - id: snapshot:aanganwadi-2018-2026-poshan-abhiyaan-digitisation-era
+    era: DM
+    phase: day
+    year_range: [2018, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: legibility_coverage
+        value: 0.85                  # Poshan Tracker/ICDS-CAS real-time digital reporting substantially raises central visibility
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[EXTRAP]'
+        confidence: 0.48
+        sources:
+          - {author: "Wikipedia contributors", work: "Integrated Child Development Services / Anganwadi / Poshan Abhiyaan / Mission Poshan 2.0", year: 2024, confidence: 0.62}
+        wave_source: session-3u-care-cluster
+      - name: opp_strength
+        value: 0.70
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.50
+        sources:
+          - {author: "Government of India, Ministry of Women and Child Development", work: "Poshan Abhiyaan (National Nutrition Mission)", year: 2018, confidence: 0.68}
+        wave_source: wave1-latour
+      - name: zombie_persistence_index
+        value: 0.60                  # rising further: the 2022 ruling is a narrow, partial concession, not a general reclassification
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.52
+        sources:
+          - {author: "Supreme Court of India", work: "Judgment on the applicability of the Payment of Gratuity Act, 1972 to anganwadi workers and helpers (commonly dated 2022)", year: 2022, confidence: 0.55}
+        wave_source: session-3u-care-cluster
+      - name: heretic_density
+        value: 0.50                  # organising/litigation pressure for regularisation at its documented peak in this window
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.48
+        sources:
+          - {author: "Palriwala, Rajni; Neetha, N.", work: "Care Arrangements and Bargains: Anganwadi and Paid Domestic Workers in India", year: 2011, confidence: 0.55}
+        wave_source: session-3u-care-cluster
+      - name: delanda_coding
+        value: 0.75                  # Poshan Tracker/ICDS-CAS standardised digital data categories raise coding further
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Integrated Child Development Services / Anganwadi / Poshan Abhiyaan / Mission Poshan 2.0", year: 2024, confidence: 0.60}
+        wave_source: wave1-delanda
+    throughputs:
+      - name: "Poshan Abhiyaan (National Nutrition Mission) launched (2018)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        year: 2018
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.72
+        sources:
+          - {author: "Government of India, Ministry of Women and Child Development", work: "Poshan Abhiyaan (National Nutrition Mission)", year: 2018, confidence: 0.72}
+      - name: "Poshan Tracker digital reporting application rollout (progressively from around 2021)"
+        flow_type: information
+        year: 2021
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.50
+        sources:
+          - {author: "Wikipedia contributors", work: "Integrated Child Development Services / Anganwadi / Poshan Abhiyaan / Mission Poshan 2.0", year: 2024, confidence: 0.60}
+      - name: "Saksham Anganwadi and Mission Poshan 2.0 consolidation (announced in the 2021-22 union budget cycle; exact scheme scope held at moderate confidence)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        year: 2021
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.48
+        sources:
+          - {author: "Wikipedia contributors", work: "Integrated Child Development Services / Anganwadi / Poshan Abhiyaan / Mission Poshan 2.0", year: 2024, confidence: 0.58}
+      - name: "Supreme Court judgment recognising anganwadi workers'/helpers' gratuity entitlement (commonly dated 2022; holding described generically)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        year: 2022
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "Supreme Court of India", work: "Judgment on the applicability of the Payment of Gratuity Act, 1972 to anganwadi workers and helpers (commonly dated 2022)", year: 2022, confidence: 0.55}
+    class_agency_delta:
+      Anganwadi-Workers-and-Helpers: 0.10       # net small positive: a real but narrow statutory win (gratuity), inside a still-unresolved dispute
+      Central-Monitoring-Apparatus: 0.35        # Poshan Tracker/WCD Ministry data-visibility capacity grows substantially
+      Frontline-Service-Delivery-Time: -0.15    # digital-reporting workload reshapes the honorary worker's day without added compensation
+    coupling_strengths:
+      coupling:aanganwadi-parallel-class-filipina-ofw-domestic-worker: 0.45
+      coupling:aanganwadi-parallel-class-ivf-clinic-reproductive-economy: 0.25
+      coupling:aanganwadi-instrumented-by-place-mumbai: 0.35
+      coupling:aanganwadi-instrumented-by-place-bangalore: 0.30
+    pace_layer_mismatch_stress: true            # governance-layer digitisation mandate outpaces frontline-worker compensation/workload adjustment
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.50
+      collapse: 0.05
+      disciplined: 0.25
+      transformation: 0.20
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - {author: "Government of India, Ministry of Women and Child Development", work: "Poshan Abhiyaan (National Nutrition Mission)", year: 2018, confidence: 0.72}
+      - {author: "Supreme Court of India", work: "Judgment on the applicability of the Payment of Gratuity Act, 1972 to anganwadi workers and helpers (commonly dated 2022)", year: 2022, confidence: 0.55}
+      - {author: "Wikipedia contributors", work: "Integrated Child Development Services / Anganwadi / Poshan Abhiyaan / Mission Poshan 2.0", year: 2024, confidence: 0.62}
+    wave_source: session-3u-care-cluster
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-1975-icds-launch
+    legal_form: "Integrated Child Development Services (ICDS) Scheme, launched 2 October 1975 under central government administration"
+    year_start: 1975
+    year_end: 2006
+    notes: "[STUB-citation] Intermediate central administrative home (e.g., a Department of Women and Child Development created within the Ministry of Human Resource Development, commonly dated to the mid-1980s) is held at moderate confidence and not independently verified in full detail this authoring pass."
+  - form_id: org-form-2006-ministry-of-wcd
+    legal_form: "Ministry of Women and Child Development — established as a standalone Cabinet ministry in 2006; current administering ministry"
+    year_start: 2006
+    year_end: null
+    notes: "Direct administering ministry for ICDS, Poshan Abhiyaan, and Mission Poshan 2.0/Saksham Anganwadi as of 2026."
+  - form_id: org-form-2018-poshan-abhiyaan
+    legal_form: "Poshan Abhiyaan (National Nutrition Mission), launched under the Ministry of Women and Child Development"
+    year_start: 2018
+    year_end: null
+    notes: "Results-monitoring and convergence mission layered on top of ICDS and related nutrition schemes; introduces the Poshan Tracker digitisation layer."
+  - form_id: org-form-2021-saksham-anganwadi-mission-poshan-2
+    legal_form: "Saksham Anganwadi and Mission Poshan 2.0 — consolidation of ICDS's nutrition-support sub-schemes under a unified, digitally-monitored umbrella"
+    year_start: 2021
+    year_end: null
+    notes: "[STUB-citation] Announced in the 2021-22 union budget cycle; exact scope of sub-schemes folded into the consolidation held at moderate confidence."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-1975-2001-founding-phase
+    year_range: [1975, 2001]
+    tools:
+      - six_service_integrated_delivery_model
+      - single_worker_single_centre_design
+      - honorarium_compensation_structure
+      - block_level_rollout_expansion
+      - growth_monitoring_card_physical
+    era: DM
+    notes: "Founding-era toolset: six services delivered through one worker per centre; physical growth-monitoring cards; honorarium (not wage) compensation baked in from launch, not a later austerity retrofit."
+  - generation_id: tools-2001-2018-right-to-food-and-statutory-entitlement-phase
+    year_range: [2001, 2018]
+    tools:
+      - supreme_court_interim_universalisation_orders
+      - nfsa_2013_statutory_nutritional_entitlement
+      - expanded_block_coverage_toward_near_universal
+    era: DM
+    notes: "Right-to-food litigation and NFSA statutory-entitlement toolset: expands coverage and beneficiaries' legal claim strength without altering the worker-compensation grammar established at founding."
+  - generation_id: tools-2018-2026-poshan-abhiyaan-digitisation-phase
+    year_range: [2018, 2026]
+    tools:
+      - poshan_abhiyaan_national_nutrition_mission
+      - poshan_tracker_digital_reporting_app
+      - icds_cas_common_application_software
+      - saksham_anganwadi_mission_poshan_2_0_consolidation
+      - gratuity_entitlement_partial_worker_recognition_2022
+    era: DM
+    notes: "Digitisation-and-results-monitoring toolset layered on the delivery infrastructure decades after founding; reorients a share of frontline worker time toward standardised data entry; the 2022 gratuity ruling is a narrow, partial worker-status concession within this phase, not a general reclassification."
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Poshan Abhiyaan / National Nutrition Mission (launched 2018)"
+    t_active_start: 2018
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: periphery
+    motor: push
+    artifact_type_in_2026: live
+    notes: >-
+      Results-monitoring and convergence mission layered on top of ICDS and related
+      nutrition schemes; the origin point of the digitisation layer (Poshan Tracker,
+      ICDS-CAS) that reshapes frontline-worker task composition.
+
+  - instance_id: null
+    name: "Saksham Anganwadi and Mission Poshan 2.0 (announced 2021-22 union budget cycle)"
+    t_active_start: 2021
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: periphery
+    motor: push
+    artifact_type_in_2026: live
+    notes: >-
+      [STUB-citation] Consolidation of ICDS's nutrition-support sub-schemes under a
+      unified, digitally-monitored umbrella; exact scope of sub-schemes folded in held
+      at moderate confidence.
+
+  - instance_id: null
+    name: "PUCL v. Union of India right-to-food litigation and Supreme Court interim orders (2001-ongoing)"
+    t_active_start: 2001
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: periphery
+    motor: push
+    artifact_type_in_2026: live
+    notes: >-
+      Writ Petition (Civil) No. 196 of 2001; citation format may vary by reporter. The
+      litigation and its subsequent interim orders directed universalisation of ICDS
+      and mid-day-meal coverage — a court compelling the expansion of a care-delivery
+      machine.
+
+  - instance_id: null
+    name: "Supreme Court judgment on Payment of Gratuity Act applicability to anganwadi workers/helpers (commonly dated 2022)"
+    t_active_start: 2022
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: periphery
+    motor: push
+    artifact_type_in_2026: live
+    notes: >-
+      [EXTRAP] Holding described generically per session citation discipline: anganwadi
+      workers and helpers held entitled to gratuity under the Payment of Gratuity Act,
+      1972. A real, checkable, but narrow concession — it does not by itself reclassify
+      anganwadi workers/helpers as government employees generally; case citation and
+      exact date held at moderate confidence, not independently corroborated this pass.
+
+  - instance_id: null
+    name: "Ministry of Women and Child Development (established 2006, administering ministry)"
+    t_active_start: 2006
+    t_active_end: null
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: periphery
+    motor: push
+    artifact_type_in_2026: live
+    notes: >-
+      Standalone Cabinet ministry established 2006; direct administering authority for
+      ICDS, Poshan Abhiyaan, and Mission Poshan 2.0/Saksham Anganwadi as of 2026.
+
