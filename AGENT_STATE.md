@@ -32,7 +32,13 @@ based on `main` @ `8ea14cb`.
 
 ## IN PROGRESS
 
-Nothing yet — about to dispatch sub-batch 1.
+**SB1 dispatched** (4 concurrent Sonnet sub-agents, one card each). Uncommitted paths expected:
+`data/01_raw/cards/rice-paddy-east-asia-class.yaml`,
+`data/01_raw/cards/maize-mesoamerica-class.yaml`,
+`data/01_raw/cards/potato-andean-then-irish-class.yaml`,
+`data/01_raw/cards/wheat-mediterranean-class.yaml`.
+Waiting on each sub-agent's **completion notification** before gating — 3.u committed two
+half-written cards by polling for file existence instead; do not repeat that.
 
 ## NEXT (sub-batches, in order; ≤4 Sonnet sub-agents each, one card each)
 
