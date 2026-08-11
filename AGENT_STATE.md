@@ -73,10 +73,31 @@ commit deletes this file.
 
 ## Factual traps flagged to authors (do not lose these)
 
-- **`tang-grand-canal-china-605`**: 605 is **Sui** (Emperor Yang), not Tang. The Beijing–Hangzhou
-  alignment is the **Yuan** (1280s) reconstruction. Keep the plan's id; get the prose right.
-- **`california-water-project-1960`**: the State Water Project (Burns-Porter Act, 1960) is NOT the
-  Owens Valley / Los Angeles Aqueduct (1913, city of LA) and NOT the federal Central Valley
-  Project. The seed line conflates all three.
-- **`witwatersrand-gold-mining-1886`**: Anglo American Corporation was founded **1917**, not 1886.
+All verified this session against Wikipedia (WebSearch quota assumed exhausted; direct fetch worked).
+
+- **`tang-grand-canal-china-605`**: 605 is **Sui**, not Tang — first major section (the Bian Qu)
+  completed 605 under Emperor Yang of Sui; full 604–609 build. The **Beijing–Hangzhou** alignment
+  is the **Yuan** 1280s summit cut across the Shandong massif (shortened the route by ~700 km).
+  Modern Jing-Hang length 1,776 km. Keep the plan's id; get the prose right.
+- **`california-water-project-1960`**: the State Water Project is NOT the Owens Valley / Los
+  Angeles Aqueduct (1913, City of LA) and NOT the federal Central Valley Project (the CVP serves
+  agriculture and shares facilities; water interchanges between them). Burns-Porter Act **1959**,
+  $1.75bn bond ratified by voters Nov **1960** by ~174,000 of 5.8M ballots; construction from 1960;
+  Oroville 1961; California Aqueduct + San Luis 1963; Southern California deliveries 1973.
+- **`witwatersrand-gold-mining-1886`**: Anglo American Corporation was founded **1917 in
+  Johannesburg** by Ernest Oppenheimer, backed by J.P. Morgan & Co. — **not 1886**. AAC became
+  majority stakeholder in De Beers in **1926**.
+- **`chilean-copper-chuquicamata-class`**: Guggenheim Brothers organised the **Chile Exploration
+  Company (Chilex) 1912**; production started **18 May 1915**; nationalised **1971**. Codelco's
+  formal constitution date is later than 1971 — hedge it rather than asserting a year.
+- **`aztec-chinampas-floating-gardens-class`**: chinampas are in the **freshwater** Lakes
+  **Xochimilco and Chalco**, not saline Lake Texcoco (the seed line is wrong). Earliest securely
+  dated fields **Middle Postclassic, 1150–1350 CE** — so t_active_start ~1150–1250, well before
+  the Mexica. Up to 7 harvests/yr. UNESCO GIAHS designation **2018**. Not "floating" — they are
+  anchored raised beds; say so.
+- **`persian-qanat-underground-class`**: originated in ancient Iran ~3,000 years ago (early 1st
+  millennium BCE); a Southeast Arabian origin is also argued — hedge. Gonabad qanats built
+  **700–500 BCE**. Iran census: ~50,000 mid-20th c.; 28,038 in 1984–85; 33,691 in 2002–03; ~37,000
+  in 2015 (the series is not monotonic — quote it as a series with vintages, not a trend).
+  UNESCO World Heritage inscription of "The Persian Qanat" **2016**.
 - **`cotton-american-south-plantation-1793`**: Whitney's gin — invented 1793, patented 1794.
