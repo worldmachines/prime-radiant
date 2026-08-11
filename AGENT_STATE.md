@@ -34,10 +34,32 @@ based on `main` @ `8ea14cb`.
   `heretic_incubation` on all four, DISTINCT FROM 4/4, `validate_card_collection` PASS at 404.
   **Zero hard AND zero soft findings** — every referenced target resolves on disk.
   Corpus 400 → 404.
+- **SB2 (4 plantation/trade-crop cards) landed, gated, committed.**
+  `sugar-cane-caribbean-plantation-class` (1016 ln), `cotton-american-south-plantation-1793`
+  (1076→1027), `opium-bengal-china-trade-class` (1102→1053),
+  `coffee-ethiopian-then-brazilian-colombian-class` (1263 — over the 700–1100 band; the author
+  flagged it rather than cutting citations, which is the right call). Gate after fixes: 0 hard,
+  0 soft; `validate_card_collection` PASS at 408. All four carry `heretic_incubation`; the
+  plantation trio (sugar↔cotton↔coffee) is mutually reciprocated, so no one-way hubs.
+  Corpus 404 → 408.
+- **NEW GATE CHECK ADDED THIS SESSION — and it immediately caught 4 real defects.** The gate now
+  also asserts `window_start <= the SOURCE card's own t_active_end`, the mirror image of the
+  3.t escalation (#1), which only covered the target side. It caught: cotton (ends 1940) →
+  `walmart-logistics-complex-1962` [1962] and → `ecological-debt-coordination-class` [1997];
+  opium (ends 1917) → `place:hong-kong-1980-2020` [1980] and → `ecological-debt-coordination-class`
+  [1997]. All four were scrupulously authored, low-strength, `[EXTRAP]`, correctly reasoned — and
+  all four asserted a temporal overlap that never existed. **Fixed by removing the edges and
+  writing the relations into `description` under a `DECLINED COUPLINGS` heading** (not YAML
+  comments — comments are discarded by the shredder, per 3.t finding #5). Both cards now carry
+  `cross_era_couplings: []`, which is legal for MM cards.
 - Common dispatch brief written to
   `/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/800a5fe2-1f2a-47a4-8d30-10640cd8b6e5/scratchpad/pr-3v-common.md`
 
-## IN PROGRESS — SB2 (2026-08-11, after the 5-hour-wall kill and resume)
+## IN PROGRESS — SB3 dispatching
+
+(SB2 closed — see DONE below.)
+
+## SB2 history (2026-08-11, after the 5-hour-wall kill and resume)
 
 **Wall incident**: the session was killed mid-SB2 at ~04:57. Of the four SB2 sub-agents, only
 `sugar-cane-caribbean-plantation-class` had written its file; cotton, opium and coffee wrote
