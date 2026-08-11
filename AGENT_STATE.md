@@ -37,13 +37,31 @@ based on `main` @ `8ea14cb`.
 - Common dispatch brief written to
   `/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/800a5fe2-1f2a-47a4-8d30-10640cd8b6e5/scratchpad/pr-3v-common.md`
 
-## IN PROGRESS
+## IN PROGRESS — SB2 (2026-08-11, after the 5-hour-wall kill and resume)
 
-**SB1 gated and committed** — see DONE. About to dispatch SB2.
+**Wall incident**: the session was killed mid-SB2 at ~04:57. Of the four SB2 sub-agents, only
+`sugar-cane-caribbean-plantation-class` had written its file; cotton, opium and coffee wrote
+nothing. Net cost: three cards re-dispatched, zero committed work lost.
 
-Verified facts for SB2–SB5 are banked at
-`<scratchpad>/pr-3v-verified-facts.md` — pass that file to every remaining sub-agent alongside
-`pr-3v-common.md`. It contains five places where the seed list itself is factually wrong.
+**The sugar draft was inspected as a half-write suspect and CLEARED.** 1016 lines, every section
+present through `phase_snapshots`, clean ending, gate PASS (0 hard). Its only two soft findings
+were dangling references to the killed cotton and coffee siblings, which the re-dispatch resolves.
+Two notes: (a) `target:` at top level is a **legitimate `Machine` field** (schema.py line 1111),
+not stray junk — `model_config = STRICT` sets `extra="forbid"`, so any real stray key would have
+failed round-trip; (b) one duplicated `class_parent_id: null` key was removed by the supervisor
+(same sloppiness class as 3.u's duplicate `dm_current`).
+
+Uncommitted right now: `data/01_raw/cards/sugar-cane-caribbean-plantation-class.yaml` (gated,
+awaiting its three siblings so the sub-batch commits together).
+
+Re-dispatched and in flight: `cotton-american-south-plantation-1793`,
+`opium-bengal-china-trade-class`, `coffee-ethiopian-then-brazilian-colombian-class`. Each was
+pointed at the completed sugar card as a structural model and told to reciprocate its
+`parallel_class` couplings (the one-way-hub defect from 3.t).
+
+Verified facts for SB2–SB5 are banked at `<scratchpad>/pr-3v-verified-facts.md` — pass that file
+to every remaining sub-agent alongside `pr-3v-common.md`. It contains six places where the seed
+list itself is factually wrong.
 
 ## NEXT (sub-batches, in order; ≤4 Sonnet sub-agents each, one card each)
 
