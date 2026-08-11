@@ -19,6 +19,11 @@ Branch: `worktree-agent-a550d6cf9c85b5f33`, based on `7ecb584`.
   **`dowry-system-south-asia-class` was NOT written** — its sub-agent died at the 5-hour wall
   before writing the file. Re-dispatched in SB3.
 
+- **SB3 (4) — gate PASS, 0 hard.** dowry / nhs / pflegeversicherung / cuban-medical.
+  Corpus 392 → **396**. No supervisor edits needed. All 6 soft warnings are SB4 siblings.
+  Flag for the close judge: `cuban-medical-internationalism-class` is the batch's
+  highest-statistics-density card (export-earnings, barrels/day, wage-split figures) — sample it.
+
 ## IN PROGRESS
 - Shared authoring brief (NOT in git — scratchpad, survived the wall):
   `/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/800a5fe2-1f2a-47a4-8d30-10640cd8b6e5/scratchpad/pr-author-common-3u.md`
