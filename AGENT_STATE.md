@@ -146,3 +146,21 @@ All verified this session against Wikipedia (WebSearch quota assumed exhausted; 
   in 2015 (the series is not monotonic — quote it as a series with vintages, not a trend).
   UNESCO World Heritage inscription of "The Persian Qanat" **2016**.
 - **`cotton-american-south-plantation-1793`**: Whitney's gin — invented 1793, patented 1794.
+
+## PAUSE NOTE (orchestrator, 2026-08-11 ~9am PT)
+
+User paused the chain mid-SB3. The supervisor was stopped AFTER dispatching SB3
+(cattle, tyson-broiler, factory-fishing, mesopotamian-irrigation); all four
+sub-agents finished as orphans and their cards are on disk, complete and
+self-validated (round-trip OK per each author's report) but **UNGATED** — no
+supervisor gate ran (§8.1 both directions, §12.1.6, sibling-coupling windows,
+Tensions grammar, DISTINCT FROM). Known sibling risk: tyson ↔ factory-fishing
+declared couplings to each other. Committed as WIP UNGATED for safety.
+
+The gate script referenced above lived in a session-scoped scratchpad; a copy
+now sits at the worktree root as `gate_3v.py` (run with `uv run python gate_3v.py`).
+
+Successor: gate the 4 SB3 drafts FIRST, fix or re-dispatch failures, re-commit
+as a proper gated SB3, then continue SB4/SB5 per the dispatch plan below (6
+pre-verified factual traps recorded earlier in this file). Cap ~20 total for
+the session (12 done + SB3's 4 = 16 gated-candidates; ~4-6 more after).
