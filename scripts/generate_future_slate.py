@@ -1946,7 +1946,17 @@ def generate(
                 break
             continue
 
-        entry, report = build_entry(spec, result, corpus, sealed_by_key)
+        try:
+            entry, report = build_entry(spec, result, corpus, sealed_by_key)
+        except Exception as exc:
+            # A malformed model output (e.g. a garbage window year producing an
+            # un-parseable review_date) must drop THIS spec, not kill the whole
+            # serial sealed run — the gate never gets a chance to refuse it.
+            print(f"{header}  DROP: entry build failed: {exc}", flush=True)
+            outcome["dropped"].append(
+                {"entry_id": spec.entry_id, "why": f"entry build failed: {exc}"}
+            )
+            continue
         gate = fut.quality_gate(
             entry,
             band=spec.band,
