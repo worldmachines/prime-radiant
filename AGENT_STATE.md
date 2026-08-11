@@ -27,18 +27,23 @@ based on `main` @ `8ea14cb`.
   banner, dangling-target soft scan, then `validate_card_collection` over the whole corpus).
   Path: `/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/800a5fe2-1f2a-47a4-8d30-10640cd8b6e5/scratchpad/gate.py`
   Smoke-tested against 2 existing cards; behaves.
+- **SB1 (4 crop cards) landed, gated, committed.** `rice-paddy-east-asia-class` (988 ln),
+  `maize-mesoamerica-class` (1306), `potato-andean-then-irish-class` (1149),
+  `wheat-mediterranean-class` (1253). Gate: round-trip 4/4, §8.1 both directions 0,
+  empty-window 0, §12.1.6 both directions 0, Tensions 4/4 × 4 entries with
+  `heretic_incubation` on all four, DISTINCT FROM 4/4, `validate_card_collection` PASS at 404.
+  **Zero hard AND zero soft findings** — every referenced target resolves on disk.
+  Corpus 400 → 404.
 - Common dispatch brief written to
   `/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/800a5fe2-1f2a-47a4-8d30-10640cd8b6e5/scratchpad/pr-3v-common.md`
 
 ## IN PROGRESS
 
-**SB1 dispatched** (4 concurrent Sonnet sub-agents, one card each). Uncommitted paths expected:
-`data/01_raw/cards/rice-paddy-east-asia-class.yaml`,
-`data/01_raw/cards/maize-mesoamerica-class.yaml`,
-`data/01_raw/cards/potato-andean-then-irish-class.yaml`,
-`data/01_raw/cards/wheat-mediterranean-class.yaml`.
-Waiting on each sub-agent's **completion notification** before gating — 3.u committed two
-half-written cards by polling for file existence instead; do not repeat that.
+**SB1 gated and committed** — see DONE. About to dispatch SB2.
+
+Verified facts for SB2–SB5 are banked at
+`<scratchpad>/pr-3v-verified-facts.md` — pass that file to every remaining sub-agent alongside
+`pr-3v-common.md`. It contains five places where the seed list itself is factually wrong.
 
 ## NEXT (sub-batches, in order; ≤4 Sonnet sub-agents each, one card each)
 
