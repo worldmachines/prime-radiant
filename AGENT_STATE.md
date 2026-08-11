@@ -35,11 +35,16 @@ fifa-world-cup-1930, kumbh-mela-12-yearly-class.
   hollywood-studio-system-1920, bollywood-mumbai-cinema-1913, nollywood-nigerian-cinema-1992 (DM).
   Full collection PASS at **379**.
 
+- **SB3 (2 cinema + 2 cuisine) — gated 0 hard / committed**: hong-kong-cinema-shaw-1958,
+  k-pop-trainee-system-sm-1995 (DM), italian-cuisine-substrate-class,
+  chinese-cuisine-eight-regional-substrate-class. Full collection PASS at **383**.
+
 ## IN PROGRESS
 Nothing uncommitted.
 
 ## NEXT
-1. Dispatch SB3, gate, commit.
+1. Dispatch SB4 (indian-mughlai-cuisine-substrate-class, japanese-washoku-substrate-class),
+   gate, commit — this CLOSES §1.7.f at 25/25.
 4. Session-close gate: full-collection validate + Opus judge spot-check on 3–5 cards.
 5. Append a 3.t section to `phase-1-TODO-cards/STATUS.md`; delete this file in the final commit.
 
