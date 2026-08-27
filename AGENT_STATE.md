@@ -119,6 +119,26 @@ Then: session close gate — full-collection validate, sanity greps, Opus judge 
 new cards (≥6/7 dims, zero hard-fails), fix or flag, update `phase-1-TODO-cards/STATUS.md`, final
 commit deletes this file.
 
+## STANDING USER DIRECTIVE (2026-08-27)
+
+> "keep going through SB4 and SB5 and continue till all cards are complete or until i
+> interrupt, use the 5h reset windows to continue"
+
+The chain runs **autonomously and continuously** until the corpus is complete (~500) or the
+user interrupts. Do not stop at the session cap to ask permission — close 3.v, then open the
+next cluster session (§1.7.i criminal/shadow ~12, then §1.7.j subaltern, then k–r) per the
+queue in `HANDOFF_2026-08-11.md` §4.
+
+Two hard constraints on how:
+
+1. **ONE subagent at a time** (user directive, 2026-08-27; supersedes the ≤4-parallel
+   sub-batch pattern used in 3.s–3.v SB1–SB3). Serial dispatch means a token wall costs at
+   most one card of redo instead of four. Gate and commit each card as it lands rather than
+   batching four before the first commit.
+2. **A sentinel Monitor is armed for every upcoming 5-hour reset** (…16:10 → 21:10 → 02:10 →
+   07:10 PDT…), firing ~4 min after each reset so the chain self-resumes without the user
+   present. Arm the next window's sentinel before the current one fires.
+
 ## HOW TO RESUME
 
 1. `git -C <worktree> log --oneline -5` to see which sub-batches landed.
