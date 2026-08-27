@@ -7,8 +7,10 @@
 // function is the hop to the `prime-radiant-server` Worker.
 //
 // ── why workers.dev and not the custom domain ──────────────────────────────
-// This used to call https://api.primeradiant.aneeshsathe.com/api/ask. That
-// hostname is orange-clouded, and a Worker on a Custom Domain "is treated as
+// This used to call the API custom domain (today
+// https://api.primeradiant.worldmachines.org/api/ask; before the 2026-08-27
+// domain move, api.primeradiant.aneeshsathe.com). That hostname is
+// orange-clouded, and a Worker on a Custom Domain "is treated as
 // an origin" — so the fetch rides the zone proxy and is killed with a **524**
 // if no response headers appear inside the Proxy Read Timeout (documented
 // default 125s; adjustable on Enterprise zones only). Story and prophecy runs
@@ -23,7 +25,7 @@
 // rather than derived because there is nothing to derive it from at the edge.
 //
 // Fallback, if the workers.dev subdomain is ever disabled: swap SERVER_ORIGIN
-// back to "https://api.primeradiant.aneeshsathe.com" — every path below is
+// back to "https://api.primeradiant.worldmachines.org" — every path below is
 // identical, you simply re-acquire the ~125s ceiling. The durable fix for that
 // ceiling is streaming the answer (Proxy Read Timeout measures the gap between
 // successive reads, not total duration); see docs/SERVING_LOGS.md.

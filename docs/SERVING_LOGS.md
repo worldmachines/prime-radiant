@@ -140,8 +140,9 @@ missing `worker.end`.
 **Symptom.** `The trunk did not answer. 524`, after roughly two minutes, on
 story or prophecy or any panel.
 
-**Cause.** The Pages Function used to fetch
-`https://api.primeradiant.aneeshsathe.com/api/ask`. That hostname is
+**Cause.** The Pages Function used to fetch the API custom domain — then
+`https://api.primeradiant.aneeshsathe.com/api/ask`, today
+`https://api.primeradiant.worldmachines.org/api/ask`. That hostname is
 orange-clouded, and *"a Worker running on a Custom Domain is treated as an
 origin"* — so the fetch rode the zone proxy, which kills a request that
 produces no response headers inside the **Proxy Read Timeout** (documented
@@ -246,7 +247,7 @@ tail` sees that, and only live — reproduce it with the tail running.
 
 ```sh
 curl -s https://prime-radiant-server.aneeshsathe.workers.dev/api/health | head -c 300
-curl -s https://api.primeradiant.aneeshsathe.com/api/health | head -c 300
+curl -s https://api.primeradiant.worldmachines.org/api/health | head -c 300
 ```
 
 **Deploying.** `npx wrangler deploy` in `containers/server` rebuilds the
@@ -262,7 +263,7 @@ A successful deploy prints both triggers; both must be there:
 
 ```
   https://prime-radiant-server.aneeshsathe.workers.dev
-  api.primeradiant.aneeshsathe.com (custom domain)
+  api.primeradiant.worldmachines.org (custom domain)
 ```
 
 ## Known gaps

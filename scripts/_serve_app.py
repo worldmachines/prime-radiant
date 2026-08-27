@@ -2,7 +2,7 @@
 
 One Python process emulating what Cloudflare Pages + Container Worker do in
 production. Same browser code talks to localhost:8000 in dev and to
-primeradiant.aneeshsathe.com in prod.
+primeradiant.worldmachines.org in prod.
 
   * GET  /                    → static (serves site/)
   * GET  /poc/                → static (the PoC page)

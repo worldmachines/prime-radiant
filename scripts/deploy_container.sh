@@ -113,7 +113,7 @@ npx wrangler deploy
 
 echo
 echo "[deploy] done. Health check:"
-echo "  curl https://api.primeradiant.aneeshsathe.com/api/health"
-echo "  curl -X POST https://api.primeradiant.aneeshsathe.com/api/ask \\"
+echo "  curl https://api.primeradiant.worldmachines.org/api/health"
+echo "  curl -X POST https://api.primeradiant.worldmachines.org/api/ask \\"
 echo "       -H 'Content-Type: application/json' \\"
 echo "       -d '{\"question\":\"What is the Amsterdam Bourse?\"}'"

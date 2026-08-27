@@ -11,7 +11,7 @@
  *     A workers.dev request does **not** traverse the zone proxy, so it is not
  *     subject to the ~100s proxy timeout that produces a 524. This is the route
  *     the Pages Function calls, because story/prophecy runs measure 45–115s.
- *   - api.primeradiant.aneeshsathe.com (custom domain) — kept for humans,
+ *   - api.primeradiant.worldmachines.org (custom domain) — kept for humans,
  *     curl and documentation. Anything on it that runs past ~100s gets a 524
  *     with no response headers, which is what the 2026-08-10 incident was.
  *

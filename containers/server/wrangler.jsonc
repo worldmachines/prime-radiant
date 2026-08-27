@@ -56,10 +56,13 @@
   //    Setting `workers_dev` explicitly matters: wrangler defaults it to false
   //    once `routes` is present, which is why the subdomain was dark.
   //
-  // 2. The custom domain — kept, and still the documented public URL for curl
-  //    and for anything short. Custom domain attached via CF dashboard
-  //    (Workers → Settings → Domains & Routes); keeping the binding here stops
-  //    future `wrangler deploy` runs detaching it.
+  // 2. api.primeradiant.worldmachines.org — the custom domain, and still the
+  //    documented public URL for curl and for anything short. Attached
+  //    2026-08-27 when the project moved off aneeshsathe.com; keeping the
+  //    binding here stops future `wrangler deploy` runs detaching it.
+  //    The pre-move hostname api.primeradiant.aneeshsathe.com was detached
+  //    the same day and is *not* redirected: the site never called it (it
+  //    calls workers.dev, see above), so there was nothing to keep alive.
   //
   // The durable fix for both is streaming the response — Proxy Read Timeout is
   // "a timeout value between two successive read operations", so early headers
@@ -74,7 +77,7 @@
   "preview_urls": false,
   "routes": [
     {
-      "pattern": "api.primeradiant.aneeshsathe.com",
+      "pattern": "api.primeradiant.worldmachines.org",
       "custom_domain": true
     }
   ],
