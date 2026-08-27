@@ -135,7 +135,16 @@ Two hard constraints on how:
    sub-batch pattern used in 3.s–3.v SB1–SB3). Serial dispatch means a token wall costs at
    most one card of redo instead of four. Gate and commit each card as it lands rather than
    batching four before the first commit.
-2. **A sentinel Monitor is armed for every upcoming 5-hour reset** (…16:10 → 21:10 → 02:10 →
+2. **Reset boundaries do not kill work — they GRANT tokens** (user correction, 2026-08-27).
+   The orchestrator initially had this backwards and held a dispatch at 16:05 to avoid
+   "the wall". Wrong: an agent in flight across a reset keeps working, and the reset simply
+   refills the budget. The real failure mode is *exhausting* the budget mid-window, which
+   can happen at any moment, not at the boundary. **Never pause or hold a dispatch because a
+   reset is near — dispatch continuously.** The sentinels exist only to RESTART the chain if
+   a run died of token exhaustion while unattended; they are recovery, not a schedule.
+   (The "write the card in one pass, late" instruction to authors remains correct — it
+   guards against any mid-run kill — but the reason is budget exhaustion, not the reset.)
+3. **A sentinel Monitor is armed for every upcoming 5-hour reset** (…16:10 → 21:10 → 02:10 →
    07:10 PDT…), firing ~4 min after each reset so the chain self-resumes without the user
    present. Arm the next window's sentinel before the current one fires.
 
