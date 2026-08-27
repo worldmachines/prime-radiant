@@ -42,6 +42,17 @@ based on `main` @ `8ea14cb`.
   0 soft; `validate_card_collection` PASS at 408. All four carry `heretic_incubation`; the
   plantation trio (sugar↔cotton↔coffee) is mutually reciprocated, so no one-way hubs.
   Corpus 404 → 408.
+- **SB3 (livestock + first water) landed, GATED, committed `e9dfb24`.**
+  `cattle-american-great-plains-class` (1044 ln), `tyson-broiler-chicken-system-1935` (1096),
+  `factory-fishing-fleet-class` (1096), `mesopotamian-canal-irrigation-class` (1096).
+  These four were authored by orphaned sub-agents after the 2026-08-11 supervisor stop and sat
+  UNGATED in `bde3f04`; the orchestrator ran the gate on 2026-08-27: **0 hard, 0 soft**,
+  `validate_card_collection` PASS at 412. The known tyson↔factory-fishing sibling risk resolved
+  as a legitimate ONE-WAY edge — `supplies_fishmeal_feedstock_to` is directional (fishmeal into
+  broiler feed; no reverse flow), so the 3.t one-way-hub rule (which governs symmetric
+  `parallel_class` edges) does not apply. One stale prose fix applied to tyson's DECLINED
+  COUPLINGS item (6). Corpus 408 → 412.
+
 - **NEW GATE CHECK ADDED THIS SESSION — and it immediately caught 4 real defects.** The gate now
   also asserts `window_start <= the SOURCE card's own t_active_end`, the mirror image of the
   3.t escalation (#1), which only covered the target side. It caught: cotton (ends 1940) →
@@ -55,9 +66,11 @@ based on `main` @ `8ea14cb`.
 - Common dispatch brief written to
   `/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/800a5fe2-1f2a-47a4-8d30-10640cd8b6e5/scratchpad/pr-3v-common.md`
 
-## IN PROGRESS — SB3 dispatching
+## IN PROGRESS — SB4 (water) not yet dispatched
 
-(SB2 closed — see DONE below.)
+SB3 is CLOSED and GATED (see DONE). Next action: dispatch SB4 (4 water cards), then SB5
+(4 mining cards). Cap: 16 gated so far, session cap ~20 → SB4 lands at 416, SB5 at 420
+which is the cap. SB5 may need to roll to the next session if the window is short.
 
 ## SB2 history (2026-08-11, after the 5-hour-wall kill and resume)
 
@@ -87,15 +100,15 @@ list itself is factually wrong.
 
 ## NEXT (sub-batches, in order; ≤4 Sonnet sub-agents each, one card each)
 
-- SB1 crops A: `rice-paddy-east-asia-class`, `maize-mesoamerica-class`,
+- ~~SB1 crops A (DONE, committed f2e1da2)~~: `rice-paddy-east-asia-class`, `maize-mesoamerica-class`,
   `potato-andean-then-irish-class`, `wheat-mediterranean-class`
-- SB2 crops B / plantation: `sugar-cane-caribbean-plantation-class`,
+- ~~SB2 crops B / plantation (DONE, committed e4284a6)~~: `sugar-cane-caribbean-plantation-class`,
   `cotton-american-south-plantation-1793`, `opium-bengal-china-trade-class`,
   `coffee-ethiopian-then-brazilian-colombian-class`
-- SB3 livestock + first water: `cattle-american-great-plains-class`,
+- ~~SB3 livestock + first water (DONE, gated + committed e9dfb24)~~: `cattle-american-great-plains-class`,
   `tyson-broiler-chicken-system-1935`, `factory-fishing-fleet-class`,
   `mesopotamian-canal-irrigation-class`
-- SB4 water: `aztec-chinampas-floating-gardens-class`, `persian-qanat-underground-class`,
+- **SB4 water — NEXT**: `aztec-chinampas-floating-gardens-class`, `persian-qanat-underground-class`,
   `tang-grand-canal-china-605`, `california-water-project-1960`
 - SB5 mining: `witwatersrand-gold-mining-1886`, `congolese-cobalt-mining-class`,
   `australian-iron-ore-pilbara-class`, `chilean-copper-chuquicamata-class`
