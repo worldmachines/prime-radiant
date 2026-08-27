@@ -123,8 +123,11 @@ All verified against Wikipedia on 2026-08-11. The seed lines in `batch-3-plan.md
 - **`aztec-chinampas-floating-gardens-class`** — chinampas are in the **freshwater** Lakes
   **Xochimilco and Chalco**, not saline Lake Texcoco (the seed line is wrong). Earliest
   securely dated fields are **Middle Postclassic, 1150–1350 CE**, so `t_active_start`
-  ~1150–1250 — well before the Mexica. Up to 7 harvests/yr. UNESCO GIAHS designation
-  **2018**. They are **not** floating: they are anchored raised beds. Say so.
+  ~1150–1250 — well before the Mexica. Up to 7 harvests/yr. **FAO** GIAHS (Globally Important Agricultural Heritage Systems) designation **2018**
+  — GIAHS is an **FAO** programme, *not* UNESCO; an earlier revision of this brief said
+  UNESCO and was wrong (caught by the chinampas author, 2026-08-27). Note that the qanat
+  entry below *is* correctly UNESCO — The Persian Qanat is a World Heritage Site. Keep the
+  two bodies straight. They are **not** floating: they are anchored raised beds. Say so.
 - **`persian-qanat-underground-class`** — originated in ancient Iran ~3,000 years ago (early
   1st millennium BCE); a Southeast Arabian origin is also argued — **hedge**. Gonabad qanats
   built **700–500 BCE**. Iran counts: ~50,000 mid-20th c.; 28,038 in 1984–85; 33,691 in
