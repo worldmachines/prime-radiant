@@ -98,6 +98,35 @@ Verified facts for SB2–SB5 are banked at `<scratchpad>/pr-3v-verified-facts.md
 to every remaining sub-agent alongside `pr-3v-common.md`. It contains six places where the seed
 list itself is factually wrong.
 
+## ESCALATION opened 2026-08-27 — empty cross_era_couplings with eligible targets
+
+The gate gained a check (`gate_3v.py`, empty-list justification) after the Grand Canal card
+passed while asserting in prose that its empty `cross_era_couplings` was arithmetically
+forced. It was not: six targets were eligible. `[]` is legal for MM cards so nothing tripped,
+and the false reason lived in `description`, which the shredder ingests as a claim.
+
+Running the new check over the already-committed SB2 cards found two more:
+
+- `cotton-american-south-plantation-1793` — **9** eligible targets, incl.
+  `place:mumbai-1850-2025` and `machine:swadeshi-postdevelopment-india-class`.
+- `opium-bengal-china-trade-class` — **7** eligible, incl. the same two.
+
+These are probably not merely unjustified — they look like genuinely MISSED couplings. Both
+cards were left with `cross_era_couplings: []` earlier this session when the supervisor
+REMOVED edges that failed the new empty-window check (cotton → walmart-logistics-complex-1962
+and → ecological-debt-coordination-class; opium → place:hong-kong-1980-2020 and →
+ecological-debt-coordination-class). The removal was correct; the mistake was not then
+searching for VALID replacements. Bombay's cotton mills and the 1861-65 cotton famine, and
+the swadeshi boycott of British cloth, are documented mechanisms sitting inside legal windows.
+
+**Handle at the session close gate**, not mid-chain: one agent, both cards, add
+DECLINED CROSS-ERA COUPLINGS paragraphs and ADD any coupling that genuinely holds. Re-run
+ingest + embeddings afterward since couplings change the graph channel. Do not let this
+silently become "prose fix only" — the point is the missing edges.
+
+Also worth a corpus-wide sweep at Phase-1 close: how many other MM cards carry `[]` with
+eligible targets? The check makes that a one-command query.
+
 ## NEXT (sub-batches, in order; ≤4 Sonnet sub-agents each, one card each)
 
 - ~~SB1 crops A (DONE, committed f2e1da2)~~: `rice-paddy-east-asia-class`, `maize-mesoamerica-class`,

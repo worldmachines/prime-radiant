@@ -140,6 +140,35 @@ def main(targets: list[str]):
 
         # cross-era couplings
         cec = m.cross_era_couplings or []
+
+        # Empty-list justification check (added 2026-08-27, after the Grand Canal card).
+        # cross_era_couplings: [] is legal for an MM card, so nothing here trips on it --
+        # but that card justified its empty list by asserting in `description` that NO
+        # eligible target existed, which was false (six were eligible). The gate cannot
+        # read prose; it CAN compute whether eligible targets exist and make the author
+        # justify per-candidate instead of by blanket arithmetic claim.
+        if not cec:
+            eligible = []
+            for t in index.values():
+                if t.id == m.id or str(t.parent_machine) == pm:
+                    continue
+                lo_candidates = [x for x in (start(m), start(t)) if x is not None]
+                if not lo_candidates:
+                    continue
+                lo = max(lo_candidates)
+                his = [x for x in (end(m), end(t)) if x is not None]
+                hi = min(his) if his else None
+                if hi is None or lo <= hi:
+                    eligible.append(t.id)
+            if eligible:
+                shown = ", ".join(sorted(eligible)[:6])
+                more = f" (+{len(eligible) - 6} more)" if len(eligible) > 6 else ""
+                soft.append(
+                    f"{cid}: cross_era_couplings is EMPTY but {len(eligible)} target(s) are "
+                    f"arithmetically eligible -- {shown}{more}. Legal for MM, but the card "
+                    f"must justify the empty list per-candidate in a DECLINED CROSS-ERA "
+                    f"COUPLINGS paragraph, NOT by claiming no window exists."
+                )
         for c in cec:
             if not c.kind:
                 hard.append(f"{cid}: cross-era coupling to {c.target_id} missing kind")
