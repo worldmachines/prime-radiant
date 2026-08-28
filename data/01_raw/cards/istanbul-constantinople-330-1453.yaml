@@ -118,6 +118,24 @@ description: >-
   differentiated tax receipts have no Commodity enum mapping; commodity: null + inline note
   used throughout per §B.7.
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). One coupling was
+  removed. machine:roman-republic-public-administration-509bce [modeled_on, window 330-610;
+  target t_active_end -27] — carried at [CANON] 0.68, and the history is not in dispute:
+  Constantine's New-Rome civic apparatus, its Senate, Hippodrome and annona bread dole, was
+  deliberately modelled on Roman civic institutions, as the annotation says. The window sits
+  inside this card's own span, so the defect is entirely on the target side — the Republic
+  had been gone for 357 years when the modelling happened. WORTH FLAGGING FOR THE SCHEMA:
+  `modeled_on` is a TEMPLATE kind. Like the inheritance kinds, it describes a later machine
+  taking up an earlier machine's form, and its window marks when the modelling happened
+  rather than a period of joint operation — modelling yourself on a dead exemplar is the
+  normal case, not an error. It was swept here only because its name carries no
+  inherit/descend/succeed token and the sweep applied that test literally, which is recorded
+  rather than quietly exempted. If the schema note above `class Coupling` is extended,
+  `modeled_on` belongs in family (2) alongside the inheritance kinds — as do
+  `tool_set_evolution_of` (see machine:military-standing-louis-xiv-1660) and `instance_of`
+  (see machine:rothschild-banking-house-instance-1798), the other two template-shaped kinds
+  this sweep surfaced. This edge should then be restored unchanged.
+
     ## Tensions
     - kind: telos_flow_contradiction
       counterparty: machine:venice-1500-maritime-trade
@@ -748,17 +766,6 @@ couplings:
     temporal_window: [1261, 1368]
     wave_source: "synthesized-mm-constantinople-place"
     # note: the Straits as the Mediterranean gateway to the Pax Mongolica Black-Sea/Silk-Road network via Genoese Caffa and Tana, post-1261 Nymphaion access
-
-  - id: coupling:constantinople-modeled-on-roman-republic
-    target_id: machine:roman-republic-public-administration-509bce
-    kind: modeled_on
-    strength: 0.55
-    canon_flag: "[CANON]"
-    confidence: 0.68
-    causal_kind: structural
-    temporal_window: [330, 610]
-    wave_source: "synthesized-mm-constantinople-place"
-    # note: Constantine's New-Rome civic apparatus — Senate, Hippodrome, annona bread dole — deliberately modeled on Roman civic institutions
 
   - id: coupling:constantinople-hosts-bills-of-exchange
     target_id: machine:bills-of-exchange-1300s
