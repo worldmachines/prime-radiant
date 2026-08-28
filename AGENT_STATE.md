@@ -30,19 +30,51 @@ before every commit if it changes.
 
 ## 2. DONE
 
+**KEY FINDING — the justification for the Group B sweep.** The cross-era
+typology in `research/01-ontology/cross-era-coupling-typology/findings.md`
+explicitly requires a LIVE older machine for the three kinds that dominate
+Group B; quote these in the notes:
+
+- §1.5 `substrate_provision` — "Substrate_provision = older machine still
+  FUNCTIONAL."
+- §1.1 `zombie_dependency` — "the older machine can no longer reproduce its
+  own conditions of existence" but PERSISTS (the SWIFT case). A machine that
+  has ended is not a zombie, it is gone.
+- §1.6 `sublimation_coupling` — the older machine "becomes obsolete", so it
+  must be standing at the moment it is rendered irrelevant (mainframes vs.
+  personal computing).
+- The schema block also defines `temporal_window` as "calendar years active",
+  and every canonical example in the findings uses a live-live window.
+
+Also useful: a `place:` card's `t_active_end` is the end of the PERIOD THE
+CARD MODELS, not the end of the city — say so in place-card notes.
+
 - Group A documentation — `src/prime_radiant/schema.py`, block comment above
   `class Coupling` + docstrings on `Coupling` and `CrossEraCoupling` and an
   inline note on both `temporal_window` fields. Grep-findable via
   `temporal_window`. No validation logic changed.
 
+- Group B commits so far (heaviest cards first):
+  - `d4d612b` roman-republic-public-administration-509bce (7)
+  - `c0c82b2` french-revolutionary-state, song-paper-money-jiaozi,
+    caliphate-abbasid (12)
+  - ig-farben, mali-empire-mansa-musa, mongol-yuan-pax-mongolica,
+    qing-republican-modernization, london-1900, paris-1850-1930 (18)
+
+Group B: 200 -> 163. Group A steady at 143. `viol.py diff` clean.
+
 ## 3. IN PROGRESS
 
-Group B sweep not yet started.
+Nothing uncommitted.
 
 ## 4. NEXT
 
-Group B card-by-card, heaviest first. Ordered worklist lives in
-`groupb.json` (regenerate with the scan script, below).
+Group B card-by-card, heaviest first. Regenerate `groupb.json` with
+`scan.py dump`, then `worklist.py <lo> <hi>` walks cards in descending
+edge-count order. Write a spec file in the `apply.py` format and apply.
+
+All 29 cards whose cross-era list gets emptied are MM, so §12.2.1 (DM) and
+§12.2.2 (LM) are not threatened; `viol.py diff` confirms after each chunk.
 
 ## 5. HOW TO RESUME
 

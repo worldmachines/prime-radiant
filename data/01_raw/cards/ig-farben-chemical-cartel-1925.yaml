@@ -92,6 +92,40 @@ description: >-
   Case VI; 23 indicted, 13 convicted; ter Meer released 1950 → Bayer supervisory board 1956;
   Allied breakup 1951–1952. [EXTRAP] claims: cross-era coupling strengths to DM machines.
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Three couplings were
+  removed from this card, each asserting a co-liveness period that never existed. The
+  cross-era typology (research/01-ontology/cross-era-coupling-typology/findings.md) is
+  explicit that these kinds need a live older machine: substrate_provision's distinguishing
+  test is that the older machine is STILL FUNCTIONAL (§1.5); zombie_dependency needs an
+  older machine that persists while failing to reproduce its own conditions, the SWIFT case
+  (§1.1) — a machine that has ended is not a zombie, it is gone; parasitic_extraction
+  requires an older machine that loses value from the extraction (§1.4), which a liquidated
+  cartel cannot. machine:german-imperial-nation-state-1871 [instrument_of, window 1933-1945]
+  — this is the sweep's most consequential single loss, and it is a WRONG-TARGET error
+  rather than a merely empty window. The edge is named ig-farben-instrument-of-nazi-state
+  and its annotation dates the coupling from "the Nazi seizure of power", but the card it
+  points at is the German IMPERIAL nation-state, t_active_end 1918, which is not the Nazi
+  state; the author aimed at the only German-state card on disk. The relation itself — IG
+  Farben as the instrument of the National Socialist state between 1933 and 1945, through
+  the synthetic-rubber and synthetic-fuel autarky programme, the Monowitz works at
+  Auschwitz, and Degesch's Zyklon B — is among the most load-bearing facts about this
+  machine and is now carried by no typed edge at all. CARD GAP: no on-disk card models the
+  National Socialist German state; until one exists this relation cannot be encoded, and it
+  should be the first edge restored when one is authored.
+  machine:openai-foundation-model-lab-2015 [cross-era parasitic_extraction, window
+  2020-null] — the claim was that chemistry foundation models extract knowledge encoded in
+  IG Farben-era research (the Buna-N polymer synthesis route, Leuna hydrogenation,
+  Haber-Bosch scale-up), with ChemBERTa (Chithrananda et al. 2020) and successor
+  chemistry-LLMs training on literature tracing to that research apparatus. The extraction
+  is plausible but the cartel was liquidated in 1952 and has no OPP left to lose value; if
+  the edge belongs anywhere it belongs on the successor firms.
+  machine:aws-cloud-infrastructure-2006 [cross-era zombie_dependency, window 2006-null] —
+  already at [EXTRAP] 0.42 with the author's own note that the causal chain runs three to
+  five hops: semiconductor fabrication depends on specialty chemical processes (PTFE
+  insulation, HF etching gases, specialty polymer films) whose synthesis routes were
+  developed by this complex or its direct successors. The persisting machines here are BASF,
+  Bayer and Hoechst, not IG Farben, which is exactly why zombie_dependency does not fit.
+
     ## Tensions
     - kind: telos_flow_contradiction
       counterparty: Nazi war economy
@@ -567,16 +601,6 @@ couplings:
     temporal_window: [1925, 1952]   # t_from = max(1925, 1865) = 1925; bounded by dissolution
     wave_source: "wave7-1.7a"
 
-  - id: coupling:ig-farben-instrument-of-nazi-state
-    target_id: machine:german-imperial-nation-state-1871
-    kind: instrument_of             # IG Farben was the primary chemical instrument of the Nazi successor to the German imperial state
-    strength: 0.90
-    canon_flag: "[CANON]"
-    confidence: 0.92
-    causal_kind: structural
-    temporal_window: [1933, 1945]   # t_from = max(1925, 1871) = 1925; use 1933 (Nazi seizure of power = actual instrument_of activation)
-    wave_source: "wave7-1.7a"
-
   - id: coupling:ig-farben-parallel-tep3-krupp
     target_id: machine:krupp-armaments-1811
     kind: parallel_tep3_complex_with  # IG Farben + Krupp = twin industrial pillars of Nazi war economy
@@ -620,54 +644,7 @@ couplings:
 # ---- cross-era couplings ----
 # IG Farben is MM (t_active_end=1952); cross-era targets must be DM (parent_machine=DM)
 # Verified on disk: machine:amazon-commerce-platform-1994 (DM), machine:openai-foundation-model-lab-2015 (DM)
-cross_era_couplings:
-  - id: cross-era:ig-farben-parasitic-extraction-foundation-models
-    target_id: machine:openai-foundation-model-lab-2015
-    kind: parasitic_extraction      # foundation models extract the encoded scientific knowledge of IG Farben era chemistry without sustaining the research institutions
-    path_type: technological
-    temporal_window: [2020, null]   # t_from = max(1925, 2015) = 2020 (AI chemistry corpus extraction date; OpenAI GPT-3 2020)
-    strength: 0.52
-    severity_scalar: 0.50
-    confidence: 0.52
-    canon_flag: "[CANON-framing; EXTRAP-strength]"
-    observable_signal: >-
-      Foundation models trained on scientific literature extract the chemistry knowledge
-      encoded in IG Farben-era research: the Buna-N polymer synthesis route, Leuna
-      hydrogenation process details, and Haber-Bosch scale-up engineering are all documented
-      in the open scientific record that forms chemistry training corpora. ChemBERTa
-      (Chithrananda et al. 2020) and subsequent chemistry-LLMs explicitly train on chemical
-      literature whose origins trace to the IG Farben research apparatus. The AI models
-      extract value from 80 years of German chemical-industrial research without sustaining
-      the university-industry coupling infrastructure that produced it. Confidence 0.52:
-      structural inference; direct intentional routing partially confirmed by published
-      training-corpus documentation. [EXTRAP-strength; confidence just above wave1 floor]
-    programmer_machine_id: machine:openai-foundation-model-lab-2015
-    causal_kind: associational
-    wave_source: "wave7-1.7a"
-
-  - id: cross-era:ig-farben-zombie-dependency-aws-cloud
-    target_id: machine:aws-cloud-infrastructure-2006
-    kind: zombie_dependency         # AWS depends on synthetic-chemistry materials (fluoropolymers, specialty gases) whose industrial basis IG Farben helped establish; IG Farben cannot reproduce conditions
-    path_type: technological
-    temporal_window: [2006, null]   # t_from = max(1925, 2006) = 2006
-    strength: 0.42
-    severity_scalar: 0.40
-    confidence: 0.42
-    canon_flag: "[EXTRAP]"          # confidence < 0.5 → [EXTRAP] per wave1 cross-era-coupling constraint
-    observable_signal: >-
-      AWS data-center semiconductor fabrication depends on specialty chemical processes
-      (PTFE/Teflon insulation, HF etching gases, specialty polymer films) whose industrial
-      synthesis routes were systematically developed by the IG Farben chemical complex or
-      its direct successors (BASF specialty chemicals, Bayer materials). The causal chain
-      is 3–5 hops and confidence is low (0.42). The zombie_dependency framing captures
-      that the older machine (IG Farben) established chemical synthesis infrastructure
-      that newer machine (AWS semiconductor supply chain) depends on, while IG Farben
-      itself cannot reproduce those conditions (dissolved 1952). [EXTRAP: multi-hop structural
-      inference; low confidence appropriately assigned]
-    programmer_machine_id: null    # zombie_dependency: null (newer needs older, not deliberately routed)
-    causal_kind: structural
-    wave_source: "wave7-1.7a"
-
+cross_era_couplings: []
 # ---- phase snapshots ----
 phase_snapshots:
   - id: snapshot-mm-dusk-formation-1925-1933
