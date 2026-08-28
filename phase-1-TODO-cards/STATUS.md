@@ -204,6 +204,31 @@ overlap); treat non-inheritance empty windows as DEFECTS and sweep them, convert
 relations to DECLINED COUPLINGS prose the way 3.v cards do. That is ~202 edges to review, and it
 no longer needs a card-by-card judgement call about semantics.
 
+**1b. `substrate_provision` direction is split 199 / 121 across 320 cross-era edges in 98 source cards
+— NEEDS A USER DECISION, do not sweep.** Surfaced by the 3.v Opus judge and confirmed by orchestrator
+audit. The authoring guide's definition ("older's outputs are foundational substrate") plus its §B.3
+worked example (`substrate_provision -> machine:mm-print-culture-1450`, authored on the newer card) and
+its Castells rule (`programmer_machine_id = null`) together fix the normative direction: **the edge sits
+on the DEPENDENT and points at the older PROVIDER**. 199 edges follow it. **121 follow the exact opposite
+convention** — the provider pointing at the dependent, e.g.
+`national-electrical-grid-insull-1882 -> aws-cloud-infrastructure-2006`,
+`double-entry-bookkeeping-1494 -> jpmorgan-chase-fortress-balance-sheet-2000`,
+`california-water-project-1960 -> place:silicon-valley-1990`. The rule is now pinned in the guide so new
+cards stop diverging.
+
+**Why this is NOT a mechanical sweep.** Unlike a wrong date, correcting one of the 121 does not edit a
+field — it RELOCATES the edge from the provider's card to the dependent's card. That can drop a DM card
+below the §B.3 floor of ≥1 cross-era coupling, can collide with §12.1.6 parent-machine rules, and changes
+which card's `coupling_strengths` and snapshots must carry the edge. This is the same shape as escalation
+#1, where a judge warned that a blind sweep would destroy real semantics.
+
+**The decision to make:** (a) flip all 121, accepting the relocation work and the density re-checks; or
+(b) accept both readings as legitimate and add an explicit direction/role field in v0.2 so the KG stops
+receiving one label with two meanings — which also fixes the identical `parasitic_extraction` inversion
+(~⅓ of uses, already on this list) with one schema change instead of two sweeps. **(b) is the stronger
+option**: it treats the root cause, since a `kind` label that encodes a relation but not its direction
+will keep producing this defect in every future batch.
+
 **2. The standing Irish Citizens' Assembly trap regenerated a THIRD time** (3.s, 3.u, now found
 in back-corpus `citizens-assembly-deliberation-class`). Fixed. It survived earlier passes because
 it lived in a `notable_instances` notes field and a YAML comment, not in `description` — prose
