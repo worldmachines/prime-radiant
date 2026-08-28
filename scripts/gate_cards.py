@@ -1,10 +1,27 @@
 #!/usr/bin/env python
-"""Session 3.v sub-batch gate. Usage: uv run python <this> card-id [card-id ...]
+"""Card sub-batch gate. Usage: uv run python scripts/gate_cards.py card-id [card-id ...]
+
+Promoted from the session-3.v root-level `gate_3v.py` on 2026-08-27; the checks are
+unchanged. Pass bare card ids (no path, no .yaml). NOTE: zsh does not word-split an
+unquoted $VAR, so pass ids as explicit separate arguments.
+
+KNOWN LIMITATION -- read before trusting a failure:
+  The empty-window scan (check 3) applies the concurrent-interaction rule to EVERY
+  coupling kind. It has NO exemption for the inheritance / succession / descent /
+  template family, whose window marks the moment of inheriting rather than a period of
+  co-liveness and may legitimately postdate the target's end (guide §B.3.1, and the
+  family-(2) block above `class Coupling` in src/prime_radiant/schema.py -- including the
+  name-invisible kinds `modeled_on`, `tool_set_evolution_of`, `instance_of`). Run
+  corpus-wide, this gate therefore reports the ~143 legitimate inheritance-family edges
+  as hard EMPTY WINDOW failures. Triage every such hit against the kind before acting on
+  it. Adding the exemption belongs to the CI workstream in
+  docs/PLAN_PROVENANCE_AND_GRAPH.md, not to an ad-hoc edit here.
 
 Checks per card:
   1. Pydantic round-trip (Machine(**yaml))
   2. §8.1 arrow-of-time BOTH directions (coupling t_from >= both endpoints' t_active_start)
-  3. Empty-window scan (coupling t_from <= target t_active_end)
+  3. Empty-window scan, TWO-SIDED: t_from must be <= the target's t_active_end AND <=
+     the source card's own t_active_end (nulls treated as open). See KNOWN LIMITATION.
   4. §12.1.6 both directions (cross_era target parent_machine must differ; intra-era
      coupling target parent_machine must match)
   5. cross-era kind + path_type present
