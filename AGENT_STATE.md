@@ -91,8 +91,12 @@ CARD MODELS, not the end of the city — say so in place-card notes.
     mongol-yam, national-gas-pipeline, new-nature-density,
     open-hardware-fab, open-source-ecosystem, openai-foundation-model,
     ottoman-millet, pluralism-substrate, reddit, reuters (17)
+  - roman-catholic-church-tridentine, rothschild, sea-shopee, seed-saving,
+    self-organized-criticality, slow-knowledge-school, smithsonian, snapchat,
+    songhai, spotify-podcast, square-block, standard-oil, swift-network,
+    tencent, three-field-crop-rotation, trans-siberian, uber, ubuntu (18)
 
-Group B: 200 -> 34. From here cards are almost all single-edge; batch 14+. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 16. Nearly done. From here cards are almost all single-edge; batch 14+. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
