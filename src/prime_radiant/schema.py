@@ -876,25 +876,78 @@ class Throughput(BaseModel):
 #       source card's `description` (the shredder discards YAML comments, so
 #       a comment would lose the information entirely).
 #
-#   (2) INHERITANCE / SUCCESSION / DESCENT kinds — any `kind` whose name
-#       carries "inherit", "descend", "succeed"/"successor": e.g.
-#       `adapted_inheritance`, `hostile_inheritance`, `template_inheritance`,
-#       `weak_inheritance`, `descends_from`, `succeeded_by`,
-#       `successor_to_in_spirit`, `succeeds_in_practice`.
-#       For these the window denotes THE MOMENT THE INHERITING HAPPENED — the
-#       date the later machine took up, adapted, or claimed the antecedent's
-#       form. It is NOT a co-liveness period. `temporal_window[0]` MAY
-#       legitimately postdate the target's `t_active_end`, often by centuries;
-#       inheriting from a dead antecedent is the NORMAL case, not an error.
-#       Example: a 2011 citizens' assembly claiming descent from
-#       `machine:french-revolutionary-state-1789` (t_active_end 1799) is
-#       correctly encoded with window start 2011.
+#   (2) INHERITANCE / SUCCESSION / DESCENT / TEMPLATE kinds — the family whose
+#       relation does NOT require both machines to be alive at the same time.
+#       Two sub-groups, and the second is the one a name test misses:
+#
+#       (2a) kinds whose NAME carries "inherit", "descend",
+#            "succeed"/"successor": `adapted_inheritance`,
+#            `hostile_inheritance`, `template_inheritance`, `weak_inheritance`,
+#            `descends_from`, `succeeded_by`, `successor_to_in_spirit`,
+#            `succeeds_in_practice`.
+#
+#       (2b) TEMPLATE / MEMBERSHIP / LINEAGE kinds whose name carries none of
+#            those tokens and which a substring test therefore MISSES:
+#              `modeled_on`            — a later machine takes up an earlier
+#                                        machine's form; the window marks when
+#                                        the modelling happened. Modelling
+#                                        yourself on a dead exemplar is the
+#                                        normal case. (place:istanbul-
+#                                        constantinople-330-1453 → the Roman
+#                                        Republic, 357 years dead, window 330.)
+#              `tool_set_evolution_of` — asserts continuity of institutional
+#                                        identity ACROSS a change of tools; it
+#                                        is a lineage kind by definition, so it
+#                                        cannot require the antecedent to still
+#                                        be running. (machine:military-standing-
+#                                        louis-xiv-1660 → drone-and-cyber-2000.)
+#              `instance_of`           — class membership. It asserts what a
+#                                        machine IS, not a period during which
+#                                        two machines jointly operated; a class
+#                                        exemplar need not be alive.
+#                                        (machine:rothschild-banking-house-
+#                                        instance-1798 → the Medici form,
+#                                        ended 1494.) NOTE: `instance_of`
+#                                        arguably should not carry a
+#                                        temporal_window at all — see that
+#                                        card's standing modelling caveat.
+#
+#            THIS SUB-GROUP EXISTS BECAUSE A REAL SWEEP GOT IT WRONG. The
+#            2026-08-27 escalation-#1 sweep split the corpus on
+#            `"inherit"/"descend"/"succeed"/"successor" in kind.lower()` and
+#            deleted these three edges as empty-window defects. They were
+#            restored on 2026-08-27. Test the SEMANTICS of the kind — does the
+#            relation require simultaneous liveness? — never the spelling of
+#            its name. The list above is not closed; a new kind that names a
+#            later machine taking up an earlier one's form belongs here.
+#
+#       For the whole family the window denotes THE MOMENT THE INHERITING,
+#       MODELLING, OR CLASSING HAPPENED — the date the later machine took up,
+#       adapted, or claimed the antecedent's form. It is NOT a co-liveness
+#       period. `temporal_window[0]` MAY legitimately postdate the target's
+#       `t_active_end`, often by centuries; inheriting from a dead antecedent
+#       is the NORMAL case, not an error. Example: a 2011 citizens' assembly
+#       claiming descent from `machine:french-revolutionary-state-1789`
+#       (t_active_end 1799) is correctly encoded with window start 2011.
 #
 #       DO NOT sweep, delete, or "repair" these. A blind window-vs-lifespan
 #       sweep across the corpus would destroy real succession semantics.
 #       No validator enforces family (1) precisely because doing so would
 #       have to special-case family (2); the check lives in the per-session
 #       authoring gate, not here.
+#
+#   THE FAMILY-(1) TEST IS TWO-SIDED. When you do check a family-(1) window,
+#   check BOTH endpoints and BOTH ends of the interval:
+#
+#       window[0] >= max(src.t_active_start, tgt.t_active_start)
+#       window[0] <= min(src.t_active_end,   tgt.t_active_end)   # nulls open
+#
+#   The one-sided form `window[0] = max(src.t_active_start,
+#   tgt.t_active_start) → VALID` appears verbatim as an authors' annotation on
+#   several cards and generated every one of the 200 empty-window defects
+#   escalation #1 removed: it never consults either END date, so it certifies
+#   an empty window as valid. See
+#   `phase-1-TODO-cards/prompts/card-authoring-guide.md` §B.3.1.
 # ------------------------------------------------------------------------
 
 
@@ -903,9 +956,12 @@ class Coupling(BaseModel):
 
     `temporal_window` semantics are kind-dependent — see the block comment
     above this class. For concurrent-interaction kinds the window is a
-    co-liveness period; for inheritance/succession/descent kinds it is the
-    moment of inheritance and MAY postdate the target's ``t_active_end``.
-    That is valid data and must not be "fixed".
+    co-liveness period; for the inheritance / succession / descent / TEMPLATE
+    family it is the moment of inheritance and MAY postdate the target's
+    ``t_active_end``. That is valid data and must not be "fixed". The template
+    members — ``modeled_on``, ``tool_set_evolution_of``, ``instance_of`` —
+    carry no inherit/descend/succeed token in their names, so a substring test
+    misses them; test the semantics, not the spelling.
     """
 
     model_config = STRICT
@@ -939,13 +995,17 @@ class CrossEraCoupling(BaseModel):
     """Cross-era coupling.
 
     `temporal_window` semantics are kind-dependent exactly as on `Coupling` —
-    see the block comment above that class. For inheritance/succession/descent
-    kinds (`adapted_inheritance`, `hostile_inheritance`, and any kind whose
-    name carries inherit/descend/succeed) the window start denotes the moment
-    of inheritance and MAY legitimately postdate the target's
-    ``t_active_end``; that is valid and must not be swept as a defect. For
-    concurrent-interaction kinds the window is a co-liveness period and a
-    start after either endpoint's ``t_active_end`` is a real defect.
+    see the block comment above that class. For the inheritance / succession /
+    descent / template family (`adapted_inheritance`, `hostile_inheritance`,
+    any kind whose name carries inherit/descend/succeed, PLUS the
+    name-invisible template kinds `modeled_on`, `tool_set_evolution_of` and
+    `instance_of`) the window start denotes the moment of inheritance and MAY
+    legitimately postdate the target's ``t_active_end``; that is valid and must
+    not be swept as a defect. For concurrent-interaction kinds the window is a
+    co-liveness period, and the test is two-sided: ``window[0]`` must be at
+    least ``max`` of the two ``t_active_start`` values AND at most ``min`` of
+    the two ``t_active_end`` values (nulls open). A start after either
+    endpoint's ``t_active_end`` is a real defect.
     """
 
     model_config = STRICT

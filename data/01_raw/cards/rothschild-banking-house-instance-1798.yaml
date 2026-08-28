@@ -113,23 +113,20 @@ description: |
   comparable to the Medici card does not exist for this instance at the same
   granularity in the cited sources.
 
-  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). One coupling was
-  removed. machine:italian-city-state-banking-medici-1397 [instance_of, window 1798-null;
-  target t_active_end 1494] — carried at [CANON] 0.85, and this one is worth recording as a
-  modelling problem rather than a historical error. The claim is class membership: this
-  house is an instance of the Italian city-state merchant-banking form — a multi-branch
-  family partnership with correspondent branches in several political jurisdictions, bills
-  of exchange as the core instrument, and sovereign lending as the principal business. As a
-  claim about form it is sound. What is wrong is that a class-membership relation was given
-  a temporal_window at all, as though it were an interaction: `instance_of` asserts what a
-  machine IS, not a period during which two machines jointly operated, so a window that
-  opens 304 years after the class exemplar's own end is meaningless rather than merely
-  false. RE-ENCODING CANDIDATE, and the fix is structural: either express this through the
-  class/instance fields the schema already provides (class_parent_id, identity_lineage_id)
-  rather than as a coupling, or, if it stays a coupling, treat `instance_of` the way the
-  inheritance kinds are treated — as a kind whose window is not a co-liveness claim. Note
-  that machine:italian-city-state-banking-medici-1397 carried two `precedes` edges with the
-  same underlying shape, both removed in this sweep.
+  RESTORED 2026-08-27 (escalation #1 repair): coupling:rothschild-instance-of-medici-class
+  [instance_of, window 1798-null; target machine:italian-city-state-banking-medici-1397 ends
+  1494] was removed by the empty-window sweep and has been put back unchanged. `instance_of`
+  is a class-membership relation, not an interaction: it asserts what this machine IS — a
+  multi-branch family partnership with correspondent houses across jurisdictions, bills of
+  exchange as the core instrument, sovereign lending as the principal business — and a class
+  exemplar does not have to be alive for a later machine to belong to its form. The kind is now
+  named in the temporal_window family (2) block above `class Coupling` in
+  src/prime_radiant/schema.py. STANDING MODELLING CAVEAT, carried over from the sweep's own
+  note and not resolved here: the deeper oddity is that a class-membership relation was given a
+  temporal_window at all. The window is meaningless rather than merely wrong, and the structural
+  fix is to express this through the class/instance fields the schema already provides
+  (class_parent_id, identity_lineage_id) rather than as a coupling. Left as a re-encoding
+  candidate for a later session.
 
   ## Tensions
   - kind: legitimacy_debt
@@ -744,6 +741,16 @@ phase_snapshots:
 
 # ---- couplings (intra-MM; C1 discipline — all targets parent_machine=MM) ----
 couplings:
+  - id: coupling:rothschild-instance-of-medici-class
+    target_id: machine:italian-city-state-banking-medici-1397
+    kind: instance_of
+    strength: 0.80
+    canon_flag: "[CANON]"
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1798, null]
+    wave_source: "wave-9-atlas"
+
   - id: coupling:rothschild-instruments-bills-of-exchange
     target_id: machine:bills-of-exchange-1300s
     kind: instruments
