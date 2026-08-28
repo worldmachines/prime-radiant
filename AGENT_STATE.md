@@ -75,9 +75,13 @@ CARD MODELS, not the end of the city — say so in place-card notes.
     [`dbfd666`]
   - aksum, amsterdam-bourse, argument-of-progress, asml, bank-of-amsterdam,
     bioregional-permaculture, bioregional-rewilding, blackrock-vanguard,
-    brics, british-empire, buen-vivir, chatgpt (12)
+    brics, british-empire, buen-vivir, chatgpt (12)  [`6c62061`]
+  - climate-cop, cloudflare, coinbase, community-land-trust, conservation-ngo,
+    discord, east-india-company-1600, east-india-company-instance-1709,
+    encyclopedie-diderot, extinction-rebellion, federal-reserve-qe, foxconn,
+    gemini, general-motors-sloan (14)
 
-Group B: 200 -> 81. From here cards are almost all single-edge; batch 12+. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 67. From here cards are almost all single-edge; batch 14+. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
@@ -105,8 +109,16 @@ All 29 cards whose cross-era list gets emptied are MM, so §12.2.1 (DM) and
 Scan / worklist scripts (scratchpad, regenerate if lost — the scan body is in
 the task brief):
 
+SCRATCHPAD IS SHARED WITH OTHER AGENTS — another agent clobbered `audit.py`
+mid-run on 2026-08-27. This sweep's toolchain therefore lives in a PRIVATE
+subdirectory `scratchpad/esc1/`; never write sweep scripts to the scratchpad
+root. Toolchain: `scan.py` (counts + groupb.json), `worklist.py <lo> <hi>`
+(per-card coupling blocks, descending edge count), `edit_card.py` (drop/note
+primitives), `apply.py <spec>` (batch applier), `audit.py <base>` (safety
+guard), `viol.py diff <base.json>` (DM/LM cardinality guard).
+
 ```
-/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/27242c7d-2078-4ef5-b5fc-b26f397a5b42/scratchpad/scan.py    # counts + groupb.json
+/private/tmp/claude-501/-Users-aneeshsathe-Code-worldmachines-related-prime-radiant/27242c7d-2078-4ef5-b5fc-b26f397a5b42/scratchpad/esc1/scan.py    # counts + groupb.json
 /private/tmp/claude-501/.../scratchpad/detail.py <card-id>...                 # full coupling dicts for a card
 ```
 
