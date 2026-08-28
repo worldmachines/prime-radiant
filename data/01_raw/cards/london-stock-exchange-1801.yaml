@@ -44,6 +44,31 @@ description: >-
   Morgan, E.V. and Thomas, W.A., The Stock Exchange: Its History and Functions (1962);
   Clapham, John, The Bank of England: A History (1944).
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Two couplings were
+  removed. machine:amsterdam-bourse-1602 [precedes, window 1801; target t_active_end 1795] —
+  this edge had two faults, not one, and its own annotations document both. The window is
+  degenerate and empty, as the annotation admits ("Arrow-of-time: this card starts 1801,
+  amsterdam-bourse ends 1795 — no coexistence window"; "instantaneous lineage marker"). And
+  the direction is inverted: the edge asserts that this machine PRECEDES the Amsterdam
+  Bourse, while the annotation immediately below states the truth, that "Amsterdam Bourse
+  was the institutional prototype for organized exchange; LSE 1801 formalization followed
+  Amsterdam's Beurs model." The real relation therefore runs the other way — this machine
+  descends from the Beurs model, six years after the Beurs itself ended — and it is a
+  descent claim, so it belongs on an inheritance-family kind, whose window may legitimately
+  postdate the antecedent's end. RE-ENCODING CANDIDATE, with the direction corrected.
+  machine:stablecoin-issuer-class [cross-era substrate_provision, window 2014-null; this
+  card ends 1986] — already at [EXTRAP] 0.38 with its own note that the connection is
+  "distal and mediated through BoE + Federal Reserve lineage". The claim: this machine's
+  classical form institutionalized the consol yield as the global risk-free-rate template
+  across 1801-1914, and that semiotic substrate — the yield curve as benchmark, the
+  fixed-income listing prospectus as disclosure template — reaches DM-era stablecoin issuers
+  through the Treasury and Bank of England yield-curve tradition. Two further defects are
+  worth recording: substrate_provision requires the older machine to be still functional
+  (typology findings §1.5) and this card ends at the 1986 Big Bang; and the edge's own id,
+  cross-era:lse-substrate-provision-euronext-lse, names Euronext while the target_id names
+  the stablecoin class, so the id is a leftover from a different intended target and the
+  edge should be reconstructed rather than merely re-windowed.
+
     ## Tensions
     - kind: telos_flow_contradiction
       counterparty: machine:nyse-market-maker-1792
@@ -319,20 +344,6 @@ target: >-
 # --- intra-era couplings (all targets verified MM) ---
 # Arrow-of-time: this card t_active_start=1801. tw[0] = max(1801, target.t_active_start)
 couplings:
-  - id: coupling:lse-precedes-amsterdam-bourse
-    target_id: machine:amsterdam-bourse-1602
-    # amsterdam-bourse-1602: MM, t_active_start=1602, t_active_end=1795
-    # Arrow-of-time: this card starts 1801, amsterdam-bourse ends 1795 — no coexistence window.
-    # Use precedes (historical prototype relationship) with null end to mark directional influence.
-    kind: precedes
-    strength: 0.55
-    canon_flag: "[CANON]"
-    confidence: 0.75
-    causal_kind: associational
-    temporal_window: [1801, 1801]   # degenerate window: LSE 1801 born after Amsterdam Bourse ended (1795); instantaneous lineage marker
-    wave_source: "wave9-1.7a"
-    # note: Amsterdam Bourse was the institutional prototype for organized exchange; LSE 1801 formalization followed Amsterdam's Beurs model; no temporal overlap (Amsterdam ended 1795)
-
   - id: coupling:lse-parallel-class-nyse
     target_id: machine:nyse-market-maker-1792
     # nyse-market-maker-1792: MM, t_active_start=1792, t_active_end=null
@@ -383,26 +394,7 @@ couplings:
 
 # --- cross-era couplings ---
 # MM card: cross-era couplings to DM are optional. Including 1 well-justified one.
-cross_era_couplings:
-  - id: cross-era:lse-substrate-provision-euronext-lse
-    target_id: machine:stablecoin-issuer-class   # DM-era; ON DISK (per nyse card: stablecoin-issuer-class on disk)
-    kind: substrate_provision
-    path_type: semiotic
-    temporal_window: [2014, null]
-    strength: 0.35
-    confidence: 0.38
-    canon_flag: "[EXTRAP]"
-    observable_signal: >-
-      The LSE classical-form's gilt-pricing and fixed-income benchmarking institutionalized
-      the consol yield as the global risk-free rate template (1801–1914). This semiotic substrate
-      — yield curve as benchmark, fixed-income listing prospectus as disclosure template — is
-      inherited by DM-era stablecoin issuers via the US Treasury/BoE yield-curve tradition that
-      the LSE classical form initiated. Connection is distal and mediated through BoE + Federal
-      Reserve lineage; confidence < 0.5 → [EXTRAP].
-    programmer_machine_id: null    # substrate_provision: null per Castells rule
-    causal_kind: associational
-    wave_source: "wave9-1.7a"
-
+cross_era_couplings: []
 # --- card-level state variables (dominant-phase values ca. peak imperial era ~1890–1914) ---
 state_variables:
   - name: legibility_coverage

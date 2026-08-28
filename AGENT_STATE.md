@@ -62,9 +62,13 @@ CARD MODELS, not the end of the city — say so in place-card notes.
     qing-republican-modernization, london-1900, paris-1850-1930 (18)
   - alibaba, aws-cloud, bell-system-att, bismarckian-welfare, bretton-woods,
     byzantine-imperial, central-bank-boe-gold, central-bank-wisselbank,
-    chinese-ai-labs, ecological-debt-coordination (20)
+    chinese-ai-labs, ecological-debt-coordination (20)  [`4254276`]
+  - electronics-assembly, facebook-instance, gleaning-collective,
+    holy-roman-empire, info-substrate-print-gutenberg, italian-city-state-
+    banking-medici, london-stock-exchange, manchester-cotton-mill,
+    medieval-guilds, meiji-japanese-state (20)
 
-Group B: 200 -> 143. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 123. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
@@ -75,6 +79,14 @@ Nothing uncommitted.
 Group B card-by-card, heaviest first. Regenerate `groupb.json` with
 `scan.py dump`, then `worklist.py <lo> <hi>` walks cards in descending
 edge-count order. Write a spec file in the `apply.py` format and apply.
+
+TOOLING GOTCHA (fixed, do not reintroduce): card files use BOTH zero-indent
+and two-indent YAML list styles. `edit_card.py` must decide "did this list
+become empty?" from the PARSED document (`d[fld] is None`), never from
+indentation. An earlier indentation heuristic silently wrote `couplings: []`
+over a still-populated list on a zero-indent card (meiji-japanese-state-1868)
+and corrupted it. `audit.py <base>` is the guard: it diffs parsed coupling-id
+sets per card against the base commit and must always report 0 problems.
 
 All 29 cards whose cross-era list gets emptied are MM, so §12.2.1 (DM) and
 §12.2.2 (LM) are not threatened; `viol.py diff` confirms after each chunk.
