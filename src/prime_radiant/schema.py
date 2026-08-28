@@ -858,10 +858,55 @@ class Throughput(BaseModel):
 # --------------------------------------------------------------------------- #
 # Coupling                                                                    #
 # --------------------------------------------------------------------------- #
+#
+# READ THIS BEFORE "FIXING" ANY temporal_window  (corpus rule, 2026-08-27)
+# ------------------------------------------------------------------------
+# `temporal_window` on a coupling means DIFFERENT things depending on `kind`,
+# and the difference is load-bearing. There are two families:
+#
+#   (1) CONCURRENT-INTERACTION kinds — `substrate_provision`,
+#       `sublimation_coupling`, `zombie_dependency`, `parasitic_extraction`,
+#       `parallel_class`, `customer_of`, `financed_by`, `precedes`, and the
+#       rest of the open vocabulary. For these the window denotes A PERIOD
+#       DURING WHICH BOTH MACHINES WERE SIMULTANEOUSLY LIVE. A window whose
+#       start postdates either endpoint's `t_active_end` therefore asserts an
+#       overlap that never existed, and is a genuine defect. Such an edge
+#       should be deleted and, where the underlying historical relation is
+#       real, restated as prose under a `DECLINED COUPLINGS` heading in the
+#       source card's `description` (the shredder discards YAML comments, so
+#       a comment would lose the information entirely).
+#
+#   (2) INHERITANCE / SUCCESSION / DESCENT kinds — any `kind` whose name
+#       carries "inherit", "descend", "succeed"/"successor": e.g.
+#       `adapted_inheritance`, `hostile_inheritance`, `template_inheritance`,
+#       `weak_inheritance`, `descends_from`, `succeeded_by`,
+#       `successor_to_in_spirit`, `succeeds_in_practice`.
+#       For these the window denotes THE MOMENT THE INHERITING HAPPENED — the
+#       date the later machine took up, adapted, or claimed the antecedent's
+#       form. It is NOT a co-liveness period. `temporal_window[0]` MAY
+#       legitimately postdate the target's `t_active_end`, often by centuries;
+#       inheriting from a dead antecedent is the NORMAL case, not an error.
+#       Example: a 2011 citizens' assembly claiming descent from
+#       `machine:french-revolutionary-state-1789` (t_active_end 1799) is
+#       correctly encoded with window start 2011.
+#
+#       DO NOT sweep, delete, or "repair" these. A blind window-vs-lifespan
+#       sweep across the corpus would destroy real succession semantics.
+#       No validator enforces family (1) precisely because doing so would
+#       have to special-case family (2); the check lives in the per-session
+#       authoring gate, not here.
+# ------------------------------------------------------------------------
 
 
 class Coupling(BaseModel):
-    """Intra-era coupling. `kind` is an open vocabulary string per §11.60."""
+    """Intra-era coupling. `kind` is an open vocabulary string per §11.60.
+
+    `temporal_window` semantics are kind-dependent — see the block comment
+    above this class. For concurrent-interaction kinds the window is a
+    co-liveness period; for inheritance/succession/descent kinds it is the
+    moment of inheritance and MAY postdate the target's ``t_active_end``.
+    That is valid data and must not be "fixed".
+    """
 
     model_config = STRICT
 
@@ -871,6 +916,8 @@ class Coupling(BaseModel):
     path_id: Optional[str] = None
     strength: Optional[Float01] = None
     severity_scalar: Optional[Float01] = None
+    # See the kind-dependent temporal_window note above this class: inheritance-
+    # kind couplings may legitimately start after the target's t_active_end.
     temporal_window: Optional[tuple[int, Optional[int]]] = None
     confidence: Optional[Float01] = None
     canon_flag: CanonFlag
@@ -889,12 +936,25 @@ class Coupling(BaseModel):
 
 
 class CrossEraCoupling(BaseModel):
+    """Cross-era coupling.
+
+    `temporal_window` semantics are kind-dependent exactly as on `Coupling` —
+    see the block comment above that class. For inheritance/succession/descent
+    kinds (`adapted_inheritance`, `hostile_inheritance`, and any kind whose
+    name carries inherit/descend/succeed) the window start denotes the moment
+    of inheritance and MAY legitimately postdate the target's
+    ``t_active_end``; that is valid and must not be swept as a defect. For
+    concurrent-interaction kinds the window is a co-liveness period and a
+    start after either endpoint's ``t_active_end`` is a real defect.
+    """
+
     model_config = STRICT
 
     id: str
     target_id: str
     kind: CrossEraCouplingKind
     path_type: PathType
+    # Kind-dependent — see the temporal_window note above the Coupling class.
     temporal_window: tuple[int, Optional[int]]
     strength: Float01
     severity_scalar: Optional[Float01] = None
