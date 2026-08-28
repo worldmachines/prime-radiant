@@ -48,6 +48,31 @@ description: >-
   Crandall, After the Breakup (1991); Shannon, A Mathematical Theory of Communication
   (1948); Thompson and Ritchie, UNIX development record (1969–1972).
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Two cross-era
+  couplings were removed, both opening their window after this machine's own t_active_end of
+  1984 (the AT&T divestiture); the typology requires substrate_provision's older machine to
+  be STILL FUNCTIONAL (research/01-ontology/cross-era-coupling-typology/findings.md §1.5),
+  and after 1984 this one was not. Both relations are real, both were [CANON] at 0.88 and
+  0.93, and neither has a substitute path — they are recorded here in full because they are
+  among the strongest substrate claims in the corpus. machine:aws-cloud-infrastructure-2006
+  [substrate_provision, window 2006-null] — annotated as load-bearing for the Wave-7 H1
+  cross-era validation scorecard, on four dimensions: every AWS server OS is Linux,
+  descending from Bell Labs UNIX (1969) through BSD to Linux (1991); every AWS data centre
+  is built on transistor-based silicon descending from the Bell Labs transistor (1947)
+  through the integrated circuit to modern CMOS; every AWS network protocol implements
+  Shannon information theory (1948); and the long-haul fibre backbone AWS routes across was
+  built on AT&T right-of-way corridors. The reciprocal edge on
+  machine:aws-cloud-infrastructure-2006 was removed in the same sweep.
+  machine:linux-open-source-ecosystem-1991 [substrate_provision, window 1991-null] — the
+  Linux kernel is written in C (Ritchie, Bell Labs, 1972), its POSIX interface derives from
+  UNIX (Thompson and Ritchie, Bell Labs, 1969), Torvalds built it explicitly as a free
+  UNIX-compatible operating system, and the whole GNU/Linux toolchain descends from the Bell
+  Labs C compiler and UNIX utilities. RE-ENCODING CANDIDATE, and a clear one: this is a
+  descent claim in everything but the kind name — Linux IS a UNIX derivative, arriving seven
+  years after this machine ended — so it belongs on an inheritance-family kind, whose
+  windows may legitimately postdate the antecedent's end, rather than on
+  substrate_provision. The same applies to the AWS edge.
+
     ## Tensions
     - kind: coupling_divergence
       counterparty: machine:us-new-deal-admin-state-1933
@@ -533,56 +558,6 @@ couplings:
 # ---- cross-era couplings (MM → DM: H1 scorecard load-bearing) ----
 # Target parent_machine VERIFIED ≠ MM for all entries below.
 cross_era_couplings:
-  - id: cross-era:bell-system-substrate-provision-aws
-    target_id: machine:aws-cloud-infrastructure-2006
-    # parent_machine: DM — VERIFIED ≠ MM
-    # CROSS-ERA VALIDATION SCORECARD H1: Bell System is the MM substrate-of AWS.
-    # AWS depends on: (a) Bell Labs-invented transistor → modern semiconductors;
-    # (b) Bell Labs-invented Unix lineage → Linux → every AWS server OS;
-    # (c) Shannon information theory → all digital compression/error-correction in AWS;
-    # (d) The inherited long-distance copper-then-fiber backbone built by AT&T.
-    # No substitute path exists for any of these four substrate dimensions.
-    kind: substrate_provision
-    path_type: technological
-    temporal_window: [2006, null]
-    strength: 0.92
-    severity_scalar: 0.90
-    confidence: 0.88
-    observable_signal: >-
-      Every AWS server runs Linux (Unix lineage: Bell Labs UNIX 1969 → BSD → Linux 1991).
-      Every AWS data center is built on transistor-based silicon (Bell Labs transistor 1947
-      → integrated circuit → modern CMOS). Every AWS network protocol implements Shannon
-      information theory (error-correction, compression, channel coding). The long-haul
-      fiber backbone AWS routes traffic across was built on AT&T right-of-way corridors.
-      No substitute path exists for any of the four substrate dimensions at DM-platform scale.
-    programmer_machine_id: null
-    # substrate_provision → programmer_machine_id=null per Castells rule §9.2
-    canon_flag: '[CANON]'
-    causal_kind: structural
-    wave_source: wave1-cross-era-coupling-typology
-  - id: cross-era:bell-system-substrate-provision-linux
-    target_id: machine:linux-open-source-ecosystem-1991
-    # parent_machine: DM — VERIFIED ≠ MM
-    # Linux IS a Unix derivative: Bell Labs UNIX 1969 → BSD (UC Berkeley 1977) →
-    # Minix (Tanenbaum 1987) → Linux (Torvalds 1991). The Bell System's Bell Labs
-    # produced the direct ancestor of every major open-source OS and the C language
-    # that Linux is written in. This is a direct substrate link via UNIX lineage.
-    kind: substrate_provision
-    path_type: technological
-    temporal_window: [1991, null]
-    strength: 0.95
-    severity_scalar: 0.92
-    confidence: 0.93
-    observable_signal: >-
-      Linux kernel is written in C (Bell Labs, Ritchie 1972). Linux POSIX interface is
-      derived from UNIX (Bell Labs, Thompson/Ritchie 1969). Torvalds explicitly built
-      Linux as a free UNIX-compatible OS. The entire GNU/Linux toolchain descends from
-      Bell Labs C compiler and UNIX utilities. No alternative lineage exists for the
-      foundational toolchain.
-    programmer_machine_id: null
-    canon_flag: '[CANON]'
-    causal_kind: structural
-    wave_source: wave1-cross-era-coupling-typology
   - id: cross-era:bell-system-substrate-provision-internet-bgp
     target_id: machine:internet-bgp-routing-1989
     # parent_machine: DM — VERIFIED ≠ MM

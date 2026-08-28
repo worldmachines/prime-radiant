@@ -66,6 +66,29 @@ description: >-
   [STUB-substrate-enum-gap]: Substrate 'institutional' not in enum; encoded as
   [social, semiotic, cognitive] triple with this comment.
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Two couplings were
+  removed. machine:roman-republic-public-administration-509bce [parallel_class, window
+  330-1453; target t_active_end -27] — the target ended 357 years before this window opens,
+  so the two never ran in parallel. The annotation states the real relation plainly and
+  correctly: this machine is "the late-antique continuation of the Roman administrative
+  form". RE-ENCODING CANDIDATE: that is a succession claim, not a parallelism, and it
+  belongs on an inheritance-family kind, whose window may legitimately postdate the
+  antecedent's end; parallel_class is symmetric and can never carry it.
+  machine:eu-gdpr-regulatory-apparatus-2018 [cross-era zombie_dependency, window 2018-null;
+  this card ends 1453] — the strongest content in the pair and worth preserving in full:
+  continental civil law descends from Justinian's Corpus Juris Civilis (529-534 CE) through
+  the Bologna Glossators (Irnerius, c.1088-1130), the ius commune, Grotius, and the
+  Napoleonic Code (1804), and the French, German, Italian and Spanish legal systems are
+  systematically derived from that codification, with the GDPR a regulation inside the
+  resulting constitutional framework. The dependency claim is defensible; the encoding is
+  not, because zombie_dependency requires an older machine that persists while failing to
+  reproduce its own conditions (typology findings §1.1), and this machine fell in 1453 — 565
+  years before the window opens. Note also that
+  machine:roman-republic-public-administration-509bce carried a near-identical GDPR edge,
+  removed in the same sweep for the same reason; if the civil-law transmission chain is to
+  be typed at all it should hang off whichever card models the live continental civil-law
+  tradition, not off either dead antecedent.
+
     ## Tensions
     - kind: telos_flow_contradiction
       counterparty: Roman imperial universalism
@@ -376,15 +399,6 @@ couplings:
     causal_kind: structural
     temporal_window: [1054, 1453]
     wave_source: wave9-atlas-mm-cluster-political
-  - id: coupling:byzantine-parallel-roman-republic-public-administration
-    target_id: machine:roman-republic-public-administration-509bce    # MM sibling (batch 3.m); Byzantine is the late-antique continuation of the Roman administrative form
-    kind: parallel_class
-    strength: 0.75
-    canon_flag: '[CANON]'
-    confidence: 0.80
-    causal_kind: structural
-    temporal_window: [330, 1453]
-    wave_source: wave9-atlas-mm-cluster-political
   - id: coupling:byzantine-to-venice-maritime-trade
     target_id: machine:venice-1500-maritime-trade    # ON DISK; Venice depended on Byzantine trade privileges (chrysobulls) before 1204; post-1204 Venice inherited the trade routes
     kind: instrument_of
@@ -416,31 +430,7 @@ couplings:
     wave_source: wave1-cross-era-coupling-typology
 
 # ---- cross-era couplings (MM → DM/LM) ----
-cross_era_couplings:
-  # target: machine:eu-gdpr-regulatory-apparatus-2018 (DM) — zombie_dependency via Justinian civil law transmission
-  - id: cross-era:byzantine-zombie-dependency-eu-gdpr
-    target_id: machine:eu-gdpr-regulatory-apparatus-2018    # parent_machine: DM
-    kind: zombie_dependency
-    path_type: semiotic    # Justinian Corpus Juris Civilis → Bologna Glossators (12th c.) → ius commune → Napoleonic Code (1804) → continental civil-law systems → EU regulatory framework
-    temporal_window: [2018, null]   # Bologna Glossators c. 1100 as start of active transmission
-    strength: 0.62
-    severity_scalar: 0.55
-    confidence: 0.62
-    canon_flag: '[CANON-framing; EXTRAP-threshold]'
-    observable_signal: >-
-      The EU GDPR and broader continental civil law tradition descend from Justinian's
-      Corpus Juris Civilis (529–534 CE) via the Bologna Glossators (Irnerius, c.1088–1130),
-      the ius commune tradition, Grotius, and the Napoleonic Code (1804). Continental
-      European legal systems (French, German, Italian, Spanish) are systematically
-      derived from the Justinianic codification. The GDPR is a regulation within the
-      EU's civil-law constitutional framework. The EU (DM) needs (zombie_dependency) the
-      Justinianic inheritance: the Byzantine machine cannot reproduce its conditions
-      (dissolved 1453) but its semiotic output structurally conditions all continental
-      regulation. Cameron (2006) and Treadgold (1997) confirm the transmission chain.
-    programmer_machine_id: null
-    causal_kind: structural
-    wave_source: wave1-cross-era-coupling-typology
-
+cross_era_couplings: []
 # ---- phase snapshots ----
 phase_snapshots:
   - id: snapshot-mm-dawn-justinianic-330-610

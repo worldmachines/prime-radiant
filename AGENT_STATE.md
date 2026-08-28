@@ -58,10 +58,13 @@ CARD MODELS, not the end of the city — say so in place-card notes.
   - `d4d612b` roman-republic-public-administration-509bce (7)
   - `c0c82b2` french-revolutionary-state, song-paper-money-jiaozi,
     caliphate-abbasid (12)
-  - ig-farben, mali-empire-mansa-musa, mongol-yuan-pax-mongolica,
+  - `83c656d` ig-farben, mali-empire-mansa-musa, mongol-yuan-pax-mongolica,
     qing-republican-modernization, london-1900, paris-1850-1930 (18)
+  - alibaba, aws-cloud, bell-system-att, bismarckian-welfare, bretton-woods,
+    byzantine-imperial, central-bank-boe-gold, central-bank-wisselbank,
+    chinese-ai-labs, ecological-debt-coordination (20)
 
-Group B: 200 -> 163. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 143. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
