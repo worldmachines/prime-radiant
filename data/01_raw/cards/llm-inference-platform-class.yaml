@@ -48,22 +48,6 @@ description: >
   All quantitative state-variable values are [EXTRAP]; framing is [CANON] per Wave-0 LM definitions
   and Wave-6 cross-era-coupling-typology §5 Stub 3 seed.
 
-  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). One cross-era coupling
-  was removed. machine:info-substrate-newspaper-broadcast-1830 [parasitic_extraction, window
-  2022-null; target t_active_end 1995] — already at [EXTRAP] 0.65, and well evidenced:
-  pretraining corpora include CommonCrawl web-scraped news and journalism, directly scraped
-  newspaper archives and broadcast transcripts produced by journalism institutions, training
-  generates no revenue for publishers, the Associated Press and others have had to negotiate
-  licensing separately, and NYT v. OpenAI (2023) covers news-corpus extraction explicitly.
-  The extraction is real and the publishers do lose value from it. What blocks the edge is
-  the target's t_active_end of 1995, twenty-seven years before this window opens: on the
-  corpus's own data there was no live newspaper-broadcast machine in 2022 to lose value, and
-  parasitic_extraction requires exactly that
-  (research/01-ontology/cross-era-coupling-typology/findings.md §1.4). CORPUS CONTRADICTION,
-  not a judgement on the claim — see the note on
-  machine:info-substrate-newspaper-broadcast-1830 itself, where eight such edges from seven
-  cards are collected. Once that date question is resolved this edge should be restored.
-
     ## Tensions
     - kind: legitimacy_debt
       counterparty: machine:post-humboldtian-research-university-1810
@@ -455,6 +439,31 @@ cross_era_couplings:
     programmer_machine_id: null
     # substrate_provision → null per Castells rule
     canon_flag: "[CANON-framing; EXTRAP-LM-scale]"
+    causal_kind: structural
+    wave_source: wave-6-cross-era-coupling-typology-stub3
+
+  # Coupling 4 (optional): parasitic_extraction → MM newspaper/broadcast info-substrate (ON DISK)
+  # LLMs trained on news + broadcast archives; path_type=semiotic; confidence=0.65 [EXTRAP].
+  - id: cross_era:llm-inference-parasitic-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830
+    # parent_machine: MM — VERIFIED ≠ LM (cross-era rule satisfied)
+    kind: parasitic_extraction
+    path_type: semiotic
+    temporal_window: [2022, null]
+    strength: 0.58
+    severity_scalar: 0.50
+    confidence: 0.65
+    observable_signal: >
+      LLM pretraining corpora include CommonCrawl (web-scraped news and journalism),
+      directly scraped newspaper archives, and broadcast transcripts produced under
+      MM-era journalism institutions. Training generates no revenue for news publishers;
+      Associated Press and other outlets have separate licensing negotiations.
+      NYT v. OpenAI (2023) explicitly covers news-corpus extraction.
+      MM newspaper/broadcast info-substrate loses value from extraction without sustaining
+      publication-advertising revenue model.
+    programmer_machine_id: machine:llm-inference-platform-class
+    # parasitic_extraction + semiotic → programmer non-null (deliberate corpus routing)
+    canon_flag: "[EXTRAP]"
     causal_kind: structural
     wave_source: wave-6-cross-era-coupling-typology-stub3
 

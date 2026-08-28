@@ -73,24 +73,6 @@ description: >-
   but the asymmetry between Gemini-the-product and DeepMind-the-lab (motor=push) creates a
   class/instance motor divergence that the schema handles but warrants note.
 
-  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). One cross-era coupling
-  was removed. machine:info-substrate-newspaper-broadcast-1830 [parasitic_extraction, window
-  2024-null; target t_active_end 1995] — carried at [CANON] 0.82 and well evidenced: AI
-  Overviews, launched at Google I/O on 14 May 2024, surfaces model-generated summaries above
-  Search results drawing on indexed newspaper and broadcast publisher content without
-  directing click-through traffic back, with 2024 SEO industry data (SearchEngineLand,
-  Semrush) putting the click-through reduction on affected queries at 30 to 60 per cent, and
-  publishers receiving no advertising revenue although their content serves as both training
-  and retrieval substrate. The routing is deliberate engineering, which is why the edge
-  carried a non-null programmer_machine_id, and the annotation correctly identifies it as
-  the same extraction pattern as the Facebook News Feed case but mediated through search
-  rather than a social graph. CORPUS CONTRADICTION rather than a mis-window: the target card
-  ends in 1995, so on the corpus's own data there was no live machine to extract from in
-  2024 — while the extraction is documented and ongoing. This is the fifth such edge; see
-  machine:chatgpt-instance-2022, machine:facebook-instance-2004 (two edges) and
-  machine:extinction-rebellion-network-class, all removed in this sweep, all breaking
-  against the same date. Once that date is resolved all five should be restored.
-
     ## Tensions
     - kind: zombie_load_bearing
       counterparty: machine:ontological-doubt-infrastructure-class
@@ -465,6 +447,36 @@ couplings:
 # ---- cross-era couplings (DM → MM and DM → LM; C1 verified) ----
 # All target_ids below have parent_machine ≠ DM (MM or LM). Verified.
 cross_era_couplings:
+  #    AI Overviews (launched May 2024) surfaces AI-generated summaries at top of Google Search,
+  #    drawing on MM-era news-publisher content indexed by Google Search without directing
+  #    click-through traffic to publishers. Publishers lose referral traffic; Gemini-powered
+  #    AI Overviews capture the "answer" layer. This is the same extraction pattern as
+  #    Facebook News Feed (2012+) but mediated through search rather than social graph.
+  #    Deliberate engineering: Gemini AI Overviews routes publisher content through Google's
+  #    AI summarization layer → programmer_machine_id ≠ null per Castells rule.
+  - id: cross_era:gemini-parasitic-extraction-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830
+    kind: parasitic_extraction
+    path_type: semiotic
+    temporal_window: [2024, null]    # AI Overviews launched May 14 2024 at Google I/O
+    strength: 0.78
+    confidence: 0.82
+    observable_signal: >-
+      Google's AI Overviews (May 2024) surfaces Gemini-generated summaries at the top of Search
+      results, drawing on MM-era newspaper and broadcast publisher content indexed by Google
+      without directing click-through referral traffic to publishers. SEO industry data (2024):
+      AI Overviews reduce click-through rate to publishers by 30-60% on affected queries
+      (SearchEngineLand, Semrush data). Publishers do not receive advertising revenue from
+      AI Overviews despite their content serving as training and retrieval substrate. Deliberate
+      engineering routing: Gemini engineers explicitly design the AI Overviews RAG pipeline
+      to draw on indexed publisher content → programmer_machine_id ≠ null per Castells rule.
+      Hallucination episodes (May 2024: "put glue on pizza", "eat rocks for minerals") reveal
+      the extraction mechanism also degrades the MM-substrate signal quality.
+    programmer_machine_id: machine:gemini-instance-2023
+    canon_flag: "[CANON]"
+    causal_kind: structural
+    wave_source: wave-1-cross-era-coupling-typology
+
   # 1. parasitic_extraction → MM info-substrate-newspaper-broadcast-1830
   # 2. parasitic_extraction → MM post-humboldtian-research-university-1810
   #    Gemini trained on academic corpus (arXiv, PubMed, academic web) and deployed as a
