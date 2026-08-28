@@ -59,6 +59,34 @@ description: >-
   proto-fiat logic: the note derives value from sovereign compulsion (legal tender for tax
   payments) rather than intrinsic commodity content. [CANON — von Glahn 2016 ch. 5]
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Four couplings were
+  removed from this card. Every one opened its temporal_window after this machine's own
+  t_active_end of 1279 — in one case the window was outright inverted — so each asserted a
+  co-liveness period that never existed; none of the four kinds is an inheritance kind,
+  which alone may carry a post-mortem window. machine:central-bank-wisselbank-merchant-1609
+  [precedes, window 1609] — carried at [EXTRAP] 0.48 with the author's own comment that it
+  marks "the moment of structural comparison, not a causal channel"; that is an admission
+  the edge encoded a resemblance rather than a relation, and the resemblance (an
+  institutionalised paper claim standing in for metal, under public authority) belongs in
+  prose, which is where it now is. machine:bills-of-exchange-1300s [parallel_class, window
+  1300-1279] — the window is inverted, start 1300 after end 1279, because the
+  bills-of-exchange class begins twenty-one years after the Song ends; both are
+  late-medieval instruments substituting transferable paper claims for coin, but they never
+  coexisted, and parallel_class is symmetric so no succession reading could rescue it.
+  machine:double-entry-bookkeeping-1494 [precedes, window 1494] — carried at [EXTRAP] 0.42;
+  antecedence in the broad history of commercial paper, no documented channel.
+  machine:central-bank-fiat-post-nixon-1971 [cross-era substrate_provision, window
+  1971-null] — the richest of the four and the loss most worth recording: the Song Bureau
+  operationalised the core grammar of sovereign paper money (monopoly issuance,
+  reserve-ratio discipline honoured in theory and violated under fiscal stress, legal-tender
+  compulsion, seigniorage extraction, and convertibility as a policy variable rather than a
+  metallic constraint), which is exactly the logic Nixon's 1971 gold-window closure enacted.
+  The deleted edge's own annotation put the transmission path as Yuan chao to Marco Polo's
+  Travels (1299) to the early European paper-money experiments (Swedish Riksbank notes 1661,
+  Bank of England notes 1694) — that is, mediated, not direct, which is also why it sat at
+  [EXTRAP] 0.45. The substrate claim is real; the encoding fails, because a 1971 window on a
+  machine that ended in 1279 claims the Song Bureau was still issuing.
+
     ## Tensions
     - kind: telos_flow_contradiction
       counterparty: Imperial Fiscal-Military Machine
@@ -699,30 +727,6 @@ phase_snapshots:
 
 # --- intra-era couplings (MM ↔ MM; all targets verified on disk) ---
 couplings:
-  - id: coupling:song-money-precedes-wisselbank
-    target_id: machine:central-bank-wisselbank-merchant-1609
-    kind: precedes
-    strength: 0.60
-    canon_flag: "[EXTRAP]"
-    confidence: 0.48
-    causal_kind: associational
-    temporal_window: [1609, 1609]
-      # temporal_window[0] = max(1023, 1609) = 1609 — Wisselbank founding date;
-      # coupling is the moment of structural comparison, not a causal channel.
-    wave_source: "wave9-1.7a-song-money"
-
-  - id: coupling:song-money-parallel-bills-of-exchange
-    target_id: machine:bills-of-exchange-1300s
-    kind: parallel_class
-    strength: 0.58
-    canon_flag: "[CANON]"
-    confidence: 0.65
-    causal_kind: associational
-    temporal_window: [1300, 1279]
-      # temporal_window[0] = max(1023, 1300) = 1300 — bills-of-exchange class t_active_start;
-      # temporal_window[1] = 1279 = this card's t_active_end (Song ends 1279).
-    wave_source: "wave9-1.7a-song-money"
-
   - id: coupling:song-money-instrument-of-silk-spice-route
     target_id: machine:silk-spice-route-eastward-1500
     kind: instrument_of
@@ -735,49 +739,10 @@ couplings:
       # temporal_window[1] = 1279 (this card's t_active_end).
     wave_source: "wave9-1.7a-song-money"
 
-  - id: coupling:song-money-precedes-double-entry
-    target_id: machine:double-entry-bookkeeping-1494
-    kind: precedes
-    strength: 0.45
-    canon_flag: "[EXTRAP]"
-    confidence: 0.42
-    causal_kind: associational
-    temporal_window: [1494, 1494]
-      # temporal_window[0] = max(1023, 1494) = 1494 — double-entry-bookkeeping t_active_start.
-    wave_source: "wave9-1.7a-song-money"
-
 # --- cross-era couplings (MM → DM) ---
 # MM card: cross-era couplings are optional (required only for DM/LM); 0–4 well-justified.
 # We include one high-quality DM coupling: the central-bank-fiat-post-nixon machine.
-cross_era_couplings:
-  - id: cross-era:song-money-substrate-provision-fiat
-    target_id: machine:central-bank-fiat-post-nixon-1971
-    kind: substrate_provision
-    path_type: semiotic
-      # Semiotic path: the institutional grammar of sovereign paper money (state-issued notes,
-      # reserve ratios, legal-tender compulsion, convertibility as optional sovereign choice)
-      # was inscribed in the Song template and transmitted through European monetary history.
-    temporal_window: [1971, null]
-      # temporal_window[0] = max(1023, 1971) = 1971 (DM target t_active_start).
-    strength: 0.40
-    severity_scalar: 0.30
-    confidence: 0.45
-    observable_signal: >-
-      The Song Bureau operationalised the core grammar of fiat-adjacent paper money:
-      sovereign monopoly issuance, reserve-ratio discipline (honoured in theory, violated
-      in fiscal stress), legal-tender compulsion, seigniorage extraction, and convertibility
-      as a policy variable rather than a fixed metallic constraint. Nixon's 1971 gold-window
-      closure enacted the same institutional logic: sovereign decision to make convertibility
-      optional and trust the state's creditworthiness as the sole backing. The path is
-      semiotic: direct causal transmission runs through Yuan chao → Marco Polo's Travels
-      (1299, describing Song/Yuan paper money for European audiences) → early European
-      paper-money experiments (Swedish Riksbank notes, 1661; BoE notes, 1694), not a
-      direct institutional channel. Confidence < 0.5; [EXTRAP] required per §B.4.
-    programmer_machine_id: null
-    causal_kind: associational
-    canon_flag: "[EXTRAP]"
-    wave_source: "wave1-cross-era-coupling-typology"
-
+cross_era_couplings: []
 # --- notable instances ---
 notable_instances:
   - instance_id: instance:chengdu-bureau-jiaozi-wu-1023

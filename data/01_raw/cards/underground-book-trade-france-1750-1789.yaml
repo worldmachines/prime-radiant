@@ -85,6 +85,29 @@ description: >-
   targets (e.g., encyclopedie-diderot-1751: t_active_start=1751) set
   temporal_window[0] = 1751 per §8.1 constraint.
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Two couplings were
+  removed, both opening their window after this machine's own t_active_end of 1789. Note
+  that both edges' annotations declare the arrow-of-time check passed — "temporal_window[0]
+  = max(1750, 1830) = 1830. VALID" and the equivalent for 2001 — which is exactly the error
+  this sweep exists to correct: that formula takes the maximum of the two START dates and
+  never consults either END date, so it certifies as valid any window that opens after the
+  source machine has died. machine:info-substrate-newspaper-broadcast-1830 [precedes, window
+  1830-1850] — the relation is real and well put in the annotation: this trade sat between
+  the Gutenberg print substrate and the newspaper-broadcast form without being in the
+  info_substrate lineage itself, a parallel machine running on the substrate, and it
+  pioneered the political-press tradition the newspaper form inherited. That is antecedence
+  across a forty-one-year gap, not overlap. machine:wikipedia-2001 [cross-era
+  sublimation_coupling, window 2001-null] — carried at [CANON] 0.72 and a genuinely elegant
+  claim: free universal access dissolves the structural rationale for a clandestine
+  distribution machine, because when L'An 2440, the Systeme de la nature and the
+  anti-absolutist pamphlets are all freely readable, prohibition-created demand, the price
+  premium and the evasion infrastructure have nothing left to run on — passive obsolescence,
+  correctly typed as sublimation rather than extraction. The blocker is that sublimation
+  requires the older machine to be standing at the moment it is rendered irrelevant
+  (research/01-ontology/cross-era-coupling-typology/findings.md §1.6); this trade ended with
+  the Revolution in 1789, and what 2001 rendered obsolete was the general
+  clandestine-distribution form, not this instance of it.
+
     ## Tensions
     - kind: legitimacy_debt
       counterparty: machine:state-censorship-apparatus-1559
@@ -927,24 +950,6 @@ couplings:
     temporal_window: [1789, 1789]
     wave_source: "phase-1-1.7a-underground-book-trade"
 
-  - id: "coupling:underground-trade-parallel-newspaper-broadcast"
-    target_id: "machine:info-substrate-newspaper-broadcast-1830"
-    # parent_machine: MM — VERIFIED ON DISK
-    # The underground trade sits BETWEEN the Gutenberg print substrate and the
-    # newspaper-broadcast successor in the info_substrate_lineage. The underground
-    # trade is not in the info_substrate lineage itself (it's a parallel machine ON
-    # the substrate) but it precedes the newspaper-broadcast form which inherits
-    # the political-press tradition that the underground trade pioneered.
-    # Parallel/preceding relation: NOT a lineage successor.
-    # Arrow-of-time: temporal_window[0] = max(1750, 1830) = 1830. VALID.
-    kind: precedes
-    strength: 0.52
-    canon_flag: "[CANON]"
-    confidence: 0.68
-    causal_kind: associational
-    temporal_window: [1830, 1850]
-    wave_source: "wave6-substitution-lineage"
-
   - id: "coupling:underground-trade-mutualistic-royal-society-1660"
     target_id: "machine:royal-society-1660"
     # parent_machine: MM — VERIFIED ON DISK
@@ -997,36 +1002,6 @@ cross_era_couplings:
       Both machines produced governance-culture pace-layer mismatch stress by distributing
       destabilizing content faster than governance could absorb. Asymmetric:
       social platforms do not depend on the underground trade to function.
-    canon_flag: "[CANON]"
-    causal_kind: associational
-    wave_source: "wave1-cross-era-coupling-typology"
-
-  - id: "cross-era:underground-trade-sublimation-by-wikipedia-2001"
-    target_id: "machine:wikipedia-2001"
-    # parent_machine: DM — VERIFIED ON DISK (t_active_start: 2001)
-    # Wikipedia (DM-Day) renders the underground trade's epistemic-disruption OPP
-    # (the distribution of formerly prohibited knowledge to the reading public)
-    # phenomenologically irrelevant: when all knowledge is freely accessible
-    # online, the structural rationale for a clandestine distribution machine
-    # (prohibition-created demand, price premium, evasion infrastructure) dissolves.
-    # Wikipedia sublimes the underground trade's core function: prohibited-knowledge
-    # distribution becomes unnecessary when there is no prohibition.
-    # Arrow-of-time: temporal_window[0] = max(1750, 2001) = 2001. VALID.
-    kind: sublimation_coupling
-    path_type: semiotic
-    temporal_window: [2001, null]
-    strength: 0.65
-    severity_scalar: 0.60
-    confidence: 0.72
-    observable_signal: >-
-      Wikipedia's free universal access to all formerly-prohibited knowledge renders
-      the underground trade's structural rationale obsolete: when L'An 2440, Système
-      de la nature, and anti-absolutist pamphlets are freely accessible online,
-      the risk-bearing clandestine distribution machine is sublimed. The underground
-      trade's OPP (the only route to prohibited texts) is dissolved by open-access
-      knowledge platforms. Passive obsolescence: Wikipedia does not depend on or
-      extract from the underground trade.
-    programmer_machine_id: null
     canon_flag: "[CANON]"
     causal_kind: associational
     wave_source: "wave1-cross-era-coupling-typology"

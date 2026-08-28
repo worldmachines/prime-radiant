@@ -81,6 +81,103 @@ These rules apply to every card. If your output violates any of these, the super
 - **Every CrossEraCoupling MUST set `path_type` AND `kind`** — orthogonal axes (medium vs. era-phase relation).
 - For `path_type = technological` cross-era couplings, Castells's rule: `programmer_machine_id = null` for `substrate_provision`; `programmer_machine_id ≠ null` for `parasitic_extraction` (newer's engineers deliberately route through older).
 
+### B.3.1 — `temporal_window`: the arrow-of-time check is TWO-SIDED (load-bearing)
+
+**This section exists because a one-sided check generated 200 bad edges.** The escalation-#1
+sweep of 2026-08-27 removed 200 couplings whose window asserted an overlap that never
+happened. Every one of them had been *checked* by its author and marked VALID. The check was
+wrong, it was written into card annotations in a fixed form, and it propagated by being copied
+between cards and prompts.
+
+#### The wrong form — do not use, do not copy
+
+```
+window[0] = max(src.t_active_start, tgt.t_active_start)   → marked VALID
+```
+
+**Why it is wrong: it never consults either END date.** It confirms only that the window opens
+after both machines were born. A window opening in 2020 against a machine that died in 1914
+passes it. It therefore certifies *every* empty window as valid, which is why 200 defects
+survived authoring. The formula appears verbatim as an author's annotation on
+`underground-book-trade-france-1750-1789`, `song-paper-money-jiaozi`, `mali`, `mongol-yuan` and
+others. If you see it on a card you are editing, it is a defect marker — re-derive the window,
+do not trust the VALID.
+
+#### The correct form — use this
+
+```
+window[0] >= max(src.t_active_start, tgt.t_active_start)
+window[0] <= min(src.t_active_end,   tgt.t_active_end)     # nulls treated as open
+```
+
+Both lines, every time. A `null` `t_active_end` means "still running", so it never constrains
+the upper bound; if both ends are null, only the first line binds. If `window[1]` is set it must
+also fall inside the same interval and be `>= window[0]`.
+
+Check the **source** card as well as the target. The 3.v gate originally tested only the target
+side and missed four defects on `cotton-american-south-plantation-1793` and
+`opium-bengal-china-trade-class`, whose own `t_active_end` predated their windows.
+
+#### The exception: kinds that do NOT require simultaneous liveness
+
+The two-sided test applies to **concurrent-interaction kinds** — `substrate_provision`,
+`sublimation_coupling`, `zombie_dependency`, `parasitic_extraction`, `parallel_class`,
+`customer_of`, `financed_by`, `precedes` and the rest of the open vocabulary — where the window
+means *a period during which both machines were simultaneously live*.
+
+It does **not** apply to the **inheritance / succession / descent / template family**, where the
+window means *the moment the inheriting, modelling, or classing happened*. For these, a window
+start that postdates the target's death is the normal case, not an error:
+
+- name-visible: `adapted_inheritance`, `hostile_inheritance`, `template_inheritance`,
+  `weak_inheritance`, `descends_from`, `succeeded_by`, `successor_to_in_spirit`,
+  `succeeds_in_practice`;
+- **name-invisible — the ones a substring test misses**: `modeled_on`,
+  `tool_set_evolution_of`, `instance_of`. The escalation-#1 sweep tested whether the kind name
+  contained inherit/descend/succeed and deleted all three; they were restored. **Test what the
+  relation means, never how its name is spelled.** The list is not closed.
+
+The full statement of both families lives in the block comment above `class Coupling` in
+`src/prime_radiant/schema.py`. No validator enforces this — the check is yours.
+
+#### The inverse error: arguing for a coupling FROM the target's death
+
+The distinguishing test for `substrate_provision`, quoted verbatim from
+`research/01-ontology/cross-era-coupling-typology/findings.md` §1.5:
+
+> ### 1.5 `substrate_provision`
+>
+> **Definition**: The older machine produced outputs that became the foundational substrate for the newer machine's operations. The older machine does not modify itself for the newer machine's benefit; the newer machine's designers assumed its existence as an unquestioned given. The coupling is invisible until breakdown (Bowker/Star's infrastructural inversion).
+>
+> **Sources**: Stiegler (*Technics and Time*, Vol.1) — tertiary retention: prior-era machines deposit durable technical memory objects that condition successor generations as epi-phylogenetic inheritance; Bratton (*The Stack*, 2016) — six-layer planetary computation stack where upper-layer machines (LM) rest on lower-layer infrastructure (MM/DM); Bowker & Star (*Sorting Things Out*, 1999) — installed base; Bryant Path typology (corporeal/technological/energetic/semiotic) as the medium type for substrate provision.
+>
+> **Worked historical example**: DARPA's ARPANET (MM-era public research machine, 1969) providing TCP/IP as substrate for DM-era platform companies. AWS, Google, Meta all run on TCP/IP designed for military/academic use; the MM institutions (DARPA, NSF, public universities) did not modify themselves to serve DM machines — their outputs became invisible substrate. [FROM-WEB: Stiegler; Bratton; Bowker/Star]
+>
+> **Observable signal**: The newer machine has no substitute path for the older machine's outputs; disruption halts the newer machine immediately (Bowker/Star's infrastructural inversion event). Coupling is otherwise transparent. Stiegler: tertiary retentions "transmitted not by genes but by generations."
+>
+> **Distinguishing test vs. `zombie_dependency`**: Substrate_provision = older machine still FUNCTIONAL. Zombie_dependency = older machine FAILING to reproduce its conditions. Ask: is the older machine healthy or decaying?
+
+**STILL FUNCTIONAL.** "Long dissolved" therefore *disqualifies* `substrate_provision`; it does
+not select it. `zombie_dependency` is the kind for an older machine that persists while failing,
+and it too needs the older machine to be *standing*. A machine that is simply gone supports
+neither: what it did was **bequeath**, and a bequest belongs on an inheritance-family kind, whose
+window may legitimately postdate the antecedent's end.
+
+The sweep found three place cards arguing the exact inverse, in near-identical words:
+
+- `bangalore-bengaluru-1990-2025` → British Empire: *"the Empire gains nothing from present-day
+  Bengaluru and the cantonment administration is long dissolved, which is exactly what
+  substrate_provision names."*
+- `nairobi-2000-2025` → British Empire: *"Britain gains nothing from present-day Nairobi and the
+  protectorate apparatus is long dissolved."*
+- `jakarta-1990-2025` → VOC: *"…does not functionally NEED the VOC's institutional apparatus
+  (which is centuries defunct)…, which is exactly what substrate_provision names."*
+
+Three cards phrasing one error identically is a **shared-prompt defect, not three independent
+judgements** — which is why the §1.5 test is quoted above in full, so the correct wording is what
+gets regenerated. When you find yourself writing "the older machine is long gone, which is
+exactly what `substrate_provision` names", you have inverted the test: pick an inheritance kind.
+
 ### B.4 — Provenance is per-attribute
 
 - Every `StateVariable`, `Coupling`, `CrossEraCoupling`, `Throughput`, `Snapshot`: must carry `canon_flag ∈ {[CANON] | [EXTRAP] | [CANON-framing; EXTRAP-threshold]}` AND `sources: list[SourceCitation]` AND `confidence: float ∈ [0.0, 1.0]` AND `wave_source: str` (the brief/wave this field came from).
@@ -720,6 +817,22 @@ Author Machine Cards for: <SEED CONCEPT LIST>. Each card class-first (classes by
      tool_set_evolution_of, mutualistic_coupling). mutualistic_coupling is symmetric (both reinforce);
      adapted_inheritance is asymmetric (older serves newer).
    - Set path_type AND kind (orthogonal axes).
+   - TEMPORAL_WINDOW — TWO-SIDED CHECK, BOTH LINES, EVERY TIME (see §B.3.1):
+        window[0] >= max(src.t_active_start, tgt.t_active_start)
+        window[0] <= min(src.t_active_end,   tgt.t_active_end)     # nulls treated as open
+     The one-sided form `window[0] = max(src.t_active_start, tgt.t_active_start) → VALID` is
+     WRONG: it never consults either end date, so it certifies every empty window as valid.
+     That formula produced all 200 empty-window defects removed in the 2026-08-27 sweep.
+     Check the SOURCE card's end date as well as the target's.
+     EXEMPT: the inheritance/succession/descent/template family, whose window marks the moment
+     of inheritance rather than a co-liveness period, and MAY postdate the target's end —
+     including `modeled_on`, `tool_set_evolution_of` and `instance_of`, whose names carry no
+     inherit/descend/succeed token. Test the relation's meaning, not the spelling of its kind.
+   - substrate_provision requires the older machine STILL FUNCTIONAL (typology §1.5);
+     zombie_dependency is for one persisting while failing. NEVER argue for either kind FROM
+     the older machine being dead ("long dissolved, which is exactly what substrate_provision
+     names" is the inverse of the test). A machine that is gone bequeathed — use an
+     inheritance-family kind.
 5. PHASE-SNAPSHOTS: 2–4 per card typical. Each is a `(era, phase, year_range)` slice with state_variables,
    regime, and (optional) Brander/Dator/Tetlock fields.
 6. LINEAGE: spawn a new card iff ≥2 typology_break_pattern values fire OR output_category_replacement alone fires.
@@ -771,6 +884,13 @@ Run through this for every card. The list is short on purpose — these are the 
 4. **`motor` matches era**: MM=pull, DM=push/flywheel, LM=null.
 5. **`regime` matches era**: MM=complicated, DM=complex, LM=chaotic.
 6. **Cross-era couplings**: DM≥1, LM≥3. Each has `kind` AND `path_type` set.
+   **`temporal_window` two-sided check** (§B.3.1): for every concurrent-interaction kind,
+   `window[0] >= max(src.t_active_start, tgt.t_active_start)` **AND**
+   `window[0] <= min(src.t_active_end, tgt.t_active_end)` (nulls treated as open). Check the
+   SOURCE card's end date too, not only the target's. The one-sided `max(...)` form alone is
+   wrong — it never reads an end date. Skip the check only for the
+   inheritance/succession/descent/template family, including `modeled_on`,
+   `tool_set_evolution_of` and `instance_of`, whose names do not say so.
 7. **Provenance**: every state_var/coupling has `canon_flag`, `sources`, `confidence`, `wave_source`.
 8. **Lineage**: if `successor_of` non-empty, then `identity_lineage_id`, `succession_type`, `typology_break_pattern` all set.
 9. **`gravitational_type` NOT set directly** (derived; let the engine compute).
@@ -815,6 +935,9 @@ Run through this for every card. The list is short on purpose — these are the 
 | P28 | Using SuccessionType `proletarianization_terminus` for ordinary obsolescence | Reserved for the Stiegler-specific case: lineage terminates while artifact persists, because no living competence re-internalizes (LM-distinctive). Use `vestigial` for plain Dusk persistence; `proletarianization_terminus` only when the mechanism is inscribed-technical-memory failing to re-enter living practice. |
 | P29 | Using a `SuccessionType` value as a `CrossEraCouplingKind` (or vice versa) | These are distinct closed enums living on different schema slots. **`SuccessionType` (`schema_v0.1.md §11.20`, 9 values: substitution, adaptation, hostile_takeover, branching, merger, vestigial, crypto_continuation, de_alignment_reconfig, proletarianization_terminus) goes on a `successor_of` lineage edge between cards in a lineage cluster.** **`CrossEraCouplingKind` (`schema_v0.1.md §11.19`, 10 values: zombie_dependency, adapted_inheritance, hostile_inheritance, parasitic_extraction, substrate_provision, sublimation_coupling, black_hole_dependency, withholds_from, tool_set_evolution_of, mutualistic_coupling) goes on a CrossEraCoupling.kind field describing a typed era-spanning edge.** Common confusion: when a newer machine renders an older one passively obsolete (newer doesn't depend on or extract from older; older becomes irrelevant) the CROSS-ERA COUPLING KIND is `sublimation_coupling`, NOT `substitution`. `substitution` would apply only if the two are in the same lineage cluster and the newer replaces the older as a successor. **Empirical observation 2026-05-24**: even Opus has been observed making this slip on Wikipedia → Encyclopaedia Britannica; double-check by asking "is the target in my lineage cluster?" — if no, it's a CrossEraCouplingKind, not a SuccessionType. |
 | P30 | Missing or malformed `## Tensions` heading in `description` | Every card needs 2–4 items in the exact §B.14 format (`kind` from the 5-value enum, `counterparty`, `claim`, `rupture_signal`, `phase`). `rupture_signal` must be phrased as an observable that could be checked against the record — not a vague trend statement. |
+| P31 | One-sided arrow-of-time check: `window[0] = max(src.t_active_start, tgt.t_active_start) → VALID` | **This formula never consults either END date and certifies every empty window as valid.** It generated all 200 empty-window defects escalation #1 removed on 2026-08-27, and appears verbatim on `underground-book-trade-france-1750-1789`, `song-paper-money-jiaozi`, `mali`, `mongol-yuan` and others because it was copied between cards and prompts. Use the two-sided form: `window[0] >= max(src.t_active_start, tgt.t_active_start)` AND `window[0] <= min(src.t_active_end, tgt.t_active_end)` (nulls open). Check the source card's end date, not just the target's. Full rule: §B.3.1. |
+| P32 | Arguing FOR `substrate_provision` from the target being dead — "long dissolved, which is exactly what substrate_provision names" | The inverse of the test. §1.5 of the coupling typology: substrate_provision requires the older machine **STILL FUNCTIONAL**; `zombie_dependency` covers one that persists while failing. A machine that is gone supports neither — it **bequeathed**, and a bequest goes on an inheritance-family kind, whose window may legitimately postdate the antecedent's end. Three place cards (`bangalore-bengaluru-1990-2025`, `nairobi-2000-2025`, `jakarta-1990-2025`) made this error in near-identical words, which is a shared-prompt defect rather than three judgements. §1.5 is quoted verbatim in §B.3.1 so the correct wording is what regenerates. |
+| P33 | Sweeping or "fixing" a coupling because its `kind` name lacks an inherit/descend/succeed token | Test the SEMANTICS: does this relation require both machines alive at once? `modeled_on`, `tool_set_evolution_of` and `instance_of` do not, and a name-substring sweep deleted all three on 2026-08-27 before they were restored. The family list in `schema.py`'s `class Coupling` block comment is not closed. |
 
 ---
 

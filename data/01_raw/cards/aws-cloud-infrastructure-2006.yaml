@@ -55,6 +55,33 @@ description: >
   filings (AWS segment 2015-2024); Cushing, "AWS: How Amazon Built One of the Largest Cloud
   Infrastructures Ever" (2020); Smil, Energy and Civilization (2017); IEA Electricity 2024.
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Two cross-era
+  couplings were removed, both opening a 2006 window on a target that had already ended; the
+  typology's distinguishing test for substrate_provision is that the older machine is STILL
+  FUNCTIONAL (research/01-ontology/cross-era-coupling-typology/findings.md §1.5).
+  machine:bell-system-att-1876 [substrate_provision, window 2006-null; target t_active_end
+  1984] — the most substantive loss in this card, carried at [CANON] 0.88 and flagged by its
+  own annotation as load-bearing for the Wave-7 H1 cross-era validation scorecard. Its four
+  substrate dimensions are all real and none has a substitute path: every server here runs
+  Linux, descending from Bell Labs UNIX (1969) through BSD to Linux (1991); every data
+  centre is built on transistor-based CMOS silicon descending from the Bell Labs transistor
+  (1947); every network protocol implements Shannon information theory (1948) for error
+  correction, compression and channel coding; and the long-haul fibre backbone follows AT&T
+  right-of-way corridors. What is wrong is only the temporal claim: the Bell System was
+  broken up in 1984, twenty-two years before this window opens, so the substrate arrived as
+  inheritance from a dissolved machine rather than provision by a live one. The mirror edge
+  on machine:bell-system-att-1876 was removed in the same sweep for the same reason, and
+  both should be re-encoded on an inheritance-family kind, whose windows may legitimately
+  postdate the antecedent's end, or against the successor AT&T entity.
+  machine:central-bank-boe-gold-1844 [substrate_provision, window 2006-null; target
+  t_active_end 1971] — already at [EXTRAP-strength] 0.52 with the author's own note that the
+  causal chain runs through four or more intermediary institutions: this machine's $80-100B
+  annual capex financing relies on corporate bond markets and credit facilities whose trust
+  norms (audited accounts, credit ratings, bond covenants) descend from the post-1844
+  regulated-banking era, and its pay-as-you-go billing settles through that same
+  regulated-banking substrate. The descent is plausible but the gold-standard machine ended
+  in 1971, and the live settlement rails belong to its successors.
+
     ## Tensions
     - kind: zombie_load_bearing
       counterparty: machine:national-electrical-grid-insull-1882
@@ -485,33 +512,6 @@ couplings:
 # P29 CRITICAL: all kind values below are CrossEraCouplingKind (10 values), NOT SuccessionType.
 # `substrate_jump` does NOT appear here — it is transition_pathway on the Machine above.
 cross_era_couplings:
-  - id: cross_era:aws-substrate-provision-bell-system
-    target_id: machine:bell-system-att-1876
-    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
-    # H1 scorecard load-bearing: Bell Labs UNIX+transistor+information-theory → AWS substrate.
-    # (a) Every AWS server runs Linux (Bell Labs UNIX 1969 → BSD → Linux 1991).
-    # (b) Every AWS datacenter built on transistor-based silicon (Bell Labs transistor 1947).
-    # (c) Every AWS network protocol implements Shannon information theory (1948).
-    # (d) AT&T long-haul fiber corridor heritage underlies internet backbone AWS routes on.
-    kind: substrate_provision
-    path_type: technological
-    temporal_window: [2006, null]
-    strength: 0.92
-    severity_scalar: 0.90
-    confidence: 0.88
-    observable_signal: >
-      Every AWS server OS is Linux (UNIX lineage: Bell Labs 1969 → BSD → Linux 1991). Every AWS
-      datacenter is built on transistor-based CMOS silicon (Bell Labs transistor 1947 → IC → modern
-      node). Every AWS network protocol implements Shannon information theory (error-correction,
-      compression, channel coding). AT&T right-of-way fiber corridors carry the backbone traffic
-      AWS routes on. No substitute path exists for any of these four substrate dimensions at
-      DM-platform scale. Wave-7 H1 scorecard confirmed substrate_provision coupling.
-    programmer_machine_id: null
-    # substrate_provision → programmer_machine_id=null per Castells rule §B.3
-    canon_flag: "[CANON]"
-    causal_kind: structural
-    wave_source: wave1-cross-era-coupling-typology
-
   - id: cross_era:aws-substrate-provision-electrical-grid
     target_id: machine:national-electrical-grid-insull-1882
     # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
@@ -562,30 +562,6 @@ cross_era_couplings:
   # same-era cross-era couplings. The relation has been downgraded to an intra-era
   # Coupling in the `couplings:` block above (`coupling:aws-adapted-inheritance-jsc-platform`).
   # Cross-era couplings here target MM machines only.
-
-  - id: cross_era:aws-substrate-provision-boe-gold
-    target_id: machine:central-bank-boe-gold-1844
-    # ON DISK. parent_machine: MM — VERIFIED ≠ DM.
-    # Optional but defensible: AWS billing + financial-infrastructure trust is built on
-    # the BoE-Gold-era regulated-banking substrate (SWIFT, correspondent banking, credit
-    # markets for $80-100B capex financing). Lower confidence; [EXTRAP-strength].
-    kind: substrate_provision
-    path_type: semiotic
-    temporal_window: [2006, null]
-    strength: 0.55
-    severity_scalar: 0.45
-    confidence: 0.52
-    observable_signal: >
-      [EXTRAP] AWS's $80-100B/yr capex financing relies on corporate bond markets and credit
-      facilities whose institutional trust norms (audited accounts, credit ratings, bond
-      covenants) descend from the BoE-Gold-standard regulated-banking era (1844+). AWS billing
-      (pay-as-you-go; credit-card-based) is ultimately settled through the regulated-banking
-      substrate that BoE-Gold institutionalized. The causal chain is long (4+ intermediary
-      institutions); confidence is low.
-    programmer_machine_id: null
-    canon_flag: "[CANON-framing; EXTRAP-strength]"
-    causal_kind: associational
-    wave_source: wave1-cross-era-coupling-typology
 
 # ---- 3.10 state variables ----
 state_variables:

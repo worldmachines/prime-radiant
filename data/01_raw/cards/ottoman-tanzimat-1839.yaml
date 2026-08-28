@@ -51,6 +51,28 @@ description: >-
   Ottoman Empire 1856–1876 (1963); Hanioğlu, A Brief History of the Late Ottoman Empire (2008);
   Quataert, The Ottoman Empire 1700–1922 (2005).
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Two couplings were
+  removed. machine:french-revolutionary-state-1789 [legal_code_import_from, window
+  1850-1876; target t_active_end 1799] — carried at [CANON] 0.88, and the underlying fact is
+  not in doubt: the Tanzimat's codification programme imported French codified law, the 1850
+  Ottoman Commercial Code following the French commercial code closely. The window sits
+  inside this card's own span, so the defect is entirely on the target side — the
+  Revolutionary state had been gone for fifty-one years when the importing happened.
+  RE-ENCODING CANDIDATE with a target correction: what the Tanzimat drafters actually worked
+  from were the Napoleonic codes, the Revolution's legal settlement as carried by its
+  successor French states, so machine:napoleonic-code-1804 is the right target and its
+  window overlaps this card cleanly. machine:eu-gdpr-regulatory-apparatus-2018 [cross-era
+  substrate_provision, window 2018-null; this card ends 1876] — already at [EXTRAP] 0.38,
+  and its own signal sets out a transmission chain so long that it defeats the kind:
+  Tanzimat, then the Ataturk legal reforms of 1924-1934 adopting the Swiss Civil Code, then
+  the European Convention on Human Rights of 1950 which Turkey signed in 1954, then the EU
+  Charter of Fundamental Rights, then the GDPR. The claim is that Tanzimat's legal-equality
+  codification logic — universal legal personhood irrespective of religious or communal
+  identity, and codified commercial law as a sovereignty signal — is a distant ancestor of
+  the GDPR's universal-rights framing. Distant ancestry is not substrate provision, whose
+  distinguishing test is that the older machine is STILL FUNCTIONAL (typology findings
+  §1.5).
+
     ## Tensions
     - kind: legitimacy_debt
       counterparty: machine:british-empire-state-machine-1815
@@ -395,16 +417,6 @@ couplings:
     temporal_window: [1839, 1876]
     wave_source: wave9-atlas-mm38-tanzimat
 
-  - id: coupling:tanzimat-legal-code-import-from-french-state
-    target_id: machine:french-revolutionary-state-1789   # [STUB-target] Batch-2 hand-curated
-    kind: legal_code_import_from     # Commercial Code 1850; Penal Code 1858 derived from French Code de Commerce + Code pénal
-    strength: 0.85
-    canon_flag: '[CANON]'
-    confidence: 0.88
-    causal_kind: structural
-    temporal_window: [1850, 1876]
-    wave_source: wave9-atlas-mm38-tanzimat
-
   - id: coupling:tanzimat-attempted-compliance-with-westphalian
     target_id: machine:westphalian-nation-state-1648     # [STUB-target] Batch-2 hand-curated
     kind: attempted_compliance_with  # Tanzimat as explicit attempt to meet Westphalian sovereignty norms; Osmanlılık civic identity modeled on nation-state logic
@@ -436,28 +448,7 @@ couplings:
     wave_source: wave9-atlas-mm38-tanzimat
 
 # ---- cross-era couplings (MM → DM forward links) ----
-cross_era_couplings:
-  - id: cross-era:tanzimat-substrate-provision-eu-gdpr
-    target_id: machine:eu-gdpr-regulatory-apparatus-2018
-    kind: substrate_provision
-    path_type: semiotic              # Tanzimat legal-modernization template echoes in European "Brussels Effect" — legal-equality codification logic persists as semiotic substrate
-    temporal_window: [2018, null]
-    strength: 0.38
-    confidence: 0.38
-    canon_flag: '[EXTRAP]'
-    observable_signal: >-
-      Tanzimat's legal-equality codification logic (universal legal personhood regardless of
-      religious/communal identity; codified commercial law as sovereignty signal) is a distant
-      ancestor of the EU's GDPR universal-rights framing. The transmission chain is long and
-      indirect: Tanzimat → Turkish Republic Atatürk legal reforms (1924-1934, adopted Swiss
-      Civil Code) → European Convention on Human Rights 1950 (Turkey signatory 1954) → EU
-      Charter of Fundamental Rights → GDPR. The legal grammar of universal-individual-rights
-      as sovereignty compliance norm is the semiotic substrate. [EXTRAP]: confidence < 0.5;
-      long causal chain with multiple intermediate regime discontinuities; weak coupling.
-    programmer_machine_id: null      # substrate_provision → null per Castells §9.2
-    causal_kind: associational
-    wave_source: wave9-atlas-mm38-tanzimat
-
+cross_era_couplings: []
 # ---- phase snapshots (2 snapshots per Constraint 10) ----
 phase_snapshots:
   - id: snapshot-mm-day-early-1839-1856

@@ -89,6 +89,31 @@ description: |
   reason Zoom calls drain your energy," BBC Worklife (2020), reporting Gianpiero Petriglieri's
   analysis of Zoom fatigue.
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Two cross-era
+  couplings were removed, both pointing at machine:bell-system-att-1876, whose t_active_end
+  is 1984 — thirty-five years before the earlier window opens. They were a deliberate pair,
+  and the pairing is the most careful piece of modelling in this card, so both are recorded
+  in full. machine:bell-system-att-1876 [sublimation_coupling, window 2020-null] — carried
+  at [CANON] 0.78: video-first packet-switched telepresence renders the switched-voice
+  network's synchronous-business-communication OPP structurally irrelevant for a growing
+  share of professional real-time interaction from 2020, with enterprise conferencing-bridge
+  and long-distance-minute usage shifting decisively to video and "let's hop on a Zoom"
+  displacing "give me a call" as the default coordination idiom in the sectors most exposed
+  to the 2020 shock. machine:bell-system-att-1876 [zombie_dependency, window 2019-null] —
+  carried at [CANON] 0.70: Zoom Phone, launched January 2019, and dial-in conferencing
+  numbers still require interconnection with the public switched telephone network and its
+  common-carrier numbering plan, and this machine cannot independently reproduce
+  telephone-number-based reachability for anyone joining by dialling rather than clicking.
+  The annotation explains why both were needed on one target — the platform sublimates the
+  voice-call OPP for its link-joining case while remaining zombie-dependent on the same
+  substrate for its telephone-numbered edge — and that reasoning is sound. What both get
+  wrong is the counterparty. The PSTN, the numbering plan and the interconnection
+  obligations are all live, but they are operated by the post-1984 successor carriers and
+  their regulators, not by the Bell System, which the divestiture ended; and the sublimation
+  edge's own signal says the network "persists as an energetic zombie", which is a
+  description of those successors. Both should be restored against whichever card models the
+  post-divestiture telephone network.
+
   ## Tensions
   - kind: heretic_incubation
     counterparty: "Cisco WebEx (Yuan's employer 1997-2011; no dedicated Machine Card on disk —
@@ -456,49 +481,6 @@ couplings:
 # P29 CHECK: all four kind values are CrossEraCouplingKind (10 values, §11.19), verified against
 # the enum, not SuccessionType (this card sets no succession_type; successor_of is empty).
 cross_era_couplings:
-  - id: cross_era:zoom-sublimation-bell-system-att
-    target_id: machine:bell-system-att-1876    # ON DISK; parent_machine: MM
-    kind: sublimation_coupling
-    path_type: technological    # circuit-switched voice call -> packet-switched video session
-    temporal_window: [2020, null]    # pandemic-scale tipping point for the sublimation to bite
-    strength: 0.80
-    severity_scalar: 0.65
-    confidence: 0.78
-    observable_signal: >-
-      Zoom's video-first, packet-switched telepresence renders the MM common-carrier switched-voice
-      network's synchronous-business-communication OPP structurally irrelevant for a growing share
-      of professional real-time interaction from 2020 onward: enterprise conferencing-bridge and
-      long-distance-minute usage patterns shift decisively toward video-first platforms, and
-      "let's hop on a Zoom" displaces "give me a call" as the default synchronous-coordination
-      idiom across the sectors most exposed to the 2020 shock. The switched-telephone network
-      persists as an energetic zombie (numbered reachability, emergency calling, legacy PBX
-      systems) but no longer organizes the default mode of scheduled business communication for
-      Zoom's core enterprise user base. This is the single most load-bearing coupling on this card.
-    programmer_machine_id: null    # sublimation_coupling: null
-    canon_flag: "[CANON]"
-    causal_kind: structural
-    wave_source: wave-1-cross-era-coupling-typology
-
-  - id: cross_era:zoom-zombie-dependency-bell-system-att-pstn
-    target_id: machine:bell-system-att-1876    # ON DISK; parent_machine: MM
-    kind: zombie_dependency
-    path_type: technological
-    temporal_window: [2019, null]    # Zoom Phone launched January 2019
-    strength: 0.40
-    confidence: 0.70
-    observable_signal: >-
-      Zoom Phone (launched January 2019) and dial-in conferencing numbers still require
-      interconnection with the public switched telephone network and its common-carrier-lineage
-      numbering plan; Zoom cannot independently reproduce telephone-number-based reachability for
-      any participant joining by dialing a phone number rather than clicking a link. Multi-coupling
-      on the same target_id (paired with the sublimation_coupling entry above) captures two
-      distinct mechanisms: Zoom sublimates the voice-call OPP for its core link-joining use case
-      while remaining zombie-dependent on the same MM substrate for its telephone-numbered edge.
-    programmer_machine_id: null    # zombie_dependency: null
-    canon_flag: "[CANON]"
-    causal_kind: structural
-    wave_source: wave-1-cross-era-coupling-typology
-
   - id: cross_era:zoom-sublimation-us-interstate-highway-system
     target_id: machine:us-interstate-highway-system-1956    # ON DISK; parent_machine: MM
     kind: sublimation_coupling

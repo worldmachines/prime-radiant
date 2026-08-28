@@ -54,6 +54,36 @@ description: >-
   Divergence (2000); Mitter, Forgotten Ally (2013); Fairbank + Goldman, China: A New
   History (1992/2006); Feuerwerker, China's Early Industrialization (1958).
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Three couplings were
+  removed. machine:east-india-company-1600 [extraction_coupling_with, window 1861-1949] —
+  the target's t_active_end is 1858, three years before this card's own start, so no legal
+  window exists in either direction. The deleted edge's annotation records a previous repair
+  attempt under §8.1 that widened the window to this machine's own lifespan; that fixed the
+  source-side violation and created the target-side one, which is why the edge could not be
+  repaired again and had to be removed. The same annotation states the case plainly: "the
+  coupling is retrospective-legacy not direct coexistence" — an author's own admission that
+  this was never a coupling. The history is real and is preserved here: the structural
+  byproducts of EIC-era opium extraction — silver drain, treaty-port extraterritoriality,
+  and the foreign-debt spiral — persisted as load-bearing constraints on Qing modernization
+  long after the Company itself dissolved in 1858, its extractive infrastructure continuing
+  under direct Crown administration. RE-ENCODING CANDIDATE: the correct target is whichever
+  card models the Crown-administered British India that inherited that apparatus, which was
+  live across this card's whole span, rather than the Company that had already ended.
+  machine:chinese-ai-labs-collective-2023 [cross-era substrate_provision, window 2023-null]
+  and machine:belt-road-infrastructure-initiative-2013 [cross-era substrate_provision,
+  window 2013-null] — both assert that the Qing/Republican modernization grammar is the
+  semiotic substrate of contemporary Chinese state projects: state-directed technological
+  catch-up under external existential pressure, appropriated foreign technology as input,
+  national sovereignty as telos, and the provincial state-enterprise as organizational
+  vehicle, with Li Hongzhang's China Merchants Steam Navigation Company as the ancestor of
+  policy-bank financing through CDB and EXIM, and infrastructure-as-sovereignty running from
+  Qing railway and telegraph to modern rail, port and fibre. Both are substantive claims and
+  both name their own mediation — the AI edge sets out the chain as Qing New Policies
+  1901-1911, then Republican modernization, then Deng's Four Modernizations, then the
+  present. That mediation is the problem: substrate_provision requires the older machine to
+  be still functional (typology findings §1.5), and this one ended in 1949. Either edge
+  would be sound hung off a post-1949 Chinese state card.
+
     ## Tensions
     - kind: telos_flow_contradiction
       counterparty: machine:meiji-japanese-state-1868
@@ -394,24 +424,6 @@ couplings:
     temporal_window: [1861, 1949]
     wave_source: wave9-atlas-mm37-qing
 
-  - id: coupling:qing-extraction-from-east-india-company
-    target_id: machine:east-india-company-1600
-    kind: extraction_coupling_with    # residual-extraction legacy: Self-Strengthening Movement (1861+) reckoned with
-                                      # the structural byproducts of EIC-era opium extraction (silver drain,
-                                      # treaty-port extraterritoriality, foreign-debt spiral) that persisted as
-                                      # load-bearing constraints on Qing modernization. EIC itself dissolved 1858
-                                      # but its extractive infrastructure (opium trade, treaty ports) continued
-                                      # under Crown; the coupling is retrospective-legacy not direct coexistence.
-                                      # §8.1 fix: t_from widened to 1861 (this card's t_active_start); EIC is the
-                                      # target so t_from < EIC.t_active_end (1858) is the §8.1 src violation; fixed
-                                      # by moving window to this machine's own lifespan [1861,1949].
-    strength: 0.78
-    canon_flag: '[CANON]'
-    confidence: 0.72                  # reduced: retrospective-legacy reframe has lower certainty than direct coexistence
-    causal_kind: structural
-    temporal_window: [1861, 1949]     # this machine's full lifespan; EIC's extractive legacy as ongoing structural constraint
-    wave_source: wave9-atlas-mm37-qing
-
   - id: coupling:qing-contrast-case-meiji
     target_id: machine:meiji-japanese-state-1868
     kind: contrast_case_with          # intra-era MM-MM; 1895 Sino-Japanese War symbolic failure; Qing/Meiji as contrast pair
@@ -433,51 +445,7 @@ couplings:
     wave_source: wave9-atlas-mm37-qing
 
 # ---- cross-era couplings (MM → DM forward links) ----
-cross_era_couplings:
-  - id: cross-era:qing-substrate-provision-chinese-ai-labs
-    target_id: machine:chinese-ai-labs-collective-2023
-    kind: substrate_provision
-    path_type: semiotic               # Chinese-state-modernization template: state-directed technological catch-up under existential pressure; Ti-Yong grammar persists as semiotic substrate
-    temporal_window: [2023, null]     # Deng Xiaoping Four Modernizations as transmission; structural continuity with Qing modernization telos
-    strength: 0.62
-    confidence: 0.55
-    canon_flag: '[CANON-framing; EXTRAP-threshold]'
-    observable_signal: >-
-      The Chinese AI-lab ecosystem (Baidu, Huawei AI, ByteDance) operates under the same
-      structural grammar as Qing modernization: state-directed technological catch-up under
-      Western-US existential pressure; licensed/appropriated foreign technology as input;
-      national sovereignty as telos; provincial-enterprise hybrid as organizational form.
-      The 2017 AI Development Plan and Made in China 2025 explicitly invoke national-
-      modernization framing traceable to the Qing Ti-Yong template. The intermediate
-      transmission chain: Qing New Policies 1901-1911 → Republican modernization →
-      PRC Four Modernizations → Xi-era tech nationalism. Semiotic substrate provision:
-      the modernization-under-pressure grammar persists through regime change.
-      [EXTRAP]: causal chain crosses regime discontinuities; confidence 0.55.
-    programmer_machine_id: null       # substrate_provision → null per Castells §9.2
-    causal_kind: associational
-    wave_source: wave9-atlas-mm37-qing
-
-  - id: cross-era:qing-substrate-provision-bri
-    target_id: machine:belt-road-infrastructure-initiative-2013
-    kind: substrate_provision
-    path_type: semiotic               # BRI as modern post-Qing Chinese-state-modernization extension; railway-and-telegraph logic inherits Qing infrastructure-as-sovereignty grammar
-    temporal_window: [2013, null]
-    strength: 0.55
-    confidence: 0.50
-    canon_flag: '[EXTRAP]'
-    observable_signal: >-
-      The Belt and Road Initiative replicates the Qing/Republican modernization logic of
-      infrastructure-as-sovereignty projection: railways, ports, and telegraph (Qing era)
-      mapped to modern rail, port, and fiber-optic infrastructure. The BRI's state-directed
-      financing via policy banks (CDB, EXIM) mirrors the Qing reliance on provincial
-      state-enterprise (Li Hongzhang's China Merchants Steam Navigation Co.) as
-      modernization vehicle. The grammar of infrastructure-led geopolitical positioning
-      under external pressure is the semiotic substrate inherited from Qing precedent.
-      [EXTRAP]: confidence at threshold; long transmission chain through regime discontinuity.
-    programmer_machine_id: null
-    causal_kind: associational
-    wave_source: wave9-atlas-mm37-qing
-
+cross_era_couplings: []
 # ---- phase snapshots (3 per Constraint 10) ----
 phase_snapshots:
   - id: snapshot-mm-day-early-1861-1895
