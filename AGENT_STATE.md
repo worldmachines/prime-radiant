@@ -72,8 +72,12 @@ CARD MODELS, not the end of the city — say so in place-card notes.
     [`375f838`]
   - transition-towns, underground-book-trade-france, underwood-tariff,
     university-medieval-bologna, wikihouse, zoom, antwerp, nairobi (16)
+    [`dbfd666`]
+  - aksum, amsterdam-bourse, argument-of-progress, asml, bank-of-amsterdam,
+    bioregional-permaculture, bioregional-rewilding, blackrock-vanguard,
+    brics, british-empire, buen-vivir, chatgpt (12)
 
-Group B: 200 -> 93. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 81. From here cards are almost all single-edge; batch 12+. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
