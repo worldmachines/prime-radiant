@@ -148,7 +148,16 @@ Then: session close gate — full-collection validate, sanity greps, Opus judge 
 new cards (≥6/7 dims, zero hard-fails), fix or flag, update `phase-1-TODO-cards/STATUS.md`, final
 commit deletes this file.
 
-## STANDING USER DIRECTIVE (2026-08-27)
+## ⛔ SUPERSEDED — CARD AUTHORING IS PAUSED (user directive, 2026-08-27, later in session)
+
+**The autonomous card chain below is CANCELLED.** After the escalation-#1 repair lands and 3.v
+merges, work STOPS. The next work is `docs/PLAN_PROVENANCE_AND_GRAPH.md`, not more cards. Card
+authoring resumes only after those tools are implemented, tested and verified. The 5-hour sentinel
+Monitors have been stopped and must NOT be re-armed for authoring. Read
+`docs/HANDOFF_2026-08-27.md` first. Everything below is retained as the record of how the session
+ran, not as instructions.
+
+## STANDING USER DIRECTIVE (2026-08-27) — SUPERSEDED, see above
 
 > "keep going through SB4 and SB5 and continue till all cards are complete or until i
 > interrupt, use the 5h reset windows to continue"
