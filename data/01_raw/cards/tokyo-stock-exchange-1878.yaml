@@ -48,6 +48,31 @@ description: >-
   (1992); Stock Exchange Ordinance 1878 (Kabushiki-Torisho Jorei); Securities and Exchange Law
   1949 (Japan).
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Two couplings were
+  removed. machine:amsterdam-bourse-1602 [precedes, window 1878-1795; target t_active_end
+  1795] — this edge carried three separate defects and its own annotations document all of
+  them. The window is INVERTED, opening in 1878 and closing in 1795, because the author
+  capped the end at the target's death and the start at this card's birth, which is a direct
+  demonstration that no legal window exists. The direction is wrong: the edge asserts that
+  this machine precedes the Amsterdam Bourse, while the Bourse was founded 276 years earlier
+  and, as the annotation says, this is a "historical-template coupling only". And the id and
+  the kind disagree — the id reads tse-parallel-class-amsterdam-bourse while the kind is
+  `precedes`. The real relation is that this exchange was modelled on the organized-exchange
+  form the Bourse established, which is a descent claim and belongs on an inheritance-family
+  kind, whose window may legitimately postdate the antecedent's end. Note that
+  machine:london-stock-exchange-1801 carried a near-identical inverted-direction edge to the
+  same target, removed in the same sweep. machine:stablecoin-issuer-class [cross-era
+  substrate_provision, window 2014-null; this card ends 2013] — already at [EXTRAP] 0.40,
+  missing a legal window by a single year. The claim is that this exchange's institutional
+  form across 1878-2013, and its regulatory successor's, established the semiotic-legal
+  template for Japanese securities oversight, with the era's Ministry of Finance supervision
+  and listing rules becoming the substrate for the FSA's digital-asset and stablecoin
+  framework from 2017. The edge's own annotation names the correct fix and it is not a
+  window adjustment: "[STUB] — a machine:japan-exchange-group-2013 DM-Day card would be a
+  stronger cross-era target; not on disk as of 2026-06-02." The edge id likewise names
+  japan-exchange-group while the target_id names the stablecoin class, so the edge should be
+  reconstructed against the successor card once one exists, not re-windowed.
+
     ## Tensions
     - kind: telos_flow_contradiction
       counterparty: machine:meiji-japanese-state-1868
@@ -330,41 +355,11 @@ couplings:
     wave_source: "wave7-1.7a"
     # note: TSE and NYSE are parallel instantiations of the organized-exchange class; post-1949 TSE explicitly modelled on NYSE/SEC framework
 
-  - id: coupling:tse-parallel-class-amsterdam-bourse
-    target_id: machine:amsterdam-bourse-1602
-    kind: precedes
-    strength: 0.40
-    canon_flag: "[CANON]"
-    confidence: 0.55
-    causal_kind: associational
-    temporal_window: [1878, 1795]   # amsterdam-bourse t_active_end=1795; temporal_window[1] capped at 1795 (before TSE)
-    wave_source: "wave7-1.7a"
-    # note: Amsterdam Bourse t_active_end=1795 predates TSE founding; historical-template coupling only; weak associational
-
 # --- cross-era couplings (MM → DM; 1 required; this card is MM so these are optional but useful) ---
 # TSE is MM; DM-Day targets needed. Note: no confirmed DM exchange/financial cards on disk from search.
 # Using a weak [EXTRAP] coupling to the stablecoin-issuer (on disk via amsterdam-bourse cross-era chain).
 # [STUB]: no DM-era Japan-specific financial card on disk to couple to; flagging for later authoring.
-cross_era_couplings:
-  - id: cross-era:tse-substrate-provision-japan-exchange-group
-    target_id: machine:stablecoin-issuer-class
-    kind: substrate_provision
-    path_type: semiotic
-    temporal_window: [2014, null]
-    strength: 0.35
-    confidence: 0.40
-    canon_flag: "[EXTRAP]"
-    observable_signal: >-
-      The TSE institutional form (1878–2013) and its regulatory successor (JPX) established the
-      semiotic-legal template for Japanese securities market oversight; TSE-era MOF supervision
-      and JSX listing rules became the substrate for Japan FSA's digital-asset/stablecoin
-      oversight framework (2017+). Connection is weak and mediated through several successors;
-      [EXTRAP] confidence < 0.5. Note: [STUB] — a machine:japan-exchange-group-2013 DM-Day card
-      would be a stronger cross-era target; not on disk as of 2026-06-02.
-    programmer_machine_id: null
-    causal_kind: associational
-    wave_source: "wave7-1.7a"
-
+cross_era_couplings: []
 # --- card-level state variables (dominant-phase values ca. 1900–1930 Meiji/Taisho peak) ---
 state_variables:
   - name: legibility_coverage

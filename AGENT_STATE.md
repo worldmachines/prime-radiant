@@ -66,9 +66,11 @@ CARD MODELS, not the end of the city — say so in place-card notes.
   - electronics-assembly, facebook-instance, gleaning-collective,
     holy-roman-empire, info-substrate-print-gutenberg, italian-city-state-
     banking-medici, london-stock-exchange, manchester-cotton-mill,
-    medieval-guilds, meiji-japanese-state (20)
+    medieval-guilds, meiji-japanese-state (20)  [`7936a18`]
+  - mercado-libre, ottoman-tanzimat, owenite-cooperatives, papal-states,
+    tokugawa-bakuhan, tokyo-stock-exchange, tsmc-advanced-semiconductor (14)
 
-Group B: 200 -> 123. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 109. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
