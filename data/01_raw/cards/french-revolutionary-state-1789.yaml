@@ -56,6 +56,34 @@ description: >-
   have the Code as a successor_of entry because the Code is a separate entity
   spawned by the State, not the State's own lineage next-node).
 
+  DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). Five couplings were
+  removed from this card. Each carried a temporal_window opening after this machine's own
+  t_active_end of 1799, so each asserted a period of joint operation that never existed;
+  none of the five kinds is an inheritance kind, which alone may legitimately carry a
+  post-mortem window. The relations themselves are largely real and are recorded here rather
+  than dropped silently. machine:napoleonic-code-1804 [precedes, window 1804] — the Code is
+  the Revolution's own legal settlement, promulgated five years after Brumaire ended this
+  machine, enacting revolutionary principles (civil equality, abolition of feudal tenure,
+  secular civil status) through jurists the Revolution had empowered; a genuine succession,
+  but 1804 postdates 1799 and `precedes` is not an inheritance kind.
+  machine:congress-of-vienna-1815 [precedes, window 1815] — Vienna was convened precisely to
+  undo the Revolutionary and Napoleonic settlement, so the Revolution is the thing it was
+  reacting against; real as antecedence, empty as an overlap sixteen years after this
+  machine ended. machine:ottoman-tanzimat-1839 [ideologically_influences, window 1839-1876]
+  — the deleted edge's annotation recorded that the Tanzimat legal-equality decrees were
+  influenced by French Revolutionary doctrine; the transmission is credible but it is
+  doctrinal reception forty years after the fact, not influence exerted by a live state.
+  machine:german-imperial-nation-state-1871 [ideologically_influences, window 1871-1918] —
+  popular-sovereignty doctrine and its Bismarckian appropriation, the same objection at
+  greater distance. machine:icann-ietf-w3c-internet-governance-1998 [cross-era
+  substrate_provision, window 1998-null] — the card's own weakest edge, already carried at
+  [EXTRAP] 0.50/0.52 with the author's note that the causal path is long and mediated by
+  multiple intervening institutions; the claim was that ICANN's multistakeholder consensus
+  bodies descend from the republican-assembly template via Declaration of Rights to UN
+  Charter to ICANN founding documents. Declining it costs least of the five. If any of these
+  five is wanted back as a typed edge it belongs on whichever intervening machine was
+  actually live at the window's date, not on a state that ended in 1799.
+
     ## Tensions
     - kind: telos_flow_contradiction
       counterparty: Declaration of the Rights of Man and Citizen
@@ -500,69 +528,8 @@ couplings:
     temporal_window: [1793, 1799]
     wave_source: "wave0-mm-day-political"
 
-  - id: coupling:fr-state-precedes-napoleonic-code
-    target_id: machine:napoleonic-code-1804              # [STUB-target Batch-2 hand-curated]
-    kind: precedes
-    strength: 0.90
-    canon_flag: "[CANON]"
-    confidence: 0.88
-    causal_kind: structural
-    temporal_window: [1804, 1804]
-    wave_source: "wave0-mm-day-political"
-
-  - id: coupling:fr-state-precedes-congress-of-vienna
-    target_id: machine:congress-of-vienna-1815           # [STUB-target Batch-2 hand-curated]
-    kind: precedes
-    strength: 0.85
-    canon_flag: "[CANON]"
-    confidence: 0.85
-    causal_kind: structural
-    temporal_window: [1815, 1815]
-    wave_source: "wave0-mm-day-political"
-
-  - id: coupling:fr-state-ideologically-influences-ottoman-tanzimat
-    target_id: machine:ottoman-tanzimat-1839             # ON DISK; legal-equality decree influenced by French Revolutionary doctrine
-    kind: ideologically_influences
-    strength: 0.65
-    canon_flag: "[CANON-framing; EXTRAP-threshold]"
-    confidence: 0.68
-    causal_kind: associational
-    temporal_window: [1839, 1876]
-    wave_source: "wave0-mm-day-political"
-
-  - id: coupling:fr-state-ideologically-influences-german-imperial
-    target_id: machine:german-imperial-nation-state-1871  # ON DISK; popular-sovereignty + Bismarckian appropriation
-    kind: ideologically_influences
-    strength: 0.60
-    canon_flag: "[CANON-framing; EXTRAP-threshold]"
-    confidence: 0.65
-    causal_kind: associational
-    temporal_window: [1871, 1918]
-    wave_source: "wave0-mm-day-political"
-
 # ---- cross-era couplings (MM → DM/LM forward links) ----
 cross_era_couplings:
-  - id: cross-era:fr-state-substrate-provision-icann-internet-governance
-    target_id: machine:icann-ietf-w3c-internet-governance-1998   # ON DISK; Republican-multistakeholder-governance template
-    kind: substrate_provision
-    path_type: semiotic               # republican-assembly governance template: multistakeholder bodies as functional analog to National Assembly
-    temporal_window: [1998, null]
-    strength: 0.50
-    confidence: 0.52
-    canon_flag: "[EXTRAP]"
-    observable_signal: >-
-      ICANN's multistakeholder governance structure (consensus-based; one-stakeholder-one-
-      vote in some GAC formations; public-interest mandate) draws on the republican-assembly
-      template the French Revolutionary State constituted: the idea that governance of a
-      commons (sovereignty / internet naming) requires a representative deliberative body
-      rather than monarchical fiat. The semiotic substrate of republican governance flows
-      through the Declaration of Rights → UN Charter → ICANN founding documents.
-      Strength moderate (0.50) because the causal path is long and mediated by multiple
-      intervening institutions.
-    programmer_machine_id: null
-    causal_kind: associational
-    wave_source: "wave0-mm-day-political"
-
   - id: cross-era:fr-state-adapted-inheritance-eu-gdpr
     target_id: machine:eu-gdpr-regulatory-apparatus-2018   # ON DISK; EU as post-French-Revolutionary-state legal-equality extension
     kind: adapted_inheritance
