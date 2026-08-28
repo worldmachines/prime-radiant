@@ -79,9 +79,15 @@ CARD MODELS, not the end of the city — say so in place-card notes.
   - climate-cop, cloudflare, coinbase, community-land-trust, conservation-ngo,
     discord, east-india-company-1600, east-india-company-instance-1709,
     encyclopedie-diderot, extinction-rebellion, federal-reserve-qe, foxconn,
-    gemini, general-motors-sloan (14)
+    gemini, general-motors-sloan (14)  [`e0dbfd9`]
+  - german-imperial, github, gold-standard, google-deepmind, google-search,
+    hanseatic-league, icann, indian-colonial-railway,
+    info-substrate-newspaper-broadcast, info-substrate-scribal,
+    inquisition-spanish, joint-stock-company-mercantile,
+    linux-as-lm-heretic, linux-open-source, llm-inference-platform,
+    low-tech-magazine (16)
 
-Group B: 200 -> 67. From here cards are almost all single-edge; batch 14+. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 51. From here cards are almost all single-edge; batch 14+. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
