@@ -166,6 +166,60 @@ Aggregate v0.2 candidates surfaced during Phase 1 here. Per `brief.md` §7: a si
 
 **Detailed log**: `outputs/v0.2-surfaces.md` (full per-card table + cross-card §12.1.6 + id-drift sweeps).
 
+### Corpus-wide findings from session 3.v (2026-08-27) — ESCALATE, not fixed here
+
+**1. Escalation #1 (empty-window couplings) is now QUANTIFIED and ready for the spec decision.**
+It has been blocked since 3.t on "needs a SPEC DECISION first"; the blocker was that nobody knew
+the shape of the 202. A full corpus scan (all 420 cards, both `couplings` and
+`cross_era_couplings`, both directions) gives **343 empty-window couplings**, not 202 — the
+earlier figure counted only the target-dead side, and 3.v's mirror check adds the source-dead
+side:
+
+| side | count |
+|---|---|
+| window start after TARGET's `t_active_end` | 201 |
+| window start after the SOURCE card's own `t_active_end` | 142 |
+
+By coupling kind: `adapted_inheritance` 121, `substrate_provision` 65, `sublimation_coupling` 36,
+`zombie_dependency` 31, `precedes` 21, `hostile_inheritance` 16, `parasitic_extraction` 10,
+`parallel_class` 8, then a long tail.
+
+**That splits the decision cleanly.** 141 of 343 are inheritance-flavoured
+(`adapted_inheritance` + `hostile_inheritance` + successor/descent kinds) — exactly the class the
+3.t judge said a blind sweep would destroy, because inheriting from a dead antecedent is
+legitimate. The other **202 are not inheritance** and many are visibly wrong on inspection:
+
+- `reuters-1851 -> info-substrate-print-gutenberg-1450` [`content_supplier_to`] window 1851,
+  target died 1830 — supplying content to a dead substrate.
+- `tsmc-advanced-semiconductor-foundry-1987 -> bell-system-att-1876` [`substrate_provision`]
+  window 1987, target died 1984.
+- `trans-siberian-railway-1916 -> ottoman-tanzimat-1839` [`parallel_class`] window 1891, target
+  died 1876 — and `parallel_class` is symmetric, so it cannot be an inheritance claim.
+- `caliphate-abbasid-administration-750` carries three source-dead edges (to 1453, 1998 and 2020
+  targets) from a machine that ended in 1258.
+
+**Recommended shape for the user's decision**: treat inheritance-kind empty windows as LEGAL and
+document them as such (an inheritance edge's window marks when the inheriting happened, not an
+overlap); treat non-inheritance empty windows as DEFECTS and sweep them, converting real
+relations to DECLINED COUPLINGS prose the way 3.v cards do. That is ~202 edges to review, and it
+no longer needs a card-by-card judgement call about semantics.
+
+**2. The standing Irish Citizens' Assembly trap regenerated a THIRD time** (3.s, 3.u, now found
+in back-corpus `citizens-assembly-deliberation-class`). Fixed. It survived earlier passes because
+it lived in a `notable_instances` notes field and a YAML comment, not in `description` — prose
+review does not look there, and the notes field IS ingested. Future greps must cover instance
+notes, not just description.
+
+**3. Empty `cross_era_couplings` with eligible targets is a new detectable defect class.** The
+3.v gate gained a check for it after `tang-grand-canal-china-605` passed while asserting in prose
+that no eligible target existed (six did). The check found two more: `cotton-american-south-
+plantation-1793` (9 eligible) and `opium-bengal-china-trade-class` (7 eligible), both emptied
+earlier in 3.v when invalid edges were correctly removed and no valid replacements were sought.
+Worth a corpus-wide sweep at Phase-1 close — the check makes it a one-command query.
+
+**4. `machine_lifespan` ge=25 floor bit twice in one session** (cattle at a genuine 24, cobalt at
+2026-2002=24). Reinforces the standing v0.2 candidate.
+
 ### Corpus-wide findings from session 3.u (2026-08-11) — ESCALATE, not fixed here
 
 All four came out of the 3.u Opus judge pass. They are outside §1.7.g scope and were deliberately
@@ -355,6 +409,63 @@ with concurrent sessions. A dedicated remediation session should take them.
 ## Notes
 
 (Append observations, blockers, decisions here as they arise. Per `brief.md` §9, user check-ins reserved for: schema-bump escalation, Batch 1 gate FAIL, Phase-1-close.)
+
+### Batch 3.v session (2026-08-11 → 2026-08-27) — §1.7.h biophysical/agronomic/material CLOSED at 20/20
+
+- **20/20 cards landed**, corpus 400 → **420/500 (84%)**, closing the §1.7.h planned dispatch.
+  The two remaining §1.7.h seeds (`enclosure-acts-uk-1604-1914`,
+  `brazilian-amazon-cattle-frontier-class`) roll forward per the plan's own session cap.
+- Sub-batches: SB1 crops (rice, maize, potato, wheat) · SB2 plantation (sugar, cotton, opium,
+  coffee) · SB3 livestock/fisheries/irrigation (cattle, tyson broiler, factory fishing,
+  Mesopotamian canals) · SB4 water (chinampas, qanat, Grand Canal, California SWP) · SB5 mining
+  (Witwatersrand, Congolese cobalt, Pilbara iron ore, Chilean copper).
+- **Session close gate: HARD 0 across all 20 cards**, `validate_card_collection` PASS at 420.
+
+**The session ran in two regimes, and the second is the one to keep.** SB1–SB3 used the
+historical pattern of ≤4 parallel Sonnet authors per sub-batch. The session was then paused for
+16 days mid-SB3, and on resumption the user directed **one subagent at a time**. SB4 and SB5 were
+authored serially. Serial dispatch cost wall-clock but produced three things parallel dispatch
+had not:
+
+1. **Deliberate inversion pairs.** Because each author read the committed siblings before
+   writing, cards came out as structural opposites on a shared axis rather than as independent
+   entries: qanat (physically CANNOT over-extract — no pump, flow capped by recharge) vs.
+   California SWP (defined by over-allocation — entitlements fixed by statute independent of
+   hydrology, rights allocated at ~5x mean runoff); Witwatersrand (coercion built and enforced BY
+   the state as codified law) vs. cobalt (coercion via informality, weak enforcement, supply-chain
+   distance). SB5 went further and produced a four-way typology of state-and-extraction across
+   its four cards: the state that BUILT the coercion, the state too WEAK to govern it, the state
+   that TAXES what it does not own (Pilbara), and the state that TOOK the machine and still holds
+   it (Chile). The Pilbara/cobalt pair also couple to the SAME target
+   (`climate-cop-coordination-system-1995`) with OPPOSITE signs — decarbonisation raises demand
+   for one and threatens the other. **The divergence is in the data, not just the prose**:
+   `labour_polarization_index` 0.80 / 0.72 / 0.20 and `artifact_type_in_2026` energetic_zombie /
+   energetic_zombie / intelligent_ghost across Witwatersrand / cobalt / Pilbara.
+2. **Authors auditing the brief and each other.** The chinampas author found a real error in the
+   session brief (it said "UNESCO GIAHS"; GIAHS is an **FAO** programme) — fixed before the
+   remaining authors inherited it. The Witwatersrand author found a straight **corpus
+   contradiction**: its own source dated the Chamber of Mines to 21 Oct 1887, while
+   `place:johannesburg-1886-2025` dated it 1889, both `[CANON]` at 0.72. Orchestrator verification
+   showed **both are real** — first meeting 1887, reconstitution as the Witwatersrand Chamber of
+   Mines 1889 — and both cards now carry the two-stage lineage instead of a false disagreement.
+3. **Refusals as a positive outcome.** The cobalt author found and REFUSED a quotable secondary
+   compound claim ("255,000 miners, of whom 40,000 children") as precisely the laundering its
+   brief warned against, quoting instead the exact Amnesty/Afrewatch sentence attributed to
+   UNICEF, dated 2014, scoped to ALL southern DRC mining rather than cobalt.
+
+**Defects the gate caught that self-validation did not.** A missing `## Tensions` heading on the
+Witwatersrand card (drafted in the author's reasoning, never written to the file). And
+`tang-grand-canal-china-605` passed the gate while asserting a FALSE reason for its empty
+`cross_era_couplings` — the gate checks edges that exist, not the stated reason for edges that do
+not. That gap is now closed by a new gate check (see the v0.2 section above), which immediately
+found two more cards with the same shape.
+
+**Process notes.** Reset-window model corrected mid-session: a token reset GRANTS budget and does
+not kill in-flight agents, so dispatch is continuous and sentinels are recovery-only. Brief was
+rebuilt on-branch as `BRIEF_3V_AUTHOR.md` after the original was lost with a deleted session
+scratchpad — never keep the dispatch brief outside git again. Four cards exceeded the 700–1100
+line band on a citation-density exemption (qanat 1200, canal 1364, cobalt 1114, Witwatersrand
+1104); the last two cards hit the band by trimming instead, which is the better discipline.
 
 ### Batch 3.u session (2026-08-11) — §1.7.g care/reproduction/household cluster CLOSED at 15/15
 
