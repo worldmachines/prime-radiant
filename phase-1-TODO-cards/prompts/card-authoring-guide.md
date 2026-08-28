@@ -62,17 +62,16 @@ These rules apply to every card. If your output violates any of these, the super
   - `adapted_inheritance` — older reterritorializes to serve new era's logic (asymmetric)
   - `hostile_inheritance` — older actively blocks/taxes newer
   - `parasitic_extraction` — newer extracts older's value flows without sustaining
-  - `substrate_provision` — older's outputs are foundational substrate. **DIRECTION (normative, pinned 2026-08-27):
-    the edge is authored on the DEPENDENT (newer) card and points AT the older PROVIDER** — see the §B.3
-    worked example, which sits on a newer card as `substrate_provision -> machine:mm-print-culture-1450`,
-    and the Castells rule in B.3 (`programmer_machine_id = null`, because the dependent does not program its
-    own substrate). Do NOT author it on the provider pointing at the dependent. A corpus audit on 2026-08-27
-    found 199 edges following this rule and **121 following the opposite convention** across 98 cards
-    (e.g. `national-electrical-grid-insull-1882 -> aws-cloud-infrastructure-2006`, which reads as
-    "I provide substrate TO AWS"). Both readings are internally coherent, which is why the split persisted
-    undetected — the KG receives the same `kind` label pointing in opposite directions. New cards follow the
-    rule above; the 121 legacy edges are an open escalation (see STATUS.md) because correcting them
-    RELOCATES an edge from one card to another and can break §B.3 density, so they must not be swept blindly.
+  - `substrate_provision` — older's outputs are foundational substrate. **PREFERRED AUTHORING POSITION
+    (pinned 2026-08-27): author the edge on the DEPENDENT (newer) card, pointing AT the older PROVIDER** —
+    see the §B.3 worked example, which sits on a newer card as
+    `substrate_provision -> machine:mm-print-culture-1450`, and the Castells rule in B.3
+    (`programmer_machine_id = null`, because the dependent does not program its own substrate).
+    A corpus audit on 2026-08-27 found 199 edges following this position and **121 following the opposite
+    one** across 98 cards (e.g. `national-electrical-grid-insull-1882 -> aws-cloud-infrastructure-2006`,
+    which reads as "I provide substrate TO AWS"). Both readings are internally coherent, which is why the
+    split persisted undetected. **As of v0.2 the authoring position is a style preference, not the
+    direction rule — `relation_direction` is (see B.3.2). Set `relation_direction` on every one of these.**
   - `sublimation_coupling` — newer renders older's OPP irrelevant, passive obsolescence
   - `black_hole_dependency` — single-node existential dependency (ASML→TSMC)
   - `withholds_from` — directed denial via export controls (ASML→SMIC)
@@ -177,6 +176,88 @@ Three cards phrasing one error identically is a **shared-prompt defect, not thre
 judgements** — which is why the §1.5 test is quoted above in full, so the correct wording is what
 gets regenerated. When you find yourself writing "the older machine is long gone, which is
 exactly what `substrate_provision` names", you have inverted the test: pick an inheritance kind.
+### B.3.2 — `relation_direction`: the source of truth for coupling direction (v0.2, 2026-08-27)
+
+**Set `relation_direction` on every direction-sensitive coupling you author.** It is optional in the
+schema only so that the 420 pre-v0.2 cards stay valid; for new work, treat it as required.
+
+**Why it exists.** A `kind` value names a relation but not its direction. `substrate_provision` between
+A and B reads equally as "A provides substrate to B" and "A depends on substrate from B", so authors split
+into two coherent, incompatible conventions and the KG received the same label pointing opposite ways. The
+2026-08-27 audit over 420 cards: `substrate_provision` **199 / 121** (+16 indeterminate) across 231 source
+cards; `parasitic_extraction` **48 / 65** (+3); and the same fracture shows in `adapted_inheritance`
+(194/134) and `sublimation_coupling` (58/58). It is a defect class, not two bugs.
+
+**What it means.** `relation_direction` names which ENDPOINT is the ACTIVE party — the machine that *does*
+the thing `kind` names. It is a property of the relation, **not of the card the edge is authored on**:
+
+| value | meaning |
+|---|---|
+| `source_to_target` | THIS card (the one carrying the edge) is the active party; `target_id` is the passive party. |
+| `target_to_source` | `target_id` is the active party; this card is the passive party. |
+
+**Which endpoint is "active" — normative role table.** The active party is the grammatical subject of the
+kind's own gloss above:
+
+| kind | ACTIVE party (subject) | passive party (object) |
+|---|---|---|
+| `substrate_provision` | the substrate PROVIDER | the dependent |
+| `parasitic_extraction` | the EXTRACTOR | the extracted-from |
+| `zombie_dependency` | the DEPENDENT | the unreproducible antecedent |
+| `black_hole_dependency` | the DEPENDENT | the single-node chokepoint |
+| `adapted_inheritance` | the machine that RETERRITORIALIZES | the era-logic beneficiary |
+| `hostile_inheritance` | the BLOCKER / taxer | the blocked |
+| `sublimation_coupling` | the machine RENDERING the other irrelevant | the sublimated machine |
+
+Not needed for `mutualistic_coupling` (symmetric — direction is meaningless) or for `withholds_from` /
+`tool_set_evolution_of` (the label is itself a directed phrase reading source→target). The schema warns
+(`MachineCardWarning`, never an error) when one of the seven kinds above omits the field.
+
+**Worked examples — `substrate_provision`:**
+
+```yaml
+# Preferred position: edge on the DEPENDENT, target is the older PROVIDER.
+# The active party (the provider) is the TARGET.
+- id: cross_era:wikipedia-substrate-provision-mm-print-culture
+  target_id: machine:mm-print-culture-1450
+  kind: substrate_provision
+  relation_direction: target_to_source
+
+# The other position: edge on the PROVIDER, target is the dependent.
+# The active party (the provider) is the SOURCE.
+- id: cross-era:grid-substrate-provision-aws-cloud
+  target_id: machine:aws-cloud-infrastructure-2006
+  kind: substrate_provision
+  relation_direction: source_to_target
+```
+
+**Worked examples — `parasitic_extraction`** (the active party is the EXTRACTOR, which §11.19 pins as the
+NEWER machine):
+
+```yaml
+# Edge on the newer extractor, pointing at the older victim. Extractor = SOURCE.
+- id: cross_era:chatgpt-parasitic-extraction-newspapers
+  target_id: machine:newspaper-industry-mm
+  kind: parasitic_extraction
+  relation_direction: source_to_target
+
+# Edge on the older victim, pointing at the newer extractor. Extractor = TARGET.
+- id: cross_era:bollywood-parasitic-extraction-netflix
+  target_id: machine:netflix-streaming-2007
+  kind: parasitic_extraction
+  relation_direction: target_to_source
+```
+
+Note the two kinds resolve **oppositely** under one and the same authoring position. Take "the edge sits on
+the older card": for `substrate_provision` the older card is the provider (active) → `source_to_target`;
+for `parasitic_extraction` the older card is the victim (passive) → `target_to_source`. That is precisely
+why direction cannot be read off authoring position and must be stated.
+
+**Why this replaced the sweep.** Correcting one of the 121 legacy `substrate_provision` edges by flipping
+its authoring position RELOCATES the edge from one card to another — which can drop a DM card below the
+§B.3 floor of ≥1 cross-era coupling, collides with §12.1.6, and changes which card's `coupling_strengths`
+and snapshots must carry it. With `relation_direction`, the correction is a **field write on the edge where
+it already sits**. Never relocate an edge to fix its direction.
 
 ### B.4 — Provenance is per-attribute
 
@@ -680,7 +761,8 @@ Use Coupling for intra-era edges (synchronic relations within MM, DM, or LM). Us
 couplings:
   - id: coupling:voc-to-dutch-state-charter
     target_id: machine:dutch-state-1581
-    kind: instrumented_by  # within-era relation
+    kind: instrumented_by  # within-era relation; inverse-named label, so it
+                           # already encodes direction — no relation_direction needed
     path_id: path:voc-charter-grant-1602
     strength: 0.95
     canon_flag: [CANON]
@@ -701,6 +783,9 @@ cross_era_couplings:
     confidence: 0.85
     observable_signal: "AWS routing depends on TCP/IP stack; substitute path does not exist for DM-platform-scale routing"
     programmer_machine_id: null  # substrate_provision: null
+    relation_direction: target_to_source  # §B.3.2 — the ACTIVE party for
+      # substrate_provision is the PROVIDER, and here the provider (ARPANET) is
+      # the TARGET. Required in practice on all 7 direction-sensitive kinds.
     wave_source: wave-1-cross-era-coupling-typology
 ```
 
@@ -708,6 +793,8 @@ cross_era_couplings:
 - Setting both `Coupling` and `CrossEraCoupling` on the same target — pick one. If targets are in different eras, use CrossEraCoupling exclusively.
 - Missing `path_type` on CrossEraCoupling — both `kind` and `path_type` are required.
 - Using `evolution` as a Coupling kind — `evolution` is NOT in the SuccessionType enum; gradual change is within-card snapshots.
+- **Omitting `relation_direction` on a direction-sensitive `kind`** (§B.3.2: `substrate_provision`, `parasitic_extraction`, `zombie_dependency`, `black_hole_dependency`, `adapted_inheritance`, `hostile_inheritance`, `sublimation_coupling`). The schema emits a `MachineCardWarning` rather than an error, so it will not fail your round-trip — check the warnings. This applies to intra-era `Coupling` too: 61 intra-era couplings reuse these same labels.
+- **Trying to fix a wrong direction by moving the edge to the other card.** Don't. Flip `relation_direction` in place; relocation breaks §B.3 density and §12.1.6.
 
 ### C.7 — LineageEdge (encoded as fields, not separate entity)
 
@@ -833,6 +920,13 @@ Author Machine Cards for: <SEED CONCEPT LIST>. Each card class-first (classes by
      the older machine being dead ("long dissolved, which is exactly what substrate_provision
      names" is the inverse of the test). A machine that is gone bequeathed — use an
      inheritance-family kind.
+   - Set relation_direction (source_to_target | target_to_source) on every direction-sensitive kind
+     — substrate_provision, parasitic_extraction, zombie_dependency, black_hole_dependency,
+     adapted_inheritance, hostile_inheritance, sublimation_coupling. It names which ENDPOINT is the
+     ACTIVE party in the relation (the provider, the extractor, the dependent, ...), independent of
+     which card the edge sits on. See guide §B.3.2 for the role table and worked examples. NOT needed
+     for mutualistic_coupling (symmetric) or withholds_from / tool_set_evolution_of (self-directing
+     labels). This is the source of truth for direction — never move an edge to another card to fix it.
 5. PHASE-SNAPSHOTS: 2–4 per card typical. Each is a `(era, phase, year_range)` slice with state_variables,
    regime, and (optional) Brander/Dator/Tetlock fields.
 6. LINEAGE: spawn a new card iff ≥2 typology_break_pattern values fire OR output_category_replacement alone fires.
