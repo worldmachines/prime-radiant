@@ -18,7 +18,8 @@ Base branch: `worktree-agent-ab9ed7ac1d8b19f86` @ 2f9ea50 (NOT main).
   DIRECTION_SENSITIVE_COUPLING_KINDS, COUPLING_KIND_ACTIVE_ROLE, field on both
   Coupling and CrossEraCoupling, soft warning. Verified 420/420 load, 0 errors,
   0 round-trip diffs, validate_card_collection unchanged (51 warnings).
-- tests/test_coupling_direction.py (29 tests) — commit pending.
+- `8915403` — tests/test_coupling_direction.py (29 tests), all passing.
+- Guide §B.3.1 + worked examples + pitfalls + system-prompt template — commit pending.
 
 ## IN PROGRESS
 - Audit reproduced and confirmed on the 420-card corpus:
@@ -29,9 +30,8 @@ Base branch: `worktree-agent-ab9ed7ac1d8b19f86` @ 2f9ea50 (NOT main).
   `Coupling` and `CrossEraCoupling` (intra-era carries 61 direction-sensitive edges).
 
 ## NEXT
-1. Guide §B.3 update (pin the field as the source of truth; keep the audit numbers).
-2. scripts/backfill_coupling_direction.py + `--dry-run` output.
-3. Full `uv run pytest`; delete this state file in the final commit.
+1. scripts/backfill_coupling_direction.py + `--dry-run` output (NEVER --apply this session).
+2. Full `uv run pytest`; delete this state file in the final commit.
 
 ## BASELINE (measured on clean base 2f9ea50, before any of this work)
 `uv run pytest -q` → **1498 passed, 1 skipped, 1 xfailed, 7 errors**.
