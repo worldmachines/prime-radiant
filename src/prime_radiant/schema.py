@@ -204,6 +204,140 @@ class CrossEraCouplingKind(StrEnum):
     mutualistic_coupling = "mutualistic_coupling"
 
 
+class RelationDirection(StrEnum):
+    """v0.2 — which endpoint plays the ACTIVE role in the relation named by `kind`.
+
+    THE PROBLEM THIS SOLVES. A `kind` value names a relation but not its
+    direction, so an edge labelled `substrate_provision` between A and B is
+    equally readable as "A provides substrate to B" and "A depends on substrate
+    from B". Authors split into two coherent, incompatible conventions and the
+    KG received the same label pointing opposite ways. A 2026-08-27 corpus audit
+    over 420 cards found `substrate_provision` split **199 / 121** (+16
+    indeterminate) across 231 source cards, and `parasitic_extraction` split
+    **48 / 65** (+3). `adapted_inheritance` (194/134) and `sublimation_coupling`
+    (58/58) show the same fracture, so this is a defect CLASS, not two bugs.
+
+    THE SEMANTICS. `relation_direction` names which ENDPOINT is the active
+    party — the machine that *does* the thing `kind` names. It is a property of
+    the RELATION, not of the card the edge happens to be authored on:
+
+        source_to_target — the SOURCE card (the card carrying this edge) is the
+                           active party; `target_id` is the passive party.
+        target_to_source — the TARGET (`target_id`) is the active party; the
+                           card carrying this edge is the passive party.
+
+    Because it is authored-side-independent, correcting a mis-directed edge is
+    now a FIELD WRITE. It never requires relocating the edge to the other card
+    — which is what made the 121 legacy `substrate_provision` edges unsweepable
+    (relocation can drop a DM card below the §B.3 floor of ≥1 cross-era coupling
+    and collides with §12.1.6). **The field, not the authoring convention, is the
+    source of truth for direction.**
+
+    NORMATIVE ROLE TABLE. The active party is the grammatical subject of the
+    kind's own gloss in `card-authoring-guide.md` §B.3:
+
+    | kind                    | §B.3 gloss                                       | ACTIVE party (subject)      | passive party (object)   |
+    |-------------------------|--------------------------------------------------|-----------------------------|--------------------------|
+    | substrate_provision     | "older's outputs are foundational substrate"      | the substrate PROVIDER      | the dependent            |
+    | parasitic_extraction    | "newer extracts older's value flows"              | the EXTRACTOR               | the extracted-from        |
+    | zombie_dependency       | "newer needs older, older can't reproduce"        | the DEPENDENT               | the unreproducible antecedent |
+    | black_hole_dependency   | "single-node existential dependency"              | the DEPENDENT               | the single-node chokepoint |
+    | adapted_inheritance     | "older reterritorializes to serve new era's logic"| the RETERRITORIALIZING machine | the era-logic beneficiary |
+    | hostile_inheritance     | "older actively blocks/taxes newer"               | the BLOCKER / taxer         | the blocked               |
+    | sublimation_coupling    | "newer renders older's OPP irrelevant"            | the machine RENDERING it irrelevant | the sublimated machine |
+
+    WORKED EXAMPLES — `substrate_provision`:
+
+      * Authored per §B.3 (edge sits on the DEPENDENT and points at the older
+        PROVIDER), e.g. `wikipedia-2001 -> machine:mm-print-culture-1450`.
+        The active party (the provider) is the TARGET, so:
+            relation_direction: target_to_source
+      * Authored the other way (edge sits on the PROVIDER and points at the
+        dependent), e.g.
+        `national-electrical-grid-insull-1882 -> aws-cloud-infrastructure-2006`
+        — "I provide substrate TO AWS". The active party (the provider) is the
+        SOURCE, so:
+            relation_direction: source_to_target
+
+    WORKED EXAMPLES — `parasitic_extraction` (the active party is the EXTRACTOR,
+    which the §11.19 definition pins as the NEWER machine):
+
+      * Edge on the newer extractor pointing at the older victim, e.g.
+        `chatgpt-instance-2022 -> newspapers`. Extractor is the SOURCE:
+            relation_direction: source_to_target
+      * Edge on the older victim pointing at the newer extractor, e.g.
+        `bollywood-mumbai-cinema-1913 -> netflix`. Extractor is the TARGET:
+            relation_direction: target_to_source
+
+    Note that the two kinds resolve OPPOSITELY under one and the same authoring
+    convention. Take "the edge sits on the OLDER card": for
+    `substrate_provision` the older card is the provider (active) →
+    `source_to_target`; for `parasitic_extraction` the older card is the victim
+    (passive) → `target_to_source`. That is exactly why direction cannot be read
+    off the authoring position and must be stated.
+
+    OPTIONAL BY CONSTRUCTION. Omitting the field is legal and keeps all 420
+    v0.1 cards valid; a direction-sensitive `kind` without it emits a soft
+    `MachineCardWarning` (never an error).
+    """
+
+    source_to_target = "source_to_target"
+    target_to_source = "target_to_source"
+
+
+#: Coupling kinds whose label names an ASYMMETRIC relation without encoding its
+#: direction — these are the kinds that need `relation_direction`.
+#:
+#: Deliberately EXCLUDED:
+#:   * `mutualistic_coupling` — symmetric by definition (§B.3: "both sides
+#:     materially reinforce"), so direction is meaningless.
+#:   * `withholds_from`, `tool_set_evolution_of` — the label is itself a
+#:     directed phrase reading source→target ("X withholds from Y", "X is a
+#:     tool set evolution of Y"), so no ambiguity is possible.
+#:
+#: Applies to `CrossEraCoupling.kind` (closed enum) and to `Coupling.kind`
+#: (open vocabulary) by string match — 61 intra-era couplings use these same
+#: labels as of 2026-08-27 and carry the identical ambiguity.
+DIRECTION_SENSITIVE_COUPLING_KINDS: frozenset[str] = frozenset({
+    CrossEraCouplingKind.substrate_provision.value,
+    CrossEraCouplingKind.parasitic_extraction.value,
+    CrossEraCouplingKind.zombie_dependency.value,
+    CrossEraCouplingKind.black_hole_dependency.value,
+    CrossEraCouplingKind.adapted_inheritance.value,
+    CrossEraCouplingKind.hostile_inheritance.value,
+    CrossEraCouplingKind.sublimation_coupling.value,
+})
+
+#: kind → phrase naming the ACTIVE party, used to make the soft warning
+#: actionable. Mirrors the role table in `RelationDirection`.
+COUPLING_KIND_ACTIVE_ROLE: dict[str, str] = {
+    "substrate_provision": "the substrate provider",
+    "parasitic_extraction": "the extractor",
+    "zombie_dependency": "the dependent party",
+    "black_hole_dependency": "the dependent party",
+    "adapted_inheritance": "the machine that reterritorializes",
+    "hostile_inheritance": "the blocker / taxer",
+    "sublimation_coupling": "the machine rendering the other irrelevant",
+}
+
+
+def _warn_missing_relation_direction(model_name: str, coupling_id: str, kind: str) -> None:
+    """Soft signal for a direction-sensitive `kind` with no `relation_direction`.
+
+    Advisory only — see `RelationDirection`. Never raises: every pre-v0.2 card
+    omits the field, so a hard rule would invalidate the whole corpus.
+    """
+    role = COUPLING_KIND_ACTIVE_ROLE.get(kind, "the active party")
+    warnings.warn(
+        f"{model_name} '{coupling_id}' has direction-sensitive kind='{kind}' but "
+        f"no relation_direction; the KG cannot tell which endpoint is "
+        f"{role}. Set relation_direction='source_to_target' if this card is "
+        f"{role}, or 'target_to_source' if target_id is.",
+        MachineCardWarning,
+        stacklevel=3,
+    )
+
+
 class SuccessionType(StrEnum):
     substitution = "substitution"
     adaptation = "adaptation"
@@ -877,10 +1011,27 @@ class Coupling(BaseModel):
     causal_kind: Optional[CausalKind] = None
     wave_source: str
 
+    # --- v0.2 direction disambiguation (see `RelationDirection`) ------------ #
+    # Optional with a default: every v0.1 card omits it and stays valid.
+    relation_direction: Optional[RelationDirection] = None
+
     @field_validator("canon_flag", mode="before")
     @classmethod
     def _canon(cls, v):
         return _validate_canon_flag(v)
+
+    @model_validator(mode="after")
+    def _check_relation_direction(self):
+        # v0.2 — soft signal only; see `_warn_missing_relation_direction`.
+        # `Coupling.kind` is an open vocabulary, so match by string. Inverse-named
+        # labels (`substrate_for`, `instrumented_by`, …) encode their own
+        # direction and are correctly not in the set.
+        if (
+            self.relation_direction is None
+            and self.kind in DIRECTION_SENSITIVE_COUPLING_KINDS
+        ):
+            _warn_missing_relation_direction("Coupling", self.id, self.kind)
+        return self
 
 
 # --------------------------------------------------------------------------- #
@@ -904,6 +1055,10 @@ class CrossEraCoupling(BaseModel):
     canon_flag: CanonFlag
     causal_kind: Optional[CausalKind] = None
     wave_source: str
+
+    # --- v0.2 direction disambiguation (see `RelationDirection`) ------------ #
+    # Optional with a default: every v0.1 card omits it and stays valid.
+    relation_direction: Optional[RelationDirection] = None
 
     @field_validator("kind", mode="before")
     @classmethod
@@ -947,6 +1102,14 @@ class CrossEraCoupling(BaseModel):
                 f"but lacks programmer_machine_id (Castells convention).",
                 MachineCardWarning,
                 stacklevel=2,
+            )
+        # v0.2 — direction-sensitive kind with no relation_direction (soft only).
+        if (
+            self.relation_direction is None
+            and self.kind.value in DIRECTION_SENSITIVE_COUPLING_KINDS
+        ):
+            _warn_missing_relation_direction(
+                "CrossEraCoupling", self.id, self.kind.value
             )
         return self
 
@@ -1463,6 +1626,8 @@ __all__ = [
     "SCHEMA_VERSION",
     "CANONICAL_STATE_VARIABLE_NAMES",
     "STATE_VAR_ALIAS_MAP",
+    "DIRECTION_SENSITIVE_COUPLING_KINDS",
+    "COUPLING_KIND_ACTIVE_ROLE",
     # warning class
     "MachineCardWarning",
     # enums
@@ -1470,7 +1635,8 @@ __all__ = [
     "SubstrateType", "PlasticityType", "GravitationalType", "PaceLayer",
     "ActantType", "ModeCode", "Motor", "HeavyOrLight", "TepParadigm",
     "TepPhase", "TepPeriod", "GeelsLevel", "TransitionPathway",
-    "CrossEraCouplingKind", "SuccessionType", "TypologyBreakPattern",
+    "CrossEraCouplingKind", "RelationDirection", "SuccessionType",
+    "TypologyBreakPattern",
     "LineageSubstrate", "SecularCyclePhase", "CollapseMode", "KondratievWave",
     "KondratievPhase", "WallersteinPosition", "DMFourCurrent",
     "ArtifactTypeIn2026", "LifecycleStatus", "LatourCurrentMoment",
