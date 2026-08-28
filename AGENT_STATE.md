@@ -69,8 +69,11 @@ CARD MODELS, not the end of the city — say so in place-card notes.
     medieval-guilds, meiji-japanese-state (20)  [`7936a18`]
   - mercado-libre, ottoman-tanzimat, owenite-cooperatives, papal-states,
     tokugawa-bakuhan, tokyo-stock-exchange, tsmc-advanced-semiconductor (14)
+    [`375f838`]
+  - transition-towns, underground-book-trade-france, underwood-tariff,
+    university-medieval-bologna, wikihouse, zoom, antwerp, nairobi (16)
 
-Group B: 200 -> 109. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 93. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
