@@ -85,9 +85,14 @@ CARD MODELS, not the end of the city — say so in place-card notes.
     info-substrate-newspaper-broadcast, info-substrate-scribal,
     inquisition-spanish, joint-stock-company-mercantile,
     linux-as-lm-heretic, linux-open-source, llm-inference-platform,
-    low-tech-magazine (16)
+    low-tech-magazine (16)  [`65894d2`]
+  - mamluk, manorial-system, massachusetts-bay, meta-social-media,
+    microsoft-azure, military-mercantile, military-standing-louis-xiv,
+    mongol-yam, national-gas-pipeline, new-nature-density,
+    open-hardware-fab, open-source-ecosystem, openai-foundation-model,
+    ottoman-millet, pluralism-substrate, reddit, reuters (17)
 
-Group B: 200 -> 51. From here cards are almost all single-edge; batch 14+. Group A steady at 143. `viol.py diff` clean.
+Group B: 200 -> 34. From here cards are almost all single-edge; batch 14+. Group A steady at 143. `viol.py diff` clean.
 
 ## 3. IN PROGRESS
 
