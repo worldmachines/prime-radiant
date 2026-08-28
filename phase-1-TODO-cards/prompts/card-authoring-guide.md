@@ -62,7 +62,17 @@ These rules apply to every card. If your output violates any of these, the super
   - `adapted_inheritance` — older reterritorializes to serve new era's logic (asymmetric)
   - `hostile_inheritance` — older actively blocks/taxes newer
   - `parasitic_extraction` — newer extracts older's value flows without sustaining
-  - `substrate_provision` — older's outputs are foundational substrate
+  - `substrate_provision` — older's outputs are foundational substrate. **DIRECTION (normative, pinned 2026-08-27):
+    the edge is authored on the DEPENDENT (newer) card and points AT the older PROVIDER** — see the §B.3
+    worked example, which sits on a newer card as `substrate_provision -> machine:mm-print-culture-1450`,
+    and the Castells rule in B.3 (`programmer_machine_id = null`, because the dependent does not program its
+    own substrate). Do NOT author it on the provider pointing at the dependent. A corpus audit on 2026-08-27
+    found 199 edges following this rule and **121 following the opposite convention** across 98 cards
+    (e.g. `national-electrical-grid-insull-1882 -> aws-cloud-infrastructure-2006`, which reads as
+    "I provide substrate TO AWS"). Both readings are internally coherent, which is why the split persisted
+    undetected — the KG receives the same `kind` label pointing in opposite directions. New cards follow the
+    rule above; the 121 legacy edges are an open escalation (see STATUS.md) because correcting them
+    RELOCATES an edge from one card to another and can break §B.3 density, so they must not be swept blindly.
   - `sublimation_coupling` — newer renders older's OPP irrelevant, passive obsolescence
   - `black_hole_dependency` — single-node existential dependency (ASML→TSMC)
   - `withholds_from` — directed denial via export controls (ASML→SMIC)
