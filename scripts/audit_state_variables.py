@@ -20,6 +20,7 @@ Where a registry name can occur (all are scanned):
   snapshot_field  MachineSnapshot fields that share a registry name (``regime``,
                   ``class_agency_delta``, ``pace_layer_mismatch_stress``,
                   ``regime_fragility_counter``)
+  scaling_state   ``scaling_state.eci`` / ``product_diversity`` / ``density_frontier``
   throughput      ``energy_rate_density`` on an input/output Throughput
 
 Outputs (deterministic; committed under ``data/02_intermediate/state_variable_audit/``):
@@ -91,6 +92,8 @@ SNAPSHOT_FIELDS: tuple[str, ...] = (
     "pace_layer_mismatch_stress",
     "regime_fragility_counter",
 )
+# ScalingState (schema.py §9.7) fields that reuse a registry name.
+SCALING_FIELDS: tuple[str, ...] = ("eci", "product_diversity", "density_frontier")
 
 OCCURRENCE_COLUMNS: tuple[str, ...] = (
     "card_id",
@@ -240,6 +243,20 @@ def collect_occurrences(cards_dir: str) -> list[dict[str, Any]]:
         for field in CARD_FIELDS:
             if card.get(field) is not None:
                 rows.append(_row(card_id=card_id, location="card_field", raw_name=field, value=card[field], context=f"Machine.{field}"))
+
+        scaling = card.get("scaling_state")
+        if isinstance(scaling, dict):
+            for field in SCALING_FIELDS:
+                if scaling.get(field) is not None:
+                    rows.append(
+                        _row(
+                            card_id=card_id,
+                            location="scaling_state",
+                            raw_name=field,
+                            value=scaling[field],
+                            context=f"Machine.scaling_state.{field} (era={scaling.get('scaling_era')}, proxy={scaling.get('pre_1962_proxy')})",
+                        )
+                    )
 
         for side in ("inputs", "outputs"):
             for tp in card.get(side) or []:
@@ -437,7 +454,7 @@ Occurrences: {len(rows)} ({sum(1 for r in rows if r['location'] in ('card_sv', '
 ## Files
 
 - `occurrences.csv` — one row per occurrence. Columns: `card_id`, `location`
-  (`card_sv` | `snapshot_sv` | `card_field` | `snapshot_field` | `throughput`), `snapshot_id`,
+  (`card_sv` | `snapshot_sv` | `card_field` | `snapshot_field` | `scaling_state` | `throughput`), `snapshot_id`,
   `era`, `phase`, `year_from`, `year_to`, `raw_name` (as written in YAML), `name` (after the
   alias rewrite in `schema.py`), `in_registry`, `value` (repr, truncated at 120 chars),
   `value_type`, `numeric_value` (bool -> 0/1; non-numeric blank), `unit`, `range_lo`, `range_hi`

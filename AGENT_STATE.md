@@ -10,7 +10,9 @@ the dictionary and `CANONICAL_STATE_VARIABLE_NAMES` in sync. Never edit `schema.
 
 ## 2. DONE
 
-- (none yet)
+- 90f1404 AGENT_STATE.md initial
+- 81fe9c8 scripts/audit_state_variables.py + committed audit (17449 occurrences)
+- (this commit) audit extended to scaling_state (eci/product_diversity/density_frontier); 17509 occurrences
 
 ## 3. IN PROGRESS
 
@@ -20,7 +22,8 @@ the dictionary and `CANONICAL_STATE_VARIABLE_NAMES` in sync. Never edit `schema.
   7+7+6+4+32 = 56).
 - Four research-extraction sub-agents dispatched (Wave 0 core+firing; Latour/DeLanda/Bryant;
   Sassen/Massey/Castells; Hidalgo/Smil/Tainter/Turchin/Perez/Brander).
-- Writing `scripts/audit_state_variables.py` (uncommitted).
+- All four research extractions received and banked in scratch (extract_group1.md, extract_group23.md, extract_group4.md).
+- Writing `docs/DATA_DICTIONARY.md` in parts under scratch (part1..part5) then concatenated (uncommitted until first full draft).
 
 ## 4. NEXT
 
