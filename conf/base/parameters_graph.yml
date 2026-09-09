@@ -1,0 +1,26 @@
+# Kedro parameters for the `graph` pipeline (WS-G — LadybugDB pilot).
+
+graph:
+  # LadybugDB database file. Lives under data/08_reporting/graph/ (gitignored);
+  # rebuilt from scratch on every run — the cards are the source of truth.
+  db_path: data/08_reporting/graph/prime_radiant.lbug
+
+  # --- Co-liveness exemption for the empty-window constraint --------------- #
+  # The family-(2) block above `class Coupling` in src/prime_radiant/schema.py:
+  # inheritance / succession / descent / template kinds mark the MOMENT of
+  # inheriting, not a period of co-liveness, so their window start may
+  # legitimately postdate the target's t_active_end. At load time every
+  # coupling edge gets a boolean `co_liveness_required` derived from this
+  # block, and the Cypher empty-window check filters on it — the exemption is
+  # a per-kind property, never a string test inside the query.
+  #
+  # (2a) kinds whose NAME carries one of these tokens.
+  co_liveness_exempt_tokens: [inherit, descend, succeed, successor]
+  # (2b) name-invisible template / membership / lineage kinds. Not a closed
+  # list — a new kind naming a later machine taking up an earlier one's form
+  # belongs here.
+  co_liveness_exempt_kinds: [modeled_on, tool_set_evolution_of, instance_of]
+
+  # Upper bound on lineage-cycle search depth (Cypher variable-length paths
+  # need one). 420 cards; the longest real lineage is well under this.
+  lineage_cycle_max_hops: 40

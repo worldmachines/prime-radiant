@@ -423,6 +423,10 @@ def _shred_one(
                 "t_to": t_to,
                 "causal_kind": _enum_value(coupling.get("causal_kind")),
                 "confidence": coupling.get("confidence"),
+                # v0.2 — which endpoint is the active party (schema
+                # `RelationDirection`). Plumbed 2026-09-08 (WS-G); before
+                # this the attribute enumeration silently dropped it.
+                "relation_direction": _enum_value(coupling.get("relation_direction")),
             },
         ))
 
@@ -448,6 +452,7 @@ def _shred_one(
                 "observable_signal": coupling.get("observable_signal"),
                 "causal_kind": _enum_value(coupling.get("causal_kind")),
                 "confidence": coupling.get("confidence"),
+                "relation_direction": _enum_value(coupling.get("relation_direction")),
             },
         ))
 

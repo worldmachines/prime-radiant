@@ -123,3 +123,54 @@ def test_shred_tools_and_sources():
     assert len(tools) >= 5  # multiple generations × tools
     sources = [t for t in triples if t[1] == ":hasSource"]
     assert any(t[2].startswith(":author-") for t in sources)
+
+
+def test_shred_plumbs_relation_direction_on_both_coupling_families():
+    """v0.2 `relation_direction` must reach the triple attrs (WS-G, 2026-09-08).
+
+    Before this the two coupling blocks in ``_shred_one`` enumerated their
+    attributes explicitly and dropped the field, so the KG received one label
+    with two meanings (handoff 2026-08-27, "new findings not yet actioned").
+    No corpus card carries the field yet, hence the synthetic card.
+    """
+    card = {
+        "id": "machine:test-src",
+        "name": "Test source",
+        "couplings": [
+            {
+                "id": "c-directed",
+                "target_id": "machine:test-a",
+                "kind": "substrate_provision",
+                "temporal_window": [1900, 1950],
+                "relation_direction": "target_to_source",
+            },
+            {
+                "id": "c-undirected",
+                "target_id": "machine:test-b",
+                "kind": "mutualistic_coupling",
+                "temporal_window": [1900, None],
+            },
+        ],
+        "cross_era_couplings": [
+            {
+                "id": "x-directed",
+                "target_id": "machine:test-c",
+                "kind": "parasitic_extraction",
+                "path_type": "material",
+                "temporal_window": [2000, None],
+                "relation_direction": "source_to_target",
+            },
+        ],
+    }
+    triples = shred_cards_to_triples([card])
+    by_cid = {
+        attrs["coupling_id"]: attrs
+        for _, p, _, attrs in triples
+        if p in (":coupledTo", ":crossEraCoupledTo")
+    }
+    assert by_cid["c-directed"]["relation_direction"] == "target_to_source"
+    assert by_cid["x-directed"]["relation_direction"] == "source_to_target"
+    # Absent on the card -> present-but-None on the edge, never a missing key,
+    # so downstream consumers can rely on the attribute existing.
+    assert "relation_direction" in by_cid["c-undirected"]
+    assert by_cid["c-undirected"]["relation_direction"] is None
