@@ -8,6 +8,7 @@ rules (DAG acyclicity, cross-era target lookup) live in `validators.py`.
 from __future__ import annotations
 
 import warnings
+from datetime import date
 from enum import StrEnum
 from typing import Annotated, Any, Optional
 
@@ -760,6 +761,15 @@ def _p29_error(value: str, *, expected: str, confused_with: str) -> str:
 
 
 class SourceCitation(BaseModel):
+    """One citation. Provenance fields (WS-P1, 2026-09-08) give it a resolvable
+    identity and a local, content-addressed snapshot so verification is
+    *fetch once at authoring time, verify offline forever after*.
+
+    All provenance fields are optional so the pre-WS-P1 corpus stays valid;
+    the authoring guide (§B.4) requires them on every new citation. Field
+    semantics and the snapshot-store layout are in ``docs/PROVENANCE.md``.
+    """
+
     model_config = STRICT
 
     author: str
@@ -770,6 +780,58 @@ class SourceCitation(BaseModel):
     notes: Optional[str] = None
     confidence_class: Optional[ConfidenceClass] = None
     confidence: Optional[Float01] = None
+
+    # --- provenance (WS-P1) ------------------------------------------------ #
+    #: Canonical resolvable URL of the cited work (article URL for Wikipedia).
+    url: Optional[str] = None
+    #: Wikipedia revision id the citation was read at (permalink:
+    #: ``https://<lang>.wikipedia.org/w/index.php?oldid=<oldid>``).
+    oldid: Optional[int] = Field(default=None, gt=0)
+    #: Bare DOI (``10.xxxx/...``), never a ``https://doi.org/`` URL.
+    doi: Optional[str] = None
+    #: Wayback / archive.org capture URL.
+    archive_url: Optional[str] = None
+    #: ISO date the source was fetched and snapshotted.
+    retrieved: Optional[date] = None
+    #: Exact text the citation rests on; must appear verbatim in the snapshot.
+    quoted_span: Optional[str] = None
+    #: sha256 of the snapshot body under ``data/02_intermediate/source_snapshots/``.
+    snapshot_sha256: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+    @field_validator("doi", mode="before")
+    @classmethod
+    def _normalise_doi(cls, v):
+        """Accept ``https://doi.org/10.x/y`` or ``doi:10.x/y`` and keep the bare DOI."""
+        if v is None:
+            return v
+        if not isinstance(v, str):
+            raise ValueError("doi must be a string")
+        s = v.strip()
+        for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/",
+                       "http://dx.doi.org/", "doi:"):
+            if s.lower().startswith(prefix):
+                s = s[len(prefix):]
+                break
+        if not s.startswith("10."):
+            raise ValueError(f"doi must start with '10.' (got {v!r})")
+        return s
+
+    @field_validator("snapshot_sha256", mode="before")
+    @classmethod
+    def _lower_sha(cls, v):
+        return v.lower() if isinstance(v, str) else v
+
+    @model_validator(mode="after")
+    def _span_needs_snapshot(self):
+        """A quoted span with no snapshot is unverifiable — reject it."""
+        if self.quoted_span is not None and self.snapshot_sha256 is None:
+            raise ValueError(
+                "quoted_span requires snapshot_sha256: a quoted span with no local "
+                "snapshot cannot be verified offline (docs/PROVENANCE.md)"
+            )
+        if self.quoted_span is not None and not self.quoted_span.strip():
+            raise ValueError("quoted_span must not be blank")
+        return self
 
 
 class CalibrationRecord(BaseModel):
