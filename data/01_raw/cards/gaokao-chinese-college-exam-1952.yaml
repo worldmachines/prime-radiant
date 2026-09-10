@@ -179,8 +179,16 @@ description: |
   a shadow-education machine in its own right. China's own structurally analogous private-
   tutoring sector (which the 2021 Double Reduction policy targeted) is this card's own
   internal tutoring-capital throughput, not a separate card; hagwon and juku are cross-era
-  siblings of that class-level phenomenon in different national contexts, encoded below as
-  cross-era couplings recording the structural (not directly causal) parallel.
+  siblings of that class-level phenomenon in different national contexts. Session 3.u first
+  tried to encode that resemblance as `parasitic_extraction`, and the gate removed both
+  edges: `parasitic_extraction` asserts a VALUE FLOW, and no value flows between the Chinese
+  state examination and the Korean or Japanese private-tutoring markets — those markets
+  extract from their own national examinations (Suneung/CSAT and the Common Test), not from
+  the gaokao. Remediation R1 (2026-09-10) added `structural_homology` — built the same way,
+  no interaction — to `CrossEraCouplingKind` in response to exactly this decline, and the
+  relation is now encoded below as `cross-era:gaokao-structural-homology-hagwon` and
+  `cross-era:gaokao-structural-homology-juku`, recording the structural (not directly
+  causal) parallel this paragraph always meant.
 
   DISTINCT FROM machine:grandes-ecoles-concours-france-1794 [MM, 1794]: the grandes écoles
   concours selects a small elite stream into a specific technocratic caste (a few percent
@@ -619,13 +627,19 @@ couplings:
 # state examination and the Korean or Japanese private-tutoring markets — those markets
 # extract from their own national examinations (Suneung/CSAT and the Common Test). The
 # shredder turns the edge into a graph assertion while the caveat stays a prose field, which
-# is the proxy-target defect escalated from session 3.t. CrossEraCouplingKind has no value
-# for cross-era structural homology (the intra-era `parallel_class` has no cross-era twin) —
-# logged as a v0.2 surface. The relation is retained in the DISTINCT FROM prose above, and
-# the East Asian exam-meritocracy inheritance is carried once, in the correct newer->older
-# direction, by `cross-era:hagwon-adapted-inheritance-gaokao-exam-meritocracy` on the hagwon
-# card. The China-domestic version of this dynamic (the 补习班 sector and the 2021 "Double
-# Reduction" crackdown) is described in the description and phase_snapshots, where it belongs.
+# is the proxy-target defect escalated from session 3.t. CrossEraCouplingKind had no value
+# for cross-era structural homology (the intra-era `parallel_class` had no cross-era twin) —
+# logged as a v0.2 surface. The East Asian exam-meritocracy inheritance is carried once, in
+# the correct newer->older direction, by `cross-era:hagwon-adapted-inheritance-gaokao-exam-
+# meritocracy` on the hagwon card. The China-domestic version of this dynamic (the 补习班
+# sector and the 2021 "Double Reduction" crackdown) is described in the description and
+# phase_snapshots, where it belongs.
+# REMEDIATION R2 EDIT (2026-09-10, item 5(b)): remediation R1 (2026-09-10) closed the v0.2
+# surface above by adding `structural_homology` to `CrossEraCouplingKind`. The two declined
+# edges are re-authored below as `cross-era:gaokao-structural-homology-hagwon` and
+# `cross-era:gaokao-structural-homology-juku`, this time with the kind that actually fits —
+# a symmetric, non-interacting resemblance, not a value flow. See the rewritten DISTINCT
+# FROM paragraph above for the full provenance.
 cross_era_couplings:
   - id: cross-era:gaokao-parasitic-extraction-shanghai-hukou-advantage
     target_id: place:shanghai-1990-2020   # DM, t_active_start=1990; temporal_window[0] = max(1952,1990) = 1990
@@ -654,6 +668,65 @@ cross_era_couplings:
     programmer_machine_id: null
     causal_kind: associational
     wave_source: wave1-cross-era-coupling-typology
+  # TARGET: machine:hagwon-korean-cram-school-class — ON DISK; DM; t_active_start=1980.
+  # temporal_window[0] = max(1952,1980) = 1980 (§8.1 arrow-of-time; both endpoints must exist).
+  # structural_homology's own empty-window check is exempt (family 2c, §12.1.7/_gate.py), so
+  # the window is not a co-liveness claim — it marks the period over which the resemblance
+  # (state exam <-> the private market that forms around a state exam) is asserted, taken
+  # here as hagwon's own founding, since only from then does the comparison have a second term.
+  - id: cross-era:gaokao-structural-homology-hagwon
+    target_id: machine:hagwon-korean-cram-school-class   # ON DISK; DM; t_active_start=1980
+    kind: structural_homology
+    # NO relation_direction: structural_homology is symmetric ("A is built like B" and "B is
+    # built like A" are the same claim, and neither machine acts on the other) — deliberately
+    # excluded from DIRECTION_SENSITIVE_COUPLING_KINDS; adding the field would be wrong.
+    path_type: semiotic                # the resemblance is an institutional-form/meaning-level pattern (exam-pressure absorption), not a corporeal, technological, or energetic path
+    temporal_window: [1980, null]      # NOT a co-liveness period (family 2c) — see comment above
+    strength: 0.35
+    severity_scalar: null              # value-neutral resemblance, not an extraction; severity does not apply
+    confidence: 0.42
+    canon_flag: '[EXTRAP]'             # confidence < 0.5 -> [EXTRAP] per §12.1.7
+    observable_signal: >-
+      This card's own throughputs document the gaokao generating a household strategic
+      resource-reallocation throughput (multi-year tutoring-investment cycles) and an
+      exam-day societal-accommodation throughput around its own high-stakes national
+      sorting function; hagwon is the private commercial-tutoring market that forms around
+      Korea's own high-stakes national examination (Suneung/CSAT) in the identical
+      structural role. The observable signature of the homology is that both machines sit
+      at the same position in their respective national assemblages — a single, legible,
+      state-administered sorting examination generating intense downstream household
+      investment demand — without either machine's value, students, or administration
+      flowing into the other: hagwon extracts from Korea's own exam, not from the gaokao.
+      No new facts beyond what this card and the DISTINCT FROM paragraph above already
+      assert are introduced.
+    programmer_machine_id: null        # nobody programs a resemblance
+    causal_kind: associational
+    wave_source: remediation-r2-2026-09-10
+  # TARGET: machine:juku-japanese-cram-school-class — ON DISK; DM; t_active_start=1965.
+  # temporal_window[0] = max(1952,1965) = 1965 (§8.1 arrow-of-time). Exempt from the
+  # empty-window check (family 2c) for the same reason as the hagwon edge above.
+  - id: cross-era:gaokao-structural-homology-juku
+    target_id: machine:juku-japanese-cram-school-class   # ON DISK; DM; t_active_start=1965
+    kind: structural_homology
+    # NO relation_direction: symmetric, same reasoning as the hagwon edge above.
+    path_type: semiotic                # institutional-form resemblance, not corporeal/technological/energetic
+    temporal_window: [1965, null]      # NOT a co-liveness period (family 2c)
+    strength: 0.35
+    severity_scalar: null              # no extraction, no severity
+    confidence: 0.42
+    canon_flag: '[EXTRAP]'             # confidence < 0.5 -> [EXTRAP] per §12.1.7
+    observable_signal: >-
+      As with hagwon above: this card's household strategic-investment and exam-day
+      societal-accommodation throughputs document the gaokao's own high-stakes-exam
+      structural role; juku is the private commercial-tutoring market that forms around
+      Japan's own entrance-examination landscape in the same structural role, per this
+      card's DISTINCT FROM paragraph above. The homology is the shared assemblage-position
+      (state exam generating a shadow-education market's household demand), not a shared
+      value flow — juku extracts from Japan's own examination system, not from the gaokao.
+      No new facts beyond this card and its DISTINCT FROM paragraph are introduced.
+    programmer_machine_id: null        # nobody programs a resemblance
+    causal_kind: associational
+    wave_source: remediation-r2-2026-09-10
 
 # ---- phase snapshots (4: constitutive unification, CR dormancy, restoration, reform/massification) ----
 phase_snapshots:

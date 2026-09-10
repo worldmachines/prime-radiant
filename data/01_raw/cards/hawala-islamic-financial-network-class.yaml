@@ -196,24 +196,34 @@ description: |
   geographic and temporal overlap alone (the same discipline that card itself applies to
   its own declined couplings).
 
-  DECLINED CROSS-ERA COUPLING: machine:central-bank-fiat-post-nixon-1971. This target was
-  pre-flighted as an "obvious" DM cross-era candidate and this card examined it closely
-  before declining. Hawala settlements are denominated in the same floating fiat currencies
-  the post-Nixon order created, and hawaladars profit in part from arbitrage against
-  official exchange rates — a real, documented interaction ("hawala brokers often earn
-  their profits through bypassing official exchange rates," per Wikipedia, quoted above).
-  But every one of the ten closed `CrossEraCouplingKind` values names a specific asymmetric
-  role (provider/dependent, extractor/extracted-from, blocker/blocked, etc.), and none of
-  them honestly describes "the older machine arbitrages against a pricing signal the newer
+  CROSS-ERA COUPLING (authored after remediation): machine:central-bank-fiat-post-nixon-1971,
+  now on disk as `cross_era_coupling:hawala-arbitrages-against-post-nixon-fiat-float-rate`
+  (see `cross_era_couplings` below). This target was pre-flighted as an "obvious" DM
+  cross-era candidate and session 3.w examined it closely before DECLINING the edge on
+  2026-09-09: hawala settlements are denominated in the same floating fiat currencies the
+  post-Nixon order created, and hawaladars profit in part from arbitrage against official
+  exchange rates — a real, documented interaction ("hawala brokers often earn their profits
+  through bypassing official exchange rates," per Wikipedia, quoted above). But every one of
+  the ten v0.1 `CrossEraCouplingKind` values named a specific asymmetric role
+  (provider/dependent, extractor/extracted-from, blocker/blocked, etc.), and none of them
+  honestly described "the older machine arbitrages against a pricing signal the newer
   machine's monetary regime produces" without either overstating a dependency that does not
   exist (hawala does not need the fiat float to function — it settled in specie-adjacent
   and commodity terms for a millennium before 1971) or asserting an extraction relationship
-  this card cannot document with a specific observable signal. Rather than force-fit
-  `parasitic_extraction` or `mutualistic_coupling` onto a genuinely weaker relationship,
-  this card declines the edge and states the reasoning here, where the shredder preserves
-  it. See this session's REPORT BACK for the same point registered as tooling friction: the
-  closed 10-kind vocabulary has no member for "newer machine's price signal is a resource
-  the older machine arbitrages without depending on it."
+  the card could not document with a specific observable signal. Forcing `parasitic_extraction`
+  or `mutualistic_coupling` onto a genuinely weaker relationship would have misstated it, so
+  session 3.w declined the edge and stated this reasoning here instead, and flagged the gap
+  as tooling friction in that session's REPORT BACK: the closed 10-kind vocabulary had no
+  member for "newer machine's price signal is a resource the older machine arbitrages
+  without depending on it." Remediation R1 (2026-09-10) closed exactly that gap: it added
+  `signal_arbitrage` to `CrossEraCouplingKind` in direct response to this card's own
+  decline — a kind built for "one machine prices, times or routes against a signal another
+  machine emits, WITHOUT depending on it," which is precisely hawala's relationship to the
+  post-Nixon fiat float. The same non-dependence that ruled out `parasitic_extraction` and
+  `mutualistic_coupling` above is exactly what `signal_arbitrage` requires — hawala's
+  independence from the fiat float is not incidental to the edge, it is the edge's premise.
+  This paragraph stays in place, rewritten rather than deleted, as the provenance record of
+  why the schema itself changed.
 
   ## Tensions
   - kind: legitimacy_debt
@@ -815,6 +825,52 @@ cross_era_couplings:
     relation_direction: target_to_source   # coinbase/crypto rails (target, the NEWER machine) are
       # the active party rendering hawala's trust-based OPP potentially irrelevant in
       # crypto-accessible corridors; hawala (this card) is the passive/sublimated party.
+
+  - id: cross_era_coupling:hawala-arbitrages-against-post-nixon-fiat-float-rate
+    target_id: machine:central-bank-fiat-post-nixon-1971   # ON DISK; parent_machine DM; t_active_start 1971, t_active_end null
+    kind: signal_arbitrage   # added by remediation R1, 2026-09-10, in direct response to this
+                              # card's own session-3w declined edge — see description paragraph
+    path_type: semiotic   # the thing hawaladars price against is a published rate — an
+                           # informational/pricing signal, not a physical settlement layer
+                           # (corporeal) or a piece of settlement infrastructure (technological);
+                           # closer to the Dubai edge's regulatory-categorisation reading of
+                           # semiotic than to either of those two
+    temporal_window: [1971, null]   # family (1), two-sided co-liveness test: window[0] >= max(750,1971)
+                                     # = 1971, and window[0] <= min(null,null) = open, so 1971 satisfies
+                                     # both bounds. 1971 itself is chosen, not a later year, because the
+                                     # card's own text ties the arbitrage directly to "the same floating
+                                     # fiat currencies the post-Nixon order created" (description, declined-
+                                     # coupling paragraph) — the signal hawaladars price against (an
+                                     # official/central-bank rate under a floating regime) exists from the
+                                     # regime's own inception, and this card has no sourced basis to place
+                                     # the arbitrage's own start any later than the signal it depends on
+    strength: 0.50
+    severity_scalar: 0.30   # low: this is an extractive-margin relation, not a threat to the target
+                             # machine's existence or function — hawala's arbitrage against the rate
+                             # does not degrade the fiat regime's own operation
+    confidence: 0.55   # matches this card's own source-pinned confidence (0.58) for the underlying
+                        # "arbitrage margin" claim, discounted slightly for the inferential window start
+    observable_signal: >-
+      Hawaladars quote and settle at rates that diverge from the official/central-bank-published
+      exchange rate, capturing the spread as margin rather than (or in addition to) a flat
+      commission. Wikipedia (session-pinned, quoted above in this card's own flow list): "In
+      addition to commissions, hawala brokers often earn their profits through bypassing official
+      exchange rates." No new source is introduced here; this edge names, with a fitting kind, the
+      interaction this card's own OPP flow "Arbitrage margin captured from settlement at other-
+      than-official exchange rates" already documents.
+    programmer_machine_id: null   # honestly null, not forced: the Castells hard constraint (§ above)
+                                   # only fires for path_type=technological + kind=parasitic_extraction;
+                                   # this edge is neither, so no programmer machine applies
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'   # CANON: the underlying arbitrage claim is
+      # directly sourced (see observable_signal); EXTRAP-threshold: the 1971 window start and the
+      # semiotic path_type call are this session's own reasoned placement, not separately sourced
+    causal_kind: structural
+    wave_source: remediation-r2-2026-09-10
+    relation_direction: source_to_target   # hawala (this card) is the arbitrageur per
+      # COUPLING_KIND_ACTIVE_ROLE["signal_arbitrage"] = "the arbitrageur (the machine pricing
+      # against the other's signal)" — hawala is the active party pricing/settling against the
+      # official rate the post-Nixon fiat regime (target) publishes; the fiat regime is passive
+      # with respect to this specific relation, it does not act on or against hawala here
 
 # ---- notable instances ----
 notable_instances:
