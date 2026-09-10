@@ -96,6 +96,34 @@ class StubSession:
         return StubResponse({"parse": parse}, url=url)
 
 
+class RouteSession:
+    """Answers from ``routes``: url prefix -> StubResponse, callable, or Exception.
+
+    The generic counterpart of :class:`StubSession` (which speaks MediaWiki):
+    used by every test that exercises ``fetch_url`` / ``fetch_doi``, the Wayback
+    fallback, or the URL/DOI backfill.
+    """
+
+    def __init__(self, routes):
+        self.routes = routes
+        self.calls: list[str] = []
+        self.headers: dict = {}
+
+    def get(self, url, params=None, headers=None, timeout=None, allow_redirects=True):
+        full = url
+        if params:
+            full = url + "?" + "&".join(f"{k}={v}" for k, v in params.items())
+        self.calls.append(full)
+        for prefix, answer in self.routes.items():
+            if url.startswith(prefix):
+                if isinstance(answer, Exception):
+                    raise answer
+                if callable(answer):
+                    return answer(url, params)
+                return answer
+        return StubResponse(status=404, text="no route", content_type="text/plain", url=url)
+
+
 @pytest.fixture
 def stub_session():
     return StubSession()

@@ -133,6 +133,10 @@ uv run python scripts/snapshot_sources.py --rebuild-index
 # The mechanical Wikipedia backfill (already run once — see §6)
 uv run python scripts/pin_wikipedia_citations.py --dry-run --report /tmp/plan.json
 uv run python scripts/pin_wikipedia_citations.py --limit 20
+
+# The URL/DOI backfill — citations that already write down an identifier (§6.1)
+uv run python scripts/pin_url_doi_citations.py --dry-run --report /tmp/plan.json
+uv run python scripts/pin_url_doi_citations.py --limit 10
 ```
 
 Common flags: `--dry-run` (resolve and print, fetch nothing), `--limit N` (cap fetches),
@@ -172,8 +176,9 @@ dashes and Unicode compatibility forms, for spans copied out of a rendered page)
 
 ## 4. Gitignore policy — **the store is committed whole**
 
-Bodies, sidecars and `index.jsonl` are all in git. After the Wikipedia backfill the store is
-**111 snapshots, 2.9 MB** (2.86 MB bodies, 63 KB sidecars) — plain text, which packs well.
+Bodies, sidecars and `index.jsonl` are all in git. After the Wikipedia backfill the store was
+**111 snapshots, 2.9 MB** (2.86 MB bodies, 63 KB sidecars) — plain text, which packs well; after
+session 3.w's authoring and the D2 URL/DOI pass (§6.1) it is **163 snapshots, 5.1 MB**.
 
 Why commit the bodies rather than gitignore them:
 
@@ -255,6 +260,38 @@ each citation mapping and its style (block vs flow, read from the node, never in
 indentation) and splices the new keys at character offsets. Before any file is written, the edit is
 proved purely additive with `only_added_keys(before, after)` and the result is re-validated with
 `Machine(**yaml)`; a card that fails either check is left untouched and reported.
+
+### 6.1 The URL/DOI pass (decision D2, 2026-09-10)
+
+`scripts/pin_url_doi_citations.py` is §7's "do now" recommendation, executed: every citation whose
+`url`/`doi` field is set, or whose `work`/`notes` prose already writes down a resolvable URL or DOI,
+fetched and pinned through the same write path.
+
+| | |
+|---|---|
+| citations in scope | **44** across 15 cards |
+| citations pinned | **40** across 12 cards |
+| distinct sources fetched | 32 (28 pinned, 1 unsupported, 3 unreachable) |
+| pinned from a Wayback capture (`archive_url` recorded) | 3 |
+| citations skipped, not guessed | **7** |
+| store after the run | 163 snapshots, 5.08 MB (was 136, 3.93 MB) |
+
+The identifier must be *written in the card* — no title is looked up and no host is inferred
+(`provenance.citations.url_doi_target`). Three refusals, all deliberate:
+
+- **2 citations whose `notes` are the transcript of an earlier failed pin** (the exact
+  `snapshot_sources.py` command, HTTP 403, "pin fields left UNSET"). That URL is evidence about a
+  fetch, not the work's identity — and in the Zucman case the DOI in the note belongs to a companion
+  paper, not to the book being cited. Pinning either would attach a snapshot to the wrong work.
+- **1 citation naming two identifiers** (`https://gitcoin.co; https://optimism.io/rpgf`). Two works
+  in one citation; picking either is a guess about which the claim rests on.
+- **4 unreachable sources**, left exactly as authored: `twitch.tv` and `doi:10.1126/science.aac4716`
+  both HTTP 403 with no Wayback capture, `gida-global.org/care` HTTP 404 (never sent to the
+  archive — see §2), and `hyperledger.github.io/anoncreds-spec` a JavaScript shell with no
+  extractable text. All four are honestly unpinnable in §7's sense.
+
+Everything else in the corpus — books, papers and agency reports with no identifier on the page —
+is out of scope by decision D2 and is not reported as "skipped": it was never a candidate.
 
 ---
 

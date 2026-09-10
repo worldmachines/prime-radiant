@@ -39,7 +39,7 @@ from prime_radiant.provenance.text import (
 
 from prime_radiant.provenance import fetch as fetch_mod
 
-from .conftest import StubResponse
+from .conftest import RouteSession, StubResponse
 
 
 @pytest.fixture(autouse=True)
@@ -147,29 +147,6 @@ def test_pdf_to_text_rejects_non_pdf_bytes():
 # --------------------------------------------------------------------------- #
 # fetch_url — the PDF path                                                    #
 # --------------------------------------------------------------------------- #
-
-
-class RouteSession:
-    """Answers from ``routes``: url -> StubResponse, callable, or Exception."""
-
-    def __init__(self, routes):
-        self.routes = routes
-        self.calls: list[str] = []
-        self.headers: dict = {}
-
-    def get(self, url, params=None, headers=None, timeout=None, allow_redirects=True):
-        full = url
-        if params:
-            full = url + "?" + "&".join(f"{k}={v}" for k, v in params.items())
-        self.calls.append(full)
-        for prefix, answer in self.routes.items():
-            if url.startswith(prefix):
-                if isinstance(answer, Exception):
-                    raise answer
-                if callable(answer):
-                    return answer(url, params)
-                return answer
-        return StubResponse(status=404, text="no route", content_type="text/plain", url=url)
 
 
 PDF_URL = "https://www.fatf-gafi.org/typologies.pdf"
