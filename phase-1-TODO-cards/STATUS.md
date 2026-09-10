@@ -249,9 +249,60 @@
       untouched and still on the seed list in `outputs/batch-3-plan.md` §1.7.i. *(As of 3.w. Four
       of those eight landed in session 3.x above; four remain.)*
 - [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
-    - **5/22 landed** (session 3.z, 2026-09-10). Corpus 432 -> **437/500**. The whole
-      "Slave / Maroon resistance (4)" sub-list is now on disk plus the first anti-colonial seed;
-      17 §1.7.j seeds remain, all still listed in `outputs/batch-3-plan.md` §1.7.j.
+    - **10/22 landed** (sessions 3.z + 3.aa, 2026-09-10). Corpus 432 -> 437 -> **442/500**. The
+      whole "Slave / Maroon resistance (4)" sub-list, the whole "Anti-colonial / independence (5)"
+      sub-list, and the first "Civil-rights infrastructure" seed are on disk; **12 §1.7.j seeds
+      remain**, all still listed in `outputs/batch-3-plan.md` §1.7.j (civil-rights x2, indigenous
+      x3, feminist/LGBT/disability x4, trade-union x3).
+    - **Session 3.aa — sub-batch 2 of 5** (`docs/briefs/2026-09-10/AUTHOR-cards-3aa.md`):
+      `african-national-congress-anc-1912` [MM instance, 1912-live, lifespan 180, 1448 lines],
+      `vietnamese-viet-minh-1941` [MM instance, 1941-1951, DEAD, lifespan 10, 1057 lines],
+      `algerian-fln-1954` [MM instance, 1954-live, lifespan 130, 1508 lines],
+      `cuban-26-of-july-movement-1953` [**DM** instance, 1955-1961, DEAD, lifespan 6, 1177 lines],
+      `naacp-civil-rights-1909` [MM instance, 1909-live, lifespan 220, 1342 lines].
+      Four MM + one DM — the first mixed-era §1.7.j batch. Authored in the brief's order
+      (anc + viet-minh concurrent, then fln + m-26-7, then naacp last).
+    - **The cluster's through-line for this sub-batch: four ways a liberation machine relates to
+      the state it produces, plus one machine that never wants to be a state.**
+      (1) `viet-minh` **dissolves into it** — merged into Mat tran Lien Viet on 7 March 1951 and
+      stops existing as a machine; the anti-American war belongs to the successor state, not to
+      this card. (2) `cuban-26-of-july-movement` does the same thing one era later and far faster
+      — merged into the ORI in July 1961, `machine_lifespan` 6 — and is the sub-batch's DM control:
+      same guerrilla-to-state shape, but with broadcast/press amplification as a weapon (Radio
+      Rebelde, the Matthews NYT interview that resurrected a movement reported dead). (3) `anc`
+      and (4) `fln` both **become the ruling party and keep their own name**, the INC sublimation
+      shape — but `fln` is the sharpest case in the corpus of a machine that **outlives its own
+      founding purpose**: the war ended in 1962, the machine did not, and it has run on banked
+      legitimacy and hydrocarbon rent for sixty years since. (5) `naacp` is the deliberate
+      contrast that closes the sub-batch: a **legal-strategy machine whose throughput is CASES**,
+      not fighters, territory or a state — a docket selected, sequenced and appealed to build
+      precedent, which changes a polity by accumulating rulings and never becomes the government.
+      Its two required banners (vs `underground-railroad-1830`: moving people out of reach of the
+      law vs moving the law itself; vs `anc`: rights litigation vs liberation movement) are the
+      sub-batch's organising contrast.
+    - **`collapse_mode` gap fired twice more.** `viet-minh` and `m-26-7` both end by **merging at
+      strength** into the organisation they created — neither gradual decay, nor catastrophe, nor
+      reorganization-into-a-rival. Both left the field UNSET with the reason in prose rather than
+      picking a least-wrong member (3.z's `underground-railroad-1830` was the first). That is now
+      **three cards in two sessions** wanting one enum member that does not exist.
+    - **Provenance**: 36 top-level sources across the five cards, **36 pinned, 0 unpinned** (the
+      first §1.7.j sub-batch with no honestly-unpinned print monographs — this cluster's
+      historiography was reachable online where 3.z's was not). **129/129 quoted spans verify.**
+      `gate_cards.py` 5/5 PASS (0 hard, 1 justified soft on `viet-minh`'s deliberately-empty
+      cross-era list) and `--all` PASS at 442 with the baseline ratchet unchanged at **397**
+      waived. `validate_card_collection` PASS at 442. Zero §12.1.6 hard errors, zero id-drift,
+      zero fabricated identifiers.
+    - **KNOWN-RED at hand-off (one test, not a card defect — see the USER ESCALATION row in
+      `research/PROGRESS.md` and the batch-3.aa surfaces table).**
+      `tests/test_state_variable_domains.py::test_the_energy_rate_density_split_held` fails
+      `assert len(index) == 35` with 36, because `naacp-civil-rights-1909` correctly authored a
+      `throughput_intensity_index` state variable exactly as the Live patches instruct. The
+      assertion is a frozen census of the 2026-09-10 §9.4 migration, not an invariant; it makes
+      the corpus un-growable on that variable and will break **every** future session that follows
+      the Live patches. This supervisor deliberately did **not** patch the guard (a Tier-1
+      authoring session does not edit corpus-wide tooling to make its own data pass) and did
+      **not** degrade the card. Suite otherwise exactly at baseline: **1849 passed, 1 failed,
+      3 skipped, 1 xfailed** vs the 1850/3/1 baseline — the single delta is this census.
     - **Session 3.z — sub-batch 1 of ~5** (`docs/briefs/2026-09-10/AUTHOR-cards-3z.md`):
       `palmares-quilombo-brazil-1605` [MM instance, 1605-1694, DEAD, lifespan 89],
       `jamaica-maroons-windward-leeward-class` [MM class, 1655-live],
