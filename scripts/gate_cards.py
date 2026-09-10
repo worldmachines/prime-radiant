@@ -199,14 +199,20 @@ def load_all(cards_dir: Path = CARDS_DIR) -> Corpus:
     index: dict[str, Machine] = {}
     by_stem: dict[str, Machine] = {}
     errors: dict[str, str] = {}
-    for p in sorted(Path(cards_dir).glob("*.yaml")):
-        try:
-            m = Machine(**load_yaml(p))
-        except Exception as e:  # noqa: BLE001 — every failure is a gate finding
-            errors[p.stem] = f"{type(e).__name__}: {e}"
-            continue
-        index[m.id] = m
-        by_stem[p.stem] = m
+    # Pydantic emits a MachineCardWarning per soft schema signal (missing
+    # relation_direction, Castells convention, ...); thousands over the corpus.
+    # The gate reports its own findings; silence those here so the hook and the
+    # tests stay readable. (pytest resets the module-level filter per test.)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for p in sorted(Path(cards_dir).glob("*.yaml")):
+            try:
+                m = Machine(**load_yaml(p))
+            except Exception as e:  # noqa: BLE001 — every failure is a gate finding
+                errors[p.stem] = f"{type(e).__name__}: {e}"
+                continue
+            index[m.id] = m
+            by_stem[p.stem] = m
     return Corpus(index=index, by_stem=by_stem, load_errors=errors)
 
 
@@ -500,7 +506,9 @@ def run_gate(
         report.stale_baseline = sorted(b for b in baseline if b not in seen)
 
     try:
-        validate_card_collection(list(index.values()))
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            validate_card_collection(list(index.values()))
     except Exception as e:  # noqa: BLE001
         report.collection_error = f"{type(e).__name__}: {e}"
     return report
