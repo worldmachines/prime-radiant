@@ -166,12 +166,22 @@ Paste the fragment as printed. `archive_url` appears **only** when the body came
 `url` always names the real source, not the archive — the capture says which bytes the
 `snapshot_sha256` is of, it does not replace the citation's identity.
 
+**Pick a `quoted_span` that lies on one line of the snapshot `.txt`.** The extractor writes one
+block element per line (§2), so a span copied across what a browser renders as one flowing sentence
+can straddle two blocks and pick up — or lose — whatever sits between them; when that happens
+`--verify` now says `span crosses a snapshot line break — pick a span on one line, or split the
+quote` instead of reporting the quote as absent, because the two failures are not the same finding
+and §5 reads the second as fabrication.
+
 Library entry points (`prime_radiant.provenance`): `SnapshotStore`, `html_to_text`, `sha256_text`,
 `find_span`, and **`verify_span(citation, store=None) -> bool`** — the offline check WS-N calls. A
 citation with no `quoted_span` has nothing to verify and returns `True`; one whose snapshot is
 missing from the store returns `False` (unverifiable is not verified). `find_span` reports *how* it
 matched: `strict` (whitespace-collapsed exact) or `loose` (additionally folding curly quotes,
-dashes and Unicode compatibility forms, for spans copied out of a rendered page).
+dashes and Unicode compatibility forms, for spans copied out of a rendered page). On a miss it
+also reports *how it failed*: `SpanMatch.detail` distinguishes a span whose opening ~40 characters
+are in the snapshot (a line-break straddle) from one that is not there at all, and
+`SpanMatch.crosses_line_break` is the boolean form.
 
 ---
 

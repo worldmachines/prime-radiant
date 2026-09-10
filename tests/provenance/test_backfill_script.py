@@ -189,7 +189,30 @@ def test_snapshot_sources_verify_fails_on_a_missing_span(cards_dir, store, wiki,
     monkeypatch.setattr(snap, "CARDS_DIR", cards_dir)
     args = snap.build_parser().parse_args(["--verify", "spanned", "--store", str(store.root)])
     assert snap.cmd_verify(args, store) == 1
-    assert "span not found" in capsys.readouterr().out
+    assert "not found verbatim in its snapshot" in capsys.readouterr().out
+
+
+def test_snapshot_sources_verify_says_when_a_span_straddles_a_line_break(
+    cards_dir, store, monkeypatch, capsys
+):
+    """A1: the author must be able to tell 'move the span' from 'your quote is
+    invented'. The snapshot is one block element per line, so a span copied
+    across what reads as one sentence in a browser can cross two of them."""
+    body = ("The society grew to about 60,000 members by 1680.\n"
+            "History\n"
+            "It declined sharply in the following century.\n")
+    meta = store.put(body, {"url": "u", "resolved_url": "u", "retrieved": "2026-09-10",
+                            "fetch_status": 200, "content_type": "text/html"})
+    _card_with_span(cards_dir, store, meta.sha256,
+                    "The society grew to about 60,000 members by 1680. "
+                    "It declined sharply in the following century.")
+
+    monkeypatch.setattr(snap, "CARDS_DIR", cards_dir)
+    args = snap.build_parser().parse_args(["--verify", "spanned", "--store", str(store.root)])
+    assert snap.cmd_verify(args, store) == 1
+    out = capsys.readouterr().out
+    assert "span crosses a snapshot line break" in out
+    assert "not found verbatim" not in out
 
 
 def test_snapshot_sources_verify_fails_when_snapshot_absent(cards_dir, store, monkeypatch, capsys):

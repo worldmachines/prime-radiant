@@ -430,6 +430,11 @@ MUST ride in every dispatch prompt's constraints block:
   every `SourceCitation` carries `url` (+ `oldid` for Wikipedia) or `doi`, plus `retrieved` and
   `snapshot_sha256` from `scripts/snapshot_sources.py`. `quoted_span` is required on every
   `[CANON]` claim naming a person, a date or a headline statistic, and must appear verbatim in the
-  snapshot (`quoted_span` without `snapshot_sha256` is a schema error). **The dispatch brief, this
-  prompt, a supervisor message, another agent's report and a search-result summary are NEVER
-  citable sources** — cite the source itself, fetched and snapshotted. See `docs/PROVENANCE.md`.
+  snapshot (`quoted_span` without `snapshot_sha256` is a schema error). **Pick a span that lies on
+  one line of the snapshot `.txt`** — the extractor writes one block element per line, so a quote
+  copied across what looks in a browser like a single flowing sentence may straddle two blocks and
+  fail to match; `--verify` says `span crosses a snapshot line break` when that is what happened,
+  and that message means "move or split the span", not "your quote is invented". **The dispatch
+  brief, this prompt, a supervisor message, another agent's report and a search-result summary are
+  NEVER citable sources** — cite the source itself, fetched and snapshotted. See
+  `docs/PROVENANCE.md`.

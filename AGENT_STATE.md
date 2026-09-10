@@ -30,9 +30,8 @@ Run result: 44 candidates / 40 pinned across 12 cards / 7 skipped; 32 distinct t
 `snapshot_sources.py --verify` over all 12 touched cards exit 0 (0 spans — the pass adds no
 `quoted_span`).
 
-## IN PROGRESS
-
-**Commit 2 — the 25 near-miss Wikipedia titles** (this commit; hash recorded in the next chunk).
+**Commit 2 — the 25 near-miss Wikipedia titles** — `b4fbb61`. Full suite: 1820 passed,
+3 skipped, 1 xfailed.
 `--near-miss` on `scripts/pin_wikipedia_citations.py`; the rule is
 `provenance.citations.titles_match` / `resolve_near_miss` plus
 `WikipediaFetcher.redirect_target` / `.search`. Tests: `tests/provenance/test_near_miss.py` +
@@ -47,19 +46,24 @@ and `Joseph Bazalgette (eng. history synthesis)` (no search result, 1).
 Store 163 → 165 snapshots, 5.08 → 5.20 MB. gate exit 0; `--verify` 80/80 corpus-wide;
 no alias drift.
 
+## IN PROGRESS
+
+**Commit 3 — A1, the line-break `--verify` message** (this commit; hash recorded next chunk).
+`find_span` now returns `SpanMatch.detail` / `.prefix_offset` / `.crosses_line_break`: when both
+matching passes fail it tests the span's leading `PREFIX_CHARS` (40, cut to a word boundary) and,
+if that is in the snapshot, says `span crosses a snapshot line break — pick a span on one line, or
+split the quote` instead of `not found verbatim in its snapshot`. `snapshot_sources.py --verify`
+prints `m.detail`. Docs: `docs/PROVENANCE.md` §3 (two places) and the Live-patches citations bullet
+in `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md`. Tests in
+`tests/provenance/test_text_store_verify.py` + one end-to-end `--verify` test in
+`test_backfill_script.py`.
+
 ## NEXT
 
-1. Commit 2 — `--near-miss` mode over the 25 titles in `docs/PROVENANCE.md` §6: MediaWiki
-   `list=search` top hit, accepted only if it case-folds/strips-a-parenthetical to the cited
-   work or is the redirect target of the cited title. Everything else skipped and listed.
-3. Commit 3 — A1: `find_span`/`verify_span` report "span crosses a snapshot line break" when a
-   whitespace-collapsed ~40-char prefix matches; one sentence into `docs/PROVENANCE.md` §3 and
-   the Live-patches citations bullet of `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md`
-   (NOT the immutable guide). Tests.
-4. Commit 4 — A5: `gate_cards.py --targets <card-id>` (+ `--json`), reusing
+1. Commit 4 — A5: `gate_cards.py --targets <card-id>` (+ `--json`), reusing
    `src/prime_radiant/checks.py` / `_gate.py`; a line in the supervisor template's pre-flight;
-   `tests/test_gate_cards.py`.
-5. Delete this file in the final commit.
+   `tests/test_gate_cards.py`. The patch is drafted at `…/scratchpad/d2/patch_a5.py`.
+2. Delete this file in the final commit.
 
 ## HOW TO RESUME
 
@@ -71,6 +75,5 @@ CF_AI_TOKEN="" CLOUDFLARE_ACCOUNT_ID="" ANTHROPIC_API_KEY="" OPENAI_API_KEY="" u
 uv run python scripts/gate_cards.py --all --quiet-soft
 ```
 
-Read `docs/briefs/2026-09-10/D2-citation-pins.md` first, then `docs/PROVENANCE.md` §6/§6.1 and
-`docs/briefs/2026-09-10/SMOKE-REPORT-3w.md` §A1/§A5. Scratch lives in
-`…/scratchpad/d2/` (survey + run reports).
+Read `docs/briefs/2026-09-10/D2-citation-pins.md` first, then `docs/PROVENANCE.md` §6/§6.1/§6.2
+and `docs/briefs/2026-09-10/SMOKE-REPORT-3w.md` §A1/§A5. Scratch lives in `…/scratchpad/d2/`.
