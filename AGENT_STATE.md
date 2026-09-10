@@ -8,29 +8,33 @@ Author the 4 remaining §1.7.i criminal / shadow-economy cards named in
 hooks, close out STATUS/PROGRESS/surfaces. No push, no merge.
 
 ## 2. DONE
-- (nothing yet — orientation complete: brief 3.y, brief 3.x, CLAUDE.md, HANDOFF_2026-09-10,
-  COMMON.md §3/§6, meta-supervisor-prompt in full incl. Live patches, PROVENANCE §6/§7,
-  v0.2-surfaces batch-3.x, STATUS §1.7.i, batch-3-plan §1.7.i seed list.)
+- Orientation: brief 3.y, brief 3.x, CLAUDE.md, HANDOFF_2026-09-10, COMMON.md §3/§6,
+  meta-supervisor-prompt in full incl. Live patches, PROVENANCE §6/§7, v0.2-surfaces batch-3.x,
+  STATUS §1.7.i, batch-3-plan §1.7.i seed list. `451ed0e`.
+- Dispatch material written to `<scratchpad>/3y/`: `dispatch-common.md` (= common head +
+  **Live patches verbatim** + session addenda A–I), `siblings.md` (pre-flighted era-tagged
+  targets + session-sibling table), `live-patches.md`, `targets-bratva.txt`.
+- Sonnet authors 1 + 2 dispatched concurrently (Agent tool, model sonnet, no worktree isolation):
+  `russian-laundromat-money-laundering-2008` and `conti-ransomware-collective-2020`.
 
 ## 3. IN PROGRESS
 - Worktree `.claude/worktrees/agent-a7fded0d68eedd470`, branch
   `worktree-agent-a7fded0d68eedd470`, based on main `73bcbcb` (corpus 428).
-- `.venv` was rebuilt by the first `uv run` (fresh worktree); `gate_cards.py --targets` verified
-  working against `russian-bratva-organized-crime-1991`.
-- Next chunk: write the common dispatch block to scratch and dispatch authors 1+2.
+- `.venv` was rebuilt by the first `uv run` (fresh worktree); `gate_cards.py --targets` verified;
+  pre-commit hooks confirmed FIRING on this worktree (4 hooks, skipped on a docs-only commit).
+- Awaiting authors 1 + 2. Their card files are the only uncommitted paths expected:
+  `data/01_raw/cards/russian-laundromat-money-laundering-2008.yaml`,
+  `data/01_raw/cards/conti-ransomware-collective-2020.yaml`, plus new snapshots under
+  `data/02_intermediate/source_snapshots/`.
 
 ## 4. NEXT (in order)
-1. Write common dispatch block (Live patches verbatim + sibling list + pin rules) to
-   `<scratchpad>/3y/dispatch-common.md`.
-2. Dispatch Sonnet authors: (a) `russian-laundromat-money-laundering-2008` + (b)
-   `conti-ransomware-collective-2020` concurrently (≤2).
-3. Gate + commit each card as it lands (round-trip, cross-card validators, Tensions grep,
+1. Gate + commit each card as it lands (round-trip, cross-card validators, Tensions grep,
    DISTINCT FROM grep, `snapshot_sources.py --verify`, `bootstrap_aliases.py`,
    `tests/pipelines/test_ingest_e2e.py`, `gate_cards.py <id>`, `uvx pre-commit run --files ...`).
-4. Dispatch `lazarus-group-north-korean-apt-class` (banners against conti).
-5. Dispatch `wildlife-trafficking-network-class` last.
-6. Full suite credentials-blanked (baseline 1850 passed / 3 skipped / 1 xfailed — never lower).
-7. Close-out commit: STATUS §1.7.i → 12/12, PROGRESS 3.y row, v0.2-surfaces batch-3.y section,
+2. Dispatch `lazarus-group-north-korean-apt-class` (banners against conti, both directions).
+3. Dispatch `wildlife-trafficking-network-class` last.
+4. Full suite credentials-blanked (baseline 1850 passed / 3 skipped / 1 xfailed — never lower).
+5. Close-out commit: STATUS §1.7.i → 12/12, PROGRESS 3.y row, v0.2-surfaces batch-3.y section,
    delete this file.
 
 ## 5. HOW TO RESUME
