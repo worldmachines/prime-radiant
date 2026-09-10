@@ -191,6 +191,14 @@ sources:
       ~7M streamers active monthly 2023; chat-driven feedback IS the
       liveness mechanism. Recorded VOD is the asynchronous degraded form.
       https://www.twitch.tv/p/transparency-report/
+      UNPINNABLE — remediation R2 item 4, 2026-09-10. Command:
+      `uv run python scripts/snapshot_sources.py --url
+      "https://www.twitch.tv/p/transparency-report/"`. Result: `[missing] HTTP
+      403, content-type None; archive fallback: no Wayback capture exists for
+      this URL`. The host blocks non-browser clients and the Internet Archive
+      holds no capture of the page, so there are no bytes to hash: pin fields
+      left UNSET rather than inventing an identifier (docs/PROVENANCE.md §7,
+      "blocked host with no Wayback capture"). Re-try when a capture exists.
   - author: "Polymarket / Manifold Markets"
     work: "Real-time prediction market public data (Polymarket on-chain; Manifold public API)"
     year: 2024
