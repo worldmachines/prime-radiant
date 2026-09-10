@@ -293,7 +293,8 @@ state_variables:
   - name: divergence_index
     value: 0.65
     normalization_range: [0.0, 1.0]
-    unit: "normalized — linguistic divergence gradient across the Bantu family, the primary reconstruction tool"
+    unit: fraction
+    note: "normalized — linguistic divergence gradient across the Bantu family, the primary reconstruction tool"
     canon_flag: '[CANON-framing; EXTRAP-threshold]'
     confidence: 0.55
     sources:
@@ -302,8 +303,8 @@ state_variables:
   - name: mutual_intelligibility
     value: 0.30
     normalization_range: [0.0, 1.0]
-    unit: "normalized — average residual mutual intelligibility across the ~500-language family, declining with
-      geographic/temporal distance from the reconstructed homeland"
+    unit: fraction
+    note: "normalized — average residual mutual intelligibility across the ~500-language family, declining with geographic/temporal distance from the reconstructed homeland"
     canon_flag: '[EXTRAP]'
     confidence: 0.42
     sources:
@@ -312,8 +313,8 @@ state_variables:
   - name: identity_composition
     value: 0.35
     normalization_range: [0.0, 1.0]
-    unit: "normalized — estimated non-Bantu-speaking (forager/Khoisan pastoralist) ancestry component in descendant
-      populations; encodes admixture rather than replacement"
+    unit: simplex
+    note: "normalized — estimated non-Bantu-speaking (forager/Khoisan pastoralist) ancestry component in descendant populations; encodes admixture rather than replacement"
     canon_flag: '[EXTRAP]'
     confidence: 0.40
     sources:
@@ -354,7 +355,8 @@ state_variables:
   - name: coordination_yield_index
     value: 0.45
     normalization_range: [0.0, 1.0]
-    unit: "normalized — village/lineage labour coordination for land clearance, ironworking, and ceramic production"
+    unit: normalized_index
+    note: "normalized — village/lineage labour coordination for land clearance, ironworking, and ceramic production"
     canon_flag: '[EXTRAP]'
     confidence: 0.40
     sources:
@@ -363,8 +365,8 @@ state_variables:
   - name: narrative_coherence
     value: 0.25
     normalization_range: [0.0, 1.0]
-    unit: "normalized — coherence of the RECONSTRUCTED scholarly narrative of this machine; deliberately low,
-      encoding Tension #2 (legitimacy_debt, epistemic)"
+    unit: fraction
+    note: "normalized — coherence of the RECONSTRUCTED scholarly narrative of this machine; deliberately low, encoding Tension #2 (legitimacy_debt, epistemic)"
     canon_flag: '[EXTRAP]'
     confidence: 0.55
     sources:
@@ -374,8 +376,8 @@ state_variables:
   - name: legibility_coverage
     value: 0.10
     normalization_range: [0.0, 1.0]
-    unit: "normalized — how much of the process is directly observable/legible to any contemporary or later
-      external record-keeper; nearly none of it was ever written down by anyone"
+    unit: fraction
+    note: "normalized — how much of the process is directly observable/legible to any contemporary or later external record-keeper; nearly none of it was ever written down by anyone"
     canon_flag: '[EXTRAP]'
     confidence: 0.50
     sources:
@@ -587,8 +589,8 @@ phase_snapshots:
     year_uncertainty: 300
     regime: complicated
     state_variables:
-      - {name: legibility_coverage, value: 0.05, unit: "nearly nothing directly observable; earliest, thinnest archaeological window", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.45}], wave_source: wave0-mm}
-      - {name: divergence_index, value: 0.25, unit: "low — earliest post-homeland dispersal, languages still closely related", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.50}], wave_source: wave0-mm}
+      - {name: legibility_coverage, value: 0.05, unit: fraction, note: "nearly nothing directly observable; earliest, thinnest archaeological window", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.45}], wave_source: wave0-mm}
+      - {name: divergence_index, value: 0.25, unit: fraction, note: "low — earliest post-homeland dispersal, languages still closely related", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.50}], wave_source: wave0-mm}
       - {name: delanda_coding, value: 0.20, canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.45}], wave_source: wave1-delanda}
       - {name: opp_strength, value: 0.15, canon_flag: '[EXTRAP]', confidence: 0.35, sources: [{author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.40}], wave_source: wave1-latour}
     throughputs:
@@ -625,7 +627,7 @@ phase_snapshots:
     # fragmentation event, with outcomes that current scholarship treats as irreducibly contingent.
     state_variables:
       - {name: legibility_coverage, value: 0.12, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.48}], wave_source: wave0-mm}
-      - {name: divergence_index, value: 0.55, unit: "rising — geographic spread outpacing continued mutual contact", canon_flag: '[EXTRAP]', confidence: 0.48, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.55}], wave_source: wave0-mm}
+      - {name: divergence_index, value: 0.55, unit: fraction, note: "rising — geographic spread outpacing continued mutual contact", canon_flag: '[EXTRAP]', confidence: 0.48, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.55}], wave_source: wave0-mm}
       - {name: coordination_yield_index, value: 0.40, canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Ehret, Christopher", work: "An African Classical Age: Eastern and Southern Africa in World History, 1000 B.C. to A.D. 400", year: 1998, confidence: 0.45}], wave_source: wave0-mm}
       - {name: identity_composition, value: 0.30, canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Ehret, Christopher", work: "An African Classical Age: Eastern and Southern Africa in World History, 1000 B.C. to A.D. 400", year: 1998, confidence: 0.42}], wave_source: wave-session-3o-mm-african-substrate}
     throughputs:
@@ -675,9 +677,9 @@ phase_snapshots:
     regime: complicated
     state_variables:
       - {name: legibility_coverage, value: 0.18, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Phillipson, David W.", work: "African Archaeology", year: 2005, confidence: 0.50}], wave_source: wave0-mm}
-      - {name: divergence_index, value: 0.75, unit: "high — southern Bantu languages now clearly differentiated from the eastern/central stream", canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.55}], wave_source: wave0-mm}
-      - {name: identity_composition, value: 0.40, unit: "rising Khoisan-descended admixture component documented in southern African genetic studies", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.48}], wave_source: wave-session-3o-mm-african-substrate}
-      - {name: gravitational_weight, value: 0.85, unit: "rising toward the card-level average as the substrate for the LATER Kongo/Zulu/Great-Lakes/Zimbabwean cluster nears completion", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Ehret, Christopher", work: "The Civilizations of Africa: A History to 1800", year: 2002, confidence: 0.60}], wave_source: wave1-bryant}
+      - {name: divergence_index, value: 0.75, unit: fraction, note: "high — southern Bantu languages now clearly differentiated from the eastern/central stream", canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "Grollemund, Rebecca; Branford, Simon; Bostoen, Koen; Meade, Andrew; Venditti, Chris; Pagel, Mark", work: "Bantu expansion shows that habitat alters the route and pace of human dispersals", year: 2015, confidence: 0.55}], wave_source: wave0-mm}
+      - {name: identity_composition, value: 0.40, unit: simplex, note: "rising Khoisan-descended admixture component documented in southern African genetic studies", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Vansina, Jan", work: "Paths in the Rainforests: Toward a History of Political Tradition in Equatorial Africa", year: 1990, confidence: 0.48}], wave_source: wave-session-3o-mm-african-substrate}
+      - {name: gravitational_weight, value: 0.85, unit: fraction, note: "rising toward the card-level average as the substrate for the LATER Kongo/Zulu/Great-Lakes/Zimbabwean cluster nears completion", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Ehret, Christopher", work: "The Civilizations of Africa: A History to 1800", year: 2002, confidence: 0.60}], wave_source: wave1-bryant}
     throughputs:
       - name: "Chifumbaze-complex ceramics and ironworking reach the Eastern Cape / KwaZulu-Natal region"
         flow_type: information

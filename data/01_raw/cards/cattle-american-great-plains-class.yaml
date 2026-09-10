@@ -400,7 +400,8 @@ state_variables:
   - name: energy_rate_density
     value: 0.35
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — grass-to-beef-to-rail throughput intensity, deliberately LOWER than industrial-process cards, reflecting the extensive, low-input biological nature of the conversion"
+    unit: erg/s/g
+    note: "normalized index — grass-to-beef-to-rail throughput intensity, deliberately LOWER than industrial-process cards, reflecting the extensive, low-input biological nature of the conversion"
     canon_flag: '[EXTRAP]'
     confidence: 0.40
     sources:
@@ -409,7 +410,8 @@ state_variables:
   - name: mm_byproduct_load
     value: 0.60
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — overgrazing and rangeland degradation from sustained mid-1880s overstocking"
+    unit: fraction
+    note: "normalized index — overgrazing and rangeland degradation from sustained mid-1880s overstocking"
     canon_flag: '[EXTRAP]'
     confidence: 0.45
     sources:
@@ -418,7 +420,8 @@ state_variables:
   - name: excess_complexity_index
     value: 0.50
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — drive, roundup, brand-registry, and quarantine-line coordination overhead, organized substantially through cattlemen's/stock-growers' associations"
+    unit: normalized_index
+    note: "normalized index — drive, roundup, brand-registry, and quarantine-line coordination overhead, organized substantially through cattlemen's/stock-growers' associations"
     canon_flag: '[EXTRAP]'
     confidence: 0.42
     sources:
@@ -427,7 +430,8 @@ state_variables:
   - name: legibility_coverage
     value: 0.30
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — LOW by design: the open range's whole operational logic depended on the ABSENCE of formal cadastral title enforcement, using brand registration rather than deeded/surveyed land as its property mechanism"
+    unit: fraction
+    note: "normalized index — LOW by design: the open range's whole operational logic depended on the ABSENCE of formal cadastral title enforcement, using brand registration rather than deeded/surveyed land as its property mechanism"
     canon_flag: '[EXTRAP]'
     confidence: 0.40
     sources:
@@ -436,7 +440,8 @@ state_variables:
   - name: cadastral_coverage
     value: 0.35
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — rising across this card's own trajectory as barbed-wire enclosure privatizes and effectively surveys land that had previously carried no fence-enforced boundary"
+    unit: fraction
+    note: "normalized index — rising across this card's own trajectory as barbed-wire enclosure privatizes and effectively surveys land that had previously carried no fence-enforced boundary"
     canon_flag: '[EXTRAP]'
     confidence: 0.40
     sources:
@@ -469,7 +474,8 @@ state_variables:
   - name: expulsion_index
     value: 0.78
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — the bison-destruction/Plains-nations-dispossession precondition (see `inputs`) held HIGH throughout, rising further in the 1886-90 dissolution phase as smaller, undercapitalized ranch operators were bankrupted and expelled by the winter collapse and land consolidated into fewer, larger, fenced holdings"
+    unit: normalized_index
+    note: "normalized index — the bison-destruction/Plains-nations-dispossession precondition (see `inputs`) held HIGH throughout, rising further in the 1886-90 dissolution phase as smaller, undercapitalized ranch operators were bankrupted and expelled by the winter collapse and land consolidated into fewer, larger, fenced holdings"
     canon_flag: '[CANON-framing; EXTRAP-threshold]'
     confidence: 0.50
     sources:
@@ -938,7 +944,7 @@ phase_snapshots:
     regime: complicated
     state_variables:
       - {name: cadastral_coverage, value: 0.45, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.42}], wave_source: session-3v-1.7.h}
-      - {name: mm_byproduct_load, value: 0.65, normalization_range: [0.0, 1.0], unit: "normalized index — overstocking-driven overgrazing damage approaching its peak on the eve of the 1886-87 winter", canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.48}], wave_source: session-3v-1.7.h}
+      - {name: mm_byproduct_load, value: 0.65, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — overstocking-driven overgrazing damage approaching its peak on the eve of the 1886-87 winter", canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.48}], wave_source: session-3v-1.7.h}
       - {name: opp_strength, value: 0.72, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Cronon, William", work: "Nature's Metropolis: Chicago and the Great West", year: 1991, confidence: 0.46}], wave_source: wave1-latour}
       - {name: delanda_territorialization, value: 0.60, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "DeLanda, Manuel", work: "Assemblage Theory", year: 2016, confidence: 0.42}], wave_source: wave1-delanda}
     throughputs:
@@ -994,10 +1000,10 @@ phase_snapshots:
     year_uncertainty: 1
     regime: complicated
     state_variables:
-      - {name: mm_byproduct_load, value: 0.70, normalization_range: [0.0, 1.0], unit: "normalized index — overgrazing damage persisting even as operations themselves collapsed", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.45}], wave_source: session-3v-1.7.h}
-      - {name: expulsion_index, value: 0.80, normalization_range: [0.0, 1.0], unit: "normalized index — undercapitalized operators bankrupted and expelled by the winter collapse; land consolidating into fewer, larger, fenced holdings", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.48, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.50}], wave_source: session-3v-1.7.h}
-      - {name: legibility_coverage, value: 0.55, normalization_range: [0.0, 1.0], unit: "normalized index — rising sharply as the fenced, surveyed successor ranching regime begins to form", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.42}], wave_source: session-3v-1.7.h}
-      - {name: opp_strength, value: 0.40, normalization_range: [0.0, 1.0], unit: "normalized index — the railhead's own chokepoint role diminishing sharply as the drive-based system itself dissolves, an inverse trajectory from the prior three snapshots", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Cronon, William", work: "Nature's Metropolis: Chicago and the Great West", year: 1991, confidence: 0.42}], wave_source: wave1-latour}
+      - {name: mm_byproduct_load, value: 0.70, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — overgrazing damage persisting even as operations themselves collapsed", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.45}], wave_source: session-3v-1.7.h}
+      - {name: expulsion_index, value: 0.80, normalization_range: [0.0, 1.0], unit: normalized_index, note: "normalized index — undercapitalized operators bankrupted and expelled by the winter collapse; land consolidating into fewer, larger, fenced holdings", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.48, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.50}], wave_source: session-3v-1.7.h}
+      - {name: legibility_coverage, value: 0.55, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — rising sharply as the fenced, surveyed successor ranching regime begins to form", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "White, Richard", work: "It's Your Misfortune and None of My Own: A New History of the American West", year: 1991, confidence: 0.42}], wave_source: session-3v-1.7.h}
+      - {name: opp_strength, value: 0.40, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — the railhead's own chokepoint role diminishing sharply as the drive-based system itself dissolves, an inverse trajectory from the prior three snapshots", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Cronon, William", work: "Nature's Metropolis: Chicago and the Great West", year: 1991, confidence: 0.42}], wave_source: wave1-latour}
     throughputs:
       - name: "Winter of 1886-87 ('Big Die-Up') kills hundreds of thousands of cattle across the overstocked northern Plains"
         flow_type: matter

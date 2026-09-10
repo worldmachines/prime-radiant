@@ -466,7 +466,8 @@ state_variables:
   - name: zombie_persistence_index
     value: 0.72
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — subsidized effort and capital/technology throughput persisting past the point stock renewal would otherwise force a contraction"
+    unit: fraction
+    note: "normalized index — subsidized effort and capital/technology throughput persisting past the point stock renewal would otherwise force a contraction"
     canon_flag: '[CANON-framing; EXTRAP-threshold]'
     confidence: 0.55
     sources:
@@ -475,7 +476,8 @@ state_variables:
   - name: marginal_benefit_of_complexity
     value: 0.35
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — marginal catch return on an additional unit of detection/vessel complexity, DECLINING as stock density falls, in deliberate contrast to this card's cotton/sugar session siblings where the equivalent figure RISES; here the marginal benefit falls even as subsidy keeps nominal effort constant or rising, which is exactly this card's zombie-load-bearing mechanism"
+    unit: signed_score
+    note: "normalized index — marginal catch return on an additional unit of detection/vessel complexity, DECLINING as stock density falls, in deliberate contrast to this card's cotton/sugar session siblings where the equivalent figure RISES; here the marginal benefit falls even as subsidy keeps nominal effort constant or rising, which is exactly this card's zombie-load-bearing mechanism"
     canon_flag: '[EXTRAP]'
     confidence: 0.45
     sources:
@@ -484,7 +486,8 @@ state_variables:
   - name: energy_rate_density
     value: 0.62
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — diesel-throughput intensity of trawling, on-board freezing, and processing, relative to other corpus machines"
+    unit: erg/s/g
+    note: "normalized index — diesel-throughput intensity of trawling, on-board freezing, and processing, relative to other corpus machines"
     canon_flag: '[EXTRAP]'
     confidence: 0.45
     sources:
@@ -517,7 +520,8 @@ state_variables:
   - name: push_fragmentation_count
     value: 0.60
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — number and independence of flag-state/company actors pushing effort with no single coordinating authority (DM `push`-motor pattern)"
+    unit: count
+    note: "normalized index — number and independence of flag-state/company actors pushing effort with no single coordinating authority (DM `push`-motor pattern)"
     canon_flag: '[EXTRAP]'
     confidence: 0.42
     sources:
@@ -526,7 +530,8 @@ state_variables:
   - name: mm_byproduct_load
     value: 0.58
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — bycatch and discard load generated as an externality of the primary extraction process (canonical-registry name retained despite the 'mm_' prefix, per schema: the name is a closed-registry string, not an era-gated field)"
+    unit: fraction
+    note: "normalized index — bycatch and discard load generated as an externality of the primary extraction process (canonical-registry name retained despite the 'mm_' prefix, per schema: the name is a closed-registry string, not an era-gated field)"
     canon_flag: '[EXTRAP]'
     confidence: 0.40
     sources:
@@ -535,7 +540,8 @@ state_variables:
   - name: excess_complexity_index
     value: 0.55
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — RFMO, quota-allocation, and multilateral access-agreement coordination overhead"
+    unit: normalized_index
+    note: "normalized index — RFMO, quota-allocation, and multilateral access-agreement coordination overhead"
     canon_flag: '[EXTRAP]'
     confidence: 0.42
     sources:
@@ -889,7 +895,7 @@ phase_snapshots:
     regime: complex
     state_variables:
       - {name: energy_rate_density, value: 0.45, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Smil, Vaclav", work: "Energy and Civilization: A History", year: 2017, confidence: 0.45}], wave_source: session-3v-1.7.h}
-      - {name: delanda_territorialization, value: 0.20, normalization_range: [0.0, 1.0], unit: "normalized index — pre-EEZ ocean commons, largely unterritorialized beyond narrow territorial-sea limits", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Wikipedia contributors", work: "Cod Wars", year: 2026, confidence: 0.42, url: "https://en.wikipedia.org/wiki/Cod_Wars", retrieved: "2026-09-09", snapshot_sha256: "8c9ea2bd381d3f05c06eb7d2de595e9b5f02a0551d7812203ccfddc4b9b38f2b", oldid: 1372965220}], wave_source: session-3v-1.7.h}
+      - {name: delanda_territorialization, value: 0.20, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — pre-EEZ ocean commons, largely unterritorialized beyond narrow territorial-sea limits", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Wikipedia contributors", work: "Cod Wars", year: 2026, confidence: 0.42, url: "https://en.wikipedia.org/wiki/Cod_Wars", retrieved: "2026-09-09", snapshot_sha256: "8c9ea2bd381d3f05c06eb7d2de595e9b5f02a0551d7812203ccfddc4b9b38f2b", oldid: 1372965220}], wave_source: session-3v-1.7.h}
       - {name: push_fragmentation_count, value: 0.35, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Wikipedia contributors", work: "Fishing trawler / Fishing vessel / History of fishing / Fishing (aggregate topic — Fairtry, stern-trawler and freezer-trawler history, sonar/echosounder use)", year: 2026, confidence: 0.40}], wave_source: session-3v-1.7.h}
       - {name: opp_strength, value: 0.35, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Wikipedia contributors", work: "Fishing trawler / Fishing vessel / History of fishing / Fishing (aggregate topic — Fairtry, stern-trawler and freezer-trawler history, sonar/echosounder use)", year: 2026, confidence: 0.40}], wave_source: wave1-latour}
     throughputs:
@@ -941,9 +947,9 @@ phase_snapshots:
     year_uncertainty: 2
     regime: complex
     state_variables:
-      - {name: delanda_territorialization, value: 0.70, normalization_range: [0.0, 1.0], unit: "normalized index — global 200nm EEZ enclosure re-grids the ocean commons following the 1976 Cod Wars settlement and 1982/1994 UNCLOS codification", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Exclusive economic zone", year: 2026, confidence: 0.58, url: "https://en.wikipedia.org/wiki/Exclusive_economic_zone", retrieved: "2026-09-09", snapshot_sha256: "79dabf69fdb41cc084b175cd74438c18247cd144e1eef5aa22648afe3d284be8", oldid: 1372121867}], wave_source: session-3v-1.7.h}
+      - {name: delanda_territorialization, value: 0.70, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — global 200nm EEZ enclosure re-grids the ocean commons following the 1976 Cod Wars settlement and 1982/1994 UNCLOS codification", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Exclusive economic zone", year: 2026, confidence: 0.58, url: "https://en.wikipedia.org/wiki/Exclusive_economic_zone", retrieved: "2026-09-09", snapshot_sha256: "79dabf69fdb41cc084b175cd74438c18247cd144e1eef5aa22648afe3d284be8", oldid: 1372121867}], wave_source: session-3v-1.7.h}
       - {name: delanda_coding, value: 0.65, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.48, sources: [{author: "Wikipedia contributors", work: "Exclusive economic zone", year: 2026, confidence: 0.48, url: "https://en.wikipedia.org/wiki/Exclusive_economic_zone", retrieved: "2026-09-09", snapshot_sha256: "79dabf69fdb41cc084b175cd74438c18247cd144e1eef5aa22648afe3d284be8", oldid: 1372121867}], wave_source: wave1-delanda}
-      - {name: excess_complexity_index, value: 0.55, normalization_range: [0.0, 1.0], unit: "normalized index — proliferating bilateral access agreements and RFMO quota coordination overhead following EEZ enclosure", canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Wikipedia contributors", work: "Exclusive economic zone", year: 2026, confidence: 0.45, url: "https://en.wikipedia.org/wiki/Exclusive_economic_zone", retrieved: "2026-09-09", snapshot_sha256: "79dabf69fdb41cc084b175cd74438c18247cd144e1eef5aa22648afe3d284be8", oldid: 1372121867}], wave_source: session-3v-1.7.h}
+      - {name: excess_complexity_index, value: 0.55, normalization_range: [0.0, 1.0], unit: normalized_index, note: "normalized index — proliferating bilateral access agreements and RFMO quota coordination overhead following EEZ enclosure", canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Wikipedia contributors", work: "Exclusive economic zone", year: 2026, confidence: 0.45, url: "https://en.wikipedia.org/wiki/Exclusive_economic_zone", retrieved: "2026-09-09", snapshot_sha256: "79dabf69fdb41cc084b175cd74438c18247cd144e1eef5aa22648afe3d284be8", oldid: 1372121867}], wave_source: session-3v-1.7.h}
       - {name: marginal_benefit_of_complexity, value: 0.55, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Pauly, Daniel; Christensen, Villy; Dalsgaard, Johanne; Froese, Rainer; Torres, Francisco Jr.", work: "Fishing Down Marine Food Webs", year: 1998, confidence: 0.45}], wave_source: session-3v-1.7.h}
     throughputs:
       - name: "China's first distant-water fishing fleet sent to West African waters"
@@ -988,8 +994,8 @@ phase_snapshots:
     year_uncertainty: 1
     regime: complex
     state_variables:
-      - {name: zombie_persistence_index, value: 0.68, normalization_range: [0.0, 1.0], unit: "normalized index — effort persisting elsewhere even as Northern cod and comparable stocks collapse", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.52, sources: [{author: "Wikipedia contributors", work: "Collapse of the Atlantic northwest cod fishery / Cod (aggregate topic)", year: 2026, confidence: 0.55}], wave_source: session-3v-1.7.h}
-      - {name: marginal_benefit_of_complexity, value: 0.25, normalization_range: [0.0, 1.0], unit: "normalized index — sharply declining as stock density collapses, the inverse trajectory of this card's cotton/sugar session siblings", canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Pauly, Daniel; Christensen, Villy; Dalsgaard, Johanne; Froese, Rainer; Torres, Francisco Jr.", work: "Fishing Down Marine Food Webs", year: 1998, confidence: 0.48}], wave_source: session-3v-1.7.h}
+      - {name: zombie_persistence_index, value: 0.68, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — effort persisting elsewhere even as Northern cod and comparable stocks collapse", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.52, sources: [{author: "Wikipedia contributors", work: "Collapse of the Atlantic northwest cod fishery / Cod (aggregate topic)", year: 2026, confidence: 0.55}], wave_source: session-3v-1.7.h}
+      - {name: marginal_benefit_of_complexity, value: 0.25, normalization_range: [0.0, 1.0], unit: signed_score, note: "normalized index — sharply declining as stock density collapses, the inverse trajectory of this card's cotton/sugar session siblings", canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Pauly, Daniel; Christensen, Villy; Dalsgaard, Johanne; Froese, Rainer; Torres, Francisco Jr.", work: "Fishing Down Marine Food Webs", year: 1998, confidence: 0.48}], wave_source: session-3v-1.7.h}
       - {name: mm_byproduct_load, value: 0.62, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Wikipedia contributors", work: "Illegal, unreported and unregulated fishing", year: 2026, confidence: 0.42, url: "https://en.wikipedia.org/wiki/Illegal,_unreported_and_unregulated_fishing", retrieved: "2026-09-09", snapshot_sha256: "b9f63f7d50f254eef644a5b32b95e3095b5ea89b94975b126d59eb35d2850f3b", oldid: 1370859008}], wave_source: session-3v-1.7.h}
       - {name: excess_complexity_index, value: 0.60, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Wikipedia contributors", work: "Illegal, unreported and unregulated fishing", year: 2026, confidence: 0.40, url: "https://en.wikipedia.org/wiki/Illegal,_unreported_and_unregulated_fishing", retrieved: "2026-09-09", snapshot_sha256: "b9f63f7d50f254eef644a5b32b95e3095b5ea89b94975b126d59eb35d2850f3b", oldid: 1370859008}], wave_source: session-3v-1.7.h}
     throughputs:
@@ -1045,8 +1051,8 @@ phase_snapshots:
     year_uncertainty: 1
     regime: complex
     state_variables:
-      - {name: zombie_persistence_index, value: 0.55, normalization_range: [0.0, 1.0], unit: "normalized index — declining somewhat from the collapse-era peak as transparency tooling and aquaculture substitution begin to bite, but still elevated", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Wikipedia contributors", work: "Global Fishing Watch", year: 2026, confidence: 0.45, url: "https://en.wikipedia.org/wiki/Global_Fishing_Watch", retrieved: "2026-09-09", snapshot_sha256: "ede9fcf9f4d8c637d8d6f390fd876e378e71a095bcabc760ac965e0493d2940d", oldid: 1341897243}], wave_source: session-3v-1.7.h}
-      - {name: delanda_coding, value: 0.75, normalization_range: [0.0, 1.0], unit: "normalized index — AIS/VMS-based public vessel tracking sharply increases the machine's own legibility, against its own historical operating logic", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [{author: "Wikipedia contributors", work: "Global Fishing Watch", year: 2026, confidence: 0.55, url: "https://en.wikipedia.org/wiki/Global_Fishing_Watch", retrieved: "2026-09-09", snapshot_sha256: "ede9fcf9f4d8c637d8d6f390fd876e378e71a095bcabc760ac965e0493d2940d", oldid: 1341897243}], wave_source: wave1-delanda}
+      - {name: zombie_persistence_index, value: 0.55, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — declining somewhat from the collapse-era peak as transparency tooling and aquaculture substitution begin to bite, but still elevated", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Wikipedia contributors", work: "Global Fishing Watch", year: 2026, confidence: 0.45, url: "https://en.wikipedia.org/wiki/Global_Fishing_Watch", retrieved: "2026-09-09", snapshot_sha256: "ede9fcf9f4d8c637d8d6f390fd876e378e71a095bcabc760ac965e0493d2940d", oldid: 1341897243}], wave_source: session-3v-1.7.h}
+      - {name: delanda_coding, value: 0.75, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — AIS/VMS-based public vessel tracking sharply increases the machine's own legibility, against its own historical operating logic", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [{author: "Wikipedia contributors", work: "Global Fishing Watch", year: 2026, confidence: 0.55, url: "https://en.wikipedia.org/wiki/Global_Fishing_Watch", retrieved: "2026-09-09", snapshot_sha256: "ede9fcf9f4d8c637d8d6f390fd876e378e71a095bcabc760ac965e0493d2940d", oldid: 1341897243}], wave_source: wave1-delanda}
       - {name: push_fragmentation_count, value: 0.50, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Wikipedia contributors", work: "Sustainable Development Goal 14 / World Trade Organization Ministerial Conference of 2022 (aggregate — WTO Agreement on Fisheries Subsidies)", year: 2026, confidence: 0.40}], wave_source: session-3v-1.7.h}
     throughputs:
       - name: "Global Fishing Watch launches (Google, Oceana, SkyTruth), public AIS-based vessel-tracking transparency platform"

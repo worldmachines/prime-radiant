@@ -1040,6 +1040,13 @@ class StateVariable(BaseModel):
     name: str
     value: Any  # float | int | str | bool — per-variable typed
     unit: Optional[str] = None
+    #: The author's justification for THIS value — why 0.35 and not 0.5, what
+    #: the number is measured against, which way it was deliberately biased.
+    #: NOT the unit. Added 2026-09-10 (docs/DATA_DICTIONARY.md §9.2 step A):
+    #: `unit` was free text and 467 entries used it as exactly this field, so
+    #: `scripts/migrate_state_variable_units.py` moved the prose here and set
+    #: `unit` from the dictionary. Step B closes `unit` to `StateVariableUnit`.
+    note: Optional[str] = None
     normalization_range: Optional[tuple[float, float]] = None
     time_window: Optional[int] = None
     pearl_rung: Optional[PearlRung] = None

@@ -423,7 +423,8 @@ state_variables:
   - name: opp_strength
     value: 0.88
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — integrator control over grower access to chicks, feed, and sale channel"
+    unit: fraction
+    note: "normalized index — integrator control over grower access to chicks, feed, and sale channel"
     canon_flag: '[CANON-framing; EXTRAP-threshold]'
     confidence: 0.55
     sources:
@@ -456,7 +457,8 @@ state_variables:
   - name: energy_rate_density
     value: 0.72
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — genetics-driven feed-conversion and growout-speed intensity, reflecting the 1925-to-2017 FCR/mortality/days-to-market trajectory"
+    unit: erg/s/g
+    note: "normalized index — genetics-driven feed-conversion and growout-speed intensity, reflecting the 1925-to-2017 FCR/mortality/days-to-market trajectory"
     canon_flag: '[CANON-framing; EXTRAP-threshold]'
     confidence: 0.52
     sources:
@@ -466,7 +468,8 @@ state_variables:
   - name: excess_complexity_index
     value: 0.60
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — contractual and settlement-formula coordination overhead across a multi-grower tournament cohort"
+    unit: normalized_index
+    note: "normalized index — contractual and settlement-formula coordination overhead across a multi-grower tournament cohort"
     canon_flag: '[EXTRAP]'
     confidence: 0.45
     sources:
@@ -475,7 +478,8 @@ state_variables:
   - name: expulsion_index
     value: 0.55
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — growers priced or specification-upgraded out of the tournament cohort when they cannot finance integrator-mandated barn upgrades"
+    unit: normalized_index
+    note: "normalized index — growers priced or specification-upgraded out of the tournament cohort when they cannot finance integrator-mandated barn upgrades"
     canon_flag: '[EXTRAP]'
     confidence: 0.42
     sources:
@@ -484,7 +488,8 @@ state_variables:
   - name: zombie_persistence_index
     value: 0.40
     normalization_range: [0.0, 1.0]
-    unit: "normalized index — dependence on the persisting-but-diminished New Deal-descended farm-subsidy architecture (see the zombie_load_bearing Tension)"
+    unit: fraction
+    note: "normalized index — dependence on the persisting-but-diminished New Deal-descended farm-subsidy architecture (see the zombie_load_bearing Tension)"
     canon_flag: '[EXTRAP]'
     confidence: 0.40
     sources:
@@ -845,8 +850,8 @@ phase_snapshots:
     year_uncertainty: 2
     regime: complicated
     state_variables:
-      - {name: opp_strength, value: 0.40, normalization_range: [0.0, 1.0], unit: "moderate — feed mills, hatcheries, farms, and processors still typically operated as separate businesses through this window", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [{author: "Wikipedia contributors", work: "Broiler industry", year: 2026, confidence: 0.55, url: "https://en.wikipedia.org/wiki/Broiler_industry", retrieved: "2026-09-09", snapshot_sha256: "d7c450bc3bc146a377beb3808074397d4f6d311cc4df5220fb8c398ce2f114b2", oldid: 1373091637}], wave_source: wave1-latour}
-      - {name: energy_rate_density, value: 0.30, normalization_range: [0.0, 1.0], unit: "normalized index — pre-'Chicken of Tomorrow' feed-conversion baseline, roughly FCR 4.70 (1925)", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.48, sources: [{author: "Wikipedia contributors", work: "Broiler industry", year: 2026, confidence: 0.52, url: "https://en.wikipedia.org/wiki/Broiler_industry", retrieved: "2026-09-09", snapshot_sha256: "d7c450bc3bc146a377beb3808074397d4f6d311cc4df5220fb8c398ce2f114b2", oldid: 1373091637}], wave_source: session-3v-1.7.h}
+      - {name: opp_strength, value: 0.40, normalization_range: [0.0, 1.0], unit: fraction, note: "moderate — feed mills, hatcheries, farms, and processors still typically operated as separate businesses through this window", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [{author: "Wikipedia contributors", work: "Broiler industry", year: 2026, confidence: 0.55, url: "https://en.wikipedia.org/wiki/Broiler_industry", retrieved: "2026-09-09", snapshot_sha256: "d7c450bc3bc146a377beb3808074397d4f6d311cc4df5220fb8c398ce2f114b2", oldid: 1373091637}], wave_source: wave1-latour}
+      - {name: energy_rate_density, value: 0.30, normalization_range: [0.0, 1.0], unit: erg/s/g, note: "normalized index — pre-'Chicken of Tomorrow' feed-conversion baseline, roughly FCR 4.70 (1925)", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.48, sources: [{author: "Wikipedia contributors", work: "Broiler industry", year: 2026, confidence: 0.52, url: "https://en.wikipedia.org/wiki/Broiler_industry", retrieved: "2026-09-09", snapshot_sha256: "d7c450bc3bc146a377beb3808074397d4f6d311cc4df5220fb8c398ce2f114b2", oldid: 1373091637}], wave_source: session-3v-1.7.h}
       - {name: legibility_coverage, value: 0.30, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Wikipedia contributors", work: "Broiler industry", year: 2026, confidence: 0.40, url: "https://en.wikipedia.org/wiki/Broiler_industry", retrieved: "2026-09-09", snapshot_sha256: "d7c450bc3bc146a377beb3808074397d4f6d311cc4df5220fb8c398ce2f114b2", oldid: 1373091637}], wave_source: session-3v-1.7.h}
       - {name: delanda_coding, value: 0.45, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "DeLanda, Manuel", work: "Assemblage Theory", year: 2016, confidence: 0.40}], wave_source: wave1-delanda}
     throughputs:
@@ -918,7 +923,7 @@ phase_snapshots:
     year_uncertainty: 3
     regime: complex
     state_variables:
-      - {name: opp_strength, value: 0.75, normalization_range: [0.0, 1.0], unit: "rising sharply as the industry crosses the ~90%-vertically-integrated threshold by the mid-1960s", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Broiler industry", year: 2026, confidence: 0.58, url: "https://en.wikipedia.org/wiki/Broiler_industry", retrieved: "2026-09-09", snapshot_sha256: "d7c450bc3bc146a377beb3808074397d4f6d311cc4df5220fb8c398ce2f114b2", oldid: 1373091637}], wave_source: wave1-latour}
+      - {name: opp_strength, value: 0.75, normalization_range: [0.0, 1.0], unit: fraction, note: "rising sharply as the industry crosses the ~90%-vertically-integrated threshold by the mid-1960s", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Broiler industry", year: 2026, confidence: 0.58, url: "https://en.wikipedia.org/wiki/Broiler_industry", retrieved: "2026-09-09", snapshot_sha256: "d7c450bc3bc146a377beb3808074397d4f6d311cc4df5220fb8c398ce2f114b2", oldid: 1373091637}], wave_source: wave1-latour}
       - {name: energy_rate_density, value: 0.50, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Boyd, William", work: "Making Meat: Science, Technology, and American Poultry Production", year: 2001, confidence: 0.50}], wave_source: session-3v-1.7.h}
       - {name: excess_complexity_index, value: 0.52, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Leonard, Christopher", work: "The Meat Racket: The Secret Takeover of America's Food Business", year: 2014, confidence: 0.45}], wave_source: session-3v-1.7.h}
       - {name: delanda_coding, value: 0.68, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "DeLanda, Manuel", work: "Assemblage Theory", year: 2016, confidence: 0.42}], wave_source: wave1-delanda}
@@ -978,7 +983,7 @@ phase_snapshots:
     state_variables:
       - {name: opp_strength, value: 0.85, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.50, sources: [{author: "Leonard, Christopher", work: "The Meat Racket: The Secret Takeover of America's Food Business", year: 2014, confidence: 0.55}], wave_source: wave1-latour}
       - {name: delanda_coding, value: 0.78, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.48, sources: [{author: "DeLanda, Manuel", work: "Assemblage Theory", year: 2016, confidence: 0.45}], wave_source: wave1-delanda}
-      - {name: expulsion_index, value: 0.48, normalization_range: [0.0, 1.0], unit: "normalized index — growers priced out as integrator barn-specification tightens with each genetics generation", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Leonard, Christopher", work: "The Meat Racket: The Secret Takeover of America's Food Business", year: 2014, confidence: 0.45}], wave_source: session-3v-1.7.h}
+      - {name: expulsion_index, value: 0.48, normalization_range: [0.0, 1.0], unit: normalized_index, note: "normalized index — growers priced out as integrator barn-specification tightens with each genetics generation", canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Leonard, Christopher", work: "The Meat Racket: The Secret Takeover of America's Food Business", year: 2014, confidence: 0.45}], wave_source: session-3v-1.7.h}
       - {name: gravitational_weight, value: 0.55, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Bryant, Levi R.", work: "Onto-Cartography", year: 2014, confidence: 0.40}], wave_source: wave1-bryant}
     throughputs:
       - name: "Chicken consumption surpasses pork consumption in the United States"
@@ -1042,8 +1047,8 @@ phase_snapshots:
     regime: complex
     state_variables:
       - {name: opp_strength, value: 0.88, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.52, sources: [{author: "Leonard, Christopher", work: "The Meat Racket: The Secret Takeover of America's Food Business", year: 2014, confidence: 0.55}], wave_source: wave1-latour}
-      - {name: zombie_persistence_index, value: 0.45, normalization_range: [0.0, 1.0], unit: "normalized index — feed-cost dependence on the persisting New Deal-descended farm-subsidy architecture", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Wikipedia contributors", work: "Packers and Stockyards Act", year: 2026, confidence: 0.42, url: "https://en.wikipedia.org/wiki/Packers_and_Stockyards_Act", retrieved: "2026-09-09", snapshot_sha256: "650b9a616295b61f514a911c5018ba0552fec6b2a042e3d866e1b88ff8e1a5d8", oldid: 1360785354}], wave_source: session-3v-1.7.h}
-      - {name: heretic_density, value: 0.30, normalization_range: [0.0, 1.0], unit: "normalized index — cultured/plant-based protein incubation, small-scale relative to the dominant system as of 2026; [STUB-citation] no session-verified investment/market-share figure, qualitative index only", canon_flag: '[EXTRAP]', confidence: 0.35, sources: [{author: "Smil, Vaclav", work: "Should We Eat Meat? Evolution and Consequences of Modern Carnivory", year: 2013, confidence: 0.35}], wave_source: session-3v-1.7.h}
+      - {name: zombie_persistence_index, value: 0.45, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — feed-cost dependence on the persisting New Deal-descended farm-subsidy architecture", canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Wikipedia contributors", work: "Packers and Stockyards Act", year: 2026, confidence: 0.42, url: "https://en.wikipedia.org/wiki/Packers_and_Stockyards_Act", retrieved: "2026-09-09", snapshot_sha256: "650b9a616295b61f514a911c5018ba0552fec6b2a042e3d866e1b88ff8e1a5d8", oldid: 1360785354}], wave_source: session-3v-1.7.h}
+      - {name: heretic_density, value: 0.30, normalization_range: [0.0, 1.0], unit: fraction, note: "normalized index — cultured/plant-based protein incubation, small-scale relative to the dominant system as of 2026; [STUB-citation] no session-verified investment/market-share figure, qualitative index only", canon_flag: '[EXTRAP]', confidence: 0.35, sources: [{author: "Smil, Vaclav", work: "Should We Eat Meat? Evolution and Consequences of Modern Carnivory", year: 2013, confidence: 0.35}], wave_source: session-3v-1.7.h}
       - {name: expulsion_index, value: 0.55, normalization_range: [0.0, 1.0], canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Leonard, Christopher", work: "The Meat Racket: The Secret Takeover of America's Food Business", year: 2014, confidence: 0.45}], wave_source: session-3v-1.7.h}
     throughputs:
       - name: "GIPSA proposes farmer fair-practices rule; Congress defunds most remaining implementation (18 Nov 2011)"
