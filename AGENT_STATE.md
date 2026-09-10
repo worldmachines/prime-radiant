@@ -14,10 +14,18 @@ close out STATUS/PROGRESS/surfaces. No push, no merge.
   sibling targets present.
 
 ## 3. IN PROGRESS
-Preparing the Sonnet dispatch prompt (`3z/dispatch-common.md` in scratchpad).
+Cards 1 + 2 dispatched to Sonnet sub-subagents (2 concurrent, no worktree isolation):
+`palmares-quilombo-brazil-1605` and `jamaica-maroons-windward-leeward-class`.
+Nothing uncommitted in the repo yet — the authors write only
+`data/01_raw/cards/<id>.yaml` + `data/02_intermediate/source_snapshots/`.
+
+Scratchpad `3z/` holds the reusable dispatch material:
+- `dispatch-common.md` — shared block (paths, provenance, **Live patches** verbatim, gate, reply format)
+- `prompt-card3-saramaccan.md`, `prompt-card4-underground-railroad.md`, `prompt-card5-inc.md`
+  — the three remaining dispatch prompts, written and ready to send as-is.
 
 ## 4. NEXT
-1. Dispatch card 1 palmares-quilombo-brazil-1605 + card 2 jamaica-maroons-windward-leeward-class (2 concurrent).
+1. (running) cards 1 + 2.
 2. Gate + commit each (round-trip, cross-card, Tensions grep, DISTINCT FROM grep,
    `snapshot_sources.py --verify`, `bootstrap_aliases.py`, `test_ingest_e2e`, `gate_cards.py <ids>`,
    `uvx pre-commit run --files ...`).
