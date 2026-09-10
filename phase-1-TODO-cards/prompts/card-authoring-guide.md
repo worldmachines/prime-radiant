@@ -266,6 +266,46 @@ it already sits**. Never relocate an edge to fix its direction.
 - LM cards: every field has at least one EXTRAP component. `machine_lifespan` for LM is `[CANON-trend; EXTRAP-LM-value]`.
 - When in doubt, mark `[EXTRAP]`. Downstream agents preserve these flags through every derivation.
 
+#### B.4.1 — Every citation must be pinned and snapshotted (WS-P1, 2026-09-08)
+
+A citation that cannot be re-checked is not provenance. Every `SourceCitation` you write MUST carry:
+
+- **A resolvable identifier** — `url` (canonical article/page URL) plus `oldid` for Wikipedia, or `doi` for a paper. `wiki_path` alone is no longer sufficient: pin the revision.
+- **`retrieved`** — the ISO date you fetched it (`2026-09-09`).
+- **`snapshot_sha256`** — the 64-hex content address of the local snapshot.
+
+Get all three by fetching the source **once**, at authoring time:
+
+```sh
+uv run python scripts/snapshot_sources.py --wikipedia "Qanat"          # prints the YAML fragment
+uv run python scripts/snapshot_sources.py --doi 10.1038/s41586-020-2649-2
+uv run python scripts/snapshot_sources.py --url https://example.org/report.html
+```
+
+Paste the printed fragment into the citation. Verification afterwards is offline and free.
+
+**`quoted_span` is REQUIRED on every `[CANON]` claim that names a person, a date, or a headline statistic.** It is the exact sentence the claim rests on, copied verbatim from the snapshot:
+
+```yaml
+sources:
+  - author: "Wikipedia contributors"
+    work: "Qanat"
+    url: "https://en.wikipedia.org/wiki/Qanat"
+    oldid: 1370057803
+    retrieved: "2026-09-09"
+    snapshot_sha256: "0f17104ee826824b11a8ce701dc3dca86b4d3337b1f0feb0441483125fdea897"
+    quoted_span: "Originating approximately 3,000 years ago, its function is essentially the same in systems across Asia and North Africa"
+```
+
+Hard rules:
+
+- `quoted_span` without `snapshot_sha256` is a **schema error** — the card will not load.
+- A `quoted_span` not found verbatim in its snapshot is a **hard gate failure**, not a warning. Check before you commit: `uv run python scripts/snapshot_sources.py --verify <card-id>`.
+- **The dispatch brief is never a citable source.** Neither is this guide, a supervisor message, another agent's report, or a search-result summary. Cite the source itself, fetched and snapshotted.
+- Do not invent an identifier to satisfy the rule. If a source genuinely has no URL/DOI (a physical book), leave the pin fields unset and say so in `notes` — an honest gap beats a fabricated pin.
+
+Field semantics, the store layout and the re-materialisation procedure: `docs/PROVENANCE.md`.
+
 ### B.5 — When to use `tool_set_evolution_of` vs. `tool_set_generations`
 
 **Default**: `tool_set_generations` sub-field on a single card. Use this for within-institution tool changes that do NOT trigger the discrimination rule's ≥2-pattern minimum.
