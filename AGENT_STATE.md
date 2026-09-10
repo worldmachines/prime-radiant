@@ -10,14 +10,16 @@ rows; no push, no merge.
   meta-supervisor-prompt incl. Live patches, guide section map, PROVENANCE §2/§3/§7,
   surfaces 3.x/3.z/3.aa). Base commit de35d18, corpus 442.
 - Card 1 `sncc-snic-1960` committed `b4f8044` (1464 lines, 9 pinned sources, 43/43 spans).
-- Card 2 `black-panther-party-1966` gated (1561 lines, 10 pinned sources, 44/44 spans) — committing now.
+- Card 2 `black-panther-party-1966` committed `bd532a8` (1561 lines, 10 pinned sources, 44/44 spans).
+- Card 3 `american-indian-movement-aim-1968` gated (1544 lines, 10 pinned sources, 43/43 spans) —
+  committing now.
 
 ## 3. IN PROGRESS
-- Cards 3 (`american-indian-movement-aim-1968`) + 4 (`un-drips-indigenous-2007`) dispatched to
-  Sonnet authors, running concurrently.
+- Card 4 `un-drips-indigenous-2007` on disk, author doing a second pass (span density + one more
+  intra-era coupling attempt). Not yet committed.
 
 ## 4. NEXT
-1. Gate + commit cards 3 and 4.
+1. Gate + commit card 4.
 2. Dispatch card 5 (`idle-no-more-canada-2012`, LM — every field needs an EXTRAP component,
    >=3 cross-era couplings); gate + commit.
 4. Full suite credentials-blanked (baseline 1850 passed / 3 skipped / 1 xfailed).

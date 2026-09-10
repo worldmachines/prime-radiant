@@ -1,0 +1,1544 @@
+# Machine Card — American Indian Movement (AIM), 1968-present (formally active, greatly diminished
+#   and split since 1993)
+# Bucket: session 3.ab, cluster §1.7.j Subaltern / resistance / liberation
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (single named organisation, with two present-day rival successor bodies
+#   carried on ONE card via phase_snapshots + description, not split into separate cards — the
+#   1993 split does not cross the §B.2 discrimination rule's ≥2-typology-break threshold: same
+#   input categories, same substrate set, same machine_type, same coupling typology throughout) |
+#   class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "urban pan-Indian treaty-sovereignty movement" class card
+#   exists on disk to point at; per the live patch, an instance with no class card sets
+#   class_card:false and class_parent_id:null rather than authoring a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/black-panther-party-1966.yaml and
+#   data/01_raw/cards/sncc-snic-1960.yaml — same MM instance shape, same session, same
+#   DISTINCT FROM / DECLINED COUPLINGS / Tensions conventions. Also read for the treaty-charter
+#   contrast: data/01_raw/cards/jamaica-maroons-windward-leeward-class.yaml.
+#
+# CENTRAL CLAIM (the structural point of this card, set against its BPP/SNCC siblings): this
+#   machine shares BPP's tactic family almost exactly — an openly-visible armed/confrontational
+#   founding register (the AIM Patrol monitoring police, 1968; the armed Wounded Knee occupation,
+#   1973) alongside sustained community-survival institution-building (the Legal Rights Center,
+#   the Indian Health Board of Minneapolis, the American Indian Opportunities and Industrialization
+#   Center job-training program, the Heart of the Earth and Red School House survival schools) —
+#   but its SOVEREIGNTY CLAIM is structurally different in kind, not degree. BPP and SNCC both
+#   organise for equal CITIZENSHIP within the existing US constitutional order (BPP's own Ten-Point
+#   Program invokes trial "as defined by the Constitution of the United States"; SNCC's whole
+#   throughput is enforcing existing civil-rights law). This machine's central demand, formalised in
+#   the 1972 Twenty-Point Position Paper, is the RESTORATION of treaty-making authority the US
+#   Congress unilaterally ended in 1871 — a claim that Native nations stand in a PRE-EXISTING,
+#   NATION-TO-NATION relationship with the United States, not a claim on inclusion within it. That
+#   claim is made mechanically legible, not merely asserted, at three places on this card: (1) the
+#   `cadastral_coverage` state variable, which no sibling card in this cluster authors, measuring
+#   the treaty-guaranteed land base now outside tribal administration; (2) `wallerstein_position_functional:
+#   contested` (not BPP's/SNCC's `periphery`), because the 1973 Wounded Knee occupiers literally
+#   declared a separate "Independent Oglala Nation" and the underlying 1868 Fort Laramie Treaty land
+#   claim remains legally live and unresolved (the Sioux Nation still refuses the 1980 Supreme
+#   Court's compensation award, insisting on the land itself); (3) the intra-era coupling to
+#   `machine:us-constitutional-convention-1787`, whose target and mechanism are BOTH different from
+#   BPP's own coupling to the same card (BPP opposed a specific gun-control statute; this machine
+#   opposes the 1871 termination of treaty-making capacity itself and demands its reinstatement).
+#
+# DISCREPANCIES FOUND THIS SESSION (flagged per instruction; not silently reconciled):
+#   (1) ACTOR discrepancy on the 1969-71 Alcatraz occupation. The main "American Indian Movement"
+#       article states "AIM participated in the occupation of the abandoned federal penitentiary on
+#       Alcatraz Island organized by seven Indian movements, including the Indians of All Tribes."
+#       The DEDICATED "Occupation of Alcatraz" article states the opposite on AIM's operational
+#       role: "Though recently many people have claimed that the American Indian Movement (AIM) was
+#       somehow involved in the Takeover, AIM had nothing to do with the planning and execution of
+#       the Occupation, though they did send a delegation to Alcatraz in the early months in order
+#       to find out how the operation was accomplished and how it was progressing." This card
+#       follows the more specific, dedicated source: Alcatraz is NOT authored as an AIM throughput
+#       below, and is mentioned only as an observed, non-organising delegation visit.
+#   (2) IDENTITY discrepancy on who was paralysed during the Wounded Knee siege. The main AIM
+#       article states "an FBI agent was left paralyzed." Both the dedicated "Wounded Knee
+#       Occupation" article ("U.S. Marshal Lloyd Grimm was shot early in the conflict and suffered
+#       paralysis from the waist down") and the "Pine Ridge Indian Reservation" article ("a U.S.
+#       Marshal, who was seriously wounded and paralyzed") independently identify the wounded party
+#       as a US MARSHAL, not an FBI agent. This card follows the two independently corroborating, more
+#       specific sources (Marshal Lloyd Grimm), not the main article's looser "FBI agent" phrasing.
+#   (3) DATE discrepancy, internal to the "Wounded Knee Occupation" article itself, on when the
+#       Independent Oglala Nation was declared: one passage places it "about ten days into the
+#       occupation" alongside a reference to "March 8," while the article's own dedicated
+#       "nation-building and gender" section gives an exact date, "On March 11, 1973, the occupiers
+#       declared the 'Independent Oglala Nation.'" This card uses the more specific dated claim
+#       (March 11, 1973) and records, rather than silently resolves, the internal inconsistency.
+#
+# COMMODITY-ENUM GAPS: this card's throughputs recur into the same gaps
+#   machine:black-panther-party-1966 already logged this session (a person/recruit input; a
+#   generic modern-currency capital flow; an informational/service output with no matching
+#   energy/matter category) — NOT re-reported as new below; see that card's header and this
+#   session's report for the single standing log entry.
+
+id: machine:american-indian-movement-aim-1968
+name: "American Indian Movement (AIM), 1968-present"
+
+description: |
+  DISTINCT FROM machine:black-panther-party-1966 [MM, on disk]: same decade, an almost identical
+  tactic family — an openly visible armed/confrontational founding register (the AIM Patrol
+  monitoring police conduct from 1968, structurally the same "copwatch" move as BPP's own openly-
+  carried-firearms patrols) paired with sustained community-survival institution-building (the
+  Legal Rights Center, the Indian Health Board, the American Indian Opportunities and
+  Industrialization Center job-training program, the Heart of the Earth and Red School House
+  survival schools — a direct structural analog to BPP's Free Breakfast and free-clinic programs).
+  The two machines' SOVEREIGNTY CLAIMS, however, run in opposite directions. BPP's Ten-Point
+  Program demands full citizenship and redistribution WITHIN the existing US constitutional order —
+  its own demand eight explicitly invokes trial "by a jury of their peer group... as defined by the
+  Constitution of the United States." THIS machine's central 1972 demand, the Twenty-Point Position
+  Paper, calls for the RESTORATION of a treaty-making relationship the US Congress had unilaterally
+  ended in 1871 — a claim to pre-existing, NATION-TO-NATION status, not to inclusion. That claim was
+  taken to its literal conclusion during the 1973 Wounded Knee occupation, when the occupiers
+  "declared the 'Independent Oglala Nation'" [Wikipedia, Wounded Knee Occupation, retrieved
+  2026-09-10] — a formal secession claim BPP's own history has no analog to; BPP never sought,
+  declared, or was offered any status outside ordinary US citizenship.
+
+  DISTINCT FROM machine:sncc-snic-1960 [MM, session sibling, NOT on disk]: SNCC is a doctrinally
+  nonviolent direct-action machine whose throughput is mobilised bodies compelling ENFORCEMENT of
+  existing US civil-rights law — lunch-counter sit-ins, Freedom Rides, voter-registration drives,
+  all aimed at securing the citizenship rights the constitutional order already promises on paper.
+  THIS machine's central register runs the opposite direction: not enforcement of existing rights
+  within the polity, but the assertion of a status logically PRIOR to and OUTSIDE the citizenship
+  frame — a nation the United States has treaty obligations toward, not a set of citizens it has
+  yet to treat equally. Both machines eventually fielded armed or occupation-based registers (this
+  machine's Wounded Knee occupation; SNCC's later "Black Power" turn, which directly catalysed
+  machine:black-panther-party-1966's own founding and naming per that card's description) but
+  SNCC's own founding and sustained throughput never made a treaty or territorial claim of any
+  kind.
+
+  DISTINCT FROM machine:naacp-civil-rights-1909 [MM, on disk]: NAACP's own throughput is litigation
+  — a docket of individually adjudicated appellate rulings built entirely within the existing US
+  constitutional order, with (per that card's own header) no armed component and no physical plant
+  of its own. THIS machine instead directly occupied federal property on two separate occasions
+  (the Bureau of Indian Affairs headquarters, November 1972; the town of Wounded Knee on the Pine
+  Ridge Indian Reservation, February-May 1973) and, at Wounded Knee, declared an alternative
+  national status altogether. NAACP's machine has no comparable act anywhere in its own history.
+
+  DISTINCT FROM machine:jamaica-maroons-windward-leeward-class [MM, on disk]: this is the closest
+  structural analog on disk — both machines assert a TREATY-BASED, TERRITORIAL sovereignty claim
+  arising from armed resistance to a colonial or settler state. But the two claims resolved
+  entirely differently. The Cockpit Country Maroons converted their military capacity into a
+  durable, STATE-RECOGNISED 1739 charter — "the treaty signed under British governor Edward
+  Trelawny granted Cudjoe's Maroons 1500 acres of land... and a certain amount of political
+  autonomy and economic freedoms" [Wikipedia, Jamaican Maroons, cited on
+  machine:jamaica-maroons-windward-leeward-class] — a settlement still marked every January 6 at
+  Accompong. THIS machine's own 1973 "Independent Oglala Nation" declaration received no such
+  recognition: a delegation "flew to New York to attempt to address and be recognized by the United
+  Nations... While they received international coverage, they did not receive recognition as a
+  sovereign nation by the UN" [Wikipedia, Wounded Knee Occupation, retrieved 2026-09-10], and the
+  underlying 1868 Fort Laramie treaty-land claim remains unresolved to the present day — the Sioux
+  Nation has refused the compensation a 1980 Supreme Court ruling awarded for the illegally-taken
+  Black Hills, insisting on the return of the land itself rather than payment. Where the Maroons'
+  claim is settled and durable, this machine's is still, after five decades, an open and unresolved
+  rupture — the `legitimacy_debt` Tension below is grounded in exactly this contrast.
+
+  OVERVIEW. [CANON] "The American Indian Movement (AIM) is an American Indian grassroots movement
+  founded in Minneapolis in July 1968." [Wikipedia, American Indian Movement, retrieved 2026-09-10]
+  The organisation's founders had been incarcerated together: [CANON] "AIM was organized by Native
+  American men who had been serving time together in prison." [Wikipedia, American Indian Movement,
+  retrieved 2026-09-10] Dennis Banks, one of the machine's central founding leaders, is independently
+  confirmed as a co-founder by his own dedicated article: [CANON] "Dennis J. Banks was an Ojibwe
+  tribal member who co-founded AIM in Minneapolis, Minnesota 1968." [Wikipedia, Dennis Banks,
+  retrieved 2026-09-10] The founders' own displacement traced to a specific federal policy this
+  card records as the machine's precursor condition: [CANON] "Public Law 959 Indian Relocation Act
+  of 1956... supported thousands of American Indians who wanted to move from reservations to
+  cities, in an attempt to enable them to have more economic opportunities for work... As a result,
+  nearly 70% of American Indians left their communal homelands on reservations and relocated to
+  urban centers." [Wikipedia, American Indian Movement, retrieved 2026-09-10] The founding tactic
+  mirrored BPP's own copwatch model directly: [CANON] "1968 – Minneapolis AIM Patrol created to
+  monitor police treatment of urban American Indians and their treatment in the justice system."
+  [Wikipedia, American Indian Movement, retrieved 2026-09-10]
+
+  THE TRAIL OF BROKEN TREATIES AND THE TWENTY POINTS, 1972. [CANON] "The Trail of Broken Treaties
+  (also known as the Trail of Broken Treaties Caravan and the Pan American Native Quest for
+  Justice) was a 1972 cross-country caravan of American Indian and First Nations organizations that
+  started on the West Coast of the United States and ended at the Department of Interior
+  headquarters building at the US capital of Washington, D.C." [Wikipedia, Trail of Broken
+  Treaties, retrieved 2026-09-10] "In Minneapolis, AIM headquarters, activists developed a
+  Twenty-Point Position paper to define their demands." [Wikipedia, Trail of Broken Treaties,
+  retrieved 2026-09-10] The occupation of the Bureau of Indian Affairs building followed when
+  housing and negotiation arrangements collapsed: [CANON] "Undeterred, protesters maintained their
+  positions, marking the beginning of the 'occupation' of the BIA. A banner proclaiming 'Native
+  American Embassy' adorned the building's facade, with a teepee erected on the front lawn,
+  designating the property as 'liberated territory.'" [Wikipedia, Trail of Broken Treaties,
+  retrieved 2026-09-10] The Twenty Points themselves make the machine's central treaty-restoration
+  demand explicit: [CANON] "The United States Federal Government should retract the component of
+  the 1871 Indian Appropriations Act which eliminated the power of the Indian Nations to contract
+  constitutionally bound treaties with the U.S. government." [Wikipedia, Trail of Broken Treaties,
+  retrieved 2026-09-10] "The United States Federal Government should establish a Treaty Commission
+  that will have the power to contract new treaties to ensure the future of the Indian Nations."
+  [Wikipedia, Trail of Broken Treaties, retrieved 2026-09-10] The Nixon administration's own
+  response, refusing the Twenty Points on constitutional grounds, is this card's clearest sourced
+  statement of the machine's structural antagonist: [CANON] "the administration asserted its
+  inability to overturn the legislation from the 1924 Indian Citizenship Act. Citing this legal
+  framework, the administration contended that the U.S. government cannot engage in treaty-making
+  with its own citizens." [Wikipedia, Trail of Broken Treaties, retrieved 2026-09-10]
+
+  WOUNDED KNEE, 1973. [CANON] "In 1973, AIM was invited to the Pine Ridge Indian Reservation to
+  help gain justice from border counties' law enforcement and to moderate political factions on the
+  reservation. They became deeply involved and led an armed occupation of Wounded Knee on the Pine
+  Ridge Indian Reservation in 1973." [Wikipedia, American Indian Movement, retrieved 2026-09-10]
+  The dedicated article gives the precise span: [CANON] "The Wounded Knee Occupation, also known as
+  Second Wounded Knee, began on February 27, 1973, when approximately 200 Oglala Lakota (sometimes
+  referred to as Oglala Sioux) and followers of the American Indian Movement (AIM) seized and
+  occupied the town of Wounded Knee, South Dakota, United States, on the Pine Ridge Indian
+  Reservation." [Wikipedia, Wounded Knee Occupation, retrieved 2026-09-10] "Oglala and AIM
+  activists controlled the town for 71 days while the United States Marshals Service, FBI agents,
+  and other law enforcement agencies cordoned off the area." [Wikipedia, Wounded Knee Occupation,
+  retrieved 2026-09-10] The declaration of separate nationhood is the machine's central sovereignty
+  act: [CANON] "On March 11, 1973, the occupiers declared the 'Independent Oglala Nation' and set
+  up a warrior society." [Wikipedia, Wounded Knee Occupation, retrieved 2026-09-10] "the occupiers
+  stated that they wanted a return to the treaty-making days and wanted to set up a nation based on
+  the Lakota model of tiospaye... They also stated, that they wanted a return of the 1868 Fort
+  Laramie Treaty." [Wikipedia, Wounded Knee Occupation, retrieved 2026-09-10] The occupation cost
+  lives on both sides: [CANON] "Frank Clearwater (of Eastern Cherokee and Apache nations) was shot
+  and wounded on April 17, dying 8 days later on April 25, 1973, and Lawrence 'Buddy' Lamont
+  (Oglala) was shot and killed on April 26, 1973." [Wikipedia, Wounded Knee Occupation, retrieved
+  2026-09-10] "U.S. Marshal Lloyd Grimm was shot early in the conflict and suffered paralysis from
+  the waist down." [Wikipedia, Wounded Knee Occupation, retrieved 2026-09-10] After Lamont's death,
+  elders ended the siege: [CANON]
+  "Both sides reached an agreement on May 5 to disarm. The terms included a mandated meeting at
+  Chief Fools Crow's land to discuss reinstating the 1868 Treaty of Fort Laramie... Three days
+  later, the siege ended and the town was evacuated after 71 days of occupation." [Wikipedia,
+  Wounded Knee Occupation, retrieved 2026-09-10] Subsequent Senate hearings on Oglala sovereignty
+  produced no reversal: [CANON] "the federal government speedily rejected Native claims to a return
+  to the nation-to-nation treaty era." [Wikipedia, Wounded Knee Occupation, retrieved 2026-09-10]
+  The federal trials of Wounded Knee participants ended in dismissal for prosecutorial misconduct:
+  [CANON] "eight months of federal trials of participants in Wounded Knee took place in
+  Minneapolis. It was the longest Federal trial in the history of the United States... the District
+  judge Fred Nichol dismissed all charges due to government 'misconduct.'" [Wikipedia, American
+  Indian Movement, retrieved 2026-09-10]
+
+  COINTELPRO, THE PINE RIDGE SHOOTOUT, AND THE "REIGN OF TERROR," 1973-1977. Violence on the
+  reservation intensified sharply in Wounded Knee's aftermath: [CANON] "The murder rate between
+  March 1, 1973, and March 1, 1976, averaged 56.7 per 100,000 per annum (170 per 100,000 over the
+  whole period)... The national average was 9.7 per 100,000." [Wikipedia, Wounded Knee Occupation,
+  retrieved 2026-09-10] On June 26, 1975, an armed confrontation left two federal agents dead:
+  [CANON] "Leonard Peltier (born September 12, 1944) is a Native American activist and member of
+  the American Indian Movement (AIM) who was convicted of murdering two Federal Bureau of
+  Investigation (FBI) agents in a June 26, 1975, shooting on the Pine Ridge Indian Reservation in
+  South Dakota." [Wikipedia, Leonard Peltier, retrieved 2026-09-10] "On June 26, 1975, FBI Special
+  Agents Ronald Arthur Williams and Jack Ross Coler returned to Pine Ridge to continue searching for
+  a young man named Jimmy Eagle... both agents died within the first ten minutes of gunfire."
+  [Wikipedia, Leonard Peltier, retrieved 2026-09-10] The dedicated Pine Ridge Reservation article
+  independently corroborates the date and outcome: [CANON] "on June 26, 1975, the reservation was
+  the site of an armed confrontation between AIM activists and the FBI, which became known as the
+  'Pine Ridge Shootout.' Two FBI agents, Jack R. Coler and Ronald A. Williams, were killed and
+  executed at close range... AIM activist Joe Stuntz was later killed by responding police."
+  [Wikipedia, Pine Ridge Indian Reservation, retrieved 2026-09-10] Peltier was convicted after a
+  separate trial: [CANON] "In April 1977, Peltier was convicted and sentenced to two consecutive
+  life sentences." [Wikipedia, Leonard Peltier, retrieved 2026-09-10] Anna Mae Aquash, described as
+  the machine's own highest-ranking woman, was murdered by fellow AIM-linked individuals amid
+  informant paranoia the same year: [CANON] "Aquash was threatened by FBI agent David Price, with
+  the threat she would be dead within the year if she refused to inform on Leonard Peltier... She
+  disappeared in late 1975. Later it was found she had been murdered." [Wikipedia, American Indian
+  Movement, retrieved 2026-09-10] The COINTELPRO programme's own general targeting logic, already
+  documented against machine:black-panther-party-1966, extended to this machine and its allies
+  under the identical directive: [CANON] "FBI director J. Edgar Hoover issued directives governing
+  COINTELPRO, ordering FBI agents to 'expose, disrupt, misdirect, discredit, or otherwise
+  neutralize' the activities of these movements and especially their leaders." [Wikipedia,
+  COINTELPRO, retrieved 2026-09-10]
+
+  INSTITUTION-BUILDING AND THE INTERNATIONAL INDIAN TREATY COUNCIL, 1969-1978. Alongside its
+  confrontational register the machine built a durable survival-institution apparatus: [CANON]
+  "1969 – Indian Health Board of Minneapolis founded. This was the first American Indian, urban-
+  based health care provider in the nation." [Wikipedia, American Indian Movement, retrieved
+  2026-09-10] "1970 – Legal Rights Center created in Minneapolis to assist American Indians (as of
+  1994, over 19,000 clients have had legal representation thanks to AIM's work)." [Wikipedia,
+  American Indian Movement, retrieved 2026-09-10] The machine took its treaty advocacy to the
+  United Nations: [CANON] "AIM established the International Indian Treaty Council (IITC) in June
+  1974. It invited representatives from numerous indigenous nations, and delegates from 98
+  international groups attended the meeting." [Wikipedia, American Indian Movement, retrieved
+  2026-09-10] "In 1977, the IITC became a Non-Governmental Organization with Consultative Status to
+  the United Nations Economic and Social Council." [Wikipedia, American Indian Movement, retrieved
+  2026-09-10] The federal policy shift the machine's advocacy fed into is independently dated and
+  sourced: [CANON] "The rise of activist groups in the 1960s, such as the American Indian Movement
+  (AIM) and alike, and high-profile demonstrations... helped bring the issue of Native American
+  rights to greater prominence in public policy... This goal was met in the Indian
+  Self-Determination and Education Assistance Act." [Wikipedia, Indian Self-Determination and
+  Education Assistance Act of 1975, retrieved 2026-09-10] "Signed into law on January 4, 1975, the
+  ISDEAA made self-determination the focus of government action. The Act reversed a 30-year effort
+  by the federal government under its preceding termination policy to sever treaty relationships
+  with and obligations to Indian tribes." [Wikipedia, Indian Self-Determination and Education
+  Assistance Act of 1975, retrieved 2026-09-10] In 1978 the machine organised a cross-country
+  mobilisation defending that same treaty relationship against proposed rollback legislation:
+  [CANON] "The Longest Walk (1978) was an AIM-led spiritual walk across the country to support
+  tribal sovereignty and bring attention to a series of proposed federal bills that AIM asserted
+  would abrogate Indian Treaties... Non-Indian supporters included the American boxer Muhammad Ali,
+  U.S. Senator Ted Kennedy, and the actor Marlon Brando." [Wikipedia, American Indian Movement,
+  retrieved 2026-09-10]
+
+  THE 1993 SPLIT AND PRESENT-DAY STATUS. [CANON] "In 1993, AIM split into two factions, each
+  claiming to be the authentic inheritor of the AIM tradition. The AIM-Grand Governing Council is
+  based in Minneapolis, Minnesota, and was associated with the leadership of Clyde Bellecourt (who
+  died in 2022) and his brother Vernon Bellecourt (who died in 2007). The GGC tends toward a more
+  centralized, controlled political philosophy." [Wikipedia, American Indian Movement, retrieved
+  2026-09-10] "The AIM-International Confederation of Autonomous Chapters, based in Denver,
+  Colorado, was founded by thirteen AIM chapters in 1993... The group issued its Edgewood
+  Declaration, citing organizational grievances and complaining of authoritarian leadership by the
+  Bellecourts." [Wikipedia, American Indian Movement, retrieved 2026-09-10] The split's own
+  acrimony reached back into the unresolved Aquash murder: [CANON] "On November 3, 1999, Russell
+  Means accused Vernon Bellecourt of having ordered the execution of Anna Mae Aquash in 1975...
+  Means implicated Clyde Bellecourt in her murder as well... Means said that part of the dissension
+  within AIM in the early 1990s had related to actions to expel the Bellecourt brothers for their
+  part in the Aquash execution; the organization split apart." [Wikipedia, American Indian
+  Movement, retrieved 2026-09-10] The machine remains formally active today under both successor
+  bodies but at sharply diminished, fragmented visibility: [CANON] "On June 10, 2020, AIM Twin
+  Cities (a splinter group from the original AIM) members tore down the Christopher Columbus statue
+  located outside the Minnesota State Capitol... The Grand Governing Council dismissed Forcia's
+  actions as they affected their stance on peaceful grassroots initiatives and clarified his role in
+  the splinter group." [Wikipedia, American Indian Movement, retrieved 2026-09-10] "AIM conducted
+  patrols in Minneapolis to protect Indigenous community members and monitor ICE activity during
+  Operation Metro Surge." [Wikipedia, American Indian Movement, retrieved 2026-09-10] The
+  1975-founding thread of this card's own history closed, partially, only in 2025: [CANON] "On
+  January 19, 2025, the last full day of his presidency, Joe Biden commuted Peltier's life sentence
+  to home confinement beginning on February 18, 2025. Peltier was released on that date."
+  [Wikipedia, Leonard Peltier, retrieved 2026-09-10]
+
+  [STUB-commodity-enum-gap]: same gaps machine:black-panther-party-1966 logged this session (a
+  person/recruit input, a generic modern-currency capital flow, a service-shaped informational
+  output) recur below and are not re-logged as new.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:black-panther-party-1966 was considered and declined: the AIM infobox lists
+  "Rainbow Coalition" as a national affiliation, and the "See also" section of the AIM article lists
+  "Black Panther Party" among related movements, but no source fetched this session documents a
+  direct, sourced OPERATIONAL link between the two organisations (as opposed to shared "See also"
+  categorisation and an unspecified Rainbow Coalition affiliation whose referent this session did
+  not pin down) — the same standard machine:black-panther-party-1966's own card applied when it
+  declined a reciprocal coupling to machine:naacp-civil-rights-1909 for a single interview mention.
+
+  A coupling to machine:sncc-snic-1960 was considered and declined for the same reason: no source
+  fetched this session documents an operational link between this machine and SNCC specifically
+  (as opposed to the general "1960s Indian and civil-rights activism" backdrop both movements share).
+
+  A coupling to machine:naacp-civil-rights-1909 was considered and declined: no source fetched this
+  session documents any link, operational or otherwise, between the two organisations.
+
+  A coupling to machine:jamaica-maroons-windward-leeward-class was considered and declined: no
+  sourced connection of any kind exists between an 18th-century Jamaican Maroon polity and this
+  20th-century US organisation; the DISTINCT FROM banner above already carries the full structural
+  contrast without inventing a mechanism from resemblance alone.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM throughout, which carries no cross-era floor (unlike DM >=1
+  / LM >=3 per §B.3). One `structural_homology` edge is authored below to the sharpest-matching LM
+  class; every other candidate this session surfaced is declined individually rather than forced:
+  (1) machine:mutual-aid-network-scale-class [LM, on disk, 2020-]: this machine's own survival-
+  institution register (the Legal Rights Center, the Indian Health Board, the AIOIC job-training
+  program) resembles the mutual-aid mechanism machine:black-panther-party-1966 already authored a
+  `structural_homology` to this session against the SAME target under the SAME mechanism
+  (chronic, non-disaster, state-hostility-driven survival-program delivery); per this session's
+  addenda, reusing that target under the same mechanism is declined rather than duplicated. This
+  card's own sharpest, genuinely distinct mechanism (a collective, peoples-level sovereignty claim
+  against an individual-rights-shaped administrative apparatus) is placed instead on
+  machine:indigenous-data-sovereignty-class below.
+  (2) machine:community-land-trust-class [LM, on disk, 1984-]: considered for the shared land-tenure
+  theme but declined as a mechanism mismatch — a community land trust is a legal PROPERTY vehicle
+  operating entirely within existing US property law, whereas this machine's claim is to a
+  treaty-based, NATION-TO-NATION relationship that property law does not encode; authoring the edge
+  would flatten the very distinction this card exists to make legible.
+  (3) machine:buen-vivir-andean-coordination-class, machine:pacific-climate-resilience-network-class
+  [both LM, on disk]: both name a more specific governance-cosmology or climate-resilience mechanism
+  than this machine's own general treaty-restoration/nation-to-nation claim; authoring a homology to
+  either would dilute rather than sharpen the one genuine resemblance, placed instead on
+  machine:indigenous-data-sovereignty-class below.
+  (4) machine:un-drips-indigenous-2007 [session sibling, NOT on disk]: this machine's own 1974-1977
+  International Indian Treaty Council advocacy at the UN (see description) is a plausible historical
+  precursor to the 2007 UN Declaration on the Rights of Indigenous Peoples, but that card is not on
+  disk this session and cannot be used as a `target_id`; noted in prose only, per instruction, and
+  not authored as an edge.
+  (5) machine:info-substrate-social-platform-1995, machine:meta-social-media-platform-2004,
+  machine:x-twitter-public-discourse-2006 [all DM, on disk]: no sourced structural mechanism (as
+  opposed to generic modern social-movement organising) was pinned this session; declined.
+
+  ## Tensions
+  - kind: coupling_divergence
+    counterparty: machine:us-constitutional-convention-1787
+    claim: The 1972 Twenty-Point Position Paper demanded reinstatement of the treaty-making
+      authority the 1871 Indian Appropriations Act had ended, but the Nixon administration's own
+      response asserted the opposite premise as settled constitutional fact — that the 1924 Indian
+      Citizenship Act makes the U.S. government unable to "engage in treaty-making with its own
+      citizens." The coupling's founding claim (nations alongside the constitutional order) and the
+      target's own operative self-understanding (citizens within it) directly contradict each
+      other, and neither side's position has moved since 1972.
+    rupture_signal: New federal legislation or a federal court ruling formally reopening
+      treaty-making authority with recognised tribal nations, as opposed to continued reliance on
+      the 1975 Self-Determination Act's grant-and-contract model, which leaves the underlying
+      citizenship-based administrative frame intact.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: "the 1973 Independent Oglala Nation declaration, no dedicated on-disk card"
+    claim: This machine and Oglala Lakota allies declared the "Independent Oglala Nation" at
+      Wounded Knee in March 1973 and sent a delegation to seek UN recognition, but "they did not
+      receive recognition as a sovereign nation by the UN," and the siege ended with an agreement
+      only to discuss reinstating treaty talks — not with the declared nation's recognition by any
+      party. The 1980 Supreme Court ruling that the Black Hills were illegally taken has never been
+      accepted as a resolution by the Sioux Nation, which continues to refuse the compensation and
+      demand the land itself. The sovereignty claim's founding act has never been redeemed by its
+      counterpart on either side.
+    rupture_signal: Federal or international legal recognition of Oglala/Sioux nationhood distinct
+      from domestic-dependent-nation status, or the return (rather than compensation) of Black
+      Hills land, as opposed to the multi-decade stalemate that has held since 1980.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: "AIM-International Confederation of Autonomous Chapters (1993 Denver splinter),
+      no dedicated on-disk card"
+    claim: This machine's own founding philosophy of chapter-level organising incubated the rival
+      claimant that eventually split it: thirteen chapters broke from the Minneapolis leadership in
+      1993, issuing an "Edgewood Declaration" that argued AIM "has always been organized as a
+      series of decentralized, autonomous chapters" and rejecting the Grand Governing Council's
+      claim to central authority as contrary to both indigenous political tradition and the
+      original philosophy of AIM — a rival body built from the parent organisation's own stated
+      principles, now permanently contesting its claim to be "the" American Indian Movement.
+    rupture_signal: A formal reunification of the AIM Grand Governing Council and the
+      AIM-International Confederation of Autonomous Chapters under one governance structure, as
+      opposed to the continued (as of 2026) parallel, mutually non-recognising existence of both
+      bodies.
+    phase: rupturing
+  - kind: zombie_load_bearing
+    counterparty: "the AIM Grand Governing Council's own 'peaceful grassroots' institutional brand,
+      no dedicated on-disk card"
+    claim: The Grand Governing Council's institutional shell (its homepage, an annual pow-wow, a
+      scholarship fund named for Clyde Bellecourt) persists as the recognisable public face of
+      "AIM," but its own 2020 public statement disavowing the Columbus-statue toppling by
+      "AIM Twin Cities" shows the GGC no longer controls the actions most visibly publicised under
+      the AIM name — the brand keeps functioning as a load-bearing symbol of a single unified
+      organisation even as operational control over what happens under that name has become
+      diffuse across disavowed and unaffiliated chapters.
+    rupture_signal: A further round of public disavowal or a formal trademark/name dispute between
+      the GGC and unaffiliated chapters acting under the AIM name, as opposed to the GGC's continued
+      informal, uncontested claim to represent "AIM" in national media coverage.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ab-1.7.j
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+confidence: 0.55
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "American Indian Movement"
+    url: "https://en.wikipedia.org/wiki/American_Indian_Movement"
+    oldid: 1373288276
+    retrieved: "2026-09-10"
+    snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Wounded Knee Occupation"
+    notes: "Page title 'Wounded Knee incident' redirects to this article's current name, 'Wounded
+      Knee Occupation.'"
+    url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation"
+    oldid: 1372546138
+    retrieved: "2026-09-10"
+    snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Trail of Broken Treaties"
+    url: "https://en.wikipedia.org/wiki/Trail_of_Broken_Treaties"
+    oldid: 1361143898
+    retrieved: "2026-09-10"
+    snapshot_sha256: "bf01a215fa98affec8261dd8e4ab30925cdff31d061c0356a96fb81e8ca03b1f"
+    confidence_class: Medium
+    confidence: 0.65
+  - author: "Wikipedia contributors"
+    work: "Occupation of Alcatraz"
+    url: "https://en.wikipedia.org/wiki/Occupation_of_Alcatraz"
+    oldid: 1370274278
+    retrieved: "2026-09-10"
+    snapshot_sha256: "90133b27fa59c43a70b11160854102c83cae4d7e2ab39fedccc55b8ed35852a8"
+    confidence_class: Medium
+    confidence: 0.6
+  - author: "Wikipedia contributors"
+    work: "Dennis Banks"
+    url: "https://en.wikipedia.org/wiki/Dennis_Banks"
+    oldid: 1371306681
+    retrieved: "2026-09-10"
+    snapshot_sha256: "1defb655abe064a3657a1e7ea983f1718a4dd20bd055f80a6dea73ad48a2903f"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Russell Means"
+    url: "https://en.wikipedia.org/wiki/Russell_Means"
+    oldid: 1371922235
+    retrieved: "2026-09-10"
+    snapshot_sha256: "7cc17d93afc894a82054419ddcef0322274373f101f63be833a68d64d2bb572b"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Pine Ridge Indian Reservation"
+    url: "https://en.wikipedia.org/wiki/Pine_Ridge_Indian_Reservation"
+    oldid: 1365918539
+    retrieved: "2026-09-10"
+    snapshot_sha256: "fd7cd42e38f3fcf575e81a8554515baefc1b2ad7a5b9a899aec12807a3d7394d"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Indian Self-Determination and Education Assistance Act of 1975"
+    url: "https://en.wikipedia.org/wiki/Indian_Self-Determination_and_Education_Assistance_Act_of_1975"
+    oldid: 1327386543
+    retrieved: "2026-09-10"
+    snapshot_sha256: "63ed8e89c38ebe38befd87a199aeeaba21ef2ce2c67014a1b0557deb54ea85c7"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Leonard Peltier"
+    url: "https://en.wikipedia.org/wiki/Leonard_Peltier"
+    oldid: 1374089832
+    retrieved: "2026-09-10"
+    snapshot_sha256: "b5730d91658ffb45b11bfc5b2e0491a5b16229b07c03099a64a0a3c00e9f6d10"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "COINTELPRO"
+    url: "https://en.wikipedia.org/wiki/COINTELPRO"
+    oldid: 1369492548
+    retrieved: "2026-09-10"
+    snapshot_sha256: "f337bef4c4c5ba38c0d5ee438bb3bad20c3639c7988340d26e3450361a57e733"
+    confidence_class: High
+    confidence: 0.75
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal              # real physical plant throughout: the AIM Patrol itself, the
+                                     # occupied town of Wounded Knee, the occupied BIA headquarters,
+                                     # the Legal Rights Center, Indian Health Board clinics, the
+                                     # Heart of the Earth / Red School House survival schools, KILI
+                                     # radio, the Peacemaker Center
+substrate:
+  - corporeal                       # patrols, occupations, clinics, schools -- see machine_type
+  - social                          # chapter network; post-1993 bifurcated into the Grand Governing
+                                     # Council (Minneapolis, centralised) and the International
+                                     # Confederation of Autonomous Chapters (Denver, decentralised)
+  - semiotic                        # the Twenty-Point Position Paper; the "Independent Oglala
+                                     # Nation" declaration; the International Indian Treaty Council's
+                                     # UN advocacy; the machine's own published historical timeline
+plasticity: plastic                 # reorganised repeatedly without a substrate break: urban
+                                     # police-monitoring patrol (1968-71) -> national treaty-advocacy
+                                     # and occupation movement (1972-77) -> institution-building and
+                                     # mobilisation body (1978-93) -> two parallel, mutually
+                                     # non-recognising successor bodies (1993-present)
+has_interiority: true                # extensive self-documentation: the machine's own published
+                                     # Twenty-Point Position Paper, its own historical timeline
+                                     # (aimovement.org), Peltier's own 1999 prison memoir, and
+                                     # multiple leader-authored and academic accounts of Wounded Knee
+actant_type: organization
+mode_set: [POL, ORG, ATT]           # POL: the Twenty-Point treaty-restoration demand and the 1978
+                                     # Longest Walk's legislative-defence campaign; ORG: the
+                                     # chapter/patrol hierarchy, bifurcated since 1993 into the GGC
+                                     # and Autonomous Chapters governance structures; ATT: the
+                                     # Independent Oglala Nation nation-building project, explicitly
+                                     # built on the Lakota tiospaye model, and the revived Pipestone
+                                     # Sundance ceremony
+gravitational_weight: 0.5             # a real, COINTELPRO-targeted national actor and the source of
+                                     # the era's clearest treaty-sovereignty precedent, but more
+                                     # geographically diffuse than machine:naacp-civil-rights-1909
+                                     # and, since 1993, formally bifurcated into two smaller bodies
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                # representative of the machine's founding and its 1968-2026
+                                     # span; matches session-cluster convention for MM instance cards
+world_machine_phase: day
+pace_layer: governance              # MM default for a machine centrally targeting state legislative/
+                                     # administrative institutions (the BIA, the Interior Department,
+                                     # the treaty-making power itself) per guide §B.9's table; the
+                                     # survival-institution logistics (job training, health, schools)
+                                     # are a genuine secondary commerce/culture-pace activity, carried
+                                     # in the state variables below rather than a second top-level
+                                     # pace_layer value
+regime: complicated                 # MM default; a machine operating against known (if often lethal
+                                     # and covert) causal chains, not a genuinely unknowable-rule-set
+                                     # environment
+machine_lifespan: 100                # [EXTRAP] forward estimate, not a completed span (the machine
+                                     # remains formally active, t_active_end null). 58 years elapsed
+                                     # by 2026 (1968-2026). Set well below
+                                     # machine:naacp-civil-rights-1909's 220-year forward estimate
+                                     # (a single continuous body) because this machine has been
+                                     # institutionally bifurcated since 1993 and its most visible
+                                     # present-day direct action (the 2020 Columbus-statue toppling)
+                                     # was carried out by a chapter the Grand Governing Council itself
+                                     # disavowed -- but set well above
+                                     # machine:black-panther-party-1966's actual 16-year span, because
+                                     # this machine built durable, still-operating institutions (the
+                                     # Legal Rights Center, the AIOIC job-training program, the
+                                     # International Indian Treaty Council) that have outlasted BPP's
+                                     # entire organisational life several times over
+motor: pull                         # MM default per guide §B.9; the Twenty Points and the Wounded
+                                     # Knee demands are framed as a rights-and-treaty-restoration
+                                     # telos, structurally continuous with
+                                     # machine:black-panther-party-1966's and
+                                     # machine:naacp-civil-rights-1909's own motor=pull framing, not
+                                     # a DM-style push/flywheel force
+heavy_or_light: heavy_light_asymmetric  # a small, geographically concentrated corporeal action
+                                     # (roughly 200-300 occupiers at Wounded Knee at any one time) set
+                                     # against a far-reaching legal/institutional legacy (the Indian
+                                     # Self-Determination and Education Assistance Act of 1975; the
+                                     # 1980 Supreme Court Black Hills ruling; the UN indigenous-rights
+                                     # advocacy track the IITC opened in 1977) -- an asymmetry even
+                                     # more skewed toward the light/long-tail side than
+                                     # machine:black-panther-party-1966's own
+wallerstein_position_geographic: core  # a US-embedded organisation operating within the world-
+                                     # system's core polity throughout its history
+wallerstein_position_functional: contested  # NOT machine:black-panther-party-1966's plain
+                                     # `periphery` -- this machine's founding claim IS a contest over
+                                     # governing status itself (the Independent Oglala Nation
+                                     # declaration; the still-unresolved Black Hills land claim), the
+                                     # mechanical core of the sovereignty distinction this card exists
+                                     # to make legible
+wallerstein_position_trajectory:
+  - [1968, periphery]                # founding: a small urban police-monitoring patrol with no
+                                     # formal governing claim of any kind
+  - [1973, contested]                # Wounded Knee: the literal declaration of the "Independent
+                                     # Oglala Nation," a direct contest over governing status, never
+                                     # resolved by either side
+  - [1993, contested]                # the underlying 1980 Black Hills compensation the Sioux Nation
+                                     # continues to refuse keeps the contest live even as the
+                                     # organisation itself splits and diminishes
+artifact_type_in_2026: live         # still formally active in 2026 under two rival bodies (the Grand
+                                     # Governing Council and the International Confederation of
+                                     # Autonomous Chapters), at sharply diminished national visibility
+pressure_response: reorganize       # unlike machine:black-panther-party-1966 (collapse, 1982) or
+                                     # machine:naacp-civil-rights-1909 (restructure, single continuous
+                                     # body), this machine's response to cumulative pressure
+                                     # (COINTELPRO infiltration, the "Reign of Terror," the unresolved
+                                     # Aquash murder, decades of centralisation disputes) was neither
+                                     # collapse nor a single restructuring but a formal 1993 SPLIT into
+                                     # two parallel, mutually non-recognising successor bodies -- each
+                                     # of which persists to 2026
+transition_pathway: de_alignment_re_alignment  # the 1993 split -- de-aligning from a single national
+                                     # leadership structure and re-aligning into two separate
+                                     # chapter-governance philosophies (GGC centralised vs. Autonomous
+                                     # Chapters decentralised) -- is the clearest fit among the
+                                     # TransitionPathway values, distinct from
+                                     # machine:black-panther-party-1966's `reconfiguration` (repeated
+                                     # internal reshaping without a formal split) and
+                                     # machine:naacp-civil-rights-1909's `transformation`
+geels_level: niche                  # never became THE dominant institutional form of Native American
+                                     # political representation (federally recognised tribal
+                                     # governments and the BIA itself remained the dominant regime-
+                                     # level institutions throughout); a highly visible, agenda-setting
+                                     # insurgent actor whose repertoire (patrol, occupation, treaty
+                                     # advocacy) diffused outward -- including, per
+                                     # machine:black-panther-party-1966's own card, an "American
+                                     # Indian Movement connection" cited in that card's own
+                                     # `purification_index` rationale -- without itself becoming the
+                                     # establishment form
+
+# ---- §3.7 temporal ----
+t_emerge: 1956                       # [CANON] the 1956 Indian Relocation Act precursor: "nearly 70%
+                                     # of American Indians left their communal homelands on
+                                     # reservations and relocated to urban centers" -- the urban
+                                     # displacement this machine's founders organised out of
+t_active_start: 1968                 # [CANON] founding, Minneapolis, July 1968
+t_active_end: null                   # [CANON] the machine remains formally active in 2026 under two
+                                     # rival successor bodies; this card carries the severe post-1993
+                                     # diminishment through phase_snapshots and state variables, not
+                                     # through a fabricated dissolution date -- per dispatch
+                                     # instruction, since the machine is genuinely still formally alive
+
+# ---- inputs ----
+inputs:
+  - name: "Founding coalition: Native American men who had served time together in prison in the
+      Twin Cities -- including co-founder Dennis Banks -- alienated from reservation communities by
+      the 1956 Indian Relocation Act's urban-relocation policy"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity member for a person/recruit input --
+                      # same gap machine:black-panther-party-1966 logged this session
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "AIM was organized by Native American men who had been serving time together in prison.", confidence: 0.65}
+      - {author: "Wikipedia contributors", work: "Dennis Banks", url: "https://en.wikipedia.org/wiki/Dennis_Banks", oldid: 1371306681, retrieved: "2026-09-10", snapshot_sha256: "1defb655abe064a3657a1e7ea983f1718a4dd20bd055f80a6dea73ad48a2903f", quoted_span: "He was a longtime leader of the American Indian Movement, which he co-founded in Minneapolis, Minnesota in 1968 to represent urban Indians.", confidence: 0.7}
+
+  - name: "The Treaty of Fort Laramie, 1868 -- the pre-existing legal-historical instrument this
+      machine organises to enforce and restore, guaranteeing the Great Sioux Reservation 'most of
+      present-day South Dakota west of the Missouri River'"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "This area was originally within the Great Sioux Reservation as created by the Treaty of Fort Laramie in 1868, which covered most of present-day South Dakota west of the Missouri River.", confidence: 0.6}
+
+  - name: "The Twenty-Point Position Paper, drafted largely by Native American activist and
+      strategist Hank Adams and publicised during the October-November 1972 Trail of Broken
+      Treaties -- the machine's founding doctrinal platform"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "The list was largely written by the Native American activist and strategist Hank Adams.", confidence: 0.7}
+      - {author: "Wikipedia contributors", work: "Trail of Broken Treaties", url: "https://en.wikipedia.org/wiki/Trail_of_Broken_Treaties", oldid: 1361143898, retrieved: "2026-09-10", snapshot_sha256: "bf01a215fa98affec8261dd8e4ab30925cdff31d061c0356a96fb81e8ca03b1f", quoted_span: "The Twenty-Point Position Paper was drafted by rights activist Hank Adams a participant in the Trail of Broken Treaties.", confidence: 0.7}
+
+  - name: "Office of Economic Opportunity funding for the Trail of Broken Treaties caravan's travel
+      and food costs, granted as part of the settlement ending the BIA occupation"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]: no generic modern-currency Commodity member --
+                      # same gap machine:black-panther-party-1966 logged this session
+    quantity: 65500
+    unit: "USD, single 1972 OEO grant"
+    is_flow: true
+    programmer_machine_id: null   # the recipient caravan did not itself route or program this flow;
+                                  # it was allocated by the federal government as part of the
+                                  # negotiated settlement ending the occupation
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Trail of Broken Treaties", url: "https://en.wikipedia.org/wiki/Trail_of_Broken_Treaties", oldid: 1361143898, retrieved: "2026-09-10", snapshot_sha256: "bf01a215fa98affec8261dd8e4ab30925cdff31d061c0356a96fb81e8ca03b1f", quoted_span: "Subsequently, the caravan received $65,500, intended for travel and food expenses, to be divided among all participants.", confidence: 0.6}
+
+  - name: "Invitation from Oglala Lakota elders and the Oglala Sioux Civil Rights Organization
+      (OSCRO) to Pine Ridge Reservation, 1973, requesting help against corrupt local government and
+      border-county law-enforcement failures"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "In 1973, AIM was invited to the Pine Ridge Indian Reservation to help gain justice from border counties' law enforcement and to moderate political factions on the reservation.", confidence: 0.65}
+
+# ---- outputs ----
+outputs:
+  - name: "AIM Patrol: documented police-monitoring patrols in Minneapolis, 1968-, restarted 1987 and
+      operating through at least the 2020s (Operation Metro Surge ICE-activity monitoring)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "1968 – Minneapolis AIM Patrol created to monitor police treatment of urban American Indians and their treatment in the justice system.", confidence: 0.7}
+
+  - name: "The Twenty-Point Position Paper and the Bureau of Indian Affairs headquarters occupation,
+      October-November 1972 -- THIS machine's PRIMARY throughput: a formal demand for restoration of
+      treaty-making authority ended by the 1871 Indian Appropriations Act"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Trail of Broken Treaties", url: "https://en.wikipedia.org/wiki/Trail_of_Broken_Treaties", oldid: 1361143898, retrieved: "2026-09-10", snapshot_sha256: "bf01a215fa98affec8261dd8e4ab30925cdff31d061c0356a96fb81e8ca03b1f", quoted_span: "The United States Federal Government should retract the component of the 1871 Indian Appropriations Act which eliminated the power of the Indian Nations to contract constitutionally bound treaties with the U.S. government.", confidence: 0.75}
+
+  - name: "The 71-day Wounded Knee occupation and the declaration of the 'Independent Oglala Nation,'
+      February 27 - May 8, 1973 -- the machine's central sovereignty-claim act, granting citizenship
+      to non-Indians who wanted it"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: a political-declaration output, no matching member
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", quoted_span: "On March 11, 1973, the occupiers declared the \"Independent Oglala Nation\" and set up a warrior society.", confidence: 0.75}
+      - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", quoted_span: "The nation granted citizenship to those who wanted it, including non-Indians.", confidence: 0.65}
+
+  - name: "Survival-institution outputs: the Indian Health Board of Minneapolis (1969, first urban
+      American Indian health-care provider in the nation), the Legal Rights Center (1970, over
+      19,000 clients by 1994), the Heart of the Earth and Red School House survival schools (1972),
+      and the American Indian Opportunities and Industrialization Center job-training program (1979,
+      workforce of over 20,000)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "1970 – Legal Rights Center created in Minneapolis to assist American Indians (as of 1994, over 19,000 clients have had legal representation thanks to AIM's work).", confidence: 0.7}
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "The American Opportunities and Industrialization Center, founded in 1979 in Minneapolis, Minnesota, has built a workforce of over 20,000 people from the entire Twin City area and tribal nations across the country and is a nationally recognized leader in the workforce development field.", confidence: 0.65}
+
+  - name: "The International Indian Treaty Council, founded June 1974, achieving Non-Governmental
+      Organization Consultative Status at the United Nations Economic and Social Council in 1977"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "In 1977, the IITC became a Non-Governmental Organization with Consultative Status to the United Nations Economic and Social Council.", confidence: 0.7}
+
+  - name: "Post-1993 organisational output: two parallel, mutually non-recognising successor bodies
+      -- the AIM Grand Governing Council (Minneapolis, centralised) and the AIM-International
+      Confederation of Autonomous Chapters (Denver, decentralised) -- both formally active in 2026"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "In 1993, AIM split into two factions, each claiming to be the authentic inheritor of the AIM tradition.", confidence: 0.7}
+
+  - name: "Present-day residual/diminished activity: the June 2020 Christopher Columbus statue
+      toppling at the Minnesota State Capitol by a disavowed 'AIM Twin Cities' splinter, and
+      Minneapolis AIM Patrol monitoring of ICE activity during an 'Operation Metro Surge' (source
+      does not state the operation's year)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "The Grand Governing Council dismissed Forcia's actions as they affected their stance on peaceful grassroots initiatives and clarified his role in the splinter group.", notes: "The source gives no explicit year for the 'Operation Metro Surge' ICE-monitoring sentence; it is placed in the article's text adjacent to the dated 2020 Columbus-statue entry but is not itself dated. Left honestly unresolved rather than assigning an invented year.", confidence: 0.4}
+
+target: >-
+  Organise urban Native American communities against police brutality via the AIM Patrol (Minneapolis,
+  1968); build a national pan-Indian institution-building apparatus (Indian Health Board 1969, Legal
+  Rights Center 1970, survival schools 1972, AIOIC job training 1979) alongside a treaty-restoration
+  political programme; march the Trail of Broken Treaties and occupy the Bureau of Indian Affairs
+  headquarters (October-November 1972), publicising the Twenty-Point Position Paper's demand for
+  reinstated treaty-making authority; lead, with Oglala Lakota allies, the 71-day armed occupation of
+  Wounded Knee and declare the "Independent Oglala Nation" (February-May 1973); absorb an intensified
+  federal covert-action and law-enforcement response through the 1973-76 "Reign of Terror," including
+  the Pine Ridge shootout (June 1975), Leonard Peltier's conviction (1977), and the unresolved murder
+  of Anna Mae Aquash (1975-76); found the International Indian Treaty Council and win UN ECOSOC
+  consultative status (1974-77); organise the cross-country Longest Walk against proposed treaty-
+  abrogating legislation (1978); fracture in 1993 into two rival, mutually non-recognising successor
+  bodies (the AIM Grand Governing Council and the AIM-International Confederation of Autonomous
+  Chapters) amid renewed public accusations over the Aquash murder; and persist, formally active but
+  sharply diminished and fragmented, into the present (2020 Columbus-statue action by a disavowed
+  splinter; ongoing ICE-activity monitoring patrols; Leonard Peltier's 2025 release to home
+  confinement).
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:aim-opposes-1871-treaty-termination-us-constitutional-order
+    target_id: machine:us-constitutional-convention-1787    # ON DISK; MM; t_active [1787,null]
+    kind: opposes    # NOT the same target+mechanism as machine:black-panther-party-1966's own
+                     # coupling to this card (which targets a specific 1967 gun-control statute).
+                     # This edge targets the 1871 Indian Appropriations Act's termination of tribal
+                     # treaty-making capacity, legislated under this same constitutional order, and
+                     # the Twenty Points' explicit 1972 demand that it be reinstated -- the
+                     # mechanically distinct sovereignty-claim edge this card exists to author
+    strength: 0.55
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [1972, 1972]   # window[0]=1972 (Twenty Points publicised) >= max(1968,1787)=1968;
+                                    # <= min(null,null)=open -- passes the two-sided check; a single-
+                                    # year window for the discrete demand event, matching the
+                                    # black-panther-party-1966 Mulford Act coupling's convention
+    wave_source: session-3ab-1.7.j
+
+  - id: coupling:aim-bia-occupation-forces-self-determination-policy-shift
+    target_id: machine:us-new-deal-admin-state-1933    # ON DISK; MM; t_active [1933,null]
+    kind: opposes    # the BIA occupation (Nov 1972) directly targeted this card's own administrative
+                     # apparatus; the resulting Indian Self-Determination and Education Assistance
+                     # Act of 1975 is independently sourced as a policy response to "the rise of
+                     # activist groups in the 1960s, such as the American Indian Movement (AIM)"
+    strength: 0.5
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.5
+    causal_kind: structural
+    temporal_window: [1972, 1975]   # window[0]=1972 (BIA occupation) >= max(1968,1933)=1968;
+                                    # window[1]=1975 (ISDEAA signed) <= min(null,null)=open -- passes
+                                    # the two-sided check
+    wave_source: session-3ab-1.7.j
+
+# ---- cross-era couplings (MM -> LM; no floor for MM, one authored, rest declined above) ----
+cross_era_couplings:
+  - id: cross_era_coupling:aim-structural-homology-indigenous-data-sovereignty
+    target_id: machine:indigenous-data-sovereignty-class    # ON DISK; LM; t_active [2016,null]
+    kind: structural_homology    # this machine's central claim -- a COLLECTIVE, peoples-level
+                                 # sovereign authority asserted against an administrative apparatus
+                                 # built around individual objects of governance (the BIA's
+                                 # individual-Indian caseload model) -- is built the SAME WAY as the
+                                 # LM-Dawn target class's own claim: a collective, peoples-level data
+                                 # authority asserted against a research/statistics apparatus built
+                                 # around individual consent (IRB, GDPR's individual "data subject").
+                                 # Both refuse the individual-rights frame their respective
+                                 # administrative apparatuses assume and insist on a PEOPLES-level
+                                 # unit of authority instead -- but the two never interact: this
+                                 # machine's treaty-restoration claim is territorial-political, the
+                                 # target class's claim is over data and biological material,
+                                 # eight decades and a wholly different domain apart.
+                                 # `structural_homology` is the cross-era twin of intra-era
+                                 # `parallel_class` for exactly this case (guide's 2026-09-10 patch)
+    path_type: semiotic    # the resemblance is legible through the shared organisational grammar
+                           # (peoples-level collective authority vs. individual-consent frame), a
+                           # semiotic/conceptual medium, not a corporeal or technological causal path
+    temporal_window: [2016, null]   # structural_homology is exempt from the co-liveness/empty-window
+                                    # check (the window marks the period over which the resemblance
+                                    # is asserted, not a co-liveness period) but NOT from the
+                                    # requirement that window[0] be >= the target's own
+                                    # t_active_start; 2016 is machine:indigenous-data-sovereignty-
+                                    # class's own t_active_start, the earliest point the homology
+                                    # could be drawn from that side, even though this machine's own
+                                    # peoples-level sovereignty claim (1972-1973) long predates it
+    strength: 0.45
+    severity_scalar: 0.3
+    confidence: 0.4
+    canon_flag: '[EXTRAP]'    # no source fetched this session documents a direct citation of this
+                              # machine or the IITC by the indigenous-data-sovereignty literature
+                              # specifically (which traces more directly to Māori, First Nations
+                              # Canada, and Australian Indigenous precedents per that card's own
+                              # header); the homology rests on the shared MECHANISM, not on a
+                              # demonstrated intellectual lineage -- marked EXTRAP rather than CANON
+                              # for exactly that reason
+    observable_signal: >-
+      Both machines refuse an individual-level administrative frame (this machine: US citizenship
+      and individual BIA caseload management; the target class: individual research-ethics consent)
+      and assert instead that a PEOPLES, not a person, is the correct unit of authority -- this
+      machine via the 1868 Fort Laramie Treaty and the 1973 Independent Oglala Nation declaration,
+      the target class via the CARE Principles' collective-benefit and authority-to-control
+      standards.
+    programmer_machine_id: null   # path_type is semiotic, not technological -- Castells rule does
+                                  # not apply
+    causal_kind: associational    # a resemblance, not a demonstrated causal mechanism
+    wave_source: session-3ab-1.7.j
+
+# ---- card-level state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.3
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index -- LOW-MODERATE: real self-documentation exists (the Twenty Points, the
+      IITC's UN records, the longest federal trial in US history for the Wounded Knee prosecutions),
+      but the post-1993 bifurcation into two rival bodies, each contesting the other's legitimacy,
+      leaves no single authoritative institutional record -- lower than
+      machine:black-panther-party-1966's own 0.4, which never fractured into competing successor
+      claimants"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: fiat_progress_credibility
+    value: 0.3
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index -- LOW-MODERATE representative value across the whole trajectory: peaked
+      around the 1972-73 Trail of Broken Treaties / Wounded Knee window, badly damaged by the
+      1973-76 'Reign of Terror,' Peltier's 1977 conviction, and the unresolved Aquash murder,
+      partially recovering through the institution-building 1978-93 period before the 1993 split"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.3
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index -- LOW-MODERATE: repeatedly complicated by FBI-informant infiltration
+      (Douglas Durham, revealed 1974), the still-unresolved murder of the movement's own
+      highest-ranking woman implicating fellow members, and the acrimonious, decades-long 1993 split
+      -- comparable to machine:black-panther-party-1966's own 0.3"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: mm_byproduct_load
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index -- MODERATE-HIGH: documented internal killing (Anna Mae Aquash,
+      execution-style, later convictions in 2004 and 2010), the $2 million Custer courthouse burning
+      (1973), and the BIA headquarters occupation's own 'millions of dollars in damage' -- comparable
+      in kind to machine:black-panther-party-1966's own 0.6, though this machine's clearest internal
+      killing (Aquash) took over 25 years to reach conviction rather than remaining wholly unresolved"
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "According to testimony at trials in 2004 and 2010 of two Native rights activists convicted of her murder (Looking Cloud and Graham) kidnapped her and interrogated her in the fall of 1975.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: cadastral_coverage
+    value: 0.05
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index -- LOW: the 1868 Fort Laramie Treaty's Great Sioux Reservation originally
+      covered 'most of present-day South Dakota west of the Missouri River,' subsequently broken up
+      by the federal government after the 1874 Black Hills gold discovery -- this is the state
+      variable that makes this card's central sovereignty-claim distinction MECHANICALLY legible
+      (neither machine:black-panther-party-1966 nor machine:sncc-snic-1960 authors this variable,
+      since neither makes a territorial claim). The 0.05 figure is a deliberately rough,
+      order-of-magnitude [EXTRAP] read of severe treaty-land loss, NOT a computed ratio -- no source
+      fetched this session gives a precise current tribal-administered fraction of the original 1868
+      treaty territory, and this card does not invent one"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.35
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "This area was originally within the Great Sioux Reservation as created by the Treaty of Fort Laramie in 1868, which covered most of present-day South Dakota west of the Missouri River.", confidence: 0.4}
+    wave_source: session-3ab-1.7.j
+
+  - name: throughput_intensity_index
+    value: 0.5
+    normalization_range: [0.0, 1.0]
+    unit: normalized_index
+    note: "normalized index, authored by comparison with named session/cluster siblings (guide's
+      energy_rate_density/throughput_intensity_index split, 2026-09-10): this machine's profile
+      mirrors machine:black-panther-party-1966's own MIXED asymmetry. The survival-institution
+      register is densely discretised and comparatively high -- over 19,000 Legal Rights Center
+      clients by 1994, a 20,000-person AIOIC workforce -- close to BPP's own 0.6. But the machine's
+      CENTRAL sovereignty-claim register (the Twenty Points, the Independent Oglala Nation
+      declaration) produces almost no discretised, repeatable output units at all: it is a single,
+      singular declarative act, not a scalable service-delivery flow, which pulls the overall value
+      below BPP's -- the numeric analog of this card's central claim that a nationhood declaration is
+      mechanically a different KIND of throughput than a survival program, not merely a smaller one"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.45}
+    wave_source: session-3ab-1.7.j
+
+  - name: gravitational_weight
+    value: 0.5
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "COINTELPRO", url: "https://en.wikipedia.org/wiki/COINTELPRO", oldid: 1369492548, retrieved: "2026-09-10", snapshot_sha256: "f337bef4c4c5ba38c0d5ee438bb3bad20c3639c7988340d26e3450361a57e733", quoted_span: "FBI director J. Edgar Hoover issued directives governing COINTELPRO, ordering FBI agents to \"expose, disrupt, misdirect, discredit, or otherwise neutralize\" the activities of these movements and especially their leaders.", confidence: 0.5}
+    wave_source: wave1-bryant
+
+  - name: delanda_territorialization
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE-LOW: more geographically concentrated than machine:black-panther-party-1966's own
+      38-chapter national network -- Minneapolis/Twin Cities headquarters plus periodic
+      reservation-based mobilisations (Pine Ridge, and the multi-tribal Longest Walk route) -- but
+      still a genuine multi-site national presence, not a single-location body"
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.45}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.5
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: the Twenty Points and the machine's own historical timeline constitute a real
+      formalised rule-set, but the 1993 split produced two DIFFERENT codings of the same
+      organisation's governing philosophy -- the GGC's centralised model versus the Autonomous
+      Chapters' explicitly decentralised model, each claiming to be the authentic original coding --
+      lower than machine:black-panther-party-1966's own 0.6, whose single Central Committee coding
+      never bifurcated this way"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "The autonomous chapters group argues that AIM has always been organized as a series of decentralized, autonomous chapters, with local leadership accountable to local constituencies.", confidence: 0.45}
+    wave_source: wave1-delanda
+
+  - name: purification_index
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "LOW-MODERATE: a genuinely pan-Indian, multi-tribal coalition from the outset, and the
+      International Indian Treaty Council drew '98 international groups' into its founding meeting --
+      a hybrid rather than purified machine, comparable to machine:black-panther-party-1966's own 0.3"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "It invited representatives from numerous indigenous nations, and delegates from 98 international groups attended the meeting.", confidence: 0.45}
+    wave_source: wave1-latour
+
+  - name: opp_strength
+    value: 0.5
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: COINTELPRO's own general 'neutralize' directive applied to this machine and its
+      allies under the same programme documented against machine:black-panther-party-1966, and the
+      Pine Ridge shootout / Peltier prosecution demonstrate real federal threat-perception, but this
+      machine's own 1993 internal split (rather than an external federal action) is the proximate
+      cause of its present diminishment, diluting how much of the current weakness traces directly to
+      OPP-style state action versus internal fracture"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "COINTELPRO", url: "https://en.wikipedia.org/wiki/COINTELPRO", oldid: 1369492548, retrieved: "2026-09-10", snapshot_sha256: "f337bef4c4c5ba38c0d5ee438bb3bad20c3639c7988340d26e3450361a57e733", confidence: 0.45}
+    wave_source: wave1-latour
+
+  - name: black_box_depth
+    value: 3
+    unit: count
+    normalization_range: [0, 20]
+    note: "count -- nesting depth of the organisational hierarchy: local chapter/patrol -> regional
+      structure -> national leadership, bifurcated since 1993 into the Grand Governing Council and
+      the International Confederation of Autonomous Chapters as two parallel depth-3 structures --
+      matching machine:black-panther-party-1966's own 3-deep grammar"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.4}
+    wave_source: wave1-latour
+
+  - name: double_click_error
+    value: true
+    unit: bool
+    note: "boolean -- the machine's own infobox self-description lists 'American Indian civil rights'
+      as an ideology, but the machine's central 1973 act was declaring a SEPARATE NATION, not
+      claiming equal citizenship -- a cross-modal transparent-transfer gap (guide P21) between the
+      ordinary civil-rights framing the machine is often categorised under and its own much more
+      radical, treaty-sovereignty self-understanding, directly analogous to
+      machine:black-panther-party-1966's own gender-equality-self-presentation gap but operating on
+      the machine's core political claim rather than an internal-conduct claim"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", quoted_span: "On March 11, 1973, the occupiers declared the \"Independent Oglala Nation\" and set up a warrior society.", confidence: 0.5}
+    wave_source: wave0-dm
+
+  - name: pace_layer_mismatch_stress
+    value: true
+    unit: bool
+    note: "boolean -- a governance-pace treaty/nation-building political structure mismatched against
+      the faster commerce/culture-pace demands of running national survival-institution logistics
+      (health, legal aid, job training, schooling) on a chronically strained donor and grant base --
+      the same stress pattern documented on machine:black-panther-party-1966"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.45}
+    wave_source: wave0-dm
+
+  - name: zombie_persistence_index
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: the Grand Governing Council's institutional shell (homepage, annual pow-wow,
+      scholarship fund) persists as the recognisable 'AIM' brand even as its own 2020 public
+      disavowal of the Columbus-statue action shows it no longer controls the actions most visibly
+      publicised under that name -- direct quantification of the zombie_load_bearing Tension above"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.4}
+    wave_source: wave0-dm
+
+# ---- per-machine indices (top-level mirror of the state_variables above) ----
+delanda_territorialization: 0.35
+delanda_coding: 0.5
+black_box_depth: 3
+purification_index: 0.35
+double_click_error: true
+opp_strength: 0.5
+
+# ---- phase snapshots (5) ----
+phase_snapshots:
+  - id: snapshot-mm-day-1968-1971-founding-aim-patrol-institution-building
+    era: MM
+    phase: day
+    year_range: [1968, 1971]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.1
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.5
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", notes: "MODERATE: founding conviction that a police-monitoring patrol plus new survival institutions would materially improve urban Indian conditions", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.6
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", notes: "MODERATE-HIGH: a small, relatively unified founding cohort before national scale and later fracture introduced strain", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.1
+        canon_flag: '[EXTRAP]'
+        confidence: 0.35
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.35}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Founding, Minneapolis, July 1968; AIM Patrol created to monitor police treatment of
+          urban American Indians"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "The American Indian Movement (AIM) is an American Indian grassroots movement founded in Minneapolis in July 1968.", confidence: 0.75}
+      - name: "Indian Health Board of Minneapolis founded 1969, first urban American Indian health-
+          care provider in the nation; some AIM activists joined the 1969-71 Alcatraz occupation as
+          observers, though AIM did not organise or lead it (see header discrepancy note)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "1969 – Indian Health Board of Minneapolis founded. This was the first American Indian, urban-based health care provider in the nation.", confidence: 0.7}
+          - {author: "Wikipedia contributors", work: "Occupation of Alcatraz", url: "https://en.wikipedia.org/wiki/Occupation_of_Alcatraz", oldid: 1370274278, retrieved: "2026-09-10", snapshot_sha256: "90133b27fa59c43a70b11160854102c83cae4d7e2ab39fedccc55b8ed35852a8", quoted_span: "AIM had nothing to do with the planning and execution of the Occupation, though they did send a delegation to Alcatraz in the early months in order to find out how the operation was accomplished and how it was progressing.", confidence: 0.65}
+      - name: "Legal Rights Center created in Minneapolis, 1970"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "1970 – Legal Rights Center created in Minneapolis to assist American Indians", confidence: 0.7}
+    coupling_strengths: {}
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59"}
+    wave_source: session-3ab-1.7.j
+
+  - id: snapshot-mm-day-1972-1973-trail-of-broken-treaties-wounded-knee
+    era: MM
+    phase: day
+    year_range: [1972, 1973]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.4
+        canon_flag: '[EXTRAP]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.65
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", notes: "PEAK: international press coverage, the Twenty Points, and the Independent Oglala Nation declaration all reinforce founding conviction at maximum visibility", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.5
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", notes: "MODERATE: real cross-tribal unity at Wounded Knee, but the elders' decision to end the siege after Lamont's death, over the objections of some occupiers, shows real internal strain already present", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.4
+        canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", quoted_span: "Frank Clearwater (of Eastern Cherokee and Apache nations) was shot and wounded on April 17, dying 8 days later on April 25, 1973, and Lawrence \"Buddy\" Lamont (Oglala) was shot and killed on April 26, 1973.", confidence: 0.5}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Trail of Broken Treaties caravan reaches Washington, D.C., early November 1972; the
+          Twenty-Point Position Paper is publicised; the Bureau of Indian Affairs headquarters is
+          occupied for roughly a week"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Trail of Broken Treaties", url: "https://en.wikipedia.org/wiki/Trail_of_Broken_Treaties", oldid: 1361143898, retrieved: "2026-09-10", snapshot_sha256: "bf01a215fa98affec8261dd8e4ab30925cdff31d061c0356a96fb81e8ca03b1f", quoted_span: "The caravan arrived in Washington, D.C., on November 3, 1972.", confidence: 0.75}
+      - name: "Invited by Oglala Lakota elders and OSCRO, AIM and Oglala activists occupy Wounded
+          Knee, February 27 - May 8, 1973 (71 days); the 'Independent Oglala Nation' is declared
+          March 11, 1973"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", quoted_span: "The Wounded Knee Occupation, also known as Second Wounded Knee, began on February 27, 1973, when approximately 200 Oglala Lakota (sometimes referred to as Oglala Sioux) and followers of the American Indian Movement (AIM) seized and occupied the town of Wounded Knee, South Dakota, United States, on the Pine Ridge Indian Reservation.", confidence: 0.8}
+      - name: "U.S. Marshal Lloyd Grimm is shot and paralysed during the siege (contra the main AIM
+          article's looser 'an FBI agent was left paralyzed' phrasing -- discrepancy recorded in the
+          card header, not silently resolved)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c", quoted_span: "U.S. Marshal Lloyd Grimm was shot early in the conflict and suffered paralysis from the waist down.", confidence: 0.7}
+      - name: "In the winter/February 1973, AIM members and Pine Ridge activists burn the Custer,
+          South Dakota, county courthouse and Chamber of Commerce building after a lenient
+          manslaughter charge in the killing of Wesley Bad Heart Bull, causing an estimated $2
+          million in damage"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "AIM activists caused $2 million in damages by attacking and burning the Custer Chamber of Commerce building, the courthouse, and two patrol cars.", confidence: 0.65}
+    coupling_strengths:
+      coupling:aim-opposes-1871-treaty-termination-us-constitutional-order: 0.55
+      coupling:aim-bia-occupation-forces-self-determination-policy-shift: 0.5
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Trail of Broken Treaties", url: "https://en.wikipedia.org/wiki/Trail_of_Broken_Treaties", oldid: 1361143898, retrieved: "2026-09-10", snapshot_sha256: "bf01a215fa98affec8261dd8e4ab30925cdff31d061c0356a96fb81e8ca03b1f"}
+      - {author: "Wikipedia contributors", work: "Wounded Knee Occupation", url: "https://en.wikipedia.org/wiki/Wounded_Knee_Occupation", oldid: 1372546138, retrieved: "2026-09-10", snapshot_sha256: "ae1c385c2b0985e0e80fda62fc191a4ede1468bbb966176ee4746dfebf7a793c"}
+    wave_source: session-3ab-1.7.j
+
+  - id: snapshot-mm-day-1974-1977-reign-of-terror-pine-ridge-shootout-peltier
+    era: MM
+    phase: day
+    year_range: [1974, 1977]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.35
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Leonard Peltier", url: "https://en.wikipedia.org/wiki/Leonard_Peltier", oldid: 1374089832, retrieved: "2026-09-10", snapshot_sha256: "b5730d91658ffb45b11bfc5b2e0491a5b16229b07c03099a64a0a3c00e9f6d10", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.2
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Pine Ridge Indian Reservation", url: "https://en.wikipedia.org/wiki/Pine_Ridge_Indian_Reservation", oldid: 1365918539, retrieved: "2026-09-10", snapshot_sha256: "fd7cd42e38f3fcf575e81a8554515baefc1b2ad7a5b9a899aec12807a3d7394d", notes: "LOW: the 'Reign of Terror' murder rate, Peltier's conviction, and the unresolved Aquash disappearance badly damage the movement's credibility in this window", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.2
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", notes: "LOW: FBI informant Douglas Durham is revealed within the movement (1974), fostering internal paranoia that directly precedes Aquash's murder", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.65
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Pine Ridge Indian Reservation", url: "https://en.wikipedia.org/wiki/Pine_Ridge_Indian_Reservation", oldid: 1365918539, retrieved: "2026-09-10", snapshot_sha256: "fd7cd42e38f3fcf575e81a8554515baefc1b2ad7a5b9a899aec12807a3d7394d", quoted_span: "The murder rate between March 1, 1973, and March 1, 1976, was 170 per 100,000; it was the highest in the country.", confidence: 0.5}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "International Indian Treaty Council founded June 1974, with delegates from 98
+          international groups; the eight-month federal Wounded Knee trials in Minneapolis end in
+          dismissal for government misconduct"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "AIM established the International Indian Treaty Council (IITC) in June 1974.", confidence: 0.7}
+      - name: "Pine Ridge shootout, June 26, 1975: FBI Special Agents Jack Coler and Ronald Williams
+          killed; AIM activist Joe Stuntz killed by responding police; Leonard Peltier convicted
+          April 1977, two consecutive life sentences"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Leonard Peltier", url: "https://en.wikipedia.org/wiki/Leonard_Peltier", oldid: 1374089832, retrieved: "2026-09-10", snapshot_sha256: "b5730d91658ffb45b11bfc5b2e0491a5b16229b07c03099a64a0a3c00e9f6d10", quoted_span: "In April 1977, Peltier was convicted and sentenced to two consecutive life sentences.", confidence: 0.8}
+          - {author: "Wikipedia contributors", work: "Pine Ridge Indian Reservation", url: "https://en.wikipedia.org/wiki/Pine_Ridge_Indian_Reservation", oldid: 1365918539, retrieved: "2026-09-10", snapshot_sha256: "fd7cd42e38f3fcf575e81a8554515baefc1b2ad7a5b9a899aec12807a3d7394d", quoted_span: "AIM activist Joe Stuntz was later killed by responding police.", confidence: 0.75}
+      - name: "Anna Mae Aquash, the movement's highest-ranking woman, disappears December 1975 amid
+          internal FBI-informant paranoia; her body is found in February 1976"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "She disappeared in late 1975. Later it was found she had been murdered.", confidence: 0.75}
+    coupling_strengths: {}
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Leonard Peltier", url: "https://en.wikipedia.org/wiki/Leonard_Peltier", oldid: 1374089832, retrieved: "2026-09-10", snapshot_sha256: "b5730d91658ffb45b11bfc5b2e0491a5b16229b07c03099a64a0a3c00e9f6d10"}
+      - {author: "Wikipedia contributors", work: "Pine Ridge Indian Reservation", url: "https://en.wikipedia.org/wiki/Pine_Ridge_Indian_Reservation", oldid: 1365918539, retrieved: "2026-09-10", snapshot_sha256: "fd7cd42e38f3fcf575e81a8554515baefc1b2ad7a5b9a899aec12807a3d7394d"}
+    wave_source: session-3ab-1.7.j
+
+  - id: snapshot-mm-day-1978-1993-longest-walk-institution-building-to-split
+    era: MM
+    phase: day
+    year_range: [1978, 1993]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.3
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.4
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", notes: "MODERATE: partial recovery via the Longest Walk's broad coalition (Ali, Kennedy, Brando) and durable institution-building (AIOIC, survival schools), collapsing again toward the 1993 split", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.3
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", notes: "MODERATE-LOW: decades of accumulating centralisation disputes culminate in the 1993 Edgewood Declaration and formal split", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.3
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.4}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "The Longest Walk, 1978: 3,200-mile spiritual walk against proposed treaty-abrogating
+          legislation, supported by Muhammad Ali, Senator Ted Kennedy, and Marlon Brando"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "The Longest Walk (1978) was an AIM-led spiritual walk across the country to support tribal sovereignty and bring attention to a series of proposed federal bills that AIM asserted would abrogate Indian Treaties, threaten land and water rights and cut off social services.", confidence: 0.75}
+      - name: "American Indian Opportunities and Industrialization Center founded 1979, Minneapolis"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "The American Opportunities and Industrialization Center, founded in 1979 in Minneapolis, Minnesota, has built a workforce of over 20,000 people from the entire Twin City area and tribal nations across the country and is a nationally recognized leader in the workforce development field.", confidence: 0.65}
+      - name: "1993 split: thirteen chapters break away in Denver, issuing the Edgewood Declaration
+          and forming the AIM-International Confederation of Autonomous Chapters; the Minneapolis
+          leadership continues as the AIM Grand Governing Council"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "The AIM-International Confederation of Autonomous Chapters, based in Denver, Colorado, was founded by thirteen AIM chapters in 1993 at a meeting in Denver, Colorado.", confidence: 0.75}
+    coupling_strengths: {}
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59"}
+    wave_source: session-3ab-1.7.j
+
+  - id: snapshot-mm-day-1994-2026-split-successors-diminished-present
+    era: MM
+    phase: day
+    year_range: [1994, 2026]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.25
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.2
+        canon_flag: '[CANON]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", notes: "LOW: the 1999 Means/Bellecourt Aquash accusations deepen the split's legitimacy crisis; present-day visibility is sharply reduced and fragmented across disavowed splinters", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.2
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", notes: "LOW: two rival bodies, each claiming to be the authentic AIM, plus a disavowed splinter ('AIM Twin Cities') acting under the name without GGC sanction", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.3
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", confidence: 0.4}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Press conference, Denver, November 3, 1999: Russell Means publicly accuses Vernon and
+          Clyde Bellecourt of ordering Anna Mae Aquash's 1975 execution, linking the murder directly
+          to the earlier internal dissension behind the 1993 split"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Russell Means", url: "https://en.wikipedia.org/wiki/Russell_Means", oldid: 1371922235, retrieved: "2026-09-10", snapshot_sha256: "7cc17d93afc894a82054419ddcef0322274373f101f63be833a68d64d2bb572b", quoted_span: "On November 3, 1999, Means and Robert Pictou-Branscombe, a maternal cousin of Aquash from Canada, held a press conference in Denver at the Federal Building to discuss the slow progress of the government's investigation into Aquash's murder.", confidence: 0.75}
+      - name: "Arlo Looking Cloud convicted of Aquash's murder, February 2004; John Graham convicted,
+          2010, Rapid City"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "At Federal grand jury hearings in 2003, the Indian men Arlo Looking Cloud and John Graham were indicted for shooting Aquash in December 1975.", confidence: 0.7}
+      - name: "June 10, 2020: 'AIM Twin Cities,' a disavowed splinter, tears down the Christopher
+          Columbus statue at the Minnesota State Capitol; the Grand Governing Council publicly
+          disavows the action"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59", quoted_span: "On June 10, 2020, AIM Twin Cities (a splinter group from the original AIM) members tore down the Christopher Columbus statue located outside the Minnesota State Capitol.", confidence: 0.7}
+      - name: "Leonard Peltier's life sentence commuted to home confinement by President Biden,
+          January 19, 2025, effective February 18, 2025, closing (partially) the Pine Ridge-shootout
+          thread this card's 1975 snapshot opened"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Leonard Peltier", url: "https://en.wikipedia.org/wiki/Leonard_Peltier", oldid: 1374089832, retrieved: "2026-09-10", snapshot_sha256: "b5730d91658ffb45b11bfc5b2e0491a5b16229b07c03099a64a0a3c00e9f6d10", quoted_span: "On January 19, 2025, the last full day of his presidency, Joe Biden commuted Peltier's life sentence to home confinement beginning on February 18, 2025.", confidence: 0.8}
+    coupling_strengths:
+      cross_era_coupling:aim-structural-homology-indigenous-data-sovereignty: 0.45
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON-episodes; EXTRAP-framing]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "American Indian Movement", url: "https://en.wikipedia.org/wiki/American_Indian_Movement", oldid: 1373288276, retrieved: "2026-09-10", snapshot_sha256: "a756399b0d93ded65893a22e98176fc2a3fa12976f00b2a5ed235a595e39cd59"}
+      - {author: "Wikipedia contributors", work: "Leonard Peltier", url: "https://en.wikipedia.org/wiki/Leonard_Peltier", oldid: 1374089832, retrieved: "2026-09-10", snapshot_sha256: "b5730d91658ffb45b11bfc5b2e0491a5b16229b07c03099a64a0a3c00e9f6d10"}
+    wave_source: session-3ab-1.7.j
+
+# ---- organizational history (urban patrol -> national treaty-advocacy movement -> 1993 split into
+#      two parallel successor bodies) ----
+organizational_history:
+  - form_id: org-form-urban-patrol-1968
+    legal_form: "Unincorporated urban Native American police-monitoring patrol (the AIM Patrol) and
+      civil-rights grassroots movement"
+    year_start: 1968
+    year_end: 1972
+    notes: "Founding form: Minneapolis-based, founded by formerly incarcerated Native American men;
+      the AIM Patrol monitors police conduct; the Indian Health Board and Legal Rights Center are
+      founded (1969-70)."
+
+  - form_id: org-form-national-treaty-advocacy-1972
+    legal_form: "National pan-Indian direct-action and treaty-restoration advocacy organisation, with
+      an expanding survival-institution apparatus"
+    year_start: 1972
+    year_end: 1993
+    notes: "Trail of Broken Treaties and the Twenty-Point Position Paper (1972); the Wounded Knee
+      occupation and Independent Oglala Nation declaration (1973); the Pine Ridge shootout and
+      Peltier's conviction (1975-77); the International Indian Treaty Council's founding and UN
+      consultative status (1974-77); the Longest Walk (1978); continued institution-building (AIOIC,
+      1979) under a single, if increasingly contested, national leadership."
+
+  - form_id: org-form-grand-governing-council-1993
+    legal_form: "AIM Grand Governing Council, Minneapolis-based, centralised leadership structure"
+    year_start: 1993
+    year_end: null
+    notes: "One of two rival successor bodies formed by the 1993 split; associated with founders
+      Clyde Bellecourt (d. 2022) and Vernon Bellecourt (d. 2007); publicly disavowed the 2020
+      Columbus-statue action by the unaffiliated 'AIM Twin Cities' chapter; still formally active in
+      2026."
+
+  - form_id: org-form-autonomous-chapters-confederation-1993
+    legal_form: "AIM-International Confederation of Autonomous Chapters, Denver-based, decentralised
+      chapter-accountability governance structure"
+    year_start: 1993
+    year_end: null
+    notes: "The other of the two 1993 successor bodies; formed by thirteen breakaway chapters issuing
+      the Edgewood Declaration, arguing AIM was always a decentralised chapter confederation; still
+      formally active in 2026."
