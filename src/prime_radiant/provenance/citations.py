@@ -188,6 +188,11 @@ def _fields_from(result: FetchResult, meta: SnapshotMeta) -> dict[str, Any]:
         f["oldid"] = result.oldid
     if result.doi:
         f["doi"] = result.doi
+    # Set only when the live URL refused us and the body came from a capture —
+    # `archive_url` then says which bytes the snapshot_sha256 is actually of.
+    archive_url = result.extra.get("archive_url")
+    if archive_url:
+        f["archive_url"] = archive_url
     return f
 
 
@@ -270,6 +275,8 @@ def _finish(fr: FetchResult, store: SnapshotStore, retrieved: str,
     if fr.disambiguation:
         return PinResult("disambiguation", f"{fr.resolved_title!r} is a disambiguation page", target=target)
     if not fr.text:
-        return PinResult("unsupported", f"no text extracted ({fr.content_type})", target=target)
+        why = fr.extra.get("pdf_error")
+        detail = f"{fr.content_type}: {why}" if why else str(fr.content_type)
+        return PinResult("unsupported", f"no text extracted ({detail})", target=target)
     meta = store.put(fr.text, fr.meta(retrieved))
     return PinResult("pinned", f"{fr.resolved_title or fr.resolved_url}", _fields_from(fr, meta), target, meta)

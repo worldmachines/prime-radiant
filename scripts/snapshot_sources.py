@@ -12,14 +12,23 @@ Usage::
     uv run python scripts/snapshot_sources.py --wikipedia "Pflegeversicherung (Deutschland)" --lang de
     uv run python scripts/snapshot_sources.py --oldid 1291847362
     uv run python scripts/snapshot_sources.py --url https://example.org/report.html
+    uv run python scripts/snapshot_sources.py --url https://example.org/report.pdf   # PDF, extracted
     uv run python scripts/snapshot_sources.py --doi 10.1038/s41586-020-2649-2
     uv run python scripts/snapshot_sources.py --card qanat-persia-700bce      # every pinnable citation
     uv run python scripts/snapshot_sources.py --verify [card-id ...]         # offline quoted_span check
     uv run python scripts/snapshot_sources.py --stats | --rebuild-index
 
+``--url`` and ``--doi`` extract PDFs as well as HTML, and fall back to the
+closest Wayback capture when the live host blocks us (403/429/5xx or a
+connection error). The output always says which path was taken — live or
+archive, page or PDF — and a capture fetch also prints the ``archive_url`` to
+record on the citation. With no capture available the original error stands and
+the source is honestly unpinnable.
+
 Common flags: ``--dry-run`` (resolve, print, fetch nothing), ``--limit N`` (cap
 fetches), ``--store PATH`` (default ``data/02_intermediate/source_snapshots``),
-``--today YYYY-MM-DD`` (the ``retrieved`` date; defaults to today).
+``--today YYYY-MM-DD`` (the ``retrieved`` date; defaults to today),
+``--no-archive`` (never use the Wayback fallback).
 """
 
 from __future__ import annotations
@@ -54,7 +63,7 @@ CARDS_DIR = REPO_ROOT / "data" / "01_raw" / "cards"
 
 def _fragment(fields: dict) -> str:
     """The YAML the author pastes into the citation."""
-    order = ("url", "oldid", "doi", "retrieved", "snapshot_sha256")
+    order = ("url", "oldid", "doi", "archive_url", "retrieved", "snapshot_sha256")
     parts = []
     for k in order:
         if k in fields and fields[k] is not None:
@@ -63,11 +72,30 @@ def _fragment(fields: dict) -> str:
     return ", ".join(parts)
 
 
+def _path_note(meta) -> str:
+    """How the body was actually obtained — live or archive, page or PDF."""
+    extra = getattr(meta, "extra", None) or {}
+    bits = []
+    if extra.get("fetched_via") == "wayback":
+        stamp = extra.get("archive_timestamp") or "?"
+        why = extra.get("live_fetch_failure") or "blocked"
+        bits.append(f"via WAYBACK capture {stamp} — the live URL failed ({why})")
+    elif extra.get("fetched_via") == "live":
+        bits.append("via live fetch")
+    if getattr(meta, "content_type", None) in {"application/pdf", "application/x-pdf"}:
+        pages = extra.get("pdf_pages")
+        bits.append(f"PDF, {pages} pages" if pages else "PDF")
+    return "; ".join(bits)
+
+
 def _print_result(label: str, r: PinResult) -> None:
     if r.ok:
         m = r.meta
         print(f"[{r.status}] {label} -> {m.resolved_title or m.resolved_url} "
               f"({m.text_length} chars, sha256 {m.sha256[:12]}…)")
+        note = _path_note(m)
+        if note:
+            print(f"    {note}")
         print(f"    {_fragment(r.fields)}")
     else:
         print(f"[{r.status}] {label}: {r.reason}")
@@ -110,15 +138,34 @@ def cmd_single(args, store: SnapshotStore, today: date) -> int:
         if args.dry_run:
             print(f"[dry-run] would fetch {label}")
             return 0
-        fr = fetch_doi(args.doi) if args.doi else fetch_url(args.url)
+        archive = not args.no_archive
+        try:
+            fr = (fetch_doi(args.doi, allow_archive=archive) if args.doi
+                  else fetch_url(args.url, allow_archive=archive))
+        except Exception as e:  # noqa: BLE001 - the honest error IS the output
+            print(f"[error] {label}: {type(e).__name__}: {e}")
+            print("    live fetch failed and no Wayback capture is available — leave the pin "
+                  "fields unset and record this command and error in the citation's `notes`.")
+            return 1
         if fr.missing or not fr.text:
+            why = fr.extra.get("pdf_error")
             print(f"[{'missing' if fr.missing else 'unsupported'}] {label}: "
-                  f"HTTP {fr.fetch_status}, content-type {fr.content_type}")
+                  f"HTTP {fr.fetch_status}, content-type {fr.content_type}"
+                  + (f" — {why}" if why else ""))
+            if fr.extra.get("archive_note"):
+                print(f"    archive fallback: {fr.extra['archive_note']}")
+            print("    this source is honestly unpinnable — leave the pin fields unset and record "
+                  "the command and this error in the citation's `notes`; never invent an identifier.")
             return 1
         meta = store.put(fr.text, fr.meta(today.isoformat()))
         fields = {"url": fr.url, "doi": fr.doi, "retrieved": meta.retrieved,
                   "snapshot_sha256": meta.sha256}
+        if fr.extra.get("archive_url"):
+            fields["archive_url"] = fr.extra["archive_url"]
         print(f"[pinned] {label} -> {fr.resolved_url} ({meta.text_length} chars)")
+        note = _path_note(meta)
+        if note:
+            print(f"    {note}")
         print(f"    {_fragment(fields)}")
         return 0
     return 2
@@ -229,6 +276,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--lang", help="Wikipedia language code (default: en, or the one in the title suffix)")
     ap.add_argument("--store", type=Path, default=DEFAULT_STORE_ROOT)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-archive", action="store_true",
+                    help="never fall back to the Wayback Machine when the live host blocks us")
     ap.add_argument("--limit", type=int, default=None, help="max fetches (--card)")
     ap.add_argument("--today", type=date.fromisoformat, default=None, help="retrieved date override")
     return ap

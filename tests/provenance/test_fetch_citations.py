@@ -87,8 +87,13 @@ def test_fetch_url_html_and_binary(no_wait_limiter):
     r = fetch_url("https://example.org/page", session=S(), limiter=no_wait_limiter)
     assert r.text == "Hello world\n" and r.content_type == "text/html"
     assert r.resolved_url.endswith("?resolved") and r.fetch_status == 200
-    pdf = fetch_url("https://example.org/doc.pdf", session=S(), limiter=no_wait_limiter)
+    # A truncated PDF (magic bytes and nothing else) still yields no text, but
+    # since B3 it says *why* instead of being silently "unsupported".
+    # Real PDF extraction is covered in test_pdf_and_wayback.py.
+    pdf = fetch_url("https://example.org/doc.pdf", session=S(), limiter=no_wait_limiter,
+                    allow_archive=False)
     assert pdf.text == "" and pdf.content_type == "application/pdf" and not pdf.ok
+    assert "pdf_error" in pdf.extra
 
 
 # --------------------------------------------------------------------------- #

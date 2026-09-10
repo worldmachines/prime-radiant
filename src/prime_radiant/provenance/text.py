@@ -7,20 +7,28 @@ lists, tables, infoboxes — and drops only what the reader never sees as prose:
 scripts, styles, the ``[12]`` citation superscripts, edit-section links,
 navboxes, the reference list, and category links.
 
+PDFs go through :func:`pdf_to_text` (pypdf) instead, and land in the same
+normalised shape — one text line per line the extractor emits, whitespace
+collapsed — so a ``quoted_span`` is checked the same way whatever the source
+format was.
+
 Everything here is deterministic; the sha256 of the output is the snapshot's
 content address, so this module must not change behaviour casually — a change
 invalidates every stored hash. Bump ``EXTRACTOR_VERSION`` if it ever does.
+``"2"`` adds the PDF path; the HTML/plain-text paths are byte-identical to
+``"1"``, so every snapshot stored under ``"1"`` still hashes to its own name.
 """
 
 from __future__ import annotations
 
 import hashlib
 import html
+import io
 import re
 import unicodedata
 from html.parser import HTMLParser
 
-EXTRACTOR_VERSION = "1"
+EXTRACTOR_VERSION = "2"
 
 # Tags whose entire subtree is invisible prose-wise.
 _SKIP_TAGS = frozenset({"script", "style", "noscript", "template", "head", "svg", "math"})
@@ -132,6 +140,51 @@ def html_to_text(markup: str) -> str:
 def plain_to_text(body: str) -> str:
     """Normalise a non-HTML body (text/plain, wikitext) the same way."""
     return _clean_lines(html.unescape(body))
+
+
+PDF_MAGIC = b"%PDF-"
+
+
+class PdfExtractionError(RuntimeError):
+    """The bytes are not a PDF, or pypdf could not read them."""
+
+
+def looks_like_pdf(data: bytes) -> bool:
+    """True iff the body starts with the PDF magic (allowing leading junk bytes)."""
+    return data[:1024].lstrip()[:5] == PDF_MAGIC
+
+
+def pdf_to_text(data: bytes) -> str:
+    """Extract a PDF's text layer, normalised like :func:`html_to_text`.
+
+    Deterministic by construction: pages in document order, only each page's
+    text layer, nothing from the document metadata (which carries creation
+    timestamps and would move the sha256 between otherwise identical fetches).
+    A PDF with no text layer — a pure scan — yields ``""``, which the callers
+    treat exactly as they treat any other unextractable body.
+    """
+    if not looks_like_pdf(data):
+        raise PdfExtractionError("body does not start with %PDF-")
+    from pypdf import PdfReader          # imported lazily: only PDF fetches pay for it
+
+    try:
+        reader = PdfReader(io.BytesIO(data))
+        pages = [page.extract_text() or "" for page in reader.pages]
+    except Exception as e:  # noqa: BLE001 - a malformed PDF is a report, never a crash
+        # pypdf raises PyPdfError subclasses for the cases it anticipates and
+        # assorted ValueError/KeyError/struct.error for the ones it does not.
+        # Either way the answer here is the same: this body is not extractable.
+        raise PdfExtractionError(f"{type(e).__name__}: {e}") from e
+    return _clean_lines("\n".join(pages))
+
+
+def pdf_page_count(data: bytes) -> int | None:
+    """Page count, or None if the bytes will not open. Never raises."""
+    try:
+        from pypdf import PdfReader
+        return len(PdfReader(io.BytesIO(data)).pages)
+    except Exception:  # noqa: BLE001 - a diagnostic, never a gate
+        return None
 
 
 _WS_RE = re.compile(r"\s+")
