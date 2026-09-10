@@ -249,6 +249,55 @@
       untouched and still on the seed list in `outputs/batch-3-plan.md` §1.7.i. *(As of 3.w. Four
       of those eight landed in session 3.x above; four remain.)*
 - [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
+    - **5/22 landed** (session 3.z, 2026-09-10). Corpus 432 -> **437/500**. The whole
+      "Slave / Maroon resistance (4)" sub-list is now on disk plus the first anti-colonial seed;
+      17 §1.7.j seeds remain, all still listed in `outputs/batch-3-plan.md` §1.7.j.
+    - **Session 3.z — sub-batch 1 of ~5** (`docs/briefs/2026-09-10/AUTHOR-cards-3z.md`):
+      `palmares-quilombo-brazil-1605` [MM instance, 1605-1694, DEAD, lifespan 89],
+      `jamaica-maroons-windward-leeward-class` [MM class, 1655-live],
+      `saramaccan-suriname-maroons-class` [MM class, 1690-live],
+      `underground-railroad-1830` [MM instance, 1830-1865, DEAD, lifespan 35],
+      `indian-national-congress-inc-1885` [MM instance, 1885-live]. Five MM cards, authored in
+      the brief's order (palmares + jamaica concurrent, then saramaccan + underground-railroad,
+      then INC last). **All five are MM** — the first all-single-era batch since 3.m.
+    - **The cluster's through-line, made explicit across all five cards — three different
+      terminal conditions for a resistance machine.** (1) `palmares` is *destroyed*: its one
+      negotiation, the 1678 Ganga Zumba pardon, fractured the confederation instead of
+      chartering it, and the machine ends totally in 1694. (2) The two Maroon **treaty classes**
+      *persist beside the state*, having bought recognition, land and jurisdiction with a
+      standing obligation to return future runaways — both cards carry that clause as their
+      named legitimacy debt, and both outlive the plantation machine that produced them.
+      (3) `underground-railroad` *succeeds and therefore ends*: abolition removed the condition
+      it existed to route around, so its own goal state made it unnecessary — a card whose
+      `collapse_mode` the enum cannot name. (4) `indian-national-congress` *becomes the state it
+      opposed*, carrying the committee hierarchy and subscription roll into government and
+      inheriting the Raj's administrative machinery rather than dismantling it — authored as a
+      `sublimation_coupling` to `swadeshi-postdevelopment-india-class` [LM]. Each card's banners
+      argue its own case against the other three.
+    - **Gates**: `gate_cards.py` 5/5 PASS (0 hard; 2 soft, both the justified-empty-cross-era
+      shape on the two dead MM instances, each answered per-candidate in a `DECLINED CROSS-ERA
+      COUPLINGS` paragraph); `validate_card_collection` PASS at 437; Pydantic 5/5; Tensions 5/5;
+      `DISTINCT FROM` 5/5 (4/4/5/5/5 banner paragraphs; no author trimmed one);
+      `snapshot_sources.py --verify` **86/86 quoted spans**; `gate_cards.py --all` PASS at 437
+      (0 hard, **397 waived — the legacy baseline unchanged, the ratchet did not grow**, 235
+      soft, up 2 on the justified-empty-cross-era shape above); `bootstrap_aliases.py` clean
+      (2205 canonical author slugs, only `authors.yaml` drifted); `tests/pipelines/test_ingest_e2e.py`
+      7 passed; all four pre-commit hooks Passed on every card commit; full suite with
+      credentials blanked **1850 passed / 3 skipped / 1 xfailed** — exactly the 3.y baseline.
+    - **Pin discipline**: 63 top-level sources, **49 pinned**, 14 honestly unpinned print
+      monographs (Schwartz, Freitas, Campbell, Kopytoff, Price, Hoogbergen, Gara, Foner,
+      Bordewich, Larson, Sarkar, Chandra, Guha, Brown) each with a `notes` reason. **Zero
+      fabricated identifiers.** The IACtHR *Saramaka v. Suriname* judgment PDF pinned live.
+    - **Two brief-vs-source corrections, both made by the author against the brief**: the 3.z
+      brief's Jamaica acreage attribution ("1,000 acres to Quao's people") matches no source —
+      Quao's treaty fixed no acreage — and its "Matawai 1767" treaty date is 1769 in two
+      independent citations. Both authors followed the sources and flagged the discrepancy on
+      the card. The "a brief is not a citable source" rule is now demonstrably being applied to
+      *facts*, not only to the `sources` list.
+    - **v0.2 surfaces** (`outputs/v0.2-surfaces.md`, batch-3.z section): the `Commodity` enum
+      gap recurs for a **fourth consecutive session** and changes shape — the missing member is
+      now a *person*, which a `contraband` member would not fix; plus a new `collapse_mode` gap
+      (no member for success-termination) and a line-budget/dense-class-card mismatch.
 - [ ] **§1.7.k** — Ecclesiastical/spiritual-administration (~15: talmud-yeshiva / shari'a-madrasah / brahmin-vedic / tibetan-monastic / daoist / sufi-tariqas / LDS / JW / Bahá'í / Soka-Gakkai / ISKCON / Falun-Gong / Vatican-Jubilee / Sikh-Khalsa / Cao-Đài)
 - [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED)
 - [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network)

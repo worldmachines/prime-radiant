@@ -1,0 +1,930 @@
+# Machine Card — Quilombo dos Palmares (Angola Janga, 1605–1694)
+# Bucket: Phase 1 session 3.z, cluster §1.7.j Subaltern / resistance / liberation
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (single named, dated Maroon confederation) | parent_machine: MM
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B + §C.1
+# Authored FIRST in this session — the other two Maroon session-sibling cards
+#   (machine:jamaica-maroons-windward-leeward-class, machine:saramaccan-suriname-maroons-class,
+#   both MM, session siblings, NOT on disk) banner against this card.
+# Central claim: unlike its two session siblings, this machine was never recognized on durable
+#   treaty terms — the 1678 Ganga Zumba pardon-and-relocation deal split the confederation and
+#   collapsed within a year when Zumbi rejected it and Ganga Zumba was poisoned by his own
+#   relatives — reached full polity-scale internal differentiation (paramount ruler, a
+#   nine/ten-settlement confederation, standing military, judicial officials, metalworking,
+#   agriculture, and barter trade with neighboring settlers), and was then totally destroyed by
+#   Domingos Jorge Velho's 1694 bandeirante campaign. Termination here is TOTAL — a machine whose
+#   two session-sibling analogues instead outlived the plantation machine they resisted.
+# THIS MACHINE IS DEAD. t_active_end: 1694. Every outbound coupling below respects that end —
+#   see the "DECLINED COUPLINGS" block in the description for two kinds ruled out by it.
+# Provenance follows WS-P1 (2026-09-08) pin discipline in guide §B.4.1 — every citation fetched
+#   and snapshotted this session via scripts/snapshot_sources.py; two print monographs
+#   (Schwartz 1985, Freitas 1973) are cited unpinned per the guide's explicit allowance.
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:palmares-quilombo-brazil-1605
+name: "Quilombo dos Palmares (Angola Janga, 1605–1694)"
+
+description: |
+  DISTINCT FROM machine:jamaica-maroons-windward-leeward-class [MM, session sibling, NOT on
+  disk]: the Jamaican Leeward/Windward Maroon communities negotiated the 1739–1740 treaties
+  with the British Crown that made them a recognised, persistent, treaty-bound corporate body —
+  Accompong Town, one of the treaty settlements, still exists today. This machine's only
+  comparable negotiation was the 1678 Ganga Zumba pardon-and-relocation deal with the governor
+  of Pernambuco, and it never held: [CANON] "on condition that they move to a position closer
+  to the Portuguese settlements and return all enslaved Africans that had not been born in
+  Palmares." [Wikipedia, Palmares (quilombo), retrieved 2026-09-10] Zumbi rejected those terms
+  within a year, Ganga Zumba was poisoned by his own relatives for signing them, and the war
+  resumed until total destruction in 1694. Where the Jamaican Maroons' treaty converted armed
+  resistance into a durable legal status that outlived the plantation machine that had produced
+  them, this machine's one treaty attempt fractured the confederation and hastened its end.
+
+  DISTINCT FROM machine:saramaccan-suriname-maroons-class [MM, session sibling, NOT on disk]:
+  the Saamaka (Bush Negro) communities of Suriname reached their own durable 1762 treaty with
+  the Dutch colonial authority, and persist today as forest-riverine polities with a distinctive
+  creolised language (Saramaccan) and matrilineal lô clan structure. This machine's confederated
+  mocambos were consolidated under a single elected/hereditary paramount ruler — [CANON] "This
+  government was confederate in nature, and was led by an elected chief who allocated
+  landholdings, appointed officials (usually family members), and resided in a type of
+  fortification called Macoco." [Wikipedia, Palmares (quilombo), retrieved 2026-09-10] — a
+  polity-scale, centrally-headed confederation rather than the more diffuse multi-clan
+  federation of lô that outlasted Dutch colonial rule in Suriname. This machine achieved greater
+  internal political centralization than the Saramaccan case and, unlike it, did not survive.
+
+  DISTINCT FROM machine:kingdom-of-kongo-1390 [MM, on disk, 1390–1665, DEAD]: this machine
+  reproduces Kongo's political idiom more literally than mere structural resemblance — per
+  tradition, Ganga Zumba (this machine's first confirmed paramount ruler) was himself of Kongo
+  royal descent, captured after the Kingdom of Kongo's own terminal defeat: [CANON-framing;
+  EXTRAP-threshold] "Zumbi's mother Sabina was a sister of Ganga Zumba, who is said to have been
+  the son of princess Aqualtune, daughter of an unknown King of Kongo." [Wikipedia, Zumbi,
+  retrieved 2026-09-10] — and "Ganga is said to have been the son of princess Aqualtune,
+  daughter of an unknown king of Kongo. She led a battalion at the Battle of Mbwila." [Wikipedia,
+  Ganga Zumba, retrieved 2026-09-10] Zumbi's own biography states plainly that he "built a Kongo
+  kingdom in Palmares" [Wikipedia, Zumbi, retrieved 2026-09-10] — but the crucial difference is
+  structural, not genealogical: the Kingdom of Kongo was a sovereign African polity in direct
+  diplomatic relation with Lisbon and Rome, ruling its own recognized territory. This machine is
+  the structural inverse — it is CONSTITUTED BY ESCAPE from a colonial extraction machine and
+  exists concealed inside that machine's own claimed territory (the captaincy of Pernambuco),
+  never diplomatically recognized by anyone. It runs on a Kongo-derived kingship grammar whose
+  originating sovereign machine had already been shattered at Mbwila (1665) nine years into this
+  card's own run — see the `modeled_on` coupling and the zombie_load_bearing tension below.
+
+  DISTINCT FROM machine:sugar-cane-caribbean-plantation-class [MM, on disk, 1640–live]: that
+  card's Caribbean sugar-plantation machine is explicitly Anglophone/Barbadian in scope — its
+  own t_active_start is pinned to "James Drax's 1640 visit to Dutch Brazil" as the transfer event
+  that begins the Barbadian complex, meaning the actual Portuguese-Brazilian sugar engenho
+  complex THIS machine escaped from (Pernambuco, documented from the 1530s, ~150 engenhos by the
+  1630s per Kent 1965) is not itself a card on disk and predates the Caribbean card's own window
+  by over a century. This machine's central input throughput is not a commodity the extraction
+  machine ships outward but the people who escape it — see the [STUB-commodity-enum-gap] note
+  below — and this machine does not extract value from the plantation complex in the schema's
+  `parasitic_extraction` sense; it depopulates it by defection. See DECLINED COUPLINGS.
+
+  ORIGINS AND STRUCTURE. This machine coalesced from scattered mocambo settlements first
+  complained of by Portuguese settlers as early as 1602 — [CANON] "As early as 1602, Portuguese
+  settlers complained to the government that their captives were running away into this
+  inaccessible region and building mocambos, or small communities." [Wikipedia, Palmares
+  (quilombo), retrieved 2026-09-10] — into a named settlement by 1605: [CANON] "Palmares, or
+  Quilombo dos Palmares, was a quilombo, a community of escaped slaves and others, in colonial
+  Brazil that developed from 1605 until its suppression in 1694." [Wikipedia, Palmares
+  (quilombo), retrieved 2026-09-10] and [CANON] "Palmares was established around 1605 by 40
+  enslaved central Africans who fled to the heavily forested hills that parallel the northern
+  coast of Brazil." [Wikipedia, Zumbi, retrieved 2026-09-10] The overwhelming majority of the
+  enslaved population it drew from was Angolan: [CANON] "During this time the vast majority of
+  the enslaved Africans who were brought to Pernambuco were from Portuguese Angola, perhaps as
+  many as 90%" [Wikipedia, Palmares (quilombo), retrieved 2026-09-10], with the community also
+  absorbing Indigenous peoples, caboclos, and marginalized or deserting Portuguese settlers.
+
+  POPULATION IS GENUINELY CONTESTED. This card does not assert a single figure. Estimates range
+  from Schwartz's ~11,000 to a commonly cited ~20,000, with at least one account placing the
+  peak higher still: [CANON] "One estimate places the population of Palmares in the 1690s at
+  around 20,000 inhabitants, although recent scholarship has questioned whether this figure is
+  exaggerated. Stuart Schwartz places the number at roughly 11,000, noting that it was,
+  regardless, 'undoubtedly the largest fugitive community to have existed in Brazil'."
+  [Wikipedia, Palmares (quilombo), retrieved 2026-09-10]; separately, [CANON-framing;
+  EXTRAP-threshold] "At its height, Palmares had a population of more than 30,000." [Wikipedia,
+  Zumbi, retrieved 2026-09-10] state_variables and throughputs below do not encode a population
+  figure; the contested range is stated here rather than resolved.
+
+  GOVERNMENT, MILITARY, AND ECONOMY. By the 1640s the mocambos had consolidated into larger
+  entities; by the 1670s–1690s the confederation — by then known as Angola Janga ("Little
+  Angola") — comprised roughly nine to ten settlements under a paramount ruler (first Ganga
+  Zumba, then Zumbi) whose largest fortified town, Cerca do Macaco, held thousands of residents:
+  [CANON] "there were 220 buildings in the community, a church, four smithies, and a council
+  house." [Wikipedia, Palmares (quilombo), retrieved 2026-09-10] (describing one 1645 mocambo
+  visit, not the confederation's full extent). By the 1670s Ganga Zumba's own royal compound
+  alone held: [CANON] "The compound consisted of 1,500 houses which housed his family, guards,
+  and officials, all of which were considered royalty." [Wikipedia, Ganga Zumba, retrieved
+  2026-09-10] The machine sustained itself through subsistence agriculture, fishing, hunting,
+  gathering, metalworking (the four smithies above), and both peaceful barter and armed raiding
+  against neighboring engenhos: [CANON] "They were able to acquire guns by trading with the
+  Portuguese and by allowing small-holding cattle raisers to use their land." [Wikipedia,
+  Palmares (quilombo), retrieved 2026-09-10] Historian Alida Metcalf's archaeological work
+  further complicates the "African state" reading with "extensive Indian influence," and
+  Schwartz himself cautions against treating "Congo" or "Angola" as clean ethnic categories
+  rather than colonial-era groupings applied to genuinely diverse origins [Wikipedia, Palmares
+  (quilombo), retrieved 2026-09-10] — this card follows that caution and does not present the
+  machine as a straightforward transplant of a single African polity.
+
+  THE 1678 SPLIT AND DESTRUCTION. After a devastating 1676–77 Portuguese attack, Ganga Zumba
+  sued for peace and accepted terms in 1678 that would free Palmares-born residents in exchange
+  for relocation and the RETURN of anyone who had fled bondage elsewhere — see the quoted terms
+  above. Zumbi, commander of the confederation's forces, rejected this, Ganga Zumba was poisoned
+  within the year, and Zumbi took the kingship and resumed all-out war. Six Portuguese
+  expeditions failed against him between 1680 and 1686. The Portuguese governor of Pernambuco
+  then commissioned the bandeirante commanders Domingos Jorge Velho and Bernardo Vieira de Melo,
+  who, with local Indigenous allies and artillery, destroyed Cerca do Macaco in early 1694 — the
+  machine's t_active_end. Some 200 residents are reported to have killed themselves rather than
+  face re-enslavement. Zumbi himself evaded capture for over a year and was betrayed, captured,
+  and beheaded on 20 November 1695 — [CANON] "but was betrayed, finally captured, and beheaded
+  on November 20, 1695." [Wikipedia, Palmares (quilombo), retrieved 2026-09-10] — an event that
+  postdates this card's own t_active_end and is recorded under `notable_instances`, not as a
+  continuation of the machine.
+
+  [STUB-substrate-enum-gap]: `substrate` uses `social` as the live-patched proxy for the missing
+  `institutional` SubstrateType value (v0.2 gap). [STUB-commodity-enum-gap]: this machine's
+  defining input — escaped enslaved persons fleeing the Pernambuco engenho complex — has no
+  Commodity enum member; every throughput carrying that flow below sets `commodity: null` with an
+  inline `[STUB-commodity-enum-gap]` comment. A second, narrower gap: the Commodity enum has
+  `steel` but no member for raw/wrought iron, so the smithies' tool-and-weapon output below is
+  also `commodity: null` with its own inline stub note.
+
+  # DECLINED COUPLINGS
+  `parasitic_extraction` was considered and declined against TWO targets. (1)
+  machine:sugar-cane-caribbean-plantation-class: this machine (t_active_start 1605) is OLDER
+  than the Caribbean card (t_active_start 1640), so the schema's newer-extracts-older
+  restriction would require the SUGAR CARD to be the extractor of THIS one — which is not the
+  relation; the actual relation (people defecting from a plantation economy into a fugitive
+  confederation) is not value-extraction from a functioning machine in the schema's sense at
+  all, and the Caribbean card is in any case the wrong region (see DISTINCT FROM above). (2)
+  machine:dutch-republic-1581: the Dutch Republic's own t_active_start (1581) PREDATES this
+  machine's (1605), so this machine is the newer party — but the actual mechanism (WIC
+  expeditions capturing and re-enslaving Palmares residents) runs the extraction the other way,
+  from a card that would have to be OLDER-extracts-newer, which the kind explicitly bars. Both
+  declines are reported in the reply; the underlying historical relations are instead carried by
+  the `besieged_by` coupling (Dutch) and the DISTINCT FROM banner (sugar).
+
+  # DECLINED CROSS-ERA COUPLINGS
+  place:mexico-city-1500-2025 [DM, on disk] is arithmetically eligible (its long span brackets
+  this card's whole 1605-1694 window) but declined: no documented interaction exists between
+  this Pernambuco-interior Maroon confederation and New Spain's viceregal capital — different
+  colonial administrations (Portuguese Brazil vs. Spanish/viceregal Mexico), different oceans of
+  practical relevance, and no historiography reviewed for this card (Kent 1965, Anderson 1996,
+  the Wikipedia set) draws any line between them. A bare co-liveness window is not, on its own,
+  grounds for a coupling.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: "the 1678 Ganga Zumba–Pernambuco pardon terms (no dedicated on-disk card)"
+    claim: The confederation's only formal path to recognized freedom required Ganga Zumba to
+      return every enslaved person who had fled bondage elsewhere and had not been born inside
+      Palmares — the machine's own claim to legitimacy as a refuge for the enslaved was
+      purchased, in the one negotiation it ever completed, by re-consigning part of its own
+      population to the system it existed to escape.
+    rupture_signal: Zumbi's 1679 rejection of the treaty terms and Ganga Zumba's poisoning by his
+      own relatives within a year of signing, recorded in the Palmares/Ganga Zumba historical
+      accounts.
+    phase: resolved
+  - kind: coupling_divergence
+    counterparty: machine:dutch-republic-1581
+    claim: The Dutch initially held open the possibility of alliance with this machine against
+      their common Portuguese enemy, but once Dutch peace agreements committed the WIC
+      administration to protecting the sugar-planter economy of occupied Pernambuco, that
+      opening inverted into direct Dutch military expeditions against Palmares under John
+      Maurice of Nassau — the coupling's founding premise (shared anti-Portuguese interest)
+      collapsed the moment Dutch colonial administration needed planter cooperation more than a
+      Maroon ally.
+    rupture_signal: The documented shift from Dutch consideration of alliance with Palmares to
+      John Maurice of Nassau's dispatch of punitive expeditions against it.
+    phase: resolved
+  - kind: zombie_load_bearing
+    counterparty: machine:kingdom-of-kongo-1390
+    claim: This machine's kingship title, royal-compound form, and (per tradition) its own
+      founding ruling line ran on a Kongo political grammar whose originating sovereign machine
+      had already been shattered at the Battle of Mbwila in 1665 — nine years into this card's
+      run and 29 years before its own destruction. The machine kept operating an African-kingship
+      idiom with no living Manikongo court left anywhere to confirm, contest, or renew it.
+    rupture_signal: The absence, after 1665, of any Kongo embassy, correspondence, or crown
+      capable of recognizing Ganga Zumba's or Zumbi's use of Kongo-derived royal title and court
+      form — a silence the Wikipedia and Kent/Anderson historiography does not fill.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: "Zumbi's militant faction within Palmares, prior to 1679 (no dedicated on-disk card)"
+    claim: Zumbi was not an external threat to Ganga Zumba's rule but the confederation's own
+      commander-in-chief, positioned from inside the machine to supplant its paramount ruler the
+      moment the ruler's accommodation with the Portuguese state was signed.
+    rupture_signal: Ganga Zumba's poisoning in 1678–79, attributed by the contemporary and
+      historiographic record to his own relatives, immediately followed by Zumbi's assumption of
+      the kingship and renewed war.
+    phase: resolved
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+canon_flag: '[CANON]'
+schema_version: v0.1
+
+sources:
+  - &src-wiki-palmares
+    author: "Wikipedia contributors"
+    work: "Palmares (quilombo)"
+    url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)"
+    oldid: 1373599736
+    retrieved: "2026-09-10"
+    snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24"
+    confidence: 0.85
+    confidence_class: High
+  - &src-wiki-zumbi
+    author: "Wikipedia contributors"
+    work: "Zumbi"
+    url: "https://en.wikipedia.org/wiki/Zumbi"
+    oldid: 1369422474
+    retrieved: "2026-09-10"
+    snapshot_sha256: "5eaf3aa43e662d5599138d44961a348f4e6cf766202e37a2eea842e35f5b21e3"
+    confidence: 0.82
+    confidence_class: High
+  - &src-wiki-gangazumba
+    author: "Wikipedia contributors"
+    work: "Ganga Zumba"
+    url: "https://en.wikipedia.org/wiki/Ganga_Zumba"
+    oldid: 1368866076
+    retrieved: "2026-09-10"
+    snapshot_sha256: "45c86fb8779f0f0b3aa516c842b67d64424a4c973469e9a5e1aba5e123c3e91b"
+    confidence: 0.78
+    confidence_class: Medium-High
+  - &src-wiki-quilombo
+    author: "Wikipedia contributors"
+    work: "Quilombo"
+    url: "https://en.wikipedia.org/wiki/Quilombo"
+    oldid: 1371981348
+    retrieved: "2026-09-10"
+    snapshot_sha256: "23821be5904a3f2b2abc11686c4a1adb6a6442897189993d60c04fc4d427fc73"
+    confidence: 0.75
+    confidence_class: Medium-High
+  - &src-wiki-dutchbrazil
+    author: "Wikipedia contributors"
+    work: "Dutch Brazil"
+    url: "https://en.wikipedia.org/wiki/Dutch_Brazil"
+    oldid: 1371124077
+    retrieved: "2026-09-10"
+    snapshot_sha256: "c4ff926fba5ad10b6aa5231959d45f869ab26cff5b8c02460eace7e86cc5f14d"
+    confidence: 0.80
+    confidence_class: High
+  - &src-wiki-pernambuco
+    author: "Wikipedia contributors"
+    work: "Captaincy of Pernambuco"
+    url: "https://en.wikipedia.org/wiki/Captaincy_of_Pernambuco"
+    oldid: 1374038775
+    retrieved: "2026-09-10"
+    snapshot_sha256: "6e3f235bbfab3f7dd0afa20830b0a005bb2e65620fa1ce2dc17a8d7cf9c1231d"
+    confidence: 0.72
+    confidence_class: Medium-High
+  - &src-kent-1965
+    author: "Kent, R. K."
+    work: "Palmares: An African State in Brazil"
+    year: 1965
+    doi: "10.1017/S0021853700005582"
+    url: "https://doi.org/10.1017/S0021853700005582"
+    retrieved: "2026-09-10"
+    snapshot_sha256: "81982072e931adbba93ca6b5f778b143c7482ae4f50fc0b51d8713845a3f1c7f"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Journal of African History 6(2), 1965, pp.161-175. Landing/extract page pinned; full
+      text is paywalled on Cambridge Core, so only the published Extract paragraph is quotable."
+  - &src-anderson-1996
+    author: "Anderson, Robert Nelson"
+    work: "The Quilombo of Palmares: A New Overview of a Maroon State in Seventeenth-Century Brazil"
+    year: 1996
+    doi: "10.1017/S0022216X00023889"
+    url: "https://doi.org/10.1017/S0022216X00023889"
+    retrieved: "2026-09-10"
+    snapshot_sha256: "32f254e1231a0d976f1be4ff35bcb7552b05d626c0cf82ff3465c9047b9096b8"
+    confidence: 0.78
+    confidence_class: High
+    notes: "Journal of Latin American Studies 28(3), October 1996, pp.545-566. Landing/abstract
+      page pinned; full text is paywalled on Cambridge Core, so only the published Abstract is
+      quotable."
+  - &src-schwartz-1985
+    author: "Schwartz, Stuart B."
+    work: "Sugar Plantations in the Formation of Brazilian Society: Bahia, 1550-1835"
+    year: 1985
+    confidence: 0.72
+    confidence_class: Medium-High
+    notes: "Print monograph (Cambridge University Press). Not fetched this session; no URL/DOI —
+      leaving pin fields unset per guide §B.4.1 rather than pinning to a bookseller page. Cited
+      for general colonial-Brazilian sugar-economy and slave-resistance historiographical
+      context per the dispatch brief; Schwartz's own population estimate and 'Rethinking
+      Palmares' argument are quoted here via the Wikipedia intermediary (src-wiki-palmares),
+      which is separately pinned."
+  - &src-freitas-1973
+    author: "Freitas, Décio"
+    work: "Palmares: A Guerra dos Escravos"
+    year: 1973
+    confidence: 0.62
+    confidence_class: Medium
+    notes: "Print monograph (Portuguese-language). Not fetched this session; no URL/DOI —
+      leaving pin fields unset per guide §B.4.1. Cited per the dispatch brief and the Wikipedia
+      bibliography as a standard secondary history of Palmares; no claim on this card rests on
+      it alone."
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal   # Serra da Barriga territory; Cerca do Macaco + confederated mocambos; standing force
+substrate:
+  - corporeal    # fortified settlements, agricultural land, smithies, defensively-used terrain
+  - social       # [STUB-substrate-enum-gap] proxy for missing `institutional`; confederated council, kin officials
+  - semiotic     # Kongo-derived kingship vocabulary (Ganga Zumba = "Great Lord"); "Angola Janga" name
+  - cognitive    # Central African political-military tradition; Zumbi's mission-taught Portuguese/Latin literacy
+plasticity: plastic   # absorbed a diverse population (Central African, Indigenous, caboclo, Portuguese
+                      # deserters) and syncretized forms, while the paramount-ruler/confederation core stayed fixed
+has_interiority: true   # elected/hereditary paramount ruler, kin-appointed settlement heads, judicial officials,
+                        # standing military command (Zumbi as commander-in-chief before king)
+actant_type: organization
+mode_set:
+  - POL   # paramount Ganga Zumba/Zumbi kingship; the one negotiated treaty (1678)
+  - ORG   # nine/ten-settlement confederated administration; standing military command; smithy/agriculture
+gravitational_weight: 0.32   # regionally significant, canonical Brazilian Maroon case, but never diplomatically
+                             # recognized — smaller world-system weight than a sovereign polity like Kongo (0.58)
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn   # MM-Dawn: matches session-cluster convention (sugar-cane-caribbean-plantation-class,
+                        # dutch-republic-1581, spanish-empire-1492 all set dawn despite post-1500 founding)
+world_machine_phase: dawn
+pace_layer: governance   # primary logic is confederated self-governance + military defense; commerce (barter,
+                         # smithing, raiding) and nature (agriculture) secondary — see landscape_pressure below
+regime: complex   # Cynefin-complex: no expert-tractable doctrine governs a fugitive confederation absorbing
+                  # diverse origins under constant military pressure; contrast Kongo's `complicated`
+machine_lifespan: 89   # HONEST, not rounded: 1694-1605=89. Per the 2026-09-10 floor patch, short lifespans
+                       # are normal and must not be inflated.
+motor: pull   # appropriative-and-subsistence pull: land allocation by the ruler, provisioning of settlements,
+             # raiding/barter value from neighboring engenhos — not productive-industrial; extractive-defensive
+heavy_or_light: heavy   # standing force under a commander-in-chief (Zumbi, from 1675), fortified settlements,
+                        # metalworking for arms, escalating entanglement culminating in the 1694 campaign
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Dutch WIC punitive expeditions against Palmares (1630s-1654), after peace agreements committed Dutch Pernambuco to protecting the sugar-planter economy"
+    target_regimes: ["palmares-external-military-security", "dutch-portuguese-pernambuco-contest"]
+    intensity: 0.62
+    pace_layer: governance
+    polity_scope: regional
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - name: "Escalating post-1654 Portuguese expeditions, including Fernão Carrilho's devastating 1676-77 attack"
+    target_regimes: ["palmares-external-military-security", "ganga-zumba-succession-legitimacy"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: regional
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - name: "Internal succession crisis after the 1678 peace terms — Zumbi's rejection, Ganga Zumba's poisoning, renewed war"
+    target_regimes: ["palmares-succession-legitimacy", "palmares-confederation-unity"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: local
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - name: "Domingos Jorge Velho / Bernardo Vieira de Melo bandeirante campaign (1693-1694) against Cerca do Macaco"
+    target_regimes: ["palmares-territorial-integrity", "palmares-external-military-security"]
+    intensity: 0.97
+    pace_layer: governance
+    polity_scope: regional
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+
+pressure_response: collapse   # catastrophic military defeat (1694) after decades of resistance; the one
+                              # attempted reform (1678 accommodation) failed and fractured the confederation
+geels_level: landscape
+
+# ---- §3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_atlantic   # constituted entirely inside/against the pre-industrial Atlantic
+                                         # slave-plantation paradigm, 1605-1694
+tep_paradigm_contested: false
+secular_cycle_phase: disintegrative   # dominant given total 1694 destruction, despite integrative growth
+                                      # across 1605-1678 (captured in snapshots)
+wallerstein_position_geographic: periphery   # interior hill terrain deliberately outside colonial reach
+wallerstein_position_functional: contested   # an open contest between Dutch, Portuguese, and Palmares itself
+                                             # — never settled into a recognized functional role
+collapse_mode: catastrophic   # a decisive campaign (Domingos Jorge Velho, early 1694), unlike Kongo's
+                              # century-long slave-trade-entangled decline before its own terminal battle
+artifact_type_in_2026: historical   # ended 1694; Zumbi's cultural legacy (Black Consciousness Day) is a
+                                    # symbolic afterlife, not a continuation of this machine
+
+# ---- §3.7 temporal ----
+t_emerge: 1602   # earliest documented complaint of captives fleeing and building mocambos [CANON, Wikipedia
+                 # Palmares (quilombo)]; precursor phase before the named community coalesced
+t_active_start: 1605   # conventional founding date, corroborated by two independent Wikipedia articles
+                       # (Palmares infobox "1605-1694"; Zumbi article "established around 1605 by 40
+                       # enslaved central Africans") — both [CANON], quoted above in description
+t_active_end: 1694   # destruction of Cerca do Macaco by Domingos Jorge Velho's bandeirante campaign
+                     # ("putting an end to the republic in 1694" [CANON]). Zumbi's death (20 Nov 1695)
+                     # postdates this and is recorded under notable_instances, not as continuation.
+
+# ---- §3.9 lineage ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+class_parent_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.50   # MODERATE: difficult terrain + a real confederated structure gave genuine
+                                   # but contested territorial control — lower than Kongo's 0.58 (recognized sovereign)
+delanda_coding: 0.40   # MODERATE-LOW: a real succession/title rule existed but rested on oral and third-party
+                       # Dutch/Portuguese accounts, not a sustained written chancery (contrast Kongo's from 1509)
+black_box_depth: 3   # paramount ruler -> kin-appointed settlement heads -> local mocambo residents
+purification_index: 0.35   # LOW-MODERATE: genuinely syncretic — Central African religion, Catholicism
+                           # (Kongo- and mission-Christianized alike), Indigenous influence, no purified boundary
+double_click_error: false   # "Quilombo dos Palmares" accurately maps to a confederated Maroon polity machine
+opp_strength: 0.30   # LOW-MODERATE: unlike Kongo (an OPP for Rome/Lisbon Catholic-diplomatic traffic), this
+                     # machine mediated only a narrow channel — refuge, barter, captured or traded arms
+dynamics_model: hybrid
+
+# ---- state variables (card-level; representative of the Angola Janga confederation, c.1670-1678) ----
+state_variables:
+  # capture_resistance_index HIGH (0.72): resisted Dutch expeditions (1630s-1654) and six
+  # Portuguese expeditions (1680-86) for most of nine decades before final defeat.
+  - {name: capture_resistance_index, value: 0.72, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.62, sources: [*src-wiki-palmares, *src-kent-1965], wave_source: wave0-mm}
+  - {name: delanda_territorialization, value: 0.50, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.58, sources: [*src-wiki-gangazumba], wave_source: wave1-delanda}
+  - {name: delanda_coding, value: 0.40, canon_flag: '[EXTRAP]', confidence: 0.52, sources: [*src-wiki-palmares], wave_source: wave1-delanda}
+  # narrative_coherence MODERATE (0.58): held through the 1670s but never resolved the 1678
+  # accommodation-vs-resistance split that ultimately fractured the confederation.
+  - {name: narrative_coherence, value: 0.58, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [*src-wiki-palmares, *src-anderson-1996], wave_source: wave0-mm}
+  - {name: opp_strength, value: 0.30, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-palmares], wave_source: wave1-latour}
+  - {name: gravitational_weight, value: 0.32, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [*src-kent-1965], wave_source: wave1-bryant}
+  - {name: black_box_depth, value: 3, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-gangazumba], wave_source: wave1-bryant}
+  - {name: purification_index, value: 0.35, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-palmares], wave_source: wave1-latour}
+
+# ---- inputs ----
+inputs:
+  - name: "Escaped enslaved Central Africans fleeing the Pernambuco sugar-engenho complex"
+    flow_type: matter
+    delanda_flow: biotic
+    commodity: null            # [STUB-commodity-enum-gap] escaped enslaved persons — no
+                               # Commodity member exists for a human-flow throughput
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "Palmares, or Quilombo dos Palmares, was a quilombo, a community of escaped slaves and others, in colonial Brazil that developed from 1605 until its suppression in 1694.", confidence: 0.85}
+      - {author: "Wikipedia contributors", work: "Zumbi", url: "https://en.wikipedia.org/wiki/Zumbi", oldid: 1369422474, retrieved: "2026-09-10", snapshot_sha256: "5eaf3aa43e662d5599138d44961a348f4e6cf766202e37a2eea842e35f5b21e3", quoted_span: "Palmares was established around 1605 by 40 enslaved central Africans who fled to the heavily forested hills that parallel the northern coast of Brazil.", confidence: 0.80}
+  - name: "Indigenous peoples, caboclos, and marginalized or deserting Portuguese settlers absorbed into the confederation"
+    flow_type: matter
+    delanda_flow: biotic
+    commodity: null            # [STUB-commodity-enum-gap] same human-flow gap as above
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources: [*src-wiki-zumbi]
+  - name: "Central African (predominantly Angolan/Kongo-descended) political and military tradition carried by escapees, including Ganga Zumba's own traditional Kongo royal descent"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - {author: "Wikipedia contributors", work: "Zumbi", url: "https://en.wikipedia.org/wiki/Zumbi", oldid: 1369422474, retrieved: "2026-09-10", snapshot_sha256: "5eaf3aa43e662d5599138d44961a348f4e6cf766202e37a2eea842e35f5b21e3", quoted_span: "Zumbi's mother Sabina was a sister of Ganga Zumba, who is said to have been the son of princess Aqualtune, daughter of an unknown King of Kongo.", confidence: 0.62}
+      - {author: "Wikipedia contributors", work: "Zumbi", url: "https://en.wikipedia.org/wiki/Zumbi", oldid: 1369422474, retrieved: "2026-09-10", snapshot_sha256: "5eaf3aa43e662d5599138d44961a348f4e6cf766202e37a2eea842e35f5b21e3", quoted_span: "Zumbi was taught the sacraments, learned Portuguese and Latin and built a Kongo kingdom in Palmares.", confidence: 0.62}
+      - {author: "Wikipedia contributors", work: "Ganga Zumba", url: "https://en.wikipedia.org/wiki/Ganga_Zumba", oldid: 1368866076, retrieved: "2026-09-10", snapshot_sha256: "45c86fb8779f0f0b3aa516c842b67d64424a4c973469e9a5e1aba5e123c3e91b", quoted_span: "Ganga is said to have been the son of princess Aqualtune, daughter of an unknown king of Kongo. She led a battalion at the Battle of Mbwila.", confidence: 0.62}
+      - *src-kent-1965
+  - name: "Cloth, iron tools, gunpowder, and firearms obtained via clandestine barter with neighboring Portuguese settlers and small-holding cattle raisers"
+    flow_type: matter
+    commodity: null            # [STUB-commodity-enum-gap] mixed trade-goods bundle; cloth is a
+                               # Commodity member but the bundle as a whole (tools, gunpowder,
+                               # firearms) is not decomposable to one enum value
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources:
+      - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "They were able to acquire guns by trading with the Portuguese and by allowing small-holding cattle raisers to use their land.", confidence: 0.75}
+
+# ---- outputs ----
+outputs:
+  - name: "Confederated self-governance and paramount kingship projected from Cerca do Macaco/Angola Janga"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "This government was confederate in nature, and was led by an elected chief who allocated landholdings, appointed officials (usually family members), and resided in a type of fortification called Macoco.", confidence: 0.80}
+  - name: "Subsistence agriculture (manioc, maize, beans, and bananas per the wider historiography), fishing, hunting, and gathering across the confederated mocambos"
+    flow_type: matter
+    commodity: food_kcal
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources: [*src-wiki-zumbi, *src-schwartz-1985]
+  - name: "Worked-iron tools and weapons from the confederation's own smithies"
+    flow_type: matter
+    commodity: null            # [STUB-commodity-enum-gap] the Commodity enum has `steel` but no
+                               # member for raw/wrought iron; smithy output is not steel-grade
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.68
+    sources:
+      - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "there were 220 buildings in the community, a church, four smithies, and a council house.", confidence: 0.78}
+  - name: "Raids on neighboring Pernambuco engenhos and settlements for supplies, weapons, and further recruits"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null            # [STUB-commodity-enum-gap] mixed raided-goods-plus-recruited-
+                               # persons bundle
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources: [*src-wiki-zumbi]
+  - name: "A durable symbolic model of large-scale, decades-long slave resistance"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources: [*src-wiki-zumbi]
+
+target: >-
+  Sustain a confederated refuge for the enslaved and their descendants beyond the reach of the
+  Pernambuco sugar-engenho complex: hold the Serra da Barriga interior through fortified,
+  kin-headed settlements under a paramount ruler; provision the confederation through
+  agriculture, fishing, hunting, gathering, metalworking, and both barter and raiding against
+  neighboring plantations; resist Dutch and Portuguese military expeditions; and, from 1605 to
+  1694, never submit to durable external recognition or control.
+
+# ---- intra-era couplings (MM <-> MM; this card and every listed target are parent_machine: MM) ----
+couplings:
+  - id: coupling:palmares-besieged-by-dutch-republic
+    target_id: machine:dutch-republic-1581       # ON DISK; MM; t_start=1581, t_end=1795
+    kind: besieged_by      # WIC expeditions against Palmares under John Maurice of Nassau
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    causal_kind: structural
+    temporal_window: [1630, 1654]   # max(1605,1581)=1605<=1630<=min(1694,1795)=1694 — co-live
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - id: coupling:palmares-campaign-capitalized-via-amsterdam-bourse
+    target_id: machine:amsterdam-bourse-1602     # ON DISK; MM; t_start=1602, t_end=1795
+    kind: adversary_capitalized_via   # WIC's joint-stock capital traded via Amsterdam's bourse;
+                                      # inferential general-history claim, not Palmares-specific
+    strength: 0.30
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    causal_kind: associational
+    temporal_window: [1630, 1654]    # max(1605,1602)=1605<=1630<=min(1694,1795)=1694
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - id: coupling:palmares-campaign-capitalized-via-bank-of-amsterdam
+    target_id: machine:bank-of-amsterdam-1609    # ON DISK; MM; t_start=1609, t_end=1819
+    kind: adversary_capitalized_via   # Bank of Amsterdam's giro/clearing underwrote Dutch
+                                      # Atlantic colonial finance generally, incl. WIC operations
+    strength: 0.25
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40
+    causal_kind: associational
+    temporal_window: [1630, 1654]    # max(1605,1609)=1609<=1630<=min(1694,1819)=1694
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - id: coupling:palmares-modeled-on-kingdom-of-kongo
+    target_id: machine:kingdom-of-kongo-1390     # ON DISK; MM; t_start=1390, t_end=1665, DEAD
+    kind: modeled_on   # template-family (§B.3.1, no-co-liveness exemption) — kingship title
+                       # vocabulary, court form, and (per tradition) ruling line take up Kongo form
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [1630, null]    # moment of modelling (Ganga Zumba b. c.1630, of Kongo
+                                     # royal descent, reaching Palmares); exempt from co-liveness
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - id: coupling:palmares-template-inheritance-bantu-iron-age
+    target_id: machine:bantu-iron-age-expansion-1000bce   # ON DISK; MM; t_start=-1000, t_end=1000, DEAD
+    kind: template_inheritance   # template-family (no-co-liveness exemption) — the confederation's
+                                 # own smithing draws on deep West/Central African ironworking tradition
+    strength: 0.40
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.48
+    causal_kind: structural
+    temporal_window: [1605, 1694]   # legitimately postdates target's t_active_end (1000) by six
+                                    # centuries — inheriting a dead antecedent is the normal case
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - id: coupling:palmares-sovereignty-denied-under-westphalian-norm
+    target_id: machine:westphalian-nation-state-1648   # ON DISK; MM; t_start=1648, t_end=null
+    kind: sovereignty_denied_under   # the wider interstate system consolidated around treaty-based
+                                     # recognition after 1648; this machine's 1678 deal was local
+                                     # captaincy-level, not sovereign-to-sovereign, and did not hold
+    strength: 0.35
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    causal_kind: associational
+    temporal_window: [1648, 1694]   # max(1605,1648)=1648<=1648<=min(1694,open)=1694
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - id: coupling:palmares-evaded-administration-of-spanish-empire
+    target_id: machine:spanish-empire-1492       # ON DISK; MM; t_start=1492, t_end=1898
+    kind: evaded_administration_of   # during the Iberian Union (1580-1640), Portuguese Brazil —
+                                     # incl. the Pernambuco captaincy this machine evaded — was
+                                     # nominally under the Spanish Habsburg crown
+    strength: 0.25
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    causal_kind: associational
+    temporal_window: [1605, 1640]   # max(1605,1492)=1605<=1605<=min(1694,1898)=1694; narrowed to
+                                    # the actual Iberian Union span (ends 1640)
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+  - id: coupling:palmares-parallel-class-sugar-cane-caribbean-plantation
+    target_id: machine:sugar-cane-caribbean-plantation-class   # ON DISK; MM; t_start=1640, t_end=null
+    kind: parallel_class   # concurrent-interaction kind requiring co-liveness — both are 17th-c.
+                           # Atlantic agro-industrial extraction machines of similar TYPE (the
+                           # Caribbean card's own Mintz argument applies equally to the Pernambuco
+                           # engenho complex) but do NOT directly interact (different colonial spheres)
+    strength: 0.35
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    causal_kind: associational
+    temporal_window: [1640, 1694]   # max(1605,1640)=1640<=1640<=min(1694,open)=1694
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+
+# ---- cross-era couplings (MM -> DM/LM) ----
+# This card and every target verified above are parent_machine: MM — every coupling authored is
+# therefore intra-era (Coupling), not CrossEraCoupling. MM carries no cross-era coupling floor
+# (unlike DM >=1 / LM >=3 per guide §B.3), so zero is structurally valid; none of the pre-flighted
+# targets offer a genuine DM/LM structural-isomorphism argument this card can honestly make.
+cross_era_couplings: []
+
+# ---- phase snapshots ----
+phase_snapshots:
+  - id: snapshot-palmares-formative-dutch-war-1605-1654
+    era: MM
+    phase: dawn
+    year_range: [1605, 1654]
+    year_uncertainty: 10
+    regime: complex
+    state_variables:
+      - {name: capture_resistance_index, value: 0.45, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [*src-wiki-palmares], wave_source: wave0-mm}
+      - {name: narrative_coherence, value: 0.40, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-palmares], wave_source: wave0-mm}
+      - {name: delanda_territorialization, value: 0.35, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-palmares], wave_source: wave1-delanda}
+    throughputs:
+      - name: "Founding: ~40 escaped Central Africans establish the settlement on Serra da Barriga (c.1605)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1605
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "As early as 1602, Portuguese settlers complained to the government that their captives were running away into this inaccessible region and building mocambos, or small communities.", confidence: 0.75}
+      - name: "Dutch West India Company conquers Pernambuco (1630); after peace with settlers, John Maurice of Nassau sends expeditions against Palmares"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1630
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Kent, R. K.", work: "Palmares: An African State in Brazil", year: 1965, doi: "10.1017/S0021853700005582", url: "https://doi.org/10.1017/S0021853700005582", retrieved: "2026-09-10", snapshot_sha256: "81982072e931adbba93ca6b5f778b143c7482ae4f50fc0b51d8713845a3f1c7f", quoted_span: "In 1630, the Dutch West India Company (WIC) captured Pernambuco, and within a decade Portugal had abandoned Brazil to the Dutch.", confidence: 0.78}
+          - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "the Dutch leader John Maurice of Nassau decided to send expeditions against Palmares.", confidence: 0.78}
+      - name: "Mocambos consolidate into 'Great Palmares' and 'Little Palmares'; one 1645 mocambo visit documents 220 buildings, a church, four smithies, and a council house"
+        flow_type: matter
+        delanda_flow: material
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1645
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources: [*src-wiki-palmares]
+      - name: "Founding population overwhelmingly Angolan-origin (~90% of enslaved Africans brought to Pernambuco in this period)"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1630
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "During this time the vast majority of the enslaved Africans who were brought to Pernambuco were from Portuguese Angola, perhaps as many as 90%", confidence: 0.78}
+    coupling_strengths:
+      coupling:palmares-besieged-by-dutch-republic: 0.55
+      coupling:palmares-modeled-on-kingdom-of-kongo: 0.45
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    sources: [*src-wiki-palmares, *src-kent-1965]
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+
+  - id: snapshot-palmares-angola-janga-confederation-1654-1678
+    era: MM
+    phase: dawn
+    year_range: [1654, 1678]
+    year_uncertainty: 5
+    regime: complex
+    state_variables:
+      - {name: capture_resistance_index, value: 0.78, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.60, sources: [*src-wiki-palmares], wave_source: wave0-mm}
+      - {name: narrative_coherence, value: 0.65, canon_flag: '[EXTRAP]', confidence: 0.52, sources: [*src-wiki-gangazumba], wave_source: wave0-mm}
+      - {name: delanda_territorialization, value: 0.60, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-gangazumba], wave_source: wave1-delanda}
+      - {name: opp_strength, value: 0.32, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-gangazumba], wave_source: wave1-latour}
+    throughputs:
+      - name: "Confederation known as 'Angola Janga' ('Little Angola'); nine/ten major settlements under Ganga Zumba, most headed by his kin"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1677
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources: [*src-wiki-gangazumba]
+      - name: "Ganga Zumba's royal compound at Macaco: 1,500 houses for family, guards, and officials"
+        flow_type: matter
+        delanda_flow: material
+        commodity: null
+        quantity: 1500
+        unit: buildings
+        year: 1670
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - {author: "Wikipedia contributors", work: "Ganga Zumba", url: "https://en.wikipedia.org/wiki/Ganga_Zumba", oldid: 1368866076, retrieved: "2026-09-10", snapshot_sha256: "45c86fb8779f0f0b3aa516c842b67d64424a4c973469e9a5e1aba5e123c3e91b", quoted_span: "The compound consisted of 1,500 houses which housed his family, guards, and officials, all of which were considered royalty.", confidence: 0.72}
+      - name: "1678 Ganga Zumba-Pernambuco peace terms: freedom for Palmares-born residents conditional on relocation and return of all who had fled bondage elsewhere; Zumbi rejects the terms"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1678
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "on condition that they move to a position closer to the Portuguese settlements and return all enslaved Africans that had not been born in Palmares.", confidence: 0.80}
+      - name: "1676-77 Fernão Carrilho attack wounds Ganga Zumba and captures some of his children and grandchildren"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1677
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.65
+        sources: [*src-wiki-palmares]
+    coupling_strengths:
+      coupling:palmares-modeled-on-kingdom-of-kongo: 0.55
+      coupling:palmares-sovereignty-denied-under-westphalian-norm: 0.30
+    class_agency_delta:
+      GangaZumba-ConfederatedSettlementHeads: -0.55   # paramount ruler still firmly presiding
+                                                       # over kin-headed settlements at this stage
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources: [*src-wiki-gangazumba, *src-wiki-palmares]
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+
+  - id: snapshot-palmares-zumbi-war-destruction-1679-1694
+    era: MM
+    phase: dawn
+    year_range: [1679, 1694]
+    year_uncertainty: 2
+    regime: chaotic
+    state_variables:
+      - {name: capture_resistance_index, value: 0.60, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.58, sources: [*src-wiki-palmares], wave_source: wave0-mm}
+      - {name: narrative_coherence, value: 0.42, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [*src-wiki-palmares], wave_source: wave0-mm}
+      - {name: delanda_territorialization, value: 0.30, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-palmares], wave_source: wave1-delanda}
+    throughputs:
+      - name: "Zumbi rejects the 1678 treaty; Ganga Zumba poisoned; Zumbi assumes kingship and renews all-out war (1679)"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1679
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources: [*src-wiki-gangazumba, *src-wiki-zumbi]
+      - name: "Six Portuguese expeditions fail against Zumbi's Palmares (1680-1686)"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 6
+        unit: expeditions
+        year: 1683
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources: [*src-wiki-palmares]
+      - name: "Domingos Jorge Velho and Bernardo Vieira de Melo destroy Cerca do Macaco; the republic ends (early 1694)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1694
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources: [*src-wiki-palmares]
+      - name: "Population at destruction genuinely contested: one estimate ~20,000, Schwartz ~11,000, one account >30,000 — this card asserts no single figure"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1694
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "Stuart Schwartz places the number at roughly 11,000, noting that it was, regardless, \"undoubtedly the largest fugitive community to have existed in Brazil\".", confidence: 0.65}
+          - {author: "Wikipedia contributors", work: "Zumbi", url: "https://en.wikipedia.org/wiki/Zumbi", oldid: 1369422474, retrieved: "2026-09-10", snapshot_sha256: "5eaf3aa43e662d5599138d44961a348f4e6cf766202e37a2eea842e35f5b21e3", quoted_span: "At its height, Palmares had a population of more than 30,000.", confidence: 0.50}
+      - name: "Zumbi evades capture for over a year, is betrayed, captured, and beheaded 20 November 1695 (postdates this machine's own t_active_end)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1695
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Palmares (quilombo)", url: "https://en.wikipedia.org/wiki/Palmares_(quilombo)", oldid: 1373599736, retrieved: "2026-09-10", snapshot_sha256: "3b414e60ec9ed9019e7cf9f3b517faeaf61647f5dc45dd34f820b75f19e9fd24", quoted_span: "but was betrayed, finally captured, and beheaded on November 20, 1695.", confidence: 0.85}
+    coupling_strengths:
+      coupling:palmares-besieged-by-dutch-republic: 0.10   # Dutch presence in Brazil ended 1654;
+                                                            # residual relevance only
+    class_agency_delta:
+      DomingosJorgeVelho-Palmares: 0.85   # bandeirante command decisively gains; Palmares'
+                                          # military agency collapses in the final campaign
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 5
+    archetype_distribution:
+      continuation: 0.02
+      collapse: 0.85
+      disciplined: 0.03
+      transformation: 0.10
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources: [*src-wiki-palmares, *src-wiki-zumbi]
+    wave_source: wave9-atlas-mm-cluster-subaltern-resistance-liberation
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Ganga Zumba (first confirmed paramount ruler, c.1630-1678)"
+    t_active_start: 1654
+    t_active_end: 1678
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: contested
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Per tradition, son of princess Aqualtune, herself said to be a daughter of a King of
+      Kongo, captured after the Battle of Mbwila (1665) and enslaved at the Santa Rita
+      plantation in Pernambuco before escaping to Palmares. Accepted the 1678 Portuguese peace
+      terms; poisoned within the year, reportedly by his own relatives, for making that deal.
+  - instance_id: null
+    name: "Zumbi (commander-in-chief 1675, king 1679-1694, executed 1695)"
+    t_active_start: 1675
+    t_active_end: 1695
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: contested
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Born free in Palmares c.1655, captured as an infant, raised and educated by a Portuguese
+      priest, escaped at 15 back to Palmares. Rejected Ganga Zumba's 1678 treaty, assumed the
+      kingship in 1679, and led the confederation through its final war. Evaded capture after
+      Cerca do Macaco fell (1694) for over a year; betrayed, captured, and beheaded 20 November
+      1695 — an event that postdates this card's own t_active_end and is recorded here as the
+      machine's clearest legitimacy-vacuum aftershock, not as its continuation.
+  - instance_id: null
+    name: "Domingos Jorge Velho (bandeirante commander who destroyed Cerca do Macaco, 1694)"
+    t_active_start: 1693
+    t_active_end: 1694
+    wallerstein_position_geographic: periphery
+    wallerstein_position_functional: core
+    motor: null
+    artifact_type_in_2026: historical
+    notes: >-
+      São Paulo-based bandeirante commander, with Bernardo Vieira de Melo, commissioned by the
+      governor of Pernambuco to lead the final 1693-94 campaign against Palmares, using artillery
+      and Indigenous-allied infantry. His forces were subsequently granted land in the destroyed
+      Angola Janga territory. Listed here as the machine's terminal external agent, not as an
+      instance of the machine itself.
