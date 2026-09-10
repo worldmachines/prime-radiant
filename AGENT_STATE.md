@@ -15,20 +15,21 @@ Brief: `docs/briefs/2026-09-08/WS-P1-source-pinning.md`.
   now covers dry-run/live/idempotency/limit/skip/validation-abort + `snapshot_sources` verify,
   stats, rebuild-index and dry-run paths. 79 tests pass.
 
+- `e6d5d69` live backfill: 702 citations pinned across 40 cards, 117 distinct articles,
+  151 skipped as ambiguous; snapshot store committed whole (111 snapshots, 2.9 MB).
+- (this commit) authoring guide §B.4.1 + meta-supervisor gate/live-patch; `docs/PROVENANCE.md`.
+
 ## 3. IN PROGRESS
 
 - (nothing uncommitted)
 
 ## 4. NEXT (in order)
 
-1. Live smoke test: one real Wikipedia fetch into `data/02_intermediate/source_snapshots/`.
-2. `pin_wikipedia_citations.py --dry-run` over the 420-card corpus; then the live backfill
-   as its OWN commit (verify `git diff --stat` touches only citation lines).
-3. Gitignore policy for snapshot bodies (+ `.gitignore` entry).
-4. `phase-1-TODO-cards/prompts/card-authoring-guide.md` §B.4 + meta-supervisor prompt (surgical).
-5. `docs/PROVENANCE.md`.
-6. `uv run python scripts/gate_cards.py --all` (must exit 0) and full `uv run pytest` with
-   empty CF/ANTHROPIC/OPENAI env vars. Final commit deletes this file.
+1. `uv run python scripts/gate_cards.py --all` (must exit 0).
+2. Full `uv run pytest` with CF_AI_TOKEN/CLOUDFLARE_ACCOUNT_ID/ANTHROPIC_API_KEY/OPENAI_API_KEY
+   exported EMPTY (dotenv otherwise finds the parent checkout's real .env).
+   Baseline on main: 1616 passed, 3 skipped, 1 xfailed.
+3. Final commit deletes this file.
 
 ## 5. HOW TO RESUME
 

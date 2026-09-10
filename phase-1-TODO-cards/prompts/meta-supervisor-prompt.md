@@ -357,14 +357,24 @@ go to ONE agent, authored in lineage order). Each dispatch prompt MUST contain:
    missing the Tensions heading is a gate FAIL — fix it (card-authoring-guide.md §B.14: 2–4
    items, `kind` from the closed enum, non-empty `claim`, observable `rupture_signal`) before
    commit. Do not commit a card without one.
-5. REGISTER NEW ALIASES (load-bearing — new cards routinely bring authors/tools absent from the
+5. PROVENANCE PIN GATE (WS-P1, 2026-09-08 — card-authoring-guide.md §B.4.1). Every citation on a
+   new card must carry a resolvable identifier (`url` + `oldid` for Wikipedia, or `doi`) plus
+   `retrieved` and `snapshot_sha256`; authors get all four from
+   `uv run python scripts/snapshot_sources.py --wikipedia "<Title>" | --doi <doi> | --url <url>`,
+   which fetches once and files the snapshot. Then:
+     uv run python scripts/snapshot_sources.py --verify <new-card-ids...>
+   Exit non-zero is a gate FAIL: a `quoted_span` that is not found verbatim in its snapshot is a
+   fabricated quote, not a formatting slip. `quoted_span` is REQUIRED on every `[CANON]` claim
+   naming a person, a date, or a headline statistic. A source with genuinely no URL/DOI (a physical
+   book) may leave the pin fields unset — say so in `notes`; never invent an identifier.
+6. REGISTER NEW ALIASES (load-bearing — new cards routinely bring authors/tools absent from the
    alias maps; canonicalize fails CLOSED on unknown objects, which breaks the full `ingest_cards`
    pipeline + its e2e tests even though Pydantic + cross-card validators pass):
      uv run python scripts/bootstrap_aliases.py    # idempotent, merge-safe (preserves groupings)
    Then confirm the corpus actually ingests:
      uv run pytest tests/pipelines/test_ingest_e2e.py -q
    If ingest still fails, fix it before committing — do NOT hand off a corpus that won't ingest.
-6. SKIP Opus-judge + structured 10-card manual (meta-supervisor runs those at batch-close).
+7. SKIP Opus-judge + structured 10-card manual (meta-supervisor runs those at batch-close).
 
 # Commit to YOUR branch + sentinel (do NOT touch main, do NOT push)
 1. git add data/01_raw/cards/ conf/base/aliases/ phase-1-TODO-cards/STATUS.md phase-1-TODO-cards/outputs/ research/PROGRESS.md
@@ -398,6 +408,13 @@ MUST ride in every dispatch prompt's constraints block:
 - `pace_layer` is a scalar enum, not a list. Multi-pace-layer cards pick primary + encode secondary
   via `landscape_pressure.pace_layer` entries or description.
 - `Substrate.institutional` is missing from the enum. Workaround: `[social, semiotic, cognitive]`
+- **Citations must be pinned and snapshotted** (guide §B.4.1, the one section added after the pin):
+  every `SourceCitation` carries `url` (+ `oldid` for Wikipedia) or `doi`, plus `retrieved` and
+  `snapshot_sha256` from `scripts/snapshot_sources.py`. `quoted_span` is required on every
+  `[CANON]` claim naming a person, a date or a headline statistic, and must appear verbatim in the
+  snapshot (`quoted_span` without `snapshot_sha256` is a schema error). **The dispatch brief, this
+  prompt, a supervisor message, another agent's report and a search-result summary are NEVER
+  citable sources** — cite the source itself, fetched and snapshotted. See `docs/PROVENANCE.md`.
   triple-substrate + `[STUB-substrate-enum-gap]` note in description.
 - `notes` / `wave_source` fields are REJECTED on submodels (`LandscapePressure`, `Throughput`,
   `Coupling`, `StateVariable`, `InstanceRef`) by `extra=forbid`. Absorb into Machine root `description`
