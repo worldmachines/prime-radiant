@@ -30,30 +30,39 @@ hooks, close out STATUS/PROGRESS/surfaces. No push, no merge.
   Chainalysis, CISA/FBI/NSA, OCCRP, Wolfe/CNBC), `test_ingest_e2e` 7 passed, all four
   pre-commit hooks Passed on both commits.
 
+- **`ead36ed` CARD 3/4 `lazarus-group-north-korean-apt-class`** [DM class, 2009–live,
+  lifespan 60 EXTRAP]. 14 sources, **12 pinned, 2 honestly unpinned** with the exact command +
+  error in `notes` (UN Panel of Experts S/2024/215 — HTTP 202 async placeholder on
+  digitallibrary.un.org, 55-char stub on undocs.org; DOJ Park Jin Hyok complaint / 2021
+  indictment — HTTP 200 but zero extractable text). Supervisor tried one S/2024/215 mirror
+  (securitycouncilreport.org) — HTTP 404 — then stopped rather than guess. 16/16 spans.
+  4 intra + 2 cross (`hostile_inheritance` -> us-new-deal-admin-state-1933 and ->
+  world-bank-imf-complex-1944, both `target_to_source`). 5 declined. 4 banners. No STUBs.
+- **PROMPT DEFECT FOUND (log to v0.2-surfaces as batch-3.y)**: the 3.y brief and the Live
+  patches both say to retry a blocked/dead URL "with `--wayback`". **`snapshot_sources.py` has
+  no `--wayback` flag.** The archive fallback is AUTOMATIC on 403/429/5xx and connection
+  failure (and `--no-archive` turns it off); it does NOT fire on HTTP 202 or on a 200 that
+  extracts to no text. `<scratchpad>/3y/dispatch-common.md` §C was corrected before card 4 was
+  dispatched.
+
 ## 3. IN PROGRESS
 - Worktree `.claude/worktrees/agent-a7fded0d68eedd470`, branch
   `worktree-agent-a7fded0d68eedd470`, base main `73bcbcb` (corpus 428 -> **430** now).
-- **Sonnet author 3 running**: `lazarus-group-north-korean-apt-class` (DM class card). Its only
-  expected uncommitted paths are `data/01_raw/cards/lazarus-group-north-korean-apt-class.yaml`
-  plus new files under `data/02_intermediate/source_snapshots/`.
-- Card 4 `wildlife-trafficking-network-class` is NOT yet dispatched — the brief says author it
-  LAST, strictly after lazarus.
+- **Sonnet author 4 (LAST) running**: `wildlife-trafficking-network-class` (DM class card). Its
+  only expected uncommitted paths are
+  `data/01_raw/cards/wildlife-trafficking-network-class.yaml` plus new files under
+  `data/02_intermediate/source_snapshots/`. Corpus is at **431**; it will land at 432.
 
 ## 4. NEXT (in order)
-1. When lazarus lands: gate it (round-trip, `gate_cards.py <id>`, `snapshot_sources.py --verify`,
-   Tensions + DISTINCT FROM greps, `bootstrap_aliases.py`, `test_ingest_e2e`,
-   `uvx pre-commit run --files ...`), commit as card 3/4.
-2. Dispatch `wildlife-trafficking-network-class` (DM class; banners required vs
-   `sinaloa-cartel-narcotraffic-1989` and `factory-fishing-fleet-class`; couples to
-   conservation-ngo-1960 / national-park-1872 / factory-fishing-fleet-class /
-   container-shipping-sealand-1956 / customs machinery). Same dispatch shape.
-3. Gate + commit card 4/4.
-4. Full suite credentials-blanked:
+1. When wildlife lands: gate it (round-trip, `gate_cards.py <id>`,
+   `snapshot_sources.py --verify`, Tensions + DISTINCT FROM greps, `bootstrap_aliases.py`,
+   `test_ingest_e2e`, `uvx pre-commit run --files ...`), commit as card 4/4.
+2. Full suite credentials-blanked:
    `CF_AI_TOKEN="" CLOUDFLARE_ACCOUNT_ID="" ANTHROPIC_API_KEY="" OPENAI_API_KEY="" uv run pytest`
    (timeout >= 400 s). **Baseline 1850 passed / 3 skipped / 1 xfailed — never lower.**
-5. Close-out commit: `phase-1-TODO-cards/STATUS.md` §1.7.i -> **12/12**, `research/PROGRESS.md`
+3. Close-out commit: `phase-1-TODO-cards/STATUS.md` §1.7.i -> **12/12**, `research/PROGRESS.md`
    3.y row, `phase-1-TODO-cards/outputs/v0.2-surfaces.md` batch-3.y section, **delete this file**.
-6. Report to the orchestrator per the brief's "Report back" section. Do NOT push, do NOT merge.
+4. Report to the orchestrator per the brief's "Report back" section. Do NOT push, do NOT merge.
 
 ## 5. HOW TO RESUME
 ```sh
