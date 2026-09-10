@@ -76,16 +76,23 @@ def test_table_covers_the_registry_exactly():
 def test_unbounded_names_are_the_expected_ones():
     """A dictionary edit that silently drops a numeric bound must be visible.
 
-    Only three shapes legitimately carry no numeric bound: a non-numeric domain
-    (bool / enum), a sign-centred score, and prose the parser refuses to guess at
-    (``eci``, whose dictionary Range is a z-score description, not a bound).
+    Only two shapes legitimately carry no numeric bound: a non-numeric domain
+    (bool / enum) and prose the parser refuses to guess at (``eci``, whose
+    dictionary Range is a z-score description, not a bound).
+
+    ``marginal_benefit_of_complexity`` was a third case until 2026-09-10 — sign
+    centred and deliberately open-ended. Remediation R2 pinned its dictionary
+    Range to ``[-1.0, +1.0]`` so that the 24 corpus entries could be re-authored
+    against a stated scale instead of the [0, 1] index they had been written on,
+    which made the sign — the whole diagnostic — unexpressible. Being
+    sign-centred is now orthogonal to being bounded: ``class_agency_delta`` has
+    carried ``signed_score`` with ``(-1.0, 1.0)`` all along.
     """
     unbounded = {n for n, (_u, lo, hi) in STATE_VARIABLE_DOMAINS.items()
                  if lo is None and hi is None}
     non_numeric = {n for n, (u, _lo, _hi) in STATE_VARIABLE_DOMAINS.items()
                    if u in {"bool", "enum"}}
-    sign_centred = {"marginal_benefit_of_complexity"}
-    assert unbounded == non_numeric | sign_centred | set(gen.UNBOUNDED_BY_PROSE)
+    assert unbounded == non_numeric | set(gen.UNBOUNDED_BY_PROSE)
 
 
 def test_units_come_from_the_dictionarys_closed_vocabulary():

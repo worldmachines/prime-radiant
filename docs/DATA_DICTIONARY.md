@@ -1691,13 +1691,26 @@ source as *signed* or *open-range* quantities, and every one of those is used in
   sustained negative marginal return: the society is paying more for complexity than it gets back and
   simplification is the cheaper option. The sign is the entire diagnostic.
 - **Unit**: `signed_score`
-- **Range**: open and **sign-centred**: negative = past the peak and in Tainter's collapse regime,
-  zero = the peak, positive = complexity still paying. Coining zero-crossings: Rome ≈ 340–378 CE,
-  the USSR ≈ 1986.
+- **Range**: **`[-1.0, +1.0]`, zero-centred** (pinned by remediation R2, 2026-09-10). The scale is
+  *signed*, not an index of magnitude:
+
+  | value | reading |
+  |---|---|
+  | `+1.0` | the steepest returns this machine ever showed — each new increment of complexity buys as much as it ever did |
+  | `+0.5` | returns clearly positive but visibly flattening off the peak |
+  | `0.0` | **the peak: returns are flat.** One more increment of complexity buys nothing and costs nothing net |
+  | `-0.5` | past the peak and in Tainter's collapse regime — each increment costs more than it returns |
+  | `-1.0` | the deepest negative marginal return the machine reached; simplification is decisively the cheaper option |
+
+  Coining zero-crossings: Rome ≈ 340–378 CE, the USSR ≈ 1986. **A small positive number does not mean
+  "returns have gone negative"** — that is what a negative number is for, and the whole point of the
+  sign is that the two are different claims. A value close to zero from either side is the interesting
+  region; a value far from zero in either direction is a strong claim and needs a note that carries it.
 - **Normalisation rule**: Where measurable, proxy by `d(energy_throughput_gj_per_capita) /
-  d(complexity_index)`; centre on zero and do not rescale. Feeds the denominator of
-  `legibility_overhead`, which carries a division-by-zero hazard exactly at the peak. No schema field.
-  Not embedded.
+  d(complexity_index)`; centre on zero, then scale the machine's own trajectory into `[-1, +1]` so the
+  sign and the zero-crossing are preserved. Never rescale a signed series onto `[0, 1]` — that
+  destroys the diagnostic. Feeds the denominator of `legibility_overhead`, which carries a
+  division-by-zero hazard exactly at the peak. No schema field. Not embedded.
 - **Direction**: Higher = complexity still pays. **Crossing zero downward is the event**, not reaching
   a low value.
 - **Era affinity**: MM Dusk in practice — the coining brief scopes it to collapse diagnosis — though
