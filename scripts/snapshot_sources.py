@@ -231,7 +231,7 @@ def cmd_verify(args, store: SnapshotStore) -> int:
             m = find_span(store.get_text(sha), span)
             if not m.found:
                 failed += 1
-                print(f"FAIL {path.name}:{node.line + 1}: span not found in {sha[:12]}…: {span[:80]!r}")
+                print(f"FAIL {path.name}:{node.line + 1}: {m.detail} ({sha[:12]}…): {span[:80]!r}")
             elif m.mode == "loose":
                 print(f"loose {path.name}:{node.line + 1}: matched after typographic folding")
     print(f"verified {checked - failed}/{checked} quoted spans")

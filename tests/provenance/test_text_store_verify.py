@@ -9,7 +9,14 @@ import pytest
 from prime_radiant import SourceCitation
 from prime_radiant.provenance import html_to_text, normalize_ws, sha256_text
 from prime_radiant.provenance.store import SnapshotStore
-from prime_radiant.provenance.verify import find_span, verify_span
+from prime_radiant.provenance.verify import (
+    LINE_BREAK_DETAIL,
+    NOT_FOUND_DETAIL,
+    PREFIX_CHARS,
+    find_span,
+    leading_prefix,
+    verify_span,
+)
 
 from .conftest import ARTICLE_HTML
 
@@ -123,6 +130,70 @@ def test_find_span_strict_and_loose(snap, store):
     assert find_span(text, 'a "remarkable" figure', loose=False).found is False
     assert not find_span(text, "described in 1653").found
     assert not find_span(text, "").found
+
+
+# --------------------------------------------------------------------------- #
+# A1: telling a line-break straddle from a quote that is not in the source     #
+# --------------------------------------------------------------------------- #
+
+# One paragraph, a heading, another paragraph — exactly what the extractor emits
+# for a page whose two sentences a reader sees as one flowing passage. The span
+# below reads as continuous in a browser and is three lines in the snapshot.
+STRADDLE_HTML = (
+    "<p>The Registrar General's annual report for 1842 recorded a crude mortality rate "
+    "of 22.4 per thousand across the metropolitan districts.</p>"
+    "<h2><span class=\"mw-headline\">Reception</span></h2>"
+    "<p>Farr attributed the excess to the density of the courts and alleys.</p>"
+)
+STRADDLING_SPAN = (
+    "The Registrar General's annual report for 1842 recorded a crude mortality rate of "
+    "22.4 per thousand across the metropolitan districts. Farr attributed the excess to "
+    "the density of the courts and alleys."
+)
+
+
+def test_a_straddling_span_is_reported_as_a_line_break_not_as_a_missing_quote():
+    """The two failures are different findings: docs/PROVENANCE.md §5 reads
+    'not found verbatim' as fabrication, which a block boundary is not."""
+    m = find_span(html_to_text(STRADDLE_HTML), STRADDLING_SPAN)
+    assert not m.found
+    assert m.crosses_line_break and m.prefix_offset == 0
+    assert m.detail == LINE_BREAK_DETAIL
+    assert "pick a span on one line" in m.detail
+
+
+def test_a_span_that_is_simply_absent_still_says_so():
+    m = find_span(html_to_text(STRADDLE_HTML),
+                  "Farr never wrote anything of the kind about metropolitan mortality.")
+    assert not m.found and not m.crosses_line_break
+    assert m.prefix_offset == -1 and m.detail == NOT_FOUND_DETAIL
+
+
+def test_a_span_on_one_line_still_matches(snap, store):
+    """The new branch runs only after both matching passes have failed."""
+    m = find_span(html_to_text(STRADDLE_HTML), "recorded a crude mortality rate")
+    assert m.found and m.mode == "strict" and m.detail == "" and not m.crosses_line_break
+
+
+@pytest.mark.parametrize("span,want", [
+    ("short", "short"),
+    ("The Registrar General's annual report for 1842 recorded",
+     "The Registrar General's annual report"),        # cut back to a word boundary
+    ("Supercalifragilisticexpialidociousandthensomemoreletters", "Supercalifragilisticexpialido"),
+])
+def test_leading_prefix_never_cuts_mid_word_unless_there_is_no_boundary(span, want):
+    assert leading_prefix(span, 29 if span.startswith("Super") else PREFIX_CHARS) == want
+
+
+def test_a_loose_only_straddle_is_detected_too():
+    """The prefix test runs on both normalisations, so curly quotes in the span
+    do not turn a line-break straddle back into 'quote not found'."""
+    html = ("<p>The society grew to about 60,000 members by 1680 - a remarkable figure "
+            "for a movement of that age.</p><h2>Later</h2><p>It declined thereafter.</p>")
+    span = ("The society grew to about 60,000 members by 1680 \u2014 a remarkable figure for a "
+            "movement of that age. It declined thereafter.")
+    m = find_span(html_to_text(html), span)
+    assert not m.found and m.crosses_line_break and m.detail == LINE_BREAK_DETAIL
 
 
 def test_verify_span_positive_negative(snap, store):

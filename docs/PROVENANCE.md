@@ -133,6 +133,11 @@ uv run python scripts/snapshot_sources.py --rebuild-index
 # The mechanical Wikipedia backfill (already run once — see §6)
 uv run python scripts/pin_wikipedia_citations.py --dry-run --report /tmp/plan.json
 uv run python scripts/pin_wikipedia_citations.py --limit 20
+uv run python scripts/pin_wikipedia_citations.py --near-miss      # resolve near-miss titles (§6.2)
+
+# The URL/DOI backfill — citations that already write down an identifier (§6.1)
+uv run python scripts/pin_url_doi_citations.py --dry-run --report /tmp/plan.json
+uv run python scripts/pin_url_doi_citations.py --limit 10
 ```
 
 Common flags: `--dry-run` (resolve and print, fetch nothing), `--limit N` (cap fetches),
@@ -161,19 +166,30 @@ Paste the fragment as printed. `archive_url` appears **only** when the body came
 `url` always names the real source, not the archive — the capture says which bytes the
 `snapshot_sha256` is of, it does not replace the citation's identity.
 
+**Pick a `quoted_span` that lies on one line of the snapshot `.txt`.** The extractor writes one
+block element per line (§2), so a span copied across what a browser renders as one flowing sentence
+can straddle two blocks and pick up — or lose — whatever sits between them; when that happens
+`--verify` now says `span crosses a snapshot line break — pick a span on one line, or split the
+quote` instead of reporting the quote as absent, because the two failures are not the same finding
+and §5 reads the second as fabrication.
+
 Library entry points (`prime_radiant.provenance`): `SnapshotStore`, `html_to_text`, `sha256_text`,
 `find_span`, and **`verify_span(citation, store=None) -> bool`** — the offline check WS-N calls. A
 citation with no `quoted_span` has nothing to verify and returns `True`; one whose snapshot is
 missing from the store returns `False` (unverifiable is not verified). `find_span` reports *how* it
 matched: `strict` (whitespace-collapsed exact) or `loose` (additionally folding curly quotes,
-dashes and Unicode compatibility forms, for spans copied out of a rendered page).
+dashes and Unicode compatibility forms, for spans copied out of a rendered page). On a miss it
+also reports *how it failed*: `SpanMatch.detail` distinguishes a span whose opening ~40 characters
+are in the snapshot (a line-break straddle) from one that is not there at all, and
+`SpanMatch.crosses_line_break` is the boolean form.
 
 ---
 
 ## 4. Gitignore policy — **the store is committed whole**
 
-Bodies, sidecars and `index.jsonl` are all in git. After the Wikipedia backfill the store is
-**111 snapshots, 2.9 MB** (2.86 MB bodies, 63 KB sidecars) — plain text, which packs well.
+Bodies, sidecars and `index.jsonl` are all in git. After the Wikipedia backfill the store was
+**111 snapshots, 2.9 MB** (2.86 MB bodies, 63 KB sidecars) — plain text, which packs well; after
+session 3.w's authoring and the D2 passes (§6.1, §6.2) it is **165 snapshots, 5.2 MB**.
 
 Why commit the bodies rather than gitignore them:
 
@@ -248,13 +264,67 @@ Skipped rather than guessed:
   and composite authors (`Wikipedia / ACP`, `Wikipedia contributors / Army University Press`).
 - **25** whose derived title does not resolve to an article (`History of Coffee`, `William Farr
   (statistician)`, `General Register Office (United Kingdom)`, …). These are near-misses on
-  capitalisation or disambiguator; fixing them needs a human to name the right article.
+  capitalisation or disambiguator; **17 of the 25 are now resolved** — see §6.2.
 
 The write path never re-serialises a card. `provenance/yaml_edit.py` uses `yaml.compose` to locate
 each citation mapping and its style (block vs flow, read from the node, never inferred from
 indentation) and splices the new keys at character offsets. Before any file is written, the edit is
 proved purely additive with `only_added_keys(before, after)` and the result is re-validated with
 `Machine(**yaml)`; a card that fails either check is left untouched and reported.
+
+### 6.1 The URL/DOI pass (decision D2, 2026-09-10)
+
+`scripts/pin_url_doi_citations.py` is §7's "do now" recommendation, executed: every citation whose
+`url`/`doi` field is set, or whose `work`/`notes` prose already writes down a resolvable URL or DOI,
+fetched and pinned through the same write path.
+
+| | |
+|---|---|
+| citations in scope | **44** across 15 cards |
+| citations pinned | **40** across 12 cards |
+| distinct sources fetched | 32 (28 pinned, 1 unsupported, 3 unreachable) |
+| pinned from a Wayback capture (`archive_url` recorded) | 3 |
+| citations skipped, not guessed | **7** |
+| store after the run | 163 snapshots, 5.08 MB (was 136, 3.93 MB) |
+
+The identifier must be *written in the card* — no title is looked up and no host is inferred
+(`provenance.citations.url_doi_target`). Three refusals, all deliberate:
+
+- **2 citations whose `notes` are the transcript of an earlier failed pin** (the exact
+  `snapshot_sources.py` command, HTTP 403, "pin fields left UNSET"). That URL is evidence about a
+  fetch, not the work's identity — and in the Zucman case the DOI in the note belongs to a companion
+  paper, not to the book being cited. Pinning either would attach a snapshot to the wrong work.
+- **1 citation naming two identifiers** (`https://gitcoin.co; https://optimism.io/rpgf`). Two works
+  in one citation; picking either is a guess about which the claim rests on.
+- **4 unreachable sources**, left exactly as authored: `twitch.tv` and `doi:10.1126/science.aac4716`
+  both HTTP 403 with no Wayback capture, `gida-global.org/care` HTTP 404 (never sent to the
+  archive — see §2), and `hyperledger.github.io/anoncreds-spec` a JavaScript shell with no
+  extractable text. All four are honestly unpinnable in §7's sense.
+
+Everything else in the corpus — books, papers and agency reports with no identifier on the page —
+is out of scope by decision D2 and is not reported as "skipped": it was never a candidate.
+
+### 6.2 The near-miss titles (decision D2 pass (ii), 2026-09-10)
+
+`pin_wikipedia_citations.py --near-miss` gives a title that comes back missing one second chance:
+the wiki's own redirect target if the cited title is a redirect, otherwise the `list=search` top
+hit — **accepted only if that hit is the cited title up to case and a trailing parenthetical**
+(`provenance.citations.titles_match`). Search suggests; it never decides. A hit that differs by a
+word, an order or a qualifier is a judgement about whether two works are the same work, and is
+refused and listed with its pair.
+
+| cited title | outcome |
+|---|---|
+| `History of Coffee` | → **`History of coffee`** (search; case only) — 7 citations |
+| `William Farr (statistician)` | → **`William Farr`** (search; parenthetical) — 7 citations |
+| `Aquaculture (FAO SOFIA data aggregate)` | → **`Aquaculture`** (search; parenthetical) — 3 citations |
+| `General Register Office (United Kingdom)` | **refused** — top hit `Register office (United Kingdom)` is a different article. The right one is almost certainly `General Register Office`, but naming it is a human's call, not the matcher's. 7 citations |
+| `Joseph Bazalgette (eng. history synthesis)` | **refused** — no search result at all; the parenthetical is a note about *our* synthesis, so the citation needs re-authoring rather than resolving. 1 citation |
+
+**17 citations pinned across 3 cards, 8 left for a human**; store 163 → 165 snapshots, 5.08 → 5.20 MB.
+Re-fetching `William Farr` (already in the store from a citation that spelled it correctly) landed
+on the same `sha256` under `EXTRACTOR_VERSION` `"2"` as it had under `"1"` — the compatibility claim
+in §2, checked by accident and passed.
 
 ---
 

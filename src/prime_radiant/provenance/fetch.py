@@ -267,6 +267,42 @@ class WikipediaFetcher:
         )
 
 
+    def redirect_target(self, title: str, lang: str | None = None) -> Optional[str]:
+        """The article ``title`` redirects to, or None if it is not a redirect.
+
+        ``action=query&redirects=1`` — one request. A title that does not exist
+        at all, or that is a real article rather than a redirect, both answer
+        None: the caller must not treat "exists" as "is the same page".
+        """
+        params = {"action": "query", "format": "json", "formatversion": "2",
+                  "titles": title, "redirects": "1"}
+        resp = _get(self.session, self.api_url(lang), params=params, limiter=self.limiter)
+        try:
+            payload = resp.json()
+        except ValueError as e:
+            raise FetchError(f"non-JSON response from {resp.url}: {e}") from e
+        for r in ((payload.get("query") or {}).get("redirects") or []):
+            if str(r.get("from", "")).lower() == title.lower() and r.get("to"):
+                return str(r["to"])
+        return None
+
+    def search(self, query: str, lang: str | None = None, limit: int = 1) -> list[str]:
+        """Article titles for ``query``, best first (``action=query&list=search``).
+
+        Search is a *suggestion*, never an answer: the caller decides whether a
+        hit is close enough to the cited title to be the same work.
+        """
+        params = {"action": "query", "format": "json", "formatversion": "2",
+                  "list": "search", "srsearch": query, "srlimit": str(max(1, limit)),
+                  "srnamespace": "0"}
+        resp = _get(self.session, self.api_url(lang), params=params, limiter=self.limiter)
+        try:
+            payload = resp.json()
+        except ValueError as e:
+            raise FetchError(f"non-JSON response from {resp.url}: {e}") from e
+        hits = ((payload.get("query") or {}).get("search") or [])
+        return [str(h["title"]) for h in hits if h.get("title")]
+
 # --------------------------------------------------------------------------- #
 # Generic URL + DOI                                                           #
 # --------------------------------------------------------------------------- #

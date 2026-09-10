@@ -16,6 +16,7 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -707,3 +708,101 @@ def test_precommit_cli_modes(corpus_dir: Path, tmp_path: Path) -> None:
 def test_precommit_real_aliases_have_no_drift() -> None:
     """What the hook and CI run: conf/base/aliases must match the cards."""
     assert precommit.check_aliases() == 0
+
+
+# --------------------------------------------------------------------------- #
+# --targets: the coupling-target lister (smoke report 3.w, A5)                 #
+# --------------------------------------------------------------------------- #
+
+
+def test_targets_report_classifies_every_other_card(tmp_path):
+    """lm-d (LM 2020–open) against the good corpus: dm-b and dm-e are co-live,
+    mm-a (ends 1900) and mm-c (ends 1700) can only take a family-2 kind."""
+    d = write_corpus(tmp_path, good_corpus())
+    rep = gate.targets_report("lm-d", cards_dir=d)
+
+    assert rep["card"] == "machine:lm-d" and rep["parent_machine"] == "LM"
+    rows = {r["id"]: r for r in rep["targets"]}
+    assert set(rows) == {"machine:mm-a", "machine:mm-c", "machine:dm-b", "machine:dm-e"}
+    assert all(r["relation"] == "cross_era" for r in rows.values())
+
+    assert rows["machine:dm-b"]["co_liveness"] is True
+    assert rows["machine:dm-b"]["window_start"] == 2020
+    assert rows["machine:dm-b"]["window_end"] is None      # both open-ended
+    assert rows["machine:dm-b"]["family2_required"] is False
+
+    assert rows["machine:mm-a"]["co_liveness"] is False
+    assert rows["machine:mm-a"]["window_end"] == 1900
+    assert rows["machine:mm-a"]["family2_required"] is True
+    assert "no co-liveness" in rows["machine:mm-a"]["note"]
+
+    assert rep["counts"] == {"cross_era_co_live": 2, "cross_era_family2_only": 2,
+                             "intra_era_co_live": 0, "intra_era_family2_only": 0}
+
+
+def test_targets_report_separates_intra_era_from_cross_era(tmp_path):
+    """§12.1.6: the era decides which list an edge must live in."""
+    d = write_corpus(tmp_path, good_corpus())
+    rows = {r["id"]: r for r in gate.targets_report("dm-e", cards_dir=d)["targets"]}
+    assert rows["machine:dm-b"]["relation"] == "intra_era"      # DM → DM
+    assert rows["machine:mm-a"]["relation"] == "cross_era"      # DM → MM
+    # mm-a ends exactly when dm-e starts: a one-year window still exists
+    assert rows["machine:mm-a"]["co_liveness"] is True
+    assert rows["machine:mm-a"]["window_start"] == rows["machine:mm-a"]["window_end"] == 1900
+
+
+def test_targets_report_names_the_family_2_allowlist_it_shares_with_check_3(tmp_path):
+    d = write_corpus(tmp_path, good_corpus())
+    rep = gate.targets_report("lm-d", cards_dir=d)
+    assert set(rep["inheritance_family_kinds"]) == set(gate.INHERITANCE_FAMILY_KINDS)
+    assert all(gate.is_inheritance_family(k) for k in rep["inheritance_family_kinds"])
+
+
+def test_the_lister_and_check_12_agree_on_eligibility(tmp_path):
+    """Both read ``target_rows``; a target the lister calls eligible is exactly
+    a target the gate's empty-cross_era_couplings check would name."""
+    d = write_corpus(tmp_path, good_corpus())
+    corpus = gate.load_all(d)
+    m = corpus.by_stem["lm-d"]
+    from_lister = {r.id for r in gate.target_rows(m, corpus.index)
+                   if r.relation == "cross_era" and r.co_liveness}
+    assert from_lister == set(gate._eligible_cross_era_targets(m, corpus.index))
+
+
+def test_targets_says_so_when_no_window_is_computable():
+    """``t_active_start`` is required by the schema today, so this is a guard
+    rather than a corpus case — but a lister that silently called an
+    uncomputable window "eligible" would send an author down a dead end."""
+    def _stub(cid, era, start, end):
+        return SimpleNamespace(id=cid, parent_machine=era,
+                               t_active_start=start, t_active_end=end)
+
+    src = _stub("machine:src", "DM", None, None)
+    index = {"machine:tgt": _stub("machine:tgt", "MM", None, 1900), "machine:src": src}
+    row = gate.target_rows(src, index)[0]
+    assert row.window_start is None and row.co_liveness is False
+    assert row.family2_required is True and "not computable" in row.note
+    assert gate._eligible_cross_era_targets(src, index) == []
+
+
+def test_targets_cli_prints_the_groups_and_exits_zero(tmp_path, capsys):
+    d = write_corpus(tmp_path, good_corpus())
+    rc = gate.main(["--targets", "lm-d", "--cards-dir", str(d)])
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "machine:lm-d" in out and "CROSS-ERA, co-liveness window exists (2)" in out
+    assert "CROSS-ERA, family-2 kinds only (2)" in out
+    assert "adapted_inheritance" in out          # the allowlist is printed for the author
+
+
+def test_targets_cli_json(tmp_path, capsys):
+    d = write_corpus(tmp_path, good_corpus())
+    assert gate.main(["--targets", "machine:lm-d", "--cards-dir", str(d), "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["card"] == "machine:lm-d" and len(payload["targets"]) == 4
+
+
+def test_targets_cli_unknown_card_is_an_argument_error(tmp_path, capsys):
+    d = write_corpus(tmp_path, good_corpus())
+    assert gate.main(["--targets", "no-such-card", "--cards-dir", str(d)]) == 2
+    assert "no card" in capsys.readouterr().err
