@@ -1,21 +1,27 @@
-"""The Python side of the Python-vs-Cypher harness: the same structural checks,
-executed over the Pydantic card objects, emitting the SAME normalised rows the
-Cypher suite emits.
+"""Structural constraint checks over the card corpus, emitting one normalised
+row per violation.
 
 Why not just parse ``scripts/gate_cards.py``'s messages? Because the gate emits
-prose (``"{cid}: §8.1 coupling t_from 1300 < own start 1450"``) and the harness
-needs a set it can diff. So each check here is a faithful port of the gate's
-logic — not of its formatting — over ``prime_radiant.schema.Machine`` objects,
-producing ``{src, coupling_id, dst, rule, ...}`` dicts keyed exactly like
-``constraints/<same name>.cypher``.
+prose (``"{cid}: §8.1 coupling t_from 1300 < own start 1450"``) and a consumer
+needs a set it can diff, count and join. So each check here is a faithful port
+of the gate's logic — not of its formatting — over
+``prime_radiant.schema.Machine`` objects, producing
+``{src, coupling_id, dst, rule, ...}`` dicts. WS-P6 (derived-layer tests) builds
+on these rows, and ``gate_cards.py`` should eventually emit its prose *from*
+them rather than building strings inline.
 
 "Faithful" is load-bearing and is *tested*, not asserted: :func:`gate_message_counts`
-runs the real gate over the same corpus and counts its raw messages by signature so
-:mod:`prime_radiant.graph.compare` can assert the structured Python rows and the
-real gate agree before either is compared with Cypher. And the family-(2)
+runs the real gate over a corpus and counts its raw messages by signature, and
+:func:`structured_counts_by_signature` computes the same counts from the
+structured rows, so a test can assert the two agree. And the family-(2)
 empty-window exemption is not re-typed at all — it is *imported* from
-``scripts/gate_cards.py`` (see :mod:`prime_radiant.graph._gate`), so the two sides
-of the comparison cannot drift.
+``scripts/gate_cards.py`` (see :mod:`prime_radiant._gate`), so the port and the
+gate cannot drift.
+
+Provenance: this module is what survived the WS-G LadybugDB pilot as
+``prime_radiant.graph.python_checks`` (``docs/GRAPH_PILOT_DECISION.md`` §7). The
+pilot was deleted per decision D1 (``docs/PLAN_PROVENANCE_AND_GRAPH.md`` §6);
+the checks stayed.
 
 Checks ported
 -------------
@@ -41,9 +47,16 @@ from typing import Any, Iterable
 from ._gate import gate_module, is_inheritance_family
 
 Row = dict[str, Any]
+Key = tuple[Any, Any, Any, Any]
 
-#: The graph's stub-Machine rule, in Python terms: a target id that is not a card.
-#: Both sides must skip the same edges, so this predicate is shared by every check.
+#: The columns that identify a violation. Everything else a row carries
+#: (kind, t_from, parents, counts, ...) is diagnostic, not identity.
+KEY_COLUMNS = ("rule", "src", "coupling_id", "dst")
+
+
+def row_key(row: Row) -> Key:
+    """The identity tuple of a violation row."""
+    return tuple(row.get(c) for c in KEY_COLUMNS)  # type: ignore[return-value]
 
 
 def _v(x: Any) -> Any:
@@ -71,9 +84,9 @@ def _tw1(c: Any) -> int | None:
 
 
 def _edges(m: Any) -> list[tuple[str, Any]]:
-    """Every coupling on a card as ``(family, coupling)``, family matching the
-    Cypher rel-table name. Couplings with an empty ``target_id`` are dropped —
-    ``kg/shred.py`` drops them too, so the graph never sees them."""
+    """Every coupling on a card as ``(family, coupling)``. ``family`` names the
+    list the coupling came from. Couplings with an empty ``target_id`` are
+    dropped — ``kg/shred.py`` drops them too, so no derived store sees them."""
     out: list[tuple[str, Any]] = []
     for c in m.couplings or []:
         if c.target_id:
@@ -216,7 +229,7 @@ def check10_dangling_targets(index: dict[str, Any]) -> list[Row]:
 
 def validate_lineage_dag(index: dict[str, Any]) -> list[Row]:
     """``validators._validate_lineage_dag`` (§12.1.13), but returning EVERY node
-    on a cycle rather than raising on the first one — the Cypher does the same."""
+    on a cycle rather than raising on the first one."""
     succ_to_pred: dict[str, set[str]] = {}
     nodes: set[str] = set()
     for c in index.values():
@@ -326,7 +339,7 @@ def handoff_tool_set_evolution_newer_target(index: dict[str, Any]) -> list[Row]:
 # Suite                                                                       #
 # --------------------------------------------------------------------------- #
 
-#: ``{constraint name (== the .cypher file stem): callable(index) -> rows}``
+#: ``{constraint name: callable(index) -> rows}``
 CHECKS = {
     "gate_check2_arrow_of_time": check2_arrow_of_time,
     "gate_check3_empty_window": check3_empty_window,
@@ -347,9 +360,9 @@ def run_python_checks(
 ) -> dict[str, list[Row]]:
     """Run every check over a ``{card id: Machine}`` index.
 
-    The exemption-aware check is run twice, mirroring
-    :func:`prime_radiant.graph.runner.run_constraints`: once as intended and once
-    under ``<name>__no_exemption`` with the family-(2) exemption switched off.
+    The exemption-aware check is run twice: once as intended and once under
+    ``<name>__no_exemption`` with the family-(2) exemption switched off, so a
+    caller can see what the exemption is actually buying.
     """
     out: dict[str, list[Row]] = {}
     for name, fn in CHECKS.items():
@@ -367,9 +380,9 @@ def load_index(cards_dir: str | Path) -> dict[str, Any]:
     return gate_module().load_all(Path(cards_dir)).index
 
 
-#: Message-signature → the structured check whose rows it should match, used by
-#: :mod:`~prime_radiant.graph.compare` to prove the port did not drift from the
-#: real gate. Each value is ``(check name, substring test)``.
+#: Message-signature → the structured check whose rows it should match, used to
+#: prove the port did not drift from the real gate. Each value is
+#: ``(check name, substring test)``.
 GATE_SIGNATURES: dict[str, tuple[str, str]] = {
     "check2": ("gate_check2_arrow_of_time", "§8.1 "),
     "check3": ("gate_check3_empty_window", "EMPTY WINDOW "),
@@ -415,43 +428,13 @@ def structured_counts_by_signature(results: dict[str, list[Row]]) -> dict[str, i
     }
 
 
-def line_counts(module_path: Path | None = None) -> dict[str, int]:
-    """Non-blank, non-comment, non-docstring lines of each check function body
-    (plus its ``def`` line) — the memo's Python-side line-count metric."""
-    import ast
-
-    path = module_path or Path(__file__)
-    src = path.read_text(encoding="utf-8")
-    tree = ast.parse(src)
-    lines = src.splitlines()
-    out: dict[str, int] = {}
-    fn_to_check = {fn.__name__: name for name, fn in CHECKS.items()}
-    for node in tree.body:
-        if not isinstance(node, ast.FunctionDef) or node.name not in fn_to_check:
-            continue
-        body = node.body
-        if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
-            body = body[1:]  # drop the docstring
-        if not body:
-            out[fn_to_check[node.name]] = 1
-            continue
-        lo = min(b.lineno for b in body)
-        hi = max(getattr(b, "end_lineno", b.lineno) for b in body)
-        n = sum(
-            1
-            for ln in lines[lo - 1: hi]
-            if ln.strip() and not ln.strip().startswith("#")
-        )
-        out[fn_to_check[node.name]] = n + 1  # + the `def` line
-    return out
-
-
 __all__ = [
     "CHECKS",
     "GATE_SIGNATURES",
+    "KEY_COLUMNS",
     "gate_message_counts",
-    "line_counts",
     "load_index",
+    "row_key",
     "run_python_checks",
     "structured_counts_by_signature",
 ]

@@ -1,5 +1,13 @@
 # Graph pilot decision memo — LadybugDB (WS-G)
 
+> **Verdict executed** by the commit `refactor(D1): delete the LadybugDB pilot; salvage the
+> structural checks` (2026-09-10; `git log --diff-filter=D -- src/prime_radiant/graph/` finds it),
+> per decision D1 in `docs/PLAN_PROVENANCE_AND_GRAPH.md` §6:
+> `src/prime_radiant/graph/`, `src/prime_radiant/pipelines/graph/`,
+> `conf/base/{catalog,parameters}_graph.yml`, `tests/graph/` and the `ladybug` pin are deleted.
+> §7's keep list survives as `src/prime_radiant/checks.py`, `src/prime_radiant/_gate.py` and
+> `tests/test_checks.py`. This memo is history — read it for the evidence, not for the file layout.
+
 Status: **COMPLETE**. Brief: `docs/briefs/2026-09-08/WS-G-ladybug-pilot.md`. Plan:
 `docs/PLAN_PROVENANCE_AND_GRAPH.md` §3 "WS-G". Dates: 2026-09-08 (install, load, Cypher suite) / 2026-09-09 (Python suite, harness, verdict).
 

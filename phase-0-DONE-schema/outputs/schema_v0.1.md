@@ -510,7 +510,7 @@ Notably NOT entities: Agents (derived runtime views per Wave 8 Mesa); Place and 
 
 ## 10. CANONICAL_STATE_VARIABLE_NAMES — closed registry
 
-State-variable `name` MUST come from this 51-name registry. Atlas-style shorthand rewritten at load time via alias map.
+State-variable `name` MUST come from this 56-name registry. Atlas-style shorthand rewritten at load time via alias map.
 
 ### MM core (Wave 0)
 

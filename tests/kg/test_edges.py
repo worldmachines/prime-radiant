@@ -59,6 +59,26 @@ def test_extract_edges_state_var_carries_weight():
     assert all(0.0 <= w <= 1.0 for w in weights)
 
 
+def test_extract_edges_coupling_carries_relation_direction():
+    """v0.2 `relation_direction` must survive shred -> edges -> DuckDB `attrs`.
+
+    `kg/shred.py` has emitted it on the triple since WS-G (2026-09-08), but
+    `_coupling_edge`'s attrs allowlist dropped it until the D4 backfill gave the
+    field values. Without this the whole backfill is invisible to the KG.
+    """
+    card = _load("adyen-merchant-payments-2006")
+    triples = shred_cards_to_triples([card])
+    edges = extract_edges(triples)
+    cross = [e for e in edges if e["predicate"] == ":crossEraCoupledTo"]
+    assert cross
+    by_id = {e["attrs"]["coupling_id"]: e for e in cross}
+    edge = by_id["cross_era:adyen-substrate-provision-federal-reserve"]
+    assert edge["attrs"]["relation_direction"] == "target_to_source"
+    # Every coupling edge carries the key, present or None — the KG must be able
+    # to tell "no direction authored" from "the column is missing".
+    assert all("relation_direction" in e["attrs"] for e in cross)
+
+
 def test_extract_edges_enum_holds_edges():
     card = _load("venice-1500-maritime-trade")
     triples = shred_cards_to_triples([card])

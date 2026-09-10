@@ -340,9 +340,9 @@ Three options, in order of preference:
 
 **Never hallucinate.** A field absence is information. An invented field is noise that pollutes the cross-era prediction signal.
 
-### B.8 — The 51-name canonical state-variable registry is closed
+### B.8 — The 56-name canonical state-variable registry is closed
 
-When authoring a state variable, the `name` MUST be drawn from `schema_v0.1.md §10` (51 names post-oq-6-2 patch; firing-predicate variables now formalized: `divergence_index`, `mutual_intelligibility`, `legibility_overhead`, `coordination_yield_index`). Note: `purification_error` was renamed to `double_click_error` (oq-6-11 patch); `proletarianization_risk` was added (oq-6-14 patch).
+When authoring a state variable, the `name` MUST be drawn from `schema_v0.1.md §10` (56 names post-oq-6-2 / oq-6-11 / oq-6-14 patches; firing-predicate variables now formalized: `divergence_index`, `mutual_intelligibility`, `legibility_overhead`, `coordination_yield_index`). Note: `purification_error` was renamed to `double_click_error` (oq-6-11 patch); `proletarianization_risk` was added (oq-6-14 patch).
 
 Atlas-style shorthand (e.g., `cadastral`, `legibility`, `fiat_cred`) is rewritten at load time per the alias map in `schema_v0.1.md §10` — but author against the canonical names in new cards to avoid alias drift.
 
