@@ -27,6 +27,7 @@ from prime_radiant.schema import (
     CANONICAL_STATE_VARIABLE_NAMES,
     STATE_VARIABLE_DOMAINS,
     StateVariable,
+    StateVariableUnit,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -40,7 +41,7 @@ sys.modules["gen_state_variable_domains"] = gen
 _spec.loader.exec_module(gen)
 
 
-def _sv(name: str, value):
+def _sv(name: str, value, **extra):
     """A minimal valid StateVariable payload with the given name/value."""
     return StateVariable.model_validate({
         "name": name,
@@ -48,7 +49,12 @@ def _sv(name: str, value):
         "canon_flag": "[CANON]",
         "sources": [{"author": "test", "work": "test", "year": 2026}],
         "wave_source": "test",
+        **extra,
     })
+
+
+def _sv_with_unit(name: str, value, unit: str):
+    return _sv(name, value, unit=unit)
 
 
 # --------------------------------------------------------------------------- #
@@ -87,7 +93,24 @@ def test_units_come_from_the_dictionarys_closed_vocabulary():
         "fraction", "bits", "count", "years", "erg/s/g", "multiplier",
         "signed_score", "simplex", "sigma", "bool", "enum", "normalized_index",
     }
+    assert {u.value for u in StateVariableUnit} == vocabulary
     assert {u for u, _lo, _hi in STATE_VARIABLE_DOMAINS.values()} <= vocabulary
+
+
+def test_every_domain_row_carries_a_StateVariableUnit_member():
+    """§9.2 step B: the table is typed by the enum, not by a bare string, so a
+    dictionary entry naming a unit no card could carry fails at generation."""
+    assert all(isinstance(u, StateVariableUnit) for u, _lo, _hi in STATE_VARIABLE_DOMAINS.values())
+    assert gen.parse_unit("x", "fraction") is StateVariableUnit.fraction
+    assert gen.parse_unit("x", "erg/s/g") is StateVariableUnit.erg_s_g
+    with pytest.raises(ValueError, match="not a StateVariableUnit member"):
+        gen.parse_unit("x", "furlongs per fortnight")
+
+
+def test_unit_field_rejects_a_non_member():
+    assert _sv_with_unit("legibility_coverage", 0.5, "fraction").unit is StateVariableUnit.fraction
+    with pytest.raises(ValidationError):
+        _sv_with_unit("legibility_coverage", 0.5, "normalized index — deliberately LOW")
 
 
 # --------------------------------------------------------------------------- #

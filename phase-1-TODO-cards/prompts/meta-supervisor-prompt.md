@@ -433,6 +433,17 @@ MUST ride in every dispatch prompt's constraints block:
   via `landscape_pressure.pace_layer` entries or description.
 - `Substrate.institutional` is missing from the enum. Workaround: `[social, semiotic, cognitive]`
   triple-substrate + `[STUB-substrate-enum-gap]` note in description.
+- **`StateVariable.unit` is a CLOSED enum, and prose goes in `note`** (`StateVariableUnit`, 2026-09-10,
+  `docs/DATA_DICTIONARY.md` §9.2). Twelve members and nothing else: `fraction`, `normalized_index`,
+  `count`, `bits`, `years`, `erg/s/g`, `multiplier`, `signed_score`, `sigma`, `simplex`, `bool`,
+  `enum`. Anything you would have written into `unit` — why this value and not another, what it is
+  measured against, that it was deliberately held low — goes in the new optional `note` field
+  instead. **Take the unit from the variable's row in `docs/DATA_DICTIONARY.md`** (mirrored in
+  `schema.STATE_VARIABLE_DOMAINS`), not from your own reading of the number: `fraction` and
+  `normalized_index` are both [0, 1] and the dictionary decides which one a given variable is by
+  whether there is a named denominator. The 467 pre-existing prose units were migrated mechanically
+  by `scripts/migrate_state_variable_units.py`; a new card that puts a sentence in `unit` now fails
+  the round-trip outright.
 - **Every card's `description` MUST carry a `DISTINCT FROM` banner** (`gate_cards.py` check 9 —
   it HARD-FAILS a card whose `description` does not contain the literal string `DISTINCT FROM`,
   and the pre-commit hook blocks the commit). Grammar the corpus uses: one paragraph per nearest

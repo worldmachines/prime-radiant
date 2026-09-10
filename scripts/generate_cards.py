@@ -913,7 +913,14 @@ Now emit `couplings` and `cross_era_couplings` for {seed.card_id}
 Fields (nothing else accepted):
   name: str                 # MUST come from the closed registry below
   value: float | int | str | bool
-  unit: str | null
+  unit: <closed enum> | null  # fraction | normalized_index | count | bits |
+                              # years | erg/s/g | multiplier | signed_score |
+                              # sigma | simplex | bool | enum -- and NOTHING
+                              # else. Take it from the variable's row in
+                              # docs/DATA_DICTIONARY.md.
+  note: str | null          # WHY this value: what it is measured against, why
+                            # it was held high or low. Prose belongs HERE, never
+                            # in `unit`.
   normalization_range: [min, max]   # give [0.0, 1.0] for the index variables
   canon_flag: <provenance string>   # REQUIRED
   confidence: 0.0-1.0

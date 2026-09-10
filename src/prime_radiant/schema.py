@@ -636,6 +636,37 @@ class Pre1962Proxy(StrEnum):
     trade_diversity = "trade_diversity"
 
 
+class StateVariableUnit(StrEnum):
+    """The closed unit vocabulary for `StateVariable.unit` (§9.2 step B).
+
+    Twelve tokens, which is the whole vocabulary the corpus was actually using
+    once the author's notes were taken out of the field (step A, 2026-09-10,
+    `scripts/migrate_state_variable_units.py`). Every row of
+    `STATE_VARIABLE_DOMAINS` is one of these by construction — the table is
+    generated from `docs/DATA_DICTIONARY.md` and the generator refuses a unit
+    that is not a member — so the dictionary, the domain table and this enum
+    cannot drift apart.
+
+    `fraction` vs `normalized_index` is the one distinction worth stating: both
+    are stored on [0, 1], and the dictionary separates them by whether there is
+    a named denominator to be a share OF. When in doubt the dictionary entry
+    for the variable decides; an author's own gloss does not.
+    """
+
+    fraction = "fraction"                    # share of a named denominator, [0,1]
+    normalized_index = "normalized_index"    # authored [0,1] index, no natural denominator
+    count = "count"                          # integer tally
+    bits = "bits"                            # Shannon entropy
+    years = "years"
+    erg_s_g = "erg/s/g"                      # Chaisson free energy rate density
+    multiplier = "multiplier"                # ratio to a baseline, 1.0 = baseline
+    signed_score = "signed_score"            # zero-centred, the sign is the diagnostic
+    sigma = "sigma"                          # z-score against a named cohort
+    simplex = "simplex"                      # components summing to 1
+    bool_ = "bool"
+    enum = "enum"
+
+
 # --------------------------------------------------------------------------- #
 # §10 Canonical state-variable registry + alias map                           #
 # --------------------------------------------------------------------------- #
@@ -739,63 +770,63 @@ STATE_VAR_ALIAS_MAP: dict[str, str] = {
 # construction — `--corpus` reports zero out-of-domain values across all 420
 # cards — so `_value_in_domain` below rejects nothing on disk today and its
 # whole effect is on future authoring.
-STATE_VARIABLE_DOMAINS: dict[str, tuple[str, Optional[float], Optional[float]]] = {
-    "legibility_coverage": ("fraction", 0.0, 1.0),
-    "cadastral_coverage": ("fraction", 0.0, 1.0),
-    "print_titles_per_capita": ("normalized_index", 0.0, 1.0),
-    "fiat_progress_credibility": ("fraction", 0.0, 1.0),
-    "mm_byproduct_load": ("fraction", 0.0, 1.0),
-    "narrative_coherence": ("fraction", 0.0, 1.0),
-    "excess_complexity_index": ("normalized_index", 0.0, None),
-    "pluralism_index": ("bits", 0.0, 6.0),
-    "argument_of_progress_adoption": ("fraction", 0.0, 1.0),
-    "push_fragmentation_count": ("count", 0.0, None),
-    "ontological_doubt_prevalence": ("fraction", 0.0, 1.0),
-    "zombie_persistence_index": ("fraction", 0.0, 1.0),
-    "plasticity_demand": ("normalized_index", 0.0, 1.0),
-    "heretic_density": ("fraction", 0.0, 1.0),
-    "capture_resistance_index": ("fraction", 0.0, 1.0),
-    "generative_ai_soc_proximity": ("fraction", 0.0, 1.0),
-    "new_nature_density": ("normalized_index", 0.0, 1.0),
-    "liveness_temporal_coupling": ("fraction", 0.0, 1.0),
-    "rewilding_fraction": ("fraction", 0.0, 1.0),
-    "self_organized_criticality_proximity": ("fraction", 0.0, 1.0),
-    "divergence_index": ("fraction", 0.0, 1.0),
-    "mutual_intelligibility": ("fraction", 0.0, 1.0),
-    "legibility_overhead": ("fraction", 0.0, 1.0),
-    "coordination_yield_index": ("normalized_index", 0.0, 1.0),
-    "delanda_territorialization": ("fraction", 0.0, 1.0),
-    "delanda_coding": ("fraction", 0.0, 1.0),
-    "purification_index": ("fraction", 0.0, 1.0),
-    "black_box_depth": ("count", 0.0, None),
-    "opp_strength": ("fraction", 0.0, 1.0),
-    "double_click_error": ("bool", None, None),
-    "proletarianization_risk": ("fraction", 0.0, 1.0),
-    "gravitational_weight": ("fraction", 0.0, 1.0),
-    "machine_lifespan": ("years", 25.0, 100000.0),
-    "regime": ("enum", None, None),
-    "class_agency_delta": ("signed_score", -1.0, 1.0),
-    "real_virtuality_saturation": ("fraction", 0.0, 1.0),
-    "identity_composition": ("simplex", 0.0, 1.0),
-    "expulsion_index": ("normalized_index", 0.0, 1.0),
-    "command_function_density": ("normalized_index", 0.0, 1.0),
-    "headquarters_count": ("count", 0.0, None),
-    "business_services_share": ("fraction", 0.0, 1.0),
-    "financial_services_share": ("fraction", 0.0, 1.0),
-    "network_centrality": ("normalized_index", 0.0, 1.0),
-    "labour_polarization_index": ("normalized_index", 0.0, 1.0),
-    "aps_export_orientation": ("fraction", 0.0, 1.0),
-    "expulsion_index_city": ("normalized_index", 0.0, 1.0),
-    "local_time_rate": ("multiplier", 0.1, 10.0),
-    "eci": ("sigma", None, None),
-    "product_diversity": ("count", 0.0, 775.0),
-    "density_frontier": ("normalized_index", 0.0, 1.0),
-    "energy_rate_density": ("erg/s/g", 0.0, None),
-    "marginal_benefit_of_complexity": ("signed_score", None, None),
-    "psi": ("normalized_index", 0.0, None),
-    "triple_alignment_flag": ("bool", None, None),
-    "pace_layer_mismatch_stress": ("bool", None, None),
-    "regime_fragility_counter": ("count", 0.0, None),
+STATE_VARIABLE_DOMAINS: dict[str, tuple[StateVariableUnit, Optional[float], Optional[float]]] = {
+    "legibility_coverage": (StateVariableUnit.fraction, 0.0, 1.0),
+    "cadastral_coverage": (StateVariableUnit.fraction, 0.0, 1.0),
+    "print_titles_per_capita": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "fiat_progress_credibility": (StateVariableUnit.fraction, 0.0, 1.0),
+    "mm_byproduct_load": (StateVariableUnit.fraction, 0.0, 1.0),
+    "narrative_coherence": (StateVariableUnit.fraction, 0.0, 1.0),
+    "excess_complexity_index": (StateVariableUnit.normalized_index, 0.0, None),
+    "pluralism_index": (StateVariableUnit.bits, 0.0, 6.0),
+    "argument_of_progress_adoption": (StateVariableUnit.fraction, 0.0, 1.0),
+    "push_fragmentation_count": (StateVariableUnit.count, 0.0, None),
+    "ontological_doubt_prevalence": (StateVariableUnit.fraction, 0.0, 1.0),
+    "zombie_persistence_index": (StateVariableUnit.fraction, 0.0, 1.0),
+    "plasticity_demand": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "heretic_density": (StateVariableUnit.fraction, 0.0, 1.0),
+    "capture_resistance_index": (StateVariableUnit.fraction, 0.0, 1.0),
+    "generative_ai_soc_proximity": (StateVariableUnit.fraction, 0.0, 1.0),
+    "new_nature_density": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "liveness_temporal_coupling": (StateVariableUnit.fraction, 0.0, 1.0),
+    "rewilding_fraction": (StateVariableUnit.fraction, 0.0, 1.0),
+    "self_organized_criticality_proximity": (StateVariableUnit.fraction, 0.0, 1.0),
+    "divergence_index": (StateVariableUnit.fraction, 0.0, 1.0),
+    "mutual_intelligibility": (StateVariableUnit.fraction, 0.0, 1.0),
+    "legibility_overhead": (StateVariableUnit.fraction, 0.0, 1.0),
+    "coordination_yield_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "delanda_territorialization": (StateVariableUnit.fraction, 0.0, 1.0),
+    "delanda_coding": (StateVariableUnit.fraction, 0.0, 1.0),
+    "purification_index": (StateVariableUnit.fraction, 0.0, 1.0),
+    "black_box_depth": (StateVariableUnit.count, 0.0, None),
+    "opp_strength": (StateVariableUnit.fraction, 0.0, 1.0),
+    "double_click_error": (StateVariableUnit.bool_, None, None),
+    "proletarianization_risk": (StateVariableUnit.fraction, 0.0, 1.0),
+    "gravitational_weight": (StateVariableUnit.fraction, 0.0, 1.0),
+    "machine_lifespan": (StateVariableUnit.years, 25.0, 100000.0),
+    "regime": (StateVariableUnit.enum, None, None),
+    "class_agency_delta": (StateVariableUnit.signed_score, -1.0, 1.0),
+    "real_virtuality_saturation": (StateVariableUnit.fraction, 0.0, 1.0),
+    "identity_composition": (StateVariableUnit.simplex, 0.0, 1.0),
+    "expulsion_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "command_function_density": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "headquarters_count": (StateVariableUnit.count, 0.0, None),
+    "business_services_share": (StateVariableUnit.fraction, 0.0, 1.0),
+    "financial_services_share": (StateVariableUnit.fraction, 0.0, 1.0),
+    "network_centrality": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "labour_polarization_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "aps_export_orientation": (StateVariableUnit.fraction, 0.0, 1.0),
+    "expulsion_index_city": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "local_time_rate": (StateVariableUnit.multiplier, 0.1, 10.0),
+    "eci": (StateVariableUnit.sigma, None, None),
+    "product_diversity": (StateVariableUnit.count, 0.0, 775.0),
+    "density_frontier": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "energy_rate_density": (StateVariableUnit.erg_s_g, 0.0, None),
+    "marginal_benefit_of_complexity": (StateVariableUnit.signed_score, None, None),
+    "psi": (StateVariableUnit.normalized_index, 0.0, None),
+    "triple_alignment_flag": (StateVariableUnit.bool_, None, None),
+    "pace_layer_mismatch_stress": (StateVariableUnit.bool_, None, None),
+    "regime_fragility_counter": (StateVariableUnit.count, 0.0, None),
 }
 
 
@@ -1039,7 +1070,11 @@ class StateVariable(BaseModel):
 
     name: str
     value: Any  # float | int | str | bool — per-variable typed
-    unit: Optional[str] = None
+    #: Closed vocabulary since 2026-09-10 (§9.2 step B). The authoritative unit
+    #: for a variable is its `STATE_VARIABLE_DOMAINS` row, which comes from the
+    #: dictionary; setting a different member here is legal but is a claim the
+    #: card has to justify in `note`.
+    unit: Optional[StateVariableUnit] = None
     #: The author's justification for THIS value — why 0.35 and not 0.5, what
     #: the number is measured against, which way it was deliberately biased.
     #: NOT the unit. Added 2026-09-10 (docs/DATA_DICTIONARY.md §9.2 step A):
@@ -1931,7 +1966,7 @@ __all__ = [
     "SpatialExtent", "EmergenceSubtype", "PolityScope", "FlowType",
     "DelandaFlow", "Commodity", "PathType", "PathMediationKind",
     "RelationType", "PressureResponse", "ConfidenceClass", "ForecastStyle",
-    "Directionality", "Materiality", "Pre1962Proxy",
+    "Directionality", "Materiality", "Pre1962Proxy", "StateVariableUnit",
     # models
     "SourceCitation", "CalibrationRecord", "PowerGeometryPosition",
     "ScalingState", "ToolSetGeneration", "OrganizationalForm",
