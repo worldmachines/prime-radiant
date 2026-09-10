@@ -56,9 +56,10 @@ description: >-
   V2.5 GAP (EmergenceSubtype): motor=pull; not applicable. pace_layer=commerce (financial
   quotation distribution is the founding impetus; culture secondary via newspaper clients).
   [STUB-commodity]: news-dispatches-transmitted is not in the Smil Commodity enum;
-  commodity=null on affected throughputs. [STUB-Bloomberg-cross-era]: Bloomberg-1981
-  is the load-bearing DM financial-data successor; card not on disk as of 2026-05-26;
-  cross-era coupling stubbed with observable_signal pending card authoring.
+  commodity=null on affected throughputs. [STUB-Bloomberg-cross-era, STALE as of
+  2026-09-10]: Bloomberg-1981 is the load-bearing DM financial-data successor; card
+  still not on disk; the stubbed cross-era coupling was declined rather than
+  authored — see DECLINED COUPLINGS below.
 
   DECLINED COUPLINGS (empty-window sweep, escalation #1, 2026-08-27). One coupling was
   removed. machine:info-substrate-print-gutenberg-1450 [content_supplier_to, window
@@ -74,6 +75,23 @@ description: >-
   newspaper-and-broadcast substrate these dispatches were printed into. Moving this edge one
   link forward along the InfoSubstrate chain makes it legal without changing a word of the
   claim.
+
+  machine:bloomberg-financial-data-1981 [substrate_provision, window 1982-null] --
+  carried at [EXTRAP] 0.65, removed 2026-09-10 (remediation R2 item 3; the edge id
+  itself ended "-stub"). The relation asserted that the Bloomberg terminal (1982)
+  adopted Reuters Monitor's real-time FX-price screen convention as its
+  foundational output format, and that Reuters Monitor (1981) established the
+  market expectation of screen-based financial data that Bloomberg inherited and
+  extended. The target resolves to no card on disk: no Bloomberg financial-data
+  card exists under machine:bloomberg-financial-data-1981 or any other id, and the
+  edge was authored as an explicit stub pending that card's creation. The one
+  temporally-live on-disk candidate found (gate_cards.py --targets
+  machine:reuters-1851) was machine:plaid-financial-data-aggregator-2013 (DM,
+  2013-open) -- refused as not plainly the one meant: Plaid aggregates consumer
+  bank-account and transaction data for fintech apps, a different function from
+  Bloomberg's professional real-time market-quotation terminal, and substituting
+  it would misrepresent what the observable_signal actually claims (a
+  quotation-screen-convention inheritance, not a banking-data-aggregation one).
 
     ## Tensions
     - kind: telos_flow_contradiction
@@ -597,33 +615,6 @@ cross_era_couplings:
       sustaining subscription OPP.
     causal_kind: structural
     wave_source: "wave1-cross-era-coupling-typology"
-
-  - id: "cross-era:reuters-substrate-provision-bloomberg-financial-data-stub"
-    target_id: "machine:bloomberg-financial-data-1981"
-    # parent_machine: DM — NOT ON DISK as of 2026-05-26; [STUB-target]
-    # Bloomberg-1981 is the load-bearing DM financial-data successor that absorbed
-    # Reuters' financial-terminal OPP after 2000. Bloomberg terminal ($25k+/yr,
-    # ~325k terminals 2023) displaced Reuters Monitor as primary FX/equity terminal.
-    # Reuters Monitor (1981) was the founding financial-terminal form; Bloomberg (1982)
-    # is the DM successor that achieved dominant market position by 2000.
-    # substrate_provision: Reuters' founding corpus of financial-quotation protocols
-    # and real-time data feeds established the market convention that Bloomberg inherited.
-    kind: substrate_provision
-    path_type: semiotic
-    temporal_window: [1982, null]
-    strength: 0.65
-    severity_scalar: 0.60
-    confidence: 0.65
-    canon_flag: "[EXTRAP]"
-    programmer_machine_id: null
-    observable_signal: >-
-      [STUB-Bloomberg-card] Bloomberg terminal (1982) adopted Reuters Monitor's real-time
-      FX-price screen convention as its foundational output format. Reuters Monitor (1981)
-      established the market expectation of screen-based financial data; Bloomberg inherited
-      and extended this substrate. [EXTRAP: Bloomberg-1981 card not yet on disk; coupling
-      confidence provisional pending card authoring and cross-card validator pass.]
-    causal_kind: structural
-    wave_source: "wave9-atlas-mm-info-stubs"
 
   - id: "cross-era:reuters-parasitic-extraction-openai-2018"
     target_id: "machine:openai-foundation-model-lab-2015"

@@ -39,6 +39,26 @@ description: >-
   slave trade) are encoded in flows_out and couplings, not in expulsion_index_city
   (which measures internal-city dynamics per Sassen).
 
+  DECLINED COUPLINGS (remediation R2 item 3, 2026-09-10). One coupling was removed.
+  machine:london-global-city-1750 [substrate_provision, window 1688-1800] -- carried at
+  [CANON] 0.72. The relation asserted that Amsterdam's financial instruments -- Bourse
+  equity-trading rules, marine insurance forms, Wisselbank clearing model, government-
+  bond market techniques -- migrated to London via Dutch capital exports (post-1688
+  Glorious Revolution), William III's court financiers, and the 1694 Bank of England
+  founding (modeled on Wisselbank), with Amsterdam providing the institutional
+  substrate the City of London built upon without Amsterdam adapting itself. The
+  target resolves to no card on disk: no "London as next-generation global city, DM
+  machine" card exists under machine:london-global-city-1750 or any other id. The
+  one on-disk candidate considered was place:london-1900 (t_active_start 1815,
+  t_active_end 1914), the only card on disk modeling London as a global-city apex --
+  refused because it fails the two-sided arrow-of-time test against this card's own
+  span: window[0] must be >= max(src.t_active_start, tgt.t_active_start) =
+  max(1602, 1815) = 1815, but this card's own t_active_end is 1750, so no window
+  start can satisfy both bounds (1815 > 1750). Amsterdam's own card ends before
+  London-as-global-city-apex begins on any on-disk timeline; no window can honestly
+  assert the two were simultaneously live under substrate_provision's "still
+  functional" test.
+
     ## Tensions
     - kind: coupling_divergence
       counterparty: machine:london-global-city-1750
@@ -809,25 +829,9 @@ couplings:
     wave_source: "wave3-braudel"
 
 # --- cross-era couplings (MM → DM forward) ---
+# DECLINED: cross-era:amsterdam-substrate-for-london-1750 removed 2026-09-10 (remediation R2
+# item 3) — see the DECLINED COUPLINGS paragraph in `description` for the full record.
 cross_era_couplings:
-  - id: cross-era:amsterdam-substrate-for-london-1750
-    target_id: machine:london-global-city-1750        # [STUB-target] London as next-generation global city (DM machine); parent_machine: DM
-    kind: substrate_provision
-    path_type: semiotic
-    temporal_window: [1688, 1800]
-    strength: 0.72
-    confidence: 0.72
-    canon_flag: "[CANON]"
-    observable_signal: >-
-      Amsterdam's financial instruments — Bourse equity-trading rules, marine insurance forms,
-      Wisselbank clearing model, government-bond market techniques — migrated to London via
-      Dutch capital exports (post-1688 Glorious Revolution), William III's court financiers,
-      and the 1694 Bank of England founding (modeled on Wisselbank); Amsterdam provided the
-      institutional substrate the City of London built upon without Amsterdam adapting itself.
-    causal_kind: structural
-    programmer_machine_id: null
-    wave_source: "wave1-cross-era-coupling-typology"
-
   - id: cross-era:amsterdam-adapted-inheritance-new-york-2026
     target_id: machine:new-york-global-city-2026      # [STUB-target] New York as functional successor DM/LM global city; parent_machine: DM
     kind: adapted_inheritance

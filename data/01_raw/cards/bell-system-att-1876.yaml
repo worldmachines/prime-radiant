@@ -73,6 +73,32 @@ description: >-
   windows may legitimately postdate the antecedent's end, rather than on
   substrate_provision. The same applies to the AWS edge.
 
+  machine:internet-bgp-routing-1989 [substrate_provision, window 1989-null] --
+  carried at [CANON-framing; EXTRAP-threshold] 0.78, removed 2026-09-10
+  (remediation R2 item 3). The relation asserted that AT&T long-distance fiber
+  corridors (built from 1980s fiber rollout) carry the majority of US internet
+  backbone traffic under BGP routing on AT&T right-of-way heritage, and that Bell
+  Labs network-reliability research influenced ARPANET design (RFC 1 cites
+  technical principles derived from Bell System research). The target resolves to
+  no card on disk: no "internet BGP routing, 1989" card exists under
+  machine:internet-bgp-routing-1989 or any other id. A targeted search
+  (gate_cards.py --targets machine:bell-system-att-1876) found only
+  machine:cloudflare-internet-middleware-2010 (earliest start 2010),
+  machine:icann-ietf-w3c-internet-governance-1998 (earliest start 1986), and
+  machine:public-interest-internet-archive-class (earliest start 1996) among
+  internet-adjacent on-disk cards, and all three postdate this machine's own
+  1984 t_active_end, so none passes the two-sided window test any better than the
+  dangling id did -- and in any case none of the three is BGP-routing-shaped, so
+  none is plainly the one meant. This is the same defect class already documented
+  above for the AWS and Linux edges: the window opens five years after this
+  machine's own death, which the substrate_provision "still functional" test
+  (research/01-ontology/cross-era-coupling-typology/findings.md §1.5) forbids, and
+  the claim -- like the Linux one -- is really a descent/inheritance claim (BGP
+  routing and the modern internet backbone inherit AT&T's right-of-way and Bell
+  Labs' research the way Linux inherits UNIX), which belongs on an
+  inheritance-family kind rather than substrate_provision, and so is not itself a
+  candidate for re-pointing under the kind this edge was authored with.
+
     ## Tensions
     - kind: coupling_divergence
       counterparty: machine:us-new-deal-admin-state-1933
@@ -557,33 +583,11 @@ couplings:
 
 # ---- cross-era couplings (MM → DM: H1 scorecard load-bearing) ----
 # Target parent_machine VERIFIED ≠ MM for all entries below.
-cross_era_couplings:
-  - id: cross-era:bell-system-substrate-provision-internet-bgp
-    target_id: machine:internet-bgp-routing-1989
-    # parent_machine: DM — VERIFIED ≠ MM
-    # Bell System's physical long-distance backbone + Bell Labs protocol research
-    # provided the substrate for inter-domain routing. The physical fiber corridors
-    # AT&T built are the same corridors that carry BGP-routed internet traffic today.
-    # Additionally Bell Labs' research into network reliability and packet switching
-    # informed ARPANET design (AT&T refused to build ARPANET but its engineers
-    # informed Roberts' design).
-    kind: substrate_provision
-    path_type: technological
-    temporal_window: [1989, null]
-    strength: 0.78
-    severity_scalar: 0.72
-    confidence: 0.72
-    observable_signal: >-
-      [EXTRAP] AT&T long-distance fiber corridors (built from 1980s fiber rollout)
-      carry the majority of US internet backbone traffic under BGP routing; these
-      physical corridors are the AT&T right-of-way heritage. Bell Labs network
-      reliability research influenced ARPANET design documentation (RFC 1 cites
-      technical principles derived from Bell System research). Physical substrate
-      dependency is [CANON]; routing-protocol intellectual lineage is [EXTRAP].
-    programmer_machine_id: null
-    canon_flag: '[CANON-framing; EXTRAP-threshold]'
-    causal_kind: structural
-    wave_source: wave1-cross-era-coupling-typology
+cross_era_couplings: []
+# DECLINED: cross-era:bell-system-substrate-provision-internet-bgp removed 2026-09-10
+# (remediation R2 item 3) — see the DECLINED COUPLINGS paragraph in `description` for
+# the full record (appended after the Linux paragraph, same pattern as the escalation-#1
+# sweep entries above it).
 
 # ---- phase snapshots (3 snapshots spanning 1876–1984) ----
 phase_snapshots:
