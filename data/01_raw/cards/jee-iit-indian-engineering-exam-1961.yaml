@@ -622,7 +622,15 @@ cross_era_couplings:
   - id: cross-era:jee-parasitic-extraction-mumbai-finance
     target_id: place:mumbai-1850-2025   # DM; ON DISK; t_active_start=1854; temporal_window=max(1961,1854)=1961
     kind: parasitic_extraction
-    relation_direction: source_to_target
+    relation_direction: target_to_source   # FLIPPED 2026-09-10 (remediation R2 item 2). The D4
+      # backfill (commit d37767b) inferred direction from t_active_start and, because this MM exam
+      # (1961) starts LATER than the Mumbai Place card (1854), made the exam the extractor. The
+      # observable_signal below says the opposite and says it plainly — "Mumbai's DM-era
+      # financial-services economy extracts the exam's quantitative-screening signal" — and the ERA
+      # ordering agrees with the prose: Mumbai is DM, the exam MM, and §11.19 pins the extractor as
+      # the newer-ERA machine. The sibling edge on this same card
+      # (cross-era:jee-parasitic-extraction-bayh-dole) already carries target_to_source for the same
+      # substance. Fixed by a field write in place, per guide §B.3.2; the edge was not relocated.
     path_type: semiotic              # the credential-signal (a high JEE rank) is what Mumbai's financial-services/quant-trading recruiting apparatus extracts, independent of the engineering competence the exam nominally certifies
     temporal_window: [1961, null]
     strength: 0.45
