@@ -725,6 +725,81 @@ STATE_VAR_ALIAS_MAP: dict[str, str] = {
 
 
 # --------------------------------------------------------------------------- #
+# §10 Per-variable declared domain (docs/DATA_DICTIONARY.md §9.3)             #
+# --------------------------------------------------------------------------- #
+
+# ``{registry name: (unit, lo, hi)}`` with ``None`` for an open bound. GENERATED
+# from the Unit and Range bullets of docs/DATA_DICTIONARY.md — regenerate with
+#
+#     uv run python scripts/gen_state_variable_domains.py
+#
+# and `tests/test_state_variable_domains.py` fails if this table and the
+# dictionary disagree, so do not hand-edit a row: edit the dictionary entry and
+# regenerate. The domains are a superset of current corpus usage by
+# construction — `--corpus` reports zero out-of-domain values across all 420
+# cards — so `_value_in_domain` below rejects nothing on disk today and its
+# whole effect is on future authoring.
+STATE_VARIABLE_DOMAINS: dict[str, tuple[str, Optional[float], Optional[float]]] = {
+    "legibility_coverage": ("fraction", 0.0, 1.0),
+    "cadastral_coverage": ("fraction", 0.0, 1.0),
+    "print_titles_per_capita": ("normalized_index", 0.0, 1.0),
+    "fiat_progress_credibility": ("fraction", 0.0, 1.0),
+    "mm_byproduct_load": ("fraction", 0.0, 1.0),
+    "narrative_coherence": ("fraction", 0.0, 1.0),
+    "excess_complexity_index": ("normalized_index", 0.0, None),
+    "pluralism_index": ("bits", 0.0, 6.0),
+    "argument_of_progress_adoption": ("fraction", 0.0, 1.0),
+    "push_fragmentation_count": ("count", 0.0, None),
+    "ontological_doubt_prevalence": ("fraction", 0.0, 1.0),
+    "zombie_persistence_index": ("fraction", 0.0, 1.0),
+    "plasticity_demand": ("normalized_index", 0.0, 1.0),
+    "heretic_density": ("fraction", 0.0, 1.0),
+    "capture_resistance_index": ("fraction", 0.0, 1.0),
+    "generative_ai_soc_proximity": ("fraction", 0.0, 1.0),
+    "new_nature_density": ("normalized_index", 0.0, 1.0),
+    "liveness_temporal_coupling": ("fraction", 0.0, 1.0),
+    "rewilding_fraction": ("fraction", 0.0, 1.0),
+    "self_organized_criticality_proximity": ("fraction", 0.0, 1.0),
+    "divergence_index": ("fraction", 0.0, 1.0),
+    "mutual_intelligibility": ("fraction", 0.0, 1.0),
+    "legibility_overhead": ("fraction", 0.0, 1.0),
+    "coordination_yield_index": ("normalized_index", 0.0, 1.0),
+    "delanda_territorialization": ("fraction", 0.0, 1.0),
+    "delanda_coding": ("fraction", 0.0, 1.0),
+    "purification_index": ("fraction", 0.0, 1.0),
+    "black_box_depth": ("count", 0.0, None),
+    "opp_strength": ("fraction", 0.0, 1.0),
+    "double_click_error": ("bool", None, None),
+    "proletarianization_risk": ("fraction", 0.0, 1.0),
+    "gravitational_weight": ("fraction", 0.0, 1.0),
+    "machine_lifespan": ("years", 25.0, 100000.0),
+    "regime": ("enum", None, None),
+    "class_agency_delta": ("signed_score", -1.0, 1.0),
+    "real_virtuality_saturation": ("fraction", 0.0, 1.0),
+    "identity_composition": ("simplex", 0.0, 1.0),
+    "expulsion_index": ("normalized_index", 0.0, 1.0),
+    "command_function_density": ("normalized_index", 0.0, 1.0),
+    "headquarters_count": ("count", 0.0, None),
+    "business_services_share": ("fraction", 0.0, 1.0),
+    "financial_services_share": ("fraction", 0.0, 1.0),
+    "network_centrality": ("normalized_index", 0.0, 1.0),
+    "labour_polarization_index": ("normalized_index", 0.0, 1.0),
+    "aps_export_orientation": ("fraction", 0.0, 1.0),
+    "expulsion_index_city": ("normalized_index", 0.0, 1.0),
+    "local_time_rate": ("multiplier", 0.1, 10.0),
+    "eci": ("sigma", None, None),
+    "product_diversity": ("count", 0.0, 775.0),
+    "density_frontier": ("normalized_index", 0.0, 1.0),
+    "energy_rate_density": ("erg/s/g", 0.0, None),
+    "marginal_benefit_of_complexity": ("signed_score", None, None),
+    "psi": ("normalized_index", 0.0, None),
+    "triple_alignment_flag": ("bool", None, None),
+    "pace_layer_mismatch_stress": ("bool", None, None),
+    "regime_fragility_counter": ("count", 0.0, None),
+}
+
+
+# --------------------------------------------------------------------------- #
 # Helper: P29 anti-pitfall message factory                                    #
 # --------------------------------------------------------------------------- #
 
@@ -981,8 +1056,9 @@ class StateVariable(BaseModel):
         rewritten = STATE_VAR_ALIAS_MAP.get(v, v)
         if rewritten not in CANONICAL_STATE_VARIABLE_NAMES:
             raise ValueError(
-                f"'{v}' is not in CANONICAL_STATE_VARIABLE_NAMES (51-name closed "
-                f"registry §10) and has no alias entry. If this is a new metric, "
+                f"'{v}' is not in CANONICAL_STATE_VARIABLE_NAMES "
+                f"({len(CANONICAL_STATE_VARIABLE_NAMES)}-name closed registry §10) "
+                f"and has no alias entry. If this is a new metric, "
                 f"add it to the registry or use one of: {sorted(CANONICAL_STATE_VARIABLE_NAMES)[:5]}..."
             )
         return rewritten
@@ -991,6 +1067,26 @@ class StateVariable(BaseModel):
     @classmethod
     def _canon(cls, v):
         return _validate_canon_flag(v)
+
+    @model_validator(mode="after")
+    def _value_in_domain(self):
+        """Check a numeric value against its variable's declared domain.
+
+        Non-numeric values (strings, bools, simplex lists) are out of scope —
+        `value` is `Any` because the registry mixes fractions, counts, enums and
+        flags — and a name with no domain row is left alone. See
+        docs/DATA_DICTIONARY.md §9.3.
+        """
+        dom = STATE_VARIABLE_DOMAINS.get(self.name)
+        if dom is None or isinstance(self.value, bool) or not isinstance(self.value, (int, float)):
+            return self
+        _unit, lo, hi = dom
+        if (lo is not None and self.value < lo) or (hi is not None and self.value > hi):
+            raise ValueError(
+                f"{self.name} = {self.value} is outside its dictionary domain "
+                f"[{lo}, {hi}]; see docs/DATA_DICTIONARY.md"
+            )
+        return self
 
 
 # --------------------------------------------------------------------------- #
@@ -1477,7 +1573,7 @@ class Machine(BaseModel):
     # --- §3.11 per-machine indices
     delanda_territorialization: Optional[Float01] = None
     delanda_coding: Optional[Float01] = None
-    black_box_depth: Optional[int] = None
+    black_box_depth: Optional[Annotated[int, Field(ge=0)]] = None
     purification_index: Optional[Float01] = None
     double_click_error: Optional[bool] = None
     opp_strength: Optional[Float01] = None
@@ -1509,7 +1605,7 @@ class Machine(BaseModel):
     scaling_state: Optional[ScalingState] = None
     power_geometry_position: Optional[PowerGeometryPosition] = None
     gawc_tier: Optional[GaWCTier] = None
-    command_function_density: Optional[float] = None
+    command_function_density: Optional[Float01] = None
     headquarters_count: Optional[int] = None
     business_services_share: Optional[Float01] = None
     financial_services_share: Optional[Float01] = None
@@ -1807,6 +1903,7 @@ __all__ = [
     # constants
     "SCHEMA_VERSION",
     "CANONICAL_STATE_VARIABLE_NAMES",
+    "STATE_VARIABLE_DOMAINS",
     "STATE_VAR_ALIAS_MAP",
     "DIRECTION_SENSITIVE_COUPLING_KINDS",
     "COUPLING_KIND_ACTIVE_ROLE",

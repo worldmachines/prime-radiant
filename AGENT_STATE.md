@@ -4,20 +4,21 @@
 separate commits on this branch, full suite green after each.
 
 ## DONE
-- (nothing yet)
+- Commit 1 (D1) `fdb06c9` — LadybugDB pilot deleted; checks salvaged to
+  `src/prime_radiant/checks.py` + `_gate.py` + `tests/test_checks.py`.
+  Suite 1711 passed, 3 skipped, 1 xfailed.
 
 ## IN PROGRESS
-- Commit 1 (D1): delete the LadybugDB pilot, salvage `graph/python_checks.py` →
-  `src/prime_radiant/checks.py` + `src/prime_radiant/_gate.py`.
+- Commit 2 (D3) — applied and green (1747 passed, 3 skipped, 1 xfailed), not yet committed.
 
 ## NEXT
-1. D1 commit.
-2. D3 commit (§9.1, §9.3, §9.6 of `docs/DATA_DICTIONARY.md` only).
-3. D4 commit (`scripts/backfill_coupling_direction.py`).
+1. Commit D3.
+2. D4: `uv run python scripts/backfill_coupling_direction.py` (dry run first), verify
+   round-trip / gate / bootstrap_aliases / ingest e2e / DuckDB non-null count, commit.
+3. Delete this file in the final commit.
 
 ## HOW TO RESUME
 - `uv sync` if `.venv` is missing.
-- Tests: `CF_AI_TOKEN="" CLOUDFLARE_ACCOUNT_ID="" ANTHROPIC_API_KEY="" OPENAI_API_KEY="" uv run pytest`
-  (baseline 1718 passed, 2 skipped, 1 xfailed).
-- Read the brief context in `docs/PLAN_PROVENANCE_AND_GRAPH.md` §6 and
-  `docs/DATA_DICTIONARY.md` §9.1/§9.3/§9.6.
+- Tests: `CF_AI_TOKEN="" CLOUDFLARE_ACCOUNT_ID="" ANTHROPIC_API_KEY="" OPENAI_API_KEY="" uv run pytest`.
+- Regenerate the domain table: `uv run python scripts/gen_state_variable_domains.py`
+  (`--check` for drift, `--corpus` to scan the cards).
