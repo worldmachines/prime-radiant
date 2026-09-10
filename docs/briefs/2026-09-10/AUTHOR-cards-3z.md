@@ -45,7 +45,7 @@ LM: `swadeshi-postdevelopment-india-class` (1905–), `community-radio-india-cla
 `ubuntu-cooperatives-southern-africa-class` (1988–), `mutual-aid-network-scale-class` (2020–),
 `mutual-aid-protocol-extension-class` (2018–), `agroforestry-cooperative-class` (2001–).
 DM: `indian-aanganwadi-childcare-1975` (1975–).
-Places: none matching this cluster on disk — check `grep -l '^is_place: true' data/01_raw/cards/*.yaml` before coupling to a `place:`.
+Places on disk (era, window): `place:amsterdam-1650` (MM 1602–1750), `place:johannesburg-1886-2025` (DM 1886–null), `place:lagos-2000-2025` (DM 2000–null), `place:lisbon-1500-1580` (MM 1500–1580), `place:london-1900` (MM 1815–1914), `place:mumbai-1850-2025` (DM 1854–null), `place:new-york-city-2000` (DM 1975–null). Any other `place:` must be checked with `grep -l '^is_place: true' data/01_raw/cards/*.yaml`.
 Verify any *other* target's era from its file, never from the date suffix. `ls data/01_raw/cards/`
 before assuming absence. A family-(1) kind needs genuine co-liveness; a DEAD target admits only
 family-(2) kinds (inheritance / `structural_homology`) or DECLINED prose. Palmares (1605–1694) is
