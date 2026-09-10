@@ -58,7 +58,10 @@ worktree; `meta-supervisor-prompt.md` MODE=AUTHOR + **Live patches** verbatim in
 dispatch; Sonnet authors via the Agent tool, `model: sonnet`, ≤2 concurrent, no worktree isolation,
 absolute worktree path given; order palmares + jamaica, then saramaccan + underground-railroad, then
 INC; pin every citation with `scripts/snapshot_sources.py` (Wikipedia `--wikipedia`, URL/DOI, PDF,
-`--wayback` for dead links; historiography will lean on print monographs — those leave the pin fields
+the Wayback fallback is AUTOMATIC on 403/429/5xx and connection errors — there is no `--wayback`
+flag; it does NOT fire on HTTP 202 placeholders or a 200 that extracts to no text, so for those try
+one alternative canonical URL, then leave unpinned with the command + status in `notes`;
+historiography will lean on print monographs — those leave the pin fields
 unset with a `notes` reason, never a fabricated `oldid`/DOI/hash); the `Commodity` enum has no
 "enslaved persons" or "escaped persons" member — use `commodity: null` + inline `[STUB]` and log the
 gap once in the surfaces file; `parasitic_extraction` only where the newer machine extracts from the
