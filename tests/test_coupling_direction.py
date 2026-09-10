@@ -347,3 +347,29 @@ def test_symmetric_kind_is_excluded_by_construction():
         CrossEraCouplingKind.mutualistic_coupling.value
         not in DIRECTION_SENSITIVE_COUPLING_KINDS
     )
+
+
+def test_the_two_v0_2_kinds_are_classified_opposite_ways():
+    """SMOKE-REPORT-3w §C3, added 2026-09-10 — and they are not the same shape.
+
+    `structural_homology` is a resemblance between machines that never act on
+    each other, so it is symmetric (direction meaningless) and exempt from the
+    gate's co-liveness window check. `signal_arbitrage` is asymmetric (someone
+    is the arbitrageur) and DOES require the signal to be live, so it is
+    direction-sensitive and stays in family (1). Getting either backwards would
+    silently reinstate the failure each kind was added to fix.
+    """
+    from prime_radiant._gate import is_inheritance_family
+
+    homology = CrossEraCouplingKind.structural_homology.value
+    arbitrage = CrossEraCouplingKind.signal_arbitrage.value
+
+    assert homology not in DIRECTION_SENSITIVE_COUPLING_KINDS
+    assert is_inheritance_family(homology) is True          # family (2c): exempt
+
+    assert arbitrage in DIRECTION_SENSITIVE_COUPLING_KINDS
+    assert "arbitrageur" in COUPLING_KIND_ACTIVE_ROLE[arbitrage]
+    assert is_inheritance_family(arbitrage) is False        # family (1): co-liveness
+
+    # the intra-era twin keeps its own classification
+    assert is_inheritance_family("parallel_class") is False

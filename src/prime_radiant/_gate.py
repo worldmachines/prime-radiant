@@ -82,9 +82,9 @@ def try_gate_module() -> Optional[ModuleType]:
 
 #: Family (2a): kinds whose NAME carries one of these tokens.
 DEFAULT_EXEMPT_TOKENS: tuple[str, ...] = ("inherit", "descend", "succeed", "successor")
-#: Family (2b): name-invisible template / membership / lineage kinds, plus the
-#: (2a) spellings the gate lists explicitly. Mirrors
-#: ``gate_cards.INHERITANCE_FAMILY_KINDS`` exactly.
+#: Families (2b) and (2c): name-invisible template / membership / lineage kinds
+#: and non-interacting kinds, plus the (2a) spellings the gate lists explicitly.
+#: Mirrors ``gate_cards.INHERITANCE_FAMILY_KINDS`` exactly.
 DEFAULT_EXEMPT_KINDS: tuple[str, ...] = (
     "adapted_inheritance",
     "hostile_inheritance",
@@ -98,6 +98,7 @@ DEFAULT_EXEMPT_KINDS: tuple[str, ...] = (
     "modelled_on",
     "tool_set_evolution_of",
     "instance_of",
+    "structural_homology",  # (2c), 2026-09-10
 )
 
 

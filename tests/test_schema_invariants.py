@@ -274,11 +274,21 @@ def test_neg_09_lineage_cycle_cross_card():
         validate_card_collection([a, b])
 
 
-def test_neg_10_class_card_false_without_class_parent_id():
-    """Rule §12.1.12 — class_card=false ⟹ class_parent_id required."""
+def test_class_card_false_without_class_parent_id_is_legal():
+    """Rule §12.1.12, RELAXED 2026-09-10 (SMOKE-REPORT-3w §A3).
+
+    This was `test_neg_10`: `class_card=false` used to require a
+    `class_parent_id`. It forced an author with a singular machine and no class
+    card on disk to write `class_card: true`, which made the field mean "has a
+    class parent on disk" rather than "is a class". An instance with no parent
+    is now the correct encoding for that case.
+    """
     _suppress_warns()
-    with pytest.raises(ValidationError, match=r"class_parent_id"):
-        _build_card(_mm_card(class_card=False))
+    card = _build_card(_mm_card(class_card=False))
+    assert card.class_card is False and card.class_parent_id is None
+    # the back-reference still round-trips when the class card DOES exist
+    parented = _build_card(_mm_card(class_card=False, class_parent_id="machine:x-class"))
+    assert parented.class_parent_id == "machine:x-class"
 
 
 def test_neg_11_state_variable_name_not_in_registry():

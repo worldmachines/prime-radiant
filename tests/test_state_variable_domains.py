@@ -212,7 +212,7 @@ def test_in_domain_values_are_accepted(name, value):
     ("psi", -0.1),
     ("black_box_depth", -1),
     ("product_diversity", 776),
-    ("machine_lifespan", 24),
+    ("machine_lifespan", 0),      # floor lowered 25 -> 1 on 2026-09-10 (§A2)
     ("machine_lifespan", 100001),
 ])
 def test_out_of_domain_values_are_rejected(name, value):

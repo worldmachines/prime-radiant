@@ -1035,9 +1035,11 @@ entry); the audit's `location` column separates them.
   (c) the mean instance lifetime (`implementation_notes.md` §V2.1 lines 358–369 proposes splitting
   into `class_lifespan_estimate` + derived `elapsed_years`). Dominant corpus usage is (a).
 - **Unit**: `years`
-- **Range**: `schema.py` enforces [25, 100,000] on the Machine field (v0.1's [100, 100,000] floor
-  was relaxed for DM platforms); the 53 `state_variables[]` entries hold [90, 400]
-- **Normalisation rule**: Raw years. **Declare `normalization_range: [25, 100000]`** if authored as an
+- **Range**: `schema.py` enforces [1, 100,000] on the Machine field (v0.1's [100, 100,000] floor was
+  relaxed to 25 for DM platforms, and to 1 on 2026-09-10 — the 25 was floor-fitting short-lived
+  machines: SMOKE-REPORT-3w §A2, Medellin 1976–1993 = 17); the 53 `state_variables[]` entries hold
+  [90, 400]
+- **Normalisation rule**: Raw years. **Declare `normalization_range: [1, 100000]`** if authored as an
   entry — none of the 53 does, and although the name is not in `CANONICAL_23`, any future embedding
   would clamp them to 1.0.
 - **Direction**: Higher = longer expected life; the secular trend is downward across eras.

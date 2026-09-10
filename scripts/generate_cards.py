@@ -775,7 +775,8 @@ CLOSED ENUMS for this stage (never invent a value):
 {SOURCE_SPEC}
 
 NUMERIC BOUNDS:
-  machine_lifespan: int, 25..100000 (institutional-form lifespan in years)
+  machine_lifespan: int, 1..100000 (institutional-form lifespan in years; short-lived
+                    machines are normal -- do NOT round up to reach a floor)
   gravitational_weight, delanda_*, purification_index, opp_strength, confidence: 0.0..1.0
   t_active_end MUST be > t_active_start when set; use null for still-active.
 
@@ -867,11 +868,14 @@ B) `cross_era_couplings` — ERA-SPANNING edges. Target MUST be in a different
    era than {seed.era}.
    id, target_id, kind, path_type, temporal_window, strength, confidence,
    observable_signal, programmer_machine_id, canon_flag, causal_kind, wave_source
-   `kind` is CLOSED (CrossEraCouplingKind, 10 values):
+   `kind` is CLOSED (CrossEraCouplingKind, 12 values):
      zombie_dependency, adapted_inheritance, hostile_inheritance,
      parasitic_extraction, substrate_provision, sublimation_coupling,
      black_hole_dependency, withholds_from, tool_set_evolution_of,
-     mutualistic_coupling
+     mutualistic_coupling, structural_homology, signal_arbitrage
+     structural_homology = built the same way, no interaction (the cross-era
+       twin of intra-era parallel_class); signal_arbitrage = prices/times
+       against a signal the other emits WITHOUT depending on it.
    `path_type` is CLOSED and REQUIRED, orthogonal to kind:
      corporeal, technological, semiotic, energetic
    `strength` and `confidence` are REQUIRED (0.0-1.0).

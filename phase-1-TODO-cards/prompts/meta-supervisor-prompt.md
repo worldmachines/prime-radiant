@@ -451,6 +451,37 @@ MUST ride in every dispatch prompt's constraints block:
   — `normalized_index`, [0, 1], authored by comparison with named siblings, with that comparison
   written into `note`. The 35 pre-split entries were all the index; a [0,1] value on
   `energy_rate_density` is now a defect, not a convention.
+- **`machine_lifespan`'s floor is 1, not 25** (2026-09-10, SMOKE-REPORT-3w §A2). Short-lived machines
+  are normal — criminal organisations, ephemeral platforms, wartime agencies, single-programme
+  institutions. **Never round a lifespan up to clear a floor.** The Medellín Cartel card carried 25
+  for a machine that ran 1976–1993 and said so in a comment; that is a 47% error the schema forced.
+  If the honest number is 3, write 3.
+- **An instance with no class card on disk sets `class_card: false` and `class_parent_id: null`**
+  (§12.1.12, relaxed 2026-09-10, SMOKE-REPORT-3w §A3). The old rule required a parent whenever
+  `class_card` was false, so an author with a plainly singular machine and no class card to point at
+  had to write `class_card: true` — which is why 274 of 424 cards say `true` with an id that carries
+  no `-class` suffix. Do **not** author a stub class card just to have something to point at, and do
+  not flip an existing card's `class_card` in passing. For a new card: is this card about a TYPE of
+  machine (`true`) or one named machine (`false`)? Answer that, and set `class_parent_id` only if the
+  class card genuinely exists on disk.
+- **Two new `CrossEraCouplingKind` values — check them before you decline an edge** (2026-09-10,
+  SMOKE-REPORT-3w §C3; four consecutive sessions lost real edges for want of them, and a declined
+  edge leaves no trace outside prose). `structural_homology`: two machines in different eras built
+  the same way that do NOT interact — the cross-era twin of intra-era `parallel_class`. Symmetric, so
+  no `relation_direction`, and its `temporal_window` is the span over which the resemblance holds,
+  not a co-liveness period. `signal_arbitrage`: one machine prices, times or routes against a signal
+  another emits WITHOUT depending on it (hawala settling against the official rate it is escaping) —
+  asymmetric, so set `relation_direction` with the arbitrageur as the active party, and the window IS
+  a co-liveness period because you cannot price against a rate nobody is publishing.
+- **`psi` and `triple_alignment_flag` are BLOCKED — do not author either** (`docs/DATA_DICTIONARY.md`
+  §9.7; no schema change, this is an authoring block, and it is still a block after the 2026-09-10
+  remediation). Both firing rules are stated relative to a polity's historical PSI peak and no model
+  has a field for it; the coining briefs also disagree on the multiplier (Turchin 0.75, Perez 0.60),
+  and `triple_alignment_flag`'s name promises three conjuncts where its formula has two. Neither name
+  is on any card today, so nothing breaks — and nothing should start. They unblock when a
+  `polity_peak` (or rolling-median baseline) field exists, one multiplier is chosen, and the third
+  leg is either written into the predicate or the flag is renamed. (`pace_layer_mismatch_stress`,
+  which 420 cards do carry, is unaffected.)
 - **Every card's `description` MUST carry a `DISTINCT FROM` banner** (`gate_cards.py` check 9 —
   it HARD-FAILS a card whose `description` does not contain the literal string `DISTINCT FROM`,
   and the pre-commit hook blocks the commit). Grammar the corpus uses: one paragraph per nearest
