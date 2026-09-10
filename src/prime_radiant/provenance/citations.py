@@ -190,6 +190,105 @@ def wikipedia_lang_from_url(url: Optional[str]) -> str:
 
 
 # --------------------------------------------------------------------------- #
+# Near-miss titles (decision D2 pass (ii))                                    #
+# --------------------------------------------------------------------------- #
+#
+# 25 citations survived the Wikipedia backfill with a title that is a near-miss
+# of a real article — ``History of Coffee`` for ``History of coffee``, ``William
+# Farr (statistician)`` for ``William Farr`` (docs/PROVENANCE.md §6). Search can
+# suggest the article, but a search hit is not evidence that two titles name the
+# same work: ``list=search`` will happily return *something* for any string, and
+# accepting the top hit on its own would pin the corpus to whatever Wikipedia's
+# relevance ranking liked that day.
+#
+# So the suggestion has to pass a test that a *human* would recognise as "the
+# same title, written differently", and only two differences qualify:
+#
+#   1. **Case.** MediaWiki titles are case-sensitive after the first letter, so
+#      ``History of Coffee`` misses ``History of coffee`` by one capital.
+#   2. **A trailing parenthetical.** ``William Farr (statistician)`` is the cited
+#      title plus a qualifier the author added; the article is ``William Farr``.
+#
+# Anything else — a different word, a reordering, a plural, a longer or shorter
+# title — is a judgement call about whether two works are the same work, and is
+# refused and listed. The other accepted resolution is the unambiguous one: the
+# cited title exists *as a redirect*, and the wiki itself says where it points.
+
+_TITLE_PUNCT = re.compile(r"[‐-―‘’“”]")
+
+
+def _fold_title(title: str) -> str:
+    """A title reduced to what may differ without changing which work it names."""
+    s = _TITLE_PUNCT.sub(lambda m: "-" if m.group(0) <= "―" else "'", title or "")
+    s = s.replace("_", " ")
+    return " ".join(s.split()).casefold()
+
+
+def _strip_trailing_parenthetical(title: str) -> str:
+    m = _TRAILING_PAREN.search(title or "")
+    return (title[: m.start()].rstrip() if m else title or "")
+
+
+def titles_match(cited: str, candidate: str) -> bool:
+    """True iff ``candidate`` is ``cited`` up to case and a trailing parenthetical.
+
+    Deliberately narrow — see the comment block above. The parenthetical may be
+    dropped from either side, so both ``William Farr (statistician)`` →
+    ``William Farr`` and the reverse are accepted, but nothing else is.
+    """
+    a, b = _fold_title(cited), _fold_title(candidate)
+    if a == b:
+        return True
+    a_bare = _fold_title(_strip_trailing_parenthetical(cited))
+    b_bare = _fold_title(_strip_trailing_parenthetical(candidate))
+    return bool(a_bare) and bool(b_bare) and (a_bare == b or a == b_bare or a_bare == b_bare)
+
+
+@dataclass(frozen=True)
+class NearMissResolution:
+    """What (if anything) a near-miss title resolves to, and on what evidence."""
+
+    title: Optional[str] = None
+    how: str = ""            # "redirect" | "search" — how the title was reached
+    hit: Optional[str] = None    # the search hit considered, matched or not
+    reason: str = ""         # why nothing was accepted
+
+    @property
+    def ok(self) -> bool:
+        return self.title is not None
+
+
+def resolve_near_miss(cited_title: str, wiki: Any, *, lang: str = "en") -> NearMissResolution:
+    """Resolve a title that did not fetch, or say why it cannot be resolved.
+
+    Two accepted routes, in order: the wiki says the cited title is a redirect
+    (then the target is the article, full stop), or ``list=search``'s top hit
+    passes :func:`titles_match`. Everything else is refused — the caller lists
+    the pair for a human, and pins nothing.
+    """
+    try:
+        target = wiki.redirect_target(cited_title, lang)
+    except Exception as e:  # noqa: BLE001 - a lookup failure is not a resolution
+        return NearMissResolution(reason=f"redirect lookup failed: {type(e).__name__}: {e}")
+    if target:
+        return NearMissResolution(title=target, how="redirect", hit=target)
+    try:
+        hits = wiki.search(cited_title, lang, limit=1)
+    except Exception as e:  # noqa: BLE001
+        return NearMissResolution(reason=f"search failed: {type(e).__name__}: {e}")
+    if not hits:
+        return NearMissResolution(reason="no search result")
+    hit = hits[0]
+    if titles_match(cited_title, hit):
+        return NearMissResolution(title=hit, how="search", hit=hit)
+    return NearMissResolution(
+        hit=hit,
+        reason=f"top search hit {hit!r} is not {cited_title!r} up to case and a "
+               f"parenthetical — needs a human to name the article",
+    )
+
+
+# --------------------------------------------------------------------------- #
 # URL / DOI identity (decision D2 pass (i))                                   #
 # --------------------------------------------------------------------------- #
 #

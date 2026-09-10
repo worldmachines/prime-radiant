@@ -9,8 +9,8 @@ Branch: `worktree-agent-a26d55eb68a6c265c`. Baseline on main with credentials bl
 
 ## DONE
 
-**Commit 1 — pass (i), URL/DOI pins** (this commit; hash recorded in the next chunk).
-Full suite: 1801 passed, 3 skipped, 1 xfailed. Paths:
+**Commit 1 — pass (i), URL/DOI pins** — `bfa3a93`. Full suite: 1801 passed, 3 skipped,
+1 xfailed. Paths:
 
 - `src/prime_radiant/provenance/citations.py` — added `url_doi_target` / `UrlDoiTarget` /
   `UrlDoiScan` / `identifiers_in_text` / `trim_identifier` / `normalise_doi` / `snapshot_target`;
@@ -32,15 +32,20 @@ Run result: 44 candidates / 40 pinned across 12 cards / 7 skipped; 32 distinct t
 
 ## IN PROGRESS
 
-**Commit 2 — the 25 near-miss Wikipedia titles.** The resolution rule is written and lifted
-out to `…/scratchpad/d2/c2_{citations,fetch}.py.part` so commit 1 could land clean; restore
-with `uv run python …/scratchpad/d2/split_c2.py restore`. Still to do: the `--near-miss` mode
-in `scripts/pin_wikipedia_citations.py`, its tests, and the live run.
+**Commit 2 — the 25 near-miss Wikipedia titles** (this commit; hash recorded in the next chunk).
+`--near-miss` on `scripts/pin_wikipedia_citations.py`; the rule is
+`provenance.citations.titles_match` / `resolve_near_miss` plus
+`WikipediaFetcher.redirect_target` / `.search`. Tests: `tests/provenance/test_near_miss.py` +
+fixture `tests/provenance/fixtures/near_miss_cards/`; `StubSession` in `conftest.py` now answers
+`action=query` (search + redirects). Docs: `docs/PROVENANCE.md` §6.2.
 
-The 25 citations are 5 distinct titles (scan: `…/scratchpad/d2/nearmiss_scan.py`):
-`Aquaculture (FAO SOFIA data aggregate)` x3, `General Register Office (United Kingdom)` x7,
-`History of Coffee` x7, `Joseph Bazalgette (eng. history synthesis)` x1,
-`William Farr (statistician)` x7.
+Live run: 17 of 25 citations pinned across 3 cards, 8 refused.
+`History of Coffee` → `History of coffee` (7), `William Farr (statistician)` → `William Farr` (7),
+`Aquaculture (FAO SOFIA data aggregate)` → `Aquaculture` (3);
+refused: `General Register Office (United Kingdom)` (top hit `Register office (United Kingdom)`, 7)
+and `Joseph Bazalgette (eng. history synthesis)` (no search result, 1).
+Store 163 → 165 snapshots, 5.08 → 5.20 MB. gate exit 0; `--verify` 80/80 corpus-wide;
+no alias drift.
 
 ## NEXT
 

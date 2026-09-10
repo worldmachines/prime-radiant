@@ -40,8 +40,22 @@ PAGES = {
     "Quakers": ("Religious Society of Friends", 1001, ARTICLE_HTML, "Quakers", {}),
     "History of Widgets": ("History of widgets", 5151, ARTICLE_HTML, "History of Widgets", {}),
     "Mercury": ("Mercury", 7777, "<p>Mercury may refer to:</p>", None, {"disambiguation": ""}),
+    "History of widget society": ("History of widget society", 6060, ARTICLE_HTML, None, {}),
 }
 REVISIONS = {4242: "Widget society", 1001: "Religious Society of Friends", 1003: "Napoleonic Code"}
+
+# --- the near-miss lookup surface (decision D2 pass (ii)) ------------------- #
+# ``action=query&redirects=1``: titles that exist only as redirects.
+REDIRECT_TITLES = {"Widget Guild": "Widget society"}
+# ``action=query&list=search``: what the search engine suggests for a title that
+# does not resolve. "Sprocket" is the important one — a plausible-looking hit
+# that names a different work, which the matcher must refuse.
+SEARCH_RESULTS = {
+    "History of Widget Society": ["History of widget society"],
+    "Widget Society (industrial)": ["Widget society"],
+    "Sprocket": ["Widget society"],
+    "Nothing At All": [],
+}
 
 
 class StubResponse:
@@ -76,6 +90,8 @@ class StubSession:
     def get(self, url, params=None, headers=None, timeout=None, allow_redirects=True):
         self.calls.append({"url": url, "params": dict(params or {})})
         params = params or {}
+        if params.get("action") == "query":
+            return self._query(url, params)
         if params.get("action") != "parse":
             return StubResponse(status=404, text="not found", content_type="text/plain", url=url)
         if "oldid" in params:
@@ -94,6 +110,18 @@ class StubSession:
         if redirect_from:
             parse["redirects"] = [{"from": redirect_from, "to": resolved}]
         return StubResponse({"parse": parse}, url=url)
+
+    def _query(self, url, params):
+        """``list=search`` and the ``redirects=1`` resolution the near-miss pass uses."""
+        if params.get("list") == "search":
+            hits = SEARCH_RESULTS.get(params.get("srsearch"), [])
+            return StubResponse({"query": {"search": [{"title": h} for h in hits]}}, url=url)
+        title = params.get("titles")
+        query = {"pages": [{"title": title}]}
+        target = REDIRECT_TITLES.get(title)
+        if target:
+            query["redirects"] = [{"from": title, "to": target}]
+        return StubResponse({"query": query}, url=url)
 
 
 class RouteSession:

@@ -133,6 +133,7 @@ uv run python scripts/snapshot_sources.py --rebuild-index
 # The mechanical Wikipedia backfill (already run once — see §6)
 uv run python scripts/pin_wikipedia_citations.py --dry-run --report /tmp/plan.json
 uv run python scripts/pin_wikipedia_citations.py --limit 20
+uv run python scripts/pin_wikipedia_citations.py --near-miss      # resolve near-miss titles (§6.2)
 
 # The URL/DOI backfill — citations that already write down an identifier (§6.1)
 uv run python scripts/pin_url_doi_citations.py --dry-run --report /tmp/plan.json
@@ -178,7 +179,7 @@ dashes and Unicode compatibility forms, for spans copied out of a rendered page)
 
 Bodies, sidecars and `index.jsonl` are all in git. After the Wikipedia backfill the store was
 **111 snapshots, 2.9 MB** (2.86 MB bodies, 63 KB sidecars) — plain text, which packs well; after
-session 3.w's authoring and the D2 URL/DOI pass (§6.1) it is **163 snapshots, 5.1 MB**.
+session 3.w's authoring and the D2 passes (§6.1, §6.2) it is **165 snapshots, 5.2 MB**.
 
 Why commit the bodies rather than gitignore them:
 
@@ -253,7 +254,7 @@ Skipped rather than guessed:
   and composite authors (`Wikipedia / ACP`, `Wikipedia contributors / Army University Press`).
 - **25** whose derived title does not resolve to an article (`History of Coffee`, `William Farr
   (statistician)`, `General Register Office (United Kingdom)`, …). These are near-misses on
-  capitalisation or disambiguator; fixing them needs a human to name the right article.
+  capitalisation or disambiguator; **17 of the 25 are now resolved** — see §6.2.
 
 The write path never re-serialises a card. `provenance/yaml_edit.py` uses `yaml.compose` to locate
 each citation mapping and its style (block vs flow, read from the node, never inferred from
@@ -292,6 +293,28 @@ The identifier must be *written in the card* — no title is looked up and no ho
 
 Everything else in the corpus — books, papers and agency reports with no identifier on the page —
 is out of scope by decision D2 and is not reported as "skipped": it was never a candidate.
+
+### 6.2 The near-miss titles (decision D2 pass (ii), 2026-09-10)
+
+`pin_wikipedia_citations.py --near-miss` gives a title that comes back missing one second chance:
+the wiki's own redirect target if the cited title is a redirect, otherwise the `list=search` top
+hit — **accepted only if that hit is the cited title up to case and a trailing parenthetical**
+(`provenance.citations.titles_match`). Search suggests; it never decides. A hit that differs by a
+word, an order or a qualifier is a judgement about whether two works are the same work, and is
+refused and listed with its pair.
+
+| cited title | outcome |
+|---|---|
+| `History of Coffee` | → **`History of coffee`** (search; case only) — 7 citations |
+| `William Farr (statistician)` | → **`William Farr`** (search; parenthetical) — 7 citations |
+| `Aquaculture (FAO SOFIA data aggregate)` | → **`Aquaculture`** (search; parenthetical) — 3 citations |
+| `General Register Office (United Kingdom)` | **refused** — top hit `Register office (United Kingdom)` is a different article. The right one is almost certainly `General Register Office`, but naming it is a human's call, not the matcher's. 7 citations |
+| `Joseph Bazalgette (eng. history synthesis)` | **refused** — no search result at all; the parenthetical is a note about *our* synthesis, so the citation needs re-authoring rather than resolving. 1 citation |
+
+**17 citations pinned across 3 cards, 8 left for a human**; store 163 → 165 snapshots, 5.08 → 5.20 MB.
+Re-fetching `William Farr` (already in the store from a citation that spelled it correctly) landed
+on the same `sha256` under `EXTRACTOR_VERSION` `"2"` as it had under `"1"` — the compatibility claim
+in §2, checked by accident and passed.
 
 ---
 
