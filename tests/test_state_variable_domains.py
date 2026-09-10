@@ -167,7 +167,9 @@ def test_the_energy_rate_density_split_held():
             elif sv.get("name") == "throughput_intensity_index":
                 index.append(sv)
     assert absolute == [], f"[0,1] indices left on the physical name: {absolute}"
-    assert len(index) == 35
+    # 35 entries were re-pointed by the R1 migration; new cards may add more (3.aa NAACP was the
+    # first). The guard is that none went missing, not a frozen census.
+    assert len(index) >= 35
     assert all(0.0 <= sv["value"] <= 1.0 for sv in index)
     assert {sv.get("unit") for sv in index} <= {None, "normalized_index"}
 
