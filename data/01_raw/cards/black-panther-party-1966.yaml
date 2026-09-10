@@ -1,0 +1,1561 @@
+# Machine Card — Black Panther Party (BPP), 1966-1982
+# Bucket: session 3.ab, cluster §1.7.j Subaltern / resistance / liberation
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (single named organisation) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "urban armed self-defense + survival-program" class card
+#   exists on disk to point at; per the live patch, an instance with no class card sets
+#   class_card:false and class_parent_id:null rather than authoring a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/naacp-civil-rights-1909.yaml and
+#   data/01_raw/cards/african-national-congress-anc-1912.yaml — same MM instance shape, same
+#   DISTINCT FROM / DECLINED COUPLINGS / Tensions conventions, prior session. Also read for the
+#   armed-autonomy contrast: data/01_raw/cards/jamaica-maroons-windward-leeward-class.yaml.
+#
+# CENTRAL CLAIM (the structural point of this card): this machine has a visible signature (the
+#   gun — openly-carried firearms, police-monitoring "copwatch" patrols, the 1967 Sacramento
+#   Capitol protest) but its actual sustained material throughput is the SURVIVAL PROGRAMS — the
+#   Free Breakfast for Children Program (20,000 children fed in the 1968-69 school year alone,
+#   per the party's own claim) and free medical clinics (eventually operating in 13 places
+#   nationally), alongside clothing distribution, sickle-cell testing, prisoner-family
+#   transportation, and a full-time school (the Intercommunal Youth Institute / Oakland
+#   Community School). [CANON] "COINTELPRO also aimed to dismantle the Black Panther Party by
+#   targeting their social/community programs, including its Free Breakfast for Children program,
+#   whose success had served to 'shed light on the government's failure to address child poverty
+#   and hunger — pointing to the limits of the nation's War on Poverty'." [Wikipedia, Black
+#   Panther Party, retrieved 2026-09-10] The FBI's OWN targeting logic is the clearest evidence
+#   for this card's central claim: COINTELPRO did not treat the guns as the organisation's load-
+#   bearing output — it treated the breakfast program that way, and targeted it accordingly. A
+#   machine whose visible signature is the gun but whose actual sustained material output is
+#   meals served and patients screened is a genuinely different machine from either a litigation
+#   machine (machine:naacp-civil-rights-1909) or a treaty-secured armed-autonomy polity
+#   (machine:jamaica-maroons-windward-leeward-class) — see the `throughput_intensity_index` state
+#   variable and the three distinct `[STUB-commodity-enum-gap]` throughputs below, which make the
+#   point mechanically legible.
+#
+# PHASE-SNAPSHOT vs LINEAGE-BREAK CALL (guide §B.2): this machine spans 16 years (1966-1982).
+#   Tested against the five discrimination-rule criteria: (1) input categories — founding-coalition
+#   recruitment, doctrinal publication (the Ten-Point Program), and community-donated resources for
+#   the survival programs stay recognisable start to end; NOT a break. (2) substrate set —
+#   {corporeal, social, semiotic} throughout: the armed component, the survival-program physical
+#   plant (clinics, the school), and the Ten-Point Program/newspaper doctrine are present from 1967
+#   onward and never drop out; NOT a break. (3) machine_type — corporeal throughout (a machine WITH
+#   real physical plant — clinics, a school building, weapons, a printing operation — unlike
+#   machine:naacp-civil-rights-1909's purely incorporeal litigation-strategy form); NOT a break.
+#   (4) coupling typology — a genuine internal reorganisation occurs after the 1971 Newton/Cleaver
+#   split (Oakland-centered survival-program-and-electoral body vs. an Algiers-based International
+#   Section/Black Liberation Army splinter), but the SAME organisation (the Newton-led Oakland body)
+#   persists continuously under the same legal name and Central Committee structure through 1982;
+#   arguably 1 of 5 at most. (5) DeLanda coding — the Ten-Point Program, the "Serve the People"
+#   survival-program doctrine, and the Central Committee/chapter grammar are recognisable across the
+#   whole span; NOT a break. At most 1 of 5 criteria breaks, below the >=2 threshold, and
+#   `output_category_replacement` does not fire alone either. Conclusion: ONE card, four
+#   `phase_snapshots` carrying the trajectory. `successor_of` stays empty; no lineage fields set.
+#   The 1971 Cleaver-led International Section / Black Liberation Army split is NOT authored as a
+#   lineage break on THIS card — the BLA has no card of its own on disk, and this card does not
+#   invent one; it is treated below as organisational-history content and as the subject of a
+#   `heretic_incubation` Tension, never as a coupling target_id.
+#
+# SOURCING NOTE: every fact below is drawn from the fetched-and-snapshotted Wikipedia articles
+#   listed in `sources`, not from the dispatch brief (which per instruction is never a citable
+#   source or a fact authority). Two corrections against the dispatch brief's own unsourced leads:
+#   (1) the brief lists "the killing of Fred Hampton" without Mark Clark; both men were killed in
+#   the same December 4, 1969 Chicago Police raid, and this card names both. (2) the brief
+#   describes "a Newton/Cleaver split in the early 1970s" as vague; the sourced record dates it
+#   precisely to January-February 1971 (Newton's expulsion of Geronimo Pratt and others in January
+#   1971; Cleaver's public break and expulsion from the Central Committee in February 1971), and
+#   this card uses the precise dates. No outright factual error was found in the brief's leads
+#   (founding, Ten-Point Program, patrols, breakfast/clinics, COINTELPRO, Hampton, the split,
+#   dissolution ~1982 are all confirmed), unlike the four errors prior-session cards report finding
+#   in their own dispatch briefs — this card's brief held up on substance, only on precision.
+#
+# SOURCING PASS ADDENDUM (2026-09-10, post-review): eight additional sources fetched and pinned —
+#   dedicated articles for the Free Breakfast for Children program, Huey P. Newton, Bobby Seale, the
+#   Ten-Point Program itself, Fred Hampton, COINTELPRO, the Mulford Act, and The Black Panther
+#   newspaper. "Oakland Community School" and "The Black Panther" (bare title) do not resolve to
+#   dedicated pages — the school and the newspaper's history remain covered by the main article and
+#   (for the newspaper) its own separately-titled page, "The Black Panther (newspaper)", which does
+#   resolve. Two further discrepancies surfaced across these dedicated articles, on top of the
+#   NAACP-founding-date-style disagreement already logged in session 3.aa's own cards: (3) the main
+#   Black Panther Party article gives "police fired at least 80 shots" in the Hampton/Clark raid; the
+#   dedicated Fred Hampton article gives "Law enforcement sprayed more than 100 gunshots throughout
+#   the apartment." Both are cited below; this card does not silently resolve the count. (4) the main
+#   article gives newspaper circulation as "250,000" at peak under Cleaver's editorship; the dedicated
+#   newspaper article gives "a weekly circulation of more than 300,000" for 1968-1971 specifically.
+#   Both are cited below on the newspaper throughput; this card treats 250,000 as the more
+#   conservative, more widely repeated figure but does not discard the higher one.
+#
+# collapse_mode: `gradual` — considered against `catastrophic` and `reorganization` per the session
+#   addenda's instruction to check the enum before assuming a gap. COINTELPRO's repression (the
+#   Hampton/Clark assassination-adjacent raid, the fomenting of internal rivalries) is the DRIVER,
+#   but the actual terminal collapse mode is a decade-long membership attrition (approx. 5,000 in
+#   1969 to 27 by 1980) ending in an administrative/financial scandal (Newton's embezzlement of
+#   Oakland Community School funds, exposed 1982) — a gradual mode, not a single catastrophic strike
+#   or a reorganisation into a new form. `catastrophic` was considered and declined: no single event
+#   ends the organisation; even Hampton's assassination (1969) left the party expanding for two more
+#   years before the split, and the split itself (1971) left a functioning Oakland-centered
+#   organisation running for another decade.
+#
+# Destructive interference note (session addenda, honoured): COINTELPRO's documented campaign
+#   against the Free Breakfast for Children program is the textbook case of "attacks/destroys the
+#   output of" that has no CrossEraCouplingKind AND, this card holds, no honest intra-era Coupling
+#   kind either — "opposes" would understate a campaign whose own internal FBI framing was
+#   explicitly to "neutralize" a specific, already-running, output-producing programme, not to
+#   contest a political position. See `# DECLINED COUPLINGS` below for the full reasoning; this is
+#   NOT authored as a Coupling of any kind.
+#
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:black-panther-party-1966
+name: "Black Panther Party (BPP), 1966-1982"
+
+description: |
+  DISTINCT FROM machine:naacp-civil-rights-1909 [MM, on disk]: NAACP's throughput is litigation —
+  a docket of individually adjudicated appellate rulings built entirely within the existing US
+  constitutional order, and NAACP never fielded an armed component or a nationally proscribed
+  status. THIS machine's founding tactic was armed and confrontational from its first months —
+  [CANON] "The party first drew attention for openly carrying firearms in Oakland, California
+  while monitoring police activity; resultantly, members were involved in multiple fatal firefights
+  with police." [Wikipedia, Black Panther Party, retrieved 2026-09-10] — and its founders explicitly
+  rejected a litigation-and-lobbying strategy in favour of a revolutionary Marxist-Leninist
+  programme. Yet this machine's own FBI adversary treated its MATERIAL throughput as the survival
+  programs, not the guns — COINTELPRO targeted the Free Breakfast for Children program specifically
+  because it worked, not the armed patrols (see the description body below) — which is the exact
+  mechanical point this card exists to make: a machine whose PUBLIC SIGNATURE is the gun and whose
+  SUSTAINED THROUGHPUT is community social-service delivery is neither a litigation machine
+  (NAACP) nor a pure armed-struggle machine. Both machines drew federal covert-action attention,
+  but where NAACP's federal antagonist limited itself to surveillance and (regionally) an
+  operational ban, this machine's antagonist rose to an assassination-adjacent raid (Fred Hampton
+  and Mark Clark, Chicago, December 4, 1969) that NAACP's own history has no analogue to.
+
+  DISTINCT FROM machine:jamaica-maroons-windward-leeward-class [MM, on disk]: both machines began
+  with armed resistance against a hostile state, but they resolved that resistance into completely
+  different forms. The Cockpit Country Maroons converted their military capacity into a durable
+  1739 CHARTER — [CANON] "the treaty signed under British governor Edward Trelawny granted Cudjoe's
+  Maroons 1500 acres of land between their strongholds of Trelawny Town and Accompong in the
+  Cockpit Country and a certain amount of political autonomy and economic freedoms, in return for
+  which the Maroons were to provide military support in case of invasion or rebellion" [Wikipedia,
+  Jamaican Maroons, cited on machine:jamaica-maroons-windward-leeward-class] — a TERRITORIAL
+  settlement with the colonial state that persists to the present. THIS machine never sought or
+  obtained territorial autonomy from the US state; it operated INSIDE existing hostile US cities,
+  and the state's response to its founding tactic was not treaty-making but legislative closure —
+  [CANON] "the Mulford Act was passed by the California legislature and signed by governor Ronald
+  Reagan. The bill was crafted in response to members of the Black Panther Party who were
+  copwatching." [Wikipedia, Black Panther Party, retrieved 2026-09-10] — followed by covert
+  destruction (COINTELPRO) rather than any recognised settlement. Where the Maroons' 1739 charter
+  is still marked every January 6 at Accompong, this machine's own armed self-defence component
+  never converted into any state-recognised status of any kind, and the organisation itself
+  dissolved outright in 1982.
+
+  DISTINCT FROM machine:sncc-snic-1960 [MM, session sibling, NOT on disk]: SNCC is the doctrinally
+  nonviolent direct-action civil-rights organisation whose "Black Power" turn directly catalysed
+  this machine's own founding and naming — [CANON] "On October 29, 1966, Stokely Carmichael — a
+  leader of SNCC — championed the call for 'Black Power' and came to Berkeley to keynote a Black
+  Power conference. At the time, he was promoting the armed organizing efforts of the Lowndes
+  County Freedom Organization (LCFO) in Alabama and their use of the Black Panther symbol. Newton
+  and Seale decided to adopt the Black Panther logo and form their own organization called the
+  Black Panther Party for Self-Defense." [Wikipedia, Black Panther Party, retrieved 2026-09-10] —
+  but this machine departed from SNCC's founding doctrine of nonviolence at the moment of its own
+  founding, arming itself and adopting a revolutionary Marxist-Leninist programme from month one.
+  The two organisations later formalised a working alliance rather than remaining a single
+  undifferentiated current: [CANON] "November 1968: The BPP finds numerous supporters, establishing
+  relationships with the Peace and Freedom Party and SNCC." [Wikipedia, Black Panther Party,
+  retrieved 2026-09-10] No source fetched this session documents SNCC itself fielding an armed
+  component or an international section of the kind this machine built in Algeria (see below).
+
+  DISTINCT FROM machine:african-national-congress-anc-1912 [MM, on disk]: both machines fielded an
+  armed wing against state violence, but at entirely different scales and with entirely different
+  trajectories. The ANC's uMkhonto weSizwe (from 1962) grew into a sustained guerrilla army feeding
+  a 30-year banned-but-persistent liberation struggle that ended with the ANC becoming the governing
+  party of a new constitutional order. THIS machine's armed self-defence/patrol component never
+  scaled beyond localised urban confrontation, was legislatively foreclosed within a year of its own
+  founding (the Mulford Act, 1967, drafted specifically in response to it), and the organisation
+  never took nor sought national state power — its closest approach to electoral power was a losing
+  1973 Oakland mayoral bid (see below). Where the ANC's ban and armed struggle culminated in
+  government, this machine dissolved outright in 1982 after a decade of COINTELPRO-driven attrition,
+  an internal leadership split, and an internal financial scandal.
+
+  OVERVIEW. Founded in Oakland, California, in late October 1966. [CANON] "The Black Panther Party
+  (BPP), formerly the Black Panther Party for Self-Defense, was an American Marxist–Leninist and
+  black power political and militant organization from 1966 to 1982, founded by Huey P. Newton and
+  Bobby Seale." [Wikipedia, Black Panther Party, retrieved 2026-09-10] Newton and Seale had met as
+  students at Merritt College and worked through Donald Warden's Afro-American Association before
+  splitting off toward a more militant politics: [CANON] "Newton and Seale first met in 1962 when
+  they were both students at Merritt College. They joined Donald Warden's Afro-American Association
+  (AAA)... Eventually dissatisfied with Warden's accommodationism, the two split from AAA after they
+  developed a revolutionary anti-imperialist perspective from working with more active and militant
+  groups like the Soul Students Advisory Council and the Revolutionary Action Movement."
+  [Wikipedia, Black Panther Party, retrieved 2026-09-10] The party's own initial tactic exploited an
+  existing legal opening in California's open-carry law: [CANON] "the Black Panther Party for
+  Self-Defense's armed police patrols in Oakland black communities attracted a small handful of
+  members." [Wikipedia, Black Panther Party, retrieved 2026-09-10] "The initial tactic of the party
+  used contemporary open-carry gun laws to protect Party members when policing the police."
+  [Wikipedia, Black Panther Party, retrieved 2026-09-10]
+
+  THE MULFORD ACT AND THE TEN-POINT PROGRAM, 1967. The party's May 2, 1967 armed protest at the
+  California State Capitol against a pending gun-control bill made it nationally visible: [CANON]
+  "Newton, with Minister of Information Eldridge Cleaver, put together a plan to send a group of 26
+  armed Panthers led by Seale from Oakland to Sacramento to protest the bill. The group entered the
+  assembly carrying their weapons, an incident which was widely publicized, and which prompted
+  police to arrest Seale and five others." [Wikipedia, Black Panther Party, retrieved 2026-09-10]
+  "At the time of the protest, the party had fewer than 100 members in total." [Wikipedia, Black
+  Panther Party, retrieved 2026-09-10] The bill passed within months, closing the specific legal
+  opening the party's founding tactic had depended on: [CANON] "In 1967, the Mulford Act was passed
+  by the California legislature and signed by governor Ronald Reagan. The bill was crafted in
+  response to members of the Black Panther Party who were copwatching." [Wikipedia, Black Panther
+  Party, retrieved 2026-09-10] The Mulford Act's own dedicated article corroborates and sharpens the
+  point: [CANON] "Named after Republican assemblyman Don Mulford and signed into law by governor of
+  California Ronald Reagan, the law was initially crafted with the goal of disarming members of the
+  Black Panther Party, which was conducting armed patrols of Oakland neighborhoods in what would
+  later be termed copwatching." [Wikipedia, Mulford Act, retrieved 2026-09-10] — signed July 28,
+  1967, per that article's own infobox. Two weeks after the Sacramento action, the party published
+  its founding platform: [CANON] "The Black Panther Party first publicized its original 'What We
+  Want Now!' Ten-Point program on May 15, 1967, following the Sacramento action, in the second issue
+  of The Black Panther newspaper." [Wikipedia, Black Panther Party, retrieved 2026-09-10] — corroborated
+  independently by the platform's own dedicated article: [CANON] "The Ten-Point program was released
+  on May 15, 1967, in the second issue of the party's weekly newspaper, The Black Panther." [Wikipedia,
+  Ten-Point Program (Black Panther Party), retrieved 2026-09-10] The platform
+  itself invoked, rather than rejected, the US constitutional order at one specific point — demand
+  eight calls for trial "by a jury of their peer group or people from their Black Communities, as
+  defined by the Constitution of the United States" — a genuine internal tension with the machine's
+  otherwise revolutionary self-presentation, noted in the Tensions section below.
+
+  NATIONAL EXPANSION AND COINTELPRO, 1968-1969. The party grew rapidly nationwide: [CANON] "By
+  1968, the party had expanded into many U.S. cities, including Atlanta, Baltimore, Boston, Chicago,
+  Cleveland, Dallas, Denver, Detroit, Kansas City, Los Angeles, Newark, New Orleans, New York City,
+  Omaha, Philadelphia, Pittsburgh, San Diego, San Francisco, Seattle, Toledo, and Washington, D.C.
+  Peak membership was near 5,000 by 1969, and their newspaper, under the editorial leadership of
+  Eldridge Cleaver, had a circulation of 250,000." [Wikipedia, Black Panther Party, retrieved
+  2026-09-10] The FBI's covert-action programme turned its full weight on the party in this same
+  window: [CANON] "In 1969, J. Edgar Hoover, the director of the Federal Bureau of Investigation
+  (FBI), described the Black Panther Party as 'the greatest threat to the internal security of the
+  country.'" [Wikipedia, Black Panther Party, retrieved 2026-09-10] "By 1969, the Black Panthers and
+  their allies had become primary COINTELPRO targets, singled out in 233 of the 295 authorized
+  'Black Nationalist' COINTELPRO actions." [Wikipedia, Black Panther Party, retrieved 2026-09-10]
+  The programme's own internal logic is this card's central evidentiary anchor: [CANON] "COINTELPRO
+  also aimed to dismantle the Black Panther Party by targeting their social/community programs,
+  including its Free Breakfast for Children program, whose success had served to 'shed light on the
+  government's failure to address child poverty and hunger — pointing to the limits of the nation's
+  War on Poverty'." [Wikipedia, Black Panther Party, retrieved 2026-09-10] "Police and Federal
+  Agents regularly harassed and intimidated program participants, supporters, and Party workers and
+  sought to scare away donors and organizations that housed the programs like churches and community
+  centers." [Wikipedia, Black Panther Party, retrieved 2026-09-10] The COINTELPRO programme's own
+  dedicated article corroborates the "neutralize" framing directly from Hoover's own directive, and
+  names this machine's own members among the specific targets: [CANON] "FBI director J. Edgar Hoover
+  issued directives governing COINTELPRO, ordering FBI agents to 'expose, disrupt, misdirect,
+  discredit, or otherwise neutralize' the activities of these movements and especially their
+  leaders." [Wikipedia, COINTELPRO, retrieved 2026-09-10] "Beginning in 1969, Black Panther party
+  leaders were targeted by the COINTELPRO and 'neutralized' through tactics including assassination,
+  imprisonment, public humiliation, and false criminal charges." [Wikipedia, COINTELPRO, retrieved
+  2026-09-10]
+
+  THE SURVIVAL PROGRAMS: THE MATERIAL THROUGHPUT. [CANON] "Inspired by Mao Zedong's advice to
+  revolutionaries in The Little Red Book, Newton called on the Panthers to 'serve the people' and to
+  make 'survival programs' a priority within its branches. The most famous of their programs was the
+  Free Breakfast for Children Program, initially run out of an Oakland church." [Wikipedia, Black
+  Panther Party, retrieved 2026-09-10] "January 1969: The Oakland BPP begins the first free
+  breakfast program for children." [Wikipedia, Black Panther Party, retrieved 2026-09-10] "the
+  Panthers Party claimed to have fed twenty thousand children in the 1968–69 school year." [Wikipedia,
+  Black Panther Party, retrieved 2026-09-10] The programme also functioned as a vehicle for
+  political education: [CANON] "While the children ate their meal[s], members [of the party]
+  taught them liberation lessons consisting of Party messages and Black history." [Wikipedia, Black
+  Panther Party, retrieved 2026-09-10] The other survival programs scaled to a comparable
+  institutional footprint: [CANON] "Other survival programs were free services such as clothing
+  distribution, classes on politics and economics, free medical clinics, lessons on self-defense and
+  first aid, transportation to upstate prisons for family members of inmates, an emergency-response
+  ambulance program, drug and alcohol rehabilitation, and testing for sickle-cell disease. The free
+  medical clinics were very significant because they modeled an idea of how the world might work
+  with free medical care, eventually being established in 13 places across the country." [Wikipedia,
+  Black Panther Party, retrieved 2026-09-10]
+
+  THE KILLING OF FRED HAMPTON AND MARK CLARK, DECEMBER 1969. [CANON] "In Chicago, on December 4,
+  1969, two Panthers were killed when the Chicago Police raided the home of Panther leader Fred
+  Hampton. The raid had been orchestrated by the police in conjunction with the FBI. Hampton was
+  shot and killed, as was Panther guard Mark Clark. A federal investigation reported that only one
+  shot was fired by the Panthers, and police fired at least 80 shots." [Wikipedia, Black Panther
+  Party, retrieved 2026-09-10] "He was 21 years old and unarmed at the time of his death."
+  [Wikipedia, Black Panther Party, retrieved 2026-09-10] Hampton's own dedicated article corroborates
+  the raid's FBI/COINTELPRO orchestration and drugging, with a HIGHER shot count this card does not
+  silently reconcile against the figure above: [CANON] "In December 1969, Hampton was drugged, then
+  shot and killed in his bed during a predawn raid at his Chicago apartment by a tactical unit of the
+  Cook County State's Attorney's Office, who received aid from the Chicago Police Department and the
+  FBI leading up to the attack. Law enforcement sprayed more than 100 gunshots throughout the
+  apartment; the occupants fired once." [Wikipedia, Fred Hampton, retrieved 2026-09-10] The
+  COINTELPRO article independently corroborates the drugging mechanism and the informant's role:
+  [CANON] "Before the death of Hampton, long-term infiltrator, William O'Neal, shared floor plans of
+  his apartment with the COINTELPRO team. He then gave Hampton a dose of secobarbital that rendered
+  Hampton unconscious during the raid on his home." [Wikipedia, COINTELPRO, retrieved 2026-09-10]
+  Coroner evidence later established that Hampton had been drugged before the raid and could not
+  have been woken by it, sharpening the case's status as the clearest documented instance of the
+  state's covert-action campaign crossing into lethal violence against this machine specifically.
+
+  THE INTERNATIONAL SECTION IN ALGERIA. Minister of Information Eldridge Cleaver fled the country
+  rather than return to prison in late September 1968: [CANON] "Days before he is due to return to
+  prison to serve out a rape conviction, Cleaver flees to Cuba and later Algeria." [Wikipedia, Black
+  Panther Party, retrieved 2026-09-10] Algeria's FLN-descended government, which had built an
+  extensive practice of hosting foreign revolutionary movements since its own 1962 independence,
+  received him: [CANON] "In June 1969 BPP Minister of Information Eldridge Cleaver, who was
+  threatened with imprisonment in the US, arrived in Algiers." [Wikipedia, Revolutionary activities
+  in Algeria (redirect target of "Black Panther Party in Algeria"), retrieved 2026-09-10] "In
+  October 1969 the International Section of the BPP requested with a petition official status as a
+  liberation movement in Algeria, which was shortly after approved." [Wikipedia, Revolutionary
+  activities in Algeria, retrieved 2026-09-10] The relationship provided real material and
+  diplomatic substrate for the exiled wing: [CANON] "the Panthers were admired in the revolutionary
+  scene, especially because their lifestyle remained American: they had material resources (villas,
+  cars, horses) that other liberation movements could only dream of." [Wikipedia, Revolutionary
+  activities in Algeria, retrieved 2026-09-10] The relationship soured after a hijacking-related
+  dispute: [CANON] "In June 1972, a hijacked plane from the USA arrived in Algeria and delivered the
+  Panthers $500,000." [Wikipedia, Revolutionary activities in Algeria, retrieved 2026-09-10] A
+  second hijacking's proceeds were withheld by Algerian authorities, and the Algiers Panthers reacted
+  with public criticism of their host: [CANON] "the Algiers-Panthers addressed an open letter to
+  president Houari Boumediene accusing the Algerian government of turning its back on the struggle
+  of the Afro-American people." [Wikipedia, Revolutionary activities in Algeria, retrieved
+  2026-09-10] The International Section nonetheless continued to receive reduced support for several
+  more years before leaving: [CANON] "the Algiers-Panthers continued to receive a monthly stipend
+  from the FLN Office for Freedom Movement. However, they left the country in 1977." [Wikipedia,
+  Revolutionary activities in Algeria, retrieved 2026-09-10]
+
+  THE NEWTON/CLEAVER SPLIT, JANUARY-FEBRUARY 1971. [CANON] "Significant disagreements among the
+  party's leaders over how to confront ideological differences led to a split within the party. Some
+  Panther leaders, such as Huey P. Newton and David Hilliard, favored a focus on community service
+  coupled with self-defense; others, such as Eldridge Cleaver, embraced a more confrontational
+  strategy." [Wikipedia, Black Panther Party, retrieved 2026-09-10] "In February 1971, Cleaver
+  deepened the schism in the party when he publicly criticized the party for adopting a 'reformist'
+  rather than 'revolutionary' agenda... Cleaver was expelled from the Central Committee but went on
+  to lead a splinter group, the Black Liberation Army." [Wikipedia, Black Panther Party, retrieved
+  2026-09-10] "The split turned violent, as the Newton and Cleaver factions carried out retaliatory
+  assassinations of each other's members, resulting in the deaths of four people. From mid-to-late
+  1971, hundreds of members throughout the country quit the Black Panther Party." [Wikipedia, Black
+  Panther Party, retrieved 2026-09-10]
+
+  CONSOLIDATION, ELECTORAL TURN, AND DECLINE, 1972-1982. [CANON] "In early 1972, the party began
+  closing down dozens of chapters and branches all over the country and bringing members and
+  operations to Oakland." [Wikipedia, Black Panther Party, retrieved 2026-09-10] The remaining
+  organisation attempted a direct bid for municipal power: [CANON] "The party developed a five-year
+  plan to take over the city of Oakland politically and focused nearly all of its resources on
+  winning political power in the Oakland city government. Bobby Seale ran for mayor, Elaine Brown
+  ran for city council, and other Panthers ran for minor offices. Neither Seale nor Brown were
+  elected." [Wikipedia, Black Panther Party, retrieved 2026-09-10] The party later brokered a
+  transactional relationship with the city's eventual first Black mayor: [CANON] "The party
+  supported Lionel Wilson in his successful election as the first black mayor of Oakland, in
+  exchange for Wilson's assistance in having criminal charges dropped against party member Flores
+  Forbes." [Wikipedia, Black Panther Party, retrieved 2026-09-10] Elaine Brown led the party from
+  1974 while Newton was in exile in Cuba: [CANON] "In 1974, as Huey Newton prepared to go into exile
+  in Cuba, he appointed Elaine Brown as the first chairwoman of the party." [Wikipedia, Black
+  Panther Party, retrieved 2026-09-10] A bookkeeper Brown hired that year was murdered after
+  uncovering financial irregularities: [CANON] "Panther leader Elaine Brown hired Betty Van Patter
+  in 1974 as a bookkeeper... after a dispute with Brown over financial irregularities, Van Patter
+  went missing on December 13, 1974. Some weeks later, her severely beaten corpse was found on a San
+  Francisco Bay beach." [Wikipedia, Black Panther Party, retrieved 2026-09-10] Newton's 1977 return
+  from exile precipitated Brown's own departure over an act of internal gendered violence: [CANON]
+  "According to Elaine Brown, Newton authorized the physical punishment of school administrator
+  Regina Davis for scolding a male coworker. Davis was hospitalized with a broken jaw." [Wikipedia,
+  Black Panther Party, retrieved 2026-09-10] The organisation's terminal decline is precisely dated:
+  [CANON] "By 1980, Panther membership had dwindled to 27, and the Panther-sponsored Oakland
+  Community School closed in 1982 amid a scandal over Newton embezzling funds for his drug
+  addiction, which marked the formal end of the Black Panther Party." [Wikipedia, Black Panther
+  Party, retrieved 2026-09-10] [CANON] "The party's dissolution led to various splinter groups and
+  unofficial successor organizations." [Wikipedia, Black Panther Party, retrieved 2026-09-10]
+
+  GENDER. The party's own public self-presentation shifted, unevenly, toward gender equality:
+  [CANON] "By 1969, the party newspaper officially instructed male Panthers to treat female Party
+  members as equals, a drastic change from the idea of the female Panther as subordinate."
+  [Wikipedia, Black Panther Party, retrieved 2026-09-10] Women made up a large share of the
+  membership by 1970 and, under Brown, held the chairwomanship itself — yet the 1977 beating of
+  Regina Davis, authorised by Newton on his return, shows the gap between this self-presentation and
+  documented internal practice persisting to the organisation's final years (see `double_click_error`
+  below and the `legitimacy_debt` Tension).
+
+  [STUB-commodity-enum-gap]: this machine's survival-program throughput repeatedly hits gaps in the
+  closed `Commodity` enum. The Free Breakfast for Children program's food flow is the one case that
+  DOES map cleanly (`food_kcal`); the free medical clinics' patient-encounter/screening output has no
+  matching member (not energy, not matter, no "clinical service" category — the same third kind of
+  gap the `naacp-civil-rights-1909` card logged for a legal-precedent output, now recurring for a
+  medical-service output); the International Section's dollar funding from the FLN Office for
+  Freedom Movements has no matching member either (`capital_florin` is VOC-specific, not a generic
+  modern-currency token) — a genuinely NEW commodity-enum gap this card is the first in this cluster
+  to log, reported once in this session's report per instruction.
+
+  # DECLINED COUPLINGS
+  A coupling representing COINTELPRO's targeting of the Free Breakfast for Children program (see
+  quotes above) was considered against `machine:us-new-deal-admin-state-1933` (the administrative-
+  welfare-state apparatus whose War on Poverty gap the survival programs exposed, and whose FBI arm
+  did the targeting) and DECLINED, not merely left unauthored: this is the "attacks/destroys the
+  output of" pattern the session addenda flags as having no honest CrossEraCouplingKind — and this
+  card holds the same is true of the open-vocabulary intra-era `Coupling.kind`, since "opposes"
+  (the corpus's existing catch-all adversarial label, used elsewhere on this card for the Mulford
+  Act) would UNDERSTATE a campaign whose own FBI framing was explicitly to "neutralize" an
+  already-running, output-producing programme rather than to contest a political position in the
+  ordinary sense. No Coupling of any kind is authored for this relationship; it is documented only
+  in prose (above) and in the `telos_flow_contradiction` Tension below, which is groundable without
+  a coupling edge.
+
+  A coupling to machine:naacp-civil-rights-1909 was considered and declined: the only sourced
+  connection this session found is a single 1969 interview subject comparing the two organisations
+  among several others when explaining her own choice to join this machine — [CANON] "she chose the
+  Black Panther Party (BPP) because '[She] felt a closeness and a bond with them' more than other
+  organizations like the 'SNCC, NAACP, the Urban League...'" [Wikipedia, Black Panther Party,
+  retrieved 2026-09-10] — which documents individual affinity, not an institutional link between
+  the two organisations. NAACP's own card (session 3.aa) similarly declines a reciprocal coupling
+  to this machine for lack of a sourced operational link.
+
+  A coupling to machine:african-national-congress-anc-1912 was considered and declined for the same
+  reason: no source fetched this session documents a direct operational link (as opposed to the
+  structural parallel the DISTINCT FROM banner above already carries in full).
+
+  A coupling to machine:jamaica-maroons-windward-leeward-class was considered and declined: no
+  sourced connection of any kind exists between an 18th-century Jamaican Maroon polity and this
+  20th-century US organisation; the DISTINCT FROM banner above already carries the full structural
+  contrast without inventing a mechanism from resemblance alone.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM throughout, which carries no cross-era floor (unlike DM >=1
+  / LM >=3 per §B.3). This machine dies in 1982, which forecloses family-(1) concurrent-interaction
+  cross-era kinds against every LM candidate this session surfaced (all begin 1984 or later) — one
+  family-(2) `structural_homology` edge is authored below to the closest-matching LM class; every
+  other candidate is declined individually rather than forced:
+  (1) machine:community-land-trust-class [LM, on disk, 1984-]: considered — the mechanism (land
+  tenure, collective ownership of real property) is a genuinely different one from this machine's
+  survival-program SERVICE delivery, and no sourced connection exists; declined as a mechanism
+  mismatch, not merely a missing co-liveness window.
+  (2) machine:mutual-aid-protocol-extension-class, machine:mutual-aid-disaster-relief-instance-2017,
+  machine:indigenous-data-sovereignty-class, machine:disaster-collectivism-network-class [all LM, on
+  disk]: each names a more specific mechanism (a protocol layer, a named disaster-relief federation,
+  data sovereignty specifically, disaster-triggered collectivism specifically) than this machine's
+  own general chronic, non-disaster, state-hostility-driven survival-program repertoire; authoring a
+  structural_homology to each would dilute rather than sharpen the one genuine resemblance, which
+  this card places instead on the more general `mutual-aid-network-scale-class` below.
+  (3) machine:cuban-medical-internationalism-class [DM, on disk, 1963-]: considered for Huey
+  Newton's personal 1974-1977 exile in Cuba (referenced in a 2024 Apple TV+ series per the source
+  article's "In popular culture" section) but declined: personal exile of one leader is not a
+  sourced institutional link between this machine's own free-clinic programme and Cuba's medical-
+  internationalism doctrine specifically; no source fetched this session connects the two
+  mechanisms.
+  (4) machine:cuban-26-of-july-movement-1953 [DM, session sibling, NOT on disk, 1955-1961 DEAD]:
+  declined — dead nine years before this machine's own 1966 founding, and no sourced institutional
+  link beyond generic Marxist-Leninist affinity.
+  (5) machine:info-substrate-social-platform-1995, machine:meta-social-media-platform-2004,
+  machine:x-twitter-public-discourse-2006, machine:military-drone-and-cyber-2000 [all DM, on disk]:
+  all begin 13+ years after this machine's 1982 dissolution; no structural-homology mechanism (as
+  opposed to generic modern surveillance-state continuity) was pinned this session; declined.
+  (6) machine:brics-informal-coordination-2009 [DM, on disk]: no sourced connection of any kind;
+  declined.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: machine:us-new-deal-admin-state-1933
+    claim: This machine's public signature and self-presentation centred on armed self-defence and
+      revolutionary confrontation, but its own principal federal adversary's targeting logic reveals
+      the machine's actual sustained material throughput was elsewhere: COINTELPRO singled out the
+      Free Breakfast for Children program for dismantlement specifically because its success "shed
+      light on the government's failure to address child poverty and hunger — pointing to the
+      limits of the nation's War on Poverty," not because of the armed patrols. The machine's stated
+      revolutionary telos and the actual direction of its most consequential, most heavily targeted
+      flow (meals, medical screenings, schooling) were pulling in different directions from at least
+      1969 onward.
+    rupture_signal: Declassified FBI COINTELPRO resource-allocation records showing sustained,
+      disproportionate targeting of the survival programs relative to the armed component, as
+      opposed to targeting concentrated on the armed patrols themselves — checkable against the
+      Church Committee's own published COINTELPRO file record.
+    phase: resolved
+  - kind: coupling_divergence
+    counterparty: machine:algerian-fln-1954
+    claim: The `substrate_provision` coupling below encodes the FLN government's genuine material
+      and diplomatic hosting of the International Section (approved liberation-movement status,
+      villas, a monthly FLN Office for Freedom Movements stipend) from 1969, but the relationship's
+      founding premise of revolutionary internationalist solidarity diverged sharply after a 1972
+      hijacking dispute, when the Algiers Panthers "addressed an open letter to president Houari
+      Boumediene accusing the Algerian government of turning its back on the struggle of the
+      Afro-American people" — misreading their host's own careful non-aligned balancing act, per the
+      source's own framing that the letter showed the Panthers "did not understand the policies of
+      their host country."
+    rupture_signal: The International Section's 1977 departure from Algeria, as opposed to a
+      continued, expanding hosting relationship — already realised and checkable against the
+      sourced departure date.
+    phase: resolved
+  - kind: heretic_incubation
+    counterparty: "Eldridge Cleaver's Black Liberation Army splinter, no dedicated on-disk card"
+    claim: The International Section this machine itself built in Algeria became the base from
+      which Cleaver, expelled from the Central Committee in February 1971, launched a rival
+      "revolutionary" successor claim against Newton's Oakland leadership, which he denounced as
+      "reformist" — the exiled wing this machine incubated turned into an armed splinter (the Black
+      Liberation Army) contesting the parent organisation's own claim to represent authentic
+      revolutionary politics, with the two factions "carrying out retaliatory assassinations of each
+      other's members."
+    rupture_signal: A sustained, formally organised defection of members and chapters to the rival
+      faction, as opposed to continued nominal unity under a single Central Committee — already
+      realised and checkable against the sourced 1971 mass-departure figure ("hundreds of members
+      throughout the country quit").
+    phase: rupturing
+  - kind: legitimacy_debt
+    counterparty: "this machine's own 1969 gender-equality self-presentation, no dedicated on-disk
+      card"
+    claim: This machine's own newspaper "officially instructed male Panthers to treat female Party
+      members as equals" from 1969, women grew to a large share of membership, and a woman (Elaine
+      Brown) led the organisation as chairwoman from 1974 — yet on Newton's 1977 return from exile
+      he "authorized the physical punishment of school administrator Regina Davis for scolding a
+      male coworker," hospitalising her with a broken jaw, an act that directly precipitated Brown's
+      own departure from the organisation she had led.
+    rupture_signal: A documented, organisation-wide accountability process addressing internal
+      gendered violence, as opposed to the individual departure of the aggrieved leader with no
+      broader reckoning — checkable against the organisation's own subsequent public statements,
+      which this session found none of before the 1982 dissolution.
+    phase: rupturing
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ab-1.7.j
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+confidence: 0.6
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Black Panther Party"
+    url: "https://en.wikipedia.org/wiki/Black_Panther_Party"
+    oldid: 1373638153
+    retrieved: "2026-09-10"
+    snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Revolutionary activities in Algeria"
+    notes: "Page title 'Black Panther Party in Algeria' redirects to this article (Wikipedia
+      pageid 60531482, resolved_title 'Revolutionary activities in Algeria')."
+    url: "https://en.wikipedia.org/wiki/Revolutionary_activities_in_Algeria"
+    oldid: 1373156172
+    retrieved: "2026-09-10"
+    snapshot_sha256: "0104fcaafa226d636ba3e11c49ebb93acca872f4035c40a70f12200ae865c670"
+    confidence_class: Medium
+    confidence: 0.65
+  - author: "Wikipedia contributors"
+    work: "Free Breakfast for Children"
+    url: "https://en.wikipedia.org/wiki/Free_Breakfast_for_Children"
+    oldid: 1368433680
+    retrieved: "2026-09-10"
+    snapshot_sha256: "ac39188ece38b007fa533c6293cbc89c7218f4b1fdf25dc3122383197731bdc5"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Huey P. Newton"
+    url: "https://en.wikipedia.org/wiki/Huey_P._Newton"
+    oldid: 1373018845
+    retrieved: "2026-09-10"
+    snapshot_sha256: "ccde6b04d6df452d63d790fa4236d59bcc6c315c27d627c47a256fa7d32d76cc"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Bobby Seale"
+    url: "https://en.wikipedia.org/wiki/Bobby_Seale"
+    oldid: 1368951924
+    retrieved: "2026-09-10"
+    snapshot_sha256: "17a42b5e2502fdad35822b4977bd281f17a83ad96a494138b8b3cc7d49949347"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Ten-Point Program (Black Panther Party)"
+    url: "https://en.wikipedia.org/wiki/Ten-Point_Program_(Black_Panther_Party)"
+    oldid: 1366544177
+    retrieved: "2026-09-10"
+    snapshot_sha256: "483eda04f3e6e480f87d1eca30a2b1e04fdbfc93a822ce54c71fa0262c3f1c65"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Fred Hampton"
+    url: "https://en.wikipedia.org/wiki/Fred_Hampton"
+    oldid: 1373594309
+    retrieved: "2026-09-10"
+    snapshot_sha256: "a98cf0bc9acb76fb8d1de1a2c1f6bcdfc2a0e56270dccb50e8079368df129587"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "COINTELPRO"
+    url: "https://en.wikipedia.org/wiki/COINTELPRO"
+    oldid: 1369492548
+    retrieved: "2026-09-10"
+    snapshot_sha256: "f337bef4c4c5ba38c0d5ee438bb3bad20c3639c7988340d26e3450361a57e733"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Mulford Act"
+    url: "https://en.wikipedia.org/wiki/Mulford_Act"
+    oldid: 1335227452
+    retrieved: "2026-09-10"
+    snapshot_sha256: "ab0307fae2244e7b5d81d7f648e59ed02681f3959441aa21bee5707e9276260a"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "The Black Panther (newspaper)"
+    url: "https://en.wikipedia.org/wiki/The_Black_Panther_(newspaper)"
+    oldid: 1371138509
+    retrieved: "2026-09-10"
+    snapshot_sha256: "d34ae808c57d251d1532e5f2c14b38a31e79c636beb9ce022ade669151632a6b"
+    confidence_class: High
+    confidence: 0.75
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal              # unlike machine:naacp-civil-rights-1909's purely incorporeal
+                                     # litigation-strategy form, this machine has real physical
+                                     # plant: weapons and armed patrols, 13 free-clinic locations, a
+                                     # full-time school building (Oakland Community School), and its
+                                     # own printing/distribution operation for The Black Panther
+substrate:
+  - corporeal                       # armed patrols; the physical clinics, school, and breakfast-
+                                     # program kitchens/churches that carried the survival programs
+  - social                          # chapter network (38 chapters/branches by end of 1968); the
+                                     # Central Committee/Chairman hierarchy; the Rainbow-Coalition-
+                                     # style alliances (Peace and Freedom Party, SNCC, Young Lords,
+                                     # American Indian Movement, Los Siete)
+  - semiotic                        # the Ten-Point Program; The Black Panther newspaper (250,000
+                                     # peak circulation); the "Serve the People" survival-program
+                                     # doctrine itself
+plasticity: plastic                 # reorganised repeatedly without a substrate break: armed
+                                     # self-defence patrol (1966-67) -> chapter-network revolutionary
+                                     # party (1967-71) -> post-split Oakland-centered survival-
+                                     # program-and-electoral body (1971-77) -> terminal decline
+                                     # (1977-82)
+has_interiority: true                # extensive self-documentation: The Black Panther newspaper at
+                                     # 250,000 peak circulation, the published Ten-Point Program, and
+                                     # multiple leader autobiographies (Newton's Revolutionary
+                                     # Suicide, Seale's Seize the Time, Brown's A Taste of Power)
+actant_type: organization
+mode_set: [POL, ORG, ATT]           # POL: the Ten-Point Program's revolutionary political demands
+                                     # and the later electoral turn; ORG: the local
+                                     # chapter/state-regional/Central Committee hierarchy; ATT: the
+                                     # documented communal "serve the people" collective-living ethos
+                                     # ("was living as part of a collective" — a Detroit branch
+                                     # member's own description) underlying the survival programs
+gravitational_weight: 0.55           # nationally iconic and heavily federally targeted (Hoover's own
+                                     # "greatest threat" framing), but smaller in absolute scale than
+                                     # machine:naacp-civil-rights-1909 (peak ~5,000 members vs.
+                                     # NAACP's much larger and longer-lived membership base)
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                # representative of the machine's founding and entire
+                                     # historical span; matches session-cluster convention for MM
+                                     # instance cards
+world_machine_phase: day
+pace_layer: governance              # MM default for a machine whose central target is state
+                                     # police/legislative institutions (guide §B.9 table); the
+                                     # survival-program logistics function is a genuine secondary
+                                     # commerce-pace activity (fundraising, food/medical-supply
+                                     # procurement), carried in landscape_pressure and the state
+                                     # variables below rather than by a second top-level pace_layer
+                                     # value
+regime: complicated                 # MM default; a machine operating with known (if often lethal
+                                     # and covert) causal chains against it, not a genuinely
+                                     # unknowable-rule-set environment
+machine_lifespan: 16                 # [CANON] 1966-1982, exact per the infobox's own "Founded:
+                                     # October 1966" / "Dissolved: 1982" and the sourced 1982
+                                     # dissolution paragraph — the floor is 1, not 25, and this card
+                                     # does not round a genuinely 16-year machine up
+motor: pull                         # MM default per guide §B.9; despite the machine's own explicit
+                                     # Marxist-Leninist/revolutionary self-description, its founding
+                                     # Ten-Point Program is framed as a rights-and-redistribution
+                                     # telos ("We want freedom... land, bread, housing, education,
+                                     # clothing, justice and peace") structurally continuous with
+                                     # machine:naacp-civil-rights-1909's and
+                                     # machine:african-national-congress-anc-1912's own motor=pull
+                                     # framing, not a DM-style push/flywheel force
+heavy_or_light: heavy_light_asymmetric  # a small, quickly-foreclosed corporeal armed component
+                                     # (fewer than 100 members at the 1967 Sacramento protest) paired
+                                     # with a light-but-far-reaching survival-program/newspaper
+                                     # network (13 clinics, 38 chapters, 250,000 newspaper
+                                     # circulation at peak) — the asymmetry runs the OPPOSITE
+                                     # direction from machine:african-national-congress-anc-1912,
+                                     # whose armed wing (uMkhonto weSizwe) grew into the heavier,
+                                     # more durable component of the two
+wallerstein_position_geographic: core  # a US-embedded organisation operating within the world-
+                                     # system's core polity throughout its history
+wallerstein_position_functional: periphery  # never became a governing apparatus of any state; its
+                                     # closest approach was a losing 1973 Oakland mayoral bid
+wallerstein_position_trajectory:
+  - [1966, periphery]                # founding: a small, armed community-patrol group with no
+                                     # formal influence over any government
+  - [1975, semi_periphery]           # brief genuine local political leverage: the party's support
+                                     # for Lionel Wilson's successful 1975-76 Oakland mayoral bid,
+                                     # exchanged for criminal charges being dropped against a party
+                                     # member — real, if transactional and ethically fraught, local
+                                     # influence over municipal government
+  - [1980, periphery]                # terminal decline: membership dwindled to 27; no political
+                                     # leverage of any kind remained
+artifact_type_in_2026: historical    # dissolved 1982; not a candidate for the dm_current diagnostic
+                                     # (which applies to still-live DM-Day cards)
+collapse_mode: gradual               # see header comment for the full reasoning against
+                                     # `catastrophic` and `reorganization`
+pressure_response: collapse          # unlike machine:naacp-civil-rights-1909 (which restructured
+                                     # repeatedly and survives to 2026), this machine's response to
+                                     # cumulative pressure (COINTELPRO, the 1971 split, the 1974
+                                     # electoral defeat, internal violence) was repeated partial
+                                     # restructuring THAT ULTIMATELY FAILED to prevent collapse —
+                                     # the terminal, defining response this field names is the actual
+                                     # 1982 dissolution, not a durable new equilibrium
+transition_pathway: reconfiguration # the organisation passed through several distinct organisational
+                                     # forms (armed patrol -> chapter-network party -> post-split
+                                     # Oakland body -> terminal decline) without ever crossing the
+                                     # discrimination rule's >=2-criteria threshold for a lineage
+                                     # break — repeated internal reconfiguration under pressure, not
+                                     # a substrate jump
+geels_level: niche                  # unlike machine:naacp-civil-rights-1909 and
+                                     # machine:african-national-congress-anc-1912 (each authored at
+                                     # `regime` level for their dominant period), this machine never
+                                     # became THE dominant institutional form of Black politics in
+                                     # the US even at its ~5,000-member 1969 peak — it remained a
+                                     # numerically marginal but highly visible insurgent actor whose
+                                     # repertoire (survival programs, armed self-defence, the "Serve
+                                     # the People" doctrine) diffused outward to other movements
+                                     # (the American Indian Movement's own Survival Schools and
+                                     # Indian Patrol; the White Panther Party) without this machine
+                                     # itself ever becoming the establishment form
+
+# ---- §3.7 temporal ----
+t_emerge: 1962                       # [CANON] Newton and Seale meet at Merritt College and join the
+                                     # Afro-American Association, the precursor political formation
+t_active_start: 1966                 # [CANON] founding, Oakland, California, late October 1966
+t_active_end: 1982                   # [CANON] formal dissolution; Oakland Community School closes
+                                     # amid the Newton embezzlement scandal
+
+# ---- inputs ----
+inputs:
+  - name: "Founding coalition: Huey P. Newton and Bobby Seale, Merritt College students and former
+      Afro-American Association members, adopting the Black Panther symbol from Stokely Carmichael's
+      SNCC-affiliated promotion of the Lowndes County Freedom Organization"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "Newton and Seale decided to adopt the Black Panther logo and form their own organization called the Black Panther Party for Self-Defense.", confidence: 0.65}
+      - {author: "Wikipedia contributors", work: "Huey P. Newton", url: "https://en.wikipedia.org/wiki/Huey_P._Newton", oldid: 1373018845, retrieved: "2026-09-10", snapshot_sha256: "ccde6b04d6df452d63d790fa4236d59bcc6c315c27d627c47a256fa7d32d76cc", quoted_span: "During his time at Merritt College, he met Bobby Seale, with whom he co-founded the Black Panther Party for Self Defense (BPP) in October 1966.", confidence: 0.7}
+      - {author: "Wikipedia contributors", work: "Bobby Seale", url: "https://en.wikipedia.org/wiki/Bobby_Seale", oldid: 1368951924, retrieved: "2026-09-10", snapshot_sha256: "17a42b5e2502fdad35822b4977bd281f17a83ad96a494138b8b3cc7d49949347", quoted_span: "In October 1966, the two joined together to create the Black Panther Party for Self-Defense, which adopted the late activist's slogan \"freedom by any means necessary\" as their own.", confidence: 0.7}
+
+  - name: "The Ten-Point Program ('What We Want Now!'), published May 15, 1967 — the machine's
+      founding doctrinal platform"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Ten-Point Program (Black Panther Party)", url: "https://en.wikipedia.org/wiki/Ten-Point_Program_(Black_Panther_Party)", oldid: 1366544177, retrieved: "2026-09-10", snapshot_sha256: "483eda04f3e6e480f87d1eca30a2b1e04fdbfc93a822ce54c71fa0262c3f1c65", quoted_span: "The Ten-Point program was released on May 15, 1967, in the second issue of the party's weekly newspaper, The Black Panther.", confidence: 0.75}
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The Black Panther Party first publicized its original \"What We Want Now!\" Ten-Point program on May 15, 1967, following the Sacramento action, in the second issue of The Black Panther newspaper.", confidence: 0.7}
+
+  - name: "Recruits/members, peaking near 5,000 by 1969"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for a person (a recruit
+                      # whose membership becomes the machine's raw organisational input) — the same
+                      # gap machine:naacp-civil-rights-1909 logged for its own plaintiff/defendant
+                      # input
+    quantity: 5000
+    unit: "members (1969 peak estimate)"
+    is_flow: false
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "Peak membership was near 5,000 by 1969, and their newspaper, under the editorial leadership of Eldridge Cleaver, had a circulation of 250,000.", confidence: 0.55}
+
+  - name: "Community-donated resources for the survival programs: church and community-center space,
+      volunteer cooks, teachers, and medical staff, and donated food and clothing"
+    flow_type: matter
+    commodity: food_kcal
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The most famous of their programs was the Free Breakfast for Children Program, initially run out of an Oakland church.", confidence: 0.5}
+
+  - name: "International material support from Algeria's FLN government for the exiled International
+      Section: diplomatic status, housing, and funding, including a single $500,000 delivery from a
+      1972 hijacked-plane ransom"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]: no generic modern-currency Commodity member —
+                      # `capital_florin` is VOC-guilder-specific, not usable for 1970s USD; a genuine
+                      # new gap this card is the first in this cluster to log (see description)
+    quantity: 500000
+    unit: "USD, single 1972 hijacked-plane delivery (see coupling to machine:algerian-fln-1954)"
+    is_flow: true
+    programmer_machine_id: null   # the recipient International Section did not itself route or
+                                  # program this flow; it was delivered to them by a third-party
+                                  # hijacker, then permitted to reach them by the Algerian state
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Revolutionary activities in Algeria", url: "https://en.wikipedia.org/wiki/Revolutionary_activities_in_Algeria", oldid: 1373156172, retrieved: "2026-09-10", snapshot_sha256: "0104fcaafa226d636ba3e11c49ebb93acca872f4035c40a70f12200ae865c670", quoted_span: "In June 1972, a hijacked plane from the USA arrived in Algeria and delivered the Panthers $500,000.", confidence: 0.6}
+
+# ---- outputs ----
+outputs:
+  - name: "Documented armed police-monitoring ('copwatch') patrols in Oakland, 1966-1967, openly
+      carrying firearms while recording police conduct"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The party first drew attention for openly carrying firearms in Oakland, California while monitoring police activity; resultantly, members were involved in multiple fatal firefights with police.", confidence: 0.7}
+
+  - name: "Free Breakfast for Children Program: this machine's PRIMARY throughput — claimed to have
+      fed twenty thousand children in the 1968-69 school year alone, expanding nationally with the
+      chapter network"
+    flow_type: matter
+    commodity: food_kcal
+    quantity: 20000
+    unit: "children fed, 1968-69 school year (party-claimed figure)"
+    year: 1969
+    is_flow: false
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "the Panthers Party claimed to have fed twenty thousand children in the 1968–69 school year.", confidence: 0.65}
+      - {author: "Wikipedia contributors", work: "Free Breakfast for Children", url: "https://en.wikipedia.org/wiki/Free_Breakfast_for_Children", oldid: 1368433680, retrieved: "2026-09-10", snapshot_sha256: "ac39188ece38b007fa533c6293cbc89c7218f4b1fdf25dc3122383197731bdc5", quoted_span: "The program became so popular that by the end of the year, the Panthers set up kitchens in cities across the US, claiming to have fed 20,000 children in 1969.", confidence: 0.7}
+
+  - name: "Free medical clinics, eventually established in 13 places nationally, alongside clothing
+      distribution, sickle-cell testing, prisoner-family transportation, an ambulance service, and
+      drug/alcohol rehabilitation"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for a clinical service or
+                      # patient encounter — neither `energy` nor `matter` fits a screening or
+                      # diagnostic visit; the same third kind of gap (an informational/service
+                      # artefact, neither a good nor a person) machine:naacp-civil-rights-1909 logged
+                      # for its own legal-precedent output
+    quantity: 13
+    unit: "clinic locations (cumulative, national)"
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The free medical clinics were very significant because they modeled an idea of how the world might work with free medical care, eventually being established in 13 places across the country.", confidence: 0.6}
+
+  - name: "The Black Panther newspaper: doctrinal and consciousness-raising publicity output, peaking
+      at 250,000 weekly circulation under Eldridge Cleaver's editorship per the main BPP article
+      (the newspaper's own dedicated article gives a higher, but consistent-in-order-of-magnitude,
+      figure — see `notes`)"
+    flow_type: information
+    quantity: 250000
+    unit: "weekly newspaper circulation, peak (Cleaver editorship)"
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "Peak membership was near 5,000 by 1969, and their newspaper, under the editorial leadership of Eldridge Cleaver, had a circulation of 250,000.", confidence: 0.65}
+      - {author: "Wikipedia contributors", work: "The Black Panther (newspaper)", url: "https://en.wikipedia.org/wiki/The_Black_Panther_(newspaper)", oldid: 1371138509, retrieved: "2026-09-10", snapshot_sha256: "d34ae808c57d251d1532e5f2c14b38a31e79c636beb9ce022ade669151632a6b", notes: "Discrepancy, recorded not resolved: this dedicated article gives a HIGHER figure for the same 1968-1971 peak window — 'a weekly circulation of more than 300,000' — than the main BPP article's 250,000 cited above. The card's `quantity` field keeps the more conservative, more widely repeated 250,000; this source is cited to preserve the conflict rather than silently picking one.", quoted_span: "From 1968 to 1971, The Black Panther Party Newspaper was the most widely read Black newspaper in the United States, with a weekly circulation of more than 300,000.", confidence: 0.6}
+
+  - name: "Full-time schooling output: the Intercommunal Youth Institute (founded January 1971),
+      renamed Oakland Community School in 1974, providing free busing, three daily meals, books,
+      medical checkups, and individualised instruction"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The school children were given free busing; breakfast, lunch, and dinner; books and school supplies; children were taken to have medical checkups; many children were given free clothes.", confidence: 0.65}
+
+  - name: "Post-dissolution organisational output: the Black Liberation Army splinter (from the 1971
+      split) and, at the 1982 formal end, multiple unofficial successor organisations"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The party's dissolution led to various splinter groups and unofficial successor organizations.", confidence: 0.6}
+
+target: >-
+  Monitor and record Oakland Police Department conduct with openly-carried firearms under a
+  permissive reading of California open-carry law (1966-67); publish the Ten-Point Program platform
+  and survive the state's legislative closure of that legal opening (the Mulford Act, 1967); scale a
+  national chapter network and, distinctively, "serve the people" through the Free Breakfast for
+  Children program and free medical clinics rather than through armed action alone (1968-69); absorb
+  the FBI's COINTELPRO campaign up to and including the killing of Fred Hampton and Mark Clark
+  (December 1969); build an internationally hosted exile wing in Algeria (from 1969); survive a
+  violent internal leadership split (Newton vs. Cleaver, January-February 1971) that cost the
+  organisation hundreds of members and spawned the Black Liberation Army; consolidate to Oakland and
+  attempt (and fail at) a direct municipal electoral bid (1973); operate under Elaine Brown's
+  chairwomanship through a bookkeeper's murder (1974) and increasing internal strain; and, after
+  Newton's 1977 return from Cuban exile precipitated Brown's own departure over an act of internal
+  gendered violence, decline through a shrinking membership (27 by 1980) to formal dissolution in
+  1982 amid a financial embezzlement scandal at the organisation's own school.
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:bpp-opposed-by-california-legislature-mulford-act
+    target_id: machine:us-constitutional-convention-1787    # ON DISK; MM; t_active [1787,null]
+    kind: opposes    # this machine's founding tactic exploited a permissive reading of California's
+                     # open-carry law, itself downstream of the same broad US constitutional-legal
+                     # order this card represents (per the precedent set on
+                     # machine:naacp-civil-rights-1909's own coupling to this target); within a year
+                     # the same legislative system amended state law specifically to close that
+                     # opening — a targeted denial of a legal TACTIC/input, distinct from the
+                     # destructive-interference-against-an-ALREADY-RUNNING-output pattern DECLINED
+                     # above for the COINTELPRO/breakfast-program relationship
+    strength: 0.5
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [1967, 1967]   # window[0]=1967 (Mulford Act passage) >= max(1966,1787)=1966;
+                                    # <= min(1982,null)=1982 — passes the two-sided check; a single-
+                                    # year window since the Act's passage is the discrete event
+    wave_source: session-3ab-1.7.j
+
+  - id: coupling:bpp-substrate-provision-algerian-fln
+    target_id: machine:algerian-fln-1954    # ON DISK; MM; t_active [1954,null]
+    kind: substrate_provision    # the still-functional MM-era FLN government of Algeria — a decade
+                                 # into independence, still the governing single party — provided the
+                                 # foundational diplomatic/material substrate (approved liberation-
+                                 # movement status, housing, funding) this machine's International
+                                 # Section depended on for its entire Algiers existence; per the
+                                 # substrate_provision test (guide §B.3.1), the FLN was STILL
+                                 # FUNCTIONAL throughout this window, not failing, which distinguishes
+                                 # this from zombie_dependency
+    strength: 0.55
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [1969, 1977]   # window[0]=1969 (International Section's official liberation-
+                                    # movement status, approved shortly after the October 1969
+                                    # petition) >= max(1966,1954)=1966; window[1]=1977 (the
+                                    # International Section's own departure from Algeria) <=
+                                    # min(1982,null)=1982 — passes the two-sided check
+    relation_direction: target_to_source   # the substrate PROVIDER (the FLN government) is the
+                                           # TARGET here, matching the preferred authoring position
+                                           # (guide §B.3) and the machine:naacp-civil-rights-1909
+                                           # precedent
+    wave_source: session-3ab-1.7.j
+
+# ---- cross-era couplings (MM -> LM; no floor for MM, one authored, rest declined above) ----
+cross_era_couplings:
+  - id: cross_era_coupling:bpp-structural-homology-mutual-aid-network-scale
+    target_id: machine:mutual-aid-network-scale-class    # ON DISK; LM; t_active [2020,null]
+    kind: structural_homology    # this machine's 1966-1982 survival programs and the LM-Dawn
+                                 # digital-coordination mutual-aid networks the target class
+                                 # represents are built the SAME WAY — volunteer-run, chronic
+                                 # (non-disaster-triggered) community self-provisioning of services
+                                 # (food, medical care, schooling) positioned explicitly as both
+                                 # material aid AND political education, arising under conditions of
+                                 # state neglect or active state hostility — but the two never
+                                 # interact: this machine dissolves in 1982, 38 years before the
+                                 # target class's own 2020 window opens. `structural_homology` is the
+                                 # cross-era twin of intra-era `parallel_class` for exactly this case
+                                 # (guide's 2026-09-10 patch); mutual-aid literature (Dean Spade's
+                                 # "Mutual Aid," among others) explicitly names this machine's own
+                                 # survival programs as the direct historical template for the modern
+                                 # mutual-aid repertoire, which is the sourced basis for treating the
+                                 # resemblance as more than coincidental parallel invention
+    path_type: semiotic    # the resemblance is legible through the shared organisational grammar/
+                           # repertoire (volunteer self-provisioning framed as both aid and political
+                           # education) — a semiotic/informational medium, not a corporeal or
+                           # technological causal path, since none exists between the two
+    temporal_window: [2020, null]   # structural_homology is exempt from check 3 (the co-liveness /
+                                    # empty-window overlap requirement — the window marks the period
+                                    # over which the resemblance is ASSERTED, not a co-liveness
+                                    # period, per the guide's 2026-09-10 patch) but NOT from check 2
+                                    # (gate_cards.py §8.1): window[0] must still be >= the target's
+                                    # own t_active_start, since the resemblance cannot be asserted
+                                    # before the later-side comparandum exists to be compared against.
+                                    # 2020 is machine:mutual-aid-network-scale-class's own
+                                    # t_active_start — the earliest point the homology could be drawn
+                                    # from that side, even though this machine's own survival-program
+                                    # template (1969-1982) long predates it
+    strength: 0.6
+    severity_scalar: 0.4
+    confidence: 0.5
+    canon_flag: '[CANON-episodes; EXTRAP-framing]'
+    observable_signal: >-
+      Both machines run volunteer-staffed, non-market community self-provisioning of food, medical
+      care, and (for this machine) schooling, explicitly framed by their own participants as
+      political education alongside material aid, under conditions of documented state neglect or
+      active state hostility to the provisioning itself (COINTELPRO's targeting of the Free
+      Breakfast program is this machine's own sourced instance of that hostility).
+    programmer_machine_id: null   # path_type is semiotic, not technological — Castells rule does not
+                                  # apply
+    causal_kind: associational    # a resemblance, not a causal mechanism — no direct interaction
+                                  # exists between the two machines
+    wave_source: session-3ab-1.7.j
+
+# ---- card-level state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.4
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE-LOW: extensive self-documentation exists (a 250,000-
+      circulation newspaper, a published Ten-Point Program, multiple leader autobiographies), but a
+      real clandestine/international component (the Algiers International Section, later the Black
+      Liberation Army splinter) stays outside ordinary institutional reporting — lower than
+      machine:naacp-civil-rights-1909's 0.55 since this machine never built a comparable formal
+      archival relationship (NAACP's Library of Congress archive since 1964)"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: fiat_progress_credibility
+    value: 0.3
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — LOW-MODERATE representative value across the whole trajectory: peaked
+      around the 1968-69 national-expansion window (Free Huey campaign, survival programs taking
+      hold), badly damaged by Hampton's assassination (1969), the Newton/Cleaver split (1971), and
+      the 1973 electoral defeat, collapsing further through the 1974-82 decline"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.3
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — LOW-MODERATE: repeatedly complicated by COINTELPRO-fomented internal
+      rivalries, the violent 1971 Newton/Cleaver split (four members killed in retaliatory
+      assassinations), the 1974 Van Patter murder, and the 1977 internal gendered-violence incident
+      that drove Elaine Brown's own departure — a more severely fractured trajectory than
+      machine:naacp-civil-rights-1909's own 0.4"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: mm_byproduct_load
+    value: 0.6
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE-HIGH: documented internal killings (Betty Van Patter, Alex
+      Rackley), the Buddha Samurai security cadre's own extortion/robbery of drug dealers, and
+      Newton's terminal embezzlement of Oakland Community School funds for his drug addiction —
+      higher than machine:naacp-civil-rights-1909's 0.3 since this machine's byproducts include
+      internal killings, not only administrative mismanagement"
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "By 1980, Panther membership had dwindled to 27, and the Panther-sponsored Oakland Community School closed in 1982 amid a scandal over Newton embezzling funds for his drug addiction, which marked the formal end of the Black Panther Party.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: throughput_intensity_index
+    value: 0.6
+    normalization_range: [0.0, 1.0]
+    unit: normalized_index
+    note: "normalized index, authored by comparison with named session/cluster siblings (guide's
+      energy_rate_density/throughput_intensity_index split, 2026-09-10): this machine's profile is
+      MIXED and asymmetric in a way none of its siblings share. The armed/self-defence register
+      (copwatch patrols, the Sacramento protest) produces almost no discrete, countable output units
+      of its own — it is a deterrence/documentation posture, not a discretised flow. The
+      SURVIVAL-PROGRAM register is, by contrast, densely discretised and comparatively HIGH: 20,000
+      children fed in a single school year, 13 nationally distributed clinic locations, a
+      250,000-circulation weekly newspaper — a volume of countable service-delivery units closer to
+      machine:naacp-civil-rights-1909's own dense litigation docket (0.75) than to
+      machine:jamaica-maroons-windward-leeward-class's single foundational-charter throughput. This
+      card holds the overall value below NAACP's precisely BECAUSE the armed-component half of this
+      machine's output contributes almost nothing to the discretised count — the survival programs
+      alone carry the whole of this machine's throughput density, which is this card's central
+      claim made numeric"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.5}
+    wave_source: session-3ab-1.7.j
+
+  - name: gravitational_weight
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "In 1969, J. Edgar Hoover, the director of the Federal Bureau of Investigation (FBI), described the Black Panther Party as \"the greatest threat to the internal security of the country.\"", confidence: 0.55}
+    wave_source: wave1-bryant
+
+  - name: delanda_territorialization
+    value: 0.4
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE-LOW: 38 chapters and branches nationally by the end of 1968, but most closed in
+      the early-1972 consolidation to Oakland — a shorter-lived, less sustained territorialisation
+      than machine:naacp-civil-rights-1909's own 0.55 (NAACP's chapter network never contracted this
+      sharply)"
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "By the end of 1968, the BPP had established 38 chapters and branches, claiming more than 5,000 members.", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.6
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE-HIGH: the Ten-Point Program, the Central Committee/Minister structure, and an
+      explicit political-education curriculum (required reading lists, weapons training, political
+      education classes) constitute a disciplined, formalised rule-set — comparable to
+      machine:naacp-civil-rights-1909's own 0.65, though this machine's coding proved less durable
+      under the 1971 split"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: purification_index
+    value: 0.3
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "LOW-MODERATE: despite a Black-nationalist founding register, this machine built genuine,
+      sustained multi-racial alliances — the Peace and Freedom Party, SNCC, the Rainbow Coalition
+      with the Young Lords and (per the American Indian Movement connection documented in the
+      source) Native activist groups, and Los Siete — a hybrid rather than purified machine, closely
+      comparable to machine:naacp-civil-rights-1909's own 0.35"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "November 1968: The BPP finds numerous supporters, establishing relationships with the Peace and Freedom Party and SNCC.", confidence: 0.45}
+    wave_source: wave1-latour
+
+  - name: opp_strength
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: Hoover's own 'greatest threat' framing signals real centrality to federal
+      threat-perception, but this was substantially diluted by COINTELPRO's own deliberate effort to
+      foment rivalries between this machine and other Black nationalist groups (the Blackstone
+      Rangers, the US Organization), and by the 1971 split producing two rival claimants to the same
+      revolutionary identity"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.45}
+    wave_source: wave1-latour
+
+  - name: black_box_depth
+    value: 3
+    unit: count
+    normalization_range: [0, 20]
+    note: "count — nesting depth of the organisational hierarchy: local chapter/branch -> state or
+      regional structure -> national Central Committee/Chairman, per the organisation's own
+      documented administrative structure (shallower than
+      machine:naacp-civil-rights-1909's 4-deep branch/state-conference/Board/convention grammar)"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.4}
+    wave_source: wave1-latour
+
+  - name: double_click_error
+    value: true
+    unit: bool
+    note: "boolean — the machine's own 1969 gender-equality self-presentation ('officially instructed
+      male Panthers to treat female Party members as equals') and its 1974-77 chairwomanship under
+      Elaine Brown sit against the documented 1977 authorised beating of school administrator Regina
+      Davis, a cross-modal transparent-transfer claim gap (guide P21) directly analogous to
+      machine:naacp-civil-rights-1909's own interracial-founding-vs-white-leadership gap, but graver
+      here since the internal contradiction crossed into documented physical violence rather than
+      remaining a composition mismatch"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "According to Elaine Brown, Newton authorized the physical punishment of school administrator Regina Davis for scolding a male coworker. Davis was hospitalized with a broken jaw.", confidence: 0.5}
+    wave_source: wave0-dm
+
+  - name: pace_layer_mismatch_stress
+    value: true
+    unit: bool
+    note: "boolean — a governance-pace revolutionary political structure (built for sustained
+      confrontation with state institutions) mismatched against the faster commerce-pace demands of
+      running national survival-program logistics (food/medical procurement, clinic staffing,
+      newspaper distribution) on a chronically strained donor base — a stress COINTELPRO's own
+      donor-intimidation tactic (see description) directly exploited"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.45}
+    wave_source: wave0-dm
+
+  - name: zombie_persistence_index
+    value: 0.5
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: the Central Committee/Chairman structure persisted under Newton from 1977 to
+      1982 at a severely diminished scale (membership 27 by 1980) after the organisation's
+      movement-leadership function had already dispersed to the Black Liberation Army splinter and
+      other post-1971 successor currents — direct quantification of the heretic_incubation Tension
+      above"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "By 1980, Panther membership had dwindled to 27, and the Panther-sponsored Oakland Community School closed in 1982 amid a scandal over Newton embezzling funds for his drug addiction, which marked the formal end of the Black Panther Party.", confidence: 0.45}
+    wave_source: wave0-dm
+
+# ---- per-machine indices (top-level mirror of the state_variables above) ----
+delanda_territorialization: 0.4
+delanda_coding: 0.6
+black_box_depth: 3
+purification_index: 0.3
+double_click_error: true
+opp_strength: 0.45
+
+# ---- phase snapshots (4) ----
+phase_snapshots:
+  - id: snapshot-mm-day-1966-1967-founding-armed-patrols-mulford-act
+    era: MM
+    phase: day
+    year_range: [1966, 1967]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.05
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.5
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", notes: "MODERATE: founding conviction that armed copwatching plus a published political programme would force change", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.6
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", notes: "MODERATE-HIGH: a small, unified founding cohort (Newton, Seale, and their first recruit Bobby Hutton) before national scale introduced strain", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.05
+        canon_flag: '[EXTRAP]'
+        confidence: 0.35
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.35}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Founding, Oakland, late October 1966, by Huey P. Newton and Bobby Seale"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The Black Panther Party (BPP), formerly the Black Panther Party for Self-Defense, was an American Marxist–Leninist and black power political and militant organization from 1966 to 1982, founded by Huey P. Newton and Bobby Seale.", confidence: 0.8}
+      - name: "May 2, 1967 armed protest at the California State Capitol against the pending Mulford
+          Act, with fewer than 100 total members at the time"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "At the time of the protest, the party had fewer than 100 members in total.", confidence: 0.75}
+      - name: "Mulford Act signed into law by Governor Ronald Reagan, July 28, 1967, closing the
+          open-carry opening this machine's founding tactic depended on; Ten-Point Program
+          published May 15, 1967"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The bill was crafted in response to members of the Black Panther Party who were copwatching.", confidence: 0.75}
+          - {author: "Wikipedia contributors", work: "Mulford Act", url: "https://en.wikipedia.org/wiki/Mulford_Act", oldid: 1335227452, retrieved: "2026-09-10", snapshot_sha256: "ab0307fae2244e7b5d81d7f648e59ed02681f3959441aa21bee5707e9276260a", quoted_span: "Named after Republican assemblyman Don Mulford and signed into law by governor of California Ronald Reagan, the law was initially crafted with the goal of disarming members of the Black Panther Party, which was conducting armed patrols of Oakland neighborhoods in what would later be termed copwatching.", confidence: 0.8}
+    coupling_strengths:
+      coupling:bpp-opposed-by-california-legislature-mulford-act: 0.5
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb"}
+    wave_source: session-3ab-1.7.j
+
+  - id: snapshot-mm-day-1968-1969-national-expansion-survival-programs-cointelpro-hampton
+    era: MM
+    phase: day
+    year_range: [1968, 1969]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.3
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.6
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", notes: "PEAK: national expansion, the Free Huey campaign, and the Free Breakfast program's visible success all reinforce founding conviction, even as COINTELPRO intensifies against it", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.45
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", notes: "MODERATE: real national growth and alliance-building, but COINTELPRO's own documented rivalry-fomenting tactics (against the Blackstone Rangers, the US Organization) begin to bite", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.35
+        canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "He became the first member of the party to be killed by police.", confidence: 0.45}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "National expansion to dozens of US cities; 38 chapters/branches and peak membership
+          near 5,000 by end of 1968-1969; newspaper circulation reaches 250,000"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "By the end of 1968, the BPP had established 38 chapters and branches, claiming more than 5,000 members.", confidence: 0.75}
+      - name: "Free Breakfast for Children program launches, Oakland, January 1969; 20,000 children
+          fed in the 1968-69 school year"
+        flow_type: matter
+        commodity: food_kcal
+        quantity: 20000
+        unit: "children fed, 1968-69 school year"
+        year: 1969
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "January 1969: The Oakland BPP begins the first free breakfast program for children.", confidence: 0.75}
+      - name: "COINTELPRO designates this machine and its allies primary targets (233 of 295
+          authorized 'Black Nationalist' actions) and specifically targets the Free Breakfast program"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "By 1969, the Black Panthers and their allies had become primary COINTELPRO targets, singled out in 233 of the 295 authorized \"Black Nationalist\" COINTELPRO actions.", confidence: 0.75}
+      - name: "Eldridge Cleaver flees to Algeria (September 1968); International Section granted
+          official liberation-movement status in Algeria (October 1969)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Revolutionary activities in Algeria", url: "https://en.wikipedia.org/wiki/Revolutionary_activities_in_Algeria", oldid: 1373156172, retrieved: "2026-09-10", snapshot_sha256: "0104fcaafa226d636ba3e11c49ebb93acca872f4035c40a70f12200ae865c670", quoted_span: "In October 1969 the International Section of the BPP requested with a petition official status as a liberation movement in Algeria, which was shortly after approved.", confidence: 0.7}
+      - name: "Fred Hampton and Mark Clark killed in an FBI-coordinated Chicago Police raid, December
+          4, 1969"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "In Chicago, on December 4, 1969, two Panthers were killed when the Chicago Police raided the home of Panther leader Fred Hampton. The raid had been orchestrated by the police in conjunction with the FBI.", confidence: 0.8}
+          - {author: "Wikipedia contributors", work: "Fred Hampton", url: "https://en.wikipedia.org/wiki/Fred_Hampton", oldid: 1373594309, retrieved: "2026-09-10", snapshot_sha256: "a98cf0bc9acb76fb8d1de1a2c1f6bcdfc2a0e56270dccb50e8079368df129587", quoted_span: "In December 1969, Hampton was drugged, then shot and killed in his bed during a predawn raid at his Chicago apartment by a tactical unit of the Cook County State's Attorney's Office, who received aid from the Chicago Police Department and the FBI leading up to the attack.", confidence: 0.8}
+          - {author: "Wikipedia contributors", work: "COINTELPRO", url: "https://en.wikipedia.org/wiki/COINTELPRO", oldid: 1369492548, retrieved: "2026-09-10", snapshot_sha256: "f337bef4c4c5ba38c0d5ee438bb3bad20c3639c7988340d26e3450361a57e733", quoted_span: "Before the death of Hampton, long-term infiltrator, William O'Neal, shared floor plans of his apartment with the COINTELPRO team.", confidence: 0.75}
+    coupling_strengths:
+      coupling:bpp-substrate-provision-algerian-fln: 0.55
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb"}
+      - {author: "Wikipedia contributors", work: "Revolutionary activities in Algeria", url: "https://en.wikipedia.org/wiki/Revolutionary_activities_in_Algeria", oldid: 1373156172, retrieved: "2026-09-10", snapshot_sha256: "0104fcaafa226d636ba3e11c49ebb93acca872f4035c40a70f12200ae865c670"}
+    wave_source: session-3ab-1.7.j
+
+  - id: snapshot-mm-day-1970-1971-clinics-asia-trip-newton-cleaver-split
+    era: MM
+    phase: day
+    year_range: [1970, 1971]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.35
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.35
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", notes: "MODERATE-LOW: badly damaged by Hampton's killing and then the Newton/Cleaver split, even as the survival-program network keeps expanding (13 clinics, the new Intercommunal Youth Institute)", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.2
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", notes: "LOW: the Newton/Cleaver split fractures the organisation outright, with retaliatory assassinations between the two factions and hundreds of members quitting", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.55
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "The split turned violent, as the Newton and Cleaver factions carried out retaliatory assassinations of each other's members, resulting in the deaths of four people.", confidence: 0.5}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "1970 Asia trip: Panther delegation (including Eldridge Cleaver and Elaine Brown)
+          welcomed as guests of the governments of China, North Vietnam, and North Korea"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "In 1970, a group of Panthers including Eldridge Cleaver and Elaine Brown traveled to Asia and they were welcomed as guests of the governments of China, North Vietnam, and North Korea.", confidence: 0.7}
+      - name: "Free medical clinics reach 13 locations nationally; Intercommunal Youth Institute
+          founded in Oakland, January 1971"
+        flow_type: information
+        commodity: null   # [STUB-commodity-enum-gap]: clinical-service output, no matching member
+                          # (see description)
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "the first full-time and longest-running Liberation School was opened in January 1971 in Oakland in response to the inequitable conditions in the Oakland Unified School District which was ranked one of the lowest-scoring districts in California.", confidence: 0.7}
+      - name: "Newton/Cleaver split, January-February 1971: Newton expels Geronimo Pratt and others
+          (January); Cleaver publicly breaks with the party and is expelled from the Central
+          Committee, leading the Black Liberation Army splinter (February)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "Cleaver was expelled from the Central Committee but went on to lead a splinter group, the Black Liberation Army, which had previously existed as an underground paramilitary wing of the party.", confidence: 0.75}
+    coupling_strengths:
+      coupling:bpp-substrate-provision-algerian-fln: 0.55
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb"}
+    wave_source: session-3ab-1.7.j
+
+  - id: snapshot-mm-day-1972-1982-oakland-consolidation-electoral-turn-terminal-decline
+    era: MM
+    phase: day
+    year_range: [1972, 1982]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.25
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.15
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", notes: "LOW: the 1973 electoral defeat, the 1974 Van Patter murder, the 1977 internal-violence scandal, and the terminal 1980-82 membership collapse and embezzlement all compound", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.2
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", notes: "LOW: Van Patter's 1974 murder, Brown's 1977 departure over internal gendered violence, and Newton's terminal embezzlement scandal all documented fractures", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.65
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "One of the cadre's main functions was to extort and rob drug dealers and after-hours clubs.", confidence: 0.5}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Oakland consolidation (early 1972); failed 1973 municipal electoral bid: Bobby Seale
+          for mayor (came in second of nine candidates with 20% of the vote against incumbent Mayor
+          John Reading's 50%, forcing a runoff Reading won), Elaine Brown for city council, neither
+          elected"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "Bobby Seale ran for mayor, Elaine Brown ran for city council, and other Panthers ran for minor offices.", confidence: 0.75}
+          - {author: "Wikipedia contributors", work: "Bobby Seale", url: "https://en.wikipedia.org/wiki/Bobby_Seale", oldid: 1368951924, retrieved: "2026-09-10", snapshot_sha256: "17a42b5e2502fdad35822b4977bd281f17a83ad96a494138b8b3cc7d49949347", quoted_span: "In an election with an unusually high 65% voter turnout, he came in second in a field of nine candidates with 20% of the vote to the incumbent Mayor John Reading's 50%.", confidence: 0.8}
+      - name: "Elaine Brown appointed first chairwoman (1974) as Newton goes into Cuban exile;
+          bookkeeper Betty Van Patter murdered after uncovering financial irregularities (December
+          1974)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "Van Patter went missing on December 13, 1974. Some weeks later, her severely beaten corpse was found on a San Francisco Bay beach.", confidence: 0.75}
+      - name: "International Section departs Algeria (1977); Newton returns from Cuban exile and
+          authorises the beating of Regina Davis, precipitating Brown's departure (1977)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Revolutionary activities in Algeria", url: "https://en.wikipedia.org/wiki/Revolutionary_activities_in_Algeria", oldid: 1373156172, retrieved: "2026-09-10", snapshot_sha256: "0104fcaafa226d636ba3e11c49ebb93acca872f4035c40a70f12200ae865c670", quoted_span: "Nevertheless, the Algiers-Panthers continued to receive a monthly stipend from the FLN Office for Freedom Movement. However, they left the country in 1977.", confidence: 0.7}
+      - name: "Terminal decline: membership dwindles to 27 by 1980; Oakland Community School closes
+          in 1982 amid Newton's embezzlement scandal, marking the formal dissolution of the party"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb", quoted_span: "By 1980, Panther membership had dwindled to 27, and the Panther-sponsored Oakland Community School closed in 1982 amid a scandal over Newton embezzling funds for his drug addiction, which marked the formal end of the Black Panther Party.", confidence: 0.8}
+    coupling_strengths:
+      cross_era_coupling:bpp-structural-homology-mutual-aid-network-scale: 0.4
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON-episodes; EXTRAP-framing]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Black Panther Party", url: "https://en.wikipedia.org/wiki/Black_Panther_Party", oldid: 1373638153, retrieved: "2026-09-10", snapshot_sha256: "86758e8bba5a1921111a6c35062c1c02ee8c54e637246276222e073436c535cb"}
+      - {author: "Wikipedia contributors", work: "Revolutionary activities in Algeria", url: "https://en.wikipedia.org/wiki/Revolutionary_activities_in_Algeria", oldid: 1373156172, retrieved: "2026-09-10", snapshot_sha256: "0104fcaafa226d636ba3e11c49ebb93acca872f4035c40a70f12200ae865c670"}
+    wave_source: session-3ab-1.7.j
+
+# ---- organizational history (armed self-defence patrol -> chapter-network revolutionary party ->
+#      post-split Oakland-centered survival/electoral body -> terminal decline) ----
+organizational_history:
+  - form_id: org-form-armed-self-defense-patrol-1966
+    legal_form: "Unincorporated community armed self-defence patrol (Black Panther Party for
+      Self-Defense)"
+    year_start: 1966
+    year_end: 1967
+    notes: "Founding form: a small Oakland group openly carrying firearms while monitoring police
+      conduct under a permissive reading of California open-carry law; forecloses within a year by
+      the Mulford Act."
+
+  - form_id: org-form-ten-point-chapter-network-1967
+    legal_form: "Chapter-based revolutionary political organisation operating under the published
+      Ten-Point Program, with an expanding survival-program apparatus"
+    year_start: 1967
+    year_end: 1971
+    notes: "Post-Ten-Point-Program national expansion: 38 chapters/branches, peak membership near
+      5,000, the Free Breakfast for Children program and free medical clinics scale nationally,
+      the International Section is established in Algeria, and the organisation absorbs COINTELPRO
+      targeting up to and including the killing of Fred Hampton and Mark Clark (December 1969)."
+
+  - form_id: org-form-post-split-oakland-consolidation-1971
+    legal_form: "Newton-led Oakland-centered survival-program-and-electoral organisation, with a
+      separate Cleaver-led International Section/Black Liberation Army splinter operating abroad"
+    year_start: 1971
+    year_end: 1977
+    notes: "Post-split consolidation to Oakland; the five-year plan to win municipal power (the 1973
+      Seale/Brown electoral bid); Elaine Brown's 1974-1977 chairwomanship; the Van Patter murder
+      (1974); the International Section's 1977 departure from Algeria."
+
+  - form_id: org-form-terminal-decline-1977
+    legal_form: "Sharply diminished Oakland Community School-centered organisation under Newton"
+    year_start: 1977
+    year_end: 1982
+    notes: "Newton's return from Cuban exile and the internal-violence incident that drove Brown's
+      departure (1977); membership dwindles to 27 by 1980; the Oakland Community School closes in
+      1982 amid Newton's embezzlement scandal, marking the party's formal dissolution."

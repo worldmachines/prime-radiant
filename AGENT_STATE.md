@@ -9,14 +9,17 @@ rows; no push, no merge.
 - Orientation complete (brief 3.ab, 3.x/3.z/3.aa, CLAUDE.md, HANDOFF 2026-09-10, COMMON.md,
   meta-supervisor-prompt incl. Live patches, guide section map, PROVENANCE §2/§3/§7,
   surfaces 3.x/3.z/3.aa). Base commit de35d18, corpus 442.
+- Card 1 `sncc-snic-1960` committed `b4f8044` (1464 lines, 9 pinned sources, 43/43 spans).
+- Card 2 `black-panther-party-1966` gated (1561 lines, 10 pinned sources, 44/44 spans) — committing now.
 
 ## 3. IN PROGRESS
-- Dispatching Tier-2 Sonnet authors: card 1 `sncc-snic-1960` + card 2 `black-panther-party-1966`.
+- Cards 3 (`american-indian-movement-aim-1968`) + 4 (`un-drips-indigenous-2007`) dispatched to
+  Sonnet authors, running concurrently.
 
 ## 4. NEXT
-1. Gate + commit card 1, card 2.
-2. Dispatch cards 3 (`american-indian-movement-aim-1968`) + 4 (`un-drips-indigenous-2007`); gate + commit.
-3. Dispatch card 5 (`idle-no-more-canada-2012`, LM — every field needs an EXTRAP component); gate + commit.
+1. Gate + commit cards 3 and 4.
+2. Dispatch card 5 (`idle-no-more-canada-2012`, LM — every field needs an EXTRAP component,
+   >=3 cross-era couplings); gate + commit.
 4. Full suite credentials-blanked (baseline 1850 passed / 3 skipped / 1 xfailed).
 5. Close-out commit: STATUS §1.7.j -> 15/22, research/PROGRESS.md 3.ab row, v0.2-surfaces batch-3.ab;
    delete this file in that commit.
