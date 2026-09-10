@@ -867,7 +867,7 @@ STATE_VARIABLE_DOMAINS: dict[str, tuple[StateVariableUnit, Optional[float], Opti
     "density_frontier": (StateVariableUnit.normalized_index, 0.0, 1.0),
     "energy_rate_density": (StateVariableUnit.erg_s_g, 0.0, None),
     "throughput_intensity_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
-    "marginal_benefit_of_complexity": (StateVariableUnit.signed_score, None, None),
+    "marginal_benefit_of_complexity": (StateVariableUnit.signed_score, -1.0, 1.0),
     "psi": (StateVariableUnit.normalized_index, 0.0, None),
     "triple_alignment_flag": (StateVariableUnit.bool_, None, None),
     "pace_layer_mismatch_stress": (StateVariableUnit.bool_, None, None),
