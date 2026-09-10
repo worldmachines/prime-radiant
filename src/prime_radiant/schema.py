@@ -728,6 +728,10 @@ CANONICAL_STATE_VARIABLE_NAMES: set[str] = {
     "product_diversity",
     "density_frontier",
     "energy_rate_density",
+    # Chaisson's absolute Φ_m ONLY (erg/s/g). The within-corpus [0,1] ranking the
+    # cards were authoring under that name is `throughput_intensity_index` —
+    # §9.4 split, 2026-09-10. Do not author a [0,1] value here.
+    "throughput_intensity_index",
     "gravitational_weight",
     "marginal_benefit_of_complexity",
     "psi",
@@ -822,6 +826,7 @@ STATE_VARIABLE_DOMAINS: dict[str, tuple[StateVariableUnit, Optional[float], Opti
     "product_diversity": (StateVariableUnit.count, 0.0, 775.0),
     "density_frontier": (StateVariableUnit.normalized_index, 0.0, 1.0),
     "energy_rate_density": (StateVariableUnit.erg_s_g, 0.0, None),
+    "throughput_intensity_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
     "marginal_benefit_of_complexity": (StateVariableUnit.signed_score, None, None),
     "psi": (StateVariableUnit.normalized_index, 0.0, None),
     "triple_alignment_flag": (StateVariableUnit.bool_, None, None),

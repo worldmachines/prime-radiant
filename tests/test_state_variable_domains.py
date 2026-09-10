@@ -69,7 +69,8 @@ def test_table_matches_the_dictionary():
 
 def test_table_covers_the_registry_exactly():
     assert set(STATE_VARIABLE_DOMAINS) == CANONICAL_STATE_VARIABLE_NAMES
-    assert len(STATE_VARIABLE_DOMAINS) == 56
+    # 56 until the §9.4 split added `throughput_intensity_index` (2026-09-10).
+    assert len(STATE_VARIABLE_DOMAINS) == 57
 
 
 def test_unbounded_names_are_the_expected_ones():
@@ -132,6 +133,36 @@ def test_no_card_holds_an_out_of_domain_value():
             if (lo is not None and value < lo) or (hi is not None and value > hi):
                 offenders.append(f"{path.name}: {sv['name']} = {value} not in [{lo}, {hi}]")
     assert offenders == []
+
+
+def test_the_energy_rate_density_split_held():
+    """§9.4: one name cannot carry Chaisson's absolute Φ_m and a [0,1] index.
+
+    After the 2026-09-10 split `energy_rate_density` means erg/s/g and is open
+    above; `throughput_intensity_index` is the closed [0,1] ranking the corpus
+    actually authored. The failure this guards against is a future author
+    putting a 0.65 back on the physical name — legal against the domain (0.65 >=
+    0), and wrong.
+    """
+    assert STATE_VARIABLE_DOMAINS["energy_rate_density"] == (StateVariableUnit.erg_s_g, 0.0, None)
+    assert STATE_VARIABLE_DOMAINS["throughput_intensity_index"] == (
+        StateVariableUnit.normalized_index, 0.0, 1.0)
+
+    absolute, index = [], []
+    for path in sorted(CARDS_DIR.glob("*.yaml")):
+        card = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        entries = list(card.get("state_variables") or [])
+        for snap in card.get("phase_snapshots") or []:
+            entries += list(snap.get("state_variables") or [])
+        for sv in entries:
+            if sv.get("name") == "energy_rate_density":
+                absolute.append(f"{path.name}: {sv.get('value')}")
+            elif sv.get("name") == "throughput_intensity_index":
+                index.append(sv)
+    assert absolute == [], f"[0,1] indices left on the physical name: {absolute}"
+    assert len(index) == 35
+    assert all(0.0 <= sv["value"] <= 1.0 for sv in index)
+    assert {sv.get("unit") for sv in index} <= {None, "normalized_index"}
 
 
 def test_the_two_raw_count_names_stay_open_above():

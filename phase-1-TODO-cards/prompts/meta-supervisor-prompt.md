@@ -444,6 +444,13 @@ MUST ride in every dispatch prompt's constraints block:
   whether there is a named denominator. The 467 pre-existing prose units were migrated mechanically
   by `scripts/migrate_state_variable_units.py`; a new card that puts a sentence in `unit` now fails
   the round-trip outright.
+- **`energy_rate_density` is Chaisson's Φ_m and nothing else** (§9.4 split, 2026-09-10). It is an
+  absolute physical quantity in `erg/s/g`, open above, spanning nine orders of magnitude (Sun ≈ 2,
+  plants ≈ 900, modern society ≈ 500,000). If what you mean is "this machine pushes more through its
+  conversion step than its sibling cards do", the registry name is **`throughput_intensity_index`**
+  — `normalized_index`, [0, 1], authored by comparison with named siblings, with that comparison
+  written into `note`. The 35 pre-split entries were all the index; a [0,1] value on
+  `energy_rate_density` is now a defect, not a convention.
 - **Every card's `description` MUST carry a `DISTINCT FROM` banner** (`gate_cards.py` check 9 —
   it HARD-FAILS a card whose `description` does not contain the literal string `DISTINCT FROM`,
   and the pre-commit hook blocks the commit). Grammar the corpus uses: one paragraph per nearest

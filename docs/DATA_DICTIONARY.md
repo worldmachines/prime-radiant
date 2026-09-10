@@ -13,11 +13,12 @@ never edits a card. Card values are quoted as evidence, not corrected.
 
 ## 0. Facts that frame every entry
 
-1. **The registry has 56 names, not 51.** `CANONICAL_STATE_VARIABLE_NAMES` (`schema.py` ~line 643)
-   contains 7 MM-core + 7 DM-core + 6 LM-core + 4 firing-predicate + 32 "other" names = **56**. The
+1. **The registry has 57 names, not 51.** `CANONICAL_STATE_VARIABLE_NAMES` (`schema.py` ~line 643)
+   contains 7 MM-core + 7 DM-core + 6 LM-core + 4 firing-predicate + 33 "other" names = **57**. The
    "51-name" label in `schema.py`'s validator message, `schema_v0.1.md` §10 and the authoring guide
-   §B.8 is stale (it predates the oq-6-2 / oq-6-11 / oq-6-14 patches that added five names). This
-   dictionary has 56 entries and the sync test counts them from the source.
+   §B.8 is stale (it predates the oq-6-2 / oq-6-11 / oq-6-14 patches that added five names, and the
+   2026-09-10 §9.4 split that added `throughput_intensity_index`). This dictionary has 57 entries and
+   the sync test counts them from the source.
 2. **Where a name can occur.** A registry name is not only a `state_variables[]` entry. The audit
    scans five homes and the dictionary covers all of them:
    `state_variables[]` on the card (3,793 entries) and on each `phase_snapshots[]` item (5,444);
@@ -1634,17 +1635,51 @@ source as *signed* or *open-range* quantities, and every one of those is used in
   `machine:tyson-broiler-chicken-system-1935` = 0.30 → 0.72, whose unit note names the underlying
   physical fact correctly ("feed-conversion and growout-speed intensity, reflecting the 1925-to-2017
   FCR/mortality/days-to-market trajectory") but stores it as an index.
-- **Known conflicting uses**: **The registry name and the schema field mean different things, and the
-  corpus uses only the wrong one.** All 35 occurrences are `state_variables[]` entries in [0.30, 0.85]
-  with declared range `[0,1]` — every single one a normalised intensity index. The `Throughput.
-  energy_rate_density` field, which is the one typed for erg/s/g, has **zero** occurrences. So the
-  corpus contains no Chaisson value at all, and the one absolute cross-era scale in the schema is
-  unpopulated while a same-named relative index has been authored 35 times. The index values are
-  internally rankable (`machine:rice-paddy-east-asia-class` 0.85 above
-  `machine:cattle-american-great-plains-class` 0.35 is a true statement about intensity) but they
-  cannot be converted to Φ_m, cannot be compared to any Chaisson anchor, and must never be read as
-  the physical quantity the name promises. 19 of 35 entries also carry prose in `unit`.
-- **Status**: `needs-schema-change`
+- **Known conflicting uses**: **Resolved by the §9.4 split, 2026-09-10.** Before the split the
+  registry name and the schema field meant different things and the corpus used only the wrong one:
+  all 35 occurrences were `state_variables[]` entries in [0.30, 0.85] with declared range `[0,1]` —
+  every single one a normalised intensity index — while the `Throughput.energy_rate_density` field,
+  the one typed for erg/s/g, had **zero**. The 35 entries have been re-pointed to
+  `throughput_intensity_index`, which is what they always were. `energy_rate_density` now means
+  Chaisson's Φ_m and nothing else, on both the `Throughput` field and the registry name, and has
+  **zero** `state_variables[]` occurrences: the absolute cross-era scale is unpopulated, which is an
+  honest empty rather than a scale filled with the wrong numbers. A value authored here must be an
+  absolute erg/s/g figure comparable to the anchors above; if you are ranking one machine's
+  throughput against another's, you want `throughput_intensity_index`.
+- **Status**: `stable`
+
+### `throughput_intensity_index`
+
+- **Definition**: How intensely a machine drives matter or energy through its own conversion step,
+  relative to the other machines in this corpus — the quantity the 35 pre-split
+  `energy_rate_density` entries were actually authoring. It is a *ranking* instrument: a within-corpus
+  ordering of throughput intensity, deliberately calibrated against sibling cards ("lower than the
+  industrial-process cards, reflecting the extensive, land-hungry character of open-range grazing")
+  rather than measured against any external scale. It is **not** Chaisson's Φ_m, carries no physical
+  units, and cannot be converted to one.
+- **Unit**: `normalized_index`
+- **Range**: `[0.0, 1.0]`, closed. Authored values run [0.30, 0.85].
+- **Normalisation rule**: Authored directly on [0, 1] by comparison with sibling cards; there is no
+  formula and no natural denominator, which is why the unit is `normalized_index` and not `fraction`.
+  Declare `normalization_range: [0.0, 1.0]`. The comparison a value encodes — which siblings, on
+  which step of the process — belongs in `note`, and on most of these entries it already does. Not
+  in `CANONICAL_23`, so not embedded in `state_emb`.
+- **Direction**: Higher = more throughput per unit of the machine's own effort, mass or land. Within
+  a card's trajectory a rise is mechanisation or intensification; a fall is exhaustion or dispersal.
+- **Era affinity**: any. Populated so far on MM agrarian and extractive class cards, where the
+  intensification story is the point of the card.
+- **Coining source**: this document, §9.4, adopted 2026-09-10 as the resolution of the
+  `energy_rate_density` name collision. The intuition being named is the one the corpus authored 35
+  times; the absolute scale it is explicitly *not* is Chaisson's Φ_m
+  (`research/04-physical-substrate/smil-energy-materials/findings.md` lines 24, 51, 162–168).
+- **Worked example**: `machine:rice-paddy-east-asia-class` = 0.70 (0.85 at its modern snapshot)
+  against `machine:cattle-american-great-plains-class` = 0.35 — a true statement about intensity,
+  and the kind of comparison this name exists for.
+- **Known conflicting uses**: None. The name is new and every occurrence arrived by the mechanical
+  §9.4 re-point of `energy_rate_density`, so the 35 entries are internally consistent by
+  construction. The one thing to watch is the inverse of the old confusion: an author with a real
+  erg/s/g figure must use `energy_rate_density`, not this.
+- **Status**: `stable`
 
 ### `marginal_benefit_of_complexity`
 
@@ -1936,6 +1971,12 @@ corpus actually authored, so the 35 existing entries can be renamed mechanically
 The alternative — declare the registry name to *mean* the index and rename the `Throughput` field —
 is cheaper in card edits but throws away the schema's only absolute cross-era physical scale. **User
 decision.**
+
+**Resolved 2026-09-10 (remediation R1, commit 3): the proposal above was taken.**
+`throughput_intensity_index` is in the registry with its own entry above; the 35 `[0,1]`
+`state_variables[]` uses of `energy_rate_density` were re-pointed to it mechanically (the `name` line,
+and on 19 of them the `unit`, which the §9.2 step-A migration had set from the then-current
+dictionary row to `erg/s/g`); no `value` changed and `Throughput.energy_rate_density` was not touched.
 
 ### 9.5 `marginal_benefit_of_complexity` must be able to go negative (decision needed)
 

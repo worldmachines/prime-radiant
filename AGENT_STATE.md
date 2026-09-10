@@ -29,16 +29,16 @@ uv run python scripts/bootstrap_aliases.py         # must leave conf/ unchanged
   (`find_mapping_nodes` / value spans / `replace_scalar` / `insert_fields(after=)`),
   `scripts/migrate_state_variable_units.py`, 467 entries in 85 cards migrated.
   `1836 passed, 3 skipped, 1 xfailed`.
-- Commit 2, §9.2 step B: `StateVariableUnit`, `unit` typed by it, the domain table and
+- `4f9f161` — Commit 2, §9.2 step B: `StateVariableUnit`, `unit` typed by it, the domain table and
   `gen_state_variable_domains.py` carry the enum, Live patches updated.
   `1847 passed, 3 skipped, 1 xfailed`.
+- Commit 3, §9.4: `throughput_intensity_index` in the registry + dictionary, 35 entries re-pointed
+  (19 units too), `energy_rate_density` entry updated, domain table regenerated (57 rows),
+  `ledger/registry.py` classification, split guard test. `1848 passed, 3 skipped, 1 xfailed`.
 
 ## NEXT
 
-1. Commit 3 — `throughput_intensity_index`; re-point the `[0,1]` `energy_rate_density` uses (and
-   their units, which step A set to `erg/s/g`); dictionary entries for both names; regenerate the
-   domain table; sync tests.
-2. Commit 4 — lifespan floor 1 (+ Medellín 17), `class_card: false` legal, two new
+1. Commit 4 — lifespan floor 1 (+ Medellín 17), `class_card: false` legal, two new
    `CrossEraCouplingKind`s, `psi` Live patch, `v0.2-surfaces.md` resolutions. Delete this file.
 
 ## HOW TO RESUME

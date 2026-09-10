@@ -294,6 +294,13 @@ INTEGRABLE_BY_VARIABLE: dict[str, tuple[bool, str]] = {
         "Chaisson's free-energy rate density: power per unit mass, an intensive "
         "rate. Test 1.",
     ),
+    "throughput_intensity_index": (
+        False,
+        "Within-corpus ranking of throughput intensity (§9.4 split, 2026-09-10): a "
+        "relative, positional index over an intensive rate, so it inherits "
+        "energy_rate_density's classification rather than becoming a stock. "
+        "Nothing accumulates in it and nothing discharges from it. Test 1.",
+    ),
     "gravitational_weight": (
         False,
         "Braudelian pull weight of a centre relative to others — positional and "
