@@ -14,8 +14,8 @@ only difference is the added keys.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Any, Iterator
+from dataclasses import dataclass, field
+from typing import Any, Callable, Iterator
 
 import yaml
 
@@ -24,7 +24,14 @@ PROVENANCE_KEYS = ("url", "oldid", "doi", "archive_url", "retrieved", "quoted_sp
 
 @dataclass
 class CitationNode:
-    """One citation mapping located in the source text."""
+    """One located mapping in the source text.
+
+    Named for its first use (a ``sources[]`` citation) but the geometry is
+    generic: any block or flow mapping whose keys are scalars can be located
+    this way and edited in place. :func:`find_mapping_nodes` locates mappings
+    by an arbitrary predicate; :func:`find_state_variable_nodes` is the second
+    caller (the §9.2 ``unit`` → ``note`` migration).
+    """
 
     start: int                 # char offset of the mapping's first token
     end: int                   # char offset just past the mapping (flow: past '}')
@@ -34,10 +41,18 @@ class CitationNode:
     line: int                  # 0-based line of the mapping start
     path: tuple[Any, ...]      # e.g. ("state_variables", 3, "sources", 0)
     data: dict[str, Any]       # scalar key → raw string value (as written)
+    #: key → (start, end) char offsets of that key's *scalar* value, quotes
+    #: included. Non-scalar values (lists, nested mappings) are absent.
+    value_spans: dict[str, tuple[int, int]] = field(default_factory=dict)
 
     @property
     def keys(self) -> list[str]:
         return list(self.data)
+
+
+#: ``(keys, path) -> bool``. ``path`` is the tuple of mapping keys and sequence
+#: indices from the document root down to (but excluding) the mapping itself.
+NodePredicate = Callable[[set[str], tuple[Any, ...]], bool]
 
 
 def _scalar_map(node: yaml.MappingNode) -> dict[str, Any] | None:
@@ -49,37 +64,76 @@ def _scalar_map(node: yaml.MappingNode) -> dict[str, Any] | None:
     return out
 
 
-def _walk(node: yaml.Node, under_sources: bool, path: tuple) -> Iterator[CitationNode]:
+def _make_node(node: yaml.MappingNode, path: tuple, m: dict[str, Any]) -> CitationNode:
+    first_key = node.value[0][0]
+    last_val = node.value[-1][1]
+    return CitationNode(
+        start=node.start_mark.index,
+        end=node.end_mark.index,
+        flow=bool(node.flow_style),
+        indent=first_key.start_mark.column,
+        last_value_end=last_val.end_mark.index,
+        line=node.start_mark.line,
+        path=path,
+        data={k: (v if isinstance(v, str) else None) for k, v in m.items()},
+        value_spans={
+            k.value: (v.start_mark.index, v.end_mark.index)
+            for k, v in node.value
+            if isinstance(k, yaml.ScalarNode) and isinstance(v, yaml.ScalarNode)
+        },
+    )
+
+
+def _walk(node: yaml.Node, path: tuple, predicate) -> Iterator[CitationNode]:
     if isinstance(node, yaml.MappingNode):
         m = _scalar_map(node)
-        if under_sources and m is not None and "author" in m and "work" in m:
-            first_key = node.value[0][0]
-            last_val = node.value[-1][1]
-            yield CitationNode(
-                start=node.start_mark.index,
-                end=node.end_mark.index,
-                flow=bool(node.flow_style),
-                indent=first_key.start_mark.column,
-                last_value_end=last_val.end_mark.index,
-                line=node.start_mark.line,
-                path=path,
-                data={k: (v if isinstance(v, str) else None) for k, v in m.items()},
-            )
+        if m is not None and predicate(set(m), path):
+            yield _make_node(node, path, m)
             return
         for k, v in node.value:
             key = k.value if isinstance(k, yaml.ScalarNode) else "?"
-            yield from _walk(v, key == "sources", path + (key,))
+            yield from _walk(v, path + (key,), predicate)
     elif isinstance(node, yaml.SequenceNode):
         for i, it in enumerate(node.value):
-            yield from _walk(it, under_sources, path + (i,))
+            yield from _walk(it, path + (i,), predicate)
+
+
+def find_mapping_nodes(text: str, predicate) -> list[CitationNode]:
+    """Every mapping in ``text`` matching ``predicate(keys, path)``.
+
+    Matching mappings are not descended into, so a predicate that matches an
+    outer mapping hides the mappings nested inside it.
+    """
+    root = yaml.compose(text)
+    if root is None:
+        return []
+    return list(_walk(root, (), predicate))
+
+
+def _under(path: tuple, key: str) -> bool:
+    """True if this mapping sits directly under ``key`` (as a value or a list item)."""
+    return bool(path) and (path[-1] == key or (len(path) > 1 and path[-2] == key))
+
+
+def _is_citation(keys: set, path: tuple) -> bool:
+    return _under(path, "sources") and "author" in keys and "work" in keys
+
+
+def _is_state_variable(keys: set, path: tuple) -> bool:
+    # `state_variables` is the only list of StateVariable in the schema (on
+    # `Machine` and on `MachineSnapshot`); `name` + `wave_source` are both
+    # required on the model, so the pair identifies an entry unambiguously.
+    return _under(path, "state_variables") and "name" in keys and "wave_source" in keys
 
 
 def find_citation_nodes(text: str) -> list[CitationNode]:
     """Every ``sources[]`` mapping (anywhere in the document) with author + work."""
-    root = yaml.compose(text)
-    if root is None:
-        return []
-    return list(_walk(root, False, ()))
+    return find_mapping_nodes(text, _is_citation)
+
+
+def find_state_variable_nodes(text: str) -> list[CitationNode]:
+    """Every ``state_variables[]`` entry, card-level and inside `phase_snapshots`."""
+    return find_mapping_nodes(text, _is_state_variable)
 
 
 # --------------------------------------------------------------------------- #
@@ -98,12 +152,36 @@ def render_scalar(value: Any) -> str:
     if value is None:
         return "null"
     s = str(value)
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    s = s.replace("\\", "\\\\").replace('"', '\\"')
+    # A raw newline inside a double-quoted scalar is legal YAML but re-folds on
+    # the next read; escape it so the value survives a round trip verbatim.
+    s = s.replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
+    return '"' + s + '"'
 
 
-def _block_insert_offset(text: str, node: CitationNode) -> int:
-    """Offset at which a new ``key: value`` line goes after the last value."""
-    pos = node.last_value_end
+def replace_scalar(text: str, node: CitationNode, key: str, rendered: str) -> str:
+    """Return ``text`` with this mapping's ``key`` value replaced by ``rendered``.
+
+    ``rendered`` is substituted as written — YAML text, not a Python value — so
+    the caller decides plain vs quoted. The span replaced is the value scalar
+    only (quotes included), so the key, the indentation, the comments and every
+    other key of the mapping are untouched.
+    """
+    try:
+        start, end = node.value_spans[key]
+    except KeyError:  # pragma: no cover — caller checks membership first
+        raise KeyError(f"mapping at line {node.line + 1} has no scalar value for '{key}'") from None
+    return text[:start] + rendered + text[end:]
+
+
+def _block_insert_offset(text: str, node: CitationNode, after: str | None = None) -> int:
+    """Offset at which a new ``key: value`` line goes.
+
+    Default: after the mapping's last value. With ``after``, on the line
+    following that key's own value instead — so a field inserted next to the
+    one it explains stays next to it.
+    """
+    pos = node.last_value_end if after is None else node.value_spans[after][1]
     if pos >= len(text):
         return len(text)
     if text[pos] == "\n":
@@ -114,15 +192,24 @@ def _block_insert_offset(text: str, node: CitationNode) -> int:
     return len(text) if nl < 0 else nl + 1
 
 
-def insert_fields(text: str, node: CitationNode, fields: dict[str, Any]) -> str:
-    """Return ``text`` with ``fields`` added to this citation, style preserved.
+def insert_fields(text: str, node: CitationNode, fields: dict[str, Any],
+                  after: str | None = None) -> str:
+    """Return ``text`` with ``fields`` added to this mapping, style preserved.
 
-    Keys the citation already has are left untouched (never overwritten).
+    Keys the mapping already has are left untouched (never overwritten). By
+    default the new keys go last; pass ``after`` (a key with a scalar value) to
+    put them immediately after that key instead.
     """
     new = {k: v for k, v in fields.items() if k not in node.data and v is not None}
     if not new:
         return text
+    if after is not None and after not in node.value_spans:
+        raise KeyError(f"mapping at line {node.line + 1} has no scalar value for '{after}'")
     if node.flow:
+        if after is not None:
+            at = node.value_spans[after][1]
+            chunk = "".join(f", {k}: {render_scalar(v)}" for k, v in new.items())
+            return text[:at] + chunk + text[at:]
         close = node.end - 1
         if text[close] != "}":
             raise ValueError(f"flow citation at line {node.line + 1} does not end with '}}'")
@@ -133,7 +220,7 @@ def insert_fields(text: str, node: CitationNode, fields: dict[str, Any]) -> str:
         return text[:node.start] + body + chunk + text[node.start + len(body):]
     pad = " " * node.indent
     lines = "".join(f"{pad}{k}: {render_scalar(v)}\n" for k, v in new.items())
-    at = _block_insert_offset(text, node)
+    at = _block_insert_offset(text, node, after)
     if at == len(text) and not text.endswith("\n"):
         lines = "\n" + lines
     return text[:at] + lines + text[at:]

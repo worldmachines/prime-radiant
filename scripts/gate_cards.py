@@ -132,7 +132,9 @@ TENSION_FIELDS = ("counterparty:", "claim:", "rupture_signal:", "phase:")
 # 1500–1568 → Amsterdam Bourse, window 1602). Both sides are therefore exempt.
 #
 # Membership is deliberately a closed allowlist plus the (2a) name-token rule
-# the schema itself states. The corpus also carries rarer name-invisible
+# the schema itself states. The set is named for the family's largest sub-group;
+# since 2026-09-10 family (2) is really "kinds that do not require co-liveness",
+# of which inheritance is the bulk and (2c) non-interacting kinds are the rest. The corpus also carries rarer name-invisible
 # template/lineage kinds (`template_for`, `model_for`, `precursor_of`,
 # `draws_template_from`, `early_model_from`, ...); none of them currently
 # trips check 3, so they are left for WS-P3's per-kind Allen-interval table
@@ -155,6 +157,15 @@ INHERITANCE_FAMILY_KINDS: frozenset[str] = frozenset(
         "modelled_on",  # British spelling of the same relation, present in the corpus
         "tool_set_evolution_of",
         "instance_of",
+        # (2c) — non-interacting kinds (2026-09-10). No inheritance and no
+        # interaction: `structural_homology` asserts that two machines in
+        # different eras are built the same way, which is a claim about
+        # resemblance, not about a period they jointly ran. Its window marks the
+        # span over which the resemblance holds and may sit anywhere relative to
+        # either endpoint's dates, so check 3 must not fire on it. The intra-era
+        # twin `parallel_class` stays in family (1): within one era co-liveness
+        # is the normal case and the window does mean that.
+        "structural_homology",
     }
 )
 _INHERITANCE_NAME_TOKENS = ("inherit", "descend", "succeed", "successor")

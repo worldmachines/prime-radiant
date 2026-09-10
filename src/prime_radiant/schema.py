@@ -193,6 +193,38 @@ class TransitionPathway(StrEnum):
 
 
 class CrossEraCouplingKind(StrEnum):
+    """The closed vocabulary for `CrossEraCoupling.kind`.
+
+    The first ten are v0.1. The last two were added 2026-09-10 after four
+    consecutive authoring sessions declined real edges for want of them — a
+    declined edge leaves no trace outside a card's prose, so the loss was
+    invisible in the graph (SMOKE-REPORT-3w §C3).
+
+    `structural_homology` — two machines in different eras are built the same
+        way and do NOT interact. The cross-era twin of intra-era
+        `parallel_class`; session 3.v declined seven edges for want of it.
+        Symmetric, so it takes no `relation_direction`. **Family (2)** in the
+        `Coupling` block comment's sense — the relation makes no claim that both
+        machines ever ran at once (that is the whole point of a homology across
+        eras), so its `temporal_window` marks the period over which the
+        resemblance is asserted, not a co-liveness period, and it must be exempt
+        from the gate's empty-window check.
+
+    `signal_arbitrage` — one machine prices, times or routes against a signal
+        another machine emits, WITHOUT depending on it: remove the signal and the
+        arbitrageur loses an input, not its existence. Session 3.w declined
+        `hawala-settlement -> machine:central-bank-fiat-post-nixon-1971` — hawala
+        settles against the official rate it is escaping — because all ten
+        v0.1 kinds presume a provider/dependent, extractor/victim or
+        blocker/blocked relation and none of those is true here. Asymmetric, so
+        it is direction-sensitive: the active party is the arbitrageur.
+        **Family (1)** — you cannot price against a rate nobody is publishing,
+        so the signal must be live while the arbitrage runs, and the window IS a
+        co-liveness period. This is exactly what separates it from
+        `zombie_dependency`, where the antecedent is precisely what can no
+        longer reproduce itself.
+    """
+
     zombie_dependency = "zombie_dependency"
     adapted_inheritance = "adapted_inheritance"
     hostile_inheritance = "hostile_inheritance"
@@ -203,6 +235,8 @@ class CrossEraCouplingKind(StrEnum):
     withholds_from = "withholds_from"
     tool_set_evolution_of = "tool_set_evolution_of"
     mutualistic_coupling = "mutualistic_coupling"
+    structural_homology = "structural_homology"      # v0.2, 2026-09-10
+    signal_arbitrage = "signal_arbitrage"            # v0.2, 2026-09-10
 
 
 class RelationDirection(StrEnum):
@@ -246,6 +280,7 @@ class RelationDirection(StrEnum):
     | adapted_inheritance     | "older reterritorializes to serve new era's logic"| the RETERRITORIALIZING machine | the era-logic beneficiary |
     | hostile_inheritance     | "older actively blocks/taxes newer"               | the BLOCKER / taxer         | the blocked               |
     | sublimation_coupling    | "newer renders older's OPP irrelevant"            | the machine RENDERING it irrelevant | the sublimated machine |
+    | signal_arbitrage        | "prices against a signal it does not depend on"    | the ARBITRAGEUR             | the signal's emitter     |
 
     WORKED EXAMPLES — `substrate_provision`:
 
@@ -292,6 +327,9 @@ class RelationDirection(StrEnum):
 #: Deliberately EXCLUDED:
 #:   * `mutualistic_coupling` — symmetric by definition (§B.3: "both sides
 #:     materially reinforce"), so direction is meaningless.
+#:   * `structural_homology` — symmetric for the same reason: "A is built like
+#:     B" and "B is built like A" are the same claim, and neither machine acts
+#:     on the other at all.
 #:   * `withholds_from`, `tool_set_evolution_of` — the label is itself a
 #:     directed phrase reading source→target ("X withholds from Y", "X is a
 #:     tool set evolution of Y"), so no ambiguity is possible.
@@ -307,6 +345,7 @@ DIRECTION_SENSITIVE_COUPLING_KINDS: frozenset[str] = frozenset({
     CrossEraCouplingKind.adapted_inheritance.value,
     CrossEraCouplingKind.hostile_inheritance.value,
     CrossEraCouplingKind.sublimation_coupling.value,
+    CrossEraCouplingKind.signal_arbitrage.value,
 })
 
 #: kind → phrase naming the ACTIVE party, used to make the soft warning
@@ -319,6 +358,7 @@ COUPLING_KIND_ACTIVE_ROLE: dict[str, str] = {
     "adapted_inheritance": "the machine that reterritorializes",
     "hostile_inheritance": "the blocker / taxer",
     "sublimation_coupling": "the machine rendering the other irrelevant",
+    "signal_arbitrage": "the arbitrageur (the machine pricing against the other's signal)",
 }
 
 
@@ -636,6 +676,37 @@ class Pre1962Proxy(StrEnum):
     trade_diversity = "trade_diversity"
 
 
+class StateVariableUnit(StrEnum):
+    """The closed unit vocabulary for `StateVariable.unit` (§9.2 step B).
+
+    Twelve tokens, which is the whole vocabulary the corpus was actually using
+    once the author's notes were taken out of the field (step A, 2026-09-10,
+    `scripts/migrate_state_variable_units.py`). Every row of
+    `STATE_VARIABLE_DOMAINS` is one of these by construction — the table is
+    generated from `docs/DATA_DICTIONARY.md` and the generator refuses a unit
+    that is not a member — so the dictionary, the domain table and this enum
+    cannot drift apart.
+
+    `fraction` vs `normalized_index` is the one distinction worth stating: both
+    are stored on [0, 1], and the dictionary separates them by whether there is
+    a named denominator to be a share OF. When in doubt the dictionary entry
+    for the variable decides; an author's own gloss does not.
+    """
+
+    fraction = "fraction"                    # share of a named denominator, [0,1]
+    normalized_index = "normalized_index"    # authored [0,1] index, no natural denominator
+    count = "count"                          # integer tally
+    bits = "bits"                            # Shannon entropy
+    years = "years"
+    erg_s_g = "erg/s/g"                      # Chaisson free energy rate density
+    multiplier = "multiplier"                # ratio to a baseline, 1.0 = baseline
+    signed_score = "signed_score"            # zero-centred, the sign is the diagnostic
+    sigma = "sigma"                          # z-score against a named cohort
+    simplex = "simplex"                      # components summing to 1
+    bool_ = "bool"
+    enum = "enum"
+
+
 # --------------------------------------------------------------------------- #
 # §10 Canonical state-variable registry + alias map                           #
 # --------------------------------------------------------------------------- #
@@ -697,6 +768,10 @@ CANONICAL_STATE_VARIABLE_NAMES: set[str] = {
     "product_diversity",
     "density_frontier",
     "energy_rate_density",
+    # Chaisson's absolute Φ_m ONLY (erg/s/g). The within-corpus [0,1] ranking the
+    # cards were authoring under that name is `throughput_intensity_index` —
+    # §9.4 split, 2026-09-10. Do not author a [0,1] value here.
+    "throughput_intensity_index",
     "gravitational_weight",
     "marginal_benefit_of_complexity",
     "psi",
@@ -739,63 +814,64 @@ STATE_VAR_ALIAS_MAP: dict[str, str] = {
 # construction — `--corpus` reports zero out-of-domain values across all 420
 # cards — so `_value_in_domain` below rejects nothing on disk today and its
 # whole effect is on future authoring.
-STATE_VARIABLE_DOMAINS: dict[str, tuple[str, Optional[float], Optional[float]]] = {
-    "legibility_coverage": ("fraction", 0.0, 1.0),
-    "cadastral_coverage": ("fraction", 0.0, 1.0),
-    "print_titles_per_capita": ("normalized_index", 0.0, 1.0),
-    "fiat_progress_credibility": ("fraction", 0.0, 1.0),
-    "mm_byproduct_load": ("fraction", 0.0, 1.0),
-    "narrative_coherence": ("fraction", 0.0, 1.0),
-    "excess_complexity_index": ("normalized_index", 0.0, None),
-    "pluralism_index": ("bits", 0.0, 6.0),
-    "argument_of_progress_adoption": ("fraction", 0.0, 1.0),
-    "push_fragmentation_count": ("count", 0.0, None),
-    "ontological_doubt_prevalence": ("fraction", 0.0, 1.0),
-    "zombie_persistence_index": ("fraction", 0.0, 1.0),
-    "plasticity_demand": ("normalized_index", 0.0, 1.0),
-    "heretic_density": ("fraction", 0.0, 1.0),
-    "capture_resistance_index": ("fraction", 0.0, 1.0),
-    "generative_ai_soc_proximity": ("fraction", 0.0, 1.0),
-    "new_nature_density": ("normalized_index", 0.0, 1.0),
-    "liveness_temporal_coupling": ("fraction", 0.0, 1.0),
-    "rewilding_fraction": ("fraction", 0.0, 1.0),
-    "self_organized_criticality_proximity": ("fraction", 0.0, 1.0),
-    "divergence_index": ("fraction", 0.0, 1.0),
-    "mutual_intelligibility": ("fraction", 0.0, 1.0),
-    "legibility_overhead": ("fraction", 0.0, 1.0),
-    "coordination_yield_index": ("normalized_index", 0.0, 1.0),
-    "delanda_territorialization": ("fraction", 0.0, 1.0),
-    "delanda_coding": ("fraction", 0.0, 1.0),
-    "purification_index": ("fraction", 0.0, 1.0),
-    "black_box_depth": ("count", 0.0, None),
-    "opp_strength": ("fraction", 0.0, 1.0),
-    "double_click_error": ("bool", None, None),
-    "proletarianization_risk": ("fraction", 0.0, 1.0),
-    "gravitational_weight": ("fraction", 0.0, 1.0),
-    "machine_lifespan": ("years", 25.0, 100000.0),
-    "regime": ("enum", None, None),
-    "class_agency_delta": ("signed_score", -1.0, 1.0),
-    "real_virtuality_saturation": ("fraction", 0.0, 1.0),
-    "identity_composition": ("simplex", 0.0, 1.0),
-    "expulsion_index": ("normalized_index", 0.0, 1.0),
-    "command_function_density": ("normalized_index", 0.0, 1.0),
-    "headquarters_count": ("count", 0.0, None),
-    "business_services_share": ("fraction", 0.0, 1.0),
-    "financial_services_share": ("fraction", 0.0, 1.0),
-    "network_centrality": ("normalized_index", 0.0, 1.0),
-    "labour_polarization_index": ("normalized_index", 0.0, 1.0),
-    "aps_export_orientation": ("fraction", 0.0, 1.0),
-    "expulsion_index_city": ("normalized_index", 0.0, 1.0),
-    "local_time_rate": ("multiplier", 0.1, 10.0),
-    "eci": ("sigma", None, None),
-    "product_diversity": ("count", 0.0, 775.0),
-    "density_frontier": ("normalized_index", 0.0, 1.0),
-    "energy_rate_density": ("erg/s/g", 0.0, None),
-    "marginal_benefit_of_complexity": ("signed_score", None, None),
-    "psi": ("normalized_index", 0.0, None),
-    "triple_alignment_flag": ("bool", None, None),
-    "pace_layer_mismatch_stress": ("bool", None, None),
-    "regime_fragility_counter": ("count", 0.0, None),
+STATE_VARIABLE_DOMAINS: dict[str, tuple[StateVariableUnit, Optional[float], Optional[float]]] = {
+    "legibility_coverage": (StateVariableUnit.fraction, 0.0, 1.0),
+    "cadastral_coverage": (StateVariableUnit.fraction, 0.0, 1.0),
+    "print_titles_per_capita": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "fiat_progress_credibility": (StateVariableUnit.fraction, 0.0, 1.0),
+    "mm_byproduct_load": (StateVariableUnit.fraction, 0.0, 1.0),
+    "narrative_coherence": (StateVariableUnit.fraction, 0.0, 1.0),
+    "excess_complexity_index": (StateVariableUnit.normalized_index, 0.0, None),
+    "pluralism_index": (StateVariableUnit.bits, 0.0, 6.0),
+    "argument_of_progress_adoption": (StateVariableUnit.fraction, 0.0, 1.0),
+    "push_fragmentation_count": (StateVariableUnit.count, 0.0, None),
+    "ontological_doubt_prevalence": (StateVariableUnit.fraction, 0.0, 1.0),
+    "zombie_persistence_index": (StateVariableUnit.fraction, 0.0, 1.0),
+    "plasticity_demand": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "heretic_density": (StateVariableUnit.fraction, 0.0, 1.0),
+    "capture_resistance_index": (StateVariableUnit.fraction, 0.0, 1.0),
+    "generative_ai_soc_proximity": (StateVariableUnit.fraction, 0.0, 1.0),
+    "new_nature_density": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "liveness_temporal_coupling": (StateVariableUnit.fraction, 0.0, 1.0),
+    "rewilding_fraction": (StateVariableUnit.fraction, 0.0, 1.0),
+    "self_organized_criticality_proximity": (StateVariableUnit.fraction, 0.0, 1.0),
+    "divergence_index": (StateVariableUnit.fraction, 0.0, 1.0),
+    "mutual_intelligibility": (StateVariableUnit.fraction, 0.0, 1.0),
+    "legibility_overhead": (StateVariableUnit.fraction, 0.0, 1.0),
+    "coordination_yield_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "delanda_territorialization": (StateVariableUnit.fraction, 0.0, 1.0),
+    "delanda_coding": (StateVariableUnit.fraction, 0.0, 1.0),
+    "purification_index": (StateVariableUnit.fraction, 0.0, 1.0),
+    "black_box_depth": (StateVariableUnit.count, 0.0, None),
+    "opp_strength": (StateVariableUnit.fraction, 0.0, 1.0),
+    "double_click_error": (StateVariableUnit.bool_, None, None),
+    "proletarianization_risk": (StateVariableUnit.fraction, 0.0, 1.0),
+    "gravitational_weight": (StateVariableUnit.fraction, 0.0, 1.0),
+    "machine_lifespan": (StateVariableUnit.years, 1.0, 100000.0),
+    "regime": (StateVariableUnit.enum, None, None),
+    "class_agency_delta": (StateVariableUnit.signed_score, -1.0, 1.0),
+    "real_virtuality_saturation": (StateVariableUnit.fraction, 0.0, 1.0),
+    "identity_composition": (StateVariableUnit.simplex, 0.0, 1.0),
+    "expulsion_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "command_function_density": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "headquarters_count": (StateVariableUnit.count, 0.0, None),
+    "business_services_share": (StateVariableUnit.fraction, 0.0, 1.0),
+    "financial_services_share": (StateVariableUnit.fraction, 0.0, 1.0),
+    "network_centrality": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "labour_polarization_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "aps_export_orientation": (StateVariableUnit.fraction, 0.0, 1.0),
+    "expulsion_index_city": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "local_time_rate": (StateVariableUnit.multiplier, 0.1, 10.0),
+    "eci": (StateVariableUnit.sigma, None, None),
+    "product_diversity": (StateVariableUnit.count, 0.0, 775.0),
+    "density_frontier": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "energy_rate_density": (StateVariableUnit.erg_s_g, 0.0, None),
+    "throughput_intensity_index": (StateVariableUnit.normalized_index, 0.0, 1.0),
+    "marginal_benefit_of_complexity": (StateVariableUnit.signed_score, None, None),
+    "psi": (StateVariableUnit.normalized_index, 0.0, None),
+    "triple_alignment_flag": (StateVariableUnit.bool_, None, None),
+    "pace_layer_mismatch_stress": (StateVariableUnit.bool_, None, None),
+    "regime_fragility_counter": (StateVariableUnit.count, 0.0, None),
 }
 
 
@@ -810,17 +886,21 @@ def _p29_error(value: str, *, expected: str, confused_with: str) -> str:
     `expected` and `confused_with` are 'CrossEraCouplingKind' / 'SuccessionType'
     (or vice versa); message names both explicitly so the author can correct.
     """
+    # Counts are interpolated, never spelled: the enums grow (CrossEraCouplingKind
+    # went 10 -> 12 on 2026-09-10) and a hardcoded count in an error message is a
+    # lie the reader has no way to check.
+    n_cross, n_succession = len(CrossEraCouplingKind), len(SuccessionType)
     if expected == "CrossEraCouplingKind":
         valid = ", ".join(v.value for v in CrossEraCouplingKind)
         wrong_field = "Machine.succession_type"
-        wrong_count = "9 values"
-        expected_count = "10 values"
+        wrong_count = f"{n_succession} values"
+        expected_count = f"{n_cross} values"
         expected_field = "CrossEraCoupling.kind"
     else:
         valid = ", ".join(v.value for v in SuccessionType)
         wrong_field = "CrossEraCoupling.kind"
-        wrong_count = "10 values"
-        expected_count = "9 values"
+        wrong_count = f"{n_cross} values"
+        expected_count = f"{n_succession} values"
         expected_field = "Machine.succession_type"
     return (
         f"'{value}' is not a valid {expected}.\n"
@@ -1039,7 +1119,18 @@ class StateVariable(BaseModel):
 
     name: str
     value: Any  # float | int | str | bool — per-variable typed
-    unit: Optional[str] = None
+    #: Closed vocabulary since 2026-09-10 (§9.2 step B). The authoritative unit
+    #: for a variable is its `STATE_VARIABLE_DOMAINS` row, which comes from the
+    #: dictionary; setting a different member here is legal but is a claim the
+    #: card has to justify in `note`.
+    unit: Optional[StateVariableUnit] = None
+    #: The author's justification for THIS value — why 0.35 and not 0.5, what
+    #: the number is measured against, which way it was deliberately biased.
+    #: NOT the unit. Added 2026-09-10 (docs/DATA_DICTIONARY.md §9.2 step A):
+    #: `unit` was free text and 467 entries used it as exactly this field, so
+    #: `scripts/migrate_state_variable_units.py` moved the prose here and set
+    #: `unit` from the dictionary. Step B closes `unit` to `StateVariableUnit`.
+    note: Optional[str] = None
     normalization_range: Optional[tuple[float, float]] = None
     time_window: Optional[int] = None
     pearl_rung: Optional[PearlRung] = None
@@ -1158,9 +1249,13 @@ class Throughput(BaseModel):
 #
 #   (1) CONCURRENT-INTERACTION kinds — `substrate_provision`,
 #       `sublimation_coupling`, `zombie_dependency`, `parasitic_extraction`,
-#       `parallel_class`, `customer_of`, `financed_by`, `precedes`, and the
-#       rest of the open vocabulary. For these the window denotes A PERIOD
-#       DURING WHICH BOTH MACHINES WERE SIMULTANEOUSLY LIVE. A window whose
+#       `signal_arbitrage`, `parallel_class`, `customer_of`, `financed_by`,
+#       `precedes`, and the rest of the open vocabulary. For these the window
+#       denotes A PERIOD DURING WHICH BOTH MACHINES WERE SIMULTANEOUSLY LIVE.
+#       (`signal_arbitrage` is family (1) on the co-liveness test and not on
+#       the interaction one: the arbitrageur does not depend on the signal's
+#       emitter, but it cannot price against a rate nobody is publishing, so
+#       the signal must be live for the window to mean anything.) A window whose
 #       start postdates either endpoint's `t_active_end` therefore asserts an
 #       overlap that never existed, and is a genuine defect. Such an edge
 #       should be deleted and, where the underlying historical relation is
@@ -1168,9 +1263,11 @@ class Throughput(BaseModel):
 #       source card's `description` (the shredder discards YAML comments, so
 #       a comment would lose the information entirely).
 #
-#   (2) INHERITANCE / SUCCESSION / DESCENT / TEMPLATE kinds — the family whose
-#       relation does NOT require both machines to be alive at the same time.
-#       Two sub-groups, and the second is the one a name test misses:
+#   (2) NO-CO-LIVENESS kinds — the family whose relation does NOT require both
+#       machines to be alive at the same time. Inheritance / succession /
+#       descent / template is the bulk of it and was all of it until 2026-09-10.
+#       Three sub-groups, and the second and third are the ones a name test
+#       misses:
 #
 #       (2a) kinds whose NAME carries "inherit", "descend",
 #            "succeed"/"successor": `adapted_inheritance`,
@@ -1213,9 +1310,23 @@ class Throughput(BaseModel):
 #            its name. The list above is not closed; a new kind that names a
 #            later machine taking up an earlier one's form belongs here.
 #
-#       For the whole family the window denotes THE MOMENT THE INHERITING,
+#       (2c) NON-INTERACTING kinds — added 2026-09-10 with
+#            `structural_homology`, the cross-era twin of intra-era
+#            `parallel_class`. Here there is no inheritance at all: neither
+#            machine takes anything up from the other, and neither acts on the
+#            other. The relation is a RESEMBLANCE, asserted by the author, and
+#            a resemblance between two machines that never met is the normal
+#            case — it is what makes a cross-era homology worth recording. The
+#            window marks the period over which the resemblance is claimed to
+#            hold, which is why the family-(1) test must not run on it.
+#            (Session 3.v declined seven such edges for want of the kind; a
+#            declined edge leaves no trace outside prose, so the loss was
+#            invisible in the graph.)
+#
+#       For (2a) and (2b) the window denotes THE MOMENT THE INHERITING,
 #       MODELLING, OR CLASSING HAPPENED — the date the later machine took up,
-#       adapted, or claimed the antecedent's form. It is NOT a co-liveness
+#       adapted, or claimed the antecedent's form; for (2c) it is the span over
+#       which the resemblance holds. In neither case is it a co-liveness
 #       period. `temporal_window[0]` MAY legitimately postdate the target's
 #       `t_active_end`, often by centuries; inheriting from a dead antecedent
 #       is the NORMAL case, not an error. Example: a 2011 citizens' assembly
@@ -1486,6 +1597,13 @@ class Machine(BaseModel):
     name: str
     description: str
     lifecycle_status: LifecycleStatus
+    #: True = this card describes a TYPE of machine; False = one named instance.
+    #: `False` no longer requires `class_parent_id` (§12.1.12, relaxed
+    #: 2026-09-10): set it False and leave the parent null when the class card
+    #: does not exist on disk. Read the field as class-or-instance, and note
+    #: that cards authored before that date under the old rule may say `true`
+    #: because no parent was available — the historical `true`s were not
+    #: re-audited.
     class_card: bool = True
     wave_source: str
     canon_flag: CanonFlag
@@ -1513,7 +1631,13 @@ class Machine(BaseModel):
     world_machine_phase: WorldMachinePhase
     pace_layer: PaceLayer
     regime: Regime
-    machine_lifespan: Annotated[int, Field(ge=25, le=100_000)]
+    #: Institutional-form lifespan in years. Floor 1, not 25: the 25 was
+    #: undocumented, hit blind, and cost the Medellin Cartel card a value
+    #: wrong by 47% (1976-1993 = 17 years) plus a round trip. Criminal
+    #: organisations, ephemeral platforms, wartime agencies and
+    #: single-programme institutions routinely run under 25 years
+    #: (SMOKE-REPORT-3w §A2, resolved 2026-09-10).
+    machine_lifespan: Annotated[int, Field(ge=1, le=100_000)]
     motor: Optional[Motor] = None
     motor_secondary: Optional[Motor] = None
     heavy_or_light: Optional[HeavyOrLight] = None
@@ -1789,16 +1913,24 @@ class Machine(BaseModel):
                         f"or drop the field."
                     )
 
-        # §12.1.12 (instance) — class_card=false ⟹ class_parent_id required
-        # (Wave 8 / V2.7 — applies to named instance cards. We treat
-        # `class_card=false` AND the machine carries `instance_id`-style
-        # fields ... pragmatically: enforce when class_card=false.)
-        if not self.class_card and self.class_parent_id is None:
-            raise ValueError(
-                f"Machine '{self.id}' has class_card=false but no "
-                f"class_parent_id set (§12.1.12). Instance cards must "
-                f"back-reference their class card."
-            )
+        # §12.1.12 (instance) — RELAXED 2026-09-10 (SMOKE-REPORT-3w §A3).
+        #
+        # The rule used to be `class_card=false` ⟹ `class_parent_id` required,
+        # and it was backwards in practice: an author with a plainly singular
+        # machine (the Medellin Cartel; `federal-reserve-qe-2008`) and no class
+        # card on disk to point at could not say "instance". The rule pushed
+        # them to `class_card: true` instead, so the field stopped tracking the
+        # class/instance distinction and came to mean "has a class parent on
+        # disk". Authoring the missing class card is usually out of a session's
+        # scope, and forcing it produces a stub class nobody asked for.
+        #
+        # So `class_card: false` with `class_parent_id: null` is now legal and
+        # is the correct encoding for an instance whose class is not on disk.
+        # `class_parent_id` still means what it says; it is simply optional. A
+        # card that later gains a class card should gain the back-reference.
+        # NOT bulk-flipped: the cards that say `true` under the old rule were
+        # authored honestly against it and only their authors can say which are
+        # really instances.
 
         # --- soft warnings (§12.2) -----------------------------------------
 
@@ -1924,7 +2056,7 @@ __all__ = [
     "SpatialExtent", "EmergenceSubtype", "PolityScope", "FlowType",
     "DelandaFlow", "Commodity", "PathType", "PathMediationKind",
     "RelationType", "PressureResponse", "ConfidenceClass", "ForecastStyle",
-    "Directionality", "Materiality", "Pre1962Proxy",
+    "Directionality", "Materiality", "Pre1962Proxy", "StateVariableUnit",
     # models
     "SourceCitation", "CalibrationRecord", "PowerGeometryPosition",
     "ScalingState", "ToolSetGeneration", "OrganizationalForm",

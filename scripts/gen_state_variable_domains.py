@@ -56,8 +56,11 @@ from typing import Optional
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DICTIONARY_PATH = REPO_ROOT / "docs" / "DATA_DICTIONARY.md"
 CARDS_DIR = REPO_ROOT / "data" / "01_raw" / "cards"
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
-Domain = tuple[str, Optional[float], Optional[float]]
+from prime_radiant.schema import StateVariableUnit  # noqa: E402
+
+Domain = tuple[StateVariableUnit, Optional[float], Optional[float]]
 
 #: Names whose Range bullet states no machine-readable bound. Listed explicitly so
 #: that a dictionary edit which *adds* a bound (or silently loses one) shows up as
@@ -161,19 +164,37 @@ def parse_dictionary(path: Path = DICTIONARY_PATH) -> dict[str, Domain]:
         if unit_m is None or range_m is None:  # pragma: no cover — the sync test
             raise ValueError(f"{name}: dictionary entry is missing Unit or Range")
         lo, hi = parse_range(range_m.group(1))
-        out[name] = (unit_m.group(1), lo, hi)
+        out[name] = (parse_unit(name, unit_m.group(1)), lo, hi)
     return out
+
+
+def parse_unit(name: str, token: str) -> StateVariableUnit:
+    """The Unit bullet's token as a `StateVariableUnit`, or a hard failure.
+
+    §9.2 closed the vocabulary, so a dictionary entry naming a thirteenth unit
+    is a dictionary bug: it would put a value in the domain table that no card
+    could ever legally carry.
+    """
+    try:
+        return StateVariableUnit(token)
+    except ValueError:
+        raise ValueError(
+            f"{name}: Unit '{token}' is not a StateVariableUnit member. The unit "
+            f"vocabulary is closed (docs/DATA_DICTIONARY.md §9.2): "
+            f"{', '.join(u.value for u in StateVariableUnit)}"
+        ) from None
 
 
 def render(domains: dict[str, Domain]) -> str:
     """The table as it appears in ``schema.py`` (source order = dictionary order)."""
     lines = [
-        "STATE_VARIABLE_DOMAINS: dict[str, tuple[str, Optional[float], Optional[float]]] = {"
+        "STATE_VARIABLE_DOMAINS: dict[str, tuple[StateVariableUnit, "
+        "Optional[float], Optional[float]]] = {"
     ]
     for name, (unit, lo, hi) in domains.items():
         lo_s = "None" if lo is None else repr(lo)
         hi_s = "None" if hi is None else repr(hi)
-        lines.append(f'    "{name}": ("{unit}", {lo_s}, {hi_s}),')
+        lines.append(f'    "{name}": (StateVariableUnit.{unit.name}, {lo_s}, {hi_s}),')
     lines.append("}")
     return "\n".join(lines)
 
@@ -212,7 +233,6 @@ def main() -> int:
 
     domains = parse_dictionary()
     if args.check:
-        sys.path.insert(0, str(REPO_ROOT / "src"))
         from prime_radiant.schema import STATE_VARIABLE_DOMAINS
 
         if STATE_VARIABLE_DOMAINS == domains:

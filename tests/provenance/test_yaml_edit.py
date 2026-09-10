@@ -12,9 +12,11 @@ from prime_radiant import Machine, MachineCardWarning
 from prime_radiant.provenance.yaml_edit import (
     apply_insertions,
     find_citation_nodes,
+    find_state_variable_nodes,
     insert_fields,
     only_added_keys,
     render_scalar,
+    replace_scalar,
 )
 
 from .conftest import FIXTURES
@@ -101,6 +103,67 @@ def test_render_scalar_quotes_and_escapes():
     assert render_scalar('a "q" \\ b') == '"a \\"q\\" \\\\ b"'
     assert yaml.safe_load(render_scalar('a "q" \\ b')) == 'a "q" \\ b'
     assert render_scalar(None) == "null"
+    # a newline inside the value survives verbatim rather than re-folding
+    assert yaml.safe_load(render_scalar("a\nb\tc")) == "a\nb\tc"
+
+
+# --------------------------------------------------------------------------- #
+# The generic mapping editor (§9.2 unit → note migration is the second caller) #
+# --------------------------------------------------------------------------- #
+
+SV = """state_variables:
+  - name: legibility_coverage
+    value: 0.5
+    unit: "normalized index -- deliberately LOW, see the
+      trailing clause"
+    canon_flag: "[CANON]"
+    sources:
+      - author: A
+        work: B
+    wave_source: w
+phase_snapshots:
+  - state_variables:
+      - {name: eci, value: 1.0, unit: "sigma against the 1990 cohort", canon_flag: "[CANON]", sources: [{author: A, work: B}], wave_source: w}
+"""
+
+
+def test_find_state_variable_nodes_covers_card_and_snapshot_levels():
+    nodes = find_state_variable_nodes(SV)
+    assert [(n.flow, n.path) for n in nodes] == [
+        (False, ("state_variables", 0)),
+        (True, ("phase_snapshots", 0, "state_variables", 0)),
+    ]
+    # the entry's own sources are NOT returned separately: a matched mapping is
+    # not descended into.
+    assert nodes[0].data["name"] == "legibility_coverage"
+    assert "unit" in nodes[0].value_spans and "sources" not in nodes[0].value_spans
+
+
+def test_replace_scalar_and_insert_after_key():
+    block, flow = find_state_variable_nodes(SV)
+    out = insert_fields(SV, block, {"note": block.data["unit"]}, after="unit")
+    out = replace_scalar(out, block, "unit", "fraction")
+    lines = out.splitlines()
+    i = lines.index("    unit: fraction")
+    assert lines[i + 1].startswith('    note: "normalized index -- deliberately LOW')
+    assert lines[i + 2] == '    canon_flag: "[CANON]"'
+    # the two-line folded scalar became one note line, folded to spaces
+    assert yaml.safe_load(out)["state_variables"][0]["note"] == (
+        "normalized index -- deliberately LOW, see the trailing clause")
+
+    out2 = insert_fields(SV, flow, {"note": flow.data["unit"]}, after="unit")
+    out2 = replace_scalar(out2, flow, "unit", "sigma")
+    sv = yaml.safe_load(out2)["phase_snapshots"][0]["state_variables"][0]
+    assert (sv["unit"], sv["note"]) == ("sigma", "sigma against the 1990 cohort")
+    assert 'unit: sigma, note: "sigma against the 1990 cohort", canon_flag:' in out2
+
+
+def test_insert_after_missing_key_is_an_error():
+    node = find_state_variable_nodes(SV)[0]
+    with pytest.raises(KeyError):
+        insert_fields(SV, node, {"note": "x"}, after="nope")
+    with pytest.raises(KeyError):
+        replace_scalar(SV, node, "nope", "x")
 
 
 def test_only_added_keys_catches_real_changes():
