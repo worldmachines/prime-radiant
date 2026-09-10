@@ -22,7 +22,7 @@ pre-WS-P1 corpus stays valid; the authoring guide (§B.4.1) requires them on eve
 | `url` | str | Canonical resolvable URL. For Wikipedia, the *article* URL (not the permalink). |
 | `oldid` | int > 0 | Wikipedia revision id — what actually pins the text. Permalink: `https://<lang>.wikipedia.org/w/index.php?oldid=<oldid>`. |
 | `doi` | str | Bare DOI (`10.xxxx/yyy`). A `https://doi.org/…` or `doi:` prefix is stripped on load; a value not starting `10.` is rejected. |
-| `archive_url` | str | Wayback / archive.org capture, when the live URL is fragile. |
+| `archive_url` | str | Wayback / archive.org capture, when the live URL is fragile or refuses us. Written automatically when the fetch fell back to the archive (§2); `url` still names the real source. |
 | `retrieved` | date | ISO date the source was fetched and snapshotted. |
 | `quoted_span` | str | The exact sentence the claim rests on. Must appear verbatim in the snapshot. |
 | `snapshot_sha256` | str | 64 lowercase hex — sha256 of the snapshot body. Lower-cased on load. |
@@ -64,13 +64,48 @@ address.
 lists, tables, infoboxes) and drops only chrome: scripts, styles, `[12]` reference superscripts,
 `[edit]` links, navboxes, the reference list, category links. One block element per line,
 whitespace collapsed. It is deterministic — changing it invalidates every stored hash, which is
-why `text.py` carries `EXTRACTOR_VERSION` (currently `"1"`) and the sidecar records it.
+why `text.py` carries `EXTRACTOR_VERSION` and the sidecar records it.
+
+**PDF → text** (`text.pdf_to_text`, pypdf) lands in the same normalised shape, so a `quoted_span`
+is checked identically whatever the source format was. It reads each page's text layer in document
+order and nothing else — in particular not the document metadata, which carries creation timestamps
+and would move the sha256 between otherwise identical fetches. A PDF with no text layer (a pure
+scan) extracts to `""` and is reported as unsupported with the reason, never pinned. The version is
+now **`"2"`**: `"2"` is `"1"` plus the PDF path, and the HTML/plain-text paths are byte-identical,
+so every snapshot stored under `"1"` still hashes to its own name and nothing needs re-fetching.
 
 **Fetching.** `provenance/fetch.py` is the only module that touches the network. Wikipedia goes
 through the MediaWiki API (`action=parse`, `formatversion=2`) — one request per page, redirects
 resolved and recorded, disambiguation pages reported rather than followed. Every request passes a
 shared rate limiter (≤ 1 req/s) and a tenacity retry on 429/5xx/network errors, with a descriptive
 User-Agent naming the project and a contact address, as Wikimedia asks. No API key is needed.
+
+**Archive fallback.** When a generic URL or DOI comes back 401/403/406/429/451, a 5xx that survives
+the retries, or a connection error, `fetch_url` asks the Wayback availability API
+(`https://archive.org/wayback/available?url=…`) for the closest capture and fetches it in its raw
+`id_` form — the identity modifier, which returns the captured bytes without archive.org's injected
+toolbar and link rewriting, so the body (and therefore the sha256) is the source's, not the
+archive's. The citation keeps `url` pointing at the real source and gains `archive_url` naming the
+capture; the sidecar records `fetched_via: wayback`, `archive_timestamp` and the `live_fetch_failure`
+that sent us there. For a DOI, the publisher landing page the request redirected to is looked up as
+well as `doi.org/…` itself — that page is the one that refused us, and it is the one the archive
+actually holds.
+
+Three rules keep the fallback from manufacturing verifiability, which §7 calls the worst outcome a
+provenance system can have:
+
+- **A 404 is never sent to the archive.** "There is no such page" is a different fact from "this
+  host refuses us."
+- **A capture shorter than `MIN_ARCHIVE_TEXT_CHARS` (500) is refused, not pinned.** Publisher pages
+  behind a JavaScript shell archive as the literal string `Loading...` — 11 characters that would
+  pass every structural check while containing no source. Measured live on `doi:10.1093/qje/qjt012`,
+  2026-09-09.
+- **When no usable capture exists the original error stands unchanged**, and the result's
+  `extra['archive_note']` says which of these applied, so an author records a real reason in `notes`
+  rather than "the fetch failed".
+
+`--no-archive` disables the fallback. The User-Agent is never disguised as a browser to get past a
+block: it stays descriptive and truthful, and the archive is the answer instead.
 
 ---
 
@@ -83,6 +118,7 @@ uv run python scripts/snapshot_sources.py --wikipedia "Pflegeversicherung (Deuts
 uv run python scripts/snapshot_sources.py --oldid 1370057803
 uv run python scripts/snapshot_sources.py --doi 10.1038/s41586-020-2649-2
 uv run python scripts/snapshot_sources.py --url https://example.org/report.html
+uv run python scripts/snapshot_sources.py --url https://www.fatf-gafi.org/report.pdf   # PDFs too
 
 # Every pinnable citation on a card (never writes the card — prints fragments)
 uv run python scripts/snapshot_sources.py --card qanat-persia-700bce
@@ -100,7 +136,30 @@ uv run python scripts/pin_wikipedia_citations.py --limit 20
 ```
 
 Common flags: `--dry-run` (resolve and print, fetch nothing), `--limit N` (cap fetches),
-`--store PATH`, `--today YYYY-MM-DD`.
+`--store PATH`, `--today YYYY-MM-DD`, `--no-archive` (never use the Wayback fallback).
+
+**`--url` and `--doi` say which path they took.** Three things can happen — live fetch, archive
+rescue, honest failure — and the output names each one, so an author never has to guess what the
+snapshot actually holds:
+
+```
+[pinned] https://…/report.pdf -> https://…/report.pdf (48213 chars)
+    via live fetch; PDF, 74 pages
+    url: "https://…/report.pdf", retrieved: "2026-09-09", snapshot_sha256: "…"
+
+[pinned] https://www.oecd.org/…/beps.html -> https://web.archive.org/web/20240117101112/… (9104 chars)
+    via WAYBACK capture 20240117101112 — the live URL failed (HTTP 403)
+    url: "https://www.oecd.org/…/beps.html", archive_url: "https://web.archive.org/web/…", retrieved: …
+
+[missing] https://www.oecd.org/…/beps.html: HTTP 403, content-type None
+    archive fallback: no Wayback capture exists for this URL
+    this source is honestly unpinnable — leave the pin fields unset and record the command
+    and this error in the citation's `notes`; never invent an identifier.
+```
+
+Paste the fragment as printed. `archive_url` appears **only** when the body came from a capture, and
+`url` always names the real source, not the archive — the capture says which bytes the
+`snapshot_sha256` is of, it does not replace the citation's identity.
 
 Library entry points (`prime_radiant.provenance`): `SnapshotStore`, `html_to_text`, `sha256_text`,
 `find_span`, and **`verify_span(citation, store=None) -> bool`** — the offline check WS-N calls. A
@@ -221,6 +280,38 @@ Corpus as it stands: **21,499 citations**, of which 702 are now pinned.
    one needs a lookup and a judgment call about which edition is being cited. Folding that into
    §B.4.1 — the author pins the source they actually read — costs nothing extra and gets it right;
    a bulk pass would be 300–500 lookups plus a large human-review burden for pins nobody verified.
+
+   **Session 3.w put this recommendation under load and it did not hold** (smoke report B3): of
+   nine `--url`/`--doi` attempts, two were refused on `content-type: application/pdf` and three
+   came back HTTP 403 (`fatf-gafi.org` ×2, `oecd.org`, and a QJE DOI). Much primary agency and
+   academic material ships only as PDF, and the agencies this section names are exactly the hosts
+   that block a non-browser client — so the two commonest kinds of pinnable primary source were
+   both structurally unpinnable. The hawala card fell back to a 1970 print book for a claim FATF
+   publishes openly. **Both tool gaps are now closed**: PDFs are extracted (§2), and a blocked host
+   falls through to the Wayback capture with `archive_url` recorded. That is not the same as saying
+   every blocked source now pins — see the re-measurement below — but the *category* of source this
+   recommendation had in mind is reachable again, and a failure is now a fact about the source
+   rather than about the fetcher.
+
+   Three failure modes survive, and are honest unpinnable cases rather than tool gaps: a **scanned
+   PDF with no text layer** (nothing to quote from — cite it with a page number in `notes`); a
+   **blocked host with no Wayback capture**; and a **capture that is only a JavaScript shell**. In
+   all three the error stands: record the command and the reason in `notes`, and never invent an
+   identifier.
+
+   **Re-measured live 2026-09-09**, after the fixes, on the two failures the smoke report names by
+   URL — both still fail, now with a stated reason rather than silently:
+
+   | command | outcome |
+   |---|---|
+   | `--url https://www.oecd.org/en/topics/policy-issues/base-erosion-and-profit-shifting-beps.html` | HTTP 403; **no Wayback capture exists** for that URL. Honestly unpinnable. |
+   | `--doi 10.1093/qje/qjt012` | HTTP 403; a capture of the OUP landing page exists but extracts to 11 chars (`Loading...`) and is **refused as a shell page**. Honestly unpinnable. |
+   | `--url https://www.oecd.org/` (control) | 403 live → **pinned from the Wayback capture**, 43,573 chars, `archive_url` recorded. |
+   | `--url https://arxiv.org/pdf/1706.03762` (control) | **pinned**, PDF, 15 pages, 39,508 chars; two independent fetches produced the same `snapshot_sha256`. |
+
+   The controls are what say the machinery works; the two named failures are properties of those
+   two sources, not of the tool. **A blocked source with no capture is still unpinnable, and that
+   is the correct answer** — an author meeting one should stop looking and write the reason down.
 3. **Do not backfill books and papers.** A book has no snapshot. Pinning `Braudel, *The
    Mediterranean*` to a bookseller or Google Books page would manufacture the appearance of
    verifiability without any of it — the worst outcome for a provenance system. For these,

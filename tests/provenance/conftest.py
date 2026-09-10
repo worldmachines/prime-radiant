@@ -45,12 +45,20 @@ REVISIONS = {4242: "Widget society", 1001: "Religious Society of Friends", 1003:
 
 
 class StubResponse:
-    def __init__(self, payload=None, status=200, text="", content_type="application/json", url=""):
+    """A canned ``requests.Response``.
+
+    ``content`` is the raw body: pass ``body=`` bytes for a binary response (a
+    PDF), otherwise it is the UTF-8 encoding of ``text``, as requests does.
+    """
+
+    def __init__(self, payload=None, status=200, text="", content_type="application/json",
+                 url="", body=None):
         self._payload = payload
         self.status_code = status
         self.text = text if payload is None else json.dumps(payload)
         self.headers = {"Content-Type": content_type}
         self.url = url
+        self.content = body if body is not None else self.text.encode("utf-8")
 
     def json(self):
         if self._payload is None:

@@ -98,6 +98,32 @@ installs no hook environments and touches no network; it just runs the project v
 skips the lockfile re-sync on every invocation. If the venv is missing or stale: `uv sync` once, then
 re-run.
 
+**Confirm the install actually succeeded.** `uvx pre-commit install` prints
+`pre-commit installed at .git/hooks/pre-commit` on success — anything else means no hook is wired.
+
+### Gotcha: if the hooks never fire
+
+A stale `core.hooksPath` makes git run **zero** hooks, silently. This repo carried one from before
+it was moved: `.git/config` pointed `core.hooksPath` at `/Users/aneeshsathe/Code/prime-radiant/.git/hooks`,
+a directory that no longer exists. The symptoms are two, and the second is the dangerous one:
+
+1. `uvx pre-commit install` refuses outright — `[ERROR] Cowardly refusing to install hooks with
+   'core.hooksPath' set.`
+2. Every commit in the repository (and in every worktree of it — `core.hooksPath` lives in the
+   shared repo config) runs no hooks at all. Not "bypassable": inert. `--no-verify` is not needed
+   because there is nothing to bypass. Session 3.w found the pre-commit layer had never executed on
+   a real commit path in this clone.
+
+```sh
+git config core.hooksPath                 # any output here is the bug; empty is correct
+git config --unset core.hooksPath && uvx pre-commit install
+git config --show-origin --get core.hooksPath   # confirm it is gone (exit 1, no output)
+```
+
+Then prove it with a real commit: touch a card, `git commit`, and check the hook output appears.
+The `uvx pre-commit run --files <paths>` form needs no installation and exercises the same four
+hooks, so it is the correct workaround while the key is set — but it is a workaround, not the hook.
+
 ### Timing (measured 2026-09-09, Apple silicon, 420-card corpus)
 
 | Hook | Cost |

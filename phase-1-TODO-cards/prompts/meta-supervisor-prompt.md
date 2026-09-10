@@ -357,6 +357,12 @@ go to ONE agent, authored in lineage order). Each dispatch prompt MUST contain:
    missing the Tensions heading is a gate FAIL — fix it (card-authoring-guide.md §B.14: 2–4
    items, `kind` from the closed enum, non-empty `claim`, observable `rupture_signal`) before
    commit. Do not commit a card without one.
+   Same grep for the `DISTINCT FROM` banner — `grep -L 'DISTINCT FROM' <new-card-paths>` must
+   also return EMPTY. `gate_cards.py` check 9 hard-fails a card whose `description` lacks it and
+   the pre-commit hook blocks the commit; see the Live patches bullet below for the grammar and
+   the exemplar. (The grep is only a smoke test: it matches the string anywhere in the file,
+   while the gate looks in `description` alone. Confirm the banner is in `description` — the
+   authoritative check is `uv run python scripts/gate_cards.py <new-card-ids...>`.)
 5. PROVENANCE PIN GATE (WS-P1, 2026-09-08 — card-authoring-guide.md §B.4.1). Every citation on a
    new card must carry a resolvable identifier (`url` + `oldid` for Wikipedia, or `doi`) plus
    `retrieved` and `snapshot_sha256`; authors get all four from
@@ -409,6 +415,17 @@ MUST ride in every dispatch prompt's constraints block:
   via `landscape_pressure.pace_layer` entries or description.
 - `Substrate.institutional` is missing from the enum. Workaround: `[social, semiotic, cognitive]`
   triple-substrate + `[STUB-substrate-enum-gap]` note in description.
+- **Every card's `description` MUST carry a `DISTINCT FROM` banner** (`gate_cards.py` check 9 —
+  it HARD-FAILS a card whose `description` does not contain the literal string `DISTINCT FROM`,
+  and the pre-commit hook blocks the commit). Grammar the corpus uses: one paragraph per nearest
+  neighbour, each *opening* with the literal token — `DISTINCT FROM <full card id> [era, on disk |
+  session sibling, NOT on disk]: <what this machine does that that one does not>`. Put the block
+  near the top of `description`, before the body, so a reader hits it first; 2–3 banners is
+  typical, one is the floor. Exemplar to read on disk: `machine:civic-data-trust-class`
+  (two banners: `machine:decentralized-identity-protocol-class` and
+  `machine:community-land-trust-class`). Only ~69 of 424 on-disk cards carry one — the convention
+  post-dates most of the corpus and those cards are baseline-waived, so **do not infer the rule
+  from your exemplars; it is mandatory for every new card.**
 - **Citations must be pinned and snapshotted** (guide §B.4.1, the one section added after the pin):
   every `SourceCitation` carries `url` (+ `oldid` for Wikipedia) or `doi`, plus `retrieved` and
   `snapshot_sha256` from `scripts/snapshot_sources.py`. `quoted_span` is required on every
