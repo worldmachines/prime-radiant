@@ -7,6 +7,7 @@ Usage::
     uv run python scripts/gate_cards.py --all                    # gate every card
     uv run python scripts/gate_cards.py --all --json             # machine-readable
     uv run python scripts/gate_cards.py --all --write-baseline   # re-snapshot known failures
+    uv run python scripts/gate_cards.py --targets card-id        # coupling-target lister
 
 Card ids may be bare file stems (``amsterdam-bourse-1602``), prefixed ids
 (``machine:amsterdam-bourse-1602``) or paths (``data/01_raw/cards/x.yaml``);
@@ -61,6 +62,15 @@ Checks per card:
  11. snapshot ``year_range`` end <= ``t_active_end``
  12. empty ``cross_era_couplings`` with arithmetically eligible targets (soft)
 Then ``validate_card_collection`` over the whole corpus.
+
+``--targets <card-id>`` is the authoring aid, not a check (smoke report 3.w, A5):
+it lists every card on disk with its era and window and, for the given card, the
+arithmetic an author otherwise does by hand per candidate — cross-era vs
+intra-era per §12.1.6, whether a co-liveness window exists (two-sided, nulls
+open), the earliest legal `temporal_window` start per §8.1, and whether the edge
+would therefore have to carry an inheritance-family kind. It computes the same
+numbers checks 2–4 do, from the same helpers, so the lister and the gate cannot
+disagree about what is legal.
 
 WS-P3 will replace the allowlist in this file with a per-kind Allen-interval
 table; until then this file is the only place the family-(2) membership is
@@ -276,21 +286,78 @@ def _window_checks(
     return hard
 
 
-def _eligible_cross_era_targets(m: Machine, index: dict[str, Machine]) -> list[str]:
+@dataclass
+class TargetRow:
+    """One candidate coupling target, as the arithmetic sees it.
+
+    ``relation`` is which list an edge to this target must live in (§12.1.6);
+    ``co_liveness`` is check 3's two-sided window test with nulls open;
+    ``window_start`` is the earliest start §8.1 allows (both endpoints must
+    exist by then) and ``window_end`` the last year both are alive, or None for
+    an open window. ``family2_required`` is the consequence: with no co-liveness
+    window the only edge the gate will accept is an inheritance-family one.
+    """
+
+    id: str
+    parent_machine: str
+    t_active_start: Optional[int]
+    t_active_end: Optional[int]
+    relation: str                      # "cross_era" | "intra_era"
+    co_liveness: bool
+    window_start: Optional[int]
+    window_end: Optional[int]
+    family2_required: bool
+    note: str = ""
+
+    def to_dict(self) -> dict:
+        d = {f: getattr(self, f) for f in (
+            "id", "parent_machine", "t_active_start", "t_active_end", "relation",
+            "co_liveness", "window_start", "window_end", "family2_required")}
+        if self.note:
+            d["note"] = self.note
+        return d
+
+
+def target_rows(m: Machine, index: dict[str, Machine]) -> list[TargetRow]:
+    """Every other card on disk, scored as a coupling target for ``m``.
+
+    The one place this arithmetic lives: :func:`_eligible_cross_era_targets`
+    (check 12) and ``--targets`` (the authoring aid) both read it, so a card the
+    lister calls eligible is exactly a card the gate calls eligible.
+    """
     pm = str(m.parent_machine)
-    eligible: list[str] = []
+    rows: list[TargetRow] = []
     for t in index.values():
-        if t.id == m.id or str(t.parent_machine) == pm:
+        if t.id == m.id:
             continue
         lo_candidates = [x for x in (_start(m), _start(t)) if x is not None]
-        if not lo_candidates:
-            continue
-        lo = max(lo_candidates)
+        lo = max(lo_candidates) if lo_candidates else None
         his = [x for x in (_end(m), _end(t)) if x is not None]
         hi = min(his) if his else None
-        if hi is None or lo <= hi:
-            eligible.append(t.id)
-    return eligible
+        if lo is None:
+            co_live, note = False, "neither card has a t_active_start — window not computable"
+        else:
+            co_live = hi is None or lo <= hi
+            note = "" if co_live else (
+                f"no co-liveness: earliest legal start {lo} > last shared year {hi}")
+        rows.append(TargetRow(
+            id=t.id,
+            parent_machine=str(t.parent_machine),
+            t_active_start=_start(t),
+            t_active_end=_end(t),
+            relation="intra_era" if str(t.parent_machine) == pm else "cross_era",
+            co_liveness=co_live,
+            window_start=lo,
+            window_end=hi,
+            family2_required=not co_live,
+            note=note,
+        ))
+    return sorted(rows, key=lambda r: r.id)
+
+
+def _eligible_cross_era_targets(m: Machine, index: dict[str, Machine]) -> list[str]:
+    return [r.id for r in target_rows(m, index)
+            if r.relation == "cross_era" and r.co_liveness and r.window_start is not None]
 
 
 def gate_card(m: Machine, index: dict[str, Machine]) -> tuple[list[str], list[str]]:
@@ -541,6 +608,69 @@ def print_report(report: GateReport, *, verbose_soft: bool = True) -> None:
     print(f"\nRESULT: {'PASS' if report.ok else 'FAIL'} (exit {report.exit_code})")
 
 
+# --------------------------------------------------------------------------- #
+# --targets: the coupling-target lister (smoke report 3.w, A5)                 #
+# --------------------------------------------------------------------------- #
+
+
+def targets_report(card_ref: str, *, cards_dir: Path = CARDS_DIR,
+                   corpus: Optional[Corpus] = None) -> dict:
+    """Every candidate coupling target for one card, with its window arithmetic."""
+    corpus = corpus or load_all(cards_dir)
+    stem = card_stem(card_ref)
+    m = corpus.by_stem.get(stem) or corpus.index.get(card_ref)
+    if m is None:
+        raise KeyError(stem)
+    rows = target_rows(m, corpus.index)
+    return {
+        "card": m.id,
+        "parent_machine": str(m.parent_machine),
+        "t_active_start": _start(m),
+        "t_active_end": _end(m),
+        "corpus_cards": len(corpus.index),
+        "targets": [r.to_dict() for r in rows],
+        "counts": {
+            "cross_era_co_live": sum(1 for r in rows if r.relation == "cross_era" and r.co_liveness),
+            "cross_era_family2_only": sum(
+                1 for r in rows if r.relation == "cross_era" and not r.co_liveness),
+            "intra_era_co_live": sum(1 for r in rows if r.relation == "intra_era" and r.co_liveness),
+            "intra_era_family2_only": sum(
+                1 for r in rows if r.relation == "intra_era" and not r.co_liveness),
+        },
+        "inheritance_family_kinds": sorted(INHERITANCE_FAMILY_KINDS),
+    }
+
+
+def print_targets(report: dict) -> None:
+    end = report["t_active_end"] if report["t_active_end"] is not None else "open"
+    print(f"{report['card']}  [{report['parent_machine']}]  {report['t_active_start']}–{end}"
+          f"   (corpus: {report['corpus_cards']} cards)")
+    print("\nA coupling to a card below must go in cross_era_couplings when the era differs and "
+          "in couplings when it matches (§12.1.6).\nwindow start = the earliest year §8.1 allows "
+          "(both cards exist); window end = the last year both are alive, 'open' = null.\n"
+          "family-2 = no co-liveness window exists, so ONLY an inheritance/succession/descent/"
+          "template kind is legal (check 3's exemption).\n")
+    groups = [
+        ("CROSS-ERA, co-liveness window exists", "cross_era", True),
+        ("CROSS-ERA, family-2 kinds only", "cross_era", False),
+        ("INTRA-ERA, co-liveness window exists", "intra_era", True),
+        ("INTRA-ERA, family-2 kinds only", "intra_era", False),
+    ]
+    for label, relation, co_live in groups:
+        rows = [r for r in report["targets"]
+                if r["relation"] == relation and r["co_liveness"] is co_live]
+        print(f"--- {label} ({len(rows)}) ---")
+        for r in rows:
+            t_end = r["t_active_end"] if r["t_active_end"] is not None else "open"
+            w_end = r["window_end"] if r["window_end"] is not None else "open"
+            line = (f"  {r['id']:<58} [{r['parent_machine']}] {r['t_active_start']}–{t_end}"
+                    f"  window {r['window_start']}–{w_end}")
+            print(line + (f"  -- {r['note']}" if r.get("note") else ""))
+        print()
+    print("family-2 kinds: " + ", ".join(report["inheritance_family_kinds"]))
+    print("(plus any kind whose name carries inherit / descend / succeed / successor)")
+
+
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="gate_cards.py",
@@ -548,6 +678,13 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     p.add_argument("cards", nargs="*", help="card ids, stems, or paths to gate")
     p.add_argument("--all", action="store_true", help="gate every card in the corpus")
+    p.add_argument(
+        "--targets",
+        metavar="CARD",
+        help="do not gate: list every card on disk as a candidate coupling target for CARD, "
+             "with era, window, cross- vs intra-era, whether a co-liveness window exists, and "
+             "whether an inheritance-family kind would be required",
+    )
     p.add_argument("--json", action="store_true", help="emit a JSON report on stdout")
     p.add_argument(
         "--cards-dir", type=Path, default=CARDS_DIR, help=f"card directory (default {CARDS_DIR})"
@@ -570,8 +707,19 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Optional[list[str]] = None) -> int:
     args = _build_parser().parse_args(argv)
+    if args.targets:
+        try:
+            report = targets_report(args.targets, cards_dir=args.cards_dir)
+        except KeyError as e:
+            print(f"error: no card {e.args[0]!r} in {args.cards_dir}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(report, indent=2, ensure_ascii=False))
+        else:
+            print_targets(report)
+        return 0
     if not args.all and not args.cards:
-        print("error: pass card ids or --all", file=sys.stderr)
+        print("error: pass card ids, --all, or --targets CARD", file=sys.stderr)
         return 2
     if args.write_baseline and not args.all:
         print("error: --write-baseline requires --all", file=sys.stderr)

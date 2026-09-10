@@ -151,6 +151,20 @@ non-overlapping-subtree rule). Merge them one at a time.
    ```
 
    This is the root-cause fix for the §12.1.6 same-era-as-cross-era HARD-FAILs that bit 3.j and 3.m.
+
+   **Run the target lister instead of doing this arithmetic by hand** (smoke report 3.w, A5) — it
+   answers "which targets may I couple to, and what are their windows?" for a whole card in one
+   call, and Tier 1 should run it per new card before writing any `temporal_window`:
+
+   ```sh
+   uv run python scripts/gate_cards.py --targets <new-card-id>          # add --json for a machine read
+   ```
+
+   It prints every on-disk card with its era and `t_active_start`/`t_active_end`, grouped into
+   cross-era vs intra-era (§12.1.6) and co-liveness-window-exists vs family-2-kinds-only, with the
+   earliest legal window start per §8.1. It reads the gate's own arithmetic, so a target it calls
+   eligible is one `gate_cards.py` will accept. (A new card is not on disk yet, so run it for the
+   card once the file exists — or for its nearest on-disk sibling to scout the same era window.)
 4. Pre-declare the **canonical sibling-id list** with inline era-tags (`[MM]`/`[DM]`/`[LM]`) for every
    cross-era target — this prevents id-drift between the parallel Sonnet sub-subagents the worktree
    agent will spawn.
@@ -319,6 +333,10 @@ Cards to author (these ids only; skip any already on disk):
   <card-id-list>
 Pre-flighted cross-era sibling targets (era verified by meta-supervisor — trust these tags):
   <era-tagged-sibling-list>   e.g.  bretton-woods-system-1944 [MM], aws-cloud-infrastructure-2006 [DM]
+Before writing any `temporal_window`, run the target lister rather than reading candidate cards by
+hand: `uv run python scripts/gate_cards.py --targets <card-id>` (or `--json`) prints every on-disk
+card with era + window, marks cross-era vs intra-era, and flags the targets where no co-liveness
+window exists and only an inheritance-family kind is legal.
 
 # Dispatch (Tier 2 — Sonnet sub-subagents)
 Spawn ≤6 in parallel via the Agent tool, model: sonnet, one card each (lineage bundles of 2–3
