@@ -8,7 +8,6 @@ from prime_radiant.graph import build_graph as _build_graph
 from prime_radiant.graph import connect
 from prime_radiant.graph import run_constraints as _run_constraints
 from prime_radiant.graph.compare import compare_corpus
-from prime_radiant.graph.ddl import DEFAULT_EXEMPT_KINDS, DEFAULT_EXEMPT_TOKENS
 
 
 def build_graph(triples: list[tuple], graph_params: dict[str, Any]) -> dict[str, Any]:
@@ -16,8 +15,11 @@ def build_graph(triples: list[tuple], graph_params: dict[str, Any]) -> dict[str,
     return _build_graph(
         triples,
         graph_params["db_path"],
-        exempt_tokens=graph_params.get("co_liveness_exempt_tokens") or DEFAULT_EXEMPT_TOKENS,
-        exempt_kinds=graph_params.get("co_liveness_exempt_kinds") or DEFAULT_EXEMPT_KINDS,
+        # Both None ⇒ the family-(2) exemption comes from scripts/gate_cards.py
+        # itself (prime_radiant.graph._gate). The parameters exist only as an
+        # escape hatch for testing an alternative rule.
+        exempt_tokens=graph_params.get("co_liveness_exempt_tokens"),
+        exempt_kinds=graph_params.get("co_liveness_exempt_kinds"),
     )
 
 

@@ -6,24 +6,24 @@ graph:
   db_path: data/08_reporting/graph/prime_radiant.lbug
 
   # --- Co-liveness exemption for the empty-window constraint --------------- #
-  # The family-(2) block above `class Coupling` in src/prime_radiant/schema.py:
-  # inheritance / succession / descent / template kinds mark the MOMENT of
-  # inheriting, not a period of co-liveness, so their window start may
-  # legitimately postdate the target's t_active_end. At load time every
-  # coupling edge gets a boolean `co_liveness_required` derived from this
-  # block, and the Cypher empty-window check filters on it — the exemption is
-  # a per-kind property, never a string test inside the query.
+  # NOT configured here. The family-(2) rule (inheritance / succession /
+  # descent / template kinds, whose window marks the MOMENT of inheriting
+  # rather than a period of co-liveness) has exactly one executable home:
+  # `is_inheritance_family` + `INHERITANCE_FAMILY_KINDS` in scripts/gate_cards.py.
+  # `prime_radiant.graph._gate` IMPORTS that function, so the Cypher side and
+  # the Python side of the pilot cannot test different rules; at load time each
+  # coupling edge gets a boolean `co_liveness_required` from it, and the Cypher
+  # empty-window check filters on that property rather than on kind spelling.
   #
-  # (2a) kinds whose NAME carries one of these tokens.
-  co_liveness_exempt_tokens: [inherit, descend, succeed, successor]
-  # (2b) name-invisible template / membership / lineage kinds. Not a closed
-  # list — a new kind naming a later machine taking up an earlier one's form
-  # belongs here.
-  co_liveness_exempt_kinds: [modeled_on, tool_set_evolution_of, instance_of]
+  # `co_liveness_exempt_tokens` / `co_liveness_exempt_kinds` are still read here
+  # if present — an escape hatch for running the graph under an ALTERNATIVE rule.
+  # Leave them unset unless that is what you mean to do.
 
   # Upper bound on lineage-cycle search depth (Cypher variable-length paths
-  # need one). 420 cards; the longest real lineage is well under this.
-  lineage_cycle_max_hops: 40
+  # need one). 30 is Ladybug 0.20.3's hard ceiling, not a tuning choice — a
+  # larger bound is a bind-time error. 420 cards, 22 succession edges; the
+  # longest real lineage is far under this.
+  lineage_cycle_max_hops: 30
 
   # Cards directory the comparison harness hands to scripts/gate_cards.py
   # (the Python side of the Python-vs-Cypher diff).

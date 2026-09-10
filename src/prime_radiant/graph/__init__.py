@@ -22,16 +22,22 @@ compare    Python-vs-Cypher harness: runs the real ``scripts/gate_cards.py``
 of the package (and its tests) can skip cleanly where the wheel is absent.
 """
 
+# Only ``compare_corpus`` is re-exported: binding the name ``compare`` here
+# would shadow the ``prime_radiant.graph.compare`` SUBMODULE on the package.
+from .compare import compare_corpus
 from .ddl import DDL, requires_co_liveness
 from .loader import build_graph, connect, rows_from_triples
+from .python_checks import run_python_checks
 from .runner import list_constraints, run_constraints
 
 __all__ = [
     "DDL",
+    "compare_corpus",
     "build_graph",
     "connect",
     "list_constraints",
     "requires_co_liveness",
     "rows_from_triples",
     "run_constraints",
+    "run_python_checks",
 ]

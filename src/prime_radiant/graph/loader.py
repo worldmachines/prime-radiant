@@ -28,12 +28,7 @@ from typing import Any, Iterable
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from .ddl import (
-    DDL,
-    DEFAULT_EXEMPT_KINDS,
-    DEFAULT_EXEMPT_TOKENS,
-    requires_co_liveness,
-)
+from .ddl import DDL, requires_co_liveness
 
 # --------------------------------------------------------------------------- #
 # Row schemas (column order == DDL order; rel tables start with from/to)       #
@@ -129,8 +124,8 @@ def _str(v: Any) -> str | None:
 def rows_from_triples(
     triples: Iterable[tuple],
     *,
-    exempt_tokens: Iterable[str] = DEFAULT_EXEMPT_TOKENS,
-    exempt_kinds: Iterable[str] = DEFAULT_EXEMPT_KINDS,
+    exempt_tokens: Iterable[str] | None = None,
+    exempt_kinds: Iterable[str] | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     """Fold the flat triple stream into one row list per graph table.
 
@@ -140,8 +135,8 @@ def rows_from_triples(
     dangling-target check a one-line ``WHERE t.is_stub`` and keep every edge
     loadable (a rel table cannot reference a node that does not exist).
     """
-    tokens = tuple(exempt_tokens)
-    kinds = tuple(exempt_kinds)
+    tokens = tuple(exempt_tokens) if exempt_tokens is not None else None
+    kinds = tuple(exempt_kinds) if exempt_kinds is not None else None
 
     machines: dict[str, dict[str, Any]] = {}
 
@@ -280,8 +275,8 @@ def build_graph(
     triples: Iterable[tuple],
     db_path: str | os.PathLike,
     *,
-    exempt_tokens: Iterable[str] = DEFAULT_EXEMPT_TOKENS,
-    exempt_kinds: Iterable[str] = DEFAULT_EXEMPT_KINDS,
+    exempt_tokens: Iterable[str] | None = None,
+    exempt_kinds: Iterable[str] | None = None,
 ) -> dict[str, Any]:
     """Rebuild the graph at ``db_path`` from scratch and return a manifest.
 

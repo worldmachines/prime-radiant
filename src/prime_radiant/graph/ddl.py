@@ -77,17 +77,58 @@ CREATE REL TABLE SUCCEEDS(
 
 DDL: tuple[str, ...] = (MACHINE_DDL, COUPLES_TO_DDL, CROSS_ERA_COUPLES_TO_DDL, SUCCEEDS_DDL)
 
+# --------------------------------------------------------------------------- #
+# The family-(2) exemption — ONE definition, imported                         #
+# --------------------------------------------------------------------------- #
+# The authority is ``scripts/gate_cards.py`` (WS-P2, 2026-09-08):
+# ``INHERITANCE_FAMILY_KINDS`` + ``is_inheritance_family``. The graph package
+# imports it through :mod:`prime_radiant.graph._gate` rather than re-typing it,
+# so the Cypher side and the Python side of the pilot cannot test different
+# rules. The constants and :func:`mirror_is_inheritance_family` below are a
+# FALLBACK for the case where ``scripts/`` is not on disk; ``tests/graph``
+# asserts the mirror and the gate agree on every coupling kind in the corpus.
+
 #: Family (2a): kinds whose NAME carries one of these tokens.
 DEFAULT_EXEMPT_TOKENS: tuple[str, ...] = ("inherit", "descend", "succeed", "successor")
-#: Family (2b): name-invisible template / membership / lineage kinds.
-DEFAULT_EXEMPT_KINDS: tuple[str, ...] = ("modeled_on", "tool_set_evolution_of", "instance_of")
+#: Family (2b): name-invisible template / membership / lineage kinds, plus the
+#: (2a) spellings the gate lists explicitly. Mirrors
+#: ``gate_cards.INHERITANCE_FAMILY_KINDS`` exactly.
+DEFAULT_EXEMPT_KINDS: tuple[str, ...] = (
+    "adapted_inheritance",
+    "hostile_inheritance",
+    "template_inheritance",
+    "weak_inheritance",
+    "descends_from",
+    "succeeded_by",
+    "successor_to_in_spirit",
+    "succeeds_in_practice",
+    "modeled_on",
+    "modelled_on",
+    "tool_set_evolution_of",
+    "instance_of",
+)
+
+
+def mirror_is_inheritance_family(
+    kind: object,
+    *,
+    exempt_tokens: Iterable[str] = DEFAULT_EXEMPT_TOKENS,
+    exempt_kinds: Iterable[str] = DEFAULT_EXEMPT_KINDS,
+) -> bool:
+    """Local mirror of ``gate_cards.is_inheritance_family`` (allowlist first,
+    then the (2a) name-token rule). Used only when the gate file is absent."""
+    k = str(getattr(kind, "value", kind)).strip()
+    if k in set(exempt_kinds):
+        return True
+    lk = k.lower()
+    return any(tok in lk for tok in exempt_tokens)
 
 
 def requires_co_liveness(
     kind: str | None,
     *,
-    exempt_tokens: Iterable[str] = DEFAULT_EXEMPT_TOKENS,
-    exempt_kinds: Iterable[str] = DEFAULT_EXEMPT_KINDS,
+    exempt_tokens: Iterable[str] | None = None,
+    exempt_kinds: Iterable[str] | None = None,
 ) -> bool:
     """Does a coupling of this ``kind`` assert a period of co-liveness?
 
@@ -95,15 +136,24 @@ def requires_co_liveness(
     inside both endpoints' lifespans. False for family (2) — inheritance /
     succession / descent / template kinds, whose window marks the MOMENT of
     inheriting and may legitimately postdate the target's ``t_active_end``.
-    An unknown or missing kind is treated as family (1): the safe default is
-    to check, since a false negative is exactly the escalation-#1 failure.
+    A missing kind is family (1): the safe default is to check, since a false
+    negative is exactly the escalation-#1 failure.
+
+    With no explicit lists this delegates to the gate's own function (see the
+    block above). Pass ``exempt_tokens`` / ``exempt_kinds`` only to test an
+    alternative rule — the pipeline never does.
     """
-    if not kind:
+    if kind is None or kind == "":
         return True
-    k = str(kind).lower()
-    if k in {x.lower() for x in exempt_kinds}:
-        return False
-    return not any(tok.lower() in k for tok in exempt_tokens)
+    if exempt_tokens is None and exempt_kinds is None:
+        from ._gate import is_inheritance_family
+
+        return not is_inheritance_family(kind)
+    return not mirror_is_inheritance_family(
+        kind,
+        exempt_tokens=exempt_tokens if exempt_tokens is not None else DEFAULT_EXEMPT_TOKENS,
+        exempt_kinds=exempt_kinds if exempt_kinds is not None else DEFAULT_EXEMPT_KINDS,
+    )
 
 
 __all__ = [
@@ -113,6 +163,7 @@ __all__ = [
     "DEFAULT_EXEMPT_KINDS",
     "DEFAULT_EXEMPT_TOKENS",
     "MACHINE_DDL",
+    "mirror_is_inheritance_family",
     "SUCCEEDS_DDL",
     "requires_co_liveness",
 ]
