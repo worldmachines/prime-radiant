@@ -1,0 +1,849 @@
+# Machine Card — Yakuza (Japanese Kumichō-Syndicate Tradition)
+# Bucket: session 3.x, cluster §1.7.i Criminal / shadow-economy
+# Schema: src/prime_radiant/schema.py (v0.1)
+# Class card: true | parent_machine: MM
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B + §C.1
+# Structural model: hawala-islamic-financial-network-class.yaml (MM class card, DISTINCT FROM
+#   banner grammar, persistence-under-state-pressure argument) + sinaloa-cartel-narcotraffic-
+#   1989.yaml (criminal-organisation register: Bryant primitives, purification_index usage,
+#   heavy_light_asymmetric). Provenance follows WS-P1 (2026-09-08) pin discipline in guide §B.4.1.
+# id note: seed list writes "bōryokudan" with a macron; the on-disk id is ASCII by convention
+#   (yakuza-japanese-boryokudan-class) — the macron is used freely in `name` and prose below.
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:yakuza-japanese-boryokudan-class
+name: "Yakuza (Kumichō-Syndicate Tradition, 暴力団/ヤクザ)"
+
+description: |
+  DISTINCT FROM machine:italian-mafia-cosa-nostra-class [MM, session sibling, NOT on disk]:
+  Cosa Nostra's omertà and its clandestine cosca cell structure are built on LEGAL INVISIBILITY
+  — the entire Italian and American counter-apparatus (pentiti informant programmes, maxi-trials)
+  exists to pierce a wall of denial that membership even exists. The yakuza inverts this: named
+  syndicates register with prefectural Public Safety Commissions under their own names, occupy
+  known offices, and are led by publicly identified oyabun — per Wikipedia (quoted verbatim,
+  session-pinned 2026-09-10): "There remains no strict prohibition on yakuza membership in Japan
+  today." The membership RULE also differs. Cosa Nostra inducts by blood-kinship-adjacent oath
+  under threat of death for betrayal; the yakuza's oyabun-kobun bond is an explicit FICTIVE-kinship
+  contract sealed by sakazuki (ceremonial sake-sharing) — [CANON, quoted, Wikipedia "Yakuza"]:
+  "The oyabun-kobun relationship is formalized by ceremonial sharing of sake from a single cup,"
+  a ritual borrowed from ordinary Shinto weddings, not invented for secrecy.
+
+  DISTINCT FROM machine:triads-hong-kong-chinese-class [MM, session sibling, NOT on disk]: triads
+  share the yakuza's fictive-kinship/sworn-brotherhood organisational logic and, in some colonial
+  periods, a comparably ambiguous legal status, but the REVENUE mechanism and the RELATION TO THE
+  HOST STATE diverge sharply. Triad turf is franchised to numbered-rank members under a
+  British-colonial-then-HK/PRC legal regime that never formally catalogued them by name. The
+  yakuza's revenue core — mikajime-ryō protection fees, sōkaiya corporate extortion, construction
+  bid-rigging — sits inside named-syndicate franchises that the Japanese state has, since 1991-92,
+  formally CATALOGUED (Shitei Bōryokudan, "designated yakuza") rather than simply outlawed by
+  denying their existence. The Japanese counter-machine works by starving a registered entity's
+  finances, not by refusing to name it.
+
+  DISTINCT FROM machine:hawala-islamic-financial-network-class [MM, on disk]: hawala is a minimal,
+  decentralised value-TRANSFER protocol with no institutional body to collapse — any individual
+  hawaladar can vanish without the network failing, and its whole domain is completing a payment.
+  The yakuza is a territorially-rooted, hierarchically-COMMANDED violence-and-protection brokerage
+  whose named syndicates (Yamaguchi-gumi, Sumiyoshi-kai, Inagawa-kai) can be, and are, individually
+  registered, sanctioned and shrunk by a single national legal instrument. Hawala's resilience is
+  structural — there is no head to cut off. The yakuza's fragility is structural too, in the
+  opposite direction: a nameable head IS the target. Both are MM-era machines with pre-modern roots
+  persisting into the DM-adjacent present, but hawala persists by being invisible to state
+  legibility, while the yakuza persisted, for most of the 20th century, by NEGOTIATING a visible
+  place within it — and it is precisely that visibility the post-1992 Japanese state learned to
+  weaponise. This card's central mechanical claim is that the same registered, semi-public legality
+  that let the yakuza act, for decades, as something closer to a tolerated parallel civic order
+  than a clandestine conspiracy is now the enforcement handle strangling it: see `legibility_coverage`
+  below, set deliberately HIGHER than hawala's near-zero value, and the `## Tensions` section.
+
+  THE MACHINE. Most yakuza trace their organisational ancestry to two Edo-period social
+  classifications rather than a single founding event — [CANON, quoted, Wikipedia "Yakuza",
+  session-pinned 2026-09-10]: "most modern yakuza derive from two social classifications which
+  emerged in the mid-Edo period (1603–1868): tekiya, those who primarily peddled illicit, stolen
+  or shoddy goods; and bakuto, those who were involved in or participated in gambling." Tekiya
+  (peddlers) formed a "highly structured and hierarchical group with the oyabun (boss) at the top
+  and kobun (gang members) at the bottom" [CANON, quoted] and were formally recognised by the
+  Tokugawa shogunate, their oyabun granted near-samurai status. Bakuto ran loan-sharking gambling
+  houses at the margins of towns; "much of the undesirable image of the yakuza originates from
+  bakuto; this includes the name yakuza itself" [CANON, quoted]. THE HONEST GAP: this card does
+  not have a session-verified single founding date. `t_active_start: 1700` below is an EXTRAP-
+  flagged administrative anchor (a rough mid-Edo-period midpoint) for the widely-repeated "mid-Edo"
+  framing quoted above, not a pinned founding event — the same honesty discipline the on-disk
+  hawala card applies to its own `t_active_start`.
+
+  GOVERNANCE ORGAN. The oyabun-kobun ("parent role"/"foster child") fictive-kinship hierarchy sits
+  at the machine's core, headed by the kumichō (組長). Members "cut their real family ties and
+  transfer their loyalty to the oyabun" and address one another with real-family kinship terms
+  [CANON, Wikipedia]. Large syndicates such as the Yamaguchi-gumi run "five or six layered
+  organizations" of subsidiary oyabun-kobun cells [CANON, quoted]. Membership DISCIPLINE runs
+  through yubitsume (finger-shortening penance) and full-body irezumi tattooing, both markers of
+  commitment and, increasingly, liabilities — [CANON, quoted]: "This practice has started to wane
+  amongst the younger members, due to it being an easy identifier for police."
+
+  SEMI-PUBLIC, REGISTERED EXISTENCE — THE SHARPEST DIFFERENCE FROM THE OTHER CRIMINAL-MACHINE
+  CARDS THIS SESSION. Since 1991-92 the state has run a formal cataloguing regime rather than a
+  denial regime: [CANON, quoted, Wikipedia "Yakuza"]: "A designated yakuza (指定暴力団, Shitei
+  Bōryokudan) is a... yakuza group registered by the Prefectural Public Safety Commissions under
+  the Act on Prevention of Unjust Acts by Organized Crime Group Members (暴力団対策法, Bōryokudan
+  Taisaku Hō) enacted in 1991." As of 2025, 25 syndicates are so registered, including the three
+  Shuyō dantai (major organisations) named throughout this card. `bōryokudan` is the state's own
+  legal-administrative label (coined by police/media request); `yakuza` is closer to a popular
+  self-description, and the members' own preferred self-description is narrower still — [CANON,
+  quoted]: "the yakuza call themselves ninkyō dantai (任侠団体; \"chivalrous organizations\")." This
+  three-way naming split — police label, popular label, self-label — IS part of the machine: it
+  encodes a contest over legitimacy that the `narrative_coherence` state variable below tries to
+  capture.
+
+  REVENUE MECHANISMS. The historical core was mikajime-ryō — protection fees extorted from bars
+  and restaurants under implicit threat — which the 1992 Act specifically targeted: [CANON,
+  quoted]: "The law prohibited 27 acts by yakuza, including demanding hush money or donations,
+  collecting debts and conducting land grabbing activities in an unjustified manner." A second,
+  more sophisticated revenue channel is sōkaiya (総会屋) corporate extortion — specialised
+  racketeers, often yakuza-affiliated, who "extort money from or blackmail companies by threatening
+  to publicly humiliate companies and their management" at shareholder meetings [CANON, quoted,
+  Wikipedia "Sōkaiya", session-pinned 2026-09-10]. A third channel is deep embedding in the
+  postwar construction industry and real-estate speculation (jiageya forced-sale brokerage): "Their
+  involvement ranged from controlling the vital construction industry that was essential for
+  post-war rebuilding to intelligence work against communist and leftist influence in Japan with
+  the involvement of the... CIA" [CANON, quoted, Wikipedia "Yakuza"], and "Yakuza also had ties to
+  the Japanese real estate market and banking sector through jiageya" [CANON, quoted].
+
+  THE STATE'S COUNTER-MACHINE AND THE MEMBERSHIP COLLAPSE. Membership peaked at "184,100" in 1963
+  [CANON, quoted] and fell through three police "Operation Summit" crackdown waves (1964, 1970,
+  1975), then through the 1992 Act (63,800 members in 1991 fell to about 56,600 the year the law
+  took effect), then catastrophically through the 2009-2011 prefectural exclusion ordinances, which
+  "prohibited businesses and citizens from offering benefits to the yakuza" [CANON, quoted] —
+  denying bank accounts, leases, and business cards bearing a syndicate's name. [CANON, quoted]:
+  "Between 1990 and 2020, the total number of members and quasi-members decreased by 70 percent."
+  By 2025 the total stood at "9,400 members and 8,200 quasi-members" [CANON, quoted] against the
+  1963 peak — an aging membership (average age 54; only 5% in their 20s [CANON, Wikipedia]) that
+  can no longer recruit at replacement rate. This is the machine's defining 21st-century pattern:
+  the same registered visibility that let it negotiate a semi-legitimate place inside Japanese
+  society for a century is now the precise mechanism of its contraction.
+
+  DECLINED COUPLINGS. machine:triads-hong-kong-chinese-class (session sibling, NOT on disk): a
+  parallel_class edge was considered, given the shared fictive-kinship organisational logic named
+  in the DISTINCT FROM banner above, but declined — this session's pre-flighted target list
+  authorises exactly one not-yet-on-disk sibling coupling (`machine:italian-mafia-cosa-nostra-class`,
+  used below), and extending that allowance to a second sibling without supervisor pre-flight would
+  be inventing an authorisation this card does not have. machine:coinbase-crypto-exchange-2012:
+  a `parasitic_extraction` edge (yakuza increasingly laundering value through crypto rails) was
+  considered and declined under this session's restriction — parasitic_extraction is authored only
+  where the NEWER machine extracts from the OLDER one, and the yakuza (MM, EXTRAP-anchored 1700)
+  is the OLDER machine relative to any DM-era exchange, so the required newer-extracts-older role
+  cannot be satisfied here. A `sublimation_coupling` to `machine:military-drone-and-cyber-2000` is
+  used below instead to encode the adjacent "the machine's original OPP is being rendered less
+  relevant" relationship without asserting a direction the restriction forbids.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: "the Act on Prevention of Unjust Acts by Organized Crime Group Members (Bōtaihō,
+      1991/1992) and the 47 prefectural yakuza exclusion ordinances (2009-2011) (no dedicated
+      on-disk card; machine:meiji-japanese-state-1868 is the closest on-disk state-apparatus
+      ancestor of Japan's modern regulatory machinery)"
+    claim: The machine's own semi-public, registered existence — self-described ninkyō dantai,
+      publicly known offices, Public-Safety-Commission-catalogued "designated" syndicates with
+      named kumichō — is exactly the legibility the post-1992 legal regime exploits to strangle
+      its finances (mikajime-ryō prohibition, exclusion-ordinance denial of bank accounts and
+      leases). The visibility that let it operate as a tolerated quasi-institution for a century
+      is now the enforcement handle.
+    rupture_signal: Formal dissolution or forced deregistration of one of the three Shuyō dantai
+      (Yamaguchi-gumi, Sumiyoshi-kai, Inagawa-kai) by the National Police Agency, or a future NPA
+      white-paper total membership count falling below a stated low-water threshold, checkable
+      against the NPA's own published annual statistics.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:japanese-zaibatsu-1880
+    claim: The yakuza's postwar political-economic embeddedness (construction-industry
+      participation, LDP-adjacent political patronage, Kodama-CIA anti-communist utility) presumed
+      a durable, quietly tolerated place alongside Japan's legitimate big-business establishment.
+      As Japanese corporate governance modernised — sōkaiya criminalised under Article 968, stock
+      exchanges auditing listed-company ties — that founding premise of quiet mutual tolerance
+      increasingly fails: companies now actively expel yakuza-linked shareholders rather than pay
+      them off.
+    rupture_signal: A documented case of a major Japanese listed company or stock exchange
+      delisting or forcibly divesting an entity found to have yakuza ties, reported independently
+      of the company's own public-relations material.
+    phase: rupturing
+  - kind: heretic_incubation
+    counterparty: "remote, wire-based fraud networks (tokushu sagi, 'special fraud') operating
+      adjacent to but organisationally distinct from the traditional territorial kumichō hierarchy
+      (no on-disk card)"
+    claim: Younger, non-inducted criminal actors increasingly run remote fraud operations for which
+      registered yakuza bosses are now held civilly liable under the employer-liability clause,
+      without directly commanding them — a lower-commitment, non-ritual-bound criminal successor
+      form incubating adjacent to a hierarchy an aging membership (only 5% in their 20s) can no
+      longer recruit into at replacement rate.
+    rupture_signal: A documented, sustained shift in Japanese National Police Agency crime
+      statistics attributing a majority of organised-fraud proceeds to loosely affiliated
+      "hangure"/tokushu-sagi networks rather than to members of registered designated bōryokudan.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: session-3x-1.7.i
+canon_flag: '[CANON-framing; EXTRAP-threshold]'
+schema_version: v0.1
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Yakuza"
+    year: 2026
+    confidence_class: Medium
+    confidence: 0.6
+    url: "https://en.wikipedia.org/wiki/Yakuza"
+    oldid: 1373839652
+    retrieved: "2026-09-10"
+    snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd"
+    notes: "Primary source this session: origins (tekiya/bakuto), oyabun-kobun/sakazuki/yubitsume/irezumi, designated-syndicate (Shitei Bōryokudan) registration regime, 1992 Act and 2009-2011 exclusion ordinances, membership statistics 1963-2025, construction/real-estate/political ties."
+  - author: "Wikipedia contributors"
+    work: "Yamaguchi-gumi"
+    year: 2026
+    confidence_class: Medium
+    confidence: 0.58
+    url: "https://en.wikipedia.org/wiki/Yamaguchi-gumi"
+    oldid: 1373896564
+    retrieved: "2026-09-10"
+    snapshot_sha256: "1799a69158efe7e08465592fe3abc0cd7e8f53c0cf3407801a4672728bcc84d3"
+    notes: "Largest designated syndicate: founding (1915, Harukichi Yamaguchi, Kobe), 2025 membership share, 2015/2017/2020 splinter sequence."
+  - author: "Wikipedia contributors"
+    work: "Sōkaiya"
+    year: 2026
+    confidence_class: Medium
+    confidence: 0.55
+    url: "https://en.wikipedia.org/wiki/S%C5%8Dkaiya"
+    oldid: 1363686523
+    retrieved: "2026-09-10"
+    snapshot_sha256: "6822b2b259cb1c0cc09c287ee17c1c789c1257fe38b5d13e39deca7070710a42"
+    notes: "Corporate-extortion revenue mechanism: shareholder-meeting disruption, Article 968 countermeasure, named corporate victims."
+  - author: "Kaplan, David E.; Dubro, Alec"
+    work: "Yakuza: Japan's Criminal Brotherhood"
+    year: 2003
+    confidence_class: Medium-High
+    confidence: 0.48
+    notes: "print edition (revised); no URL/DOI — pin fields intentionally unset per guide §B.4.1. Standard scholarly/journalistic reference for the postwar political-economic embedding this card's `couplings` to machine:japanese-zaibatsu-1880 and the sources cited in that article's own 'Politics' section draw on; cited for general background only, not for any dated or quantified claim in this card that is not independently pinned above."
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal            # physically dominant identity: territorial protection rackets, named offices,
+                                    # construction/real-estate footholds, and a violence apparatus that is core to
+                                    # the machine, not incidental to it (contra hawala's incorporeal protocol-first
+                                    # identity)
+substrate:
+  - corporeal                      # territorial control, offices, construction/real-estate assets, violence
+  - social                         # oyabun-kobun fictive-kinship hierarchy; kumicho-syndicate federation structure
+  - semiotic                       # sakazuki ritual, jingi code, the bōryokudan/yakuza/ninkyō-dantai naming contest,
+                                    # and the state's own registration/designation apparatus as a semiotic layer
+plasticity: plastic                # repeated reorganisation: Edo tekiya/bakuto -> modern kumicho syndicate ->
+                                    # wartime dissolution -> postwar adaptation -> post-1992 "professionalising"
+                                    # restructuring -> post-2011 ordinance-driven contraction -> 2015/2017/2020
+                                    # Yamaguchi-gumi splinter sequence
+has_interiority: true               # named internal rank structure (kumicho/wakagashira/shateigashira/honbucho)
+                                    # and an explicit internal discipline apparatus (yubitsume, jingi code)
+actant_type: organization
+mode_set: [ORG, POL, ATT]          # ORG: the multi-layered kumicho hierarchy and syndicate federation; POL:
+                                    # postwar LDP-adjacent political patronage and Kodama-CIA anti-communist
+                                    # intermediation; ATT: Latour's attachment mode — the sakazuki-sealed
+                                    # oyabun-kobun bond is the literal binding mechanism, as central here as
+                                    # trust is to hawala's own ATT reading
+gravitational_weight: 0.45         # significant, historically dominant node in Japan's shadow economy and
+                                    # postwar political economy, but smaller and more contracting than a
+                                    # nation-state or a still-growing global node like hawala (0.55) — the 70%
+                                    # membership collapse since 1990 is reflected here
+delanda_territorialization: 0.50   # moderate-high: real prefectural/ward-level turf, named offices, and (unlike
+                                    # hawala) fixed physical headquarters — but no sovereign-recognised charter,
+                                    # so below a chartered institution's territorialization
+delanda_coding: 0.70               # HIGH: sakazuki initiation, jingi code, a formalised rank vocabulary
+                                    # (kumicho/wakagashira/shateigashira), and — uniquely among this session's
+                                    # criminal-machine cards — a STATE-SIDE legal coding apparatus (the Shitei
+                                    # Bōryokudan designation criteria) coding the machine from outside as well as
+                                    # in; higher than hawala's 0.55 and sinaloa's 0.40
+black_box_depth: 3                 # moderate: the outer organisational shell (named syndicates, registered
+                                    # leadership) is deliberately visible, but internal factional finances and
+                                    # command mechanics remain opaque to outside observers — shallower than
+                                    # sinaloa's 5 (no comparable state-side registration pressure there), deeper
+                                    # than hawala's 1 (hawala has no registered outer shell at all)
+purification_index: 0.30           # moderate-low state-society boundary blur: postwar LDP funding, Kodama-CIA
+                                    # intermediation, and documented ties to 50+ listed companies (Securities and
+                                    # Exchange Surveillance Commission finding, cited below) — lower blur than
+                                    # sinaloa's 0.15 (no yakuza case in this card's sourcing reaches a sitting
+                                    # prime minister the way Peña Nieto/García Luna does for Sinaloa), but real
+                                    # and historically higher before 1990s corporate-governance reform
+opp_strength: 0.40                 # moderate, DECLINING: still an obligatory passage point for illicit
+                                    # gambling/loan-sharking/protection in its remaining territory, but sharply
+                                    # weaker than its mid-20th-century peak and than hawala's 0.70 (hawala has no
+                                    # substitute channel in its corridors; the yakuza's protection function has
+                                    # documented legal and informal-market substitutes it did not have in 1963)
+dynamics_model: hybrid             # slow ritual/hierarchical structure (sakazuki, jingi, multi-generational
+                                    # succession) combined with fast external legal-pressure response (the 1992
+                                    # Act's near-immediate membership drop; the 2015 Kobe-Yamaguchi-gumi split)
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn              # MM-Dawn per this session's era convention for pre-modern/early-modern
+                                    # commercial-and-shadow-economy machinery (matches hawala, opium-bengal),
+                                    # even though the machine remains active into MM-Dusk — see
+                                    # `artifact_type_in_2026` below
+world_machine_phase: dawn
+pace_layer: commerce               # PRIMARY: the extraction/protection-racket tempo (mikajime-ryō collection,
+                                    # sōkaiya shareholder-season extortion, construction-bid cycles), matching
+                                    # this session's MM criminal/shadow-economy cluster convention; the
+                                    # governance-paced state-crackdown dimension is encoded as a secondary
+                                    # landscape_pressure entry below, per the live-patch note that pace_layer is
+                                    # a scalar
+regime: complicated                # MM default; expert-tractable within an oyabun's own operational knowledge,
+                                    # large coordination surface (kumicho-syndicate federation, inter-syndicate
+                                    # rivalry) but not fundamentally unpredictable once the hierarchy is established
+machine_lifespan: 326              # 2026 - 1700 (EXTRAP-anchored t_active_start) ~= 326 years and still running;
+                                    # see the t_active_start honesty note in description above — this is NOT a
+                                    # session-verified founding-to-present span, it is an anchor-derived estimate
+motor: pull                        # MM canonical; telos = completing protection/dispute-mediation/illicit-market
+                                    # order where formal state and market channels are absent, weak, or slower
+                                    # than the machine's own enforcement
+heavy_or_light: heavy_light_asymmetric  # heavy: named offices, territorial/construction/real-estate footholds,
+                                    # fixed syndicate headquarters; light: modern financial/corporate-extortion
+                                    # (sōkaiya) and remote-fraud-adjacent revenue lines — the same structural
+                                    # asymmetry sinaloa's own DISTINCT FROM reasoning names for a different
+                                    # production/distribution split
+transition_pathway: reconfiguration # peripheral reconfiguration (post-1992 "professionalising" restructuring per
+                                    # Wikipedia, quoted above) rather than substrate replacement or full
+                                    # substitution — the oyabun-kobun core protocol persists even as the
+                                    # machine's outer legal-facing form is repeatedly reshaped
+pressure_response: restructure      # [CANON, quoted, Wikipedia]: "many yakuza syndicates made efforts to
+                                    # restructure to appear more professional and legitimate" after the 1992 Act
+                                    # — a documented, named response distinct from hawala's `absorb`
+geels_level: regime                 # still the dominant, not merely niche, organised-crime form within Japan
+                                    # despite severe contraction — a regime-level machine within its functional
+                                    # niche, not an experimental or marginal one
+
+# ---- §3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_commercial   # formed and stabilised in the pre-industrial Edo commercial-mercantile
+                                            # paradigm (tekiya stall-fee commerce, bakuto gambling-house lending),
+                                            # well before any TEP-numbered techno-economic paradigm
+tep_paradigm_secondary: tep4_oil_auto      # [EXTRAP]: postwar construction-industry embedding and the 1980s
+                                            # real-estate/banking bubble (jiageya) sit inside Japan's oil/auto-era
+                                            # industrial paradigm; this session did not independently verify a
+                                            # dedicated sourced claim mapping the machine onto TEP4 specifically
+tep_paradigm_contested: true               # genuinely contested how much of the machine's current operational
+                                            # form (sōkaiya decline, remote-fraud liability, membership collapse)
+                                            # still belongs to any single techno-economic paradigm
+wallerstein_position_geographic: core           # embedded within Japan, a Wallerstein-core economy
+wallerstein_position_functional: semi_periphery # DELIBERATE CHOICE, contra simple core: the machine performs a
+                                                 # parallel/shadow-economic intermediation function (protection,
+                                                 # illicit-market clearing, corporate-extortion arbitrage) inside a
+                                                 # core economy rather than participating in that economy's formal
+                                                 # core function — the same core-embedded-but-functionally-
+                                                 # peripheral reasoning hawala applies to its own semi_periphery call
+artifact_type_in_2026: live                # NOT purely historical: 17,600 registered members and quasi-members
+                                            # and 25 state-designated syndicates remain operationally active as of
+                                            # 2025 per this card's own sourcing, even after a documented 70%
+                                            # membership collapse since 1990 — a severely contracted but genuinely
+                                            # live machine, not a husk; see the `capture_resistance_index` state
+                                            # variable for the contraction itself
+
+# ---- §3.7 temporal ----
+t_active_start: 1700   # EXTRAP-flagged mid-Edo-period anchor (see the dedicated honesty paragraph in
+                        # description) for the widely-repeated "which emerged in the mid-Edo period
+                        # (1603-1868)" framing this session's own pinned source gives for tekiya/bakuto
+                        # organisational ancestry. Not a session-verified single founding date.
+t_active_end: null     # Still active today (17,600 members/quasi-members, 25 designated syndicates as of
+                        # 2025) — a central persistence claim, though a severely contracted one; see
+                        # `artifact_type_in_2026` and the Tensions section.
+
+# ---- §3.9 lineage ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- state variables (card-level; representative of the post-1992/post-2011 contraction phase) ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — fraction of the machine's own membership/leadership under formal
+      state administrative record, via the Shitei Bōryokudan (designated yakuza) registration
+      regime; deliberately set far HIGHER than hawala-islamic-financial-network-class's 0.10 —
+      this is the card's central distinguishing mechanic, see DISTINCT FROM banner in description"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.58, quoted_span: "registered by the Prefectural Public Safety Commissions under the Act on Prevention of Unjust Acts by Organized Crime Group Members"}
+    wave_source: session-3x-1.7.i
+  - name: narrative_coherence
+    value: 0.50
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — internal coherence of the ninkyō/jingi chivalric self-ideology, held
+      against the contested three-way naming split (state label bōryokudan / popular label yakuza
+      / self-label ninkyō dantai) that this card's description treats as part of the machine"
+    canon_flag: '[CANON]'
+    confidence: 0.52
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55, quoted_span: "while the yakuza call themselves ninkyō dantai"}
+    wave_source: session-3x-1.7.i
+  - name: opp_strength
+    value: 0.40
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — obligatory-passage-point strength for illicit gambling/loan-sharking/
+      protection within remaining territory; declining, per capture_resistance_index below"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55}
+    wave_source: wave1-latour
+  - name: purification_index
+    value: 0.30
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — state-society boundary blur via political patronage and documented
+      listed-company ties, held moderate-low relative to sinaloa's 0.15"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.50, quoted_span: "Japan's Securities and Exchange Surveillance Commission has knowledge of more than 50 listed companies with ties to organized crime"}
+    wave_source: session-3x-1.7.i
+  - name: delanda_coding
+    value: 0.70
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — ritual (sakazuki, jingi) plus state-side legal coding (Shitei
+      Bōryokudan designation criteria) — higher than hawala's 0.55"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources:
+      - {author: "DeLanda, Manuel", work: "Assemblage Theory", year: 2016, confidence: 0.45}
+    wave_source: wave1-delanda
+  - name: capture_resistance_index
+    value: 0.20
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — LOW and falling: resistance to formal regulatory capture/contraction
+      given a nameable, registered leadership structure; contrast hawala's decentralisation-based
+      0.60 — this is the card's structural-fragility counterpart to its high legibility_coverage"
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.58, quoted_span: "Between 1990 and 2020, the total number of members and quasi-members decreased by 70 percent."}
+    wave_source: session-3x-1.7.i
+  - name: coordination_yield_index
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    unit: normalized_index
+    note: "normalized index — dispute-mediation/order-provision function claimed for the machine
+      (deterring rival criminal activity, disaster relief), weighed against its extractive cost"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.35
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.40, notes: "'they stop other criminal organizations from acting in their areas of operation. They have been known to provide relief in times of disaster.'"}
+    wave_source: session-3x-1.7.i
+  - name: mm_byproduct_load
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — documented, non-maximal harm load (extortion, violence, sōkaiya
+      corporate corruption); moderate rather than critical, given the machine's own severe
+      post-1990 contraction"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.38
+    sources:
+      - {author: "Wikipedia contributors", work: "Sōkaiya", year: 2026, url: "https://en.wikipedia.org/wiki/S%C5%8Dkaiya", oldid: 1363686523, retrieved: "2026-09-10", snapshot_sha256: "6822b2b259cb1c0cc09c287ee17c1c789c1257fe38b5d13e39deca7070710a42", confidence: 0.42, quoted_span: "who extort money from or blackmail companies by threatening to publicly humiliate companies and their management"}
+    wave_source: session-3x-1.7.i
+
+# ---- inputs ----
+inputs:
+  - name: "Fictive-kinship (oyabun-kobun) loyalty and jingi code-based social capital binding members, sealed by sakazuki initiation"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.60
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.60, quoted_span: "The oyabun-kobun relationship is formalized by ceremonial sharing of sake from a single cup."}
+  - name: "Recruitment disproportionately drawn from burakumin and Japanese-Korean marginalised communities"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.45, notes: "Per a cited 2006 speech by a former Public Security Intelligence Agency officer: approximately 60% burakumin, 30% Japanese-born Korean membership composition; this card treats this as a secondary-hand estimate, not independently verified this session."}
+  - name: "Mikajime-ryō protection payments extracted from bars, restaurants, and construction contractors"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.58
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.58}
+  - name: "Postwar political patronage and Cold War-era anti-communist intelligence utility (LDP-adjacent funding; CIA-Kodama intermediation)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55, quoted_span: "Their involvement ranged from controlling the vital construction industry that was essential for post-war rebuilding to intelligence work against communist and leftist influence in Japan"}
+
+# ---- outputs ----
+outputs:
+  - name: "Illicit-market order: gambling, loan-sharking, and stolen/counterfeit-goods distribution within syndicate territory"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55}
+  - name: "Sōkaiya corporate-extortion proceeds extracted at shareholder meetings"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Sōkaiya", year: 2026, url: "https://en.wikipedia.org/wiki/S%C5%8Dkaiya", oldid: 1363686523, retrieved: "2026-09-10", snapshot_sha256: "6822b2b259cb1c0cc09c287ee17c1c789c1257fe38b5d13e39deca7070710a42", confidence: 0.55, quoted_span: "who extort money from or blackmail companies by threatening to publicly humiliate companies and their management"}
+  - name: "Real-estate speculation proceeds via jiageya forced-sale brokerage (1980s bubble economy)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55, quoted_span: "Yakuza also had ties to the Japanese real estate market and banking sector through jiageya."}
+  - name: "Violence, intimidation, and inter-syndicate rivalry directed at rival groups and non-compliant businesses"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55, quoted_span: "Kobe Yamaguchi-gumi split off from Yamaguchi-gumi in August 2015, Kizuna-kai split off from Kobe Yamaguchi-gumi in April 2017, and Ikeda-gumi split off from Kobe Yamaguchi-gumi in July 2020."}
+  - name: "Claimed local order/dispute-mediation function: deterring rival criminal activity, disaster-relief provision"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.42
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.45, notes: "'they stop other criminal organizations from acting in their areas of operation. They have been known to provide relief in times of disaster.'"}
+
+target: >-
+  Maintain a fictive-kinship-commanded, territorially-registered violence-and-protection
+  brokerage that extracts value through illicit-market order, corporate extortion, and
+  construction/real-estate embedding, while negotiating a semi-public, state-registered
+  place inside Japanese society rather than operating as a clandestine conspiracy.
+
+# ---- intra-era couplings (MM ↔ MM) ----
+couplings:
+  - id: coupling:yakuza-formalized-under-tokugawa-administrative-status
+    target_id: machine:tokugawa-bakuhan-shogunate-1603   # ON DISK; parent_machine MM; t_active_start 1603, t_active_end 1868
+    kind: recognized_and_administratively_regulated_by
+    # Tekiya were formally recognised by the Tokugawa shogunate and their oyabun granted
+    # near-samurai status — the administrative anchor for this card's t_active_start.
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    causal_kind: structural
+    temporal_window: [1700, 1868]   # window_start = max(1700,1603) = 1700; end <= target's 1868
+    wave_source: session-3x-1.7.i
+
+  - id: coupling:yakuza-reorganizes-under-meiji-state-legal-order
+    target_id: machine:meiji-japanese-state-1868   # ON DISK; parent_machine MM; t_active_start 1868, t_active_end 1912
+    kind: reorganizes_under_new_state_legal_order_of
+    # The Meiji Restoration ended the Edo-era status privileges the Tokugawa administration had
+    # granted to tekiya oyabun, forcing reorganisation under a modernising state legal apparatus;
+    # this session did not independently verify a specific dated instance of this reorganisation.
+    strength: 0.40
+    canon_flag: '[EXTRAP]'
+    confidence: 0.38
+    causal_kind: structural
+    temporal_window: [1868, 1912]   # window_start = max(1700,1868) = 1868; end <= target's 1912
+    wave_source: session-3x-1.7.i
+
+  - id: coupling:yakuza-parallel-extralegal-economy-to-zaibatsu-successor-economy
+    target_id: machine:japanese-zaibatsu-1880   # ON DISK; parent_machine MM; t_active_start 1880, t_active_end null
+    kind: operates_parallel_extralegal_economy_alongside
+    # Postwar construction-industry embedding and political patronage run alongside Japan's
+    # legitimate big-business/keiretsu establishment — see DISTINCT FROM coupling_divergence
+    # Tension above for the founding premise this coupling names.
+    strength: 0.40
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    causal_kind: associational
+    temporal_window: [1955, null]   # window_start = max(1700,1880) = 1880 <= 1955; both ends null/open beyond
+    wave_source: session-3x-1.7.i
+
+  - id: coupling:yakuza-territorially-embedded-in-tokyo-entertainment-construction-economy
+    target_id: place:tokyo-1960-1990   # ON DISK; parent_machine MM; is_place true; t_active_start 1960, t_active_end 1990
+    kind: territorially_embedded_local_power_broker_in
+    # General framing (construction-industry and nightlife-district embedding during Japan's
+    # high-growth and bubble era); this session did not verify a Tokyo-specific dated source.
+    strength: 0.45
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40
+    causal_kind: associational
+    temporal_window: [1960, 1990]   # window_start = max(1700,1960) = 1960; end <= target's 1990
+    wave_source: session-3x-1.7.i
+
+  - id: coupling:yakuza-parallels-italian-mafia-cosa-nostra-protection-violence-brokerage
+    target_id: machine:italian-mafia-cosa-nostra-class   # SESSION SIBLING, NOT on disk; permitted per dispatch brief
+    kind: parallel_class
+    # Structural resemblance between two non-interacting protection/violence-brokerage machines —
+    # see DISTINCT FROM banner above for the mechanical contrast (legal visibility, membership rule).
+    strength: 0.40
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40
+    causal_kind: associational
+    temporal_window: [1950, null]   # per dispatch brief: no earlier than 1950, both machines certainly live
+    wave_source: session-3x-1.7.i
+
+# ---- couplings considered and declined ----
+# machine:triads-hong-kong-chinese-class — DECLINED (session sibling, not authorised for a second
+#   not-yet-on-disk coupling this session); see DECLINED COUPLINGS paragraph in description.
+# machine:coinbase-crypto-exchange-2012 (parasitic_extraction) — DECLINED (session restriction:
+#   yakuza is the OLDER machine, so the newer-extracts-older role cannot be satisfied); see
+#   DECLINED COUPLINGS paragraph in description and the sublimation_coupling used below instead.
+
+# ---- cross-era couplings (MM → DM) ----
+cross_era_couplings:
+  - id: cross_era_coupling:yakuza-structural-homology-to-sinaloa-cartel
+    target_id: machine:sinaloa-cartel-narcotraffic-1989   # ON DISK; parent_machine DM; t_active_start 1989, t_active_end null
+    kind: structural_homology   # v0.2 kind, 2026-09-10 — symmetric, no relation_direction required
+    path_type: semiotic   # the resemblance is in organisational grammar (territorial licensing to
+                           # semi-autonomous units under fictive/ritual loyalty), not a physical or
+                           # technological medium connecting the two machines
+    temporal_window: [1989, null]   # the period over which the resemblance is asserted; both machines
+                                     # certainly live from 1989 (Sinaloa's own founding) onward
+    strength: 0.35
+    severity_scalar: 0.20   # low: no threat or dependency relation, purely a resemblance claim
+    confidence: 0.40
+    observable_signal: >-
+      Both machines license territorial control (yakuza's prefectural/ward turf; Sinaloa's plaza
+      system) to semi-autonomous subordinate units bound by fictive or ritual loyalty rather than
+      formal contract, and both have survived repeated decapitation of top leadership (the
+      Yamaguchi-gumi's 2015/2017/2020 splinter sequence; Sinaloa's four Guzmán captures) without
+      organisational collapse. This card does not assert any documented interaction, exchange, or
+      influence between the two machines — only the formal resemblance `structural_homology` names.
+    programmer_machine_id: null
+    canon_flag: '[EXTRAP]'
+    causal_kind: associational
+    wave_source: session-3x-1.7.i
+
+  - id: cross_era_coupling:yakuza-adapts-into-offshore-financial-structuring
+    target_id: machine:offshore-tax-haven-cayman-bvi-class   # ON DISK; parent_machine DM; t_active_start 1961, t_active_end null
+    kind: adapted_inheritance
+    path_type: semiotic   # the reterritorialisation is a legal/financial-structuring one, mirroring
+                           # hawala's own semiotic reading of its adapted_inheritance edge to Dubai
+    temporal_window: [1980, null]   # window_start = max(1700,1961) = 1961 <= 1980; both ends null/open
+    strength: 0.40
+    severity_scalar: 0.30
+    confidence: 0.40
+    observable_signal: >-
+      Yakuza-linked banking subsidiaries and real-estate speculation (jiageya) during Japan's 1980s
+      bubble economy, and post-2008 Osaka/Tokyo Securities Exchange reviews finding "more than 50
+      listed companies with ties to organized crime" (Wikipedia, quoted in description), indicate
+      the machine increasingly routes proceeds through DM-era corporate and financial structuring
+      rather than purely cash-based territorial extraction. This card does not have a session-
+      verified source pinning a SPECIFIC offshore-jurisdiction mechanism and flags the edge
+      accordingly.
+    programmer_machine_id: null
+    canon_flag: '[EXTRAP]'
+    causal_kind: structural
+    wave_source: session-3x-1.7.i
+    relation_direction: source_to_target   # yakuza (this card, the OLDER machine) is the active party
+      # reterritorialising itself to route proceeds through DM-era offshore corporate/financial
+      # structuring; the offshore-haven class (target, the NEWER machine) is the era-logic
+      # beneficiary, per the adapted_inheritance role table (§B.3.2)
+
+  - id: cross_era_coupling:yakuza-sublimated-by-remote-cyber-enabled-fraud-economy
+    target_id: machine:military-drone-and-cyber-2000   # ON DISK; parent_machine DM; t_active_start 2000, t_active_end null
+    kind: sublimation_coupling
+    path_type: technological
+    temporal_window: [2000, null]   # window_start = max(1700,2000) = 2000; both ends null/open
+    strength: 0.25
+    severity_scalar: 0.20
+    confidence: 0.30   # < 0.5 => canon_flag MUST include EXTRAP per §12.1.7
+    observable_signal: >-
+      A Tokyo High Court in 2021 held the head of Sumiyoshi-kai civilly liable for tokushu sagi
+      ("special fraud") committed by cartel-adjacent members — a remote, non-territorial fraud
+      modality distinct from the face-to-face mikajime-ryō protection racket that built the
+      machine's original obligatory-passage-point strength. This session found no session-verified
+      quantitative displacement study and flags this coupling as a genuine but UNCONFIRMED
+      emergent trend, matching hawala's own crypto-sublimation coupling's evidentiary posture.
+    programmer_machine_id: null
+    canon_flag: '[EXTRAP]'
+    causal_kind: associational
+    wave_source: session-3x-1.7.i
+    relation_direction: target_to_source   # the newer remote/cyber-enabled fraud paradigm (target) is
+      # the active party rendering the yakuza's face-to-face territorial OPP increasingly
+      # irrelevant for certain revenue lines; the yakuza (this card) is the passive/sublimated party
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: instance:yakuza-yamaguchi-gumi-1915
+    name: "Yamaguchi-gumi (largest designated bōryokudan syndicate)"
+    t_active_start: 1915
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: >-
+      Founded in Kobe by Harukichi Yamaguchi (Wikipedia "Yamaguchi-gumi", session-pinned
+      2026-09-10, infobox: "1915 (1915)" / "Harukichi Yamaguchi"). "The Yamaguchi-gumi is the
+      largest yakuza family, accounting for 35.8% of all yakuza in Japan, with 3,100 members and
+      3,200 quasi-members as of 2025" [CANON, quoted]. Current oyabun Kenichi Shinoda (Shinobu
+      Tsukasa).
+
+  - instance_id: instance:yakuza-kobe-yamaguchi-gumi-2015-split
+    name: "Kobe Yamaguchi-gumi (2015 splinter from Yamaguchi-gumi)"
+    t_active_start: 2015
+    t_active_end: null
+    artifact_type_in_2026: live
+    notes: >-
+      Grounds this card's `plasticity: plastic` and `dynamics_model: hybrid` reasoning. [CANON,
+      quoted, Wikipedia "Yakuza"]: "Kobe Yamaguchi-gumi split off from Yamaguchi-gumi in
+      August 2015, Kizuna-kai split off from Kobe Yamaguchi-gumi in April 2017, and Ikeda-gumi
+      split off from Kobe Yamaguchi-gumi in July 2020. These Yamaguchi-gumi and the three
+      organizations that split from them are fighting each other."
+
+  - instance_id: instance:yakuza-sumiyoshi-kai-federation
+    name: "Sumiyoshi-kai (second-largest yakuza family; federation form)"
+    t_active_start: 1958
+    t_active_end: null
+    wallerstein_position_geographic: core
+    artifact_type_in_2026: live
+    notes: >-
+      Illustrates organisational-form diversity within the class: [CANON, quoted, Wikipedia
+      "Yakuza"]: "Structurally, Sumiyoshi-kai differs from its principal rival, the Yamaguchi-gumi,
+      in that it functions like a federation." Held civilly liable in 2021 for tokushu sagi
+      committed by its own members — the anchor case for this card's
+      `yakuza-sublimated-by-remote-cyber-enabled-fraud-economy` cross-era coupling above.
+
+# ---- phase snapshots ----
+phase_snapshots:
+  - id: snapshot-yakuza-edo-period-formation-and-wartime-decline
+    era: MM
+    phase: dawn
+    year_range: [1700, 1945]
+    year_uncertainty: 100
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.10, normalization_range: [0.0, 1.0], unit: fraction, note: "informal Edo-period administrative recognition of tekiya oyabun status only, well below the post-1992 designated-syndicate registration regime", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.40, sources: [{author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.42}], wave_source: session-3x-1.7.i}
+      - {name: delanda_coding, value: 0.45, normalization_range: [0.0, 1.0], unit: fraction, note: "ritual codification of oyabun-kobun hierarchy forming; no state-side legal coding yet", canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "DeLanda, Manuel", work: "Assemblage Theory", year: 2016, confidence: 0.40}], wave_source: wave1-delanda}
+      - {name: narrative_coherence, value: 0.55, normalization_range: [0.0, 1.0], unit: fraction, note: "tekiya/bakuto occupational identity and early jingi code coherence", canon_flag: '[EXTRAP]', confidence: 0.38, sources: [{author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.42}], wave_source: session-3x-1.7.i}
+    throughputs:
+      - name: "Tokugawa shogunate formal recognition of tekiya, granting oyabun near-samurai status (surname and two-sword privilege)"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55, quoted_span: "The tekiya were a highly structured and hierarchical group with the oyabun (boss) at the top and kobun (gang members) at the bottom."}
+      - name: "Wartime mobilisation dissolves the traditional tekiya/bakuto organisational form under strict military government control"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        year: 1940
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55, quoted_span: "the more traditional tekiya/bakuto form of organization declined as the entire population was mobilised to participate in the war effort"}
+    class_agency_delta:
+      Tekiya-Bakuto-Oyabun-vs-Tokugawa-Shogunate-Administration: 0.30
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.42
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.50}
+    wave_source: session-3x-1.7.i
+
+  - id: snapshot-yakuza-postwar-peak-and-legal-crackdown-contraction
+    era: MM
+    phase: dusk
+    year_range: [1963, 2026]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - {name: opp_strength, value: 0.75, normalization_range: [0.0, 1.0], unit: fraction, note: "1963 peak-era estimate, well above this card's 2026 card-level value of 0.40", canon_flag: '[CANON]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55, quoted_span: "In 1963, the number of yakuza members and quasi-members reached a peak of 184,100."}], wave_source: wave1-latour}
+      - {name: capture_resistance_index, value: 0.20, normalization_range: [0.0, 1.0], unit: fraction, note: "2026 endpoint value, reflecting the documented 70% membership collapse 1990-2020 under exclusion ordinances", canon_flag: '[CANON]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55, quoted_span: "Between 1990 and 2020, the total number of members and quasi-members decreased by 70 percent."}], wave_source: session-3x-1.7.i}
+      - {name: legibility_coverage, value: 0.55, normalization_range: [0.0, 1.0], unit: fraction, note: "post-1991 designated-syndicate registration regime endpoint value", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [{author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.52}], wave_source: session-3x-1.7.i}
+    throughputs:
+      - name: "Yakuza membership and quasi-membership peaks at 184,100 in 1963"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        year: 1963
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.60
+        sources:
+          - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.60, quoted_span: "In 1963, the number of yakuza members and quasi-members reached a peak of 184,100."}
+      - name: "Act on Prevention of Unjust Acts by Organized Crime Group Members passed 1991, enacted 1992 — landmark anti-yakuza legislation"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        year: 1992
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.62
+        sources:
+          - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.62, quoted_span: "passed in 1991 and enacted in 1992, was a landmark piece of legislation that cracked down on the yakuza."}
+      - name: "47 prefectural yakuza exclusion ordinances enacted 2009-2011, prohibiting businesses and citizens from offering benefits to the yakuza"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        year: 2010
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.60
+        sources:
+          - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.60, quoted_span: "these ordinances prohibited businesses and citizens from offering benefits to the yakuza"}
+      - name: "2025 endpoint: 9,400 members and 8,200 quasi-members remain, down from 1991's 63,800 members and 27,200 quasi-members"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        year: 2025
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.60
+        sources:
+          - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.60, quoted_span: "In 1991, there were 63,800 members and 27,200 quasi-members, but by 2025, only 9,400 members and 8,200 quasi-members."}
+    coupling_strengths:
+      cross_era_coupling:yakuza-adapts-into-offshore-financial-structuring: 0.40
+      cross_era_coupling:yakuza-sublimated-by-remote-cyber-enabled-fraud-economy: 0.25
+    class_agency_delta:
+      Kumicho-Syndicate-Leadership-vs-National-Police-Agency-Boryokudan-Countermeasures: 0.60
+      Kumicho-Syndicate-Leadership-vs-Prefectural-Exclusion-Ordinance-Regime: 0.55
+    pace_layer_mismatch_stress: true
+    # the commerce-paced protection/extortion machine is increasingly stressed by governance-paced
+    # designation-and-exclusion enforcement operating at a faster policy-response tempo than the
+    # machine's own slow, ritual-hierarchy-based succession and recruitment mechanics can absorb —
+    # the same mismatch pattern hawala's own post-2001 snapshot names for FATF/AML-CFT pressure
+    regime_fragility_counter: 4   # First/Second/Third Operation Summit (1964/1970/1975), 1992 Act,
+                                   # 2009-2011 exclusion ordinances — five documented state-pressure waves
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.52
+    sources:
+      - {author: "Wikipedia contributors", work: "Yakuza", year: 2026, url: "https://en.wikipedia.org/wiki/Yakuza", oldid: 1373839652, retrieved: "2026-09-10", snapshot_sha256: "9fa3399716c0bd405834a7366e931e67f443caa876a519fac9b340152522aadd", confidence: 0.55}
+    wave_source: session-3x-1.7.i
