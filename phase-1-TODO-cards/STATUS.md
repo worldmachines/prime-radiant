@@ -148,6 +148,41 @@
       differentiates against the other four **and** against `qing-imperial-examination-1644`.
 - [ ] **§1.7.h** — Biophysical/agronomic/material (~22: 8 crops + 3 livestock + 5 water + 4 mining + 2 land/forest)
 - [ ] **§1.7.i** — Criminal/shadow-economy (~12: cartels + mafias + hawala + offshore + cybercrime + trafficking)
+    - **8/12 landed** (4 in session 3.w + 4 in session 3.x, 2026-09-10). Corpus 424 -> **428/500**.
+    - **Session 3.x — 4 cards, the first real cluster push at §1.7.i** (`docs/briefs/2026-09-10/AUTHOR-cards-3x.md`):
+      `italian-mafia-cosa-nostra-class` [MM, 1865-live], `yakuza-japanese-boryokudan-class`
+      [MM, 1700-live], `triads-hong-kong-chinese-class` [MM, 1845-live],
+      `russian-bratva-organized-crime-1991` [DM instance, 1991-live, authored last].
+      Three MM classes + one DM instance; the three classes are each other's nearest neighbours
+      and each differentiates against the other two **and** against `hawala-islamic-financial-network-class`.
+      **ASCII-id deviation**: the seed list writes `bōryokudan`; ids are ASCII on disk, so the
+      card is `yakuza-japanese-boryokudan-class`.
+    - Gates at close (session 3.x): `gate_cards.py` 4/4 PASS (0 hard, 0 soft);
+      `validate_card_collection` PASS at 428; Pydantic round-trip 4/4; Tensions heading 4/4;
+      `DISTINCT FROM` banner 4/4 (3 / 4 / 4 / 5 banners); `snapshot_sources.py --verify`
+      **58/58 quoted spans**; `bootstrap_aliases.py` no drift; all four pre-commit hooks Passed
+      on every card commit (3.w's dead `core.hooksPath` is fixed — hooks fire on this worktree);
+      `tests/pipelines/test_ingest_e2e.py` 7 passed; full suite with credentials blanked
+      **1850 passed / 3 skipped / 1 xfailed in 190 s** — exactly the pre-session baseline.
+    - **Pin discipline**: 20 top-level sources, **19 pinned**, 1 honestly unpinned with a `notes`
+      reason (a print book with no URL). Zero fabricated `oldid`s, DOIs or hashes.
+    - **Couplings**: 17 intra-era + 11 cross-era authored; 10 declined in prose with the reason on
+      the card. `parasitic_extraction` (RESTRICTED per R2) authored exactly once — `bratva ->
+      westphalian-nation-state-1648`, newer-extracts-from-older, `relation_direction:
+      source_to_target`; one older-extracts-newer mechanism (yakuza -> `coinbase-crypto-exchange-2012`)
+      refused by the restriction and recorded as prose only.
+    - **v0.2 surfaces** (`outputs/v0.2-surfaces.md`, batch-3.x section): the `Commodity` enum has
+      no value for narcotics/precursors (3 flows across 2 cards) or for diverted military
+      materiel (1 flow); `capital_florin` is the enum's only capital member and is carrying
+      1992 voucher-privatisation equity; and the Live patches' "2-3 banners is typical" line reads
+      as a cap, which cost the bratva author a near-trim of load-bearing banners before it died.
+    - **Session incident**: the 3.x supervisor and its 4th Sonnet author both died at a
+      session-limit 429 with the bratva card uncommitted. A successor supervisor resumed from
+      `AGENT_STATE.md` on the same worktree, reviewed the card, declined the dead author's
+      intended trim on corpus evidence, and committed it with hooks. **The AGENT_STATE.md
+      protocol worked as designed** — nothing was re-authored.
+    - Remaining 4 §1.7.i ids (cybercrime / trafficking / the rest of the seed list) are untouched
+      and still on the seed list in `outputs/batch-3-plan.md` §1.7.i.
     - **4/12 landed (session 3.w, 2026-09-09)** — a deliberately small *provenance-tooling smoke
       test*, not a cluster push: `hawala-islamic-financial-network-class` [MM],
       `offshore-tax-haven-cayman-bvi-class` [DM], `medellin-cartel-pablo-escobar-1976` [DM],
@@ -165,7 +200,8 @@
       never fired on a real commit; the `DISTINCT FROM` banner is gate-enforced but documented
       nowhere an author reads; `snapshot_sources.py --url` cannot fetch PDFs and is 403-blocked by
       the agency sites `docs/PROVENANCE.md` §7 tells authors to pin. Remaining 8 §1.7.i ids are
-      untouched and still on the seed list in `outputs/batch-3-plan.md` §1.7.i.
+      untouched and still on the seed list in `outputs/batch-3-plan.md` §1.7.i. *(As of 3.w. Four
+      of those eight landed in session 3.x above; four remain.)*
 - [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
 - [ ] **§1.7.k** — Ecclesiastical/spiritual-administration (~15: talmud-yeshiva / shari'a-madrasah / brahmin-vedic / tibetan-monastic / daoist / sufi-tariqas / LDS / JW / Bahá'í / Soka-Gakkai / ISKCON / Falun-Gong / Vatican-Jubilee / Sikh-Khalsa / Cao-Đài)
 - [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED)
