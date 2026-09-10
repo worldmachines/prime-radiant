@@ -147,8 +147,53 @@
       The exam sub-cluster was the dense-near-duplication risk and each of its five cards
       differentiates against the other four **and** against `qing-imperial-examination-1644`.
 - [ ] **§1.7.h** — Biophysical/agronomic/material (~22: 8 crops + 3 livestock + 5 water + 4 mining + 2 land/forest)
-- [ ] **§1.7.i** — Criminal/shadow-economy (~12: cartels + mafias + hawala + offshore + cybercrime + trafficking)
-    - **8/12 landed** (4 in session 3.w + 4 in session 3.x, 2026-09-10). Corpus 424 -> **428/500**.
+- [x] **§1.7.i** — Criminal/shadow-economy (~12: cartels + mafias + hawala + offshore + cybercrime + trafficking)
+    - **12/12 landed — CLUSTER COMPLETE** (4 in session 3.w + 4 in 3.x + 4 in 3.y, all 2026-09-10).
+      Corpus 424 -> 428 -> **432/500**. Every id on the `batch-3-plan.md` §1.7.i seed list is on disk.
+    - **Session 3.y — sub-batch 2 of 2, the cluster's close-out** (`docs/briefs/2026-09-10/AUTHOR-cards-3y.md`):
+      `russian-laundromat-money-laundering-2008` [DM instance, 2010-2014, lifespan 4],
+      `conti-ransomware-collective-2020` [DM instance, 2020-2022, lifespan 2],
+      `lazarus-group-north-korean-apt-class` [DM class, 2009-live],
+      `wildlife-trafficking-network-class` [DM class, 1975-live]. Four DM cards, authored in the
+      brief's order (laundromat + conti concurrent, then lazarus, then wildlife last).
+      **The cluster's through-line, made explicit across three of the four cards**: each is a
+      *conversion machine* whose distinctive step is the manufacture of a legitimating document —
+      a Moldovan court order on a fabricated debt, a forged SWIFT payment instruction, a CITES
+      captive-breeding certificate. The laundering is not the smuggling; it is the paperwork.
+      Authored as two intra-era `parallel_class` edges from the wildlife card to the laundromat
+      and lazarus cards.
+      **ID-DATE deviation**: `russian-laundromat-money-laundering-2008` carries a 2008 suffix but
+      the sourced operating window is 2010-2014; recorded as an ID-DATE NOTE in the card's
+      `description`, id string left unchanged (the 3.x ASCII-id precedent — record the deviation,
+      do not rename).
+    - Gates at close (session 3.y): `gate_cards.py` 4/4 PASS (0 hard, 0 soft) and `--all` PASS at
+      432 (0 hard, 397 waived — the legacy baseline, unchanged and not grown; 233 soft);
+      `validate_card_collection` PASS at 432; Pydantic round-trip 4/4; Tensions heading 4/4;
+      `DISTINCT FROM` banner 4/4 (5 / 5 / 4 / 5 banner paragraphs); `snapshot_sources.py --verify`
+      **65/65 quoted spans** (one matched after typographic folding, still a pass);
+      `bootstrap_aliases.py` +6 authors, no drift; all four pre-commit hooks Passed on every card
+      commit; `tests/pipelines/test_ingest_e2e.py` 7 passed; full suite with credentials blanked
+      **1850 passed / 3 skipped / 1 xfailed in 187 s** — exactly the pre-session baseline.
+    - **Pin discipline**: 44 top-level sources, **41 pinned**, 3 honestly unpinned with the exact
+      command and error in `notes` and no figure asserted from any of them (UN Security Council
+      DPRK Panel of Experts S/2024/215 — HTTP 202 async placeholder, then a 55-char language stub;
+      the DOJ Park Jin Hyok complaint / 2021 indictment — HTTP 200 with zero extractable text; the
+      UNODC World Wildlife Crime Report — two candidate URLs, both 404). One PNAS DOI pinned
+      through the automatic Wayback fallback after an HTTP 403. **Zero fabricated `oldid`s, DOIs,
+      URLs or hashes.**
+    - **Couplings**: 15 intra-era + 9 cross-era authored; 21 declined in prose with the reason on
+      the card. `parasitic_extraction` (RESTRICTED per R2) authored exactly once —
+      `russian-laundromat -> westphalian-nation-state-1648`, newer-extracts-older,
+      `relation_direction: source_to_target` — and not used at all on the other three.
+      `structural_homology` used once (`wildlife -> opium-bengal-china-trade-class`, MM, DEAD
+      1793-1917, family-2c, exempt from the co-liveness gate) — the R1 kind earning its keep on a
+      DEAD target that would otherwise have been a decline. Both `substrate_provision` edges on
+      the wildlife card follow the Castells rule (`programmer_machine_id: null`).
+    - **v0.2 surfaces** (`outputs/v0.2-surfaces.md`, batch-3.y section): the `Commodity` narcotics/
+      contraband gap recurred as predicted and widened to wildlife products (3 STUBs on the
+      wildlife card, 1 on the laundromat card) — **third consecutive session**; and a real prompt
+      defect, `snapshot_sources.py` has **no `--wayback` flag** although the 3.y brief and the Live
+      patches both instruct authors to retry with one.
     - **Session 3.x — 4 cards, the first real cluster push at §1.7.i** (`docs/briefs/2026-09-10/AUTHOR-cards-3x.md`):
       `italian-mafia-cosa-nostra-class` [MM, 1865-live], `yakuza-japanese-boryokudan-class`
       [MM, 1700-live], `triads-hong-kong-chinese-class` [MM, 1845-live],
@@ -182,7 +227,8 @@
       intended trim on corpus evidence, and committed it with hooks. **The AGENT_STATE.md
       protocol worked as designed** — nothing was re-authored.
     - Remaining 4 §1.7.i ids (cybercrime / trafficking / the rest of the seed list) are untouched
-      and still on the seed list in `outputs/batch-3-plan.md` §1.7.i.
+      and still on the seed list in `outputs/batch-3-plan.md` §1.7.i. *(As of 3.x. All four landed
+      in session 3.y above; the cluster is closed.)*
     - **4/12 landed (session 3.w, 2026-09-09)** — a deliberately small *provenance-tooling smoke
       test*, not a cluster push: `hawala-islamic-financial-network-class` [MM],
       `offshore-tax-haven-cayman-bvi-class` [DM], `medellin-cartel-pablo-escobar-1976` [DM],
