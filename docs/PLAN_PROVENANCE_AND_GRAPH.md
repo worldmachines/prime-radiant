@@ -267,3 +267,34 @@ Cypher constraints; if not, Pandera (Kedro-native) or dbt (DuckDB is a first-cla
 3. Whether `parasitic_extraction`'s prose inversions (~⅓ of uses, per the 3.u escalation) get an Opus
    prose pass before or after the `relation_direction` backfill applies. Temporal inference writes the
    *definitional* direction, which will silently disagree with those cards' prose either way.
+
+---
+
+## 6. Decision log (2026-09-10, user)
+
+Phase 0 (WS-P1, WS-P2, WS-P5) and the WS-G gate landed 2026-09-10 (`docs/HANDOFF_2026-09-10.md`).
+The user decided:
+
+- **D1 — WS-G verdict accepted: Phase 2 targets Python.** Delete `src/prime_radiant/graph/`,
+  `src/prime_radiant/pipelines/graph/`, `conf/base/{catalog,parameters}_graph.yml`, `tests/graph/`
+  and the `ladybug` pin, in one commit that salvages `graph/python_checks.py` →
+  `src/prime_radiant/checks.py`. Keep the `relation_direction` plumbing in `kg/shred.py` and the
+  `triples` catalog entry. WS-P3/P4/P6 are Python.
+- **D2 — Backfill depth (§5 Q1): stop at Wikipedia + the ~44 URL/DOI citations + one assisted
+  pass over the 25 near-miss Wikipedia titles.** No bulk backfill of books, papers or agency
+  reports — pinning a book to a bookseller page manufactures verifiability. New cards pin at
+  authoring time (guide §B.4.1).
+- **D3 — `DATA_DICTIONARY.md` §9 schema follow-ups.** Land now: the domain-range validator
+  (rejects nothing in the current corpus), the 51→56 registry label in three files,
+  `command_function_density` → `Float01`, `black_box_depth` `ge=0`. Defer the `unit` enum to a
+  **remediation session scheduled immediately after the 3.w smoke test** (546 entries use prose in
+  `unit`). In that same session: add `throughput_intensity_index` and re-point the 35 `[0,1]`
+  `energy_rate_density` uses to it, leaving the registry name for Chaisson's absolute scale;
+  re-author `marginal_benefit_of_complexity` on a zero-centred scale (24 entries / 7 cards).
+  `psi` and `triple_alignment_flag` stay blocked in the prompts until a polity PSI-peak field exists.
+- **D4 — `relation_direction`:** run `scripts/backfill_coupling_direction.py` now so the field is
+  populated; the `parasitic_extraction` prose pass joins the D3 remediation session and edits prose
+  to match the field, which is authoritative (v0.2).
+
+Sequence: 3.w smoke test → tooling fixes it surfaces → D1 commit → D3 "land now" commit → D4
+backfill → one remediation session (D3 deferred + D4 prose) → authoring resumes at scale.
