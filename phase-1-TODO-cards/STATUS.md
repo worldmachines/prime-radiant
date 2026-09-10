@@ -148,6 +148,24 @@
       differentiates against the other four **and** against `qing-imperial-examination-1644`.
 - [ ] **§1.7.h** — Biophysical/agronomic/material (~22: 8 crops + 3 livestock + 5 water + 4 mining + 2 land/forest)
 - [ ] **§1.7.i** — Criminal/shadow-economy (~12: cartels + mafias + hawala + offshore + cybercrime + trafficking)
+    - **4/12 landed (session 3.w, 2026-09-09)** — a deliberately small *provenance-tooling smoke
+      test*, not a cluster push: `hawala-islamic-financial-network-class` [MM],
+      `offshore-tax-haven-cayman-bvi-class` [DM], `medellin-cartel-pablo-escobar-1976` [DM],
+      `sinaloa-cartel-narcotraffic-1989` [DM]. Corpus 420 -> **424/500**. Gates at close:
+      `gate_cards.py` 4/4 PASS (0 hard, 0 soft); `validate_card_collection` PASS 424; Pydantic
+      round-trip 4/4; Tensions heading 4/4; DISTINCT FROM banner 4/4 (one added by the supervisor
+      — see below); `snapshot_sources.py --verify` **80/80 quoted spans**, every one matched first
+      try; all four pre-commit hooks Passed in 5.0 s; `test_ingest_e2e` 7 passed.
+    - **First cards in the corpus authored under the WS-P1 pin rule end to end.** 21 top-level
+      sources: 17 pinned, 4 honestly unpinned with a `notes` reason (a print book, a paywalled
+      DOI, an OECD page and an FATF report that the fetcher could not reach). Zero fabricated
+      identifiers. 25 new snapshots (store 111 -> 136, 2.9 -> 3.9 MB).
+    - **Tooling report — the session's primary deliverable**: `docs/briefs/2026-09-10/SMOKE-REPORT-3w.md`.
+      Three blockers: `core.hooksPath` points at a dead pre-move path so the pre-commit hook has
+      never fired on a real commit; the `DISTINCT FROM` banner is gate-enforced but documented
+      nowhere an author reads; `snapshot_sources.py --url` cannot fetch PDFs and is 403-blocked by
+      the agency sites `docs/PROVENANCE.md` §7 tells authors to pin. Remaining 8 §1.7.i ids are
+      untouched and still on the seed list in `outputs/batch-3-plan.md` §1.7.i.
 - [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
 - [ ] **§1.7.k** — Ecclesiastical/spiritual-administration (~15: talmud-yeshiva / shari'a-madrasah / brahmin-vedic / tibetan-monastic / daoist / sufi-tariqas / LDS / JW / Bahá'í / Soka-Gakkai / ISKCON / Falun-Gong / Vatican-Jubilee / Sikh-Khalsa / Cao-Đài)
 - [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED)
