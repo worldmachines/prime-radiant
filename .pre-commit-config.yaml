@@ -1,0 +1,47 @@
+# Pre-commit hooks — fast, OFFLINE checks only (docs/CI.md).
+#
+# Every hook is `repo: local` + `language: system`, so pre-commit installs no
+# hook environments and needs no network: it just runs the project venv. That
+# is deliberate — a hook that reaches for the network or materialises a
+# database gets bypassed with --no-verify, which is worse than no hook.
+#
+# Install once per clone:   uvx pre-commit install
+# Run by hand:              uvx pre-commit run --all-files
+# One file:                 uvx pre-commit run --files data/01_raw/cards/<card>.yaml
+#
+# Budget: the whole set on a one-card commit is ~7 s (measured 2026-09-08,
+# 420 cards). If a hook creeps past ~10 s, move it to CI, do not keep it here.
+#
+# `uv run --no-sync` skips the lockfile re-sync on every hook invocation; if
+# the venv is missing or stale, run `uv sync` once.
+
+repos:
+  - repo: local
+    hooks:
+      - id: yaml-syntax
+        name: YAML syntax (conf/, cards)
+        entry: uv run --no-sync python scripts/precommit_check_cards.py --yaml-syntax
+        language: system
+        files: ^(conf/.*\.ya?ml|data/01_raw/cards/.*\.ya?ml)$
+        require_serial: true
+
+      - id: cards-gate
+        name: Card gate (round-trip, structural checks, validate_card_collection)
+        entry: uv run --no-sync python scripts/precommit_check_cards.py
+        language: system
+        files: ^data/01_raw/cards/.*\.ya?ml$
+        require_serial: true
+
+      - id: alias-drift
+        name: Alias bootstrap drift (conf/base/aliases)
+        entry: uv run --no-sync python scripts/precommit_check_cards.py --check-aliases
+        language: system
+        files: ^(data/01_raw/cards/.*\.ya?ml|conf/base/aliases/.*\.ya?ml|scripts/bootstrap_aliases\.py)$
+        pass_filenames: false
+
+      - id: schema-invariants
+        name: Schema invariants (pytest tests/test_schema_invariants.py)
+        entry: uv run --no-sync python -m pytest tests/test_schema_invariants.py -q -p no:cacheprovider
+        language: system
+        files: ^(src/prime_radiant/(schema|validators)\.py|tests/test_schema_invariants\.py|data/01_raw/cards/.*\.ya?ml)$
+        pass_filenames: false
