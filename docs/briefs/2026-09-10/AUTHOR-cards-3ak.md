@@ -2,8 +2,8 @@
 
 **Purpose:** first §1.7.m sub-batch — the five MM state-intelligence machines. Same pattern as
 `AUTHOR-cards-3x.md` and the latest merged §1.7.l brief (read both), minus the tooling report.
-Runs AFTER §1.7.l closes (3.aj merged). **§1.7.m is the last cluster inside the 500-card cap**
-(484 after 3.aj + 14 = 498); §1.7.n onward needs a user decision on the cap.
+Runs AFTER §1.7.l closes (3.aj merged). §1.7.m lands the corpus at 498; the 500 cap was **raised by the user on 2026-09-10**, so
+§1.7.n–§1.7.r follow (briefs to come).
 
 ## Mode and cluster
 

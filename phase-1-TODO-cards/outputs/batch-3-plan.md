@@ -3,7 +3,7 @@
 **Author**: Phase 1 supervisor (2026-05-25; meta-supervisor session 1)
 **Spec**: `phase-1-TODO-cards/brief.md` §4 (Batch 3 = "Final fill" ~210 cards target, scoped down per session-by-session dispatch).
 **Position**: ENTERED 2026-05-25 after Batch-2 close at commit `9489852` (cumulative 125/360). 27 MM hand-curated cards deferred from Batch 2 + remaining LM/instance/Place coverage.
-**Cumulative target after Batch 3**: originally ~217/360 (floor 200 satisfied); **revised 2026-05-27 to ~485/500** per user direction (lateral expansion for knowledge-graph substrate depth — §1.7 18-cluster expansion). MVP_PLAN.md §1.6 range 200-500.
+**Cumulative target after Batch 3**: originally ~217/360 (floor 200 satisfied); **revised 2026-05-27 to ~485/500** per user direction; **cap raised 2026-09-10** by the user — §1.7.n–§1.7.r (~90 seeds) are in scope, cumulative target ~590 — (lateral expansion for knowledge-graph substrate depth — §1.7 18-cluster expansion). MVP_PLAN.md §1.6 range 200-500.
 **Dispatch mode**: meta-supervisor sessions per `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md` — each session authors ≤10 cards then commits + exits; wrapper relaunches until the batch is exhausted. Alpha-suffix commits (batch 3.a, 3.b, …).
 
 ---
