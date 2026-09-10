@@ -1,0 +1,1342 @@
+# Machine Card — National Association for the Advancement of Colored People (NAACP), 1909-present
+# Bucket: session 3.aa, cluster §1.7.j Subaltern / resistance / liberation
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (single named organisation) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "civil-rights litigation organisation" class card exists on
+#   disk to point at; per the live patch, an instance with no class card sets class_card:false and
+#   class_parent_id:null rather than authoring a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/african-national-congress-anc-1912.yaml and
+#   data/01_raw/cards/indian-national-congress-inc-1885.yaml — same MM instance shape, same
+#   DISTINCT FROM / DECLINED COUPLINGS / Tensions conventions, same session. Also read for the
+#   phase/window discipline of a fellow MM US resistance machine:
+#   data/01_raw/cards/underground-railroad-1830.yaml.
+#
+# CENTRAL CLAIM (the structural point of this card, closing the §1.7.j sub-batch): this is a
+#   LEGAL-STRATEGY machine — litigation is the throughput. The other four cards in this sub-batch
+#   (viet-minh, FLN, 26th of July, and — by a different theory of change — ANC) are liberation
+#   movements whose throughput is mobilised people, arms, territory, or a captured state. This
+#   machine's throughput is CASES: a docket of individual plaintiffs and criminal defendants
+#   selected, funded, sequenced, and appealed to build binding appellate precedent, with a
+#   purpose-built specialised organ — the Legal Defense Fund (created 1939-40, fully independent
+#   1957) — as the vessel. [CANON] "The board of directors of the NAACP created the Legal Defense
+#   Fund in 1939 specifically for tax purposes. It functioned as the NAACP legal department."
+#   [Wikipedia, NAACP, retrieved 2026-09-10] A machine that changes a polity by ACCUMULATING
+#   RULINGS is a genuinely different machine from one that changes it by accumulating fighters or
+#   territory, and this card exists to mark that difference — see the `throughput_intensity_index`
+#   state variable and the two `[STUB-commodity-enum-gap]` throughputs below, which make the point
+#   mechanically legible.
+#
+# PHASE-SNAPSHOT vs LINEAGE-BREAK CALL (guide §B.2): this machine spans 117 years (1909-2026).
+#   Tested against the five discrimination-rule criteria: (1) input categories — petitioning,
+#   test-case litigation, publicity, and legislative lobbying stay recognisable throughout, from
+#   the 1913-1914 Natives Land Act-style deputations through Guinn v. United States (1915) to
+#   Shelby County v. Holder (2013); NOT a break. (2) substrate set — {social, semiotic, cognitive}
+#   throughout; unlike machine:african-national-congress-anc-1912 this machine NEVER adds a
+#   `corporeal` armed-struggle substrate at any point in its history; NOT a break. (3) machine_type
+#   — incorporeal throughout (the machine IS the coordination/litigation-strategy form, never a
+#   physical plant); NOT a break. (4) coupling typology — a genuine internal specialisation occurs
+#   (petition-era generalist advocacy -> Legal Defense Fund-driven mass litigation campaign ->
+#   post-1957 dual-track litigation-plus-lobbying), but this is incremental professionalisation of
+#   the SAME litigation-and-publicity grammar, not a typology flip; arguably 1 of 5 at most.
+#   (5) DeLanda coding — the branch -> state conference -> National Board -> national convention
+#   grammar, and the Legal department's own case-selection doctrine (Houston's "cadre" strategy of
+#   graduate-school cases before K-12 desegregation), are recognisable across the whole span; the
+#   NAACP retains its OWN "Legal" department post-1957 even after LDF's full independence [CANON]
+#   "The "Legal" department focuses on court cases of broad application to minorities, such as
+#   systematic discrimination in employment, government, or education." [Wikipedia, NAACP,
+#   retrieved 2026-09-10]; NOT a break. At most 1 of 5 criteria breaks, below the >=2 threshold, and
+#   `output_category_replacement` does not fire alone either. Conclusion: ONE card, four
+#   `phase_snapshots` carrying the trajectory. `successor_of` stays empty; no lineage fields set.
+#   The Legal Defense Fund's own 1957 full legal separation from the NAACP is NOT authored as a
+#   lineage break on THIS card — LDF is a distinct legal entity today, has no card of its own on
+#   disk, and this card does not invent one; LDF is treated below as organisational-history content
+#   and as the subject of a `heretic_incubation` Tension, never as a coupling target_id.
+#
+# SOURCING NOTE: every fact below is drawn from the fetched-and-snapshotted Wikipedia articles
+#   listed in `sources`, not from the dispatch brief (which per instruction is never a citable
+#   source or a fact authority). One brief-adjacent discrepancy worth flagging: Wikipedia's own
+#   NAACP and Legal Defense Fund articles disagree by one year on the board's creation of the Legal
+#   Defense Fund (NAACP article: "created the Legal Defense Fund in 1939"; LDF article: "Thurgood
+#   Marshall founded LDF as a separate legal entity in 1940" with infobox Formation "February 12,
+#   1940") and by one year on the full-independence date (NAACP article and LDF lead both say 1957;
+#   the LDF alumni list separately says Robert Carter served "until its 1956 separation"). This card
+#   follows both articles' own LEAD-sentence/infobox dates (board creates LDF 1939; Marshall's
+#   formal 1940 founding; full independence 1957) as the load-bearing dates and does not silently
+#   resolve the 1956-vs-1957 alumni-list wording — it is Wikipedia's own internal inconsistency, not
+#   an error in this card's sourcing.
+#
+# parasitic_extraction is RESTRICTED (session 3.aa, per the live patches): considered against the
+#   inherited US constitutional/federal-judicial apparatus this machine's litigation strategy
+#   depends on, and DECLINED — the sourced relationship (the machine builds precedent WITHIN a
+#   still-functional constitutional order, and that order is not extracted from without sustaining
+#   it) is `substrate_provision`, not extraction. See the coupling below and DECLINED COUPLINGS.
+#
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:naacp-civil-rights-1909
+name: "National Association for the Advancement of Colored People (NAACP), 1909-present"
+
+description: |
+  DISTINCT FROM machine:underground-railroad-1830 [MM, on disk, 1830-1865, DEAD]: both are MM-era
+  US Black-freedom machines, but they operate on opposite sides of the law and end in opposite
+  ways. The Underground Railroad moved PEOPLE out of reach of a law it could not contest — a
+  clandestine, corporeal network of routes and safe houses that necessarily dissolved once its
+  condition (chattel slavery) was abolished; its own card leaves `collapse_mode` unset because its
+  end is "its own goal fulfilled rather than a failure mode." THIS machine instead moves THE LAW
+  ITSELF: it is incorporeal throughout (no routes, no safe houses, no physical network to hide),
+  operates in open federal and state courtrooms rather than in clandestinity, and — precisely
+  because its target (constitutional and statutory racial discrimination) is never a single
+  abolishable event but a continuously re-litigated condition — does not and structurally cannot
+  dissolve upon any single victory. Brown v. Board of Education (1954) did not end this machine's
+  work the way the Thirteenth Amendment ended the Underground Railroad's; Shelby County v. Holder
+  (2013) is the clearest evidence that the same litigation front reopens indefinitely.
+
+  DISTINCT FROM machine:african-national-congress-anc-1912 [MM, on disk, session sibling]: nearly
+  contemporaneous founding (1909 vs. 1912) and comparable duration, but opposite theories of
+  change. THIS machine works INSIDE the constitutional order it is contesting and never becomes the
+  state: it litigates the Fourteenth and Fifteenth Amendments in federal court, lobbies Congress,
+  and at no point fields an armed wing or negotiates a transfer of sovereign power to itself. The
+  ANC's own card documents a formally recognised armed wing (uMkhonto weSizwe, from 1962), a
+  30-year organisational ban, and a negotiated transition in which the ANC became the governing
+  party of a new constitutional order it helped author. This machine has never been banned
+  nationally, has never taken up arms, and has never governed — its `wallerstein_position_functional`
+  stays outside `core` for its entire 117-year span (see below), which is the exact opposite of the
+  ANC's own post-1994 functional-core trajectory.
+
+  DISTINCT FROM machine:indian-national-congress-inc-1885 [MM, on disk, session sibling]: INC is
+  the closest MOVEMENT-TO-PARTY shape in the corpus, but INC's trajectory ends in exactly the
+  outcome this machine's does not: INC became the ruling party of independent India. THIS machine
+  has never contested state power and has never stood for election to govern; its entire output is
+  litigation, lobbying, and publicity aimed at securing rights WITHIN an existing sovereign order,
+  not replacing that order's government. INC's mass campaigns (Non-Cooperation, Salt Satyagraha)
+  were also doctrinally non-violent, closer in tactics to this machine's own petitioning register,
+  but INC's throughput was MOBILISED PEOPLE (marchers, satyagrahis, eventually voters electing INC
+  candidates); this machine's throughput is ADJUDICATED CASES — a docket, not a following.
+
+  DISTINCT FROM machine:vietnamese-viet-minh-1941 [MM, session sibling, NOT on disk], machine:algerian-
+  fln-1954 [MM, session sibling, NOT on disk], and machine:cuban-26-of-july-movement-1953 [DM,
+  session sibling, NOT on disk]: all three seized state power by armed struggle — outright military
+  victory (Viet Minh), a war of independence followed by single-party rule (FLN), or revolutionary
+  replacement of the prior constitutional order (26th of July). This machine has never fielded an
+  armed wing, never sought to seize or replace a government, and has operated in open court under
+  its own legal name without interruption since 1909 (it has been locally barred from operating in
+  a single US state for a period — see the description below — but never proscribed nationally the
+  way the ANC was banned outright for three decades).
+
+  DISTINCT FROM machine:socialist-international-second-1889 [MM, on disk, 1889-1916, DEAD]: the
+  internationalist federation this machine's founders did NOT organise through. One of this
+  machine's own white founders, William English Walling, is sourced as "the wealthy Socialist son
+  of a former slave-holding family" [CANON, quoted below], but no source fetched this session
+  documents an institutional link between the NAACP and the Second International specifically — the
+  Second International dissolved in 1916 while this machine was still a small, US-domestic
+  petitioning body seven years into its existence, and this machine's own internationalism (never
+  strong; it remains overwhelmingly a US-domestic litigation machine throughout its history) is not
+  sourced as running through that body or any successor of it. See DECLINED COUPLINGS.
+
+  OVERVIEW. Formed on 12 February 1909 in New York City. [CANON] "The National Association for the
+  Advancement of Colored People (NAACP) is an American civil rights organization formed in 1909 as
+  an interracial endeavor to advance justice for African Americans by a group including W. E. B. Du
+  Bois, Mary White Ovington, Moorfield Storey, Ida B. Wells, Lillian Wald, Emil G. Hirsch and Henry
+  Moskowitz." [Wikipedia, NAACP, retrieved 2026-09-10] "The NAACP is the largest and oldest civil
+  rights group in America." [Wikipedia, NAACP, retrieved 2026-09-10] Its immediate precursor was
+  the more radical, African-American-only Niagara Movement (1905), which disbanded in 1910: "Seven
+  of the members of the Niagara Movement joined the Board of Directors of the NAACP, founded in
+  1909." [Wikipedia, NAACP, retrieved 2026-09-10] The proximate catalyst was a wave of lynching and
+  a specific race riot: "The Race Riot of 1908 in Springfield, Illinois, the state capital and
+  Abraham Lincoln's hometown, was a catalyst showing the urgent need for an effective civil rights
+  organization in the U.S." [Wikipedia, NAACP, retrieved 2026-09-10] "The NAACP was founded on
+  February 12, 1909, by a larger group including African Americans W. E. B. Du Bois, Ida B. Wells,
+  Archibald Grimké, Mary Church Terrell, and the previously named whites Henry Moskowitz, Mary
+  White Ovington, William English Walling (the wealthy Socialist son of a former slave-holding
+  family), Florence Kelley, a social reformer and friend of Du Bois; Oswald Garrison Villard, and
+  Charles Edward Russell, a renowned muckraker and close friend of Walling." [Wikipedia, NAACP,
+  retrieved 2026-09-10] Incorporated in 1911, its charter stated its mission in terms this card
+  treats as the founding statement of the litigation-and-rights strategy: "To promote equality of
+  rights and eradicate caste or race prejudice among citizens of the United States; to advance the
+  interest of colored citizens; to secure for them impartial suffrage; and to increase their
+  opportunities for securing justice in the courts, education for their children, employment
+  according to their ability, and complete equality before the law." [Wikipedia, NAACP, retrieved
+  2026-09-10] Moorfield Storey, a white Boston attorney, served as founding president: "Moorfield
+  Storey, a white attorney from a Boston abolitionist family, served as the president of the NAACP
+  from its founding to 1915." [Wikipedia, NAACP, retrieved 2026-09-10] Despite the interracial
+  founding ideal, the earliest leadership was disproportionately white: "The larger conference
+  resulted in a more diverse organization, where the leadership was predominantly white."
+  [Wikipedia, NAACP, retrieved 2026-09-10] — a genuine, self-documented gap between the machine's
+  stated cause and its own early governing composition (see `double_click_error` below).
+
+  EARLY TEST-CASE LITIGATION, 1915-1923. This machine's litigation-as-throughput strategy is
+  visible from its first major Supreme Court involvement: "It played a significant part in the
+  challenge of Guinn v. United States (1915) to Oklahoma's discriminatory grandfather clause, which
+  effectively disenfranchised most black citizens while exempting many whites from certain voter
+  registration requirements." [Wikipedia, NAACP, retrieved 2026-09-10] Two years later: "It
+  persuaded the Supreme Court of the United States to rule in Buchanan v. Warley in 1917 that state
+  and local governments cannot officially segregate African Americans into separate residential
+  districts." [Wikipedia, NAACP, retrieved 2026-09-10] In 1919 the organisation investigated
+  anti-Black mob violence tied directly to the cotton-belt sharecropping labour system: "The
+  organization sent its field secretary Walter F. White to Phillips County, Arkansas, in October
+  1919, to investigate the Elaine massacre." [Wikipedia, NAACP, retrieved 2026-09-10] "Roving white
+  vigilantes killed more than 200 black tenant farmers and federal troops after a deputy sheriff's
+  attack on a union meeting of sharecroppers left one white man dead." [Wikipedia, NAACP, retrieved
+  2026-09-10] The resulting appeal produced another Supreme Court win: "It gained a groundbreaking
+  Supreme Court decision in Moore v. Dempsey 261 U.S. 86 (1923) that significantly expanded the
+  Federal courts' oversight of the states' criminal justice systems in the years to come."
+  [Wikipedia, NAACP, retrieved 2026-09-10]
+
+  THE FAILED LEGISLATIVE ROUTE AND THE TURN TO A DEDICATED LEGAL DEPARTMENT, 1922-1939. For over a
+  decade the organisation also pursued federal anti-lynching LEGISLATION, and was repeatedly
+  defeated: "The NAACP also worked for more than a decade seeking federal anti-lynching
+  legislation, but the Solid South of white Democrats voted as a bloc against it or used the
+  filibuster in the Senate to block passage." [Wikipedia, NAACP, retrieved 2026-09-10] "It organized
+  the first of the two 1935 New York anti-lynching exhibitions in support of the Costigan–Wagner
+  Bill, having previously widely published an account of the Lynching of Henry Lowry, as An
+  American Lynching, in support of the Dyer Anti-Lynching Bill." [Wikipedia, NAACP, retrieved
+  2026-09-10] Both bills died in the Senate. This repeated legislative defeat is this card's clearest
+  evidence for why the organisation's centre of gravity shifted toward litigation rather than
+  statute: courts, not a Southern-dominated Senate, were where this machine could actually win. In a
+  separate 1930 episode the organisation also won a rare LEGISLATIVE-adjacent victory through
+  coalition tactics rather than litigation: "In alliance with the American Federation of Labor, the
+  NAACP led the successful fight to prevent the nomination of John Johnston Parker to the Supreme
+  Court, based on his support for denying the vote to blacks and his anti-labor rulings."
+  [Wikipedia, NAACP, retrieved 2026-09-10] The organisation's legal strategy was not always
+  internally uncontested: "It organized legal support for the Scottsboro Boys. The NAACP lost most
+  of the internecine battles with the Communist Party and International Labor Defense over the
+  control of those cases and the legal strategy to be pursued in that case." [Wikipedia, NAACP,
+  retrieved 2026-09-10] Litigation against the "white primary" succeeded in 1944: "In 1944 in Smith
+  v. Allwright, the Supreme Court ruled against the white primary." [Wikipedia, NAACP, retrieved
+  2026-09-10]
+
+  THE LEGAL DEFENSE FUND: THE SPECIALISED LITIGATION ORGAN. Charles Hamilton Houston's own
+  incremental graduate-school-first litigation strategy produced a pivotal 1938 win that led
+  directly to institutional specialisation: "Houston's victory in Missouri ex rel. Gaines v. Canada
+  (1938) led to the formation of the Legal Defense Fund in 1939." [Wikipedia, NAACP, retrieved
+  2026-09-10] "The board of directors of the NAACP created the Legal Defense Fund in 1939
+  specifically for tax purposes. It functioned as the NAACP legal department." [Wikipedia, NAACP,
+  retrieved 2026-09-10] The LDF's own article gives its formal founding a year later, under Thurgood
+  Marshall: "LDF is wholly independent and separate from the NAACP. Although LDF can trace its
+  origins to the legal department of the NAACP created by Charles Hamilton Houston in the 1930s,
+  Thurgood Marshall founded LDF as a separate legal entity in 1940, which became totally independent
+  from the NAACP in 1957." [Wikipedia, NAACP Legal Defense and Educational Fund, retrieved
+  2026-09-10] The push toward separation was externally forced: "Intimidated by the Department of
+  the Treasury and the Internal Revenue Service, the Legal and Educational Defense Fund, Inc.,
+  became a separate legal entity in 1957, although it was clear that it was to operate in accordance
+  with NAACP policy." [Wikipedia, NAACP, retrieved 2026-09-10] The separation did not stay
+  frictionless: "After 1961 serious disputes emerged between the two organizations, creating
+  considerable confusion in the eyes and minds of the public." [Wikipedia, NAACP, retrieved
+  2026-09-10] LDF's own 1954-2024 case docket — Brown v. Board of Education, Shelby County v.
+  Holder, and dozens of others — is cited in this card's `organizational_history` and phase
+  snapshots as CONTEXT for the litigation-strategy DNA this machine created, but this card does not
+  claim post-1957 LDF litigation as this machine's own direct institutional output; LDF is a
+  distinct legal entity today with no card of its own on disk.
+
+  BROWN v. BOARD OF EDUCATION AND THE HEIGHT OF THE LITIGATION STRATEGY, 1954-1958. "The campaign
+  for desegregation culminated in a unanimous 1954 Supreme Court decision in Brown v. Board of
+  Education that held state-sponsored segregation of public elementary schools was unconstitutional."
+  [Wikipedia, NAACP, retrieved 2026-09-10] The decision's own holding, in the Court's words: "We
+  conclude that in the field of public education the doctrine of \"separate but equal\" has no
+  place. Separate educational facilities are inherently unequal. Therefore, we hold that the
+  plaintiffs and others similarly situated for whom the actions have been brought are, by reason of
+  the segregation complained of, deprived of the equal protection of the laws guaranteed by the
+  Fourteenth Amendment." [Wikipedia, Brown v. Board of Education, retrieved 2026-09-10] Local NAACP
+  officers organised the movement's next major action directly out of that legal momentum: "Starting
+  on December 5, 1955, NAACP activists, including Edgar Nixon, its local president, and Rosa Parks,
+  who had served as the chapter's Secretary, helped organize a bus boycott in Montgomery, Alabama."
+  [Wikipedia, NAACP, retrieved 2026-09-10] The Southern backlash targeted the organisation's own
+  legal existence directly: "In Alabama, the state responded by effectively barring the NAACP from
+  operating within its borders because of its refusal to divulge a list of its members." [Wikipedia,
+  NAACP, retrieved 2026-09-10] Even after the organisation won the resulting Supreme Court case
+  (NAACP v. Alabama, 1958), it had already lost ground: "the NAACP lost its leadership role in the
+  Civil Rights Movement while it was barred from Alabama." [Wikipedia, NAACP, retrieved 2026-09-10]
+
+  DIRECT-ACTION RIVALS AND LEGISLATIVE WINS, 1957-1965. Newer organisations built for mass
+  mobilisation rather than litigation rose alongside this machine: the Southern Christian Leadership
+  Conference (1957) and the Student Nonviolent Coordinating Committee (1960). Friction between
+  strategies reached the top of this machine's own leadership: "Roy Wilkins, NAACP's executive
+  director, clashed repeatedly with Martin Luther King Jr. and other civil rights leaders over
+  questions of strategy and leadership within the movement." [Wikipedia, NAACP, retrieved
+  2026-09-10] The organisation's decades of litigation and lobbying nonetheless fed directly into
+  the era's two landmark statutes: "President Lyndon B. Johnson worked hard to persuade Congress to
+  pass a civil rights bill aimed at ending racial discrimination in employment, education and public
+  accommodations, and succeeded in gaining passage in July 1964. He followed that with passage of
+  the Voting Rights Act of 1965, which provided for protection of the franchise, with a role for
+  federal oversight and administrators in places where voter turnout was historically low."
+  [Wikipedia, NAACP, retrieved 2026-09-10] The federal government simultaneously treated the
+  organisation as a surveillance target: "Under its anti-desegregation director J. Edgar Hoover, the
+  FBI's COINTELPRO program targeted civil rights groups, including the NAACP, for infiltration,
+  disruption and discreditation." [Wikipedia, NAACP, retrieved 2026-09-10]
+
+  FINANCIAL CRISIS, DIGITAL-ERA ADVOCACY, AND MEMBERSHIP DECLINE, 1990s-2026. "In the 1990s, the
+  NAACP ran into debt." [Wikipedia, NAACP, retrieved 2026-09-10] Leadership scandal and budget
+  contraction followed a decade of turmoil: "Three years later strained finances forced the
+  organization to drastically cut its staff, from 250 in 1992 to 50." [Wikipedia, NAACP, retrieved
+  2026-09-10] Recovery enabled a large voter-mobilisation campaign: "the organization restored its
+  finances, permitting the NAACP National Voter Fund to launch a major get-out-the-vote offensive in
+  the 2000 U.S. presidential elections." [Wikipedia, NAACP, retrieved 2026-09-10] In 2012 the
+  organisation formally grounded a new rights claim explicitly in the same constitutional text its
+  litigation strategy has always depended on: "The NAACP's support for marriage equality is deeply
+  rooted in the 14th Amendment of the United States Constitution and equal protection of all
+  people." [Wikipedia, NAACP, retrieved 2026-09-10] In 2013 the same federal judiciary that decided
+  Brown reversed a central voting-rights tool: "On June 25, 2013, the Court ruled by a 5 to 4 vote
+  that Section 4(b) was unconstitutional because the coverage formula was based on data over 40
+  years old, making it no longer responsive to current needs and therefore an impermissible burden
+  on the constitutional principles of federalism and equal sovereignty of the states." [Wikipedia,
+  Shelby County v. Holder, retrieved 2026-09-10] Membership has fallen substantially from its
+  2000s-era level: "As of 2007, the NAACP had approximately 425,000 paying and non-paying members."
+  [Wikipedia, NAACP, retrieved 2026-09-10] — against an infobox-current figure of 300,000. In June
+  2020 the organisation announced an intended headquarters move: "the NAACP intended to relocate its
+  national headquarters from its longtime home in Baltimore to the Franklin D. Reeves Center of
+  Municipal Affairs, a building owned by the Government of the District of Columbia, located at U
+  and 14th Streets in Northwest Washington, D.C." [Wikipedia, NAACP, retrieved 2026-09-10] As of this
+  session's fetch the organisation's own infobox still lists its headquarters as Baltimore, Maryland,
+  so this card treats the DC relocation as an announced-but-unconfirmed-complete intent rather than
+  an accomplished fact, and (per the brief's own note that no `place:` card exists for Baltimore or
+  Washington DC) authors no coupling to either city. The organisation retains a continuous New York
+  City operational presence throughout, including during and after this headquarters move: "The
+  NAACP is headquartered in Baltimore, with additional regional offices in New York, Michigan,
+  Georgia, Maryland, Texas, Colorado, and California." [Wikipedia, NAACP, retrieved 2026-09-10] —
+  this is the sourced basis for the cross-era coupling to `place:new-york-city-2000` below; the
+  Legal Defense Fund (the litigation organ this machine created) also remains New York-headquartered
+  to this day, at 40 Rector Street.
+
+  [STUB-substrate-enum-gap]: `substrate` uses `social`/`semiotic`/`cognitive` as the live-patched
+  proxy for the missing `institutional` SubstrateType value (v0.2 gap) — this machine is, if
+  anything, a MORE purely institutional/procedural machine than most §1.7.j session siblings, since
+  its entire operational grammar is legal-institutional rather than mass-mobilisational or martial.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:mm-25-trade-union-act-1871 was considered — via the sourced 1930 NAACP-AFL
+  alliance that defeated the John J. Parker Supreme Court nomination — and DECLINED as a mechanism
+  mismatch, not merely an unsourced one: that card is specifically the Trade Union Act 1871 / Trades
+  Union Congress machine of BRITISH organised labour, not the American Federation of Labor. Coupling
+  this machine's documented AFL alliance to a different country's labour-law institution would
+  misattribute the mechanism, the same discipline the ANC card's own Gosplan-vs-military-industrial-
+  complex decline applies. No AFL- or CIO-specific card exists on disk this session to couple to
+  instead.
+
+  A coupling to machine:indian-national-congress-inc-1885 was considered and declined: no source
+  reviewed this session documents a direct operational link between the two organisations (as
+  opposed to the structural resemblance the DISTINCT FROM banner above already carries in full);
+  both INC's and the ANC's own cards similarly decline couplings to their session's structural-
+  parallel resistance machines rather than inventing a mechanism from resemblance alone.
+
+  A coupling to machine:african-national-congress-anc-1912 was considered and declined for the same
+  reason — no sourced operational link this session, and the ANC's own card (authored earlier this
+  session) already declines the reciprocal coupling to this card "for the same reasoning" as its
+  other declined MM session siblings.
+
+  A coupling to machine:socialist-international-second-1889 was considered and declined: despite
+  founder William English Walling's own documented personal socialism, no source fetched this
+  session documents an institutional link between this machine and the Second International, which
+  in any case dissolved in 1916 while this machine was still a small, purely US-domestic body. See
+  the banner above.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM throughout, which carries no cross-era floor (unlike DM >=1
+  / LM >=3 per §B.3). One cross-era edge is authored below (to `place:new-york-city-2000`); every
+  other DM/LM candidate this session surfaced is declined individually:
+  (1) machine:public-interest-internet-archive-class [LM, on disk, 1996-live]: considered for the
+  organisation's 2011 partnership with ProQuest to digitize and host its own historical archive
+  online — [CANON] "In 2011, the NAACP teamed with the digital repository ProQuest to digitize and
+  host online the earlier portion of its archives, through 1972 – nearly two million pages of
+  documents" [Wikipedia, NAACP, retrieved 2026-09-10] — and DECLINED as a mechanism mismatch: that
+  class card's own definition is explicitly for NON-MARKET, donation/grant-funded custodial
+  institutions with "no ad-revenue or subscription flywheel" funding them; ProQuest is a for-profit
+  commercial database vendor, not an instance of that class. Forcing this coupling would misattribute
+  the mechanism the same way the Gosplan/military-industrial-complex precedent warns against.
+  (2) machine:info-substrate-social-platform-1995, machine:meta-social-media-platform-2004,
+  machine:x-twitter-public-discourse-2006 [all DM, on disk]: modern digital/social-media advocacy by
+  this organisation is plausible in principle but no source fetched this session documents a
+  organisation-specific mechanism (as opposed to generic contemporary political use of social
+  platforms); declined, the same reasoning the ANC card applies to its own declined social-media
+  candidates.
+  (3) machine:military-drone-and-cyber-2000 [DM, on disk]: no organisation-specific drone/cyber
+  mechanism was pinned this session; declined.
+  (4) machine:cuban-medical-internationalism-class, machine:brics-informal-coordination-2009 [both
+  DM, on disk]: no sourced relationship of any kind between this machine and either; declined.
+  (5) machine:ubuntu-cooperatives-southern-africa-class, machine:swadeshi-postdevelopment-india-
+  class, machine:community-radio-india-class, machine:indigenous-data-sovereignty-class,
+  machine:mutual-aid-network-scale-class [all LM, on disk]: no organisation-specific documented
+  mechanism this session connects this machine to any of these classes; declined.
+  (6) place:johannesburg-1886-2025, place:lagos-2000-2025, place:mexico-city-1500-2025 [all DM, on
+  disk]: no sourced connection to this machine at all; declined.
+
+  ## Tensions
+  - kind: heretic_incubation
+    counterparty: "the NAACP Legal Defense and Educational Fund (LDF), no dedicated on-disk card"
+    claim: This machine's own signature institutional innovation — spinning off a specialised legal
+      department into the Legal Defense Fund (1939-40) to concentrate its litigation throughput —
+      produced an entity that, once made "totally independent from the NAACP in 1957," grew into a
+      rival source of the same civil-rights-litigation identity this machine itself originated:
+      "After 1961 serious disputes emerged between the two organizations, creating considerable
+      confusion in the eyes and minds of the public." LDF, not the NAACP, argued Brown v. Board of
+      Education's most consequential progeny and Shelby County v. Holder; the organ this machine
+      incubated now competes with it for the same public and donor recognition as THE American
+      civil-rights litigation institution.
+    rupture_signal: A formal, public disentanglement event (e.g., a trademark, branding, or joint-
+      fundraising dispute reaching litigation or a public settlement between the NAACP and LDF)
+      as opposed to continued ambient public conflation between the two organisations — checkable
+      against each organisation's own public statements and any inter-organisational litigation.
+    phase: rupturing
+  - kind: coupling_divergence
+    counterparty: machine:us-constitutional-convention-1787
+    claim: The `substrate_provision` coupling below encodes this machine's founding and continuing
+      dependence on the Fourteenth and Fifteenth Amendments as a stable doctrinal substrate for
+      building precedent, but the same federal judiciary that unanimously delivered Brown v. Board
+      of Education (1954) later, in Shelby County v. Holder (2013), struck down the Voting Rights
+      Act's Section 4(b) coverage formula as "an impermissible burden on the constitutional
+      principles of federalism and equal sovereignty of the states" — the substrate this machine
+      treats as a foundation is, in the judiciary's own hands, a contested and reversible one, not
+      a fixed floor.
+    rupture_signal: A restored or expanded federal voting-rights preclearance regime enacted by
+      Congress, as opposed to continued post-Shelby erosion of voting-rights enforcement capacity —
+      checkable against federal statute and DOJ/LDF enforcement-action records.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: "this machine's own 1909 interracial-founding self-image, no dedicated on-disk card"
+    claim: This machine's charter promises "equality of rights ... among citizens of the United
+      States," and its founding is explicitly documented as an interracial coalition, yet its own
+      sourced early history records that "the leadership was predominantly white" despite the cause
+      being Black Americans' own advancement — a self-acknowledged gap between the machine's stated
+      purpose and its own early governing composition.
+    rupture_signal: The National Board of Directors' own published composition converging toward,
+      and durably sustaining, majority African-American membership and leadership — checkable
+      against the NAACP's own published annual reports and board rosters over time.
+    phase: loading
+  - kind: zombie_load_bearing
+    counterparty: "the Southern Christian Leadership Conference and Student Nonviolent Coordinating
+      Committee's 1957-1960 rise, no dedicated on-disk card"
+    claim: This machine's own branch/board committee-hierarchy and incremental litigation-sequencing
+      strategy — built for a multi-decade legal campaign — persisted as the load-bearing FORM of
+      national civil-rights organising even after newer direct-action groups had visibly captured
+      the movement's most consequential mobilising energy and leadership visibility: "the NAACP lost
+      its leadership role in the Civil Rights Movement while it was barred from Alabama," and its
+      own executive director "clashed repeatedly with Martin Luther King Jr. ... over questions of
+      strategy and leadership." The committee-hierarchy/litigation form kept drawing resources and
+      operating even as its centrality to the movement's own self-narrative had already migrated
+      elsewhere.
+    rupture_signal: A membership and fundraising base sustained or growing independent of newer-
+      organisation competition, as opposed to continued relative decline (approximately 425,000
+      members in 2007 versus roughly 300,000 currently) alongside a persistently large
+      organisational form — checkable against the NAACP's own published membership and budget
+      figures.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3aa-1.7.j
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+confidence: 0.6
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "NAACP"
+    url: "https://en.wikipedia.org/wiki/NAACP"
+    oldid: 1371236408
+    retrieved: "2026-09-10"
+    snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "NAACP Legal Defense and Educational Fund"
+    url: "https://en.wikipedia.org/wiki/NAACP_Legal_Defense_and_Educational_Fund"
+    oldid: 1369762806
+    retrieved: "2026-09-10"
+    snapshot_sha256: "2871fae716505874d760684e5ef75bca255474af5c11de247a9fd3b09325d283"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Brown v. Board of Education"
+    url: "https://en.wikipedia.org/wiki/Brown_v._Board_of_Education"
+    oldid: 1368618179
+    retrieved: "2026-09-10"
+    snapshot_sha256: "d337f67b061187cb4206e26d06521987b7f92861edd90eade88bec418fa3b2fe"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Shelby County v. Holder"
+    url: "https://en.wikipedia.org/wiki/Shelby_County_v._Holder"
+    oldid: 1373029018
+    retrieved: "2026-09-10"
+    snapshot_sha256: "5bce5f5de565163db61edceaebff0b2c081a8dc067353a5262e93d530cc0c850"
+    confidence_class: High
+    confidence: 0.75
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal            # the machine IS the litigation-strategy/coordination form —
+                                     # a docket, a branch/board hierarchy, a legal doctrine — never
+                                     # a physical plant and (unlike machine:african-national-
+                                     # congress-anc-1912) never an armed wing
+substrate:
+  - social                          # branch -> state conference -> National Board hierarchy; the
+                                     # 300,000-member roll; the Tripartite-style but looser alliance
+                                     # with the AFL, the SACP-analog SCLC/SNCC rivalry
+  - semiotic                        # doctrinal content: the 1911 charter, the Fourteenth/Fifteenth
+                                     # Amendment litigation doctrine, The Crisis magazine
+  - cognitive                       # organising and litigation know-how: Houston's incremental
+                                     # case-selection strategy, the Legal Defense Fund's own
+                                     # case-sequencing discipline
+plasticity: plastic                 # reorganised itself repeatedly: petitioning body (1909) ->
+                                     # test-case litigation body (1915-1938) -> Legal Defense Fund
+                                     # spin-off (1939-1957) -> dual litigation/lobbying body
+                                     # (1957-present), each restructuring without ever adding a
+                                     # corporeal substrate component
+has_interiority: true                # extensive self-reporting: The Crisis magazine, a Library of
+                                     # Congress archive of ~5 million items since 1964, published
+                                     # membership and budget figures, a fully enumerated public
+                                     # case docket
+actant_type: organization
+mode_set: [LAW, POL, ORG]           # LAW: litigation is the central mode and this card's central
+                                     # claim; POL: legislative lobbying (Civil Rights Act, VRA);
+                                     # ORG: the branch/state-conference/National Board hierarchy
+gravitational_weight: 0.75           # oldest and largest civil rights organisation in America per
+                                     # its own sourced description; high but below
+                                     # machine:african-national-congress-anc-1912's 0.85 since this
+                                     # machine never becomes a governing state apparatus
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                # representative of the machine's founding and majority-
+                                     # historical phase; matches session-cluster convention for
+                                     # MM instance cards
+world_machine_phase: day
+pace_layer: governance              # MM default for rights/legal machinery targeting the judiciary
+                                     # and legislature (guide §B.9 table); the publicity/press
+                                     # function (The Crisis, anti-lynching exhibits) is a genuine
+                                     # secondary culture-pace activity, carried in landscape_pressure
+                                     # and the substrate_provision coupling to the MM press substrate
+                                     # below rather than by a second top-level pace_layer value
+regime: complicated                 # MM default; expert-tractable litigation/legislative process
+                                     # with known (if often blocked) causal chains
+machine_lifespan: 220                # [EXTRAP] forward estimate. Already 117 years (1909-2026) with
+                                     # no collapse and no national ban, comparable in order of
+                                     # magnitude to machine:indian-national-congress-inc-1885's 250
+                                     # and higher than machine:african-national-congress-anc-1912's
+                                     # 180 — this machine never faced the ANC's existential 30-year
+                                     # national ban or armed-struggle risk profile — but held below
+                                     # INC's own estimate given the machine's real modern fragility
+                                     # signals: membership decline (~425,000 in 2007 to ~300,000
+                                     # currently), the 1990s financial crisis, and post-Shelby County
+                                     # erosion of the voting-rights enforcement tools its litigation
+                                     # helped secure
+motor: pull                         # MM canonical: telos of Progress, explicit in the 1911 charter's
+                                     # "equality of rights ... complete equality before the law"
+heavy_or_light: light                # no fixed capital, no standing force, no territory — purely a
+                                     # legal-strategy/coordination machine; the clean opposite of
+                                     # machine:african-national-congress-anc-1912's
+                                     # heavy_light_asymmetric (which reflects MK's own armed wing)
+wallerstein_position_geographic: core  # a US-embedded civil-society institution operating within
+                                     # the world-system's core polity throughout its history
+wallerstein_position_functional: periphery  # NEVER becomes the governing apparatus of the state it
+                                     # contests — the exact point of the DISTINCT FROM banner against
+                                     # machine:african-national-congress-anc-1912; it wins real
+                                     # doctrinal influence (see the 1954 trajectory point below) but
+                                     # never governing power
+wallerstein_position_trajectory:
+  - [1909, periphery]                # founding: a small, litigating civil-society body with no
+                                     # formal influence over federal policy
+  - [1954, semi_periphery]           # post-Brown v. Board: recognised, consequential judicial
+                                     # influence, but still categorically outside the governing core
+artifact_type_in_2026: live         # still an active litigation-and-lobbying organisation in 2026
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "1908 Springfield, Illinois race riot and the era's peak lynching rate, catalysing the
+      1909 founding of an effective, interracial civil-rights organisation where none yet existed"
+    target_regimes: ["civic-associational-legitimacy", "anti-lynching-advocacy"]
+    intensity: 0.8
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3aa-1.7.j
+  - name: "Solid-South Senate filibuster defeat of the Dyer (1922) and Costigan-Wagner (1935) federal
+      anti-lynching bills, forcing the organisation's strategy away from federal legislation and
+      toward test-case constitutional litigation"
+    target_regimes: ["legislative-strategy", "anti-lynching-advocacy"]
+    intensity: 0.7
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3aa-1.7.j
+  - name: "Internal Revenue Service / Treasury pressure on the organisation's tax status, forcing the
+      1939-1957 spin-off of the Legal Defense Fund into a fully separate legal entity"
+    target_regimes: ["tax-exempt-status", "litigation-department-structure"]
+    intensity: 0.6
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3aa-1.7.j
+  - name: "1956-1958 Alabama 'massive resistance' forced membership-list disclosure demand and
+      operational ban, stripping the organisation of its Alabama presence and ceding leadership
+      visibility in the civil rights movement to newer direct-action groups (SCLC, SNCC)"
+    target_regimes: ["organisational-legality", "movement-leadership-primacy"]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3aa-1.7.j
+  - name: "1990s board mismanagement and leadership-scandal financial crisis, and 2007-2026
+      membership decline (approximately 425,000 to roughly 300,000 members), eroding the
+      organisation's operating capacity"
+    target_regimes: ["fiscal-solvency", "membership-base"]
+    intensity: 0.65
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: session-3aa-1.7.j
+
+pressure_response: restructure      # responded to each major pressure (1922/1935 legislative
+                                     # defeats, IRS/Treasury pressure, the Alabama ban, the 1990s
+                                     # crisis) by structurally restructuring — a dedicated legal
+                                     # department, then a spun-off Legal Defense Fund, then renewed
+                                     # fundraising/GOTV infrastructure — rather than collapsing
+transition_pathway: transformation  # a genuine structural transformation of the same underlying
+                                     # litigation-and-publicity complex, not a substrate jump and not
+                                     # a lineage break; at most 1 of 5 discrimination-rule criteria
+                                     # fired (see header comment)
+geels_level: regime                 # for much of the 20th century this machine was the dominant
+                                     # institutional form of national civil-rights advocacy in the
+                                     # US, though contested by SCLC/SNCC from 1957-1960 onward and by
+                                     # newer rights organisations since
+
+# ---- §3.7 temporal ----
+t_emerge: 1905                      # [CANON] precursor phase: the Niagara Movement, whose members
+                                     # substantially founded this machine's board in 1909
+t_active_start: 1909                # [CANON] founding meeting, New York City, 12 February 1909
+t_active_end: null                  # [CANON] the machine remains active in 2026; this card asserts
+                                     # no end date
+
+# ---- inputs ----
+inputs:
+  - name: "Interracial founding coalition drawing together African-American leaders (Du Bois, Wells,
+      Grimké, Terrell) and white progressive and Jewish reformers (Ovington, Storey, Walling,
+      Moskowitz, Villard)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "The NAACP was founded on February 12, 1909, by a larger group including African Americans W. E. B. Du Bois, Ida B. Wells, Archibald Grimké, Mary Church Terrell, and the previously named whites Henry Moskowitz, Mary White Ovington, William English Walling (the wealthy Socialist son of a former slave-holding family), Florence Kelley, a social reformer and friend of Du Bois; Oswald Garrison Villard, and Charles Edward Russell, a renowned muckraker and close friend of Walling.", confidence: 0.6}
+
+  - name: "Individual civil-rights plaintiffs and criminal defendants whose personal legal grievances
+      become case inputs to the litigation-selection process (the Guinn/Buchanan-era test-case
+      claimants; the Scottsboro Boys; the Brown family and co-plaintiffs; the NAACP's own Alabama
+      membership roll in NAACP v. Alabama)"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for a person (a plaintiff
+                      # or criminal defendant whose individual case becomes the machine's raw input)
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-aggregation]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "It played a significant part in the challenge of Guinn v. United States (1915) to Oklahoma's discriminatory grandfather clause, which effectively disenfranchised most black citizens while exempting many whites from certain voter registration requirements.", confidence: 0.55}
+
+  - name: "Charles Hamilton Houston's incremental case-selection litigation doctrine (graduate-school
+      cases before K-12 desegregation) and Legal Defense Fund case-sequencing know-how"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "Houston's victory in Missouri ex rel. Gaines v. Canada (1938) led to the formation of the Legal Defense Fund in 1939.", confidence: 0.6}
+
+# ---- outputs ----
+outputs:
+  - name: "A docket of Supreme Court and appellate precedent-setting rulings establishing binding
+      constitutional doctrine against racial discrimination (Guinn v. United States 1915, Buchanan v.
+      Warley 1917, Moore v. Dempsey 1923, Smith v. Allwright 1944, and Brown v. Board of Education
+      1954) — this machine's PRIMARY throughput"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for a legal claim, a
+                      # case, a precedent, or a ruling — the fifth consecutive §1.7.j-cluster session
+                      # to log a Commodity gap, and a THIRD distinct kind of gap (an informational/
+                      # juridical artefact, neither a good nor a person) that neither the pending
+                      # `contraband` proposal nor a `person` member (see the STUB on the input above)
+                      # would supply
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "The campaign for desegregation culminated in a unanimous 1954 Supreme Court decision in Brown v. Board of Education that held state-sponsored segregation of public elementary schools was unconstitutional.", confidence: 0.7}
+
+  - name: "Federal civil-rights legislative wins secured through sustained lobbying (Civil Rights Act
+      of 1964, Voting Rights Act of 1965), alongside repeated legislative defeats (Dyer and
+      Costigan-Wagner anti-lynching bills)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "President Lyndon B. Johnson worked hard to persuade Congress to pass a civil rights bill aimed at ending racial discrimination in employment, education and public accommodations, and succeeded in gaining passage in July 1964. He followed that with passage of the Voting Rights Act of 1965, which provided for protection of the franchise, with a role for federal oversight and administrators in places where voter turnout was historically low.", confidence: 0.7}
+
+  - name: "Mass-consciousness and publicity output: The Crisis magazine (founded 1910), anti-lynching
+      exhibitions, and the 1915 nationwide boycott campaign against The Birth of a Nation"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "It organized the first of the two 1935 New York anti-lynching exhibitions in support of the Costigan–Wagner Bill, having previously widely published an account of the Lynching of Henry Lowry, as An American Lynching, in support of the Dyer Anti-Lynching Bill.", confidence: 0.65}
+
+  - name: "Institutional spin-off output: the Legal Defense Fund, created as the organisation's
+      dedicated litigation entity (1939-40) and made fully independent (1957) — the specialised organ
+      this card's central claim turns on"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP Legal Defense and Educational Fund", url: "https://en.wikipedia.org/wiki/NAACP_Legal_Defense_and_Educational_Fund", oldid: 1369762806, retrieved: "2026-09-10", snapshot_sha256: "2871fae716505874d760684e5ef75bca255474af5c11de247a9fd3b09325d283", quoted_span: "LDF is wholly independent and separate from the NAACP. Although LDF can trace its origins to the legal department of the NAACP created by Charles Hamilton Houston in the 1930s, Thurgood Marshall founded LDF as a separate legal entity in 1940, which became totally independent from the NAACP in 1957.", confidence: 0.65}
+
+target: >-
+  Petition and organise against lynching and disenfranchisement (1909-1922); when federal
+  anti-lynching legislation was repeatedly defeated by Southern Senate filibuster, pivot toward
+  test-case constitutional litigation (Guinn v. United States 1915, Buchanan v. Warley 1917, Moore
+  v. Dempsey 1923); professionalise that litigation strategy by spinning off a dedicated Legal
+  Defense Fund (1939-40, fully independent 1957) under Charles Hamilton Houston and Thurgood
+  Marshall's incremental case-selection doctrine; secure the movement's watershed precedent, Brown
+  v. Board of Education (1954), and weather the Southern backlash that followed (the Alabama
+  operational ban, 1956-1958); cede frontline mobilising visibility to newer direct-action
+  organisations (SCLC, SNCC) while converting decades of litigation and lobbying into the Civil
+  Rights Act (1964) and Voting Rights Act (1965); and, since the 1990s, absorb a documented
+  financial crisis, sustained membership decline, and the 2013 judicial rollback of the voting-rights
+  tools its own litigation helped secure, while continuing to operate as a litigation-and-advocacy
+  organisation into 2026.
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:naacp-substrate-provision-us-constitution
+    target_id: machine:us-constitutional-convention-1787    # ON DISK; MM; t_active [1787,null]
+    kind: substrate_provision    # the older, still-functional MM machine's outputs — specifically
+                                 # the Fourteenth and Fifteenth Amendments' equal-protection and
+                                 # voting-rights text — are the foundational doctrinal substrate this
+                                 # machine's entire litigation strategy builds precedent upon; the
+                                 # constitutional order does not modify itself for this machine's
+                                 # benefit, and this machine's designers (Houston, Marshall) assumed
+                                 # its existence as an unquestioned given, per the substrate_provision
+                                 # test (guide §B.3.1): the Constitution is STILL FUNCTIONAL, not
+                                 # failing, which is exactly what distinguishes this from
+                                 # zombie_dependency
+    strength: 0.75
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.6
+    causal_kind: structural
+    temporal_window: [1917, null]   # window[0]=1917 (Buchanan v. Warley, the first sourced test case
+                                    # explicitly resting on constitutional property/due-process
+                                    # doctrine) >= max(1909,1787)=1909; <= min(null,null)=open —
+                                    # passes the two-sided check
+    relation_direction: target_to_source   # the substrate PROVIDER (the constitutional order) is the
+                                           # TARGET here, per the preferred authoring position (guide
+                                           # §B.3) and the RelationDirection role table
+    wave_source: session-3aa-1.7.j
+
+  - id: coupling:naacp-substrate-provision-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830    # ON DISK; MM; t_active [1830,null]
+    kind: substrate_provision    # the still-functional MM press/publicity substrate — newspapers
+                                 # willing to carry NAACP coverage, exhibition venues, the printing
+                                 # infrastructure The Crisis itself depended on — provided the
+                                 # foundational medium for this machine's publicity-and-consciousness
+                                 # arm, distinct from and complementary to its litigation arm
+    strength: 0.5
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    causal_kind: structural
+    temporal_window: [1910, null]   # window[0]=1910 (The Crisis magazine's founding year) >=
+                                    # max(1909,1830)=1909; <= min(null,null)=open — passes
+    relation_direction: target_to_source   # the substrate PROVIDER (the press substrate) is the
+                                           # TARGET here, matching the preferred authoring position
+    wave_source: session-3aa-1.7.j
+
+  - id: coupling:naacp-opposes-cotton-south
+    target_id: machine:cotton-american-south-plantation-1793    # ON DISK; MM; t_active [1793,1940]
+    kind: opposes    # concurrent-interaction default: the 1919 Elaine massacre this machine
+                     # investigated was violence enforcing sharecropper labour discipline within
+                     # the cotton-plantation-descended agricultural order this card represents —
+                     # "Roving white vigilantes killed more than 200 black tenant farmers ... after
+                     # a deputy sheriff's attack on a union meeting of sharecroppers" — and the
+                     # resulting Moore v. Dempsey (1923) litigation directly opposed the racial-
+                     # violence apparatus enforcing that labour order
+    strength: 0.45
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.5
+    causal_kind: structural
+    temporal_window: [1919, 1940]   # window[0]=1919 >= max(1909,1793)=1909; <= min(null,1940)=1940
+                                    # — passes the two-sided check; window[1]=1940 matches the
+                                    # target's own t_active_end (its explicit dissolution marker)
+    wave_source: session-3aa-1.7.j
+
+# ---- cross-era couplings (MM -> DM; no floor for MM, one authored, rest declined above) ----
+cross_era_couplings:
+  - id: cross_era_coupling:naacp-substrate-provision-new-york-city
+    target_id: place:new-york-city-2000    # ON DISK; DM; t_active [1975,null]
+    kind: substrate_provision    # the city's global-city concentration of legal talent, media
+                                 # proximity, and donor/philanthropic capital provided (and continues
+                                 # to provide) foundational operational substrate for this machine's
+                                 # New York regional office and for the Legal Defense Fund's own
+                                 # continuous New York headquarters (40 Rector Street) — a sustained
+                                 # operational relationship, not a single founding-event citation
+                                 # (this machine was founded in New York City in 1909, well before
+                                 # the place card's own 1975 window opens, so the founding itself is
+                                 # NOT the cited mechanism; the ongoing regional-office presence is)
+    path_type: corporeal    # the mechanism is the city's own physical/administrative/professional
+                            # substrate (office space, legal-talent concentration, donor proximity),
+                            # not a discursive or technological mechanism
+    temporal_window: [1975, null]   # window[0]=1975 (the place card's own t_active_start, the
+                                    # earliest point at which co-liveness with THIS card is possible)
+                                    # >= max(1909,1975)=1975; <= min(null,null)=open — passes the
+                                    # two-sided check
+    strength: 0.4
+    severity_scalar: 0.35
+    confidence: 0.4
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    observable_signal: >-
+      The NAACP's own sourced regional-office footprint names New York explicitly ("additional
+      regional offices in New York, Michigan, Georgia, Maryland, Texas, Colorado, and California"),
+      and the Legal Defense Fund this machine created remains headquartered at 40 Rector Street,
+      New York City, to this day; disruption of the city's own administrative/legal/media function
+      would disrupt both organisations' New York-anchored operations.
+    programmer_machine_id: null    # path_type is corporeal, not technological — Castells rule does
+                                   # not apply
+    causal_kind: structural
+    relation_direction: target_to_source   # the substrate PROVIDER (the city) is the TARGET here,
+                                           # matching the preferred authoring position used by this
+                                           # session's other cards
+    wave_source: session-3aa-1.7.j
+
+# ---- card-level state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE: a formally audited 501(c)(4)/affiliated nonprofit with a
+      Library of Congress archival relationship since 1964 and published budget/membership figures,
+      but never a state-administrative apparatus the way machine:african-national-congress-anc-1912
+      became after 1994 — this machine's legibility is that of a well-documented civil-society
+      institution, not a governing one"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: fiat_progress_credibility
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE representative value across the whole trajectory: peaked very
+      high around Brown v. Board of Education (1954), damaged by the 2013 Shelby County v. Holder
+      rollback of voting-rights enforcement and by the organisation's own 1990s financial crisis"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Shelby County v. Holder", url: "https://en.wikipedia.org/wiki/Shelby_County_v._Holder", oldid: 1373029018, retrieved: "2026-09-10", snapshot_sha256: "5bce5f5de565163db61edceaebff0b2c081a8dc067353a5262e93d530cc0c850", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.4
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE-LOW representative value: repeatedly complicated by the
+      Scottsboro-era internecine dispute with the Communist Party/International Labor Defense, the
+      post-1961 public confusion between the NAACP and the now-independent Legal Defense Fund, the
+      1957-1960 SCLC/SNCC strategic rivalry, and the 1990s leadership scandals"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: mm_byproduct_load
+    value: 0.3
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE: the 1990s financial mismanagement and leadership-scandal
+      crisis (staff cut from 250 to 50, 1992-1999) and the 2004 IRS tax-exempt-status investigation
+      are the clearest documented byproducts; lower than machine:african-national-congress-anc-1912's
+      0.6 since this machine never accumulated a state-capture-scale governing byproduct"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "Three years later strained finances forced the organization to drastically cut its staff, from 250 in 1992 to 50.", confidence: 0.45}
+    wave_source: wave0-mm
+
+  - name: throughput_intensity_index
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    unit: normalized_index
+    note: "normalized index, authored by comparison with named session siblings (guide's
+      energy_rate_density/throughput_intensity_index split, 2026-09-10): this machine pushes more
+      DISCRETE, individually adjudicated legal-precedent units through its central conversion
+      mechanism (case selection -> litigation -> appellate ruling) than any of its §1.7.j session
+      siblings, whose central throughput is instead mobilised people, arms, or captured territory —
+      machine:vietnamese-viet-minh-1941, machine:algerian-fln-1954 and machine:cuban-26-of-july-
+      movement-1953 each produced essentially ONE dominant seizure-of-state-power event across their
+      lifespans; machine:african-national-congress-anc-1912 and machine:indian-national-congress-
+      inc-1885 each ran large, continuous mass-mobilisation campaigns but not a discretised docket.
+      This machine's own sourced record and the Legal Defense Fund's own published case list
+      (1940s-2020s) document dozens of individually named, individually adjudicated Supreme Court
+      rulings alone — a qualitatively denser per-organisational-mass throughput of discrete output
+      units than any peer card this session, which is the mechanical anchor for this card's central
+      claim that litigation, not mobilisation, is this machine's throughput"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.5}
+    wave_source: session-3aa-1.7.j
+
+  - name: gravitational_weight
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "The NAACP is the largest and oldest civil rights group in America.", confidence: 0.65}
+    wave_source: wave1-bryant
+
+  - name: delanda_territorialization
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: a nationwide branch network reaching 1,230 chapters and 302,000 members by 1958
+      and every Southern state, but a civic-associational rather than state-administrative
+      territorialization — lower than machine:african-national-congress-anc-1912's 0.8, which
+      includes an inherited state administrative apparatus"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "In 1958, the South accounted for well over half of the NAACP's 1,230 chapters and 302,000 members.", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE-HIGH: the 1911 charter, the branch/state-conference/National Board grammar, and
+      (distinctively) an EXPLICIT, formalised case-selection litigation doctrine (Houston's
+      incremental graduate-school-first strategy) constitute an unusually disciplined, sequenced
+      rule-set — higher than machine:african-national-congress-anc-1912's 0.55, reflecting this
+      machine's litigation-as-throughput central claim"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "Houston's victory in Missouri ex rel. Gaines v. Canada (1938) led to the formation of the Legal Defense Fund in 1939.", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: purification_index
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "LOW-MODERATE: explicitly founded as an interracial coalition (African-American and white
+      progressive/Jewish founders together), a genuinely hybrid rather than purified machine by its
+      own founding self-description, even as its earliest leadership was 'predominantly white'
+      despite the cause"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "The larger conference resulted in a more diverse organization, where the leadership was predominantly white.", confidence: 0.4}
+    wave_source: wave1-latour
+
+  - name: opp_strength
+    value: 0.4
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: real but never singular obligatory-passage-point status for US civil-rights
+      litigation, substantially diluted since the 1957 Legal Defense Fund split (a second
+      litigation-identity vessel), the 1957-1960 rise of SCLC/SNCC, and the modern proliferation of
+      rights organisations"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "the NAACP lost its leadership role in the Civil Rights Movement while it was barred from Alabama.", confidence: 0.45}
+    wave_source: wave1-latour
+
+  - name: black_box_depth
+    value: 4
+    unit: count
+    normalization_range: [0, 20]
+    note: "count — nesting depth of the committee hierarchy: local/youth/college branch -> state
+      conference -> national 64-member Board of Directors -> national convention, per the
+      organisation's own administrative structure"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "In the U.S., the NAACP is administered by a 64-member board led by a chairperson.", confidence: 0.4}
+    wave_source: wave1-latour
+
+  - name: double_click_error
+    value: true
+    unit: bool
+    note: "boolean — the machine's own interracial, 'equality of rights ... among citizens' founding
+      self-presentation (guide P21: a cross-modal transparent-transfer claim) sits against the
+      documented fact that its own early leadership 'was predominantly white' despite the cause
+      being Black Americans' own advancement"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "The larger conference resulted in a more diverse organization, where the leadership was predominantly white.", confidence: 0.45}
+    wave_source: wave0-dm
+
+  - name: pace_layer_mismatch_stress
+    value: true
+    unit: bool
+    note: "boolean — governance-pace committee/board litigation-sequencing structure (built for a
+      multi-decade, multi-case incremental legal campaign) mismatched against the faster commerce/
+      culture-pace demands of modern rapid-response advocacy and digital-era fundraising, a stress
+      the 1990s financial crisis and subsequent staff contraction made concrete"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.45}
+    wave_source: wave0-dm
+
+  - name: zombie_persistence_index
+    value: 0.5
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: the branch/board committee-hierarchy FORM persists at a scale that, per
+      documented membership decline (~425,000 in 2007 to ~300,000 currently) and the modern
+      competitive landscape of rights organisations, no longer delivers the singular movement-
+      leadership centrality it held before 1957-1960 — direct quantification of the
+      zombie_load_bearing tension above"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "As of 2007, the NAACP had approximately 425,000 paying and non-paying members.", confidence: 0.4}
+    wave_source: wave0-dm
+
+# ---- per-machine indices (top-level mirror of the state_variables above) ----
+delanda_territorialization: 0.55
+delanda_coding: 0.65
+black_box_depth: 4
+purification_index: 0.35
+double_click_error: true
+opp_strength: 0.4
+
+# ---- phase snapshots (4) ----
+phase_snapshots:
+  - id: snapshot-mm-day-1909-1923-founding-test-case-litigation
+    era: MM
+    phase: day
+    year_range: [1909, 1923]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.05
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.5
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", notes: "MODERATE: founding faith that petitioning plus a new test-case litigation strategy would deliver redress, reinforced by the Guinn (1915) and Buchanan (1917) wins", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.55
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", notes: "MODERATE: a unified founding coalition despite the predominantly white early leadership documented in the description", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.1
+        canon_flag: '[EXTRAP]'
+        confidence: 0.35
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.35}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Founding meeting, New York City, 12 February 1909; incorporation, 1911"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "The NAACP was founded on February 12, 1909, by a larger group including African Americans W. E. B. Du Bois, Ida B. Wells, Archibald Grimké, Mary Church Terrell, and the previously named whites Henry Moskowitz, Mary White Ovington, William English Walling (the wealthy Socialist son of a former slave-holding family), Florence Kelley, a social reformer and friend of Du Bois; Oswald Garrison Villard, and Charles Edward Russell, a renowned muckraker and close friend of Walling.", confidence: 0.8}
+      - name: "Guinn v. United States (1915) and Buchanan v. Warley (1917) Supreme Court test-case
+          victories against the grandfather clause and residential segregation ordinances"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "It persuaded the Supreme Court of the United States to rule in Buchanan v. Warley in 1917 that state and local governments cannot officially segregate African Americans into separate residential districts.", confidence: 0.75}
+      - name: "Elaine massacre investigation (October 1919) and the resulting Moore v. Dempsey (1923)
+          Supreme Court decision expanding federal oversight of state criminal justice"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "It gained a groundbreaking Supreme Court decision in Moore v. Dempsey 261 U.S. 86 (1923) that significantly expanded the Federal courts' oversight of the states' criminal justice systems in the years to come.", confidence: 0.75}
+    coupling_strengths:
+      coupling:naacp-substrate-provision-us-constitution: 0.75
+      coupling:naacp-substrate-provision-newspaper-broadcast: 0.5
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097"}
+    wave_source: session-3aa-1.7.j
+
+  - id: snapshot-mm-day-1923-1939-anti-lynching-campaign-legal-department
+    era: MM
+    phase: day
+    year_range: [1923, 1939]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.15
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.35
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", notes: "MODERATE-LOW: repeated Senate filibuster defeat of the Dyer and Costigan-Wagner anti-lynching bills dented faith in the federal-legislative route specifically, even as litigation continued to win", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.5
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", notes: "MODERATE: the Scottsboro-era internecine dispute with the Communist Party/International Labor Defense over legal strategy is a real, sourced fracture", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.15
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.4}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Defeated federal anti-lynching legislative campaigns: the Dyer Anti-Lynching Bill and
+          the 1935 Costigan-Wagner Bill, both blocked by Solid South Senate filibuster"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "The NAACP also worked for more than a decade seeking federal anti-lynching legislation, but the Solid South of white Democrats voted as a bloc against it or used the filibuster in the Senate to block passage.", confidence: 0.7}
+      - name: "1930 AFL-alliance defeat of the John J. Parker Supreme Court nomination"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "In alliance with the American Federation of Labor, the NAACP led the successful fight to prevent the nomination of John Johnston Parker to the Supreme Court, based on his support for denying the vote to blacks and his anti-labor rulings.", confidence: 0.65}
+      - name: "Missouri ex rel. Gaines v. Canada (1938) victory under Charles Hamilton Houston's
+          incremental litigation strategy, leading directly to the Legal Defense Fund's 1939 founding"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "Houston's victory in Missouri ex rel. Gaines v. Canada (1938) led to the formation of the Legal Defense Fund in 1939.", confidence: 0.7}
+    coupling_strengths:
+      coupling:naacp-opposes-cotton-south: 0.45
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097"}
+    wave_source: session-3aa-1.7.j
+
+  - id: snapshot-mm-day-1940-1957-legal-defense-fund-brown-v-board
+    era: MM
+    phase: day
+    year_range: [1940, 1957]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.35
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP Legal Defense and Educational Fund", url: "https://en.wikipedia.org/wiki/NAACP_Legal_Defense_and_Educational_Fund", oldid: 1369762806, retrieved: "2026-09-10", snapshot_sha256: "2871fae716505874d760684e5ef75bca255474af5c11de247a9fd3b09325d283", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.75
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Brown v. Board of Education", url: "https://en.wikipedia.org/wiki/Brown_v._Board_of_Education", oldid: 1368618179, retrieved: "2026-09-10", snapshot_sha256: "d337f67b061187cb4206e26d06521987b7f92861edd90eade88bec418fa3b2fe", notes: "PEAK: the organisation's litigation strategy is unanimously vindicated by the Supreme Court in Brown v. Board of Education", confidence: 0.6}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.55
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP Legal Defense and Educational Fund", url: "https://en.wikipedia.org/wiki/NAACP_Legal_Defense_and_Educational_Fund", oldid: 1369762806, retrieved: "2026-09-10", snapshot_sha256: "2871fae716505874d760684e5ef75bca255474af5c11de247a9fd3b09325d283", notes: "MODERATE-HIGH: the Legal Defense Fund's 1957 separation was explicit that it was still 'to operate in accordance with NAACP policy', keeping the two bodies relatively coherent through this window", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.15
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.4}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Legal Defense Fund founded as a separate legal entity under Thurgood Marshall
+          (1939-40), made fully independent under IRS/Treasury pressure (1957)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "Intimidated by the Department of the Treasury and the Internal Revenue Service, the Legal and Educational Defense Fund, Inc., became a separate legal entity in 1957, although it was clear that it was to operate in accordance with NAACP policy.", confidence: 0.7}
+      - name: "Brown v. Board of Education (1954): unanimous Supreme Court decision ending de jure
+          public-school segregation"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Brown v. Board of Education", url: "https://en.wikipedia.org/wiki/Brown_v._Board_of_Education", oldid: 1368618179, retrieved: "2026-09-10", snapshot_sha256: "d337f67b061187cb4206e26d06521987b7f92861edd90eade88bec418fa3b2fe", quoted_span: "We conclude that in the field of public education the doctrine of \"separate but equal\" has no place. Separate educational facilities are inherently unequal. Therefore, we hold that the plaintiffs and others similarly situated for whom the actions have been brought are, by reason of the segregation complained of, deprived of the equal protection of the laws guaranteed by the Fourteenth Amendment.", confidence: 0.8}
+      - name: "Montgomery bus boycott, organised in part by NAACP local officers Edgar Nixon and Rosa
+          Parks, December 1955"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "Starting on December 5, 1955, NAACP activists, including Edgar Nixon, its local president, and Rosa Parks, who had served as the chapter's Secretary, helped organize a bus boycott in Montgomery, Alabama.", confidence: 0.75}
+    coupling_strengths:
+      coupling:naacp-substrate-provision-us-constitution: 0.75
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097"}
+      - {author: "Wikipedia contributors", work: "Brown v. Board of Education", url: "https://en.wikipedia.org/wiki/Brown_v._Board_of_Education", oldid: 1368618179, retrieved: "2026-09-10", snapshot_sha256: "d337f67b061187cb4206e26d06521987b7f92861edd90eade88bec418fa3b2fe"}
+    wave_source: session-3aa-1.7.j
+
+  - id: snapshot-mm-day-1957-2026-southern-backlash-legislative-wins-modern-era
+    era: MM
+    phase: day
+    year_range: [1957, 2026]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.55
+        canon_flag: '[EXTRAP]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.4
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Shelby County v. Holder", url: "https://en.wikipedia.org/wiki/Shelby_County_v._Holder", oldid: 1373029018, retrieved: "2026-09-10", snapshot_sha256: "5bce5f5de565163db61edceaebff0b2c081a8dc067353a5262e93d530cc0c850", notes: "MODERATE-LOW: post-1957/1961 confusion with LDF, the Alabama ban's loss of movement leadership, the 1990s financial crisis, and the 2013 Shelby County rollback all discount the 1954 peak", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.35
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", notes: "LOW-MODERATE: post-1961 NAACP/LDF public confusion, SCLC/SNCC strategic rivalry, and 1990s leadership scandals (Chavis, Gibson) all documented fractures", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.35
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "In the 1990s, the NAACP ran into debt.", confidence: 0.45}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "NAACP v. Alabama (1958) and the loss of the organisation's Alabama presence and
+          movement leadership role to SCLC (1957) and SNCC (1960)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "In Alabama, the state responded by effectively barring the NAACP from operating within its borders because of its refusal to divulge a list of its members.", confidence: 0.7}
+      - name: "Civil Rights Act of 1964 and Voting Rights Act of 1965 legislative wins secured through
+          sustained NAACP lobbying"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "President Lyndon B. Johnson worked hard to persuade Congress to pass a civil rights bill aimed at ending racial discrimination in employment, education and public accommodations, and succeeded in gaining passage in July 1964. He followed that with passage of the Voting Rights Act of 1965, which provided for protection of the franchise, with a role for federal oversight and administrators in places where voter turnout was historically low.", confidence: 0.75}
+      - name: "1990s financial crisis and staff contraction (250 to 50 employees, 1992-1999);
+          restored finances funded the NAACP National Voter Fund's 2000 get-out-the-vote campaign"
+        flow_type: capital
+        commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for administrative/
+                          # financial distress and recovery output
+        quantity: null
+        unit: null
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097", quoted_span: "the organization restored its finances, permitting the NAACP National Voter Fund to launch a major get-out-the-vote offensive in the 2000 U.S. presidential elections.", confidence: 0.65}
+      - name: "Shelby County v. Holder (2013): Supreme Court decision striking down the Voting Rights
+          Act's Section 4(b) coverage formula, ending Section 5 federal preclearance"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Shelby County v. Holder", url: "https://en.wikipedia.org/wiki/Shelby_County_v._Holder", oldid: 1373029018, retrieved: "2026-09-10", snapshot_sha256: "5bce5f5de565163db61edceaebff0b2c081a8dc067353a5262e93d530cc0c850", quoted_span: "On June 25, 2013, the Court ruled by a 5 to 4 vote that Section 4(b) was unconstitutional because the coverage formula was based on data over 40 years old, making it no longer responsive to current needs and therefore an impermissible burden on the constitutional principles of federalism and equal sovereignty of the states.", confidence: 0.75}
+    coupling_strengths:
+      cross_era_coupling:naacp-substrate-provision-new-york-city: 0.4
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON-episodes; EXTRAP-framing]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "NAACP", url: "https://en.wikipedia.org/wiki/NAACP", oldid: 1371236408, retrieved: "2026-09-10", snapshot_sha256: "158c36a8ad6e3bf5ac59bdf249f9a63cfce4703bf20f85e245a75d040b15a097"}
+      - {author: "Wikipedia contributors", work: "Shelby County v. Holder", url: "https://en.wikipedia.org/wiki/Shelby_County_v._Holder", oldid: 1373029018, retrieved: "2026-09-10", snapshot_sha256: "5bce5f5de565163db61edceaebff0b2c081a8dc067353a5262e93d530cc0c850"}
+    wave_source: session-3aa-1.7.j
+
+# ---- organizational history (petitioning body -> test-case litigation body -> LDF spin-off ->
+#      post-separation dual litigation/lobbying body -> modern advocacy organisation) ----
+organizational_history:
+  - form_id: org-form-founding-petitioning-1909
+    legal_form: "Unincorporated voluntary association / interracial petitioning and publicity body"
+    year_start: 1909
+    year_end: 1911
+    notes: "Founding form: an interracial coalition convening to petition against lynching and disenfranchisement; incorporated 1911."
+
+  - form_id: org-form-test-case-litigation-1911
+    legal_form: "Incorporated civil-rights association with an informal test-case litigation practice"
+    year_start: 1911
+    year_end: 1939
+    notes: "Post-incorporation: pursues both federal anti-lynching legislation (repeatedly defeated) and Supreme Court test-case litigation (Guinn 1915, Buchanan 1917, Moore v. Dempsey 1923), professionalising under Charles Hamilton Houston's leadership of the Legal department from the early 1930s."
+
+  - form_id: org-form-legal-defense-fund-1939
+    legal_form: "Parent association with an internal, board-created Legal Defense Fund functioning as its dedicated litigation department"
+    year_start: 1939
+    year_end: 1957
+    notes: "The board of directors creates the Legal Defense Fund (1939, formally founded by Thurgood Marshall as a separate legal entity in 1940) specifically for tax purposes; it remains policy-aligned with the NAACP through Brown v. Board of Education (1954) and the Montgomery bus boycott (1955-56)."
+
+  - form_id: org-form-post-separation-dual-track-1957
+    legal_form: "Civil-rights association retaining its own Legal department, operating alongside a now fully independent, separately incorporated Legal Defense Fund"
+    year_start: 1957
+    year_end: 2026
+    notes: "Under IRS/Treasury pressure the Legal Defense Fund becomes 'totally independent' (1957); post-1961 disputes between the two organisations create lasting public confusion (see the heretic_incubation Tension above). This machine itself continues litigation, legislative lobbying, and publicity through its own retained Legal, Washington Bureau, and Education departments, weathering the 1990s financial crisis and the 2013 Shelby County v. Holder rollback while remaining active into 2026."
