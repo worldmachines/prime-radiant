@@ -13,22 +13,36 @@ use.
 
 ## 2. DONE
 - `90e1926` chore(3.aa): agent state file — session start, corpus 437 (predecessor)
+- `3c03f4d` chore(3.aa): agent state — successor supervisor
+- **`c14411b` card 1/5 `vietnamese-viet-minh-1941`** [MM instance, 1941-1951 DEAD, 1057 lines].
+  4/4 sources pinned, 17/17 spans, 3 intra + 0 cross (all 10 eligible declined by name),
+  6 banners, collapse_mode UNSET. gate PASS 0 hard / 1 justified soft.
+- **`dc32876` card 2/5 `african-national-congress-anc-1912`** [MM instance, 1912-live, 1448 lines].
+  10/10 sources pinned, 26/26 spans, 3 intra + 2 cross, 6 banners, 4 commodity STUBs.
+  gate PASS 0 hard / 0 soft. Author corrected the brief (ANC lost its majority in 2024, GNU).
 - Orientation re-done in full (brief 3.aa, briefs 3.x + 3.z, CLAUDE.md, HANDOFF_2026-09-10,
   COMMON.md §3/§6, meta-supervisor-prompt incl. Live patches, PROVENANCE, surfaces 3.x/3.y/3.z).
 - Verified the predecessor's `live-patches.md` matches `meta-supervisor-prompt.md` VERBATIM.
 - Pre-flight re-verified: corpus 437, none of the 5 ids on disk, `gate_cards.py --targets` green.
 
 ## 3. IN PROGRESS
-- Cards 1+2 DISPATCHED (Sonnet, concurrent): `african-national-congress-anc-1912`,
-  `vietnamese-viet-minh-1941`. Nothing committed yet for either. If this agent dies now, check
-  `data/01_raw/cards/` for partial YAML of those two ids — gate whatever is there and either
-  finish it with a fresh author told to preserve every good byte, or re-dispatch.
+- Cards 3+4 DISPATCHED (Sonnet, concurrent): `algerian-fln-1954` [MM, 1954-live],
+  `cuban-26-of-july-movement-1953` [**DM**, 1953-~1965, dead]. Nothing committed yet for either.
+  If this agent dies now, check `data/01_raw/cards/` for partial YAML of those two ids — gate
+  whatever is there and either finish it with a fresh author told to preserve every good byte,
+  or re-dispatch.
+- **KNOWN RACE**: `data/02_intermediate/source_snapshots/index.jsonl` is appended by the running
+  Sonnet authors and races the `cards-gate` pre-commit hook ("files were modified by this hook").
+  It is deliberately NOT in the anc commit. Fix: retry the commit (it lands within 1-2 attempts),
+  and stage index.jsonl in a commit made while NO author is running (the close-out commit).
+  **Never use `-n` / `--no-verify`.**
 - Baseline suite line to meet at close-out: **1850 passed / 3 skipped / 1 xfailed** (never lower).
 
 ## 4. NEXT (in order)
-1. Gate + commit anc-1912 and viet-minh-1941 as each returns.
-2. Dispatch algerian-fln-1954 + cuban-26-of-july-movement-1953 (concurrent). Gate + commit each.
-3. Dispatch naacp-civil-rights-1909. Gate + commit.
+1. Gate + commit algerian-fln-1954 and cuban-26-of-july-movement-1953 as each returns.
+2. Dispatch naacp-civil-rights-1909 (banner vs underground-railroad-1830 and vs ANC).
+   Gate + commit.
+3. Commit `data/02_intermediate/source_snapshots/index.jsonl` + any stray snapshot blobs.
 4. Full suite credentials-blanked:
    `CF_AI_TOKEN="" CLOUDFLARE_ACCOUNT_ID="" ANTHROPIC_API_KEY="" OPENAI_API_KEY="" uv run pytest -q`
    (timeout >= 400 s).
