@@ -284,6 +284,12 @@ def _coupling_edge(
             "path_type": attrs.get("path_type"),
             "observable_signal": attrs.get("observable_signal"),
             "confidence": attrs.get("confidence"),
+            # v0.2 — which endpoint is the active party (schema
+            # `RelationDirection`). `kg/shred.py` has emitted this on the triple
+            # since WS-G (2026-09-08), but this allowlist dropped it, so the KG
+            # never saw it. Added with the D4 backfill that first gives it
+            # values (docs/PLAN_PROVENANCE_AND_GRAPH.md §6).
+            "relation_direction": attrs.get("relation_direction"),
         },
         strength_samples=samples,
     )
