@@ -7,6 +7,9 @@ ni-una-menos), gate + commit each card individually with hooks, close out
 STATUS/PROGRESS/v0.2-surfaces. Corpus 447 -> 451; §1.7.j 15/22 -> 19/22.
 
 ## DONE
+- `6c8596f` **card 3/4** `ada-uncrpd-disability-rights-1990` [DM instance, 1990–live,
+  1211 lines]. 6 sources / 6 pinned / 0 unpinned; 32/32 spans; 0 intra + 3 cross couplings;
+  5 banners; gate PASS, e2e 7 passed, all 4 hooks Passed.
 - `d0ca913` **card 2/4** `stonewall-act-up-lgbt-1969` [DM instance-of-lineage, 1969–live,
   1405 lines]. 11 sources / 11 pinned / 0 unpinned; 32/32 spans; 0 intra + 3 cross couplings
   (hostile_inheritance, substrate_provision, structural_homology); 5 banners; gate PASS,
@@ -16,8 +19,7 @@ STATUS/PROGRESS/v0.2-surfaces. Corpus 447 -> 451; §1.7.j 15/22 -> 19/22.
   4 banners; gate PASS, e2e 7 passed, all 4 hooks Passed.
 
 ## IN PROGRESS
-- **In flight (2 concurrent)**: `ada-uncrpd-disability-rights-1990` [DM] and
-  `ni-una-menos-argentina-2015` [LM, dispatched last per the brief].
+- **In flight (1)**: `ni-una-menos-argentina-2015` [LM, last card].
   Authors write their card file only; no VCS ops, no commits. Nothing uncommitted on disk
   except those two agents' in-progress card files + their source snapshots.
 - Orientation read: brief 3.ac, 3.x/3.ab pattern briefs, CLAUDE.md, HANDOFF_2026-09-10,
@@ -32,7 +34,7 @@ STATUS/PROGRESS/v0.2-surfaces. Corpus 447 -> 451; §1.7.j 15/22 -> 19/22.
 1. (dispatched) pair 1.
 2. Gate + commit each (round-trip, validate_card_collection, Tensions + DISTINCT FROM,
    snapshot_sources --verify, bootstrap_aliases, test_ingest_e2e, gate_cards, pre-commit).
-3. Gate + commit ada, then ni-una-menos (gate = round-trip, gate_cards.py <id>,
+3. Gate + commit ni-una-menos (gate = round-trip, gate_cards.py <id>,
    snapshot_sources.py --verify <STEM, no machine: prefix>, bootstrap_aliases,
    test_ingest_e2e, uvx pre-commit run --files <card>).
 4. Full suite credentials-blanked (baseline 1850 / 3 / 1).
