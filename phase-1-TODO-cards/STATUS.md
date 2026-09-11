@@ -491,10 +491,51 @@
       now a *person*, which a `contraband` member would not fix; plus a new `collapse_mode` gap
       (no member for success-termination) and a line-budget/dense-class-card mismatch.
 - [ ] **§1.7.k** — Ecclesiastical/spiritual-administration (~15: talmud-yeshiva / shari'a-madrasah / brahmin-vedic / tibetan-monastic / daoist / sufi-tariqas / LDS / JW / Bahá'í / Soka-Gakkai / ISKCON / Falun-Gong / Vatican-Jubilee / Sikh-Khalsa / Cao-Đài)
-    - **5/15 landed** (session 3.ae, 2026-09-11). Corpus 454 -> **459/500**. The sub-batch is the
-      cluster's *scholarly-legal class* half: five MM class cards, no instances, no DM or LM.
-      10 §1.7.k seeds remain (tibetan-monastic, LDS, JW, Bahá'í, Soka-Gakkai, ISKCON, Falun-Gong,
-      Vatican-Jubilee, Sikh-Khalsa, Cao-Đài) — briefs `AUTHOR-cards-3af.md` and `-3ag.md`.
+    - **10/15 landed** (sessions 3.ae + 3.af, 2026-09-11). Corpus 454 -> 459 -> **464/500**.
+      5 §1.7.k seeds remain (Soka-Gakkai, ISKCON, Falun-Gong, Vatican-Jubilee, Cao-Đài) — brief
+      `AUTHOR-cards-3ag.md`.
+    - **Session 3.af — sub-batch 2 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3af.md`), the
+      cluster's *dated instance* half, **all five MM instances, all alive**:
+      `tibetan-monastic-geluk-1409` [MM instance, 1409-live, 1112 lines],
+      `sikh-khalsa-panth-1699` [MM instance, 1699-live, 872 lines],
+      `lds-mormon-salt-lake-1830` [MM instance, 1830-live, 1029 lines],
+      `jehovahs-witnesses-watch-tower-1879` [MM instance, 1879-live, 1045 lines],
+      `bahai-administrative-order-1844` [MM instance, 1844-live, 1125 lines].
+      Authored in the brief's order (tibetan + sikh concurrent, then lds + jehovahs, then bahai
+      last), never more than two Sonnet authors at a time, `class_card: false` and
+      `class_parent_id: null` on all five under the relaxed §12.1.12.
+    - **The through-line: five answers to how a religious machine holds authority once its
+      founder is gone.** The Geluk order invented a *recognised-reincarnation* device (tulku) and
+      so can lose its state — it did, in 1959 — without losing its succession; the Khalsa closed
+      the personal guruship in 1708 onto a *scripture plus a collectivity* and so has no living
+      head to capture at all; the LDS machine kept a *hierarchically-appointed* living presidency
+      and gates temple access by a tithing worthiness interview; the Watch Tower machine vests
+      doctrine in a small *self-perpetuating* Governing Body and meters every member's field
+      service monthly; and the Bahá'í order *elects* all three of its tiers by secret ballot with
+      nomination and campaigning forbidden, has no clergy at all, and survived the 1957 death of
+      the Guardian with no successor by reorganising around the 1963 House of Justice.
+    - **Provenance**: ~108 top-level works, **96 pinned, 12 honestly unpinned** (all print
+      monographs with edition + page in `notes`); **88/88 quoted spans verify** (18/12/22/14/22);
+      zero fabricated identifiers. One Wayback fallback fired (a Pew report, HTTP 403) and two
+      titles resolved on a single retry; two authors caught their own misattributed spans with
+      `--verify` and corrected them rather than re-quoting from memory.
+    - **16 intra-era + 3 cross-era couplings; 22 `DISTINCT FROM` banner paragraphs; 20 Tension
+      items (4 per card).** Two cards authored a justified-EMPTY cross-era list answered
+      per-candidate in prose (tibetan, bahai) and took the gate SOFT, which is the correct
+      outcome. `gate_cards.py` 5/5 PASS (0 hard, 2 soft) and `--all` PASS at 464 with the ratchet
+      unchanged at **397 waived / 0 hard**; `validate_card_collection` PASS at 464;
+      `test_ingest_e2e` 7 passed after every card; all four pre-commit hooks Passed on every card
+      commit, **none bypassed**. Full suite credentials-blanked at close **1850 passed / 3 skipped
+      / 1 xfailed**, identical to the pre-session baseline, so no frozen-count test needed
+      relaxing and no test was edited.
+    - **The session's headline surface: 16 edges lost to the missing destructive-interference
+      coupling kind — more than any previous session, and 3.ae predicted exactly this.** But the
+      shape has changed and it matters: **only 3 of the 16 have both endpoints on disk**
+      (`mughal-revenue-jagir-system-1556`, `indian-national-congress-inc-1885`,
+      `ottoman-tanzimat-1839`). The other 13 name a suppressing polity the corpus has **no card
+      for at all** — Qajar Persia, the PRC, the post-1979 Islamic Republic, Nazi Germany, Malawi,
+      19th-century Missouri and the 19th-century US federal government. Shipping the kind alone
+      would recover 3 of 16; the rest need target cards as well.
     - **Session 3.ae — sub-batch 1 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ae.md`):
       `talmud-yeshiva-system-class` [MM class, 225-live, 1140 lines],
       `shariah-madrasah-system-class` [MM class, 859-live, 1299 lines],
