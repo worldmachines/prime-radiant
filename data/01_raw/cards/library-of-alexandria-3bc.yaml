@@ -1,0 +1,1223 @@
+# Machine Card — Library of Alexandria (Mouseion + Library, Ptolemaic Egypt)
+# Session 3.ah, §1.7.l Knowledge / epistemic infrastructure
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named institution) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "royal collection-and-collation library" class card exists
+#   on disk (verified via `ls data/01_raw/cards/` — no ptolemaic/hellenistic-library class file),
+#   so per the live patch this card sets class_card:false, class_parent_id:null rather than
+#   authoring a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/university-medieval-bologna-1088.yaml (a pre-modern
+#   knowledge-institution class card, itself carrying a DECLINED COUPLINGS paragraph reasoned
+#   against the substrate_provision "still functional" test this card also relies on) and
+#   data/01_raw/cards/wspu-suffragettes-uk-1903.yaml (a DEAD MM instance's DISTINCT FROM /
+#   DECLINED COUPLINGS / DECLINED CROSS-ERA COUPLINGS / Tensions conventions, and its
+#   `collapse_mode` argued-by-name discipline).
+#
+# CENTRAL CLAIM (the structural point of this card, per the dispatch brief): this is a
+#   STATE-FUNDED ACQUISITION-AND-COLLATION MACHINE, not an encyclopaedia entry about a famous
+#   building. Royal Ptolemaic revenue buys and seizes texts (the "books of the ships" practice,
+#   the Athenian-originals affair below); salaried scholars under a priest-appointed Mouseion
+#   produce EDITED texts (the Homeric recension, Alexandrian critical signs); the catalogue —
+#   Callimachus' Pinakes — is the machine's real output, a finding system over the collection,
+#   not the collection itself. Throughput: a corrected, catalogued, copyable text. Input: royal
+#   revenue + seized/purchased scrolls + scholars recruited from across the Greek world.
+#   Fragility: all of it is downstream of one dynasty's patronage, which is exactly what the
+#   documented 145/144 BCE collapse shows and what the contested-destruction historiography
+#   below obscures by fixating on fire instead.
+#
+# THE DESTRUCTION DISPUTE (why this card carries no [CANON] end-event): there is no single
+#   destruction event in the sourced record. Candidate episodes, in the order this card treats
+#   them: (1) the 145 BCE expulsion of foreign scholars under Ptolemy VIII Physcon — the
+#   BEST-evidenced blow, a documented institutional decision with a named cause (a succession
+#   dispute) and a named, sourced consequence (the head librarian's resignation-in-exile and a
+#   scholarly diaspora to Rhodes, Pergamon and Athens); (2) Caesar's fire, 48 BCE, which the
+#   Wikipedia synthesis itself frames as probably a dockside-warehouse fire ("Scholars have
+#   interpreted Cassius Dio's wording to indicate that the fire did not actually destroy the
+#   entire Library itself, but rather one or more Library warehouses near the docks"), not a
+#   destruction of the institution — Strabo visited the Mouseion working ~20 BCE, decades after;
+#   (3) the 272 CE Aurelian reconquest and the 297 CE Diocletian siege, both of which destroyed
+#   the Brucheion quarter where the Mouseion stood, but AFTER the sourced record's last positive
+#   attestation of Mouseion membership (the 260s) — they may have finished off nothing that
+#   still existed; (4) the 391 CE destruction of the Serapeum, which this card treats as NOT the
+#   same institution (a daughter library inside a still-functioning pagan temple, destroyed in a
+#   sectarian riot under Bishop Theophilus — see the DISTINCT-scope note under Serapeum below);
+#   (5) the 7th-century Arab-conquest legend (Caliph Omar ordering the books burned to heat the
+#   city's baths for six months) — named here ONLY to be REJECTED: the earliest source is
+#   al-Qifti, writing before 1248, nearly 500 years after the event it describes, and the
+#   Wikipedia synthesis itself records the modern consensus against it ("Roy MacLeod, for
+#   example, points out that the story first appeared 500 years after the event, that John
+#   Philoponus was almost certainly dead by the time of the conquest of Egypt, and that both the
+#   Great Library of Alexandria and the Mouseion were likely long gone by then"). This card does
+#   not treat the Arab-conquest story as a candidate destruction event at all; it is recorded
+#   once, below, as a rejected tradition.
+#   `t_active_end: 297` is therefore authored as a MODELLING CHOICE, not a dated event: the last
+#   positively attested activity is the 260s, and 297 (Diocletian's siege, the last dateable
+#   violent episode touching the site) is adopted as a defensible terminus of convenience for a
+#   machine whose honest end is "sometime in the mid-to-late 3rd century CE, unattested in
+#   detail." See the `description` body for the full argument and the `collapse_mode: gradual`
+#   reasoning below, which follows directly from leading with the 145 BCE institutional decline
+#   rather than any single fire.
+#
+# FORBIDDEN ASSERTIONS (per the dispatch brief): no manuscript-count figure ("40,000" /
+#   "400,000" / "500,000" / "700,000" scrolls) is asserted as a measurement anywhere on this
+#   card. Every such figure below is written as "X reports N" or "X's objective was N", naming
+#   the ancient or modern author, per the Wikipedia synthesis's own treatment: "Although
+#   historians debate the precise number, high estimates claim 400,000 or even 700,000 scrolls,
+#   while the most conservative estimates are as low as 40,000." No `quantity` field on any
+#   Throughput below carries a scroll count.
+#
+# SOURCING: all Wikipedia sources fetched and snapshotted this session via
+#   scripts/snapshot_sources.py (`Library of Alexandria`, `Mouseion`, `Serapeum of Alexandria`,
+#   `Callimachus`, `Ptolemaic Kingdom`). Print monographs named in the dispatch brief (Bagnall,
+#   *Alexandria: Library of Dreams*; El-Abbadi, *Life and Fate of the Ancient Library of
+#   Alexandria*; Canfora, *The Vanished Library*) are recorded in `notes` on the relevant
+#   citations as unpinned — no figure on this card rests on them; they are print works with no
+#   stable fetchable URL, per guide §B.4.1's "leave the pin fields unset and say so" rule. No
+#   oldid/DOI/hash below is fabricated.
+#
+# COMMODITY ENUM GAP (per the live patch, recurring across ancient/medieval knowledge-machine
+#   sessions): this machine's primary throughputs — seized/purchased papyrus scrolls, edited
+#   texts, a bibliographic catalogue — have no Commodity enum member (no "papyrus", no
+#   "manuscript"). `commodity: null` plus inline `[STUB-commodity-enum-gap]` notes are used
+#   throughout; count reported at the end of this file and in the reply.
+#
+# NO COUPLING KIND FOR "DAMAGES / DESTROYS" (known open gap, per the live patch): none of
+#   Caesar's fire, the Aurelian sack, or the Diocletian siege has a `CrossEraCouplingKind` or
+#   open-vocabulary `Coupling.kind` that fits "attacked/damaged the output of" without either
+#   inventing a kind (forbidden) or mischaracterizing the relation as sustained extraction or
+#   inheritance (which none of these are). All three are carried as DECLINED COUPLINGS below,
+#   tagged `[STUB-coupling-kind-gap]`, and fed into the Tensions section instead.
+
+id: machine:library-of-alexandria-3bc
+name: "Library of Alexandria (Mouseion + Library, Ptolemaic Egypt)"
+
+description: |
+  DISTINCT FROM machine:lxx-septuagint-jewish-greek-3bc [MM, session sibling, NOT on disk]: the
+  Septuagint translation project was a Hellenistic-Jewish community undertaking carried out in
+  the same Alexandrian milieu and the same rough decades (traditionally dated to Ptolemy II's
+  reign, like this card's own founding), but it is a TRANSLATION project run by and for a
+  religious community, not a royal collection-and-collation machine. THIS card's machine acquires
+  and edits the existing Greek canon under direct royal funding and control (see the "books of the
+  ships" mechanism below); the Septuagint machine instead renders an existing non-Greek canon (the
+  Hebrew Torah) into Greek for a diaspora community's own liturgical and civic use. Legend later
+  conflated the two — the pseudepigraphic Letter of Aristeas claims royal involvement in the
+  Septuagint translation on the model of this card's own founding legend — but the two are
+  institutionally distinct: one is a state acquisition apparatus, the other a community
+  translation project that may have used this machine's milieu (scribes, papyrus supply, Greek
+  literary culture) without being administratively part of it. No coupling is authored between
+  the two cards this session per SIBLINGS.md's guidance against dangling targets to not-yet-committed
+  session siblings.
+
+  DISTINCT FROM machine:info-substrate-scribal-pre-1450 [MM, on disk, 800-1450, DEAD]: that card
+  is the GENERIC scribal-manuscript-copying substrate of the medieval Latin West — the copying
+  CAPACITY that any institution of the period could draw on, with no state funder of its own and
+  no acquisition mandate. THIS card is ONE specific, royally funded institution that used a
+  materially different substrate a millennium earlier (papyrus scrolls, not parchment codices;
+  Alexandrian scriptoria under Mouseion supervision, not monastic/university scriptoria) for a
+  materially different purpose — active, aggressive, state-financed ACQUISITION of the existing
+  corpus (this card's central mechanism) rather than the passive, decentralized REPRODUCTION of an
+  already-canonical corpus that the scribal-substrate card documents. The two do not overlap in
+  time (this card's own honest end predates that card's own `t_active_start` of 800 CE by
+  centuries) and no coupling is authored between them — see DECLINED COUPLINGS below.
+
+  DISTINCT FROM machine:university-medieval-bologna-1088 [MM, on disk, 1088-1810, DEAD]: Bologna's
+  own card frames its machine as a self-governing CORPORATE GUILD of masters and scholars holding
+  a Church- or royal-GRANTED charter that confers a degree-granting monopoly — legal personhood
+  and corporate self-governance are the definitive innovation, per that card's own description.
+  THIS card's machine has no comparable legal personhood or self-governing corporate form: it is
+  an arm of the Ptolemaic royal court, its head librarian is a royal appointee who also tutors the
+  king's heir, and its scholars hold no examination-certified credential comparable to the
+  licentia docendi — the Library's currency is the corrected TEXT and the CATALOGUE entry, not a
+  guild-issued degree. Bologna's own card leaves `successor_of` empty and treats itself as chain
+  ANCHOR for a university lineage that begins thirteen centuries after this card's own founding;
+  no direct institutional continuity is sourced or claimed between the two, and popular claims
+  that the medieval university "descends from" the Museum of Alexandria are not supported by
+  either card's own sourced record. No coupling is authored — see DECLINED COUPLINGS below.
+
+  DISTINCT FROM machine:royal-society-1660 [MM, on disk, 1662-present]: the Royal Society's own
+  card documents a self-governing FELLOWSHIP electing its own members and publishing NEW
+  observational and experimental research (Philosophical Transactions) under a royal charter that
+  grants incorporation but not royal funding or royal appointment of officers. THIS card's machine
+  is the reverse on both axes: officers (the head librarian, the Mouseion's priest-epistates) are
+  royal appointees, not elected fellows, and its central throughput is the COLLATION and EDITING
+  of an already-existing corpus (Homer, the classical dramatists) rather than the generation of
+  new experimental knowledge — Eratosthenes' geodesy and Archimedes' legendary visit are the
+  exceptions that prove the rule; the Pinakes catalogue, not a journal of new results, is this
+  machine's signature output. No coupling is authored — the nearly two-millennium gap and the
+  absence of any sourced self-conscious modelling by the Royal Society's founders on this specific
+  institution (as opposed to a diffuse humanist reverence for antiquity in general) make an
+  inheritance-family claim unsupportable this session. See DECLINED COUPLINGS below.
+
+  DISTINCT FROM machine:buddhist-sangha-monastic-economy-500bce [MM, on disk, -500-present]: a
+  genuinely co-eval MM machine (founded roughly two centuries before this card, still alive
+  throughout this card's entire operational span) built on an entirely different logic — a
+  self-propagating monastic rule-set (the vinaya) sustained by distributed lay-merit exchange
+  (dana) rather than a single dynasty's treasury. The sangha's own card frames it as
+  machine_type=incorporeal ("the sangha IS the vinaya code... physical monasteries are outputs");
+  THIS card's machine is corporeal-first — a royal building complex housing a finite, physically
+  vulnerable scroll collection, which is precisely why this card's central dispute (contested,
+  multi-episode physical loss) has no analogue on the sangha's own card. No sourced interaction
+  connects the two institutions; a coupling was considered and declined — see below.
+
+  THE MACHINE. Founded under Ptolemaic royal patronage in Alexandria, Egypt — the capital Alexander
+  the Great's successor dynasty built after his 323 BC death divided his empire three ways. [CANON]
+  "The Ptolemaic dynasty controlled Egypt with Alexandria as its capital." [Wikipedia, Library of
+  Alexandria, retrieved 2026-09-11] The founding date is itself disputed and this card carries the
+  dispute rather than resolving it: the earliest surviving source, the pseudepigraphic Letter of
+  Aristeas (composed c. 180-145 BC, over a century after the events it describes), credits Ptolemy
+  I Soter and his court scholar Demetrius of Phalerum with the founding plan; [CANON] "Modern
+  scholars agree that while it is possible that Ptolemy I... laid the groundwork for the Library,
+  it probably did not become a physical institution until the reign of his son Ptolemy II
+  Philadelphus. By that time, Demetrius of Phalerum had fallen out of favor with the Ptolemaic
+  court." [Wikipedia, Library of Alexandria, retrieved 2026-09-11] This card follows the modern
+  scholarly consensus and sets `t_active_start` at Ptolemy II's accession (285 BC per this
+  source's own infobox; the same article's body text gives 283 BC for the same reign in a minor
+  internal inconsistency this card records rather than silently resolves) with `t_emerge` at
+  Demetrius's c. 295 BC groundwork-laying under Ptolemy I.
+
+  ACQUISITION MACHINERY — THE MACHINE'S REAL OPERATIONAL GRAMMAR. The Ptolemaic court ran an
+  aggressive, state-funded acquisition program, not a passive repository: [CANON] "They dispatched
+  royal agents with large amounts of money and ordered them to purchase and collect as many texts
+  as they possibly could, about any subject and by any author... This program involved trips to
+  the book fairs of Rhodes and Athens." [Wikipedia, Library of Alexandria, retrieved 2026-09-11]
+  Acquisition extended to outright seizure under colour of law: [CANON] "According to the Greek
+  medical writer Galen, under the decree of Ptolemy II, any books found on ships that came into
+  port were taken to the library, where they were copied by official scribes. The original texts
+  were kept in the library and the copies delivered to the owners." [Wikipedia, Library of
+  Alexandria, retrieved 2026-09-11] — the so-called "books of the ships" practice: the machine
+  kept the ORIGINAL and returned a copy, precisely inverting the ordinary custodial relationship.
+  The same extractive logic appears in the Athenian-originals affair: [CANON] "Ptolemy III
+  requested permission from the Athenians to borrow the original manuscripts of Aeschylus,
+  Sophocles, and Euripides, for which the Athenians demanded the enormous amount of fifteen talents
+  ... as guarantee that he would return them. Ptolemy III had expensive copies of the plays made on
+  the highest quality papyrus and sent the Athenians the copies, keeping the original manuscripts
+  for the library and telling the Athenians they could keep the talents." [Wikipedia, Library of
+  Alexandria, retrieved 2026-09-11] This is the sourced basis for this card's `legitimacy_debt`
+  Tension below: a universal-knowledge mission funded by demonstrably one-sided extraction from the
+  very Greek cultural centers the mission claimed to honour.
+
+  THE EDITED TEXT AND THE CATALOGUE AS OUTPUT, NOT THE SCROLL HEAP. Per the dispatch brief's own
+  framing, this card treats the CATALOGUE — not the raw collection — as the machine's defining
+  output. Callimachus compiled the Pinakes: [CANON] "Callimachus was responsible for the library's
+  cataloguing. In this function, he compiled a detailed bibliography of all existing Greek
+  literature deriving from the library's shelf-lists. His catalogue, named Pinakes... amounted to
+  120 volumes... Entries were sorted alphabetically, giving an author's biography and a list of his
+  works." [Wikipedia, Callimachus, retrieved 2026-09-11] Casson's assessment, quoted on the same
+  page, is the sourced basis for the brief's "finding system, not a heap" framing: [CANON]
+  "According to the classicist Lionel Casson, the Pinakes were the first comprehensive
+  bibliographic resource for Greek literature and a 'vital reference tool' for using the
+  Alexandrian Library." [Wikipedia, Callimachus, retrieved 2026-09-11] Editorial throughput ran
+  alongside cataloguing: Zenodotus's Homeric recension, [CANON] "Zenodotus's main work was devoted
+  to the establishment of canonical texts for the Homeric poems" [Wikipedia, Library of Alexandria,
+  retrieved 2026-09-11], and Aristophanes of Byzantium's invention of the Greek diacritic system
+  and line-division convention for poetic texts — [CANON] "He also invented the system of Greek
+  diacritics, wrote important works on lexicography, and introduced a series of signs for textual
+  criticism." [Wikipedia, Library of Alexandria, retrieved 2026-09-11] Scientific output rode the
+  same institutional rails: Eratosthenes' Earth-circumference calculation and world map, and (by
+  legend rather than firm attestation) Archimedes' screw. [CANON] "According to legend, the
+  Syracusan inventor Archimedes invented the Archimedes' screw... while studying at the Library of
+  Alexandria." [Wikipedia, Library of Alexandria, retrieved 2026-09-11] — flagged here as legend,
+  not fact, per this card's own honesty discipline.
+
+  THE 145 BCE COLLAPSE — LED WITH, PER THE DISPATCH BRIEF, AS THE BEST-EVIDENCED BLOW. A
+  succession crisis produced a purge with a clean causal chain and a named institutional
+  consequence: [CANON] "In 145 BC, however, Aristarchus became caught up in a dynastic struggle in
+  which he supported Ptolemy VII Neos Philopator as the ruler of Egypt. Ptolemy VII was murdered
+  and succeeded by Ptolemy VIII Physcon, who immediately set about punishing all those who had
+  supported his predecessor, forcing Aristarchus to flee Egypt... Ptolemy VIII expelled all foreign
+  scholars from Alexandria, forcing them to disperse across the Eastern Mediterranean." [Wikipedia,
+  Library of Alexandria, retrieved 2026-09-11] The consequence was not a physical loss of scrolls
+  but an institutional hollowing-out: [CANON] "A diaspora of Alexandrian scholarship occurred, in
+  which scholars of the Library dispersed first into the eastern Mediterranean... Another one of
+  Aristarchus's pupils, Apollodorus of Athens... went to Alexandria's greatest rival, Pergamum,
+  where he taught and conducted research." [Wikipedia, Library of Alexandria, retrieved 2026-09-11]
+  Alexandria's own institutional response — an export embargo aimed squarely at its rival —
+  confirms the machine itself recognized the threat: [CANON] "The Egyptians eventually declared an
+  embargo on papyrus exports to starve the competing Library of Pergamum of the materials it needed
+  to produce scrolls." [Wikipedia, Library of Alexandria, retrieved 2026-09-11] This is the sourced
+  basis for this card's `heretic_incubation` Tension below.
+
+  CAESAR'S FIRE, 48 BC — CARRIED AS A DISPUTE, NOT A CANON EVENT. During Caesar's Civil War,
+  [CANON] "His soldiers set fire to some of the Egyptian ships docked in the Alexandrian port while
+  trying to clear the wharves... This fire purportedly spread to the parts of the city nearest to
+  the docks, causing considerable devastation in that area." [Wikipedia, Library of Alexandria,
+  retrieved 2026-09-11] Ancient sources conflict on scale: Seneca (quoting Livy) gives 40,000
+  scrolls destroyed; Plutarch's Life of Caesar says the fire "destroyed the great library"; Cassius
+  Dio's wording is narrower — [CANON] "'Many places were set on fire, with the result that, along
+  with other buildings, the dockyards and storehouses of grain and books... were burned.'"
+  [Wikipedia, Library of Alexandria, retrieved 2026-09-11] The modern synthesis reads Dio's account
+  as damage to WAREHOUSED scrolls near the docks, not the Mouseion's own library hall: [CANON]
+  "Scholars have interpreted Cassius Dio's wording to indicate that the fire did not actually
+  destroy the entire Library itself, but rather one or more Library warehouses near the docks."
+  [Wikipedia, Library of Alexandria, retrieved 2026-09-11] Continuity afterward is directly
+  attested: [CANON] "The geographer Strabo... mentions visiting the Mouseion, the larger research
+  institution to which the Library was attached, in c. 20 BC, several decades after Caesar's fire,
+  indicating that it either survived the fire or was rebuilt soon afterwards." [Wikipedia, Library
+  of Alexandria, retrieved 2026-09-11] and the scholar Didymus Chalcenterus's documented prolific
+  output in this same period is read by Casson as evidence of continued library access: [CANON]
+  "Didymus' prodigious output 'would have been impossible without at least a good part of the
+  resources of the library at his disposal.'" [Wikipedia, Library of Alexandria, retrieved
+  2026-09-11] This card does NOT assert that Caesar's fire destroyed the Library; it asserts that
+  the fire happened, that ancient authors disagree sharply on its scale, and that the balance of
+  the sourced record favours partial, dockside, warehouse-scale loss.
+
+  ROMAN PERIOD — DIMINISHMENT, NOT A SINGLE END. Direct Roman administrative control over Egypt
+  began with Cleopatra VII's death in 30 BC: [CANON] "[The Ptolemaic Kingdom] was ruled by the
+  Ptolemaic dynasty until the death of Cleopatra VII in 30 BC." [Wikipedia, Ptolemaic Kingdom,
+  retrieved 2026-09-11] Under Roman rule the Mouseion's membership criterion inverted from
+  scholarly merit toward political patronage: [CANON] "While the Mouseion still existed, membership
+  was granted not on the basis of scholarly achievement but rather on the basis of distinction in
+  government, the military, or even athletics." [Wikipedia, Library of Alexandria, retrieved
+  2026-09-11] and the only known Roman-period head librarian held the post as a political sinecure:
+  [CANON] "The only known head librarian from the Roman Period was a man named Tiberius Claudius
+  Balbilus... a politician, administrator, and military officer with no record of substantial
+  scholarly achievements." [Wikipedia, Library of Alexandria, retrieved 2026-09-11] This is the
+  sourced basis for this card's `zombie_load_bearing` Tension below. Metropolitan interest tracked
+  Alexandria's economic, not scholarly, significance to Rome: [CANON] "By the second century AD,
+  the Roman Empire had grown less dependent on grain from Alexandria, and the city's prominence
+  declined further. The Romans during this period also showed less interest in Alexandrian
+  scholarship." [Wikipedia, Library of Alexandria, retrieved 2026-09-11] — the sourced basis for
+  this card's `telos_flow_contradiction` Tension below. Positive attestation ends by the 260s:
+  [CANON] "Mention of both the Great Library of Alexandria and the Mouseion that housed it
+  disappears after the middle of the third century AD. The last known references to scholars being
+  members of the Mouseion date to the 260s." [Wikipedia, Library of Alexandria, retrieved
+  2026-09-11]
+
+  THE 272 AND 297 CE SIEGES — TERMINUS OF CONVENIENCE, NOT A DATED EVENT. [CANON] "In 272 AD, the
+  emperor Aurelian fought to recapture the city of Alexandria from the forces of the Palmyrene
+  queen Zenobia. During the course of the fighting, Aurelian's forces destroyed the Broucheion
+  quarter of the city in which the main library was located. If the Mouseion and Library still
+  existed at this time, they were almost certainly destroyed or damaged during the attack. If they
+  did survive the attack, whatever was left of them would have been further damaged or destroyed
+  during the emperor Diocletian's siege of Alexandria in 297, when the Brouchion quarter was again
+  destroyed." [Wikipedia, Library of Alexandria, retrieved 2026-09-11] Note the source's own
+  conditional phrasing — "if the Mouseion and Library still existed" — which is exactly why this
+  card refuses to author either 272 or 297 as a `[CANON]` end-date: both are attested DESTRUCTIVE
+  EPISODES at the site, not attested destructions of a functioning institution known to still be
+  there. `t_active_end: 297` is set as the LATER, more conservative of the two candidate
+  termini — a modelling choice recording "no plausible functional continuation past this point is
+  attested," not a claim that the machine operated until 297.
+
+  THE SERAPEUM, 391 CE — A DIFFERENT INSTITUTION, NOT THIS CARD'S END. The Serapeum housed a
+  DAUGHTER library, established under Ptolemy III as overflow storage, [CANON] "As the Library
+  expanded, it ran out of space to house the scrolls in its collection, so, during the reign of
+  Ptolemy III Euergetes, it opened a satellite collection in the Serapeum of Alexandria." [Wikipedia,
+  Library of Alexandria, retrieved 2026-09-11] and by the late 4th century it was a functioning
+  PAGAN TEMPLE and Neoplatonist teaching site, not a library in continuous operation from Ptolemaic
+  times: [CANON] "The Serapeum of Alexandria was an ancient Greek temple built by Ptolemy III
+  Euergetes... dedicated to the Greco-Egyptian syncretic god Serapis... It housed the daughter
+  library of Alexandria." [Wikipedia, Serapeum of Alexandria, retrieved 2026-09-11] Its 391 CE
+  destruction followed a sectarian riot, not a state or imperial decision to destroy a library
+  specifically: [CANON] "The Serapeum was ultimately destroyed by Roman soldiers in 391 following
+  the decree of the same year of emperor Theodosius I... a decree that declared that 'no one is to
+  go to the sanctuaries, [or] walk through the temples'... the Christians vandalized and demolished
+  the Serapeum." [Wikipedia, Serapeum of Alexandria, retrieved 2026-09-11] and modern scholarship
+  is explicit that by this date no "Great Library" in the Ptolemaic sense remained to be destroyed:
+  [CANON] "Jonathan Theodore has stated that by 391/392 AD, there was 'no remaining Great Library in
+  the sense of the iconic vast, priceless collection.'" [Wikipedia, Library of Alexandria, retrieved
+  2026-09-11] This card does not treat 391 as its own end-date: the Serapeum is a related but
+  administratively and physically distinct institution (the "daughter", not the parent), and the
+  main Library/Mouseion complex in the Brucheion quarter this card is scoped to had, on the sourced
+  record, already gone unattested for over a century by 391.
+
+  THE 7TH-CENTURY ARAB-CONQUEST LEGEND — NAMED HERE ONLY TO BE REJECTED. [CANON] "Several later
+  Arabic sources describe the library's destruction by the order of Caliph Omar. The earliest was
+  al-Qifti, who described the story in a biographical dictionary... written before 1248." [Wikipedia,
+  Library of Alexandria, retrieved 2026-09-11] Modern historiography treats this as a late,
+  near-universally rejected legend rather than a live candidate: [CANON] "Roy MacLeod, for example,
+  points out that the story first appeared 500 years after the event, that John Philoponus was
+  almost certainly dead by the time of the conquest of Egypt, and that both the Great Library of
+  Alexandria and the Mouseion were likely long gone by then." [Wikipedia, Library of Alexandria,
+  retrieved 2026-09-11] and a named historian traces the story's real function to unrelated later
+  politics: [CANON] "The historian Bernard Lewis suggests the myth came into existence during the
+  reign of Saladin in order to justify the Sunni Ayyubid dynasty's breaking up of the Shia Fatimid
+  Caliphate's collections and library at public auction." [Wikipedia, Library of Alexandria,
+  retrieved 2026-09-11] This card carries NO coupling, NO Tension, and NO state-variable evidence
+  keyed to this legend; it is recorded once, here, as a rejected tradition per the dispatch brief's
+  explicit instruction, and nowhere else on the card.
+
+  [STUB-substrate-enum-gap]: `substrate` uses `corporeal`/`social`/`semiotic`/`cognitive` as the
+  live-patched proxy for the missing `institutional` SubstrateType value, alongside the machine's
+  genuinely corporeal register (papyrus scrolls, the Brucheion building complex, the dining hall
+  Strabo describes) — the same workaround machine:wspu-suffragettes-uk-1903 and other §1.7 cards
+  log for the same enum gap.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:roman-republic-public-administration-509bce for the DESTRUCTIVE episodes
+  (Caesar's fire, 48 BC) was considered and declined: no `CrossEraCouplingKind` or open-vocabulary
+  Coupling kind exists for "damaged/burned the output of" without either inventing a kind
+  (forbidden by the live patch) or mischaracterizing an accidental collateral fire during a siege
+  as sustained extraction, inheritance, or dependency, none of which fits. `[STUB-coupling-kind-gap]`.
+  The episode is instead carried in the description above and fed into no Tension of its own,
+  since — per the sourced record — its scale and even its target (warehouse vs. library hall) are
+  themselves disputed; asserting a Tension keyed to a disputed episode would smuggle a `[CANON]`
+  claim in through the back door of a Tension's `claim` field, which this card declines to do. A
+  SEPARATE, non-destructive coupling to the same target for the 30 BC Roman annexation IS authored
+  below — see `couplings`.
+
+  A coupling to machine:buddhist-sangha-monastic-economy-500bce was considered and declined: the
+  two are genuinely co-eval MM machines (see the DISTINCT FROM banner above) but no source
+  reviewed this session documents any operational link, shared personnel, or shared textual
+  tradition between Ptolemaic Alexandria and the early Buddhist sangha — declined for want of
+  sourcing, not for want of temporal overlap.
+
+  A coupling to machine:second-temple-judaism-rabbinic-70 was considered and declined: that card's
+  own `t_active_start` of 70 CE postdates this card's entire Ptolemaic-era operational peak by over
+  two centuries, and the plausible link — Hellenistic-Jewish Alexandria's own Greek-language
+  scriptural tradition — belongs on machine:lxx-septuagint-jewish-greek-3bc (the session sibling;
+  see the DISTINCT FROM banner above), which predates and is institutionally separate from the
+  post-Temple rabbinic form this on-disk card documents. No source fetched this session connects
+  this specific card's machine (the royal collection apparatus) to post-70 rabbinic institutions.
+
+  A coupling to machine:university-medieval-bologna-1088 and machine:royal-society-1660 was
+  considered and declined for the reasons given in the DISTINCT FROM banners above: no sourced
+  institutional continuity, and both postdate this card's own honest end by 800+ and 1,300+ years
+  respectively with no documented founder-level modelling on this specific institution (as opposed
+  to a diffuse humanist reverence for antiquity that neither card's own sourced record pins to
+  THIS machine specifically).
+
+  A coupling to machine:chinese-lunisolar-calendar-class was considered and declined: pure temporal
+  co-existence with no sourced or plausible mechanism.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM, which carries no cross-era floor (unlike DM >=1 / LM >=3
+  per guide §B.3). One edge is authored below (`structural_homology` to
+  machine:public-interest-internet-archive-class); every other DM/LM candidate this session
+  surfaced is declined:
+  (1) machine:wikipedia-2001, machine:google-search-advertising-1998 [both DM, on disk]: both are
+  popular rhetorical comparisons ("the Library of Alexandria of the internet") but the RETRIEVAL
+  layer (search/index over content this machine does not itself custody) is a materially different
+  mechanism from this card's own ACQUISITION-and-CUSTODY logic — the same custody-vs-retrieval
+  distinction machine:public-interest-internet-archive-class's own card draws against
+  machine:retrieval-knowledge-commons-class. The authored edge below is scoped to the
+  custody-shaped target for exactly this reason.
+  (2) machine:arxiv-preprint-infrastructure-1991 [DM, on disk]: a preprint-circulation mechanism,
+  not a comprehensive-acquisition-and-cataloguing one; no structural resemblance strong enough to
+  assert this session.
+  (3) machine:nalanda-buddhist-university-427, machine:bayt-al-hikma-abbasid-translation-832,
+  machine:toledo-school-of-translators-1085 [all MM, session siblings, NOT on disk this session]:
+  all three are thematically the STRONGEST candidates for an inheritance-family or
+  structural-homology edge (state/institutionally-patronized knowledge-collection-and-translation
+  machines), but per SIBLINGS.md's guidance against dangling targets to not-yet-committed session
+  siblings, no coupling is authored to any of them here. Once committed, a `structural_homology` or
+  `adapted_inheritance` edge from one of those cards back to this one (or a symmetric pair) is the
+  natural follow-up — flagged here for a future session rather than authored against an absent
+  target.
+
+  ## Tensions
+  - kind: zombie_load_bearing
+    counterparty: machine:roman-republic-public-administration-509bce
+    claim: After Roman annexation (30 BC) the Mouseion's institutional shell persisted — Strabo
+      found it operating c. 20 BC, and it continued to carry the name and the prestige of a
+      scholarly institution — even as the mechanism that had given it functional purpose
+      (merit-selected resident scholars producing edited texts) was replaced by political
+      patronage: the only known Roman-period head librarian, Tiberius Claudius Balbilus, held no
+      record of scholarly achievement, and Mouseion membership under Rome was granted "on the
+      basis of distinction in government, the military, or even athletics" rather than scholarship.
+      The form outlived the function.
+    rupture_signal: A documented Roman-period Mouseion appointment (head librarian or member) made
+      explicitly on the basis of original scholarly output rather than political, military, or
+      athletic distinction, as opposed to the sourced record showing the opposite pattern
+      throughout the Roman period — checkable against the fragmentary papyrological and literary
+      record of Mouseion membership after 30 BC.
+    phase: resolved
+  - kind: legitimacy_debt
+    counterparty: "this machine's own founding telos of universal Greek-knowledge collection, no
+      dedicated on-disk card"
+    claim: The machine's stated mission — collecting and preserving the whole of Greek literature —
+      legitimated acquisition methods that were extractive rather than consensual: the "books of
+      the ships" seizure-and-copy scheme kept originals and returned copies to their owners by
+      force of royal decree, and the Athenian-tragedians affair kept the borrowed originals
+      outright while forfeiting a fifteen-talent guarantee, "telling the Athenians they could keep
+      the talents." A universal-knowledge mission funded by one-sided extraction from the very
+      Greek cultural centers it claimed to honour.
+    rupture_signal: A sourced instance of the Ptolemaic court voluntarily returning an extracted
+      original text or deposit to its city or owner of origin, as opposed to the sourced record
+      showing the opposite in the one well-documented case (the Athenian originals) — checkable
+      against the ancient sources (Galen, on the ships policy) and papyrological evidence for any
+      returned originals.
+    phase: resolved
+  - kind: heretic_incubation
+    counterparty: "the Library of Pergamum, no dedicated on-disk card"
+    claim: The 145 BC expulsion of foreign scholars under Ptolemy VIII directly seeded and
+      strengthened this machine's own chief institutional rival — Apollodorus of Athens, trained
+      under this machine's own head librarian Aristarchus, went to "Alexandria's greatest rival,
+      Pergamum, where he taught and conducted research." Alexandria's own institutional response, a
+      papyrus export embargo aimed specifically at starving Pergamum's library of raw material,
+      confirms the machine itself recognized a genuine successor threat growing directly out of its
+      own expulsion decision.
+    rupture_signal: The papyrus embargo itself IS the rupture signal, already realized and sourced —
+      a documented state action responding to a rival institution built from this machine's own
+      expelled scholars. Phase reflects that the embargo is attested as having been imposed, not
+      merely threatened.
+    phase: rupturing
+  - kind: telos_flow_contradiction
+    counterparty: machine:roman-republic-public-administration-509bce
+    claim: The machine's stated telos (universal preservation and cultivation of knowledge) is
+      shown by the sourced record to have tracked Alexandria's ECONOMIC significance to Rome —
+      chiefly its grain-export role — rather than any autonomous scholarly value: metropolitan
+      interest and investment (the emperor Claudius's library extension, mid-1st century AD) came
+      while Alexandria's grain role was still central, and by the 2nd century AD, "the Roman Empire
+      had grown less dependent on grain from Alexandria... The Romans during this period also
+      showed less interest in Alexandrian scholarship" — the same sentence pairing the two facts as
+      cause and consequence in the sourced synthesis itself.
+    rupture_signal: A sourced instance of sustained 2nd-3rd century AD imperial investment in or
+      attention to the Mouseion/Library occurring independently of Alexandria's grain-trade
+      significance to Rome, as opposed to the sourced record showing both declining together —
+      checkable against the fragmentary Roman-period administrative and epigraphic record for
+      Alexandria.
+    phase: rupturing
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ah-1.7.l
+canon_flag: '[CANON-episodes; EXTRAP-terminus]'
+schema_version: v0.1
+confidence: 0.55
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Library of Alexandria"
+    url: "https://en.wikipedia.org/wiki/Library_of_Alexandria"
+    oldid: 1374226899
+    retrieved: "2026-09-11"
+    snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Mouseion"
+    url: "https://en.wikipedia.org/wiki/Mouseion"
+    oldid: 1368628319
+    retrieved: "2026-09-11"
+    snapshot_sha256: "f3d1a20a7b098956b2800c0cdc174655dd8725853a914f4a3758abd258134a18"
+    confidence_class: High
+    confidence: 0.7
+  - author: "Wikipedia contributors"
+    work: "Serapeum of Alexandria"
+    url: "https://en.wikipedia.org/wiki/Serapeum_of_Alexandria"
+    oldid: 1369625403
+    retrieved: "2026-09-11"
+    snapshot_sha256: "bb222b7b6351b77ec2d24aee57d4808c0c93714372df2f046a0cbbaed8b49868"
+    confidence_class: High
+    confidence: 0.7
+  - author: "Wikipedia contributors"
+    work: "Callimachus"
+    url: "https://en.wikipedia.org/wiki/Callimachus"
+    oldid: 1373148495
+    retrieved: "2026-09-11"
+    snapshot_sha256: "64887f2c9712aaa9276e81b3a48056f52fc2adb52cfe490ec50cea495ab78b07"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Ptolemaic Kingdom"
+    url: "https://en.wikipedia.org/wiki/Ptolemaic_Kingdom"
+    oldid: 1371934628
+    retrieved: "2026-09-11"
+    snapshot_sha256: "e53f838aec564f1025881c010365dbf471e2623ad29801c1e94121929ac68fc0"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Bagnall, Roger S."
+    work: "Alexandria: Library of Dreams"
+    year: 2002
+    confidence_class: Medium-High
+    confidence: 0.6
+    notes: >-
+      [STUB-unpinned-print] Print monograph (Proceedings of the American Philosophical Society
+      146.4), no stable fetchable URL; `scripts/snapshot_sources.py --url <doi/publisher-page>` was
+      not attempted this session because no open-access copy was identified. No figure on this card
+      rests on this work; recorded per guide §B.4.1 as an honest unpinned gap.
+  - author: "El-Abbadi, Mostafa"
+    work: "Life and Fate of the Ancient Library of Alexandria (2nd ed.)"
+    year: 1992
+    confidence_class: Medium-High
+    confidence: 0.6
+    notes: >-
+      [STUB-unpinned-print] UNESCO print monograph, no stable fetchable URL attempted this
+      session. No figure on this card rests on this work.
+  - author: "Canfora, Luciano"
+    work: "The Vanished Library"
+    year: 1990
+    confidence_class: Medium
+    confidence: 0.5
+    notes: >-
+      [STUB-unpinned-print] Print monograph (University of California Press), no stable fetchable
+      URL attempted this session. No figure on this card rests on this work.
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal              # the machine's central artefact is a physical scroll
+                                     # collection housed in a physical royal building complex
+                                     # (the Brucheion) — corporeal instantiation from the outset,
+                                     # matching machine:university-medieval-bologna-1088's own
+                                     # call for a comparable pre-modern knowledge institution
+substrate:
+  - corporeal                       # papyrus scrolls, the Brucheion building complex, the dining
+                                     # hall and lecture halls Strabo describes
+  - social                          # the resident-scholar community (Strabo's synodos), royal
+                                     # court patronage network, priest-appointed Mouseion hierarchy
+  - semiotic                        # the Pinakes catalogue, Alexandrian critical signs, the
+                                     # Homeric recension as codified textual canon
+  - cognitive                       # philology, textual criticism, geodesy, mathematics —
+                                     # scholarly method as practiced at the Mouseion
+plasticity: rigid                    # the acquisition-plus-edit-plus-catalogue grammar set under
+                                     # Ptolemy II held largely unchanged for two-plus centuries;
+                                     # the institution declined rather than restructured itself —
+                                     # matches Bologna's own `rigid` call for a comparable
+                                     # long-lived, slow-to-adapt knowledge institution
+has_interiority: true                 # extensive self-documentation: the Pinakes catalogue, the
+                                     # papyrus fragment P.Oxy.1241 (an ancient list of head
+                                     # librarians), Strabo's eyewitness description of the synodos
+actant_type: organization
+mode_set: [ORG, REL, POL]            # ORG: the Mouseion's own priest-appointed, royally-supervised
+                                     # organisational hierarchy; REL: the Mouseion was formally a
+                                     # religious institution "dedicated to the Muses" run by a
+                                     # priest-epistates appointed "in the same manner as the
+                                     # priests who managed the various Egyptian temples"; POL: per
+                                     # the sourced record its "main purpose was to show off the
+                                     # wealth of Egypt, with research as a lesser goal" — a
+                                     # dynastic soft-power instrument first, a research institution
+                                     # second
+gravitational_weight: 0.85           # paradigm bright-node case in the MM knowledge-infrastructure
+                                     # graph — "the capital of knowledge and learning" of its era
+                                     # per the sourced record, comparable to or exceeding
+                                     # machine:university-medieval-bologna-1088's own 0.82
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM                   # schema has no pre-MM era; MM nominally begins ~1200 CE per
+                                     # CLAUDE.md, but this card follows the precedent set by
+                                     # machine:roman-republic-public-administration-509bce,
+                                     # machine:buddhist-sangha-monastic-economy-500bce and
+                                     # machine:info-substrate-scribal-pre-1450 in classifying a
+                                     # pre-1200 institution as MM-Dawn precursor rather than
+                                     # inventing an unschematized era
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: culture                  # MM default for a knowledge/scholarship institution (guide
+                                     # §B.9 table), matching machine:university-medieval-bologna-
+                                     # 1088's own pace_layer call; the state-funding/POL-mode
+                                     # register is carried in mode_set and the couplings below
+                                     # rather than by a second top-level pace_layer value
+regime: complicated                  # MM default; expert-tractable royal-patronage-and-scholarship
+                                     # regime, not yet the complex/chaotic regimes of later eras
+machine_lifespan: 582                # [EXTRAP-terminus] 297 - (-285) = 582 nominal years from
+                                     # `t_active_start` to the modelled `t_active_end`. This is NOT
+                                     # a claim of 582 years of continuous FUNCTION — the card's own
+                                     # description leads with the 145 BC institutional collapse as
+                                     # the best-evidenced blow, well over a century before this
+                                     # nominal span's midpoint, and the phase_snapshots below carry
+                                     # the honest decline trajectory rather than a flat value.
+                                     # Floor is 1, not 25 (guide's live patch); this number is not
+                                     # rounded, it is the honest span of the chosen modelling window.
+motor: pull                          # MM canonical: telos of universal-knowledge Progress, explicit
+                                     # in the sourced framing of the Ptolemies' ambition to "produce
+                                     # a repository of all knowledge"
+heavy_or_light: light                 # no fixed industrial capital; royal subsidy + papyrus supply
+                                     # + salaried scholars, comparable to Bologna's own `light` call
+wallerstein_position_geographic: core # Alexandria was the pre-eminent Hellenistic cultural capital
+                                     # at this card's peak
+wallerstein_position_functional: core # the pre-eminent knowledge-certification and text-production
+                                     # center of the Hellenistic world at peak
+wallerstein_position_trajectory:
+  - [-285, core]                     # founding-era peak: "the capital of knowledge and learning"
+  - [-145, semi_periphery]           # post-expulsion: scholarly diaspora to Pergamon, Rhodes,
+                                     # Athens measurably erodes Alexandria's centrality
+  - [30, periphery]                  # Roman annexation: political-patronage appointments replace
+                                     # merit selection; metropolitan (Roman) attention shifts to
+                                     # Alexandria's grain-export role over its scholarship
+artifact_type_in_2026: historical    # DEAD; no institutional continuity to the present (the modern
+                                     # Bibliotheca Alexandrina, opened 2002, is a distinct 20th/21st
+                                     # century legal entity commemorating rather than continuing
+                                     # this machine — no lineage edge is authored to it, matching
+                                     # the discipline machine:wspu-suffragettes-uk-1903 applies to
+                                     # its own non-successor Women's Party)
+collapse_mode: gradual               # argued explicitly in the header comment above: REJECTS
+                                     # `catastrophic` because no single sourced episode is
+                                     # well-evidenced as THE decisive blow — Caesar's fire is read
+                                     # by the sourced synthesis as partial/dockside, and the 272/297
+                                     # sieges are attested only as destructive to a site whose
+                                     # continued institutional existence by that date is itself
+                                     # unattested ("if the Mouseion and Library still existed").
+                                     # REJECTS `reorganization` — no deliberate leadership-driven
+                                     # restructuring into a continuing new form is sourced. SETS
+                                     # `gradual`: the best-evidenced driver, per the dispatch brief's
+                                     # own instruction to lead with it, is the 145 BC institutional
+                                     # decline (scholarly diaspora, loss of royal attention) that
+                                     # unfolds continuously from the mid-2nd century BC through the
+                                     # unattested 3rd century CE terminus, with episodic violence
+                                     # (48 BC, 272 CE, 297 CE) layered on top of, not substituting
+                                     # for, that slower institutional hollowing-out
+
+# ---- §3.6 cyclical / structural ----
+tep_paradigm_primary: pre_tep_commercial   # earliest MM-Dawn paradigm stage; pre-dates the print
+                                     # and Atlantic-commercial paradigms later MM-Dawn cards
+                                     # (e.g. Bologna) occupy
+tep_paradigm_contested: false
+secular_cycle_phase: integrative     # dominant characterization of the card's founding-to-peak
+                                     # era (285-145 BC); the subsequent Turchin-style disintegrative
+                                     # dynamics (elite scholarly diaspora, declining royal
+                                     # attention) are carried in the phase_snapshots and Tensions
+                                     # rather than by flipping this single card-level field
+
+# ---- §3.7 temporal ----
+t_emerge: -295                       # [CANON, disputed] Demetrius of Phalerum's c. 295 BC
+                                     # groundwork-laying under Ptolemy I, per the modern scholarly
+                                     # reading of the Letter of Aristeas tradition (see description)
+t_active_start: -285                 # [CANON, disputed] Ptolemy II Philadelphus's accession, per
+                                     # modern scholarly consensus that the Library became a
+                                     # physical institution under his reign rather than his
+                                     # father's; this source's own infobox gives 285 BC while its
+                                     # body text gives 283 BC for the same reign — an internal
+                                     # inconsistency this card records rather than resolves
+t_active_end: 297                    # [EXTRAP-terminus] NOT a dated destruction event — a
+                                     # modelling-choice terminus at the later of the two attested
+                                     # 3rd-century CE destructive episodes (Aurelian 272 / Diocletian
+                                     # 297) touching the Brucheion site, chosen because the sourced
+                                     # record's last POSITIVE attestation of Mouseion activity is
+                                     # the 260s and nothing past 297 is sourced at all. See the
+                                     # header comment and description body for the full argument.
+
+# ---- inputs ----
+inputs:
+  - name: "Ptolemaic royal treasury funding — the well-funded acquisition policy, scholar
+      salaries, and Mouseion food/lodging/tax-exemption provisioning"
+    flow_type: capital
+    commodity: gold                  # [STUB-commodity-enum-gap adjacent]: no enum value for
+                                     # Ptolemaic-era royal revenue specifically; `gold` used as the
+                                     # nearest precious-metal proxy, matching
+                                     # machine:university-medieval-bologna-1088's own convention
+                                     # for royal/Church patronage capital
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "They dispatched royal agents with large amounts of money and ordered them to purchase and collect as many texts as they possibly could, about any subject and by any author.", confidence: 0.75}
+
+  - name: "Purchased and seized papyrus scrolls — royal-agent book-fair purchases plus the
+      'books of the ships' seizure-and-copy scheme"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null                  # [STUB-commodity-enum-gap]: no Commodity enum value for
+                                     # papyrus scrolls/manuscripts as an acquired textual good
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "under the decree of Ptolemy II, any books found on ships that came into port were taken to the library, where they were copied by official scribes.", confidence: 0.7}
+
+  - name: "Scholars recruited from across the Greek world (Rhodes, Athens, Syracuse, Cyrene,
+      the wider Hellenistic oikoumene) as salaried residents"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "were provided with a large salary, free food and lodging, and exemption from taxes.", confidence: 0.75}
+
+  - name: "Egypt's own papyrus-plant abundance — the raw material base for large-scale scroll
+      production and export"
+    flow_type: matter
+    commodity: null                  # [STUB-commodity-enum-gap]: no Commodity enum value for
+                                     # papyrus as a raw material (closest enum members — timber,
+                                     # biomass — are the wrong referent)
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "Egypt was the ideal habitat for the papyrus plant, which provided an abundant supply of materials needed to amass their knowledge repository.", confidence: 0.6}
+
+# ---- outputs ----
+outputs:
+  - name: "The Pinakes — Callimachus' 120-volume catalogue of Greek literature, this machine's
+      PRIMARY defining output per the dispatch brief's own framing"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Callimachus", url: "https://en.wikipedia.org/wiki/Callimachus", oldid: 1373148495, retrieved: "2026-09-11", snapshot_sha256: "64887f2c9712aaa9276e81b3a48056f52fc2adb52cfe490ec50cea495ab78b07", quoted_span: "His catalogue, named Pinakes after the plural of the Greek for 'tablet' (Ancient Greek: πίναξ, romanized: pinax), amounted to 120 volumes or five times the length of Homer's Iliad.", confidence: 0.75}
+
+  - name: "Corrected, canonical editions of classical texts (the Zenodotan/Aristarchan Homeric
+      recension; Aristophanes of Byzantium's diacritic and line-division system)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "He also invented the system of Greek diacritics, wrote important works on lexicography, and introduced a series of signs for textual criticism.", confidence: 0.75}
+
+  - name: "Original scientific and scholarly works produced at the Mouseion (Eratosthenes'
+      Geographika and Earth-circumference calculation; Euclid's and Apollonius's mathematical
+      treatises)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "he calculated the Earth's circumference and was only off by less than a few hundred kilometers", confidence: 0.7}
+
+  - name: "Trained scholars dispersed after 145 BC, carrying Alexandrian philological method
+      to Rhodes, Pergamon, Athens and eventually Rome"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "Alexandrian scholarship was probably introduced to Rome in the first century BC by Tyrannion of Amisus", confidence: 0.7}
+
+  - name: "Copies of canonical texts sold/circulated to scholars, royalty, and wealthy
+      bibliophiles — a secondary revenue-generating output"
+    flow_type: capital
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "canonical copies would then be made for scholars, royalty, and wealthy bibliophiles all over the world, this commerce bringing income to the library.", confidence: 0.55}
+
+target: >-
+  Acquire, by purchase and seizure, the whole existing corpus of Greek (and, where reachable,
+  non-Greek) written knowledge under royal Ptolemaic funding; house resident salaried scholars at
+  the Mouseion to edit that corpus into corrected canonical texts and index it via Callimachus'
+  Pinakes; sustain Alexandria's status as the pre-eminent center of Hellenistic scholarship for as
+  long as dynastic attention and revenue permit.
+
+# ---- §3.10 state variables (card-level; dominant-phase values ca. 200 BC, Ptolemaic peak) ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.55
+    unit: fraction
+    note: >-
+      Fraction of the machine's own holdings recorded in auditable form (the generalized
+      non-state reading of this variable): the Pinakes catalogue is comprehensive over the known
+      corpus, but even the institution itself did not know its own total holdings — "It is
+      unknown how many scrolls were housed at any given time" — which caps this below a
+      state-cadastre-grade figure.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "It is unknown how many scrolls were housed at any given time, but estimates range from 40,000 to 700,000 at its height.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.65
+    unit: fraction
+    note: >-
+      The universal-knowledge-repository telos coordinated acquisition policy, scholar
+      recruitment, and royal patronage at the card's Ptolemaic-peak snapshot; declines sharply
+      in the later phase_snapshots as the sourced record itself documents.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "unlike their predecessors and contemporaries, the Ptolemies wanted to produce a repository of all knowledge.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: fiat_progress_credibility
+    value: 0.5
+    unit: fraction
+    note: >-
+      [EXTRAP] analogical use of an MM-Day-coined variable on a pre-MM institution (per the
+      registry's own "authored on all eras in practice" note): the Ptolemaic court's own
+      civilizational-prestige narrative ("show off the wealth of Egypt") functions as a rough
+      analogue of a state-backed progress telos, but the mapping is inexact and held at a
+      moderate rather than a peak MM-Day value for that reason.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.35
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "Its main purpose was to show off the wealth of Egypt, with research as a lesser goal.", confidence: 0.35}
+    wave_source: wave0-mm
+
+  - name: opp_strength
+    value: 0.75
+    unit: fraction
+    note: >-
+      Near-obligatory passage point for Hellenistic scholarship across most of the card's span,
+      declining sharply post-145 BC and again through the Roman period — see the phase_snapshots
+      for the trajectory this single card-level value compresses.
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "Alexandria came to be regarded as the capital of knowledge and learning, in part because of the Great Library.", confidence: 0.55}
+    wave_source: wave1-latour
+
+  - name: delanda_territorialization
+    value: 0.7
+    unit: fraction
+    note: >-
+      Fixed royal charter, fixed Brucheion location, standardized Mouseion form (priest-epistates,
+      salaried resident scholars) — a genuinely territorialized assemblage for its era, though
+      below a modern nation-state's own score.
+    canon_flag: '[CANON]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Mouseion", url: "https://en.wikipedia.org/wiki/Mouseion", oldid: 1368628319, retrieved: "2026-09-11", snapshot_sha256: "f3d1a20a7b098956b2800c0cdc174655dd8725853a914f4a3758abd258134a18", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.75
+    unit: fraction
+    note: >-
+      Zenodotus's alphabetization, Callimachus's Pinakes taxonomy, and Aristophanes of Byzantium's
+      diacritic/textual-criticism apparatus constitute a genuinely rule-governed
+      cataloguing-and-editing grammar, not participant discretion.
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Callimachus", url: "https://en.wikipedia.org/wiki/Callimachus", oldid: 1373148495, retrieved: "2026-09-11", snapshot_sha256: "64887f2c9712aaa9276e81b3a48056f52fc2adb52cfe490ec50cea495ab78b07", quoted_span: "Entries were sorted alphabetically, giving an author's biography and a list of his works.", confidence: 0.55}
+    wave_source: wave1-delanda
+
+  - name: gravitational_weight
+    value: 0.85
+    unit: fraction
+    note: >-
+      Paradigm bright-node case in the MM knowledge-infrastructure graph at peak — the
+      civilizational reference point every later "great library" comparison invokes, per this
+      card's own DISTINCT FROM banners and its structural_homology coupling below.
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", confidence: 0.6}
+    wave_source: wave6-machine-substitution-lineage
+
+  - name: throughput_intensity_index
+    value: 0.55
+    unit: normalized_index
+    normalization_range: [0.0, 1.0]
+    note: >-
+      Within-corpus ranking against sibling pre-print knowledge-institution cards: higher than
+      machine:info-substrate-scribal-pre-1450's own dispersed, decentralized monastic-scriptorium
+      throughput (no single funder, no acquisition mandate), reflecting this machine's
+      concentrated, state-subsidized acquisition-and-edit rate at peak, but well below any
+      print-era or later throughput_intensity_index value on this scale.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", confidence: 0.4}
+    wave_source: session-3ah-1.7.l
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:library-of-alexandria-instrumented-by-roman-republic
+    target_id: machine:roman-republic-public-administration-509bce    # ON DISK; MM; t_active
+                                                                       # [-509, -27]
+    kind: instrumented_by    # concurrent-interaction kind; direct Roman administrative control
+                             # over Egypt (and by extension, this state-funded institution)
+                             # replaced Ptolemaic dynastic patronage in 30 BC — a real, sourced
+                             # regime change, NOT the destructive-interference relation (Caesar's
+                             # fire, DECLINED above for want of a coupling kind)
+    strength: 0.4
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.4
+    causal_kind: structural
+    temporal_window: [-30, -27]     # window[0]=-30 (30 BC, Cleopatra VII's death and Roman
+                                    # annexation) >= max(-285,-509)=-285; <= min(297,-27)=-27 —
+                                    # passes the two-sided check (§B.3.1). The window is forced
+                                    # narrow by the TARGET card's own t_active_end of -27 (Republic
+                                    # formally ends as Augustus assumes imperium); the actual
+                                    # Roman-administered afterlife of this machine (Strabo's c. 20
+                                    # BC visit, the Roman-period diminishment documented above)
+                                    # continues well past -27 but outside THIS target's own
+                                    # temporal coverage, so is not claimed inside this window
+    wave_source: session-3ah-1.7.l
+
+# ---- cross-era couplings (MM -> LM; no floor for MM, one authored, rest declined above) ----
+cross_era_couplings:
+  - id: cross_era_coupling:library-of-alexandria-structural-homology-internet-archive
+    target_id: machine:public-interest-internet-archive-class    # ON DISK; LM; t_active [1996,null]
+    kind: structural_homology    # this machine's own defining logic — aggressive, well-funded
+                                 # ACQUISITION of the existing written record plus a finding
+                                 # system over it (the Pinakes) — and the target class's own
+                                 # sourced mission (custody of the digital record, "crawling,
+                                 # fixity-checking, format migration" held "on behalf of readers,
+                                 # researchers, and machines that do not yet exist") are built on
+                                 # the SAME underlying move — comprehensive, non-selective
+                                 # acquisition-and-preservation as a civilizational function — over
+                                 # two millennia apart, with no interaction between the two. The
+                                 # target's own card explicitly distinguishes CUSTODY (acquisition,
+                                 # preservation, fixity) from RETRIEVAL (indexing/search) as two
+                                 # separable layers; THIS card's machine is the custody-shaped
+                                 # analogue, not the retrieval-shaped one, which is why the DM
+                                 # search-engine candidates (Wikipedia, Google) are declined above
+                                 # in favour of this target specifically. `structural_homology` is
+                                 # the cross-era twin of intra-era `parallel_class` for exactly this
+                                 # case (guide's 2026-09-10 patch); no source fetched this session
+                                 # documents any claimed institutional lineage between the two, so
+                                 # this edge is an author-asserted structural resemblance, marked
+                                 # accordingly at lower confidence and [EXTRAP]
+    path_type: semiotic    # the resemblance is legible through shared institutional grammar
+                           # (comprehensive acquisition + preservation mandate), not a corporeal,
+                           # technological or energetic causal path, since no direct interaction
+                           # exists between the two machines
+    temporal_window: [1996, null]   # structural_homology is exempt from the co-liveness check
+                                    # (the window marks the period over which the resemblance is
+                                    # ASSERTED) but gate_cards.py §8.1 still requires window[0] to
+                                    # be >= the target's own t_active_start; 1996 is
+                                    # machine:public-interest-internet-archive-class's own
+                                    # t_active_start, matching the
+                                    # machine:wspu-suffragettes-uk-1903 precedent's window
+                                    # convention for this kind
+    strength: 0.45
+    severity_scalar: 0.25
+    confidence: 0.4
+    canon_flag: '[EXTRAP]'
+    observable_signal: >-
+      Both machines run a comprehensive, non-selective acquisition-and-preservation mandate
+      ("collect everything, catalogue it, hold it against loss") funded by a patron with no
+      profit motive (Ptolemaic dynastic prestige; donation/grant funding) rather than a market
+      mechanism, and both explicitly distinguish their own custody function from a separate
+      retrieval/finding-system layer (the Pinakes; the target card's own retrieval-vs-custody
+      distinction) as the load-bearing institutional innovation.
+    wave_source: session-3ah-1.7.l
+
+# ---- phase snapshots (3 snapshots) ----
+phase_snapshots:
+  - id: snapshot:library-of-alexandria-ptolemaic-peak-285-145bc
+    era: MM
+    phase: dawn
+    year_range: [-285, -145]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.6
+        unit: fraction
+        note: >-
+          Fraction of the machine's own holdings recorded in an auditable form (the generalized
+          non-state reading of this variable, per docs/DATA_DICTIONARY.md): the Pinakes catalogue
+          is comprehensive over the corpus known to exist, but the collection's own total size is
+          itself unknown even to the institution ("It is unknown how many scrolls were housed at
+          any given time"), capping the value below the university card's own comparable figure.
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.7
+        unit: fraction
+        note: "The 'universal repository of all knowledge' telos coordinated scholar recruitment, acquisition policy, and royal patronage consistently across this peak phase."
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+        wave_source: wave0-mm
+      - name: opp_strength
+        value: 0.85
+        unit: fraction
+        note: "Near-obligatory passage point for serious Hellenistic scholarship at this peak — 'the capital of knowledge and learning' with no comparably resourced rival until the post-expulsion rise of Pergamon."
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+        wave_source: wave1-latour
+      - name: delanda_coding
+        value: 0.75
+        unit: fraction
+        note: "Zenodotus's alphabetization, the Pinakes' generic/alphabetic taxonomy, and Aristophanes' diacritic apparatus are a genuinely rule-governed cataloguing-and-editing grammar."
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Callimachus", url: "https://en.wikipedia.org/wiki/Callimachus", oldid: 1373148495, retrieved: "2026-09-11", snapshot_sha256: "64887f2c9712aaa9276e81b3a48056f52fc2adb52cfe490ec50cea495ab78b07"}
+        wave_source: wave1-delanda
+    throughputs:
+      - name: "Head-librarian succession (Zenodotus -> Apollonius of Rhodes -> Eratosthenes -> Aristophanes of Byzantium -> Apollonius Eidographus -> Aristarchus of Samothrace)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: -200
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", notes: "[STUB] no reliable count of scrolls or scholars per year in this period; succession order only"}
+    coupling_strengths: {}
+    class_agency_delta:
+      Resident-Scholar-vs-Royal-Court: 0.05    # scholars held academic freedom day-to-day but
+                                                # remained "subject to the authority of the king"
+      Alexandria-vs-Rival-Hellenistic-Courts: 0.35   # Alexandria's scale/funding advantage over
+                                                      # Antioch, Pergamon and other Hellenistic
+                                                      # royal libraries at this peak
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: '[CANON-episode; EXTRAP-framing]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+    wave_source: session-3ah-1.7.l
+
+  - id: snapshot:library-of-alexandria-diaspora-and-caesar-145bc-30bc
+    era: MM
+    phase: dawn
+    year_range: [-145, -30]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.5
+        unit: fraction
+        note: "Post-expulsion diaspora seeds a genuine rival (Pergamon) for the first time; Caesar's 48 BC fire (disputed scale) adds further disruption before Strabo's c. 20 BC visit confirms continuity."
+        canon_flag: '[CANON-episode; EXTRAP-metric]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+        wave_source: wave1-latour
+      - name: narrative_coherence
+        value: 0.45
+        unit: fraction
+        note: "The scholarly diaspora and Menecles of Barca's own sourced sarcasm ('Alexandria had become the teacher of all Greeks and barbarians alike') mark a real, contemporaneously-noticed loss of coordinating prestige."
+        canon_flag: '[CANON-episode; EXTRAP-metric]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+        wave_source: wave0-mm
+      - name: gravitational_weight
+        value: 0.6
+        unit: fraction
+        note: "Still a major node — Didymus Chalcenterus's prolific output attests continued resource access — but measurably diminished from the founding-era peak by the rise of Pergamon."
+        canon_flag: '[CANON-episode; EXTRAP-metric]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+        wave_source: wave6-machine-substitution-lineage
+    throughputs:
+      - name: "Scholar diaspora output — Dionysius Thrax's grammar school at Rhodes; Apollodorus of Athens at Pergamon"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: -140
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "Aristarchus's student Dionysius Thrax (c. 170 – c. 90 BC) established a school on the Greek island of Rhodes.", confidence: 0.65}
+      - name: "Disputed scale of scroll loss in Caesar's 48 BC fire — ancient sources range from a warehouse fire to the whole Library"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: -48
+        is_flow: false
+        canon_flag: '[EXTRAP]'
+        confidence: 0.3
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", notes: "[STUB] no reliable figure asserted per this card's own no-manuscript-count discipline; ancient sources conflict irreconcilably"}
+    coupling_strengths: {}
+    class_agency_delta:
+      Alexandria-vs-Pergamon: -0.4    # the clearest documented shift: Alexandria's advantage over
+                                       # its "greatest rival" measurably narrows after 145 BC
+    pace_layer_mismatch_stress: true   # the machine's royal-patronage-dependent culture-pace_layer
+                                       # operation is disrupted by governance-pace-layer dynastic
+                                       # crisis (the 145 BC succession dispute) and by
+                                       # infrastructure-pace-layer war damage (48 BC)
+    regime_fragility_counter: 1
+    canon_flag: '[CANON-episode; EXTRAP-framing]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+    wave_source: session-3ah-1.7.l
+
+  - id: snapshot:library-of-alexandria-roman-period-uncertain-end-30bc-297ad
+    era: MM
+    phase: dusk
+    year_range: [-30, 297]
+    year_uncertainty: 30
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.2
+        unit: fraction
+        note: "Roman-period alternative libraries (the Caesareum, the Claudianum) and other Mediterranean centers erode any remaining obligatory-passage-point status; by the 2nd century AD 'the reputations of other libraries across the Mediterranean world improved, diminishing the Library of Alexandria's former status'."
+        canon_flag: '[CANON-episode; EXTRAP-metric]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+        wave_source: wave1-latour
+      - name: zombie_persistence_index
+        value: 0.75
+        unit: fraction
+        note: "The Mouseion NAME and prestige persist into the Roman period while the merit-selection mechanism that gave it function is replaced by political patronage appointment (Balbilus) — the classic energetic-zombie signature: institutional form outliving institutional function."
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "membership was granted not on the basis of scholarly achievement but rather on the basis of distinction in government, the military, or even athletics.", confidence: 0.55}
+        wave_source: wave-1-dm-four-current
+      - name: narrative_coherence
+        value: 0.15
+        unit: fraction
+        note: "By the 260s even the fact of continued Mouseion membership disappears from the sourced record; 'the word Alexandrian itself came to be synonymous with... pedantry, monotony, and lack of originality'."
+        canon_flag: '[CANON-episode; EXTRAP-metric]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Claudius's mid-1st-century AD Mouseion extension (attested investment tracking Alexandria's still-central grain-export role)"
+        flow_type: capital
+        commodity: null
+        quantity: null
+        unit: null
+        year: 50
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "The emperor Claudius (r. 41–54 AD) is recorded to have built an extension to the Library", confidence: 0.6}
+      - name: "Last positively attested Mouseion membership references (260s AD) — the terminal positive data point before the unattested modelling tail"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 265
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3", quoted_span: "The last known references to scholars being members of the Mouseion date to the 260s.", confidence: 0.5}
+    coupling_strengths:
+      coupling:library-of-alexandria-instrumented-by-roman-republic: 0.4
+    class_agency_delta:
+      Alexandria-vs-Rome-Metropolitan-Attention: -0.5   # metropolitan interest tracks Alexandria's
+                                                          # declining grain-export significance to
+                                                          # Rome, per the telos_flow_contradiction
+                                                          # Tension above
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 3
+    canon_flag: '[CANON-episode; EXTRAP-terminus]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Library of Alexandria", url: "https://en.wikipedia.org/wiki/Library_of_Alexandria", oldid: 1374226899, retrieved: "2026-09-11", snapshot_sha256: "d041749d0499c349e7af3eb889d21c4f70c4516c7192164f2b602f7f469de1f3"}
+    wave_source: session-3ah-1.7.l

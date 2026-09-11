@@ -629,7 +629,41 @@
       corpus-shape finding — all five cards carry the identical (`motor: pull`,
       `regime: complicated`, `pace_layer: culture`) triple, so those three fields discriminate
       nothing inside this cluster.
-- [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED)
+- [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED) — **5/15 IN PROGRESS**
+    - **Session 3.ah — sub-batch 1 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ah.md`), the
+      cluster's **ancient-and-medieval opener** and the corpus's **first all-DEAD sub-batch** —
+      five MM instances, every one of them a machine that has stopped:
+      `library-of-alexandria-3bc` [MM instance, -285 to 297, DEAD, 1223 lines],
+      `lxx-septuagint-jewish-greek-3bc` [MM instance, -250 to -132, DEAD, 923 lines],
+      `nalanda-buddhist-university-427` [MM instance, 427-1200, DEAD, 1253 lines],
+      `bayt-al-hikma-abbasid-translation-832` [MM instance, 750-950, DEAD, 1261 lines],
+      `toledo-school-of-translators-1085` [MM instance, 1085-1284, DEAD, 1394 lines]. All five
+      carry `class_card: false` + `class_parent_id: null` under the relaxed §12.1.12; no stub class
+      cards were authored. Corpus 469 -> **474/500 (95%)**. **10 §1.7.l seeds remain** in
+      `outputs/batch-3-plan.md` §1.7.l.
+    - **Gate**: `gate_cards.py` 5/5 PASS (0 hard, **0 soft**) and `--all` PASS at 474 with the
+      ratchet unchanged at **397 waived / 0 hard**; `validate_card_collection` PASS at 474;
+      `snapshot_sources.py --verify` **83/83** quoted spans (18/10/24/16/15); 54 top-level works,
+      **42 pinned, 12 not** (all print monographs and book chapters, each with edition + page in
+      `notes` and no figure resting on any of them); 16 intra-era + 1 cross-era couplings; 25
+      `DISTINCT FROM` banner paragraphs; 20 Tension items (4 per card); zero fabricated
+      identifiers; `test_ingest_e2e` 7 passed after every card; all four pre-commit hooks Passed on
+      every card commit, **none bypassed**. Full suite credentials-blanked **1850 passed / 3
+      skipped / 1 xfailed in 207 s**, identical to the pre-session baseline, so no frozen-count
+      test needed relaxing and no test was edited.
+    - **Supervisor death — and the state-file protocol held.** The first supervisor and its card-5
+      author both died at an API session limit with 4 of 5 cards committed. A successor supervisor
+      resumed from the branch's `AGENT_STATE.md` plus an orchestrator `wip` checkpoint holding the
+      dead author's 12 Toledo source snapshots, re-dispatched card 5 against those snapshots as a
+      head start, and re-verified every span. Nothing was lost but the fifth card's prose.
+    - **v0.2 surfaces** (`outputs/v0.2-surfaces.md`, batch-3.ah section): the
+      destructive-interference kind gap for an **eighth** consecutive session; `Commodity` for a
+      **twelfth**; `Substrate.institutional` on all five cards; the `collapse_mode`
+      success/task-termination gap, which this session both **widened** (bayt al-Hikma left
+      `pressure_response` and `transition_pathway` unset too) and **bounded** (Toledo set all three
+      honestly, because its end is a patron-succession rupture rather than a completed task); the
+      line budget over nominal for a **ninth**; the corpus's first **arithmetically** empty
+      cross-era lists; and a self-contradictory `structural_homology` window rule.
 - [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network)
 - [ ] **§1.7.n** — Gift/reciprocity/non-market (~12: ayni / jajmani / potlatch / kula-ring / sikh-langar / shtetl-mutual-aid / time-banks / grameen / BRAC / M-Pesa / WeChat-Alipay / bKash)
 - [ ] **§1.7.o** — Trader-diaspora networks (~8: marwari-gujarati / armenian-julfan / greek-levantine / hokkien-overseas-chinese / lebanese-west-africa / sephardic / parsi-zoroastrian / hokkien-SEA)

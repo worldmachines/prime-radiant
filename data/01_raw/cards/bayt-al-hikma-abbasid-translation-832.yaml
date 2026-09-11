@@ -1,0 +1,1261 @@
+# Machine Card — Bayt al-Hikma / the Graeco-Arabic translation movement (Abbasid Baghdad, c. 750-950)
+# Bucket: Phase 1 session 3.ah, cluster §1.7.l Knowledge / epistemic infrastructure
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named, dated translation industry) | parent_machine: MM | class_card:
+#   false, class_parent_id: null — no "state-financed translation industry" class card exists on
+#   disk (§12.1.12, relaxed 2026-09-10); authored as a singular instance, not a type.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B + §C.1
+# Structural model: lxx-septuagint-jewish-greek-3bc.yaml (this session's committed sibling — matches
+#   its DISTINCT FROM / CONTESTED / DECLINED COUPLINGS / DECLINED CROSS-ERA COUPLINGS grammar, its
+#   treatment of a contested founding legend as a dispute rather than [CANON], and its "note field
+#   over unit field" / provenance discipline); caliphate-abbasid-administration-750.yaml (nearest
+#   on-disk subject-matter exemplar; this card is one epistemic organ financed by that state).
+# Session siblings (authored this session — see SIBLINGS.md):
+#   machine:library-of-alexandria-3bc [MM, ON DISK], machine:lxx-septuagint-jewish-greek-3bc
+#   [MM, ON DISK], machine:toledo-school-of-translators-1085 [MM, NOT on disk]. No coupling
+#   authored to the not-yet-committed Toledo sibling; banners only for all three per SIBLINGS.md.
+# THE ID SAYS 832 AND THE CARD SAYS WHY THAT IS CONTESTED. The "House of Wisdom founded by
+#   al-Ma'mun in 832" story is the later, popular, and much-disputed construction Dimitri Gutas
+#   ("Greek Thought, Arabic Culture", 1998) argues overstates and over-personalizes what none of
+#   this card's own pinned sources actually attest as a dated 832 event: the House of Wisdom name
+#   traces to an Umayyad-era Damascus book collection under Muawiyah I, the Abbasid palace library
+#   was explicitly modeled on the SASANIAN Imperial Library (not a de-novo 832 creation), and
+#   al-Ma'mun's own contribution is dated only to "during his reign" (813-833) in every source this
+#   card was able to pin. This card models the MOVEMENT (~750-~950), not a founding event, and
+#   settles nothing about whether a single research academy ever existed as popularly imagined —
+#   see "THE 832 LEGEND" in `description` below. No manuscript count, no staff roster, and no single
+#   library building is asserted as a measurement anywhere on this card.
+# TERMINATION: this is a SUCCESS/EXHAUSTION termination, not a collapse. `collapse_mode` has no
+#   member for "the machine completed its own bounded task rather than failing, being destroyed, or
+#   reorganizing" — left UNSET with a note, a standing v0.2 surface (see report). `pressure_response`
+#   and `transition_pathway` share the identical gap and are left unset for the same reason.
+# Provenance follows WS-P1 (2026-09-08) pin discipline in guide §B.4.1 — nine Wikipedia articles and
+#   one DOI (Gutas 1998's own publisher landing page) fetched and snapshotted this session via
+#   scripts/snapshot_sources.py; two print monographs (Gutas 1998 itself, for claims beyond what the
+#   landing-page abstract states verbatim, and Rosenthal 1975) are cited unpinned per the guide's
+#   explicit allowance for physical books with no further stable extract, and no figure on this card
+#   rests on them alone.
+# Authored: 2026-09-11
+
+# ---- §3.1 identity / metadata ----
+id: machine:bayt-al-hikma-abbasid-translation-832
+name: "Bayt al-Hikma / the Graeco-Arabic Translation Movement (Abbasid Baghdad, c. 750-950)"
+
+description: |
+  DISTINCT FROM machine:caliphate-abbasid-administration-750 [MM, on disk, 750-1258 DEAD]: that
+  card is the STATE — revenue (kharaj, jizya, zakat), army, provincial Diwan administration, qadi
+  judiciary. This card is ONE EPISTEMIC ORGAN financed by that state and, per THE 832 LEGEND and
+  WHAT THIS MACHINE IS below, by private elites alongside it — and it DIES three centuries before
+  the caliphate does: this card's own `t_active_end` (~950) sits 308 years before the caliphate's
+  own (1258, the Mongol sack of Baghdad). The caliphate's own on-disk description folds "Bayt
+  al-Hikma (House of Wisdom) translation movement under al-Mamun (~830 onward)" into its own single
+  paragraph, calling it "the largest single translation enterprise in pre-modern history" — this
+  card takes exactly that folded-in sentence and gives it its own bounded machine, with its own
+  financing base, method, fragility, and termination, distinct from the caliphal state that
+  co-financed it.
+
+  DISTINCT FROM machine:lxx-septuagint-jewish-greek-3bc [MM, on disk, session sibling, -250 to
+  -132]: the other translation machine in this sub-batch, and the two are opposite in almost every
+  load-bearing respect. The Septuagint is a COMMUNITY translating its OWN scripture ONCE, for its
+  own diaspora's liturgical and legal use, with no salaried translator corps and no single dominant
+  patron ever independently confirmed. This machine is a STATE-AND-ELITE-FINANCED BUREAU-AND-MARKET
+  moving ANOTHER CIVILIZATION'S SCIENCE (Greek, and Syriac, Persian, Sanskrit material besides)
+  across languages for two centuries, with named, paid translators (Hunayn ibn Ishaq's school
+  received salaries; Banu Musa's circle paid roughly 500 dinars a month — see WHAT THIS MACHINE IS)
+  and a documented revision-and-collation method. Both cards decline to assert a manuscript count or
+  a "700,000 scrolls"-style figure as a measurement; both carry a contested founding legend as a
+  dispute, never as [CANON].
+
+  DISTINCT FROM machine:toledo-school-of-translators-1085 [MM, session sibling, NOT on disk]: the
+  mirror machine running the other direction two centuries later — Arabic (and the Greek science it
+  carries) INTO Latin, under a Christian king and archbishop in Castile, rather than Greek (and
+  Syriac, Persian, Sanskrit) INTO Arabic under a caliph and a courtier class. No coupling is authored
+  from this card to Toledo (SIBLINGS.md: prefer edges to already-committed cards; Toledo is not yet
+  on disk), but the methodological resemblance — paid trilingual translators, collation of multiple
+  source manuscripts, a coined technical vocabulary — is carried below as a `heretic_incubation`
+  tension, since the later machine's own operational grammar looks like it was learned from this
+  one even where no coupling can yet be authored.
+
+  DISTINCT FROM machine:shariah-madrasah-system-class [MM, on disk]: that card is the Islamic
+  LEGAL-PEDAGOGICAL machine — it teaches and certifies religious law across a durable, still-active
+  institutional lineage (`t_active_start` 859, `t_active_end` null). This machine translates foreign
+  secular science and philosophy and teaches nobody: it produces no curriculum, no certification, no
+  ongoing teacher-student lineage of its own, and it is DEAD by ~950 while the madrasah system it is
+  sometimes loosely conflated with (by virtue of sharing the same civilizational setting) had barely
+  begun to crystallize at scale — the large-scale Nizamiyya madrasa network dates to 1065, more than
+  a century after this machine's own working end date. See DECLINED COUPLINGS below for why no edge
+  is authored between them despite ~91 years of nominal co-liveness (859-950).
+
+  DISTINCT FROM machine:library-of-alexandria-3bc [MM, on disk, session sibling, -285 to 297]: both
+  are popularly remembered as "the great library of [civilization]," and popular imagination often
+  conflates the two legends the way the Letter of Aristeas yokes the Library of Alexandria to the
+  Septuagint's own founding story (see `machine:lxx-septuagint-jewish-greek-3bc`'s own THE LEGEND
+  section). This card declines that conflation on the record: every source this card was able to pin
+  states the Abbasid palace library was modeled on the SASANIAN Imperial Library, not on Alexandria
+  — [CANON] "al-Mansur founded a palace library modeled after the Sasanian Imperial Library" [House
+  of Wisdom, Wikipedia, retrieved 2026-09-11]. The Library of Alexandria is also a thousand years
+  dead (`t_active_end` 297) before this machine's own `t_active_start` (750); no coupling is
+  authored between them for exactly the reasons detailed in DECLINED COUPLINGS below.
+
+  WHAT THIS MACHINE IS. A state-and-elite-financed TRANSLATION INDUSTRY, not a single building and
+  not a single founding event. [CANON] "The Graeco-Arabic translation movement was a large,
+  well-funded, and sustained effort responsible for translating a significant volume of secular
+  Greek texts into Arabic. The translation movement took place in Baghdad from the mid-eighth
+  century to the late tenth century." [Graeco-Arabic translation movement, Wikipedia, retrieved
+  2026-09-11] — and, alongside Greek, [CANON] "texts from many other languages such as Pahlavi,
+  Sanskrit, and Syriac were also translated into Arabic" [Graeco-Arabic translation movement,
+  Wikipedia, retrieved 2026-09-11]. INPUTS: Greek (and Syriac, Persian, Sanskrit) manuscripts
+  acquired by embassy, purchase, and conquest — [CANON] "Ptolemy's Almagest was claimed as a
+  condition for peace by al-Ma'mun after a war between the Abbasids and the Eastern Roman Empire"
+  [House of Wisdom, Wikipedia, retrieved 2026-09-11] and [CANON] "They sent for Greek texts from the
+  Byzantines, or travelled themselves to Byzantium to acquire them" [Banū Mūsā brothers, Wikipedia,
+  retrieved 2026-09-11] — Arabic-Syriac-Greek trilingual translators, above all Hunayn ibn Ishaq and
+  his school, plus Thabit ibn Qurra and al-Kindi's circle (see NOTABLE INSTANCES and THE TRANSLATOR
+  SCHOOLS below); and paper, whose progressively wider Central Asian and then Baghdad-local
+  manufacture is what makes the movement's VOLUME possible — [CANON] "It was only after the first
+  paper mill was built in Baghdad in 794-795 that paper was manufactured throughout the Islamic
+  world and paper started to replace papyrus." [Battle of Talas, Wikipedia, retrieved 2026-09-11]
+  (the popular "Chinese prisoners of war from Talas taught the Abbasids papermaking in 751" story is
+  itself a contested legend, carried below as a dispute, not [CANON] — see THE PAPER LEGEND).
+  OUTPUTS: an Arabic scientific and philosophical corpus — Galen, Aristotle, Euclid, Ptolemy's
+  Almagest, and Indian astronomy via the Sindhind (see INDIAN INPUT below) — plus a METHOD: collation
+  of multiple source manuscripts, revision against earlier faulty translations, a coined technical
+  vocabulary, and paid commissioning, in Hunayn ibn Ishaq's own words: [CANON] "Galen's works were
+  translated before me by a certain Bin Sahda ... When I was young I translated them from a faulty
+  Greek manuscript. Later when I was forty, my pupil Hubaish asked me to correct the translation.
+  Meanwhile a number of manuscripts had accumulated in my possession. I collated these manuscripts
+  and produced a single correct copy. Next I collated the Syriac text with it and corrected it. I am
+  in the habit of doing this with everything I translate." [Hunayn ibn Ishaq, Wikipedia, retrieved
+  2026-09-11]
+
+  THE 832 LEGEND: A CONTESTED CONSTRUCTION, NOT A DATED EVENT. This card's own id carries "832" as
+  the year popular reference attaches to al-Ma'mun "founding" the House of Wisdom — and every source
+  this card was able to pin declines to confirm that as a specific dated event. First, the ATTRIBUTED
+  FOUNDER is itself contested across three different caliphs, not settled on al-Ma'mun alone: [CANON]
+  "was founded either as a library for the collections of the fifth Abbasid caliph Harun al-Rashid
+  (r. 786-809) in the late 8th century or as a private collection of the second Abbasid caliph
+  al-Mansur (r. 754-775) to house rare books and collections in the Arabic language." [House of
+  Wisdom, Wikipedia, retrieved 2026-09-11] Second, even the al-Ma'mun attribution is dated only to a
+  21-year reign, not a single year: [CANON] "During the reign of the seventh Abbasid caliph al-Ma'mun
+  (r. 813-833 AD), it was turned into a public academy and a library." [House of Wisdom, Wikipedia,
+  retrieved 2026-09-11] — 832 sits inside that range as a conventional popular marker, not as an
+  independently attested date; this card was unable to find "832" itself in any pinned source. Third,
+  and most importantly, the very EXISTENCE of a single institution by that name and function — a
+  physical, dedicated "research academy" where scholars gathered to debate and translate under one
+  roof — is disputed at the source: [CANON] "Yale University Arabist Dimitri Gutas disputes the
+  existence of the House of Wisdom as well as its form and function. He posits in his 1998 book that
+  \"House of Wisdom\" is a translation error from Khizanat al-Hikma, which he asserts simply means a
+  storehouse, and that there are few sources from the era during the Abbasid Era that mention the
+  House of Wisdom by the name Bayt al-Hikma. Gutas asserts that, without consistent naming
+  conventions, a physical ruin, or corroborating texts, the phrase \"House of Wisdom\" may just as
+  well have been a metaphor for the larger Academic community in Baghdad rather than a physical
+  academy specializing in translation work. Gutas mentions that in all of the Graeco-Arabic
+  translations none of them mention the House of Wisdom, including the notable Hunayn ibn Ishaq."
+  [House of Wisdom, Wikipedia, retrieved 2026-09-11] (Gutas, D. (1998). Greek Thought, Arabic
+  Culture. London: Routledge; DOI landing page pinned below.) Gutas's broader published argument —
+  that what functioned in Baghdad was closer to a Sasanian-derived library-and-bureau tradition
+  (echoed directly in the Sasanian-model quote under DISTINCT FROM above), with translation
+  activity distributed far more widely than any single institution, across privately financed
+  households (the Barmakids, the Banu Musa, individual physicians and courtiers) as much as caliphal
+  patronage — is carried here as [CANON-framing; EXTRAP-threshold], attributed to the unpinned print
+  monograph itself (chapters 1, 3-4, 6), since the specific "Sasanian-derived bureau, not research
+  academy of legend" formulation goes beyond what this card's pinned web sources state verbatim; this
+  card settles NOTHING about which reading is correct and asserts neither a founding building, a
+  staff roster, nor a book count as a measurement anywhere below. Even the NAME predates the Abbasids
+  entirely, which further undercuts any clean single-founding-event story: [CANON] "During the
+  Umayyad era, Muawiyah I started to gather a collection of books in Damascus. He then formed a
+  library that was referred to as \"Bayt al-Hikma\"." [House of Wisdom, Wikipedia, retrieved
+  2026-09-11] This card's own `t_emerge` (661) marks that Umayyad-era precedent for the NAME, not a
+  claim that the Umayyad-era Damascus collection is the same machine as the Abbasid-era translation
+  industry this card actually models, which begins at `t_active_start` (750).
+
+  THE PAPER LEGEND: also contested, and carried with the same discipline. The popular story that
+  Chinese prisoners of war captured at the Battle of Talas (751) taught the Abbasids papermaking is
+  widely repeated but not [CANON] on this card: [CANON] "Chinese prisoners captured at Talas in 751
+  are said to have introduced papermaking to the peoples of West Asia, although this account is
+  disputed by several findings" and, more fully, [CANON] "this account is unlikely to be factual.
+  Paper was already in use throughout Central Asia by the 8th century" [Battle of Talas, Wikipedia,
+  retrieved 2026-09-11]. What this card treats as load-bearing instead is the better-attested,
+  concrete institutional fact: the first purpose-built paper mill in Baghdad itself, quoted in full
+  under WHAT THIS MACHINE IS above (794-795), which is the point at which paper manufacture
+  progressively displaced papyrus across the Islamic world and eased the material cost of the
+  translation industry's own output.
+
+  INDIAN INPUT: THE SINDHIND. Alongside the dominant Greek/Syriac stream, this machine also drew
+  directly on Sanskrit astronomical material, with a documented, dated channel: [CANON] "brought in
+  the early 770s AD to the court of Caliph al-Mansur in Baghdad from India. Al-Mansur requested an
+  Arabic translation, from the Sanskrit, of Brahmagupta's Brāhmasphuṭasiddhānta." [Zij as-Sindhind,
+  Wikipedia, retrieved 2026-09-11] This is the historical basis for the coupling to
+  machine:hindu-brahmin-vedic-system-class below — a real, dated, narrower channel alongside the
+  dominant Greek/Byzantine one, not a claim that Indian material was the movement's primary input.
+
+  THE TRANSLATOR SCHOOLS AND PRIVATE FINANCE. The brief's "state-and-elite-financed" framing is not
+  a hedge — it is the documented reality. [CANON] "The translation movement was instigated by the
+  Barmakids." [Graeco-Arabic translation movement, Wikipedia, retrieved 2026-09-11] and [CANON] "The
+  Barmakids translated Sanskrit astronomy, medicine, and mathematics into Arabic." [Barmakids,
+  Wikipedia, retrieved 2026-09-11] — a PRIVATE courtier family's own patronage, running alongside and
+  sometimes ahead of direct caliphal funding, and one whose patronage could reverse abruptly: [CANON]
+  "In 803, the family lost favor in the eyes of Harun al-Rashīd, and many of its members were
+  imprisoned." [Barmakids, Wikipedia, retrieved 2026-09-11] The Banu Musa brothers were themselves
+  private, independently wealthy patrons who paid translators directly: [CANON] "Of the translators,
+  three were paid about 500 dinars a month." [Banū Mūsā brothers, Wikipedia, retrieved 2026-09-11]
+  and recruited Thabit ibn Qurra, valuable precisely because trilingual competence was scarce:
+  [CANON] "Due to him being trilingual, Thābit was able to have a major role during the Graeco-Arabic
+  translation movement." [Thābit ibn Qurra, Wikipedia, retrieved 2026-09-11] State funding under
+  al-Ma'mun was real and substantial — [CANON] "economic support of the House of Wisdom and
+  scholarship in general was greatly increased" and "support also came from merchants and the
+  military" [House of Wisdom, Wikipedia, retrieved 2026-09-11] — but it was neither the sole nor,
+  per Gutas's broader (unpinned, [CANON-framing; EXTRAP-threshold]) reading, necessarily the
+  dominant channel.
+
+  TERMINATION: A SUCCESS/EXHAUSTION ENDING, NOT A COLLAPSE. This card's `t_active_end` (~950) is a
+  working marker chosen inside the source hedge "mid-eighth century to the late tenth century"
+  [Graeco-Arabic translation movement, Wikipedia, retrieved 2026-09-11] — not a settled date, and
+  NOT the point at which the machine was destroyed (the Mongol sack of Baghdad is 1258, three
+  centuries later and the caliphate's own termination, not this card's). What actually happened,
+  per this card's own reading of the sources, is that the readily available Greek (and Syriac,
+  Persian, Sanskrit) corpus was substantially rendered into Arabic and the deliberate large-scale
+  commissioning of NEW translations gave way to something else: [CANON] "As Arabic became the
+  principal scholarly language of the empire, the focus shifted beyond translation to commentary,
+  criticism, and original contributions in philosophy, medicine, mathematics, and astronomy."
+  [Graeco-Arabic translation movement, Wikipedia, retrieved 2026-09-11] The machine did not fail, was
+  not destroyed, and did not reorganize into a different form — it completed the bounded task that
+  defined it (render the available foreign corpus into Arabic) and there was progressively less left
+  to do. `collapse_mode` is deliberately left UNSET: none of {gradual, catastrophic, reorganization}
+  names a machine whose activity ends because its defining task is DONE, and the same gap runs
+  through `pressure_response` (none of {absorb, reform, restructure, collapse, reorganize} names
+  "there was nothing further to respond to") and `transition_pathway` (none of {transformation,
+  reconfiguration, technological_substitution, de_alignment_re_alignment, substrate_jump} names task
+  completion either) — both left unset for the identical reason. This is a standing v0.2 surface;
+  see the authoring report.
+
+  [STUB-substrate-enum-gap]: `substrate` uses `social` as the live-patched proxy for the missing
+  `institutional` SubstrateType value. [STUB-commodity-enum-gap]: paper (a material input) and
+  patron/courtier capital (a capital input) have no Commodity enum member; each sets `commodity:
+  null` with an inline tag rather than stretching an existing member. No manuscript count and no
+  book-count or staff-roster figure is asserted anywhere on this card as a measurement.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:info-substrate-scribal-pre-1450 (800-1450, DEAD 1450) was considered and
+  declined, despite the fact that `machine:caliphate-abbasid-administration-750`'s own on-disk card
+  authors exactly this coupling ("Bayt al-Hikma is canonical scribal-substrate exemplar"). On
+  inspection that precedent is itself a mismatch this card declines to repeat: that target's own
+  description is explicit that it models LATIN CHRISTENDOM's monastic-and-cathedral parchment-and-
+  vellum manuscript culture — "Carolingian Renaissance," "Alcuin of York, at Charlemagne's court in
+  Aachen," "Church/noble patronage" — not the Islamicate world's PAPER-based, Baghdad-centered
+  scribal apparatus this card's own translators actually used (see WHAT THIS MACHINE IS above). No
+  documented mechanism connects the two scribal traditions; a coupling would assert an interaction
+  this card cannot source, on the strength of a shared abstract category ("manuscript-copying
+  substrate") thin enough to license nearly any two pre-print text-production machines in the corpus.
+
+  A coupling to machine:hijri-islamic-calendar-622 (622-present) was considered and declined: both
+  machines are alive throughout this card's entire 750-950 run and share the same civilizational
+  setting, but no documented, specific mechanism ties the calendar's own dating apparatus to the
+  translation industry's own operation beyond the generic fact that Abbasid documents were dated by
+  it — the same category error `machine:lxx-septuagint-jewish-greek-3bc` declined against the Roman
+  Republic on the strength of "bare chronological co-liveness and a common setting" alone.
+
+  A coupling to machine:silk-spice-route-eastward-1500 (1300-1700, DEAD) was considered and declined
+  outright on arrow-of-time grounds: this card's own `t_active_end` (~950) precedes that path's own
+  `t_active_start` (1300) by roughly 350 years, so no family-(1) concurrent-interaction kind is
+  legal, and no inheritance-family kind honestly names a translation industry "bequeathing" anything
+  to a later overland-and-maritime trade circuit — the two shared no documented interaction at any
+  point either machine was alive.
+
+  A coupling to machine:shariah-madrasah-system-class (859-present) was considered and declined
+  despite ~91 years of nominal co-liveness (859-950): see the DISTINCT FROM banner above for why the
+  two machines do different things (translation of foreign secular material vs. religious-legal
+  pedagogy and certification), and the large-scale institutionalized madrasa network this card's own
+  on-disk target actually documents (the Nizamiyya network, 1065) postdates this card's own
+  `t_active_end` by well over a century — the thin 859-950 overlap predates that target's own
+  operational maturity, and no documented mechanism connects the two in that narrow window.
+
+  A coupling to machine:sufi-tariqas-naqshbandi-class (1166-present) was considered and declined
+  outright on arrow-of-time grounds: this card's own `t_active_end` (~950) precedes that target's
+  own `t_active_start` (1166) by 216 years, and no inheritance-family kind honestly names a
+  translation-of-foreign-secular-science machine as an antecedent of an initiatic Sufi
+  transmission-lineage machine — the two belong to unrelated institutional families with no
+  documented point of contact.
+
+  A coupling to machine:library-of-alexandria-3bc (-285 to 297, DEAD) was considered and declined:
+  see the DISTINCT FROM banner above. That machine is a millennium dead before this one begins, and
+  — critically — this card's own pinned sources attest the Abbasid palace library was modeled on the
+  SASANIAN Imperial Library, not on Alexandria's Library or Mouseion; asserting a `modeled_on` or
+  `structural_homology` edge to Alexandria would repeat exactly the kind of popular conflation this
+  card's THE 832 LEGEND section is written to resist, on no documented mechanism at all.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This card's `parent_machine` is MM throughout its ~750-~950 run, which carries no cross-era floor
+  (unlike DM ≥1 / LM ≥3 per the authoring guide), so `cross_era_couplings: []` is structurally legal
+  on its own terms. It is also the only honest choice on inspection: no on-disk DM or LM card's
+  `t_active_start` falls within or before this machine's own ~750-~950 window by any measure, so no
+  `structural_homology` or other cross-era edge can be authored to any on-disk DM/LM target without
+  either stretching a date or asserting an undocumented mechanism. The two machines that would be the
+  NATURAL `structural_homology` comparanda for a translation-industry card —
+  machine:lxx-septuagint-jewish-greek-3bc and machine:toledo-school-of-translators-1085 (see the
+  DISTINCT FROM banners above) — are both `parent_machine: MM`, so even the one already on disk
+  (lxx) would require an INTRA-ERA Coupling, not a CrossEraCoupling; no such edge is authored to it
+  either, since (per the DISTINCT FROM banner above) the two machines are opposite in financing base,
+  patron structure, and output content, not structurally homologous — a resemblance thin enough to
+  license nearly any two translation projects in the corpus, which this card declines to stretch, for
+  the identical reason `machine:lxx-septuagint-jewish-greek-3bc` itself declined a `structural_
+  homology` edge to `machine:wikipedia-2001` on "communities produce authoritative texts together"
+  being too abstract a resemblance to be informative.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: "the popular '832, al-Ma'mun founds the House of Wisdom' narrative (no dedicated
+      on-disk card)"
+    claim: This machine's popular prestige rests substantially on a dramatic single-founder,
+      single-year, single-building narrative that none of this card's own pinned sources actually
+      confirm as a dated event, and that Gutas's 1998 scholarship treats with open skepticism about
+      whether a distinct physical research academy existed at all — the machine draws legitimacy
+      from a legend its own best historiography has not endorsed, and that legend remains the
+      dominant popular framing today far more than the scholarly correction has propagated.
+    rupture_signal: A citation asserting a specific dated 832 founding of a physical, dedicated
+      research academy as settled historical fact — rather than as a hedged, contested date within
+      al-Ma'mun's 813-833 reign — in downstream scholarship, in popular reference works, or in a
+      future card's coupling to this one.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:caliphate-abbasid-administration-750
+    claim: The caliphate's own on-disk card folds this machine into its own single narrative
+      paragraph and this card's own `financed_by` coupling to it (below) names the caliphal state as
+      the active financing party, but the documented reality — Barmakid private patronage, Banu
+      Musa's own wealth paying named translators directly, merchant and military support alongside
+      the treasury — is broader than the caliphal state alone; the coupling's own single-kind label
+      understates a genuinely mixed state-and-elite financing structure that no current schema
+      surface lets this card split cleanly.
+    rupture_signal: A quantified breakdown of Abbasid-era translation patronage (caliphal treasury
+      disbursement vs. named private household spending, e.g. the Banu Musa's own documented 500
+      dinars/month to three translators) establishing which channel actually dominated by volume,
+      rather than the qualitative "state-and-elite" framing this card and Gutas both use.
+    phase: latent
+  - kind: heretic_incubation
+    counterparty: "the Toledo School of Translators (session sibling, not yet on disk;
+      machine:toledo-school-of-translators-1085)"
+    claim: The collation-revision-paid-commissioning METHOD this machine develops — not merely its
+      Arabic-language output — resurfaces, two centuries after this machine's own death, in a wholly
+      different court (Christian Castile, not a caliphate) running the translation flow in the
+      opposite direction (Arabic and the Greek science it carries, back into Latin); a later machine
+      under an unrelated civilizational logic nonetheless reproduces this machine's own operational
+      grammar.
+    rupture_signal: A documented instance of a named Toledo-school translator or patron explicitly
+      citing this machine's own translators (Hunayn ibn Ishaq's school, Thabit ibn Qurra) or method
+      as a conscious model, rather than the methodological resemblance being independently
+      convergent rather than transmitted.
+    phase: latent
+  - kind: telos_flow_contradiction
+    counterparty: "the readily available Greek/Syriac/Persian/Sanskrit corpus itself (no dedicated
+      on-disk card)"
+    claim: This machine's own telos — render the foreign learning available to the Abbasid court and
+      Arabic-reading scholarship into Arabic — depends on a finite, exhaustible input; once the bulk
+      of the available material was rendered, the flow that sustained two centuries of paid
+      translation labour had nowhere further to go, and the machine's own SUCCESS at its stated task
+      is what ends it, not any external shock or failure.
+    rupture_signal: The movement's own documented pivot "beyond translation to commentary, criticism,
+      and original contributions" as the dominant scholarly activity in Baghdad by the later tenth
+      century, rather than continued large-scale commissioning of new translations.
+    phase: resolved
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.62
+
+sources:
+  - &src-wiki-how
+    author: "Wikipedia contributors"
+    work: "House of Wisdom"
+    url: "https://en.wikipedia.org/wiki/House_of_Wisdom"
+    oldid: 1365449389
+    retrieved: "2026-09-11"
+    snapshot_sha256: "c656a9d15829543c31b12e58419d9a085dbc9bd7a8eec4bdddc47e1332b269d0"
+    confidence: 0.78
+    confidence_class: Medium-High
+    notes: "General-audience Wikipedia article; treated as a source ABOUT the popular legend and
+      about Gutas's dispute of it, not as independent confirmation of any founding event. Quotes used
+      verbatim and flagged where they carry the popular narrative rather than this card's own claim."
+  - &src-wiki-gatm
+    author: "Wikipedia contributors"
+    work: "Graeco-Arabic translation movement"
+    url: "https://en.wikipedia.org/wiki/Graeco-Arabic_translation_movement"
+    oldid: 1365930121
+    retrieved: "2026-09-11"
+    snapshot_sha256: "abb8bda2c1cabb6eb39da1b30141b70a3f5cef89bc455500cc0687482b5cde46"
+    confidence: 0.82
+    confidence_class: High
+    notes: "The dedicated article for the movement this card models (distinct from the House of
+      Wisdom institution specifically); its own periodization (mid-8th to late-10th century) is this
+      card's primary basis for t_active_start/t_active_end."
+  - &src-wiki-barmakids
+    author: "Wikipedia contributors"
+    work: "Barmakids"
+    url: "https://en.wikipedia.org/wiki/Barmakids"
+    oldid: 1373730223
+    retrieved: "2026-09-11"
+    snapshot_sha256: "6e7480dea50ecbf460be56dd25dd8f8dd44f7063f926fc68d29d42f806c9e6e0"
+    confidence: 0.78
+    confidence_class: Medium-High
+  - &src-wiki-thabit
+    author: "Wikipedia contributors"
+    work: "Thābit ibn Qurra"
+    url: "https://en.wikipedia.org/wiki/Th%C4%81bit_ibn_Qurra"
+    oldid: 1371844672
+    retrieved: "2026-09-11"
+    snapshot_sha256: "8a24a713644ed5c04bda485a04be4798026e6c0fa6afbc2b3f25d64d8d2269df"
+    confidence: 0.78
+    confidence_class: Medium-High
+  - &src-wiki-banumusa
+    author: "Wikipedia contributors"
+    work: "Banū Mūsā brothers"
+    url: "https://en.wikipedia.org/wiki/Ban%C5%AB_M%C5%ABs%C4%81_brothers"
+    oldid: 1349915893
+    retrieved: "2026-09-11"
+    snapshot_sha256: "2b92d749f88384aef1b838e52869652d07a5a03978ca45a7a285d0357ccf4594"
+    confidence: 0.78
+    confidence_class: Medium-High
+  - &src-wiki-talas
+    author: "Wikipedia contributors"
+    work: "Battle of Talas"
+    url: "https://en.wikipedia.org/wiki/Battle_of_Talas"
+    oldid: 1370590444
+    retrieved: "2026-09-11"
+    snapshot_sha256: "f3be17e796d6deab7d920ce1b84d75f05e0a20d3bc458c808e51526819d6ff8a"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Used specifically for the contested status of the Talas-prisoners papermaking legend and
+      for the better-attested 794-795 Baghdad paper mill date; not cited for anything about the
+      battle's military history."
+  - &src-wiki-sindhind
+    author: "Wikipedia contributors"
+    work: "Zij as-Sindhind"
+    url: "https://en.wikipedia.org/wiki/Zij_as-Sindhind"
+    oldid: 1364575916
+    retrieved: "2026-09-11"
+    snapshot_sha256: "5364ddc94e21bf01bc91b9894c2b0f745557e30dea714356a64d6da8f0703681"
+    confidence: 0.80
+    confidence_class: High
+  - &src-wiki-hunayn
+    author: "Wikipedia contributors"
+    work: "Hunayn ibn Ishaq"
+    url: "https://en.wikipedia.org/wiki/Hunayn_ibn_Ishaq"
+    oldid: 1355821756
+    retrieved: "2026-09-11"
+    snapshot_sha256: "403f1dc4be9cf3a33acc26e16c17c0ac730a45e543c4a8778c83dc3f7d07b2bf"
+    confidence: 0.80
+    confidence_class: High
+  - &src-wiki-gutas-bio
+    author: "Wikipedia contributors"
+    work: "Dimitri Gutas"
+    url: "https://en.wikipedia.org/wiki/Dimitri_Gutas"
+    oldid: 1340377905
+    retrieved: "2026-09-11"
+    snapshot_sha256: "b24cd1ac9a14cf3aa2427a3861d0e299adac50740720f5a4318634ff2a48d039"
+    confidence: 0.72
+    confidence_class: Medium-High
+    notes: "Author-credentials source only (Yale Arabist, PhD Yale 1974 under Franz Rosenthal); no
+      substantive claim on this card rests on this citation alone."
+  - &src-doi-gutas1998
+    author: "Gutas, Dimitri"
+    work: "Greek Thought, Arabic Culture: The Graeco-Arabic Translation Movement in Baghdad and
+      Early 'Abbasaid Society (2nd-4th/8th-10th centuries)"
+    year: 1998
+    doi: "10.4324/9780203017432"
+    url: "https://doi.org/10.4324/9780203017432"
+    archive_url: "https://web.archive.org/web/20191116000016/https://www.taylorfrancis.com/books/9780203017432"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "f8fa3852ba194329cd06560057b1b393eeb0f6b43629574d0cfe2f7c34770cbb"
+    confidence: 0.88
+    confidence_class: High
+    notes: "Publisher (Taylor & Francis / Routledge) landing page, live URL blocked (HTTP 403),
+      snapshotted via the automatic Wayback fallback. Confirms the book's own scope statement
+      ('From the middle of the eighth century to the tenth century...') and table of contents.
+      Deeper page-level claims from the book's actual argument (the Sasanian-bureau/private-
+      patronage thesis attributed in `description`) rest on the print monograph itself, cited
+      separately below and marked [CANON-framing; EXTRAP-threshold] rather than [CANON], since they
+      go beyond what this landing page states verbatim."
+  - &src-gutas1998-print
+    author: "Gutas, Dimitri"
+    work: "Greek Thought, Arabic Culture: The Graeco-Arabic Translation Movement in Baghdad and
+      Early 'Abbasaid Society (2nd-4th/8th-10th centuries)"
+    year: 1998
+    confidence: 0.85
+    confidence_class: High
+    notes: "Print monograph (Routledge, London and New York; 248 pages per the publisher's own DOI
+      landing page above). Page-level citation not available from this session's tooling; chapters
+      1 ('The Background of the Translation Movement: Material, Human, and Cultural Resources'), 3-4
+      ('Al-Mahdi and His Sons' / 'Al-Ma'mun: Domestic and Foreign Policies') and 6 ('Patrons,
+      Translators, Translations') per the book's own table of contents are the chapters this card's
+      [CANON-framing; EXTRAP-threshold] claims about broad, multiply-financed patronage and a
+      Sasanian-derived (not purpose-built research-academy) institutional model draw on. No figure on
+      this card rests on this citation alone; every quantitative or dated claim attributed to Gutas
+      elsewhere on this card is instead drawn from the pinned House of Wisdom Wikipedia snapshot,
+      which paraphrases the same 1998 book's dispute of the House of Wisdom's institutional form."
+  - &src-rosenthal1975
+    author: "Rosenthal, Franz"
+    work: "The Classical Heritage in Islam"
+    year: 1975
+    confidence: 0.75
+    confidence_class: Medium-High
+    notes: "Print monograph (Routledge & Kegan Paul, London; English translation of Das Fortleben der
+      Antike im Islam, 1965). Standard general reference for the transmission of Greek/Hellenistic
+      learning into the Islamic world; not fetched this session, no stable URL/DOI — leaving pin
+      fields unset per guide §B.4.1. Used only as secondary corroboration for the general
+      characterization of the movement's breadth across disciplines; no figure on this card rests on
+      it alone."
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal   # the machine IS the translation-labour-and-patronage process; the
+                            # manuscripts, paper, and translator households are its substrate and
+                            # inputs, not the machine itself — matches lxx-septuagint's own reasoning
+                            # for a text-production-and-transmission complex
+substrate:
+  - corporeal    # physical Greek/Syriac/Sanskrit source manuscripts in, physical Arabic manuscripts
+                 # out; paper production and scribal copying/binding labour
+  - social       # [STUB-substrate-enum-gap] proxy for missing `institutional`; the multi-household,
+                 # multi-patron translator community (Hunayn's school, the Banu Musa circle, the
+                 # Barmakid court) as the translating and financing body
+  - semiotic     # the source languages (Greek, Syriac, Persian, Sanskrit), the target Arabic, and
+                 # the coined technical vocabulary the movement's method produces
+  - cognitive    # translation as interpretive, comparative labour — Hunayn's own quoted collation-
+                 # and-revision method is explicitly a cognitive/editorial practice, not rote copying
+plasticity: plastic   # no fixed institutional form across two centuries — patronage shifts between
+                      # caliphal treasury (al-Mansur, al-Rashid, al-Ma'mun), private courtier wealth
+                      # (Barmakids until their 803 fall), and independently wealthy patrons (Banu
+                      # Musa); Gutas's own broader argument is precisely that this was never one
+                      # fixed building or bureau
+has_interiority: true   # Hunayn's own documented, reflective collation-and-revision method (quoted
+                        # in full in WHAT THIS MACHINE IS above) is an explicit, self-described
+                        # quality-control practice applied consistently across his output — a
+                        # genuine self-monitoring apparatus, unlike lxx-septuagint's own
+                        # has_interiority=false (no single editorial body held that machine's output
+                        # to one standard); here Hunayn's school demonstrably did, for its own output
+actant_type: organization
+mode_set:
+  - TEC   # the translation-and-revision method itself as the machine's core technical activity
+  - ORG   # patron-organized, paid-commissioning structure (caliphal, Barmakid, Banu Musa households)
+  - ATT   # the prestige-and-patronage intellectual economy Ptolemy-II-style courts of the era ran on
+          # (per the caliphate card's own use of ATT for "Bayt al-Hikma translation movement")
+gravitational_weight: 0.66   # historiographically heavy (transmitted the bulk of the surviving
+                             # classical scientific corpus into a living tradition; "the largest
+                             # single translation enterprise in pre-modern history" per the
+                             # caliphate card's own characterization) but structurally lighter than
+                             # the caliphal state itself — no army, no territory, no independent
+                             # coercive apparatus of its own
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM   # copied from machine:caliphate-abbasid-administration-750's own on-disk value
+phase_in_parent: dawn   # MM-Dawn: matches caliphate-abbasid-administration-750's own phase_in_parent
+                        # (both are pre-1200 CE machinery predating MM-canonical periodization)
+world_machine_phase: dawn
+pace_layer: culture   # PRIMARY: scientific/scholarly-linguistic corpus formation; the patronage and
+                      # financing question (state vs. elite, contested in the coupling_divergence
+                      # tension above) is secondary and encoded in landscape_pressure below —
+                      # governance and commerce both feed this machine but do not define its own
+                      # operative logic, which is textual-cognitive production
+regime: complex   # NOT this cluster's usual complicated default: the sources are explicit that
+                  # financing, siting, and staffing were distributed across caliphal treasury,
+                  # Barmakid household, and Banu Musa household, with no single body holding the
+                  # whole two-century, multi-language, multi-discipline effort to one standard —
+                  # matches lxx-septuagint's own justification for the same deviation, and directly
+                  # tracks Gutas's own argument that this was never one institution
+machine_lifespan: 200   # HONEST: 950 - 750 = 200. Well clear of the 2026-09-10 floor patch's
+                        # minimum of 1; not inflated or rounded.
+motor: pull   # MM canonical; the caliphal-and-elite telos of Progress/prestige through accumulated
+             # foreign learning, not an independent DM-style push force
+heavy_or_light: heavy_light_asymmetric   # HEAVY in capital and political backing (state treasury,
+                                         # observatory construction, salaried translators at ~500
+                                         # dinars/month) but LIGHT in fixed institutional form — no
+                                         # single standing bureaucratic apparatus survives the
+                                         # patronage that funded it at any given moment, per Gutas's
+                                         # own reading; the asymmetry IS the fragility this card's
+                                         # dispatch brief specifies
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Competence scarcity: genuinely trilingual (Greek/Syriac/Arabic) or bilingual
+      (Sanskrit/Arabic) translators are rare, so the volume of possible translation is capped by
+      available personnel, not by patron willingness to pay — Thabit ibn Qurra's own trilingual
+      fluency is explicitly what made him valuable to the Banu Musa"
+    target_regimes: ["translator-labour-supply", "translation-output-volume"]
+    intensity: 0.70
+    pace_layer: culture
+    polity_scope: regional
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Paper's progressively wider Central Asian and then Baghdad-local manufacture (the first
+      Baghdad paper mill, 794-795) easing the material cost of producing and circulating manuscript
+      copies, independent of the contested Talas-prisoners legend"
+    target_regimes: ["manuscript-production-cost", "corpus-circulation"]
+    intensity: 0.55
+    pace_layer: infrastructure
+    polity_scope: regional
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Patronage volatility: courtier and caliphal favour could reverse abruptly, leaving
+      individual translation households without support — the Barmakid family's own 803 fall from
+      favour and imprisonment is the clearest documented instance"
+    target_regimes: ["patron-continuity", "translator-household-funding"]
+    intensity: 0.60
+    pace_layer: governance
+    polity_scope: regional
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Diminishing returns as the readily available Greek/Syriac/Persian/Sanskrit corpus was
+      progressively exhausted, shifting scholarly energy from translation commissioning toward
+      original commentary and research — the mechanism behind this card's own TERMINATION"
+    target_regimes: ["untranslated-corpus-availability", "translator-employment-model"]
+    intensity: 0.75
+    pace_layer: culture
+    polity_scope: regional
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# pressure_response, transition_pathway, and collapse_mode are all deliberately left UNSET — see
+# TERMINATION in `description` above. None of the closed enum members on any of the three fields
+# names a machine whose activity ends because its own bounded task is complete, rather than because
+# it failed, was destroyed, reorganized, or was pushed off-course by external pressure. This is a
+# standing v0.2 surface (see the authoring report).
+geels_level: regime   # not niche: over two centuries this machine reshaped the entire scientific and
+                      # philosophical vocabulary of a civilization-scale Arabic-reading intellectual
+                      # regime, not a single localized innovation
+
+# ---- §3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_commercial   # matches machine:caliphate-abbasid-administration-750's
+                                           # own choice — same era, same region, same TEP framing
+tep_paradigm_contested: false
+secular_cycle_phase: integrative   # across its own 750-950 run the corpus steadily accumulated
+                                   # (early medicine/astronomy/mathematics, then philosophy, then the
+                                   # Sindhind and further Greek material) up to completing its own
+                                   # founding task — not a disintegrative trajectory, matching
+                                   # lxx-septuagint's own reasoning for the identical pick
+wallerstein_position_geographic: core   # Baghdad = core of the medieval Islamicate world-system,
+                                        # matching the caliphate card's own classification
+wallerstein_position_functional: core   # peak period (750-861): a prestige, state-and-elite-financed
+                                        # core activity of the empire
+wallerstein_position_trajectory:
+  - [750, core]
+  - [861, semi_periphery]   # [CANON] "considerably declined under the reign of al-Mutawakkil (r.
+                            # 847-861)... The caliph was not interested in science and moved away
+                            # from rationalism, seeing the spread of Greek philosophy as
+                            # anti-Islamic." [House of Wisdom, Wikipedia, retrieved 2026-09-11] —
+                            # state patronage's functional centrality genuinely declines here, though
+                            # private/elite and existing translator-lineage activity continued
+artifact_type_in_2026: historical   # dead as a translation industry; the corpus it produced survives
+                                    # only as transmitted, mediated scholarly heritage (via later
+                                    # Arabic science, and via Toledo-era Latin translation), not as
+                                    # anything this card's own machine continues to operate
+# collapse_mode deliberately left UNSET — see TERMINATION in `description` above.
+
+# ---- §3.7 temporal ----
+t_emerge: 661   # [CANON] the earliest attested use of the "Bayt al-Hikma" NAME, an Umayyad-era
+                # precedent under Muawiyah I (r. 661-680) for a Damascus book collection — NOT the
+                # same machine as the Abbasid-era translation industry this card models (which
+                # begins at t_active_start below); see THE 832 LEGEND in `description` for why this
+                # distinction matters
+t_active_start: 750   # [CANON] the Abbasid revolution and the movement's own beginning, per
+                      # "the mid-eighth century" in the Graeco-Arabic translation movement's own
+                      # periodization; matches machine:caliphate-abbasid-administration-750's own
+                      # t_active_start
+t_active_end: 950   # CONTESTED, not a settled date: the movement's own source hedges "the late
+                    # tenth century" (i.e., toward 1000) as its closing point; this card's own
+                    # working marker sits inside that hedge, per the dispatch brief's own span
+                    # (~750-~950) and per this card's own reading of the demand-exhaustion mechanism
+                    # in TERMINATION above. Isolated later translation and commentary activity (e.g.
+                    # around the Baghdad Aristotelian circle of Matta ibn Yunus, d. 940) continued
+                    # into the very late 10th century without contradicting this working marker.
+
+# ---- §3.9 lineage ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+class_parent_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.15   # LOW: this machine holds no independent territory of its own —
+                                   # it operates inside the existing caliphal court and household
+                                   # patronage structures in Baghdad — but slightly above
+                                   # lxx-septuagint's 0.08 because there IS a real, if institutionally
+                                   # disputed, physical locus (the Baghdad court/library complex)
+delanda_coding: 0.58   # MODERATE-HIGH: the translation METHOD itself (collation of multiple source
+                       # manuscripts, revision against earlier faulty translations, a coined
+                       # technical vocabulary) is a genuinely codified, explicitly self-described
+                       # rule-set per Hunayn's own quoted methodology, though patronage and siting
+                       # were themselves uncoded and shifting
+black_box_depth: 2   # patron (caliph, Barmakid household, or Banu Musa household) -> translator
+                     # circle (e.g. Hunayn + son Ishaq + nephew Hubaysh; or Thabit under Banu Musa
+                     # sponsorship) — a shallow, two-tier structure, not a deep multi-tier
+                     # bureaucracy; contrast the caliphate card's own black_box_depth=4
+purification_index: null   # no strong ritual/boundary-purity axis for a translation-and-patronage
+                           # process; the one purity-adjacent question in the sources (whether Greek
+                           # philosophy was religiously suspect) belongs to the mihna/al-Mutawakkil
+                           # dynamic already carried on the caliphate card and in this card's own
+                           # wallerstein_position_trajectory, not to this card's own operation
+double_click_error: false   # represents the actual translation-labour-and-patronage machine, not
+                            # merely the literal manuscripts it produced (which are a separate,
+                            # still-extant artifact set — see TERMINATION in `description`)
+opp_strength: 0.30   # LOW-MODERATE, deliberately: the very point of THE 832 LEGEND and WHAT THIS
+                     # MACHINE IS above is that this was NOT one obligatory-passage-point institution
+                     # — multiple patrons, multiple translator households operated with real
+                     # independence from one another (the Banu Musa's own household funding runs
+                     # alongside, not through, direct caliphal disbursement)
+dynamics_model: hybrid
+
+# ---- state variables (card-level; representative of the movement's peak, c. 813-861) ----
+state_variables:
+  - name: mutual_intelligibility
+    value: 0.75
+    unit: fraction
+    note: "The machine's own output: rendering Greek/Syriac/Persian/Sanskrit scientific and
+      philosophical learning legible to an Arabic-reading court and scholarly class. Not 1.0: Hunayn
+      ibn Ishaq's own quoted testimony shows early translations (including his own youthful attempts)
+      were routinely 'faulty' and required later revision, so intelligibility was achieved iteratively
+      across the movement's own two-century run, not uniformly from the outset."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-hunayn, *src-wiki-gatm]
+    wave_source: wave0-mm
+  - name: narrative_coherence
+    value: 0.55
+    unit: fraction
+    note: "MODERATE, not high: strong under al-Ma'mun's own personally-invested patronage and
+      Mu'tazili rationalist framing (813-847), but the narrative that Greek philosophy was compatible
+      with, rather than a threat to, Islamic orthodoxy was itself contested and reversed under
+      al-Mutawakkil (847-861) — see wallerstein_position_trajectory above."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources: [*src-wiki-how]
+    wave_source: wave0-mm
+  - name: fiat_progress_credibility
+    value: 0.45
+    unit: fraction
+    note: "MODERATE: the movement projects a Progress-adjacent narrative of accumulating and
+      surpassing prior civilizations' learning within the Islamicate world-system (matching
+      machine:caliphate-abbasid-administration-750's own 0.48 for the same underlying phenomenon),
+      but grounded in a caliphal-Islamic framework rather than Enlightenment Progress; [EXTRAP], no
+      direct period measurement exists."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources: [*src-wiki-how]
+    wave_source: wave0-mm
+  - name: excess_complexity_index
+    value: 0.55
+    unit: normalized_index
+    note: "MODERATE-HIGH: multiple source languages (Greek, Syriac, Persian, Sanskrit), multiple
+      disciplines (medicine, mathematics, astronomy, philosophy), multiple simultaneously-operating
+      patron households with no single coordinating standard — directly tracks the same
+      decentralization Gutas's broader argument attributes to the movement as a whole."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources: [*src-wiki-gatm, *src-gutas1998-print]
+    wave_source: wave0-mm
+  - name: opp_strength
+    value: 0.30
+    unit: fraction
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    sources: [*src-gutas1998-print]
+    wave_source: wave1-latour
+  - name: delanda_territorialization
+    value: 0.15
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources: [*src-wiki-how]
+    wave_source: wave1-delanda
+  - name: delanda_coding
+    value: 0.58
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-hunayn]
+    wave_source: wave1-delanda
+  - name: black_box_depth
+    value: 2
+    unit: count
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources: [*src-wiki-banumusa, *src-wiki-hunayn]
+    wave_source: wave1-bryant
+  - name: gravitational_weight
+    value: 0.66
+    unit: fraction
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources: [*src-wiki-how]
+    wave_source: wave1-bryant
+  - name: machine_lifespan
+    value: 200
+    unit: years
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-gatm]
+    wave_source: wave0-mm
+  - name: throughput_intensity_index
+    value: 0.68
+    unit: normalized_index
+    note: "Within-corpus ranking (NOT Chaisson's erg/s/g energy_rate_density — §9.4 split,
+      2026-09-10), authored by comparison with this session's named siblings: HIGH relative to
+      machine:lxx-septuagint-jewish-greek-3bc (a single community translating one fixed corpus of its
+      own scripture once, over ~118 years) because this machine renders a far broader, multi-
+      language, multi-discipline corpus across roughly twice the timespan with paid, professionalized
+      translator households; lower than a hypothetical purely-state-run bureau would be, because
+      Gutas's own broader reading (see THE 832 LEGEND) is that output was genuinely distributed
+      across multiple independent patron households rather than concentrated through one throughput
+      channel."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources: [*src-gutas1998-print, *src-wiki-gatm]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- inputs ----
+inputs:
+  - name: "Greek (and Syriac-mediated) scientific and philosophical manuscripts acquired by embassy,
+      purchase, and conquest from Byzantine territory"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "House of Wisdom", url: "https://en.wikipedia.org/wiki/House_of_Wisdom", oldid: 1365449389, retrieved: "2026-09-11", snapshot_sha256: "c656a9d15829543c31b12e58419d9a085dbc9bd7a8eec4bdddc47e1332b269d0", quoted_span: "Ptolemy's Almagest was claimed as a condition for peace by al-Ma'mun after a war between the Abbasids and the Eastern Roman Empire", confidence: 0.82}
+  - name: "Sanskrit astronomical material (the Brāhmasphuṭasiddhānta / Zij as-Sindhind) brought from
+      India to al-Mansur's court"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Zij as-Sindhind", url: "https://en.wikipedia.org/wiki/Zij_as-Sindhind", oldid: 1364575916, retrieved: "2026-09-11", snapshot_sha256: "5364ddc94e21bf01bc91b9894c2b0f745557e30dea714356a64d6da8f0703681", quoted_span: "brought in the early 770s AD to the court of Caliph al-Mansur in Baghdad from India", confidence: 0.82}
+  - name: "Trilingual/bilingual translator labour (Greek-Syriac-Arabic; Sanskrit-Arabic) — a
+      genuinely scarce competence, not a fungible commodity"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Wikipedia contributors", work: "Thābit ibn Qurra", url: "https://en.wikipedia.org/wiki/Th%C4%81bit_ibn_Qurra", oldid: 1371844672, retrieved: "2026-09-11", snapshot_sha256: "8a24a713644ed5c04bda485a04be4798026e6c0fa6afbc2b3f25d64d8d2269df", quoted_span: "Due to him being trilingual, Thābit was able to have a major role during the Graeco-Arabic translation movement.", confidence: 0.80}
+  - name: "Paper, progressively displacing papyrus as the material substrate for manuscript
+      production and circulation"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null   # [STUB-commodity-enum-gap]: paper has no Commodity enum member
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Battle of Talas", url: "https://en.wikipedia.org/wiki/Battle_of_Talas", oldid: 1370590444, retrieved: "2026-09-11", snapshot_sha256: "f3be17e796d6deab7d920ce1b84d75f05e0a20d3bc458c808e51526819d6ff8a", quoted_span: "It was only after the first paper mill was built in Baghdad in 794–795 that paper was manufactured throughout the Islamic world and paper started to replace papyrus.", confidence: 0.80}
+  - name: "State treasury and private courtier/elite capital (caliphal disbursement; Barmakid
+      household wealth; Banu Musa household wealth; merchant and military support) — CONTESTED
+      relative weighting, see coupling_divergence tension"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]: mixed patronage capital has no clean Commodity fit
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Banū Mūsā brothers", url: "https://en.wikipedia.org/wiki/Ban%C5%AB_M%C5%ABs%C4%81_brothers", oldid: 1349915893, retrieved: "2026-09-11", snapshot_sha256: "2b92d749f88384aef1b838e52869652d07a5a03978ca45a7a285d0357ccf4594", quoted_span: "Of the translators, three were paid about 500 dinars a month.", confidence: 0.80}
+      - {author: "Wikipedia contributors", work: "Barmakids", url: "https://en.wikipedia.org/wiki/Barmakids", oldid: 1373730223, retrieved: "2026-09-11", snapshot_sha256: "6e7480dea50ecbf460be56dd25dd8f8dd44f7063f926fc68d29d42f806c9e6e0", quoted_span: "The Barmakids translated Sanskrit astronomy, medicine, and mathematics into Arabic.", confidence: 0.78}
+
+# ---- outputs ----
+outputs:
+  - name: "The Arabic Galen/Hippocrates medical corpus, principally via Hunayn ibn Ishaq's school"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Hunayn ibn Ishaq", url: "https://en.wikipedia.org/wiki/Hunayn_ibn_Ishaq", oldid: 1355821756, retrieved: "2026-09-11", snapshot_sha256: "403f1dc4be9cf3a33acc26e16c17c0ac730a45e543c4a8778c83dc3f7d07b2bf", quoted_span: "In his lifetime, ibn Ishaq translated countless works, including Plato's Timaeus, Aristotle's Metaphysics, and the Old Testament, into Syriac and Arabic.", confidence: 0.82}
+  - name: "The Arabic Euclid/Apollonius/Archimedes/Ptolemy mathematical-astronomical corpus,
+      principally via Thabit ibn Qurra's revisions and translations"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Thābit ibn Qurra", url: "https://en.wikipedia.org/wiki/Th%C4%81bit_ibn_Qurra", oldid: 1371844672, retrieved: "2026-09-11", snapshot_sha256: "8a24a713644ed5c04bda485a04be4798026e6c0fa6afbc2b3f25d64d8d2269df", quoted_span: "Thābit translated from Greek into Arabic works by Apollonius of Perga, Archimedes, Euclid and Ptolemy.", confidence: 0.80}
+  - name: "The Arabic Sindhind zij (astronomical tables) derived from Brahmagupta's Sanskrit
+      astronomy, incorporated into subsequent Arabic zijs including al-Khwarizmi's"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Wikipedia contributors", work: "Zij as-Sindhind", url: "https://en.wikipedia.org/wiki/Zij_as-Sindhind", oldid: 1364575916, retrieved: "2026-09-11", snapshot_sha256: "5364ddc94e21bf01bc91b9894c2b0f745557e30dea714356a64d6da8f0703681", quoted_span: "This is the first of many Arabic zijs based on the Indian astronomical methods known as the Sindhind.", confidence: 0.80}
+  - name: "A documented collation-revision translation method (multiple source manuscripts collated,
+      earlier faulty translations corrected, a coined technical vocabulary) — a transferable
+      practice, not only a text output"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Hunayn ibn Ishaq", url: "https://en.wikipedia.org/wiki/Hunayn_ibn_Ishaq", oldid: 1355821756, retrieved: "2026-09-11", snapshot_sha256: "403f1dc4be9cf3a33acc26e16c17c0ac730a45e543c4a8778c83dc3f7d07b2bf", quoted_span: "I collated these manuscripts and produced a single correct copy. Next I collated the Syriac text with it and corrected it. I am in the habit of doing this with everything I translate.", confidence: 0.85}
+
+target: >-
+  Render the accumulated Greek (and Syriac, Persian, Sanskrit) scientific and philosophical corpus
+  available to the Abbasid court and its elite patrons into Arabic, using paid trilingual translator
+  households and a documented collation-and-revision method; produce a durable Arabic scientific and
+  philosophical vocabulary — NOT, per THE 832 LEGEND above, to enact one royally-commissioned
+  founding event in a single year, and not to found a permanent teaching institution of its own (see
+  DISTINCT FROM machine:shariah-madrasah-system-class above).
+
+# ---- intra-era couplings (MM <-> MM; both this card and every listed target are parent_machine: MM) ----
+couplings:
+  - id: coupling:bayt-al-hikma-financed-by-caliphate-abbasid
+    target_id: machine:caliphate-abbasid-administration-750   # ON DISK; MM; t_start=750, t_end=1258
+    kind: financed_by   # inverse-named, self-evident direction (this card financed_by the target);
+                        # NOT in DIRECTION_SENSITIVE_COUPLING_KINDS, no relation_direction needed —
+                        # represents the STATE share of a genuinely mixed state-and-elite financing
+                        # structure; the private (Barmakid, Banu Musa) share has no separate on-disk
+                        # machine card to couple to and is carried in prose and in the
+                        # coupling_divergence tension above instead
+    strength: 0.70
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.68
+    causal_kind: structural
+    temporal_window: [750, 950]   # family-1 concurrent-interaction kind; two-sided check:
+                                  # max(750,750)=750 <= 750; min(950,1258)=950 >= 950. Full span of
+                                  # this card's own 750-950 run, reflecting continuous (if declining
+                                  # after 861 — see wallerstein_position_trajectory) state financing
+                                  # across the whole period, not only the al-Ma'mun peak.
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:bayt-al-hikma-sourced-from-byzantine-imperial
+    target_id: machine:byzantine-imperial-administration-330   # ON DISK; MM; t_start=330, t_end=1453
+    kind: sourced_from   # inverse-named (this card sourced_from the target); the source of the bulk
+                         # of the Greek-language manuscripts this machine's own translators worked
+                         # from, by embassy, treaty condition, and direct manuscript-buying trips
+    strength: 0.60
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    causal_kind: structural
+    temporal_window: [813, 901]   # two-sided check: max(750,330)=750 <= 813; min(950,1453)=950 >=
+                                  # 901. Bounded to al-Ma'mun's reign start (813, the Almagest-as-
+                                  # peace-condition episode and the documented sending of expeditions
+                                  # "to Constantinople") through Thabit ibn Qurra's death (901), the
+                                  # best-attested span of active Byzantine-sourced manuscript
+                                  # acquisition in this card's own pinned sources.
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:bayt-al-hikma-sourced-from-hindu-brahmin-vedic
+    target_id: machine:hindu-brahmin-vedic-system-class   # ON DISK; MM; t_start=-900, t_end=null
+    kind: sourced_from   # a real but narrower channel alongside the dominant Greek/Byzantine one —
+                         # see INDIAN INPUT in `description` above
+    strength: 0.35
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [773, 830]   # two-sided check: max(750,-900)=750 <= 773; min(950,null)=950 >=
+                                  # 830. Bounded to the Sindhind's own documented arrival "in the
+                                  # early 770s" through its incorporation into subsequent Arabic zijs
+                                  # including al-Khwarizmi's (fl. early 9th century, active by ~830).
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- cross-era couplings (MM -> DM/LM) ----
+# This card's parent_machine is MM throughout its ~750-~950 run, which carries no cross-era floor
+# (unlike DM >=1 / LM >=3 per guide §B.3), so zero is structurally valid. No on-disk DM/LM card's
+# t_active_start falls within or before this window; see "DECLINED CROSS-ERA COUPLINGS" in
+# description for the per-candidate reasoning (including why the two natural structural_homology
+# comparanda — the Septuagint and Toledo — are same-era MM cards, not genuine cross-era targets).
+cross_era_couplings: []
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot-bayt-al-hikma-formation-750-813
+    era: MM
+    phase: dawn
+    year_range: [750, 813]
+    year_uncertainty: 15
+    regime: complicated   # the EARLIEST phase is closer to tractable: al-Mansur's own palace
+                          # library, modeled on a single precedent (the Sasanian Imperial Library),
+                          # before the multi-patron decentralization of the al-Ma'mun-onward peak
+    state_variables:
+      - {name: narrative_coherence, value: 0.50, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [*src-wiki-how], wave_source: wave0-mm}
+      - {name: delanda_coding, value: 0.45, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [*src-wiki-how], wave_source: wave1-delanda}
+      - {name: mutual_intelligibility, value: 0.55, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.40, sources: [*src-wiki-gatm], wave_source: wave0-mm}
+    throughputs:
+      - name: "al-Mansur's palace library founded, modeled on the Sasanian Imperial Library; early
+          translation concerning mainly medicine, mathematics and astronomy"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 762
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - {author: "Wikipedia contributors", work: "House of Wisdom", url: "https://en.wikipedia.org/wiki/House_of_Wisdom", oldid: 1365449389, retrieved: "2026-09-11", snapshot_sha256: "c656a9d15829543c31b12e58419d9a085dbc9bd7a8eec4bdddc47e1332b269d0", quoted_span: "al-Mansur founded a palace library modeled after the Sasanian Imperial Library, and provided economic and political support to the intellectuals working there", confidence: 0.80}
+      - name: "The Sindhind (Brahmagupta's astronomy) brought to al-Mansur's court from India and
+          commissioned for Arabic translation"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 773
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Zij as-Sindhind", url: "https://en.wikipedia.org/wiki/Zij_as-Sindhind", oldid: 1364575916, retrieved: "2026-09-11", snapshot_sha256: "5364ddc94e21bf01bc91b9894c2b0f745557e30dea714356a64d6da8f0703681", quoted_span: "Al-Mansur requested an Arabic translation, from the Sanskrit, of Brahmagupta's Brāhmasphuṭasiddhānta.", confidence: 0.80}
+    coupling_strengths:
+      coupling:bayt-al-hikma-financed-by-caliphate-abbasid: 0.60
+      coupling:bayt-al-hikma-sourced-from-hindu-brahmin-vedic: 0.45
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    sources: [*src-wiki-how, *src-wiki-sindhind]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-bayt-al-hikma-peak-813-861
+    era: MM
+    phase: dawn
+    year_range: [813, 861]
+    year_uncertainty: 8
+    regime: complex   # peak decentralization: al-Ma'mun's own state investment (observatory,
+                      # expeditions to Byzantium) running alongside Banu Musa and other private
+                      # household patronage simultaneously, per Gutas's own broader reading
+    state_variables:
+      - {name: narrative_coherence, value: 0.72, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-how], wave_source: wave0-mm}
+      - {name: mutual_intelligibility, value: 0.82, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-hunayn], wave_source: wave0-mm}
+      - {name: opp_strength, value: 0.38, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [*src-gutas1998-print], wave_source: wave1-latour}
+      - {name: excess_complexity_index, value: 0.68, unit: normalized_index, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-gatm], wave_source: wave0-mm}
+    throughputs:
+      - name: "First astronomical observatory in the Islamic world constructed in Baghdad under
+          al-Ma'mun; Byzantine embassy manuscript acquisition (the Almagest peace-condition episode)"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 828
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Wikipedia contributors", work: "House of Wisdom", url: "https://en.wikipedia.org/wiki/House_of_Wisdom", oldid: 1365449389, retrieved: "2026-09-11", snapshot_sha256: "c656a9d15829543c31b12e58419d9a085dbc9bd7a8eec4bdddc47e1332b269d0", quoted_span: "The creation of the first astronomical observatory in the Islamic world was ordered by Caliph al-Ma'mun in 828 in Baghdad.", confidence: 0.82}
+      - name: "Hunayn ibn Ishaq's paid translator school (self, son Ishaq, nephew Hubaysh) at peak
+          productivity; Banu Musa's own household paying translators directly"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 850
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Wikipedia contributors", work: "Banū Mūsā brothers", url: "https://en.wikipedia.org/wiki/Ban%C5%AB_M%C5%ABs%C4%81_brothers", oldid: 1349915893, retrieved: "2026-09-11", snapshot_sha256: "2b92d749f88384aef1b838e52869652d07a5a03978ca45a7a285d0357ccf4594", quoted_span: "Of the translators, three were paid about 500 dinars a month.", confidence: 0.80}
+    coupling_strengths:
+      coupling:bayt-al-hikma-financed-by-caliphate-abbasid: 0.82
+      coupling:bayt-al-hikma-sourced-from-byzantine-imperial: 0.68
+    class_agency_delta:
+      Caliph-Private-Patrons: -0.30   # state and private-household financing genuinely co-existed at
+                                      # this peak, with private wealth (Banu Musa) increasingly able
+                                      # to sponsor translators directly rather than only through the
+                                      # caliphal treasury
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.68
+    sources: [*src-wiki-how, *src-wiki-banumusa, *src-wiki-thabit]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-bayt-al-hikma-exhaustion-861-950
+    era: MM
+    phase: dawn
+    year_range: [861, 950]
+    year_uncertainty: 20
+    regime: complex
+    state_variables:
+      - {name: narrative_coherence, value: 0.35, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [*src-wiki-how], wave_source: wave0-mm}
+      - {name: excess_complexity_index, value: 0.45, unit: normalized_index, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [*src-wiki-gatm], wave_source: wave0-mm}
+      - {name: opp_strength, value: 0.18, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.40, sources: [*src-gutas1998-print], wave_source: wave1-latour}
+    throughputs:
+      - name: "State patronage declines sharply under al-Mutawakkil's literalist turn; Thabit ibn
+          Qurra becomes court astronomer under al-Mu'tadid (892-902) as translation activity
+          increasingly runs through individual scholar-patron relationships rather than large-scale
+          state commissioning"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 892
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "House of Wisdom", url: "https://en.wikipedia.org/wiki/House_of_Wisdom", oldid: 1365449389, retrieved: "2026-09-11", snapshot_sha256: "c656a9d15829543c31b12e58419d9a085dbc9bd7a8eec4bdddc47e1332b269d0", quoted_span: "considerably declined under the reign of al-Mutawakkil (r. 847–861)", confidence: 0.80}
+      - name: "The available secular Greek/Syriac/Persian/Sanskrit corpus substantially rendered;
+          scholarly focus shifts to commentary, criticism, and original contribution rather than new
+          translation commissioning"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 950
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Wikipedia contributors", work: "Graeco-Arabic translation movement", url: "https://en.wikipedia.org/wiki/Graeco-Arabic_translation_movement", oldid: 1365930121, retrieved: "2026-09-11", snapshot_sha256: "abb8bda2c1cabb6eb39da1b30141b70a3f5cef89bc455500cc0687482b5cde46", quoted_span: "As Arabic became the principal scholarly language of the empire, the focus shifted beyond translation to commentary, criticism, and original contributions in philosophy, medicine, mathematics, and astronomy.", confidence: 0.82}
+    coupling_strengths:
+      coupling:bayt-al-hikma-financed-by-caliphate-abbasid: 0.42
+      coupling:bayt-al-hikma-sourced-from-byzantine-imperial: 0.20
+    class_agency_delta:
+      Original-Scholarship-Translation: 0.55   # agency shifts decisively toward original
+                                                # commentary/research and away from new-translation
+                                                # commissioning as the available corpus is exhausted
+    pace_layer_mismatch_stress: true   # culture-pace scholarly activity (commentary, original
+                                       # research) has outrun the governance-pace patronage model
+                                       # (translation commissioning) that built the corpus it now
+                                       # works from
+    regime_fragility_counter: 4
+    archetype_distribution:
+      continuation: 0.15
+      collapse: 0.05
+      disciplined: 0.15
+      transformation: 0.65
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources: [*src-wiki-how, *src-wiki-gatm, *src-wiki-thabit]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Hunayn ibn Ishaq (809-873) and his translator school (son Ishaq ibn Hunayn, nephew
+      Hubaysh ibn al-Hasan)"
+    t_active_start: 830
+    t_active_end: 873
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      "Sheikh of the Translators," fluent in Arabic, Syriac, Greek and Persian. Translated the bulk
+      of the Galenic medical corpus and much of Plato and Aristotle, largely via Syriac intermediary
+      texts revised against Greek originals. His own quoted testimony (see WHAT THIS MACHINE IS in
+      `description`) is this card's primary source for the movement's documented collation-and-
+      revision method. Worked with his son Ishaq and nephew Hubaysh as a multi-generational
+      household translation practice, continuing past Hunayn's own 873 death through Ishaq's own
+      career.
+  - instance_id: null
+    name: "The Banu Musa brothers (Muhammad, Ahmad, al-Hasan ibn Musa ibn Shakir), private
+      independently wealthy patrons"
+    t_active_start: 813
+    t_active_end: 873
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Orphaned sons of astronomer Musa ibn Shakir, raised under al-Ma'mun's own guardianship and
+      enrolled at the House of Wisdom, but operating with substantial independent wealth of their
+      own: sent agents to Byzantium (and travelled there themselves) to acquire Greek manuscripts,
+      and paid named translators directly (three at roughly 500 dinars a month, per this card's own
+      pinned source). Recruited Thabit ibn Qurra. Authored original works themselves (the Book of
+      Ingenious Devices; the Book on the Measurement of Plane and Spherical Figures), illustrating
+      that this machine's patrons were also producers, not merely financiers.
+  - instance_id: null
+    name: "Thabit ibn Qurra (826 or 836-901), trilingual Sabian translator and later court astronomer"
+    t_active_start: 850
+    t_active_end: 901
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      A Sabian from Harran (Upper Mesopotamia), fluent in Syriac, Greek, and Arabic; recruited by
+      Muhammad ibn Musa (Banu Musa) and brought to Baghdad, where he founded his own school of
+      translation. Translated and revised Apollonius, Archimedes, Euclid, and Ptolemy — including a
+      revision of Hunayn ibn Ishaq's own translation of Euclid's Elements, illustrating the
+      movement's own iterative, multi-generational revision practice. Later became court astronomer
+      to Caliph al-Mu'tadid (r. 892-902), his death (901) sitting near the close of this card's own
+      working window.
+  - instance_id: null
+    name: "The Barmakid family, private courtier patrons and instigators of the movement (fell from
+      favour 803)"
+    t_active_start: 750
+    t_active_end: 803
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      A Persian-descended family holding the office of vizier under Harun al-Rashid; per this card's
+      own pinned source, "instigated" the translation movement and independently sponsored Sanskrit-
+      to-Arabic translation of astronomy, medicine, and mathematics, alongside the Diwan/Wazir
+      administrative role already carried on machine:caliphate-abbasid-administration-750's own
+      card. Their abrupt 803 fall from favour and imprisonment (already noted on the caliphate
+      card's own notable_instances) is this card's own clearest documented instance of the
+      patronage-volatility landscape_pressure above — a concrete illustration of why "state-and-
+      elite-financed" is not a hedge but the actual, fragile financing structure.
+  - instance_id: null
+    name: "Caliph al-Ma'mun (r. 813-833) — the popular '832 founding' legend's own attributed figure"
+    t_active_start: 813
+    t_active_end: 833
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Seventh Abbasid caliph (already carried in full on machine:caliphate-abbasid-administration-
+      750's own notable_instances, where his reign is dated "813-833" without a specific 832 event).
+      Recorded here specifically because this card's own id carries "832" as the popular founding
+      date attached to his reign, and because THE 832 LEGEND section above sets out, in detail, why
+      no pinned source independently confirms that specific year for a specific founding act —
+      al-Ma'mun's own contribution is real and substantial (observatory construction, expanded
+      economic support, personal involvement in scholarly debate) but the "832" figure itself is
+      this card's own working inference from the popular record, not a sourced date.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-bayt-al-hikma-750-813-formation
+    year_range: [750, 813]
+    era: MM
+    tools:
+      - "al-Mansur's palace library, modeled on the Sasanian Imperial Library"
+      - "Barmakid household patronage of Sanskrit-to-Arabic translation (astronomy, medicine,
+        mathematics)"
+      - "Sindhind Sanskrit-to-Arabic astronomical translation (al-Fazari, and per Said al-Andalusi,
+        ibn Sa'd and al-Khwarizmi)"
+    notes: "Formation-era tool set; single-precedent (Sasanian) institutional model, before the
+      multi-patron decentralization of the al-Ma'mun-onward peak."
+  - generation_id: tools-bayt-al-hikma-813-861-peak
+    year_range: [813, 861]
+    era: MM
+    tools:
+      - "Hunayn ibn Ishaq's collation-revision translation method (multiple source manuscripts
+        collated; earlier faulty translations corrected; a coined technical vocabulary)"
+      - "Paid translator commissioning (Banu Musa's own household paying named translators directly)"
+      - "Baghdad astronomical observatory (828), state-funded large-team research"
+      - "Byzantine manuscript-acquisition expeditions (embassy, purchase, and treaty condition)"
+    notes: "Peak-era tool set; state and private-household financing operating simultaneously and
+      independently, per Gutas's own broader reading."
+  - generation_id: tools-bayt-al-hikma-861-950-exhaustion
+    year_range: [861, 950]
+    era: MM
+    tools:
+      - "Individual scholar-patron relationships (Thabit ibn Qurra as al-Mu'tadid's own court
+        astronomer) replacing large-scale state commissioning"
+      - "Shift toward commentary, criticism, and original contribution as the available foreign
+        corpus is substantially rendered"
+    notes: "Exhaustion-era tool set; the movement's own defining task (render available foreign
+      learning into Arabic) is progressively complete, and translator competence redirects toward
+      original scholarship — see TERMINATION in `description` above."
