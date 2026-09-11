@@ -93,4 +93,5 @@ any existing card. Never `uv add`. Briefs, prompts and agent messages are **not 
 Order executive-outcomes + blackwater, then wagner + nnsa, then khan-network. Scratch under your
 scratchpad `3am/`. Close-out: STATUS.md §1.7.m row → 14/14 (cluster complete), PROGRESS.md 3.am
 row, v0.2-surfaces additions, and a one-paragraph note in STATUS.md that the corpus stands at
-498 and that the cap was raised on 2026-09-10 (user decision): §1.7.n–§1.7.r (~90 seeds) continue.
+498 under the 500 cap (reinstated 2026-09-10 21:25); §1.7.n–§1.7.r are out of scope; the only
+remaining work is the user's §1.7.s exception (`AUTHOR-cards-3an.md` + `3ao.md`, 9 cards → 507).

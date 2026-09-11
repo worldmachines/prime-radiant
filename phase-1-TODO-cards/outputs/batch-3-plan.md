@@ -3,7 +3,7 @@
 **Author**: Phase 1 supervisor (2026-05-25; meta-supervisor session 1)
 **Spec**: `phase-1-TODO-cards/brief.md` §4 (Batch 3 = "Final fill" ~210 cards target, scoped down per session-by-session dispatch).
 **Position**: ENTERED 2026-05-25 after Batch-2 close at commit `9489852` (cumulative 125/360). 27 MM hand-curated cards deferred from Batch 2 + remaining LM/instance/Place coverage.
-**Cumulative target after Batch 3**: originally ~217/360 (floor 200 satisfied); **revised 2026-05-27 to ~485/500** per user direction; **cap raise of 2026-09-10 reversed the same evening** — user decision: stop at 500; §1.7.n–§1.7.r stay out of scope; sessions through 3.am land at 498 — (lateral expansion for knowledge-graph substrate depth — §1.7 18-cluster expansion). MVP_PLAN.md §1.6 range 200-500.
+**Cumulative target after Batch 3**: originally ~217/360 (floor 200 satisfied); **revised 2026-05-27 to ~485/500** per user direction; **cap raise of 2026-09-10 reversed the same evening** — user decision: stop at 500; §1.7.n–§1.7.r stay out of scope; sessions through 3.am land at 498; **one explicit exception (user, 2026-09-10 ~22:30): §1.7.s popular-imagination frontier machines, 9 cards above the cap → 507** — (lateral expansion for knowledge-graph substrate depth — §1.7 18-cluster expansion). MVP_PLAN.md §1.6 range 200-500.
 **Dispatch mode**: meta-supervisor sessions per `phase-1-TODO-cards/prompts/meta-supervisor-prompt.md` — each session authors ≤10 cards then commits + exits; wrapper relaunches until the batch is exhausted. Alpha-suffix commits (batch 3.a, 3.b, …).
 
 ---
@@ -809,6 +809,28 @@ Soft-coordination machines that operate across formal-institutional lines.
 - `machine:aga-khan-development-network-1967` [DM] (Aga Khan Development Network; Ismaili-led; Central + South Asia + East Africa)
 
 ---
+
+
+### §1.7.s — Popular-imagination frontier machines (9) — **IN SCOPE, above the 500 cap (user, 2026-09-10)**
+
+Added after a 2026-09-10 coverage survey: zero cards mentioned Mars, Artemis, Starship, ITER,
+tokamaks, quantum computing, CRISPR, humanoid robots or CERN-as-a-machine, and Bitcoin existed only
+as prose in exchange/stablecoin cards. Briefs: `docs/briefs/2026-09-10/AUTHOR-cards-3an.md` (5) and
+`AUTHOR-cards-3ao.md` (4); run after 3.am so nuclear banners against NNSA and quantum against
+Diffie-Hellman/RSA (3.aj).
+
+- `machine:nasa-us-space-administration-1958` [MM] (NASA; Apollo → Shuttle → ISS → Artemis; commercial crew)
+- `machine:cern-particle-physics-1954` [MM] (CERN; LHC + Higgs 2012; WWW by-product)
+- `machine:civil-nuclear-power-fleet-class` [MM] (Obninsk 1954–; EDF/Rosatom/CNNC/TVA; TMI/Chernobyl/Fukushima; SMRs as EXTRAP)
+- `machine:fusion-energy-programme-class` [DM] (ITER + NIF ignition 2022 + CFS/Helion/TAE)
+- `machine:mars-settlement-programme-class` [LM] (Starship + Moon-to-Mars + Tianwen-3; all settlement claims EXTRAP)
+- `machine:quantum-computing-lab-class` [DM] (IBM/Google/IonQ/PsiQuantum/USTC; NIST PQC 2024 coupling)
+- `machine:crispr-gene-editing-platform-2012` [DM] (Doudna/Charpentier 2012 → Casgevy 2023; Broad-vs-UC; He Jiankui)
+- `machine:bitcoin-proof-of-work-network-2009` [DM] (genesis 2009; hashrate/halvings/mining geography)
+- `machine:humanoid-robotics-platform-class` [DM] (DRC 2013–; Atlas/Optimus/Figure/Unitree; deployments EXTRAP)
+
+Deliberately skipped: Ethereum (prose in the Bitcoin card), GLP-1 drugs, BCI/Neuralink (prose in the
+humanoid card), JWST/LIGO/SKA, geoengineering, lab-grown meat, longevity.
 
 ## 1.8 Updated totals & sequencing (revised 2026-05-27 mid-Batch 3.m)
 
