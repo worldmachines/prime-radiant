@@ -1,6 +1,6 @@
-# Session 3.an — §1.7.s Popular-imagination frontier machines, sub-batch 1 of 2 (5 cards)
+# Session 3.an — §1.7.s Popular-imagination frontier machines, sub-batch 1 of 4 (5 cards)
 
-**Purpose:** first of two sub-batches adding the machines the public actually asks about — space
+**Purpose:** first of four sub-batches adding the machines the public actually asks about — space
 agencies and going to Mars, big science, fission and fusion — that a 2026-09-10 survey found absent
 from the corpus (zero cards mention Mars, Artemis, Starship, tokamaks, ITER or CERN as a machine).
 User decision 2026-09-10 (~22:30): these run **above** the 500 cap (the cap stands at 500 for
@@ -95,6 +95,6 @@ one-line merge note (paths touched).
 Never modify `schema.py`, the guide, the prompts, `brief.md`, any `findings.md`, any script, or
 any existing card. Never `uv add`. Briefs, prompts and agent messages are **not citable sources**.
 Order nasa + cern, then civil-nuclear + fusion, then mars-settlement. Scratch under your scratchpad
-`3an/`. Close-out: STATUS.md new §1.7.s row → 5/9, PROGRESS.md 3.an row, v0.2-surfaces additions,
+`3an/`. Close-out: STATUS.md new §1.7.s row → 5/16, PROGRESS.md 3.an row, v0.2-surfaces additions,
 and a one-line note in STATUS.md that the corpus stands at 503 — the 500 cap stands and §1.7.s is
 the user's explicit exception (2026-09-10).

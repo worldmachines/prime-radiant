@@ -1,7 +1,7 @@
-# Session 3.ao — §1.7.s Popular-imagination frontier machines, sub-batch 2 of 2 (4 cards)
+# Session 3.ao — §1.7.s Popular-imagination frontier machines, sub-batch 2 of 4 (4 cards)
 
-**Purpose:** second and last §1.7.s sub-batch — quantum computing, gene editing, the Bitcoin base
-layer and humanoid robotics; closes the cluster at 9/9 and brings the corpus from **503 to 507**
+**Purpose:** second of four §1.7.s sub-batches — quantum computing, gene editing, the Bitcoin base
+layer and humanoid robotics; brings the cluster to 9/16 and the corpus from **503 to 507**
 (user decision 2026-09-10: these run above the 500 cap; nothing else does). Same pattern as
 `AUTHOR-cards-3x.md` / `AUTHOR-cards-3an.md` (read both). Runs AFTER 3.an has merged; 3.aj must
 already be on disk (`diffie-hellman-rsa-public-key-1976` is the quantum card's principal banner).
@@ -93,6 +93,6 @@ one-line merge note (paths touched).
 Never modify `schema.py`, the guide, the prompts, `brief.md`, any `findings.md`, any script, or
 any existing card. Never `uv add`. Briefs, prompts and agent messages are **not citable sources**.
 Order quantum + crispr, then bitcoin, then humanoid. Scratch under your scratchpad `3ao/`.
-Close-out: STATUS.md §1.7.s row → 9/9 (cluster complete), PROGRESS.md 3.ao row, v0.2-surfaces
-additions, and a one-paragraph note in STATUS.md that **Phase 1 authoring closes at 507** — the 500
-cap plus the user's explicit §1.7.s exception (2026-09-10); no further clusters are queued.
+Close-out: STATUS.md §1.7.s row → 9/16, PROGRESS.md 3.ao row, v0.2-surfaces additions, and a
+one-line note in STATUS.md that the corpus stands at 507 (the 500 cap plus the user's §1.7.s
+exception, extended 2026-09-10 ~22:50 to 16 cards; 3.ap + 3.aq follow).
