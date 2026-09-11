@@ -249,12 +249,60 @@
       untouched and still on the seed list in `outputs/batch-3-plan.md` §1.7.i. *(As of 3.w. Four
       of those eight landed in session 3.x above; four remain.)*
 - [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
-    - **15/22 landed** (sessions 3.z + 3.aa + 3.ab, 2026-09-10). Corpus 432 -> 437 -> 442 ->
-      **447/500**. The whole "Slave / Maroon resistance (4)" sub-list, the whole
+    - **19/22 landed** (sessions 3.z + 3.aa + 3.ab + 3.ac, 2026-09-10). Corpus 432 -> 437 -> 442 ->
+      447 -> **451/500**. The whole "Slave / Maroon resistance (4)" sub-list, the whole
       "Anti-colonial / independence (5)" sub-list, the whole "Civil-rights infrastructure (3)"
-      sub-list and the whole "Indigenous rights / land-back (3)" sub-list are on disk; **7 §1.7.j
-      seeds remain**, all still listed in `outputs/batch-3-plan.md` §1.7.j
-      (feminist/LGBT/disability x4, trade-union x3).
+      sub-list, the whole "Indigenous rights / land-back (3)" sub-list and the whole
+      "Feminist / LGBT / disability (4)" sub-list are on disk; **3 §1.7.j seeds remain**, all
+      still listed in `outputs/batch-3-plan.md` §1.7.j (trade-union x3 — `iww-wobblies-1905`,
+      `south-african-cosatu-1985`, `indian-aituc-citu-trade-union-class`).
+    - **Session 3.ac — sub-batch 4 of 5** (`docs/briefs/2026-09-10/AUTHOR-cards-3ac.md`):
+      `wspu-suffragettes-uk-1903` [MM instance, 1903-1917, DEAD, lifespan 14, 1425 lines],
+      `stonewall-act-up-lgbt-1969` [**DM** instance-of-lineage, 1969-live, lifespan 80, 1405 lines],
+      `ada-uncrpd-disability-rights-1990` [**DM** instance, 1990-live, lifespan 150, 1211 lines],
+      `ni-una-menos-argentina-2015` [**LM** instance, 2015-live, lifespan 50, 1117 lines].
+      One MM + two DM + one LM, closing the "Feminist / LGBT / disability (4)" sub-list. Authored
+      in the brief's order (wspu + stonewall concurrent, then ada, then ni-una-menos last), never
+      more than two Sonnet authors at a time.
+    - **The through-line for this sub-batch: what a rights claim does when it has no war to fight
+      and no franchise to win — four ways of converting a grievance into an obligation.**
+      (1) `wspu` is the **organisation** pole: a family-governed, subscription-funded,
+      single-issue machine that manufactured political salience out of deliberate illegality and
+      died at 14 years, its `collapse_mode` argued to `reorganization` (the Women's Party) rather
+      than claimed as the corpus's missing success-termination member — partial enfranchisement
+      arrived in **1918, after the machine was already gone**. (2) `stonewall-act-up` is the
+      **repertoire** pole: one machine across a lineage break, where what reproduces is not an
+      organisation but a way of staging confrontation for media capture, and whose most durable
+      output is a *procedural* one — the expert-patient apparatus that reshaped drug approval.
+      (3) `ada-uncrpd` is the **instrument** pole: the same claim written once as a template and
+      run through litigation and ratification, and the batch's direct answer to the brief's
+      declaration-vs-statute question — UNDRIP aspires, the ADA sues, and the card encodes that
+      asymmetry structurally (`heavy_or_light: heavy_light_asymmetric`) rather than only in prose.
+      (4) `ni-una-menos` is the **network** pole and the LM terminus: no membership, no treasury,
+      no leadership, spreading by copying a name and a repertoire, able to convene a country-scale
+      strike without a permanent body — and it is authored with an explicit `structural_homology`
+      back to the WSPU a century earlier, network against organisation, the pairing the brief
+      predicted.
+    - **Provenance**: 24 top-level sources across the four cards, **24 pinned, 0 unpinned** — the
+      third consecutive §1.7.j sub-batch needing no print-monograph exception. **117/117 quoted
+      spans verify** (33 / 32 / 32 / 20). `gate_cards.py` 4/4 PASS (0 hard, 0 soft);
+      `validate_card_collection` PASS at 451; `bootstrap_aliases.py` clean;
+      `tests/pipelines/test_ingest_e2e.py` 7 passed after every card; all four pre-commit hooks
+      Passed on every card commit, **none bypassed**. Zero §12.1.6 hard errors, zero id-drift,
+      zero fabricated identifiers. `DISTINCT FROM` banners 4 / 5 / 5 / 5 = **19**. Couplings
+      **7 intra + 11 cross**.
+    - **One source was dropped because it does not exist, rather than approximated**: both the
+      English and Spanish Wikipedia articles titled *Lucia Perez* resolve to a Spanish Eurovision
+      singer, not the 2016 femicide victim whose case triggered the first #NiUnaMenos strike, and
+      the hatnote's redirect loops back to the `Ni una menos` article already cited. The author
+      recorded the attempt in the card header and sourced the victim facts through the main
+      article instead of inventing an identifier for an article that is not there.
+    - **Three cross-source discrepancies recorded rather than reconciled**: Chiara Paez's
+      body-discovery date (11 May EN vs 10 May ES), the first march's city count (70 EN vs
+      "ochenta" ES), and ACT UP's own article eliding a 20-month gap before the January 1992 TAG
+      split that TAG's dedicated article dates precisely. The WSPU author additionally flagged the
+      infobox's loose "1917/1918" against a consistent November-1917 body text as a resolved
+      ambiguity, not a conflict.
     - **Session 3.ab — sub-batch 3 of 5** (`docs/briefs/2026-09-10/AUTHOR-cards-3ab.md`):
       `sncc-snic-1960` [MM instance, 1960-1970, DEAD, lifespan 10, 1464 lines],
       `black-panther-party-1966` [MM instance, 1966-1982, DEAD, lifespan 16, 1561 lines],
