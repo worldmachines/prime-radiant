@@ -1,0 +1,1139 @@
+# Machine Card — The Yeshiva / Bet Midrash System (rabbinic scholarly-legal production economy)
+# Bucket: session 3.ae, cluster §1.7.k ecclesiastical / scholarly-legal class machines
+# Schema: src/prime_radiant/schema.py (v0.1 / v0.2)
+# Class card: true | parent_machine: MM | class_parent_id: null
+#   This card is about the TYPE of machine — the apparatus that manufactures ordained scholars,
+#   halakhic rulings and commentary out of the Talmud, communal subsidy and student intake — not
+#   any single named academy. Sura, Pumbedita, Volozhin, the Mir, Beth Medrash Govoha and others
+#   are `notable_instances` under this one class card, per guide §B.1.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# AUTHOR-COMMON: session 3.ae scratchpad/3ae/AUTHOR-COMMON.md — Live patches applied verbatim
+#   (StateVariable.unit closed enum + `note` field; energy_rate_density/throughput_intensity_index
+#   split; machine_lifespan floor 1; class_card/class_parent_id relaxation; structural_homology +
+#   signal_arbitrage CrossEraCouplingKind additions; relation_direction; pinned+snapshotted
+#   citations with quoted_span on every CANON claim naming a person/date/headline statistic).
+#
+# CENTRAL CLAIM: `machine:second-temple-judaism-rabbinic-70` is the institutional complex that
+#   replaced Temple cult after 70 CE (synagogue + halakhah + kahal + the diaspora community form
+#   generally). THIS card is that complex's pedagogical and text-productive MACHINE specifically:
+#   the yeshiva/bet midrash as production site, the Talmud (Mishnah + Gemara) as the substrate it
+#   processes, semikha ordination + the teacher-student chain as its authority-transmission
+#   mechanism, and communal material support (kollel, the zevulun-yissachar patronage pairing,
+#   communal taxation) as its input flow. Its own throughput is study-hours -> ordinations ->
+#   responsa, not communal governance generally. See the DISTINCT FROM banner below for the exact,
+#   non-overlapping containment relation, read directly off `second-temple-judaism-rabbinic-70`'s
+#   own file before this banner was written.
+#
+# PHASE-SNAPSHOT vs LINEAGE-BREAK CALL (guide §B.2): the machine spans the Babylonian academies
+#   (Sura founded c. 225 CE) through the 2026 kollel-expansion phase — roughly 1,800 years. Tested
+#   against the five discrimination criteria: (1) input categories — canonical text + student
+#   intake + communal subsidy stay recognisable throughout; NOT a break. (2) substrate set —
+#   {social, semiotic, cognitive} throughout (workaround for the missing `institutional` member,
+#   same as the parent card); NOT a break. (3) machine_type — incorporeal throughout (the machine
+#   is the curriculum-text-ordination complex, not any one study hall's masonry); NOT a break.
+#   (4) coupling typology — "text-production apparatus nested in, and periodically
+#   instrumentalised by, a succession of host polities" holds from the Geonic academies under the
+#   Abbasids through the Ottoman millet through the Russian Empire through the modern nation-state;
+#   arguably NOT a full break, more a rotation of host across an unchanged typology. (5) DeLanda
+#   coding — the semikha-chain + responsa-precedent rule-set is recognisable across the whole span,
+#   even as its PACE changes sharply (Volozhin 1803 formalises full-time study as the norm; the
+#   Haskalah and Reform/Conservative seminaries fork off a genuinely different tool-set, captured
+#   below as `tool_set_generations`, not as a lineage break, because the underlying grammar —
+#   canonical text + teacher-student ordination + communal subsidy — persists even in the forked
+#   forms). At most 1-2 of 5 criteria arguably shift and `output_category_replacement` does not
+#   fire alone (rulings + ordained scholars were already the output at Sura). Conclusion: ONE class
+#   card; named academies/lineages captured as `notable_instances`, not lineage successors.
+#   `successor_of` stays empty; no lineage fields set.
+#
+# SOURCING NOTE (per AUTHOR-COMMON §3, this cluster's ladder): eleven Wikipedia articles fetched
+#   and snapshotted this session (Yeshiva, Talmud, Semikhah, Kollel, Volozhin Yeshiva, Daf Yomi,
+#   Responsa, Geonim, Sura Academy, Pumbedita Academy, Musar movement — the last resolves under
+#   "Musar" rather than "Mussar", noted at its citation). All eleven resolved cleanly to the
+#   intended subject on the first title tried; no disambiguation collisions this session. Two
+#   university-press monographs are listed in card-level `sources` with pin fields UNSET per the
+#   sourcing ladder's tier 3 (no DOI, no online identifier attempted — a decision recorded, not an
+#   omission) — Stampfer and Etkes, both named in AUTHOR-COMMON's own reading list. CONTESTED
+#   DATES carried as disputes, not resolved: (1) the Bavli's redaction span — the Talmud article
+#   itself catalogues at least five distinct traditional death-dates for "the end of instruction"
+#   (475 CE, 500 CE, 505 CE, 510 CE, 514 CE per different medieval chroniclers) against the modern
+#   consensus of "the 6th century, or prior to the early Muslim conquests in the mid-7th century at
+#   the latest" — both strands are carried in the Talmud's own textual-substrate input entry below,
+#   `canon_flag: '[CANON-disputed]'`. (2) Sura Academy's founding: "225 CE" per the Sura Academy
+#   article's own infobox/narrative is used as this card's `t_active_start`, but the Geonim
+#   article's periodisation places "the period of the Geonim" beginning only in 589 CE — i.e. the
+#   institution and the office-title that gives the era its name are dated 364 years apart in the
+#   sources actually fetched this session; both figures are carried, neither is silently reconciled.
+#
+# `destructive_interference` is RESTRICTED (dispatch-common.md / AUTHOR-COMMON §2, session 3.ae):
+#   the WWII destruction of the Lithuanian/Central-European yeshiva network and the mid-20th-c.
+#   Soviet-era suppression of yeshiva study are exactly the destructive-interference shape for
+#   which no coupling kind exists — a functioning production apparatus suppressed or destroyed
+#   outright by a state machine, not extracted from, not inherited from, not rendered obsolete by
+#   substitution. No coupling is authored for either; see DECLINED COUPLINGS below, both carried
+#   into Tensions, both tagged [STUB-coupling-kind-gap].
+#
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:talmud-yeshiva-system-class
+name: "The Yeshiva / Bet Midrash System (Rabbinic Scholarly-Legal Production Economy)"
+
+description: |
+  DISTINCT FROM machine:second-temple-judaism-rabbinic-70 [MM, ON DISK, 70-present — the
+  load-bearing containment relation]: that card is the whole institutional complex that replaced
+  Temple-cult sacrifice after the 70 CE destruction — synagogue, halakhah as a legal order, the
+  kahal as diaspora self-governance, the full denominational landscape from Orthodox through
+  Reconstructionist. THIS card is a specific machine NESTED WITHIN that complex: the apparatus
+  that actually MANUFACTURES the scholars, rulings and commentary the parent card's description
+  names as outputs, with its own distinct inputs (canonical text as processed substrate, student
+  intake, communal material support via kollel/zevulun-yissachar patronage/communal levy), its
+  own throughput (study-hours converted into semikha ordinations and responsa), and its own
+  failure modes (a production apparatus can be destroyed or starved of subsidy while the broader
+  religious-legal complex it belongs to survives in diminished form, or vice versa — see the
+  Tensions below). Put concretely: the parent card's `outputs` list "responsa" and "educational
+  output — yeshiva graduates" as two of its four outputs; THIS card is the machine that produces
+  those two specifically, with the yeshiva/bet midrash as its production site rather than as one
+  input among several the parent card names once. The parent card is right that "the institutional
+  form is not zombie or vestigial — it actively reproduces" — this card is the account of HOW it
+  reproduces: the mechanics of that reproduction, not the reproduction's downstream communal
+  effects (synagogue liturgy, kahal taxation, denominational politics), which stay on the parent.
+
+  DISTINCT FROM machine:shariah-madrasah-system-class [MM, session sibling, NOT on disk]: the
+  Islamic legal-pedagogical machine this session's companion card describes is the closest
+  structural analogue on the ground — both are text-processing, ordination-granting, community-
+  subsidised scholarly economies operating inside a religious-legal tradition — and the two differ
+  on every load-bearing mechanism. FUNDING: the madrasa runs on the waqf, a perpetual charitable
+  endowment with its own corpus of real property generating recurring income, legally insulated
+  from any single patron's solvency; THIS machine runs on recurring communal levy and the
+  zevulun-yissachar bilateral patronage pairing (a named lay supporter funds a named scholar
+  directly, renewed or withdrawn year to year — "In Orthodox Judaism this has become known as the
+  'Yissachar-Zebulun' partnership, after the Midrashic legend that the tribe of Zevulun financially
+  supported the tribe of Issachar so that they could occupy themselves with Torah study" [CANON,
+  quoted below]), which is structurally more fragile and more relationship-dependent than an
+  endowment. CREDENTIALING: the madrasa's ijaza is issued per-text, by the individual scholar who
+  taught that text, and a student may accumulate ijazas from many teachers across many
+  institutions; semikha is a single ordination event ("Hag HaSemikha, the festival of ordination"
+  [CANON, quoted below]) certifying general competence to rule, conferred by a recognised
+  authority (historically the Rosh Yeshiva) rather than accumulated text-by-text. CURRICULAR
+  ARCHITECTURE: the madrasa is organised around four parallel, mutually-recognising legal schools
+  (madhhabs) often co-housed in the same institution with separate chairs; this machine recognises
+  no equivalent internal pluralism at the level of legal school — its methodological plurality
+  (Lithuanian/Brisker analytical method vs. Hasidic devotional study vs. Sephardi Kabbalah-inflected
+  curriculum vs. Reform/Conservative seminary format) is a plurality of PEDAGOGY and EMPHASIS
+  within one legal tradition, not of competing legal schools within one institution.
+
+  DISTINCT FROM machine:university-medieval-bologna-1088 [MM, ON DISK, 1088-1810]: the sharpest
+  available contrast on OUTCOME rather than mechanism. Bologna is a CORPORATE, DEGREE-GRANTING
+  studium — a self-governing guild of students (universitas scholarium) that negotiates its
+  privileges with civic and papal authority and confers a credential (doctorate) recognised
+  across Christendom, portable into secular careers (law, medicine, administration) far beyond
+  the institution that granted it. THIS machine confers no degree in that sense: semikha certifies
+  a specific, narrowly-scoped halakhic competence (Yoreh Yoreh, Yadin Yadin, or the modern general
+  ordination) rather than membership in a portable professional guild, and the study-house itself
+  (the bet midrash) holds no corporate legal personality independent of its head and patrons — it
+  can dissolve entirely when its patronage or its host polity's tolerance withdraws (Volozhin,
+  1892 — see below) in a way a chartered medieval university, with its own accumulated privileges
+  and property, more often survives. Both are MM-era text-processing pedagogical machines that
+  reproduce a scholarly class across generations; only one of them produces a credential its
+  holders can carry into an unrelated career.
+
+  OVERVIEW — THE BABYLONIAN ACADEMIES AND THE GEONIM (c. 225-1038 CE): the production apparatus
+  crystallises with the founding of the two great Babylonian academies. Sura Academy "was founded
+  by the Amora Abba Arikha ('Rav'), a disciple of Judah ha-Nasi," "formally founded in 225 CE,
+  several years after Arikha's arrival" [CANON, quoted below], eventually reaching "a faculty of
+  1,200 members" [CANON, quoted below]. Pumbedita Academy "was founded by Judah bar Ezekiel around
+  260 CE and, with the Sura Academy founded in 225 by Abba Arika, retained dominant influence for
+  about 800 years" [CANON, quoted below]. The heads of these two academies held the title Gaon:
+  "Geonim... were the chiefs of the Sura and Pumbedita Academies, the two great Talmudic Academies
+  in Babylonia during the Abbasid Caliphate. They were generally accepted as the spiritual leaders
+  of the Jewish community worldwide in the Early Middle Ages" [CANON, quoted below], operating a
+  pan-diaspora advisory mechanism: communities from Egypt to Spain submitted she'elot (questions)
+  and received teshuvot (responses) — the responsa mechanism that remains this machine's primary
+  distributed output to the present day. "The period of the Geonim began in 589 CE... and ended in
+  1038" [CANON, quoted below] — note the DISPUTE flagged above between this 589 CE institutional-
+  office start-date and the 225 CE academy-founding date; both are carried.
+
+  MEDIEVAL ASHKENAZI AND SEPHARDI YESHIVOT (c. 1038-1800): the Geonate's collapse in 1038
+  decentralises the production apparatus into regional academies — Rashi's school in Troyes, the
+  Tosafist circle it spawns, Maimonides' Fustat-Cordoba axis, and after the 1492 Alhambra Decree a
+  Sephardi diaspora into Ottoman lands (Safed, Salonica) and North Africa. The Sephardi world's own
+  institutional form differs structurally from what follows in Ashkenaz: "large scale educational
+  institutions of this kind were not characteristic of the North African and Middle Eastern
+  Sephardi Jewish world in pre-modern times: education typically took place in a more informal
+  setting in the synagogue or in the entourage of a famous rabbi" [CANON, quoted below], with
+  purpose-built Sephardi yeshivot (Porat Yosef, 1914; its 1904 predecessor Yeshivat Ohel Moed) not
+  appearing until the 20th century, on the Ashkenazi institutional model. Print amplification
+  begins here too: "the first complete edition of the Babylonian Talmud was printed in Venice by
+  Daniel Bomberg between 1520 and 1523... Almost all printings since Bomberg have followed the
+  same pagination" [CANON, quoted below] — a standardisation event downstream of
+  `machine:info-substrate-print-gutenberg-1450` that this card's own `depends_on` coupling below
+  makes explicit.
+
+  THE LITHUANIAN VOLOZHIN MODEL (1803) AND THE MUSSAR YESHIVOT: the modern, most legible phase of
+  the production apparatus begins with a single institutional innovation. "Organised Torah study
+  was revolutionised by Chaim Volozhin, an influential 18th-century Lithuanian leader of Judaism
+  and disciple of the Vilna Gaon. In his view, the traditional arrangement did not cater to those
+  looking for more intensive study" [CANON, quoted below] — he founded the Volozhin yeshiva "around
+  1803... It is considered the first modern yeshiva, and served as a model for later Misnagdic
+  educational institutions" [CANON, quoted below]: full-time, salaried-faculty, systematically
+  curriculum-graded study, decoupled for the first time from a single local congregation. Its 1892
+  closure — "following the Russian government's demands for the introduction of certain secular
+  studies" [CANON, quoted below] — did not end the model; it dispersed it into successor academies
+  (Slabodka, Panevezys, Mir, Brisk, Telz) that carry the Volozhin template into the 20th century and,
+  after 1945, into the US and Israel. The Mussar movement is this era's second major innovation, a
+  curricular rather than institutional one: Israel Salanter (1810-1883) "became head of a yeshivah
+  in Vilna... He soon resigned this post to open up his own yeshiva, in which he emphasized moral
+  teachings based on the ethics taught in traditional Jewish rabbinic works" [CANON, quoted below],
+  founding in 1877 "the first kollel — in the modern sense of the term — in the Jewish diaspora...
+  in Kovno... The ten students enrolled were required to separate from their families, except for
+  the Sabbath, and devote themselves to studying for the Rabbinate" [CANON, quoted below] — the
+  formal institutionalisation of the kollel as a distinct, married-scholar tier of the production
+  apparatus, financially the clearest expression of the zevulun-yissachar pairing this card's inputs
+  name.
+
+  THE HASIDIC COUNTER-FORM: parallel to and partly in tension with the Lithuanian rationalist
+  model, Hasidism (Baal Shem Tov, c. 1700-1760) develops its own yeshiva form organised around
+  charismatic rebbe authority rather than purely analytical Talmudic mastery: "the Hasidic world
+  developed their own yeshivas... comprised the traditional Jewish focus on Talmudic literature...
+  augmented by study of Hasidic philosophy," citing "the Chabad Lubavitch yeshiva system of
+  Tomchei Temimim, founded... in Russia in 1897, and the Chachmei Lublin Yeshiva established in
+  Poland in 1930 by Meir Shapiro" [CANON, quoted below] — the same Meir Shapiro who, at that
+  Chachmei Lublin yeshiva's cornerstone-laying, conceived Daf Yomi (below). The Lithuanian/Hasidic
+  split is a genuine methodological fork within the SAME production apparatus, not a lineage break
+  by this card's own §B.2 test: both sides still process the same Talmudic substrate through the
+  same semikha-ordination mechanism, funded by the same communal-subsidy input category.
+
+  20TH-CENTURY TRANSPLANTATION AND THE POST-1945 KOLLEL EXPANSION: "World War II and the Holocaust
+  brought the yeshivot of Eastern and Central Europe to an end; although many scholars and rabbinic
+  students who survived the war established yeshivot in Israel as well a number of Western
+  countries. The Yeshiva of Nitra was the last surviving in occupied Europe. Many students and
+  faculty of the Mir Yeshiva were able to escape to Siberia, with the Yeshiva ultimately continuing
+  to operate in Shanghai" [CANON, quoted below] — the production apparatus's institutional
+  continuity survived its geographic destruction by re-founding on new soil, the clearest
+  post-catastrophe absorption event in this card's whole span (see `pressure_response: absorb`
+  below). The postwar US instance: "Beth Medrash Govoha in Lakewood, New Jersey with 3,000 students
+  in the early 2000s was founded in 1943 by R. Aaron Kotler on the 'rigid Lithuanian model' that
+  demanded full-time study" [CANON, quoted below], now, per the Kollel article, running "more than
+  4,500 kollel scholars... 6500 students in total" [CANON, quoted below] — the largest single
+  instance of the production apparatus on record, by 2018 part of a national total in Israel alone
+  of "133,000 in full-time learning" [CANON, quoted below].
+
+  DAF YOMI (1923) AS A MASS-SCALE READING PROTOCOL: the machine's most significant 20th-century
+  output innovation is not institutional at all but a synchronisation PROTOCOL, applicable outside
+  any single yeshiva. "The novel idea of Jews in all parts of the world studying the same daf each
+  day... was... put forth at the First World Congress of Agudath Israel... by Meir Shapiro" in 1923
+  [CANON, quoted below], structured so that "the entire Talmud is completed, one day at a time, in
+  a cycle of approximately seven and a half years" [CANON, quoted below]. By the 12th cycle's
+  completion "the main Siyum HaShas [was] held on August 1, 2012, at the MetLife Stadium... which
+  has capacity for over 90,000 attendees. All seats were sold out" [CANON, quoted below], and "the
+  13th Siyum HaShas on January 1, 2020, returned to MetLife Stadium, to a capacity crowd" [CANON,
+  quoted below]. Daf Yomi decouples the production apparatus's core substrate-processing function
+  (systematic Talmud transmission) from its production sites (yeshiva, kollel) entirely — it runs
+  on trains, in Senate offices, and on airline in-flight audio systems, per the Daf Yomi article's
+  own list of study venues — the clearest evidence that the machine's OUTPUT function has partly
+  outgrown its institutional FORM.
+
+  # DECLINED COUPLINGS
+  A coupling was considered between this machine and the Holocaust-era destruction of the
+  Lithuanian and Central European yeshiva network (1939-1945) and DECLINED. "World War II and the
+  Holocaust brought the yeshivot of Eastern and Central Europe to an end" [CANON, quoted above] is
+  exactly the destructive-interference shape AUTHOR-COMMON identifies as lacking any coupling kind:
+  a functioning production apparatus suppressed and physically destroyed by an external state
+  machine, not extracted from, not inherited from, not sublimated by substitution. No dedicated
+  on-disk card exists for Nazi Germany or the Holocaust as a machine in this corpus (as of this
+  session's card listing); no coupling is authored. The relation is carried into the
+  `zombie_load_bearing` Tension below and tagged `[STUB-coupling-kind-gap]`.
+
+  A coupling was considered between this machine and mid-20th-century Soviet suppression of
+  yeshiva study (the closure of the Kovno, Slabodka and other Lithuanian-tradition institutions
+  under Soviet rule, and the underground "yeshiva ketana" networks documented in the general
+  historical record but not sourced with a quoted span this session) and DECLINED for the same
+  reason — destructive interference with no coupling kind, and no dedicated on-disk Soviet-Union
+  machine card this session's listing surfaces. No coupling is authored; the relation is carried
+  into the `zombie_load_bearing` Tension below and tagged `[STUB-coupling-kind-gap]`.
+
+  A coupling to machine:jesuit-society-of-jesus-1540 was considered as `parallel_class` and
+  AUTHORED (see couplings below, not declined) — both are MM-era pedagogical apparatuses with a
+  formal course of study and a graded credentialing mechanism (Ratio Studiorum vs. semikha), and
+  the comparison is documented, not merely thematic.
+
+  A coupling to `machine:buddhist-sangha-monastic-economy-500bce` was considered and AUTHORED
+  (see below), narrower than the parent card's own `parallel_class` edge to the same target: where
+  the parent card compares the two as portable, textual, sovereignty-independent religious forms
+  generally, THIS card's edge is specifically about the LAY-SUPPORT MECHANISM — dana (alms-giving
+  to mendicant monks) and the zevulun-yissachar pairing are structurally parallel full-time-
+  scholar-subsidy arrangements, which is this card's own distinguishing input category, not the
+  parent's.
+
+  A coupling to `machine:encyclopaedia-britannica-1768` was considered and DECLINED: both are
+  text-production/compilation apparatuses, but no source fetched this session documents any
+  operational or institutional link between the Britannica editorial apparatus and the yeshiva
+  system specifically (as opposed to a generic thematic resemblance as competing 18th-century
+  models of authoritative-text production, which the DISTINCT-FROM banners above already carry
+  more precisely against better-matched targets).
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM throughout, which carries no cross-era floor (unlike DM
+  >=1 / LM >=3 per guide §B.3); one edge is authored below (`structural_homology` to
+  `machine:university-open-knowledge-LM-EXTRAP`), and other DM/LM candidates surfaced this session
+  are declined individually:
+  (1) `machine:eu-gdpr-regulatory-apparatus-2018` [DM, on disk]: the parent card
+  (`second-temple-judaism-rabbinic-70`) already authors a `zombie_dependency` edge to this exact
+  target for communal record-keeping generally (ketubot, gittin, burial registers); this card's own
+  records (semikha certification rolls, kollel stipend disbursement records) are a proper subset of
+  that same regulatory exposure and a second edge to the same target would double-count the same
+  relation rather than add a distinct mechanism. Declined in favour of the parent card's existing
+  edge.
+  (2) `machine:mutual-aid-network-scale-class` [LM, on disk]: the parent card already authors
+  `adapted_inheritance` to this target for the chevra kadisha / kahal welfare-administration
+  grammar generally; this card's own zevulun-yissachar patronage pairing is a narrower, dyadic
+  (one patron, one scholar) mechanism rather than the parent's communal-pool welfare form, and no
+  source fetched this session documents a specific LM mutual-aid instance modelling itself on the
+  zevulun-yissachar pairing AS DISTINCT FROM the broader chevra-kadisha/tzedakah grammar the parent
+  card already covers. Declined to avoid asserting an undocumented distinct mechanism.
+  (3) `machine:indian-aanganwadi-childcare-1975` [DM, on disk] and `machine:filipina-ofw-domestic-
+  worker-network-1974` [DM, on disk]: both surfaced by proximity in this session's broader dispatch
+  candidate pool; no source fetched this session documents any mechanism connecting either to the
+  yeshiva/kollel production apparatus specifically; declined.
+
+  ## Tensions
+  - kind: zombie_load_bearing
+    counterparty: "Holocaust-era destruction of the Lithuanian/Central European yeshiva network,
+      1939-1945; no dedicated on-disk card"
+    claim: The production apparatus's pre-1939 institutional form (the dense Lithuanian yeshiva
+      network of Slabodka, Mir, Telz, Kamenetz and dozens of smaller academies) was physically
+      destroyed, yet the surviving fragments (the Mir Yeshiva's escape to Shanghai; individual
+      roshei yeshiva who reached Israel and the US) were treated by the survivors as sufficient
+      institutional continuity to re-found the SAME lineage under the SAME names abroad — the form
+      is load-bearing for post-1945 legitimacy claims even though the pre-1939 apparatus it claims
+      continuity with no longer exists in the place or scale it once did.
+    rupture_signal: A scholarly or institutional acknowledgment (from within the Lithuanian-yeshiva
+      world itself) that a specific postwar institution's continuity claim to its pre-1939
+      namesake is nominal rather than operational, as opposed to the continued, unexamined use of
+      pre-1939 institutional names by postwar successor yeshivot.
+    phase: resolved
+  - kind: zombie_load_bearing
+    counterparty: "mid-20th-century Soviet suppression of yeshiva study; no dedicated on-disk card"
+    claim: Soviet-era suppression of formal yeshiva study inside the USSR forced the production
+      apparatus's Eastern-European core underground or into emigration for several decades, yet
+      diaspora institutions (Lakewood, the Israeli Haredi yeshiva world) continued to claim direct
+      Lithuanian-tradition descent from academies whose home territory's own capacity to reproduce
+      the tradition had been suppressed for a generation — the claimed lineage persisted while its
+      original territorial base's own reproduction capacity did not.
+    rupture_signal: A post-Soviet reconstitution of yeshiva study inside the former USSR that is
+      independently documented as continuous with (rather than re-imported from) the pre-Soviet
+      Lithuanian tradition, as opposed to the current pattern of post-Soviet Jewish communities
+      importing yeshiva institutions from Israel/the US rather than regenerating them locally.
+    phase: latent
+  - kind: telos_flow_contradiction
+    counterparty: machine:second-temple-judaism-rabbinic-70
+    claim: The production apparatus's stated telos is the reproduction of Torah scholarship for
+      its own sake ("lishmah") and communal service (producing communal rabbis, dayanim, teachers
+      for the parent card's synagogue network), but the modern kollel system's actual throughput
+      increasingly retains scholars WITHIN full-time study indefinitely rather than placing them
+      into communal service roles — by 2018 "133,000 in full-time learning" [CANON, quoted above]
+      in Israel alone, a scale that structurally cannot all be absorbed into pulpit, dayanut or
+      teaching posts, so an increasing share of the machine's own output is further inputs to
+      itself (more kollel scholars) rather than outputs to the parent card's communal-governance
+      function.
+    rupture_signal: A sustained, independently documented decline in the kollel-scholar population
+      as a share of the Haredi workforce (e.g., Israeli Central Bureau of Statistics labour-force
+      participation data for Haredi men), as opposed to the current trend of continued kollel
+      population growth outpacing placement into communal or economic roles.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:university-medieval-bologna-1088
+    claim: Both this machine and Bologna's studium generale began as informal, teacher-centred
+      circles of advanced study before formalising into an institution with a defined credentialing
+      mechanism (semikha; the doctorate) — a shared founding logic the DISTINCT FROM banner above
+      documents — but the two diverged sharply on portability: Bologna's credential became
+      increasingly PORTABLE into secular professional life across Christendom, while semikha
+      remained scoped to specifically halakhic competence, non-transferable to any career outside
+      the tradition that grants it. The founding premise (advanced study formalising into a
+      credentialing institution) no longer predicts the same downstream institutional trajectory.
+    rupture_signal: A semikha-holding credential gaining formal recognition as sufficient
+      professional qualification in a SECULAR (non-halakhic, non-pulpit) licensing context — e.g.
+      counted toward a civil arbitration or mediation credential by a secular licensing body —
+      as opposed to the current pattern where semikha functions exclusively within halakhic and
+      communal-rabbinic roles.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: session-3ae-1.7.k
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+
+sources:
+  - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", confidence: 0.85}
+  - {author: "Wikipedia contributors", work: "Talmud", url: "https://en.wikipedia.org/wiki/Talmud", oldid: 1371104433, retrieved: "2026-09-10", snapshot_sha256: "c7625aa9e0ffd4270417ce1e1231000931347500947096b82598f4796513f85b", confidence: 0.85}
+  - {author: "Wikipedia contributors", work: "Semikhah", url: "https://en.wikipedia.org/wiki/Semikhah", oldid: 1363968275, retrieved: "2026-09-10", snapshot_sha256: "dae4569634b863afc00e7acd6356c0da533fb28fbab6f0bd2a4d10f173b0c300", confidence: 0.85}
+  - {author: "Wikipedia contributors", work: "Kollel", url: "https://en.wikipedia.org/wiki/Kollel", oldid: 1358621017, retrieved: "2026-09-10", snapshot_sha256: "ba9594e0251c6416d54c968b8d49f7c58bdc933a52ee4e967fcb63d21faf4e5f", confidence: 0.85}
+  - {author: "Wikipedia contributors", work: "Volozhin Yeshiva", url: "https://en.wikipedia.org/wiki/Volozhin_Yeshiva", oldid: 1359914891, retrieved: "2026-09-10", snapshot_sha256: "e3b23d46524126da8b0455a4babfc0a77bae8c1bc55208734d1cde75d2a83877", confidence: 0.85}
+  - {author: "Wikipedia contributors", work: "Daf Yomi", url: "https://en.wikipedia.org/wiki/Daf_Yomi", oldid: 1372696554, retrieved: "2026-09-10", snapshot_sha256: "be508bcaff30b35a5fed6edce5b06d85192730e9f11c683e3ad65ca8fc982623", confidence: 0.85}
+  - {author: "Wikipedia contributors", work: "Responsa", url: "https://en.wikipedia.org/wiki/Responsa", oldid: 1346967913, retrieved: "2026-09-10", snapshot_sha256: "25eaf1b1054ecc7525e3c1372eeb0623eec4b002ea0d9dd3b5fe4f5fd7139dac", confidence: 0.8}
+  - {author: "Wikipedia contributors", work: "Geonim", url: "https://en.wikipedia.org/wiki/Geonim", oldid: 1370124966, retrieved: "2026-09-10", snapshot_sha256: "08684b926f1199d653c302d6b8c87fc28842cda87f44971d649ad2211ba69087", confidence: 0.85}
+  - {author: "Wikipedia contributors", work: "Sura Academy", url: "https://en.wikipedia.org/wiki/Sura_Academy", oldid: 1303154767, retrieved: "2026-09-10", snapshot_sha256: "d0c96a8cc4123d3ab00985ab621836508a0f53fa4f4c8728d989a2f8cdc3a8cc", confidence: 0.8}
+  - {author: "Wikipedia contributors", work: "Pumbedita Academy", url: "https://en.wikipedia.org/wiki/Pumbedita_Academy", oldid: 1359576070, retrieved: "2026-09-10", snapshot_sha256: "f0d5d60f552089b693551b68ac2212bdd2a59fc6821c4843f73e0b735feb1af2", confidence: 0.8}
+  - {author: "Wikipedia contributors", work: "Musar movement", notes: "Article title resolves as 'Musar movement' (the requested 'Mussar movement' redirects to it); same subject, noted per sourcing discipline.", url: "https://en.wikipedia.org/wiki/Musar_movement", oldid: 1355903469, retrieved: "2026-09-10", snapshot_sha256: "1ae71b776cd7055074b25e5cadb2a095107913004bae8aaa9b3ee5e9aaa5e7e2", confidence: 0.8}
+  - {author: "Stampfer, Shaul", work: "Lithuanian Yeshivas of the Nineteenth Century: Creating a Tradition of Learning", year: 2012, confidence_class: High, confidence: 0.85, notes: "Littman Library of Jewish Civilization, Oxford. Standard university-press monograph on the Lithuanian yeshiva model's institutional formation (Volozhin and successors); command attempted: no DOI or stable online identifier located this session; pin fields left unset per sourcing ladder tier 3 — print monograph, no online identifier."}
+  - {author: "Etkes, Immanuel", work: "Rabbi Israel Salanter and the Mussar Movement: Seeking the Torah of Truth", year: 1993, confidence_class: High, confidence: 0.82, notes: "Jewish Publication Society, translated by Jonathan Chipman. Standard scholarly biography-institutional-history of Salanter and the Mussar movement's founding; command attempted: no DOI or stable online identifier located this session; pin fields left unset per sourcing ladder tier 3 — print monograph, no online identifier."}
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal          # the machine IS the curriculum-text-ordination complex; it
+                                    # replicates identically across Sura, Volozhin and Lakewood —
+                                    # no single building's masonry is constitutive
+substrate:
+  - social                         # teacher-student ordination chain; kollel patron-scholar pairs;
+                                    # regional posek networks; Rosh Yeshiva authority structures
+  - semiotic                       # Mishnah + Gemara (Talmud); responsa literature; Vilna-pagination
+                                    # print editions; Daf Yomi calendar as a synchronisation artefact
+  - cognitive                      # pilpul / Brisker analytical method; chevruta paired-study
+                                    # pedagogy; mussar's internalised ethical-psychological discipline
+  # [STUB-substrate-enum-gap]: no `institutional` member in SubstrateType enum (same gap the
+  # parent card carries); [social, semiotic, cognitive] used as the carry-forward proxy.
+plasticity: rigid                  # semikha-granting authority and precedent-bound responsa
+                                    # process require a recognised posek of sufficient standing;
+                                    # BUT pedagogical METHOD is highly plastic (pilpul vs. Brisker
+                                    # vs. mussar vs. Hasidic-devotional vs. Reform/Conservative
+                                    # seminary format all coexist as method-level variation on an
+                                    # unchanged rigid credentialing core)
+has_interiority: true              # responsa mechanism is a formalised self-monitoring/consultation
+                                    # system; the Brisker method's own internal critique of prior
+                                    # analytical approaches is a documented self-correcting process
+actant_type: organization
+mode_set:
+  - REL                            # Torah study as religious telos (lishmah — for its own sake)
+  - TEC                            # semikha protocol; Daf Yomi as a mass-pedagogical synchronisation
+                                    # technology; chevruta as a paired-study pedagogical technology
+  - ORG                            # yeshiva, kollel, rosh-yeshiva authority as organisational forms
+  # LAW deliberately NOT listed here (the parent card carries LAW for the halakhic legal order
+  # generally); this card is the manufacturing apparatus that FEEDS that legal order, not the
+  # order itself — see the DISTINCT FROM banner above.
+gravitational_weight: 0.45         # meaningful but narrower footprint than the parent card
+                                    # (0.72): a specific production apparatus nested within the
+                                    # broader religious-institutional complex, not the complex itself
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn              # MM-Dawn: the Babylonian-academy founding (225 CE) sits well
+                                    # within early MM-Dawn institutional formation, matching the
+                                    # parent card's own phase_in_parent call
+world_machine_phase: dawn
+pace_layer: culture                # curriculum, ordination chain, liturgical/study calendar
+                                    # (Daf Yomi) — deep entanglements with host-polity governance
+                                    # (Abbasid, Ottoman, Russian Imperial, Israeli state) are real
+                                    # but secondary, same call as the parent card
+regime: complicated                # Cynefin-complicated: halakhic/pedagogical expertise tractable
+                                    # within the tradition; BUT no single papacy-equivalent
+                                    # authority, and Lithuanian/Hasidic/Sephardi/mussar
+                                    # methodological plurality adds real coordination complexity
+machine_lifespan: 1800             # 225 CE (Sura Academy founding, this card's t_active_start) to
+                                    # 2026 ~= 1,800 years; floor-compliant per AUTHOR-COMMON's
+                                    # "never round a lifespan up to clear a floor" instruction —
+                                    # this is the honest figure, not adjusted for any floor
+motor: pull                        # MM canonical: pull toward Torah-study-as-telos (lishmah);
+                                    # matches parent card
+heavy_or_light: heavy               # yeshiva/kollel real estate (Lakewood, Mir, Volozhin-lineage
+                                    # campuses); institutional publishing (Romm/Vilna, ArtScroll/
+                                    # Mesorah Schottenstein edition); seminary networks
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Geonate political dissolution, 11th c. — collapse of pan-diaspora single-authority production apparatus"
+    target_regimes: ["geonic-single-authority-responsa-mechanism"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: session-3ae-1.7.k
+  - name: "Russian Imperial secular-curriculum mandate, 1892 — forced closure of the founding Volozhin institution"
+    target_regimes: ["lithuanian-yeshiva-curricular-autonomy"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ae-1.7.k
+  - name: "World War II / the Holocaust, 1939-1945 — physical destruction of the Lithuanian/Central European yeshiva network"
+    target_regimes: ["eastern-european-yeshiva-network", "lithuanian-yeshiva-world"]
+    intensity: 1.0
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: session-3ae-1.7.k
+  - name: "Israeli Haredi draft-exemption and state-subsidy politics, ongoing — kollel-funding contested by non-Haredi polity"
+    target_regimes: ["kollel-state-subsidy-arrangement"]
+    intensity: 0.60
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ae-1.7.k
+
+pressure_response: absorb          # catastrophes (Geonate collapse, Volozhin closure, the
+                                    # Holocaust) are consistently absorbed via institutional
+                                    # re-founding on new soil under the same tradition-name rather
+                                    # than structural collapse — the WWII re-founding in Israel/US
+                                    # is the clearest single case
+transition_pathway: transformation
+geels_level: regime                 # a specific regime-level production apparatus nested within
+                                    # the parent card's broader landscape-level institutional complex
+
+# ---- §3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_atlantic     # 225-1800 CE: pre-Atlantic-TEP; Sasanian, Islamic
+                                            # Golden Age, medieval European contexts
+tep_paradigm_secondary: tep1_industrial    # post-1803 Volozhin formalisation onward: industrial-
+                                            # era full-time-study model, print-amplified Vilna
+                                            # edition, later Daf Yomi mass-synchronisation
+tep_paradigm_contested: false
+secular_cycle_phase: disintegrative        # Lithuanian/Hasidic/mussar/Sephardi/Reform-Conservative
+                                            # methodological fragmentation dominates the visible
+                                            # record; the post-1945 kollel-expansion phase is
+                                            # arguably integrative WITHIN the Haredi stream
+                                            # specifically — noted, not separately modelled
+wallerstein_position_geographic: semi_periphery   # diaspora dispersion, matching parent card's call
+wallerstein_position_functional: core             # functionally core as a PEDAGOGICAL-TECHNOLOGY
+                                                   # export: the semikha-credentialing template and
+                                                   # the chevruta paired-study form are widely
+                                                   # imitated (Conservative/Reform seminaries
+                                                   # explicitly "emulate the style of traditional
+                                                   # yeshivas" per the Yeshiva article)
+artifact_type_in_2026: live         # kollel expansion ongoing; Daf Yomi cycles accelerating in
+                                     # participation; not zombie or vestigial
+
+# ---- §3.7 temporal ----
+t_emerge: 70                       # the Yavneh proto-academy (Yochanan ben Zakkai, c. 70-90 CE,
+                                    # per the parent card) is the precursor institutional gesture;
+                                    # t_emerge != t_active_start, same convention as parent card
+t_active_start: 225                # Sura Academy: "formally founded in 225 CE" [CANON, quoted
+                                    # above] — the first institution recognisable as THIS card's
+                                    # production apparatus specifically (canonical-text processing
+                                    # + student intake + communal subsidy + ordination chain), as
+                                    # opposed to the parent card's broader 70 CE rupture date.
+                                    # DISPUTE carried: the Geonim article dates "the period of the
+                                    # Geonim" (the office-title era) to 589 CE, 364 years later;
+                                    # both figures are stated in the header comment and in the
+                                    # Geonim-related state variables/couplings below.
+t_active_end: null                 # ongoing
+
+# ---- inputs ----
+inputs:
+  - name: "Textual substrate — the Mishnah and Gemara (Babylonian Talmud) and its commentarial apparatus"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON-disputed]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Talmud", url: "https://en.wikipedia.org/wiki/Talmud", oldid: 1371104433, retrieved: "2026-09-10", snapshot_sha256: "c7625aa9e0ffd4270417ce1e1231000931347500947096b82598f4796513f85b", quoted_span: "Traditionally, it is thought that the Talmud itself was compiled by Rav Ashi and Ravina II around 500 CE, although it is more likely that this happened in the middle of the sixth century.", confidence: 0.75, notes: "DISPUTE carried, not resolved: the article catalogues five distinct traditional 'end of instruction' death-dates (475, 500, 505, 510, 514 CE per different medieval chroniclers) against the modern-scholarship consensus of 'the 6th century, or prior to the early Muslim conquests in the mid-7th century at the latest' — both strands stated here rather than one picked as [CANON]."}
+  - name: "Student intake — prospective talmidim entering the bet midrash / yeshiva ketana / kollel track"
+    flow_type: information
+    commodity: null              # [STUB-commodity-enum-gap]: the flow is a PERSON (a prospective
+                                  # scholar), which has no Smil-enum member; per AUTHOR-COMMON §2,
+                                  # left null rather than forced into an ill-fitting member
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", confidence: 0.8, notes: "General structural claim (yeshiva/kollel age-graded intake pipeline); no single person/date/statistic named, so quoted_span not required per §B.4.1, though the article's own age-graded institutional-name ladder (cheder -> mesivta -> yeshiva gedola -> kollel) documents the intake pipeline this input names."}
+  - name: "Communal material support — kollel stipend, zevulun-yissachar lay patronage, communal levy/tzedakah"
+    flow_type: capital
+    commodity: null              # [STUB-commodity-enum-gap]: a DELIVERED SERVICE (subsistence
+                                  # support for a full-time scholar), not a Smil-enum physical
+                                  # commodity; per AUTHOR-COMMON §2, left null rather than forced
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Kollel", url: "https://en.wikipedia.org/wiki/Kollel", oldid: 1358621017, retrieved: "2026-09-10", snapshot_sha256: "ba9594e0251c6416d54c968b8d49f7c58bdc933a52ee4e967fcb63d21faf4e5f", quoted_span: "In Orthodox Judaism this has become known as the 'Yissachar-Zebulun' partnership, after the Midrashic legend that the tribe of Zevulun financially supported the tribe of Issachar so that they could occupy themselves with Torah study.", confidence: 0.85}
+  - name: "Host-sovereign authorisation and curricular tolerance — Abbasid, Ottoman, Russian Imperial, modern-state frameworks"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", quoted_span: "The Volozhin yeshiva was closed some 60 years later in 1892 following the Russian government's demands for the introduction of certain secular studies.", confidence: 0.8, notes: "Illustrates the withdrawal side of this input: host-sovereign curricular tolerance is a genuine, revocable input, not a background constant. Quote is from the Yeshiva article (not Volozhin Yeshiva itself, which states the same fact in different words: 'demands of the Russian authorities to increase secular studies forced the yeshiva to close')."}
+
+# ---- outputs ----
+outputs:
+  - name: "Ordained scholars — semikha-bearing rabbis, poskim, dayanim"
+    flow_type: information
+    commodity: null              # [STUB-commodity-enum-gap]: TRANSMITTED AUTHORITY conferred on
+                                  # a PERSON; neither has a Smil-enum member; left null per
+                                  # AUTHOR-COMMON §2 rather than forced into an ill-fitting member
+    is_flow: false
+    canon_flag: '[CANON-tradition]'   # attributed to the tradition's own self-understanding, not
+                                       # asserted as historical fact, per AUTHOR-COMMON §3's
+                                       # instruction on tradition-stated claims (silsila-equivalent)
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Semikhah", url: "https://en.wikipedia.org/wiki/Semikhah", oldid: 1363968275, retrieved: "2026-09-10", snapshot_sha256: "dae4569634b863afc00e7acd6356c0da533fb28fbab6f0bd2a4d10f173b0c300", quoted_span: "It is held that God taught the Torah to Moses on Mount Sinai in 1312 BCE and that since that time, the knowledge of the Torah has been passed from generation to generation by the conferment of semikhah, rabbinic ordination, or the unbroken transmission of authority dating back to that time.", confidence: 0.55, notes: "Explicitly a traditional/theological claim ('It is held that...'), not a historical one — the article itself notes the ORIGINAL formal semikha chain 'ceased between 360 and 425 CE'; the continuity claim from Sinai is the tradition's self-account, carried as such."}
+  - name: "Responsa (she'elot u-teshuvot) — distributed halakhic rulings issued to diaspora questioners"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Responsa", url: "https://en.wikipedia.org/wiki/Responsa", oldid: 1346967913, retrieved: "2026-09-10", snapshot_sha256: "25eaf1b1054ecc7525e3c1372eeb0623eec4b002ea0d9dd3b5fe4f5fd7139dac", quoted_span: "The responsa literature covers a period of 1,700 years—the mode, style, and subject matter have changed as a function of the travels of the Jewish people and of the development of other halakhic literature, particularly the codes.", confidence: 0.85}
+  - name: "Talmudic commentary and novellae (Tosafot-style glosses, chiddushim)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources:
+      - {author: "Wikipedia contributors", work: "Talmud", url: "https://en.wikipedia.org/wiki/Talmud", oldid: 1371104433, retrieved: "2026-09-10", snapshot_sha256: "c7625aa9e0ffd4270417ce1e1231000931347500947096b82598f4796513f85b", quoted_span: "This genre of commentary is known as the Tosafot and focuses on specific passages instead of a running continuous commentary across the entire Talmud.", confidence: 0.8}
+  - name: "Placed communal rabbis, teachers and dayanim entering synagogue and communal-governance posts"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", quoted_span: "Some Kollels similarly focus on halacha in total, others specifically on those topics required for Semikha (Rabbinic ordination) or Dayanut (qualification as a Rabbinic Judge). The certification in question is often conferred by the Rosh Yeshiva.", confidence: 0.78}
+
+target: "Convert canonical text, student intake and communal material support into ordained
+  halakhic authorities and a continuing stream of rulings and commentary — the reproduction of a
+  full-time scholarly-legal class independent of hereditary priesthood, portable across any host
+  polity that tolerates it."
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:yeshiva-nests-in-second-temple-rabbinic
+    target_id: machine:second-temple-judaism-rabbinic-70    # ON DISK; MM; t_active_start: 70
+    kind: nests_in
+    strength: 0.90
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    causal_kind: structural
+    temporal_window: [225, null]   # window[0] = max(225, 70) = 225; this card's own t_active_start
+    wave_source: session-3ae-1.7.k
+  - id: coupling:yeshiva-depends-on-print-gutenberg
+    target_id: machine:info-substrate-print-gutenberg-1450  # ON DISK; MM; 1450-1830
+    kind: depends_on
+    strength: 0.62
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    causal_kind: structural
+    temporal_window: [1520, 1830]  # window[0] = max(225,1450)=1450, using 1520 (Bomberg
+                                    # printing start) which satisfies >=1450; window[1] <=
+                                    # min(null, 1830) = 1830, the print card's own t_active_end
+    wave_source: session-3ae-1.7.k
+  - id: coupling:yeshiva-parallel-class-university-bologna
+    target_id: machine:university-medieval-bologna-1088     # ON DISK; MM; 1088-1810
+    kind: parallel_class
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-comparison]'
+    confidence: 0.6
+    causal_kind: associational
+    temporal_window: [1088, 1810]  # window[0] = max(225,1088) = 1088; window[1] <=
+                                    # min(null,1810) = 1810, Bologna's own t_active_end
+    wave_source: session-3ae-1.7.k
+  - id: coupling:yeshiva-parallel-class-jesuit-ratio-studiorum
+    target_id: machine:jesuit-society-of-jesus-1540          # ON DISK; MM; 1540-null
+    kind: parallel_class
+    strength: 0.50
+    canon_flag: '[CANON-framing; EXTRAP-comparison]'
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [1540, null]  # window[0] = max(225,1540) = 1540
+    wave_source: session-3ae-1.7.k
+  - id: coupling:yeshiva-parallel-class-buddhist-sangha-lay-support
+    target_id: machine:buddhist-sangha-monastic-economy-500bce   # ON DISK; MM; -500-null
+    kind: parallel_class
+    strength: 0.40
+    canon_flag: '[EXTRAP]'
+    confidence: 0.42
+    causal_kind: associational
+    temporal_window: [225, null]   # window[0] = max(225, -500) = 225, this card's own
+                                    # t_active_start
+    wave_source: session-3ae-1.7.k
+  - id: coupling:yeshiva-instrument-of-abbasid-caliphate
+    target_id: machine:caliphate-abbasid-administration-750  # ON DISK; MM; 750-1258
+    kind: instrument_of
+    strength: 0.68
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [750, 1038]   # window[0] = max(225,750) = 750; window[1] <= min(null,1258)
+                                    # = 1258, using 1038 (Geonate's own dissolution) as the closer
+                                    # bound within that interval
+    wave_source: session-3ae-1.7.k
+  - id: coupling:yeshiva-instrument-of-ottoman-millet
+    target_id: machine:ottoman-millet-system-1453            # ON DISK; MM; 1453-1839
+    kind: instrument_of
+    strength: 0.55
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    causal_kind: structural
+    temporal_window: [1492, 1839]  # window[0] = max(225,1453)=1453, using 1492 (post-Alhambra-
+                                    # Decree Sephardi resettlement into Ottoman lands, e.g. Safed,
+                                    # Salonica) which satisfies >=1453; window[1] <=
+                                    # min(null,1839) = 1839, the millet card's own t_active_end
+    wave_source: session-3ae-1.7.k
+
+# ---- cross-era couplings (MM -> LM) ----
+# ERA-TAG DEFENSE: target verified on disk with parent_machine as noted.
+cross_era_couplings:
+  # TARGET: machine:university-open-knowledge-LM-EXTRAP — parent_machine: LM (t_active_start: 2012)
+  - id: cross_era:yeshiva-structural-homology-open-knowledge-lm
+    target_id: machine:university-open-knowledge-LM-EXTRAP
+    kind: structural_homology
+    path_type: semiotic            # chevruta paired-study (two learners jointly interrogating one
+                                    # text, neither the sole authority) and Talmudic commentary's
+                                    # accretive, multi-voiced, cross-referenced marginal-gloss
+                                    # structure (Rashi/Tosafot flanking the Talmud text on the same
+                                    # printed page) resemble the peer-production, multi-authored,
+                                    # cross-linked annotation structure of LM-era open-knowledge
+                                    # platforms WITHOUT either side depending on or interacting with
+                                    # the other — a resemblance, not a mechanism
+    temporal_window: [2012, null]  # structural_homology is exempt from the empty-window rule but
+                                    # NOT the arrow-of-time floor: window[0] >= max(225, 2012) =
+                                    # 2012, the LM target's own t_active_start
+    strength: 0.42
+    severity_scalar: 0.30
+    confidence: 0.40
+    canon_flag: '[EXTRAP]'         # confidence < 0.5 -> [EXTRAP] per §12.1.7
+    observable_signal: >-
+      The multi-voiced, cross-referenced, perpetually-open-to-further-commentary structure of the
+      Talmud page (Mishnah + Gemara centred, Rashi and Tosafot flanking, later commentators added
+      in the margins across centuries of print editions, all remaining simultaneously visible and
+      citable) is a pre-digital instance of the same accretive-annotation logic that LM-era
+      open-knowledge platforms formalise in software: no single edit is final, prior contributions
+      remain visible alongside later ones, and authority is distributed across contributors rather
+      than vested in a single editor. Symmetric structural resemblance; neither side depends on or
+      interacts with the other, which is exactly what distinguishes `structural_homology` from an
+      inheritance-family kind. [EXTRAP]: no source fetched this session documents open-knowledge
+      platform designers citing the Talmudic page format as a design influence; the resemblance is
+      author-observed, not sourced as an acknowledged influence.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: session-3ae-1.7.k
+
+# ---- lineage (none) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.15   # LOWER than the parent card's 0.22: the production apparatus
+                                    # is MORE portable than the broader religious complex it feeds
+                                    # — a bet midrash requires only a text, a teacher and ten
+                                    # students (a minyan), reconstitutable anywhere a host polity
+                                    # tolerates it (the Shanghai relocation of the Mir Yeshiva
+                                    # during WWII is the clearest single demonstration)
+delanda_coding: 0.90                # VERY HIGH: semikha-chain protocol, responsa precedent
+                                    # process, and Daf Yomi's exact page-by-page daily schedule are
+                                    # among the most explicit, documented rule-sets in this corpus
+black_box_depth: 3                  # Rosh Yeshiva (or Gaon, historically) -> local posek/rosh
+                                    # kollel -> individual talmid; flatter than a papal hierarchy,
+                                    # matching the parent card's own count
+purification_index: 0.35            # LOWER than the parent card's 0.60: this specific production
+                                    # apparatus is not itself the locus of kashrut/niddah/Sabbath
+                                    # boundary-maintenance practice (those belong to the broader
+                                    # communal-observance complex on the parent card); its own
+                                    # boundary-maintenance is narrower — curricular gatekeeping
+                                    # (which texts, which methods are admitted) rather than bodily
+                                    #/dietary purification practice
+double_click_error: false
+opp_strength: 0.62                  # MODERATE-HIGH: semikha + the kollel obligation framework
+                                    # function as an OPP for those who pursue the scholarly track,
+                                    # but — unlike the parent card's 613-commandment framework
+                                    # binding on all observant Jews — this machine's OPP applies
+                                    # specifically to those who enter the production pipeline, a
+                                    # narrower population
+dynamics_model: hybrid
+
+# ---- state variables ----
+state_variables:
+  - name: delanda_coding
+    value: 0.90
+    unit: fraction
+    note: >-
+      VERY HIGH: the semikha-ordination protocol, the responsa precedent-citation mechanism, and
+      the Daf Yomi page-by-page schedule are among the most explicit, fully documented rule-sets in
+      this corpus — comparable to the parent card's own 0.88, marginally higher because THIS card's
+      rule-set is narrower and more mechanically specified (a fixed page-per-day count is more
+      explicit than a general legal-interpretive tradition).
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Daf Yomi", url: "https://en.wikipedia.org/wiki/Daf_Yomi", oldid: 1372696554, retrieved: "2026-09-10", snapshot_sha256: "be508bcaff30b35a5fed6edce5b06d85192730e9f11c683e3ad65ca8fc982623", confidence: 0.8}
+    wave_source: session-3ae-1.7.k
+  - name: delanda_territorialization
+    value: 0.15
+    unit: fraction
+    note: >-
+      VERY LOW: the production apparatus requires only text, teacher and quorum, reconstitutable
+      anywhere a host polity tolerates it. Lower than the parent card's 0.22 because the parent
+      still carries some territorial weight via the synagogue-network's fixed communal
+      infrastructure, whereas this card's core mechanism (bet midrash + chevruta + ordination
+      chain) is the more purely portable element within it.
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", quoted_span: "World War II and the Holocaust brought the yeshivot of Eastern and Central Europe to an end; although many scholars and rabbinic students who survived the war established yeshivot in Israel as well a number of Western countries.", confidence: 0.8, notes: "The re-founding-anywhere pattern is the direct evidence for low territorialization."}
+    wave_source: session-3ae-1.7.k
+  - name: opp_strength
+    value: 0.62
+    unit: fraction
+    note: >-
+      MODERATE-HIGH: semikha and the kollel full-time-study obligation function as a real OPP
+      (obligatory passage point) for anyone pursuing the scholarly-legal track, but the population
+      it binds is narrower than the parent card's 613-commandment framework, which applies to all
+      observant Jews regardless of scholarly vocation — hence lower than the parent card's 0.78.
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Kollel", url: "https://en.wikipedia.org/wiki/Kollel", oldid: 1358621017, retrieved: "2026-09-10", snapshot_sha256: "ba9594e0251c6416d54c968b8d49f7c58bdc933a52ee4e967fcb63d21faf4e5f", quoted_span: "The philosophy of the kollel, in which members are subsisting on support from others, is part of an overall philosophy of some Orthodox Jews, that God desires that the children of Israel primarily occupy themselves in this world with the study of the Torah", confidence: 0.75}
+    wave_source: session-3ae-1.7.k
+  - name: mutual_intelligibility
+    value: 0.62
+    unit: fraction
+    note: >-
+      MODERATE: a shared Talmudic reference base (the Vilna-pagination standard since Bomberg 1523)
+      creates high intelligibility across production sites that use it, but the Lithuanian/
+      Brisker-analytical, Hasidic-devotional, mussar-ethical and Sephardi-Kabbalah-inflected
+      curricular streams increasingly diverge in EMPHASIS and METHOD even while citing the same
+      underlying text — set moderate rather than high to reflect that real methodological
+      fragmentation, slightly below the parent card's own 0.65 same-variable value.
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    sources:
+      - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", quoted_span: "Some variety developed within Lithuanian yeshivas to methods of studying Talmud and mussar, for example whether the emphasis would be placed on beki'ut (breadth) or iyyun (depth).", confidence: 0.75}
+    wave_source: session-3ae-1.7.k
+  - name: legibility_coverage
+    value: 0.35
+    unit: fraction
+    note: >-
+      LOW-MODERATE: semikha certification and kollel enrollment records are far less systematically
+      centralised than, e.g., modern civil registration; the clearest quantitative legibility
+      artefact this session sourced is Israel's own 2018 figure of "133,000 in full-time learning"
+      [CANON, quoted below] — a real aggregate count, but state-tabulated rather than internally
+      self-tracked by the production apparatus itself, which is why coverage is held only moderate.
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", quoted_span: "In 2018, there were 133,000 in full-time learning .", confidence: 0.8}
+    wave_source: session-3ae-1.7.k
+  - name: narrative_coherence
+    value: 0.55
+    unit: fraction
+    note: >-
+      MODERATE: the Babylonian Talmud's canonical authority is near-universal across all streams
+      (Lithuanian, Hasidic, Sephardi, and even non-Orthodox seminaries that "emulate the style of
+      traditional yeshivas"), but WHICH methodology, WHICH commentarial tradition and WHICH
+      curricular emphasis is authoritative fragments sharply across those same streams — moderate
+      rather than high, tracking the parent card's own 0.52 for the modern period.
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Talmud", url: "https://en.wikipedia.org/wiki/Talmud", oldid: 1371104433, retrieved: "2026-09-10", snapshot_sha256: "c7625aa9e0ffd4270417ce1e1231000931347500947096b82598f4796513f85b", quoted_span: "Until the Haskalah in the 18th and 19th centuries, the Talmud was the centerpiece of Jewish culture in nearly all communities and foundational to \"all Jewish thought and aspirations\"", confidence: 0.75}
+    wave_source: session-3ae-1.7.k
+  - name: excess_complexity_index
+    value: 0.70
+    unit: normalized_index
+    note: >-
+      HIGH: no single recognised authority governs pedagogical method; Lithuanian Brisker-
+      analytical, mussar-ethical, Hasidic-devotional, and Sephardi-Kabbalah-inflected curricula
+      operate as parallel, sometimes rival, systems even within a shared textual canon, and the
+      responsa literature's own 1,700-year accumulated precedent record adds substantial
+      decision-complexity on top of that methodological plurality.
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.62
+    sources:
+      - {author: "Wikipedia contributors", work: "Responsa", url: "https://en.wikipedia.org/wiki/Responsa", oldid: 1346967913, retrieved: "2026-09-10", snapshot_sha256: "25eaf1b1054ecc7525e3c1372eeb0623eec4b002ea0d9dd3b5fe4f5fd7139dac", confidence: 0.7}
+    wave_source: session-3ae-1.7.k
+  - name: coordination_yield_index
+    value: 0.58
+    unit: normalized_index
+    note: >-
+      MODERATE: the production apparatus reliably converts study-hours into ordinations and
+      responsa (the mechanism functions), and Daf Yomi is a genuine mass-coordination success
+      (hundreds of thousands synchronised on one text daily); held at moderate rather than high
+      because the same apparatus, per this card's own `telos_flow_contradiction` Tension, increasingly
+      retains output (kollel scholars) as further input rather than converting it into communal-
+      service placement — the coordination succeeds at STUDY, less reliably at PLACEMENT.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Daf Yomi", url: "https://en.wikipedia.org/wiki/Daf_Yomi", oldid: 1372696554, retrieved: "2026-09-10", snapshot_sha256: "be508bcaff30b35a5fed6edce5b06d85192730e9f11c683e3ad65ca8fc982623", quoted_span: "Tens of thousands of Jews worldwide study in the Daf Yomi program, and over 300,000 participate in the Siyum HaShas, an event celebrating the culmination of the cycle of learning.", confidence: 0.8}
+    wave_source: session-3ae-1.7.k
+  - name: gravitational_weight
+    value: 0.45
+    unit: fraction
+    note: >-
+      MODERATE: a real, well-documented production apparatus with global reach (Lakewood alone
+      running 6,500 students), but narrower in institutional footprint than the parent card's whole
+      religious-institutional complex (0.72) — this card is one machine nested within that complex,
+      not the complex itself.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Kollel", url: "https://en.wikipedia.org/wiki/Kollel", oldid: 1358621017, retrieved: "2026-09-10", snapshot_sha256: "ba9594e0251c6416d54c968b8d49f7c58bdc933a52ee4e967fcb63d21faf4e5f", quoted_span: "The largest United States kollel is at Beth Medrash Govoha in Lakewood, New Jersey. More than 4,500 kollel scholars are attached to the yeshiva, which has 6500 students in total.", confidence: 0.8}
+    wave_source: session-3ae-1.7.k
+
+# ---- phase snapshots ----
+phase_snapshots:
+  - id: snapshot-mm-dawn-babylonian-academies-225-1038
+    era: MM
+    phase: dawn
+    year_range: [225, 1038]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.20, unit: fraction, note: "Informal responsa record-keeping; no systematic census of the production apparatus itself in this period.", canon_flag: '[EXTRAP]', confidence: 0.5, sources: [{author: "Wikipedia contributors", work: "Geonim", url: "https://en.wikipedia.org/wiki/Geonim", oldid: 1370124966, retrieved: "2026-09-10", snapshot_sha256: "08684b926f1199d653c302d6b8c87fc28842cda87f44971d649ad2211ba69087", confidence: 0.6}], wave_source: session-3ae-1.7.k}
+      - {name: delanda_coding, value: 0.72, unit: fraction, note: "Semikha protocol and responsa mechanism functioning but not yet print-standardised; below the modern-period 0.90.", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.65, sources: [{author: "Wikipedia contributors", work: "Geonim", url: "https://en.wikipedia.org/wiki/Geonim", oldid: 1370124966, retrieved: "2026-09-10", snapshot_sha256: "08684b926f1199d653c302d6b8c87fc28842cda87f44971d649ad2211ba69087", confidence: 0.65}], wave_source: session-3ae-1.7.k}
+      - {name: narrative_coherence, value: 0.80, unit: fraction, note: "Peak coherence: a single pan-diaspora Geonic authority structure, before the post-1038 polycentric fragmentation.", canon_flag: '[CANON]', confidence: 0.72, sources: [{author: "Wikipedia contributors", work: "Geonim", url: "https://en.wikipedia.org/wiki/Geonim", oldid: 1370124966, retrieved: "2026-09-10", snapshot_sha256: "08684b926f1199d653c302d6b8c87fc28842cda87f44971d649ad2211ba69087", quoted_span: "They were generally accepted as the spiritual leaders of the Jewish community worldwide in the Early Middle Ages", confidence: 0.75}], wave_source: session-3ae-1.7.k}
+    throughputs:
+      - {name: "Sura Academy faculty at its documented peak", flow_type: information, is_flow: false, commodity: null, quantity: 1200, unit: "faculty (count)", canon_flag: '[CANON]', confidence: 0.65, sources: [{author: "Wikipedia contributors", work: "Sura Academy", url: "https://en.wikipedia.org/wiki/Sura_Academy", oldid: 1303154767, retrieved: "2026-09-10", snapshot_sha256: "d0c96a8cc4123d3ab00985ab621836508a0f53fa4f4c8728d989a2f8cdc3a8cc", quoted_span: "Sura Academy would eventually grow to include a faculty of 1,200 members", confidence: 0.7, notes: "No specific year given for the peak; treated as a within-snapshot maximum, not a point-in-time value."}]}
+    coupling_strengths:
+      coupling:yeshiva-instrument-of-abbasid-caliphate: 0.65
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Wikipedia contributors", work: "Sura Academy", url: "https://en.wikipedia.org/wiki/Sura_Academy", oldid: 1303154767, retrieved: "2026-09-10", snapshot_sha256: "d0c96a8cc4123d3ab00985ab621836508a0f53fa4f4c8728d989a2f8cdc3a8cc", confidence: 0.75}
+      - {author: "Wikipedia contributors", work: "Pumbedita Academy", url: "https://en.wikipedia.org/wiki/Pumbedita_Academy", oldid: 1359576070, retrieved: "2026-09-10", snapshot_sha256: "f0d5d60f552089b693551b68ac2212bdd2a59fc6821c4843f73e0b735feb1af2", confidence: 0.75}
+    wave_source: session-3ae-1.7.k
+
+  - id: snapshot-mm-day-polycentric-medieval-1038-1803
+    era: MM
+    phase: day
+    year_range: [1038, 1803]
+    year_uncertainty: 40
+    regime: complicated
+    state_variables:
+      - {name: narrative_coherence, value: 0.58, unit: fraction, note: "Geonate dissolution fragments single-authority coherence into regional posek authorities (Rashi/Tosafists in Ashkenaz; Maimonides in Sephardi lands).", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.6, sources: [{author: "Wikipedia contributors", work: "Talmud", url: "https://en.wikipedia.org/wiki/Talmud", oldid: 1371104433, retrieved: "2026-09-10", snapshot_sha256: "c7625aa9e0ffd4270417ce1e1231000931347500947096b82598f4796513f85b", confidence: 0.65}], wave_source: session-3ae-1.7.k}
+      - {name: excess_complexity_index, value: 0.62, unit: normalized_index, note: "Regional methodological divergence (Tosafist dialectics, Sephardi codification streams) accumulating without yet reaching the 19th-c. Lithuanian/Hasidic/mussar level of fragmentation.", canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Talmud", url: "https://en.wikipedia.org/wiki/Talmud", oldid: 1371104433, retrieved: "2026-09-10", snapshot_sha256: "c7625aa9e0ffd4270417ce1e1231000931347500947096b82598f4796513f85b", confidence: 0.6}], wave_source: session-3ae-1.7.k}
+      - {name: delanda_territorialization, value: 0.22, unit: fraction, note: "Post-1492 Sephardi dispersion into Ottoman lands and North Africa; still meaningfully re-territorialised around specific host courts/cities rather than fully portable.", canon_flag: '[EXTRAP]', confidence: 0.5, sources: [{author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", confidence: 0.55}], wave_source: session-3ae-1.7.k}
+    throughputs:
+      - {name: "Bomberg edition of the Babylonian Talmud, Venice, 1520-1523 — first complete printed edition, standardised pagination", flow_type: semiotic, delanda_flow: linguistic, is_flow: false, commodity: null, quantity: null, unit: null, year: 1523, canon_flag: '[CANON]', confidence: 0.85, sources: [{author: "Wikipedia contributors", work: "Talmud", url: "https://en.wikipedia.org/wiki/Talmud", oldid: 1371104433, retrieved: "2026-09-10", snapshot_sha256: "c7625aa9e0ffd4270417ce1e1231000931347500947096b82598f4796513f85b", quoted_span: "The first complete edition of the Babylonian Talmud was printed in Venice by Daniel Bomberg between 1520 and 1523 with the support of Pope Leo X.", confidence: 0.85}]}
+    coupling_strengths:
+      coupling:yeshiva-depends-on-print-gutenberg: 0.60
+      coupling:yeshiva-instrument-of-ottoman-millet: 0.50
+    canon_flag: '[CANON]'
+    confidence: 0.68
+    sources:
+      - {author: "Wikipedia contributors", work: "Talmud", url: "https://en.wikipedia.org/wiki/Talmud", oldid: 1371104433, retrieved: "2026-09-10", snapshot_sha256: "c7625aa9e0ffd4270417ce1e1231000931347500947096b82598f4796513f85b", confidence: 0.75}
+      - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", confidence: 0.7}
+    wave_source: session-3ae-1.7.k
+
+  - id: snapshot-mm-day-lithuanian-volozhin-mussar-hasidic-1803-1939
+    era: MM
+    phase: day
+    year_range: [1803, 1939]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: opp_strength, value: 0.70, unit: fraction, note: "Volozhin model formalises full-time study as normative for a defined scholarly track for the first time, raising the OPP's structural clarity relative to the informal medieval arrangement.", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.6, sources: [{author: "Wikipedia contributors", work: "Volozhin Yeshiva", url: "https://en.wikipedia.org/wiki/Volozhin_Yeshiva", oldid: 1359914891, retrieved: "2026-09-10", snapshot_sha256: "e3b23d46524126da8b0455a4babfc0a77bae8c1bc55208734d1cde75d2a83877", confidence: 0.7}], wave_source: session-3ae-1.7.k}
+      - {name: excess_complexity_index, value: 0.78, unit: normalized_index, note: "Lithuanian/Hasidic/mussar three-way branching plus internal Lithuanian variation (beki'ut vs. iyyun; Brisker method) at its documented peak.", canon_flag: '[CANON-framing; EXTRAP-value]', confidence: 0.62, sources: [{author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", quoted_span: "The new analytical approach of the Brisker method, developed by Chaim Soloveitchik, has become widely popular.", confidence: 0.7}], wave_source: session-3ae-1.7.k}
+      - {name: mutual_intelligibility, value: 0.55, unit: fraction, note: "Fragmenting across the Lithuanian/Hasidic/mussar split even as all three continue to cite the same Vilna-pagination Talmud text.", canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", confidence: 0.6}], wave_source: session-3ae-1.7.k}
+    throughputs:
+      - {name: "Kovno Kollel founding, 1877 — first modern-sense kollel in the diaspora", flow_type: information, is_flow: false, commodity: null, quantity: 10, unit: "founding students (count)", year: 1877, canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Wikipedia contributors", work: "Kollel", url: "https://en.wikipedia.org/wiki/Kollel", oldid: 1358621017, retrieved: "2026-09-10", snapshot_sha256: "ba9594e0251c6416d54c968b8d49f7c58bdc933a52ee4e967fcb63d21faf4e5f", quoted_span: "The first kollel – in the modern sense of the term – in the Jewish diaspora was the Kovno Kollel (\"Kolel Perushim\") founded in Kovno (Kaunas, Lithuania) in 1877.", confidence: 0.85}]}
+    coupling_strengths:
+      coupling:yeshiva-nests-in-second-temple-rabbinic: 0.85
+    class_agency_delta:
+      Lithuanian-Analytical-Yeshiva-World: 0.60      # Volozhin-lineage academies (Slabodka, Mir, Telz, Brisk) dominant institutional growth this phase
+      Hasidic-Yeshiva-Counter-Form: 0.35             # Tomchei Temimim (1897), Chachmei Lublin (1930) establish parallel institutional presence
+      Mussar-Movement-Curricular-Reform: 0.45        # Salanter's ethical-curricular innovation spreads through, without replacing, the Lithuanian institutional form
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 2
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Wikipedia contributors", work: "Volozhin Yeshiva", url: "https://en.wikipedia.org/wiki/Volozhin_Yeshiva", oldid: 1359914891, retrieved: "2026-09-10", snapshot_sha256: "e3b23d46524126da8b0455a4babfc0a77bae8c1bc55208734d1cde75d2a83877", confidence: 0.78}
+      - {author: "Wikipedia contributors", work: "Musar movement", url: "https://en.wikipedia.org/wiki/Musar_movement", oldid: 1355903469, retrieved: "2026-09-10", snapshot_sha256: "1ae71b776cd7055074b25e5cadb2a095107913004bae8aaa9b3ee5e9aaa5e7e2", confidence: 0.75}
+    wave_source: session-3ae-1.7.k
+
+  - id: snapshot-mm-day-transplantation-kollel-expansion-1939-2026
+    era: MM
+    phase: day
+    year_range: [1939, 2026]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.45, unit: fraction, note: "Modern state-adjacent institutional records (Israeli full-time-learner counts, US yeshiva/kollel enrollment figures) provide the clearest legibility this card carries anywhere in its span.", canon_flag: '[CANON]', confidence: 0.68, sources: [{author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", quoted_span: "In 2018, there were 133,000 in full-time learning .", confidence: 0.8}], wave_source: session-3ae-1.7.k}
+      - {name: coordination_yield_index, value: 0.68, unit: normalized_index, note: "Daf Yomi mass-participation success (over 300,000 at recent Siyum HaShas events) and the ArtScroll Schottenstein translation's documented role in expanding English-speaking participation both raise coordination yield above the 0.58 card-level baseline for this most recent phase specifically.", canon_flag: '[CANON-framing; EXTRAP-value]', confidence: 0.6, sources: [{author: "Wikipedia contributors", work: "Daf Yomi", url: "https://en.wikipedia.org/wiki/Daf_Yomi", oldid: 1372696554, retrieved: "2026-09-10", snapshot_sha256: "be508bcaff30b35a5fed6edce5b06d85192730e9f11c683e3ad65ca8fc982623", confidence: 0.7}], wave_source: session-3ae-1.7.k}
+      - {name: opp_strength, value: 0.72, unit: fraction, note: "Kollel-as-norm within the postwar Haredi world (Lakewood's 4,500 kollel scholars alone) represents the OPP's strongest institutionalisation in this card's whole span.", canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.62, sources: [{author: "Wikipedia contributors", work: "Kollel", url: "https://en.wikipedia.org/wiki/Kollel", oldid: 1358621017, retrieved: "2026-09-10", snapshot_sha256: "ba9594e0251c6416d54c968b8d49f7c58bdc933a52ee4e967fcb63d21faf4e5f", confidence: 0.7}], wave_source: session-3ae-1.7.k}
+    throughputs:
+      - {name: "Full-time yeshiva/kollel learners, Israel, 2018", flow_type: information, is_flow: false, commodity: null, quantity: 133000, unit: "full-time learners (count)", year: 2018, canon_flag: '[CANON]', confidence: 0.8, sources: [{author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", quoted_span: "In 2018, there were 133,000 in full-time learning .", confidence: 0.8}]}
+      - {name: "12th Siyum HaShas, MetLife Stadium capacity crowd", flow_type: information, is_flow: false, commodity: null, quantity: 90000, unit: "attendees (single-venue capacity)", year: 2012, canon_flag: '[CANON]', confidence: 0.82, sources: [{author: "Wikipedia contributors", work: "Daf Yomi", url: "https://en.wikipedia.org/wiki/Daf_Yomi", oldid: 1372696554, retrieved: "2026-09-10", snapshot_sha256: "be508bcaff30b35a5fed6edce5b06d85192730e9f11c683e3ad65ca8fc982623", quoted_span: "The 12th Siyum HaShas in America was held on August 1, 2012, at the MetLife Stadium at the Meadowlands Sports Complex in New Jersey, which has capacity for over 90,000 attendees. All seats were sold out.", confidence: 0.85}]}
+    coupling_strengths:
+      coupling:yeshiva-nests-in-second-temple-rabbinic: 0.88
+      cross_era:yeshiva-structural-homology-open-knowledge-lm: 0.42
+    class_agency_delta:
+      Diaspora-US-Israel-Transplantation: 0.75      # postwar re-founding (Lakewood 1943; Israeli Haredi yeshiva world) is the dominant institutional-growth story of the phase
+      Eastern-European-Home-Territory-Reproduction: -0.70   # the pre-1939 home territory's own capacity to independently reproduce the tradition does not recover within this phase
+    pace_layer_mismatch_stress: true   # governance-pace state subsidy/draft-exemption politics
+                                        # (Israel) vs. culture-pace study rhythm: sustained
+                                        # structural mismatch, the clearest current instance being
+                                        # the ongoing Haredi draft-exemption controversy
+    regime_fragility_counter: 3
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Yeshiva", url: "https://en.wikipedia.org/wiki/Yeshiva", oldid: 1374197643, retrieved: "2026-09-10", snapshot_sha256: "e67ffef190151e5974e12b8b8e9d8676f55ece55fb90a417a41f71ce06a4115d", confidence: 0.78}
+      - {author: "Wikipedia contributors", work: "Kollel", url: "https://en.wikipedia.org/wiki/Kollel", oldid: 1358621017, retrieved: "2026-09-10", snapshot_sha256: "ba9594e0251c6416d54c968b8d49f7c58bdc933a52ee4e967fcb63d21faf4e5f", confidence: 0.78}
+      - {author: "Wikipedia contributors", work: "Daf Yomi", url: "https://en.wikipedia.org/wiki/Daf_Yomi", oldid: 1372696554, retrieved: "2026-09-10", snapshot_sha256: "be508bcaff30b35a5fed6edce5b06d85192730e9f11c683e3ad65ca8fc982623", confidence: 0.78}
+    wave_source: session-3ae-1.7.k
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Sura Academy (c. 225-1033 CE)"
+    t_active_start: 225
+    t_active_end: 1033
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      "Sura Academy... was founded by the Amora Abba Arikha ('Rav'), a disciple of Judah ha-Nasi...
+      formally founded in 225 CE" [CANON, Wikipedia, Sura Academy, retrieved 2026-09-10]. Grew to
+      "a faculty of 1,200 members." With Pumbedita, the dominant Babylonian academy through most of
+      the Amoraic and Geonic eras; original dominance later ceded to Pumbedita toward the end of the
+      Geonic period per Louis Ginzberg's Geonica, cited in the Geonim article.
+  - instance_id: null
+    name: "Pumbedita Academy (c. 260-1038 CE)"
+    t_active_start: 260
+    t_active_end: 1038
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      "Founded by Judah bar Ezekiel around 260 CE and, with the Sura Academy founded in 225 by Abba
+      Arika, retained dominant influence for about 800 years" [CANON, Wikipedia, Pumbedita Academy,
+      retrieved 2026-09-10]. Its last gaon, Hezekiah Gaon, "was tortured to death by zealots of the
+      Buyid dynasty in 1040" per the Geonim article — the violent terminal event of the Geonic
+      period, distinct from Sura's own quieter institutional lapse.
+  - instance_id: null
+    name: "Volozhin Yeshiva (c. 1803-1939, with a 1892-1899 closure gap)"
+    t_active_start: 1803
+    t_active_end: 1939
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      "Founded around 1803 by Chayim Volozhiner, a student of the famed Vilna Gaon... It is
+      considered the first modern yeshiva, and served as a model for later Misnagdic educational
+      institutions" [CANON, Wikipedia, Volozhin Yeshiva, retrieved 2026-09-10]. Closed 1892 under
+      Russian Imperial curricular demands; reopened smaller 1899; functioned until WWII, after which
+      "German soldiers used the building as a stable" and it was later "converted into a canteen and
+      deli," returned to the Belarusian Jewish community only in 1989.
+  - instance_id: null
+    name: "Kovno Kollel / Israel Salanter's Mussar-yeshiva network (1857-1883)"
+    t_active_start: 1857
+    t_active_end: 1883
+    wallerstein_position_geographic: semi_periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Salanter "moved to Kovno, where he established a Musar-focused yeshiva," and in 1877 founded
+      the Kovno Kollel — "the first kollel — in the modern sense of the term — in the Jewish
+      diaspora... The ten students enrolled were required to separate from their families, except
+      for the Sabbath, and devote themselves to studying for the Rabbinate. There was a four-year
+      limit on one's membership in the kollel" [CANON, Wikipedia, Kollel, retrieved 2026-09-10]. The
+      formal institutional origin of the modern kollel tier of this card's production apparatus.
+  - instance_id: null
+    name: "Daf Yomi (1923-present)"
+    t_active_start: 1923
+    t_active_end: null
+    wallerstein_position_geographic: contested   # global participation across core, semi-periphery
+                                                  # and periphery; no single geographic classification
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Proposed by Meir Shapiro "at the First World Congress of Agudath Israel" in Vienna, 1923;
+      "the entire Talmud is completed, one day at a time, in a cycle of approximately seven and a
+      half years" [CANON, Wikipedia, Daf Yomi, retrieved 2026-09-10]. "The 13th Siyum HaShas on
+      January 1, 2020, returned to MetLife Stadium, to a capacity crowd." The clearest instance of
+      this card's own output function (systematic Talmud transmission) decoupling from any single
+      production site — Daf Yomi study happens in synagogues, on commuter trains, and via in-flight
+      audio on El Al, per the article's own account.
+  - instance_id: null
+    name: "Beth Medrash Govoha, Lakewood, New Jersey (1943-present)"
+    t_active_start: 1943
+    t_active_end: null
+    wallerstein_position_geographic: core     # US-based; postwar diaspora core rather than the
+                                               # historical semi-periphery of the Eastern European
+                                               # production sites
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      "Founded in 1943 by R. Aaron Kotler on the 'rigid Lithuanian model' that demanded full-time
+      study" [CANON, Wikipedia, Yeshiva, retrieved 2026-09-10]. By the Kollel article's own count,
+      "more than 4,500 kollel scholars are attached to the yeshiva, which has 6500 students in
+      total" — the largest single documented instance of this card's production apparatus, and the
+      clearest evidence of the WWII-era transplantation this card's Tensions and landscape_pressure
+      both name.
+
+# ---- organizational history ----
+organizational_history:
+  - form_id: org-form-babylonian-academy-225-1038
+    legal_form: "Academy (yeshiva) model: Gaon (head) + faculty of ordained scholars; responsa as
+      pan-diaspora advisory mechanism; Resh Galuta (exilarch) as separate civil-authority office
+      alongside the Gaon's spiritual/legal authority"
+    year_start: 225
+    year_end: 1038
+    notes: "Sura founded c. 225 CE; Pumbedita c. 260 CE. Geonic office-title era per the Geonim article's own periodisation begins 589 CE — the dispute the header comment carries. Ends with Pumbedita's last gaon tortured to death, 1040, and Sura's own Geonic lapse by 1033-1038."
+  - form_id: org-form-medieval-polycentric-1038-1803
+    legal_form: "Polycentric regional academies: Rashi's Troyes school and its Tosafist successors
+      (Ashkenaz); Maimonidean Fustat-Cordoba axis and successor Sephardi centres; informal
+      synagogue/entourage-of-a-famous-rabbi model dominant in Sephardi/Mizrahi lands rather than
+      purpose-built academies"
+    year_start: 1038
+    year_end: 1803
+    notes: "Geonate dissolution fragments the single-authority model. Bomberg's 1520-1523 Venice printing of the complete Babylonian Talmud standardises pagination still used today. Post-1492 Alhambra Decree disperses Sephardi scholarship into Ottoman lands and North Africa."
+  - form_id: org-form-lithuanian-hasidic-mussar-1803-1939
+    legal_form: "Volozhin-model formal yeshiva (salaried faculty, graded curriculum, full-time
+      study decoupled from a single local congregation) plus its Hasidic counter-form (rebbe-
+      centred, Hasidic-philosophy-augmented curriculum) plus the mussar curricular-reform movement
+      layered onto the Lithuanian institutional form"
+    year_start: 1803
+    year_end: 1939
+    notes: "Volozhin founded 1803, closed 1892 under Russian Imperial demand for secular studies, reopened smaller 1899, ran to 1939. Successor academies: Slabodka, Panevezys, Mir, Brisk, Telz. Kovno Kollel 1877 formalises the married-scholar kollel tier. Chabad Tomchei Temimim 1897; Chachmei Lublin 1930 (Meir Shapiro, also Daf Yomi's originator)."
+  - form_id: org-form-postwar-transplantation-1939-present
+    legal_form: "US/Israeli diaspora re-founding on the Lithuanian model (Beth Medrash Govoha 1943);
+      Israeli state-subsidised Haredi kollel system at national scale; Daf Yomi as a
+      production-site-independent mass-synchronisation protocol; Conservative/Reform seminaries
+      explicitly emulating the traditional yeshiva format without adopting its semikha mechanism"
+    year_start: 1939
+    year_end: null
+    notes: "WWII destroys the Eastern European core; Mir Yeshiva escapes via Siberia to Shanghai; survivors re-found in Israel and the US. By 2018, 133,000 in full-time learning in Israel alone; Lakewood alone runs 6,500 students, 4,500 of them in kollel."
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-mm-225-1038-babylonian-geonic
+    year_range: [225, 1038]
+    era: MM
+    tools:
+      - "Formal academy (yeshiva) structure with a recognised Gaon/head and ranked faculty"
+      - "Responsa (she'elot u-teshuvot) as a pan-diaspora written advisory mechanism"
+      - "Semikha ordination chain (in its original, more formal pre-4th/5th-c. form)"
+    notes: "Foundational production-apparatus tool-set: formal academy + responsa + ordination chain, operating under a single recognised pan-diaspora authority (the Gaon)."
+  - generation_id: tools-mm-1038-1803-medieval-print
+    year_range: [1038, 1803]
+    era: MM
+    tools:
+      - "Regional posek authority structure (Rashi/Tosafists; Maimonidean codification)"
+      - "Print-standardised Talmud pagination (Soncino 1483; Bomberg 1520-1523; later Vilna/Romm)"
+      - "Chevruta paired-study pedagogy as the dominant classroom form"
+    notes: "Print amplification (via machine:info-substrate-print-gutenberg-1450, this card's own depends_on coupling) standardises the textual substrate across an increasingly polycentric authority structure."
+  - generation_id: tools-mm-1803-1939-lithuanian-mussar-hasidic
+    year_range: [1803, 1939]
+    era: MM
+    tools:
+      - "Volozhin-model formal yeshiva: salaried faculty, graded curriculum, full-time study"
+      - "Kollel as a distinct married-scholar tier (Kovno Kollel, 1877)"
+      - "Mussar curriculum layer (ethical-psychological self-development study alongside Talmud)"
+      - "Brisker analytical method (Chaim Soloveitchik) as a distinct interpretive technology"
+    notes: "The most consequential single institutional-innovation phase in this card's whole span: full-time study, the kollel tier, and mussar all originate here, on the Lithuanian institutional base."
+  - generation_id: tools-mm-1939-present-postwar-mass-scale
+    year_range: [1939, 2026]
+    era: MM
+    tools:
+      - "Daf Yomi (1923, spreading to mass global scale postwar) as a production-site-independent reading protocol"
+      - "ArtScroll/Mesorah Schottenstein Edition (1990-2004) as a mass-accessible translation layer"
+      - "State-subsidised kollel systems (Israel) at national scale"
+      - "Bar-Ilan Responsa Project and Sefaria as digital Talmud/responsa access layers"
+    notes: "Postwar mass-scale tool-set: the production apparatus's OUTPUT (systematic Talmud transmission) increasingly decouples from any single production SITE — Daf Yomi and digital responsa databases are the clearest evidence."

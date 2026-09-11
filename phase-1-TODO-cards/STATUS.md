@@ -491,6 +491,48 @@
       now a *person*, which a `contraband` member would not fix; plus a new `collapse_mode` gap
       (no member for success-termination) and a line-budget/dense-class-card mismatch.
 - [ ] **§1.7.k** — Ecclesiastical/spiritual-administration (~15: talmud-yeshiva / shari'a-madrasah / brahmin-vedic / tibetan-monastic / daoist / sufi-tariqas / LDS / JW / Bahá'í / Soka-Gakkai / ISKCON / Falun-Gong / Vatican-Jubilee / Sikh-Khalsa / Cao-Đài)
+    - **5/15 landed** (session 3.ae, 2026-09-11). Corpus 454 -> **459/500**. The sub-batch is the
+      cluster's *scholarly-legal class* half: five MM class cards, no instances, no DM or LM.
+      10 §1.7.k seeds remain (tibetan-monastic, LDS, JW, Bahá'í, Soka-Gakkai, ISKCON, Falun-Gong,
+      Vatican-Jubilee, Sikh-Khalsa, Cao-Đài) — briefs `AUTHOR-cards-3af.md` and `-3ag.md`.
+    - **Session 3.ae — sub-batch 1 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ae.md`):
+      `talmud-yeshiva-system-class` [MM class, 225-live, 1140 lines],
+      `shariah-madrasah-system-class` [MM class, 859-live, 1299 lines],
+      `hindu-brahmin-vedic-system-class` [MM class, -900-live, 1422 lines],
+      `sufi-tariqas-naqshbandi-class` [MM class, 1166-live, 1405 lines],
+      `daoist-temples-zhengyi-quanzhen-class` [MM class, 215-live, 1402 lines].
+      Authored in the brief's order (talmud + shariah concurrent, then brahmin + sufi, then daoist
+      last), never more than two Sonnet authors at a time.
+    - **The through-line: five answers to how a scholarly-religious machine decides who may
+      transmit.** The yeshiva certifies by *demonstrated textual mastery* (semikha, open to any
+      student, no state office to place him in); the madrasa certifies by *ijaza* and places its
+      graduates in a state judiciary, funded by a waqf that outlives the dynasty that founded it;
+      the Brahmanical system certifies by *birth* and cannot be entered at all, which is why it is
+      the only card of the five whose recruitment is not a curriculum; the tariqa certifies by
+      *personal bay'a* to a shaykh in a silsila and needs neither a text nor a building; and the
+      Daoist machine runs *two* incompatible certification systems at once — Zhengyi's hereditary
+      Longhu Shan registry and Quanzhen's celibate monastic ordination — inside one tradition.
+      Every card banners against at least two of the others, and `parallel_class` is used nine
+      times across the five to wire the mesh.
+    - **Provenance**: 121 top-level works, **101 pinned, 20 honestly unpinned** (18 print
+      monographs with edition + page in `notes`, 2 titles that do not resolve, recorded with the
+      attempt); **112/112 quoted spans verify**; zero fabricated identifiers. Two of the five cards
+      needed no Wayback fallback and no blocked host was hit; the UNESCO ICH Vedic-chanting listing
+      pinned live.
+    - **Gates**: `gate_cards.py` 5/5 PASS (0 hard; 1 soft — the brahmin card's justified-empty
+      cross-era list, answered per-candidate in prose) and `--all` PASS at 459 with the ratchet
+      unchanged at **397 waived, 0 hard**; `validate_card_collection` PASS at 459;
+      `test_ingest_e2e` 7 passed after every card; all four pre-commit hooks Passed on every card
+      commit, **none bypassed**; 30 intra-era + 4 cross-era couplings, 22 `DISTINCT FROM` banner
+      paragraphs.
+    - **v0.2 surfaces** (`outputs/v0.2-surfaces.md`, batch-3.ae section): the
+      destructive-interference kind gap for a **fifth** consecutive session (8 more lost edges, and
+      a new shape — a patron that flips to destroyer, the Yuan court 1223 -> 1258/1281); the
+      `Commodity` gap for a **ninth**, with three new shapes (transmitted authority, a certified
+      person, a ritual performance); the line budget over nominal for a **seventh**; and a new
+      corpus-shape finding — all five cards carry the identical (`motor: pull`,
+      `regime: complicated`, `pace_layer: culture`) triple, so those three fields discriminate
+      nothing inside this cluster.
 - [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED)
 - [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network)
 - [ ] **§1.7.n** — Gift/reciprocity/non-market (~12: ayni / jajmani / potlatch / kula-ring / sikh-langar / shtetl-mutual-aid / time-banks / grameen / BRAC / M-Pesa / WeChat-Alipay / bKash)
