@@ -1,0 +1,1159 @@
+# Machine Card — Vatican Holy Year / Jubilee Administration (Pilgrimage-Administration Class)
+# Bucket: session 3.ag, cluster §1.7.k ecclesiastical / spiritual-administration machines
+# Schema: phase-0-DONE-schema/outputs/schema_v0.1.md (v0.1, with v0.2 patches per LIVE_PATCHES.md)
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md
+# Exemplars: hajj-saudi-administration-class.yaml (nearest-neighbour pilgrimage-administration
+#            class card — mandatory hard differentiation, see DISTINCT FROM banner below),
+#            bahai-administrative-order-1844.yaml, jehovahs-witnesses-watch-tower-1879.yaml
+#            (3.af MM instances, read for provenance-pinning convention)
+# Authored: 2026-09-11, session 3.ag
+
+# ---- 3.1 identity / metadata ----
+id: machine:vatican-holy-year-jubilee-administration-class
+name: "Vatican Holy Year / Jubilee Administration (Pilgrimage-Administration Class)"
+description: |
+  Class card for the Roman Catholic Holy Year / Jubilee apparatus AS A PILGRIMAGE
+  ADMINISTRATION MACHINE — not the Roman Catholic Church, and not any single Jubilee. The
+  machine modeled here is the recurring institution proclaimed by Pope Boniface VIII in
+  1300 (the bull "Antiquorum habet fida relatio") and periodised since (the interval moved
+  100 -> 50 -> 33 -> 25 years, with extraordinary Jubilees interleaved at the discretion of
+  the reigning pope): the papal bull of indiction that opens each cycle; the Holy Door
+  ritual that opens and closes it at four fixed sites; the indulgence grant and its
+  conditions (pilgrimage, confession, communion, prayer for the pope's intentions); the
+  Apostolic Penitentiary as the administrative-canonical organ of the grant; the
+  accreditation and routing of pilgrims (in the modern era, the Dicastery for
+  Evangelization's Iubilaeum25 digital Pilgrim's Card); and the host-city throughput that
+  Rome's lodging, transport, policing and public-works apparatus absorbs, substantially
+  funded by the Italian state. [CANON-framing; EXTRAP-threshold on the precise weighting
+  between these mechanisms, which is this card's own analytic synthesis rather than a
+  single cited source's framing.]
+
+  DISTINCT FROM machine:roman-catholic-church-tridentine-1545 [MM, on disk]: that card is
+  the CONTINUOUS DOCTRINAL-AND-CLERICAL GOVERNMENT of the Roman Catholic Church — the
+  standing magisterium, the episcopal-parish hierarchy, the sacramental economy running
+  every day of every year. THIS card is a PERIODIC, TIME-BOXED THROUGHPUT INSTITUTION
+  nested inside that government: it opens on a bull of indiction, meters pilgrim arrivals
+  at four fixed basilicas for a fixed interval (an ordinary year or a shorter extraordinary
+  one), grants one specific conditional remission (the plenary indulgence attached to the
+  Jubilee), and then closes — the Holy Door is bricked up again — until the next
+  proclamation. The Church does not open and close; the Jubilee apparatus does, on a
+  cadence the Church's own doctrinal government does not otherwise observe. Every field on
+  this card describing indiction, accreditation, host-city throughput, or the Holy-Door
+  ritual is describing the periodic apparatus, not the standing Church that authorizes it
+  (see the `instrumented_by` coupling below).
+
+  DISTINCT FROM machine:hajj-saudi-administration-class [MM, on disk, 1926-live]: the
+  corpus's other pilgrimage-administration class card, and this card's nearest-neighbour by
+  mechanism. Both meter mass pilgrim throughput to fixed religious sites through a
+  state/church administrative apparatus with digital accreditation, host-city
+  infrastructure investment, and self-reported-vs-independent attendance disputes. They are
+  differentiated hard on OBLIGATION STRUCTURE, which is the load-bearing difference and
+  drives nearly every other divergence: the Hajj is an INDIVIDUAL RELIGIOUS OBLIGATION
+  (fard, once in a lifetime, for every able Muslim) that a sovereign state (Saudi Arabia)
+  administers and RATIONS BY NATIONAL QUOTA because demand is structurally unbounded and
+  physically must be capped — the state is not the religion's doctrinal authority, only its
+  territorial custodian. The Jubilee indulgence is, by contrast, a VOLUNTARY, UNQUOTA'D
+  GRANT proclaimed at the sole discretion of the doctrinal authority itself (the pope), who
+  also governs the host city's sovereign enclave (Vatican City) directly — there is no
+  national-quota apparatus, no visa class distinct from ordinary travel documents, and no
+  religious obligation compelling attendance; a Catholic who never makes a Jubilee
+  pilgrimage in their lifetime commits no sin and incurs no obligation-failure of any kind.
+  The Jubilee's throughput constraint is Rome's absorptive capacity (hotels, transit,
+  policing), not a rationing device gating access to a mandatory rite. A second, smaller
+  divergence: the Hajj's four-storey Jamarat Bridge and Mataf expansions are safety
+  infrastructure against a genuine annual mass-casualty crush risk; the Jubilee has no
+  analogous recurring crush-disaster record in the sources consulted for this card, and
+  this card does not assert one. [STUB]: a systematic Jubilee crowd-safety-incident record
+  comparable to the Hajj card's crush-disaster catalog is not compiled in the sources
+  consulted here; none is asserted.
+
+  DISTINCT FROM machine:papal-states-administration-756 [MM, on disk, 756-1870, DEAD]: that
+  card models the Papal States' TERRITORIAL SOVEREIGN GOVERNMENT of central Italy —
+  taxation, secular law, military defense, diplomatic recognition as a temporal power among
+  European states — which ended definitively at Porta Pia in 1870. THIS card's apparatus
+  PREDATES the Papal States card's founding by 544 years in its earliest form and long
+  OUTLIVED its 1870 collapse: the Jubilee of 1300 was proclaimed under an earlier form of
+  papal temporal rule, the Jubilees of 1300-1870 were administered inside the Papal States'
+  sovereign territory (a genuine co-liveness period encoded in the `depends_on` coupling
+  below), and the Jubilees since 1900 have been administered from the 108-acre Vatican City
+  enclave established by the 1929 Lateran Treaty — a categorically smaller and differently
+  constituted sovereign territory than the Papal States ever held. The Jubilee apparatus is
+  not a lineage successor of the Papal States (no `successor_of` is set): it is a
+  periodic ecclesiastical institution that outlasted one host-sovereignty and continued
+  inside a successor sovereignty (Vatican City State) that is not itself modeled on this
+  card.
+
+  STRUCTURAL MECHANISM: PAPAL BULL OF INDICTION (a formal proclamation naming the Jubilee's
+  dates and theme — "Antiquorum habet fida relatio" in 1300, "Incarnationis mysterium" for
+  2000, "Spes non confundit" for 2025) [CANON] -> HOLY DOOR RITUAL (the sealed portal in
+  each of the four papal basilicas, ceremonially opened by the pope or a delegate at the
+  Jubilee's start and bricked shut again at its close) [CANON] -> INDULGENCE GRANT UNDER
+  FIXED CONDITIONS (confession, communion, prayer for the pope's intentions, renunciation of
+  attachment to sin, and a visit to the designated basilica/basilicas) [CANON] ->
+  APOSTOLIC PENITENTIARY AS ADMINISTRATIVE-CANONICAL ORGAN (the Roman Curia's tribunal of
+  mercy, which specifies and, for reserved cases, personally administers the conditions of
+  the grant) [CANON] -> MODERN DIGITAL ACCREDITATION (the Dicastery for Evangelization's
+  Iubilaeum25 app and Pilgrim's Card portal, structurally the Jubilee's analogue of the
+  Hajj card's Nusuk platform) [CANON] -> HOST-CITY THROUGHPUT (Rome's lodging, transit,
+  and public-works surge, substantially state-funded) [CANON-framing; EXTRAP-threshold].
+
+  THE SIGNATURE PROPERTY: a PERIODIC, SOVEREIGN-DISCRETION-TRIGGERED, VOLUNTARY, UNQUOTA'D
+  MASS THROUGHPUT into four fixed sites, opened and closed by a physical ritual (the Holy
+  Door) rather than by a calendar date alone. Unlike the Hajj's annual, calendar-fixed,
+  obligation-driven, nationally-quota'd throughput, the Jubilee's cadence is itself a
+  variable the doctrinal authority controls: ordinary Jubilees fall on a schedule (25 years
+  since 1470) that the pope can nonetheless suspend, and extraordinary Jubilees can be
+  proclaimed at any time the pope judges fit (1933, 1983, 2015-16), with no quota
+  apparatus ever developed to ration attendance — the constraint that actually binds is
+  Rome's absorptive capacity, addressed by infrastructure investment (see below) rather
+  than by turning pilgrims away. Nearly every other feature on this card — the changing
+  interval, the extraordinary-Jubilee pattern, the host-city investment cycle, the
+  self-reported-vs-independent attendance dispute — follows from this one property.
+
+  GENEALOGY AND PERIODICITY: Pope Boniface VIII proclaimed the first Roman Jubilee in the
+  bull "Antiquorum habet fida relatio" of 22 February 1300, granting "the most full pardon
+  of all their sins" to those who, being truly penitent, confessed and visited the
+  basilicas of St. Peter and St. Paul in Rome for a specified number of days [CANON]. Some
+  200,000 pilgrims are estimated (per the chronicler Giovanni Villani) to have come to Rome
+  that year, with contemporary reports of roughly 30,000 present on a single day [CANON].
+  Boniface intended the Jubilee to recur only once a century, but Pope Clement VI, at the
+  urging of Bridget of Sweden and Petrarch, shortened the interval to 50 years in 1343
+  (the bull "Unigenitus"), and the 1350 Jubilee added a third required basilica visit
+  (St. John Lateran) [CANON]. Pope Urban VI then proposed a 33-year cycle (echoing the
+  traditional span of Christ's earthly life), observed in 1390 and 1423; Pope Nicholas V
+  reverted to the 50-year interval in 1450; and in 1470 Pope Paul II fixed the interval at
+  25 years, "and this has been the normal rule ever since" — Paul II also permitted
+  foreigners to substitute a visit to a designated local church for the Rome pilgrimage,
+  contributing instead to the cost of the Crusades, the earliest documented substitute-path
+  provision on this card [CANON]. Extraordinary Jubilees — proclaimed "ad instar jubilaei"
+  (after the model of a Jubilee) at the pope's discretion, typically at a new pontificate's
+  accession or a moment of crisis or commemoration — interleave with this ordinary
+  25-year cycle: this card's instance series (see `notable_instances` below) runs 1300,
+  1350, 1390, 1423, 1450, 1470-1875 broadly on-cycle (1475, 1500, 1525, 1550, 1575, 1600,
+  1625, 1650, 1675, 1700, 1725, 1750, 1775, 1800/1825 disrupted by the Napoleonic
+  occupation, 1850, 1875), then 1900, 1925, the extraordinary 1933 Jubilee (marking the
+  1900th anniversary of Christ's death and resurrection), 1950, the post-Conciliar 1965
+  Jubilee, 1975, the extraordinary 1983 Holy Year of the Redemption, 2000 (the Great
+  Jubilee of the millennium), the extraordinary 2015-16 Jubilee of Mercy, and 2025 (the
+  Jubilee of Hope) [CANON-framing; EXTRAP-threshold on the precise between-1470-and-1900
+  instance list, which this card does not individually cite].
+
+  THE INDULGENCE ECONOMY — TREATED HONESTLY ACROSS THREE REGISTERS, as the dispatch for
+  this card requires. FIRST, the indulgence is this machine's PRODUCT: the plenary
+  remission of temporal punishment for sin, granted on completion of the conditions above,
+  is the deliverable the entire apparatus exists to administer [CANON]. SECOND, the
+  REFORMATION-ERA ABUSES ARE PART OF ITS HISTORY, not a separable scandal external to the
+  machine: by the late Middle Ages, professional "pardoners" (quaestores) sent to collect
+  alms for specific projects practiced the unrestricted sale of indulgences, often
+  exceeding official doctrine and promising salvation in exchange for money; the
+  aggressive marketing of one such quaestor, Johann Tetzel, provoked Martin Luther's
+  Ninety-Five Theses in 1517 and became one of the proximate triggers of the Protestant
+  Reformation [CANON]. THIRD, the COUNCIL OF TRENT'S 1562-63 REFORM directly targeted this
+  abuse and is likewise part of this machine's own administrative history, not merely
+  Church doctrinal history: on 16 July 1562 the Council suppressed the office of quaestores
+  outright, reserved the collection of alms to two unremunerated canons of the chapter, and
+  reserved the publication of indulgences to the diocesan bishop; in its final session on
+  4 December 1563 it declared indulgences "most salutary for the Christian people" while
+  decreeing that "all evil gains for the obtaining of them be wholly abolished" and
+  instructing bishops to police abuses going forward [CANON]. A few years later, in 1567,
+  Pope Pius V forbade tying indulgences to any financial act whatsoever, even ordinary
+  almsgiving [CANON]. The MODERN GRANT IS EXPLICITLY NON-MONETARY and has been since that
+  1567 prohibition: no fee, donation, or purchase of any kind is a condition of the Jubilee
+  indulgence today, and 20th-century reforms further stripped away the day/year
+  quantification language that had long been popularly (and doctrinally incorrectly) read
+  as a Purgatory time-off tariff [CANON]. The three registers are causally linked on this
+  card, not merely juxtaposed: the abuse produced the reform, and the reform produced the
+  non-monetary grant that still governs the apparatus in 2026.
+
+  THE APOSTOLIC PENITENTIARY: the Roman Curia's tribunal of mercy — formally a dicastery
+  led by the Major Penitentiary and one of the three ordinary tribunals of the Holy See,
+  responsible for issues relating to the forgiveness of sins in the Catholic Church
+  [CANON]. It specifies the conditions under which indulgences (including the Jubilee
+  indulgence) are granted, either permanently (in the Enchiridion Indulgentiarum) or for
+  a specific occasion, and it is the organ through which grave, Holy-See-reserved sins are
+  absolved [CANON]. For the 2015-16 Extraordinary Jubilee of Mercy, Pope Francis extended
+  the Penitentiary's normal reach by deputizing "Missionaries of Mercy" — qualified priests
+  in every diocese given faculties, via the Penitentiary, to absolve sins ordinarily
+  reserved to the Holy See — for the duration of that Special Jubilee Year of Mercy, which
+  ran from 8 December 2015 to 20 November 2016 [CANON]. This is the administrative organ
+  the dispatch names, and it is the one on this card's spine coupling to the standing
+  Church (see the `instrumented_by` coupling below): the Penitentiary is part of the
+  Church's continuous curial apparatus, but it is the piece of that apparatus THIS
+  periodic machine actually instruments.
+
+  THE HOLY DOOR RITUAL: a Holy Door (Porta Sancta) is an entrance portal in each of the
+  four papal major basilicas, normally sealed by mortar and cement from the inside so it
+  cannot be opened; it is ceremonially opened during Jubilee years so pilgrims can enter
+  through it and gain the plenary indulgence attached to the celebration [CANON].
+  Historically the pope broke the wall with a silver hammer at the opening and re-sealed
+  it with a silver trowel at the close; Pope Paul VI simplified this after the ritual
+  caused bystander injury (and struck him personally), and Pope John Paul II further
+  simplified it for the Great Jubilee of 2000 by having workers remove the wall before the
+  ceremony, so the pope only had to push the unsealed doors open by hand [CANON-framing;
+  EXTRAP-threshold on the precise chronology of each simplification]. Between one Jubilee
+  and the next, the door stands walled up — the ritual, physically, IS the apparatus's
+  open/close switch.
+
+  MODERN ACCREDITATION — IUBILAEUM25: the Dicastery for Evangelization launched the
+  official Iubilaeum25 app in November 2023, allowing pilgrims to register for the 2025
+  Holy Year, obtain a free digital Pilgrim's Card, and sign up for Jubilee events and
+  Holy-Door pilgrimages [CANON]. The Pilgrim's Card is a free digital pass bearing the
+  holder's name, required to take part in the Jubilee's main events and to organize a
+  pilgrimage to the Holy Door; it is obtained only by registering at the
+  register.iubilaeum2025.va portal or via the app, after which the pilgrim receives a
+  unique QR code and a personal account [CANON]. This is this card's structural analogue
+  of the Hajj card's Nusuk digital permit platform: both route 21st-century pilgrim
+  accreditation through a state/church-official app-and-QR-code layer that supersedes
+  earlier paper-and-in-person processing — though, per the DISTINCT FROM banner above, the
+  Jubilee's card is FREE and carries no quota-enforcement function, unlike Nusuk's role as
+  the enforcement layer behind Saudi Arabia's unauthorized-pilgrim crackdown.
+  [STUB-commodity-enum-gap]: pilgrim registration/accreditation data and the free digital
+  Pilgrim's Card are not cleanly in the Commodity enum; commodity fields are set to null
+  with this note where encountered below.
+
+  HOST-CITY THROUGHPUT AND ITALIAN STATE FUNDING: for the 2025 Jubilee, Italian officials
+  announced plans to spend roughly 1.8 billion Euro (about $1.95 billion) on nearly 100
+  projects to update and enhance Rome, funded through a dedicated Jubilee capital plan plus
+  a further roughly $542 million from Italy's PNRR post-pandemic recovery fund on
+  additional projects — road maintenance, sidewalk reconstruction, metro and bus-system
+  upgrades (including the A-line serving the Vatican and Termini station), and airport-
+  corridor works [CANON-framing; EXTRAP-threshold on the precise final disbursed totals,
+  which this card does not independently audit]. This state-funded host-city investment
+  cycle recurs at each ordinary Jubilee and is a structural analogue of the Hajj card's
+  oil-wealth-funded Saudi infrastructure buildout, with the load-bearing difference that
+  the funding sovereign (the Italian Republic) is institutionally distinct from the
+  religious authority proclaiming the event (the Holy See) — unlike Saudi Arabia, which is
+  both.
+
+  PILGRIM COUNTS — SELF-REPORTED VS. INDEPENDENT: the Vatican's final tally for the 2025
+  Jubilee, delivered by Archbishop Rino Fisichella (the Dicastery for Evangelization's
+  pro-prefect and the Holy Year's organizer), put participation at 33,475,369 pilgrims,
+  with Italy, the United States and Spain the top nationalities represented
+  [CANON-framing; EXTRAP-threshold — this is the organiser's own self-reported figure,
+  named as such]. Fisichella himself acknowledged the number was only an estimate that
+  could include double counting, and that no breakdown existed between Holy Year pilgrims
+  specifically and Rome's overall tourism numbers [CANON]. The official figure exceeded an
+  independent PRE-EVENT PROJECTION of 31.7 million originally forecast by a study
+  conducted by Roma Tre University — an academic estimate distinct from the Vatican's own
+  organisational apparatus, named here as a projection rather than a measured count
+  [CANON]. For comparison, press compilations (not independently re-verified here) put the
+  Great Jubilee of 2000 at roughly 25 million pilgrims and the 2015-16 Extraordinary
+  Jubilee of Mercy at roughly 21 million [CANON-framing; EXTRAP-threshold — these are
+  press-compiled retrospective figures, ultimately traceable to Vatican-adjacent counting
+  methods rather than an independently audited census].
+
+  THE 2025 PAPAL TRANSITION — ADMINISTRATIVE CONTINUITY ACROSS A PAPAL DEATH: the 2025
+  Jubilee was briefly interrupted following the death of Pope Francis on Easter Monday
+  2025; on 8 May 2025, Pope Leo XIV was elected as his successor — the third time in the
+  Jubilee's recorded history that two popes have presided over a single Jubilee, after
+  1390 (Urban VI and Boniface IX) and 1700 (Innocent XII and Clement XI) [CANON]. Pope
+  Francis had opened the Holy Door of St. Peter's on 24 December 2024; Pope Leo XIV closed
+  it on 6 January 2026, becoming the first pope in the modern record to close a Holy Door
+  he had not personally opened [CANON-framing; EXTRAP-threshold on "first... in the modern
+  record," which is this card's own framing of the cited fact rather than a directly
+  quoted claim]. That the apparatus continued uninterrupted through a sede vacante and
+  conclave — the bull of indiction, the accreditation portal, the basilica schedule all
+  ran on regardless of who occupied the papal office — is direct evidence that this
+  machine is the apparatus, not the person of any one pope, reinforcing the DISTINCT FROM
+  banner above.
+
+  NARRATIVE CONTROL AND MISINFORMATION: in December 2024, viral posts across Instagram,
+  TikTok, Reddit, and Facebook falsely claimed the pope would open "spiritual portals" or
+  "sacred portals" in a "never-before-performed" ritual, apparently originating in a
+  misleadingly-titled press report about an additional Holy Door opened at Rome's Rebibbia
+  prison [CANON]. This is a smaller, earlier-stage analogue of the Hajj card's
+  heretic_incubation tension around pilgrim-carried social-media documentation outpacing
+  official narrative control — carried on this card as a Tension rather than a coupling
+  (see below), since the relation (uncontrolled viral misinformation, not a directed
+  reterritorialization or extraction the apparatus initiates) does not cleanly fit any of
+  the ten CrossEraCouplingKind values without forcing it.
+
+  CROSS-ERA COUPLINGS TESTED (per session brief, none forced): ACCEPTED —
+  `adapted_inheritance` -> machine:info-substrate-social-platform-1995 (the MM apparatus's
+  own accreditation function reterritorializes onto DM-era web/app info-substrate via the
+  Iubilaeum25 portal and app; see the cross_era_couplings block below, sourced to the
+  Vatican News app-launch article and the iubilaeum2025.va Pilgrim's Card page).
+  DECLINED — `adapted_inheritance` / `substrate_provision` toward
+  machine:visa-mastercard-payment-rails: the surrounding pilgrim-tourism hospitality
+  economy (hotel and travel bookings) plausibly rides DM-era card-payment rails, but no
+  source consulted for this card ties Jubilee-specific payment flows to that substrate the
+  way the Hajj card's Nusuk-fee-processing coupling is sourced, and the indulgence grant
+  itself is explicitly non-monetary (see above) — authoring the edge would assert an
+  unsourced mechanism, so it is declined rather than forced.
+  DECLINED (as a coupling; carried as a Tension instead) —
+  machine:meta-social-media-platform-2004: the December 2024 viral-misinformation episode
+  is a real, sourced signal, but it names an uncontrolled parallel narrative the Vatican
+  does not direct, extract from, or depend on in the sense any of the ten
+  CrossEraCouplingKind values requires; forcing `adapted_inheritance` (as the Hajj card
+  does for the Ministry of Hajj's own official channels) would misstate a relation the
+  Vatican's official Iubilaeum25 channels do not yet dominate the way the Ministry's do.
+
+  # [STUB-substrate-enum-gap]: Substrate enum lacks `institutional`; using [corporeal,
+  # social, semiotic] per the corpus-wide carry-forward workaround — the machine is
+  # constitutively a physical-throughput/infrastructure system (corporeal: the four
+  # basilicas, the Holy Doors, Rome's host-city infrastructure) administered by curial and
+  # Vatican-city-state institutions (social: the Dicastery for Evangelization, the
+  # Apostolic Penitentiary) around a fixed doctrinal-liturgical meaning-system (semiotic:
+  # the indulgence, the Holy Door's symbolism of passage from sin to grace).
+
+  ## Tensions
+  - kind: coupling_divergence
+    counterparty: machine:roman-catholic-church-tridentine-1545
+    claim: The Jubilee apparatus is `instrumented_by` the standing Church's curial
+      machinery (the Apostolic Penitentiary above all), but the Church's own doctrinal
+      teaching insists the plenary indulgence is available year-round through ordinary
+      confession and penance — the Jubilee adds ceremony, a fixed pilgrimage site, and a
+      papal proclamation, not a theologically unique grant unavailable any other year. The
+      apparatus's entire host-city-investment, digital-accreditation, and
+      attendance-counting machinery exists to administer something the Church's own
+      doctrine treats as, in substance, always on offer.
+    rupture_signal: A Vatican or curial statement explicitly reframing the Jubilee
+      indulgence as ordinary rather than extraordinary grace, or a measurable, sustained
+      decline in Jubilee-year pilgrim volume relative to the surrounding non-Jubilee years'
+      ordinary Rome pilgrimage traffic, indicating the periodic apparatus no longer draws a
+      distinguishable surge.
+    phase: latent
+  - kind: legitimacy_debt
+    counterparty: "independent academic attendance estimates (e.g. the Roma Tre University pre-event projection) and press compilations of prior Jubilees' pilgrim counts"
+    claim: The Vatican is simultaneously the Jubilee's sole administrator and its sole
+      official historian of scale: Archbishop Fisichella's own 33,475,369 figure for 2025,
+      by his own acknowledgment, may include double counting and carries no breakdown from
+      Rome's ordinary tourism traffic, yet it is the number that becomes the canonical
+      historical record of the event's success, much as prior Jubilees' widely-cited
+      attendance figures trace back to Vatican-adjacent counting rather than an
+      independently audited census.
+    rupture_signal: A future Jubilee's official attendance figure being formally
+      superseded, in subsequent scholarly or journalistic reference works, by an
+      independently-conducted count or audit that materially diverges from the Vatican's
+      own published total.
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: "Italian state PNRR and Jubilee-plan infrastructure investment (2025 case: ~EUR 1.8bn plus ~$542m PNRR)"
+    claim: The Jubilee's stated telos is a voluntary, non-monetary, sovereign-discretion-
+      triggered spiritual grant, but the host-city throughput it generates has become a
+      recurring occasion for large-scale Italian state capital investment in Rome's
+      transport and public-works base — the pilgrimage's actual economic gravity, as
+      measured in state budget lines, now runs substantially through infrastructure and
+      tourism-adjacent spending that has nothing to do with the indulgence's explicitly
+      non-monetary conditions.
+    rupture_signal: A future Jubilee-cycle Italian state budget in which Jubilee-branded
+      infrastructure allocation is publicly justified primarily in tourism-revenue or
+      GDP-impact terms rather than pilgrim-hosting-capacity terms, or a Vatican statement
+      distancing the indulgence's spiritual claim from the host-city investment cycle it
+      triggers.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: "pilgrim- and bystander-generated social-media virality around the Jubilee (the December 2024 'spiritual portals'/'Tomb of Lucifer' misinformation episode on Instagram, TikTok, Reddit and Facebook)"
+    claim: The Jubilee's narrative has historically been shaped by the Vatican's own
+      proclamations, official app, and curial statements, but December 2024's viral
+      misinformation episode shows an uncontrolled parallel public narrative can now form
+      and spread faster than any official correction — a smaller-scale, earlier-stage
+      version of the same narrative-control erosion the Hajj card documents at much larger
+      scale for pilgrim-carried documentation of that pilgrimage.
+    rupture_signal: A materially false, virally-spread claim about a future Jubilee
+      substantively altering press coverage or public understanding of an actual Jubilee
+      event before or independent of any official Vatican correction.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: session3ag-cluster-1.7.k
+canon_flag: '[CANON-framing; EXTRAP-threshold]'
+confidence: 0.62
+schema_version: v0.1
+
+sources:
+  - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence_class: High, confidence: 0.80, notes: "Primary genealogy/periodicity source; redirect target for 'Jubilee (Christianity)'"}
+  - {author: "Wikipedia contributors", work: "Holy door", url: "https://en.wikipedia.org/wiki/Holy_door", oldid: 1373240008, retrieved: "2026-09-11", snapshot_sha256: "aab6fdea1d0d3e7b8eb56698ff61f72ce62037146593b09e0a281769736439b2", confidence_class: High, confidence: 0.78, notes: "Holy Door ritual mechanics and simplification history"}
+  - {author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", confidence_class: High, confidence: 0.80, notes: "Indulgence economy across three registers: product, Reformation-era abuse, Trent reform, modern non-monetary grant"}
+  - {author: "Wikipedia contributors", work: "Apostolic Penitentiary", url: "https://en.wikipedia.org/wiki/Apostolic_Penitentiary", oldid: 1372105982, retrieved: "2026-09-11", snapshot_sha256: "43b9fcc3b831569efec0ff6710b5aa6ca261f65cc7d74591aeb74918287ffe81", confidence_class: High, confidence: 0.78, notes: "Administrative-canonical organ of the indulgence grant; 2015 Missionaries of Mercy"}
+  - {author: "Wikipedia contributors", work: "Pope Boniface VIII", url: "https://en.wikipedia.org/wiki/Pope_Boniface_VIII", oldid: 1369994479, retrieved: "2026-09-11", snapshot_sha256: "bdf4541825902d1bf7cb90ef5ce3293f2abcf6a4c033a64ffed304ee2ae380d4", confidence_class: High, confidence: 0.80, notes: "1300 founding Jubilee, Boniface VIII biography"}
+  - {author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", confidence_class: High, confidence: 0.78, notes: "2025 Jubilee of Hope: proclamation, Holy Door dates, papal transition, misinformation episode"}
+  - {author: "Pope John Paul II", work: "Incarnationis mysterium: Bull of Indiction of the Great Jubilee of the Year 2000", url: "https://www.vatican.va/content/john-paul-ii/en/bulls/documents/hf_jp-ii_doc_19981129_bolla-incarnationis-mysterium.html", retrieved: "2026-09-11", snapshot_sha256: "c13a5ac9970f005cb621a154354b8764133653e9b373086d81771a7f0ef92c74", confidence_class: High, confidence: 0.85, notes: "Primary bull of indiction, 29 November 1998, for the Great Jubilee of 2000"}
+  - {author: "Pope Francis", work: "Spes non confundit: Bull of Indiction of the Ordinary Jubilee of the Year 2025", url: "https://www.vatican.va/content/francesco/en/bulls/documents/20240509_spes-non-confundit_bolla-giubileo2025.html", retrieved: "2026-09-11", snapshot_sha256: "2608d917a341d706d3158a8dd13ace7df9abe4ad89a6e2046dc18a72945de071", confidence_class: High, confidence: 0.85, notes: "Primary bull of indiction, 9 May 2024, for the 2025 Jubilee of Hope"}
+  - {author: "Collins, Charles (Crux)", work: "Italy unveils ambitious spending plan of nearly $2 billion for 2025 Jubilee", url: "https://cruxnow.com/church-in-europe/2023/01/italy-unveils-ambitious-spending-plan-of-nearly-2-billion-for-2025-jubilee", retrieved: "2026-09-11", snapshot_sha256: "2f35fc6be7a91700a91010b1602a09a239e465d5dbf97a3fa29e28eb9c978a9e", confidence_class: Medium-High, confidence: 0.65, notes: "Independent Italian-state host-city infrastructure funding figures for 2025; also press-compiled 2000/2015 attendance figures"}
+  - {author: "Associated Press (via Washington Times)", work: "Vatican claims a Holy Year success in 2025 with 33 million pilgrims", url: "https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", archive_url: "https://web.archive.org/web/20260107160507/https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", retrieved: "2026-09-11", snapshot_sha256: "ee8d78d2992cfd3d3009f39668e32f45e0345002192923aaf3bbca1a692e8c2d", confidence_class: Medium-High, confidence: 0.65, notes: "Independent wire report naming the Vatican's self-reported 2025 pilgrim total AND the independent Roma Tre University pre-event projection; live URL 403'd, pinned via Wayback capture"}
+  - {author: "Vatican News", work: "New Jubilee app, 'Iubilaeum25', available for download", url: "https://www.vaticannews.va/en/vatican-city/news/2023-11/jubilee-holy-year-iubilaeum25-2025-app.html", retrieved: "2026-09-11", snapshot_sha256: "8282dc22c39f62deddb1d538813b41f05a11807f0ec3e92683fdebc937fd2531", confidence_class: High, confidence: 0.75, notes: "Official announcement of the Iubilaeum25 app and free digital Pilgrim Card, November 2023"}
+  - {author: "Dicastery for Evangelization (Dicastero per l'Evangelizzazione)", work: "Pilgrim's Card — iubilaeum2025.va", url: "https://www.iubilaeum2025.va/en/carta-del-pellegrino.html", retrieved: "2026-09-11", snapshot_sha256: "39dce78466f5195bc53dadd32b14da43c235e5185e8fafd52b5f4ed7ca0515dd", confidence_class: High, confidence: 0.78, notes: "Official portal page defining the free digital Pilgrim's Card and its QR-code registration mechanics"}
+  - {author: "Thurston, Herbert", work: "The Holy Year of Jubilee: An Account of the History and Ceremonial of the Roman Jubilee", year: 1900, confidence_class: Medium, confidence: 0.55, notes: "Print monograph, London: Sands & Co., 1900. Unpinned per B.4.1 — no stable URL/DOI for this edition; standard early scholarly account of the Jubilee's ceremonial and administrative development, cited by name in the Holy Door Wikipedia snapshot consulted for this card. No headline figure on this card rests solely on this source."}
+  - {author: "Birch, Debra J.", work: "Pilgrimage to Rome in the Middle Ages: Continuity and Change", year: 1998, confidence_class: Medium, confidence: 0.55, notes: "Print monograph, Woodbridge: Boydell Press, 1998. Unpinned per B.4.1 — no stable URL/DOI for this edition; scholarly source for medieval Rome pilgrimage-administration texture. No headline figure on this card rests solely on this source."}
+
+# ---- 3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- 3.3 Bryant primitives ----
+machine_type: corporeal            # the card's signature claim is the physical throughput apparatus (four basilicas, Holy Doors, host-city infrastructure) administering an incorporeal grant, not the grant's theology alone
+substrate:
+  - corporeal                      # the four papal basilicas and their Holy Doors; Rome's host-city lodging/transit/policing infrastructure
+  - social                         # Dicastery for Evangelization; Apostolic Penitentiary; Vatican City State's civil administration; Italian state co-funding
+  - semiotic                       # the indulgence's doctrinal claim; the Holy Door's "passage from sin to grace" symbolism; the bull of indiction's proclamatory legitimacy
+  # [STUB-substrate-enum-gap]: Substrate.institutional missing from enum; [corporeal, social, semiotic] triple per carry-forward workaround
+plasticity: plastic                # the apparatus has been substantially restructured multiple times: interval changes (100->50->33->25), Trent's 1562-63 questor-office abolition, JPII's 2000 liberalization of conditions (single-basilica visit, diocesan substitute sites), and the 2023-25 Iubilaeum25 digitization
+has_interiority: true              # the Dicastery for Evangelization and Iubilaeum25 portal constitute active self-monitoring of pilgrim registration and event sign-ups; Fisichella's own post-event accounting (with an acknowledged double-counting caveat) is a direct self-monitoring output
+actant_type: infrastructure         # the card's defining machine-property is the periodic throughput-administration-and-infrastructure system itself, matching the hajj-saudi-administration-class sibling's actant_type convention
+mode_set:
+  - REL                            # religious mode: the plenary indulgence; confession/communion/prayer conditions; the Holy Door's soteriological symbolism
+  - POL                            # political mode: papal proclamation as a sovereign-discretion act; Italian-state host-city co-funding; the 1300-1870 dependence on Papal States sovereignty
+  - ORG                            # organizational mode: the Dicastery for Evangelization; the Apostolic Penitentiary as a curial tribunal
+  - LAW                            # juridical-canonical mode: the indulgence is a canon-law grant under fixed conditions, administered by a tribunal (the Penitentiary) and reformed by conciliar decree (Trent, 1562-63)
+gravitational_weight: 0.75         # HIGH but below the Hajj sibling's 0.85: a periodic (not annual), voluntary (not obligatory), globally salient institution with major recurring host-city and diplomatic weight, held below the Hajj's figure because attendance is not individually mandatory and the interval is itself discretionary
+
+# ---- 3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn              # MM-Dawn: 1300-founding pre-modern ecclesiastical-administrative machinery, matching the roman-catholic-church-tridentine-1545 and papal-states-administration-756 sibling convention for pre-1500-rooted MM institutions
+world_machine_phase: dawn
+pace_layer: governance             # the card's signature property is explicitly administrative (indiction, accreditation, host-city throughput management) per the dispatch; the doctrinal/ritual layer is real but secondary, encoded via landscape_pressure[].pace_layer=culture entries below
+regime: complicated                # Cynefin-complicated: indiction, Holy-Door scheduling, and Penitentiary/Dicastery coordination across a 726-year record is expert-tractable repeated administrative practice, not genuinely unknowable
+machine_lifespan: 900              # [EXTRAP] MM ecclesiastical-administrative institution trend estimate (cf. papal-states-administration-756's 1114-year figure and roman-catholic-church-tridentine-1545's 2000-year figure); 726 years elapsed as of 2026 (1300-2026) with no structural end in sight, comfortably within this envelope
+motor: pull                        # MM canonical motor; the indulgence's soteriological claim gravitationally draws voluntary pilgrimage — no compulsion exists, unlike the hajj sibling's fard-obligation pull
+motor_secondary: push               # Italian-state PNRR/Jubilee-plan infrastructure investment and Vatican digital-accreditation buildout are a genuine secondary push component layered onto the primary pull motor, structurally analogous to the hajj sibling's Vision-2030 push pattern
+heavy_or_light: heavy               # permanent basilica-scale infrastructure (Holy Doors, host-city transit/lodging capacity) cumulatively invested in at each Jubilee cycle, not a portable rule
+
+# ---- 3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Reformation-era and ongoing theological pressure against any perceived commercialization of the indulgence, tracing to the Tetzel/Luther episode and the Trent reform"
+    target_regimes: ["indulgence-conditions", "apostolic-penitentiary-oversight"]
+    intensity: 0.35
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: session3ag-cluster-1.7.k
+  - name: "Italian-state and EU (PNRR) fiscal pressure to justify Jubilee-cycle host-city infrastructure investment in tourism-revenue and public-works terms"
+    target_regimes: ["rome-host-city-infrastructure", "jubilee-capital-plan"]
+    intensity: 0.55
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: session3ag-cluster-1.7.k
+  - name: "Digital-narrative-control pressure from uncontrolled viral misinformation (the December 2024 'spiritual portals' episode) outpacing official Vatican correction"
+    target_regimes: ["official-narrative-control", "iubilaeum25-communications"]
+    intensity: 0.30
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: session3ag-cluster-1.7.k
+  - name: "Self-reported-vs-independent attendance-count scrutiny pressure, following the acknowledged double-counting caveat on the 2025 Vatican pilgrim total"
+    target_regimes: ["official-pilgrim-count-methodology"]
+    intensity: 0.40
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: session3ag-cluster-1.7.k
+
+pressure_response: reform          # repeated conditions/interval/administrative reform across the 726-year record (Trent 1562-63, JPII 2000 liberalization, 2023-25 digitization) while the core indiction-Holy Door-indulgence structure persists unchanged
+transition_pathway: reconfiguration
+geels_level: regime
+
+# ---- 3.6 cyclical / structural position ----
+tep_paradigm_primary: pre_tep_commercial   # the apparatus's foundational form (1300-1870) predates any TEP energy paradigm; it is a pre-industrial ecclesiastical-administrative institution
+tep_paradigm_secondary: tep5_ict           # the 2023-25 Iubilaeum25 digitization and PNRR-funded modern host-city infrastructure are the secondary, present-day TEP layer
+tep_paradigm_contested: true               # spans a pre-TEP medieval founding into ICT-era digital accreditation, matching the hajj-saudi-administration-class sibling's tep4/tep5-boundary treatment pattern (here tep-pre/tep5)
+secular_cycle_phase: integrative           # host-city investment, digital accreditation, and attendance figures are all rising and consolidating at the whole-machine level as of the 2025 cycle, even as the Tensions above load beneath that trajectory
+wallerstein_position_geographic: core      # Rome/Vatican City as the historical core of the Latin Christian world-system
+wallerstein_position_functional: core      # functionally core to global Catholic religious life and, per the Italian-state funding pattern, increasingly core to Rome's own tourism-economy strategy
+artifact_type_in_2026: live                # continuous, periodically-recurring, operational use; most recent instance the 2025 Jubilee of Hope, concluded 6 January 2026
+
+# ---- 3.7 temporal ----
+t_active_start: 1300                # Boniface VIII's bull "Antiquorum habet fida relatio", 22 February 1300 — the founding proclamation of the recurring Jubilee institution this card models
+t_active_end: null                  # ongoing; live machine as of 2026, with the next ordinary Jubilee anticipated 2050 and an extraordinary Jubilee already planned for 2033
+
+# ---- 3.9 lineage (standalone — no on-disk predecessor card; the apparatus is not modeled as a lineage successor of either the Roman Catholic Church or the Papal States, per the DISTINCT FROM banners above) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.80    # HIGH: fixed permanently to four named basilicas in one city, with the Holy Door ritual physically marking territorial opening/closing; slightly below the hajj sibling's 0.85 because the Jubilee's interval and even its host sub-sites (diocesan substitutes since 1470) admit more variability
+delanda_coding: 0.65                # MODERATE-HIGH: the indulgence's five conditions and the Holy Door ritual are tightly codified in canon law and papal bulls, but the interval itself has been recoded four times (100/50/33/25 years) and extraordinary Jubilees are proclaimed at pure sovereign discretion — less rigidly coded than the hajj sibling's fixed calendar-date quota formula
+black_box_depth: 4                  # pilgrim -> Iubilaeum25 portal/Pilgrim's Card registration -> Dicastery for Evangelization -> Apostolic Penitentiary (conditions/reserved-case absolution) -> pope (bull of indiction, sole proclaiming authority)
+purification_index: 0.50            # MODERATE: pilgrims across the global Catholic communion are administratively unified under one indulgence-condition standard, but the underlying penitential and confessional practice remains genuinely locally variable (diocesan substitute sites since 1470; national/linguistic pilgrimage-group organization)
+double_click_error: false           # "Jubilee" as administered here names a real, physically instantiated periodic throughput-and-accreditation machine; no metaphor slippage
+opp_strength: 0.55                  # MODERATE: unlike the hajj sibling's 0.90 (no substitute path for a fard obligation), the Jubilee indulgence has an attested substitute-path history since 1470 (a designated local-church visit in lieu of Rome) and JPII's 2000 liberalization further permitted any diocese to name a local pilgrimage site — the Rome/Holy-Door path is preferred and signature, not exclusive
+dynamics_model: hybrid
+
+# ---- state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Vatican News", work: "New Jubilee app, 'Iubilaeum25', available for download", url: "https://www.vaticannews.va/en/vatican-city/news/2023-11/jubilee-holy-year-iubilaeum25-2025-app.html", retrieved: "2026-09-11", snapshot_sha256: "8282dc22c39f62deddb1d538813b41f05a11807f0ec3e92683fdebc937fd2531", confidence: 0.55, notes: "MODERATE and rising: QR-code digital registration gives the apparatus more legible pilgrim-flow visibility than any prior era, but no quota/visa gate exists and Fisichella's own double-counting acknowledgment caps how legible the throughput actually is"}
+    wave_source: session3ag-cluster-1.7.k
+  - name: narrative_coherence
+    value: 0.62
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", confidence: 0.55, notes: "MODERATE-HIGH: a single sovereign-discretion narrator (the pope, via bull of indiction and official app) controls the proclamation, but the December 2024 viral misinformation episode and the mid-Jubilee papal transition both strained coherence in 2025 specifically"}
+    wave_source: session3ag-cluster-1.7.k
+  - name: excess_complexity_index
+    value: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Collins, Charles (Crux)", work: "Italy unveils ambitious spending plan of nearly $2 billion for 2025 Jubilee", url: "https://cruxnow.com/church-in-europe/2023/01/italy-unveils-ambitious-spending-plan-of-nearly-2-billion-for-2025-jubilee", retrieved: "2026-09-11", snapshot_sha256: "2f35fc6be7a91700a91010b1602a09a239e465d5dbf97a3fa29e28eb9c978a9e", confidence: 0.55, notes: "MODERATE: coordinating curial indiction, digital accreditation, and a separate sovereign's (Italy's) capital-works programme simultaneously adds real overhead, though less than the hajj sibling's 100+-country quota-diplomacy coordination"}
+    wave_source: session3ag-cluster-1.7.k
+  - name: coordination_yield_index
+    value: 0.68
+    canon_flag: '[EXTRAP]'
+    confidence: 0.52
+    sources:
+      - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.52, notes: "The machine reliably delivers synchronized mass pilgrimage across 726 years and dozens of instances, including recovery from the 1870 Papal States collapse and the 2025 mid-cycle papal transition"}
+    wave_source: session3ag-cluster-1.7.k
+  - name: capture_resistance_index
+    value: 0.30
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources:
+      - {author: "Wikipedia contributors", work: "Apostolic Penitentiary", url: "https://en.wikipedia.org/wiki/Apostolic_Penitentiary", oldid: 1372105982, retrieved: "2026-09-11", snapshot_sha256: "43b9fcc3b831569efec0ff6710b5aa6ca261f65cc7d74591aeb74918287ffe81", confidence: 0.48, notes: "LOW-MODERATE: sole proclaiming and administering authority is the pope/curia, with no independent non-papal ritual authority checking indiction, conditions, or Holy-Door scheduling decisions"}
+    wave_source: session3ag-cluster-1.7.k
+  - name: purification_index
+    value: 0.50
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources:
+      - {author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", confidence: 0.50}
+    wave_source: session3ag-cluster-1.7.k
+  - name: delanda_territorialization
+    value: 0.80
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Holy door", url: "https://en.wikipedia.org/wiki/Holy_door", oldid: 1373240008, retrieved: "2026-09-11", snapshot_sha256: "aab6fdea1d0d3e7b8eb56698ff61f72ce62037146593b09e0a281769736439b2", confidence: 0.55}
+    wave_source: session3ag-cluster-1.7.k
+  - name: delanda_coding
+    value: 0.65
+    canon_flag: '[EXTRAP]'
+    confidence: 0.52
+    sources:
+      - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.52, notes: "Interval recoded four times (100/50/33/25 years); extraordinary Jubilees remain purely discretionary"}
+    wave_source: session3ag-cluster-1.7.k
+  - name: opp_strength
+    value: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.55, notes: "Attested substitute-path history since 1470 (local-church visit in lieu of Rome) caps this well below the hajj sibling's no-substitute 0.90"}
+    wave_source: session3ag-cluster-1.7.k
+  - name: gravitational_weight
+    value: 0.75
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources:
+      - {author: "Collins, Charles (Crux)", work: "Italy unveils ambitious spending plan of nearly $2 billion for 2025 Jubilee", url: "https://cruxnow.com/church-in-europe/2023/01/italy-unveils-ambitious-spending-plan-of-nearly-2-billion-for-2025-jubilee", retrieved: "2026-09-11", snapshot_sha256: "2f35fc6be7a91700a91010b1602a09a239e465d5dbf97a3fa29e28eb9c978a9e", confidence: 0.55}
+    wave_source: session3ag-cluster-1.7.k
+  - name: heretic_density
+    value: 0.25
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", confidence: 0.45, notes: "LOW: pilgrim/viral-media documentation of the Jubilee is an incubated but not yet dominant challenge to official narrative control, per the heretic_incubation tension"}
+    wave_source: session3ag-cluster-1.7.k
+
+# ---- inputs ----
+inputs:
+  - name: "Papal bull of indiction (the formal proclamation naming the Jubilee's dates, theme, and conditions; e.g. Antiquorum habet fida relatio 1300, Incarnationis mysterium 1998, Spes non confundit 2024)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Pope Francis", work: "Spes non confundit: Bull of Indiction of the Ordinary Jubilee of the Year 2025", url: "https://www.vatican.va/content/francesco/en/bulls/documents/20240509_spes-non-confundit_bolla-giubileo2025.html", retrieved: "2026-09-11", snapshot_sha256: "2608d917a341d706d3158a8dd13ace7df9abe4ad89a6e2046dc18a72945de071", confidence: 0.85}
+      - {author: "Pope John Paul II", work: "Incarnationis mysterium: Bull of Indiction of the Great Jubilee of the Year 2000", url: "https://www.vatican.va/content/john-paul-ii/en/bulls/documents/hf_jp-ii_doc_19981129_bolla-incarnationis-mysterium.html", retrieved: "2026-09-11", snapshot_sha256: "c13a5ac9970f005cb621a154354b8764133653e9b373086d81771a7f0ef92c74", confidence: 0.85}
+  - name: "Italian state capital allocation for host-city infrastructure (2025 case: ~EUR 1.8bn Jubilee-plan funding plus ~$542m PNRR post-pandemic recovery-fund projects)"
+    flow_type: capital
+    commodity: null                 # [STUB-commodity-enum-gap]: no Commodity value for state host-city-infrastructure capex allocation
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - {author: "Collins, Charles (Crux)", work: "Italy unveils ambitious spending plan of nearly $2 billion for 2025 Jubilee", url: "https://cruxnow.com/church-in-europe/2023/01/italy-unveils-ambitious-spending-plan-of-nearly-2-billion-for-2025-jubilee", retrieved: "2026-09-11", snapshot_sha256: "2f35fc6be7a91700a91010b1602a09a239e465d5dbf97a3fa29e28eb9c978a9e", confidence: 0.65}
+  - name: "Pilgrim/devotee registration via the Iubilaeum25 app and register.iubilaeum2025.va portal (name, personal details, resulting in a QR-coded Pilgrim's Card)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Dicastery for Evangelization (Dicastero per l'Evangelizzazione)", work: "Pilgrim's Card — iubilaeum2025.va", url: "https://www.iubilaeum2025.va/en/carta-del-pellegrino.html", retrieved: "2026-09-11", snapshot_sha256: "39dce78466f5195bc53dadd32b14da43c235e5185e8fafd52b5f4ed7ca0515dd", confidence: 0.78}
+  - name: "Pilgrim/devotee attendance (bodies undertaking the voluntary pilgrimage; 2025 self-reported Vatican total 33,475,369, against an independent pre-event Roma Tre University projection of 31.7 million)"
+    flow_type: matter
+    delanda_flow: biotic
+    quantity: null                  # [STUB]: no single independently-audited figure carried at the root-card level; see the PILGRIM COUNTS discussion above for the self-reported-vs-independent caution
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Associated Press (via Washington Times)", work: "Vatican claims a Holy Year success in 2025 with 33 million pilgrims", url: "https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", archive_url: "https://web.archive.org/web/20260107160507/https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", retrieved: "2026-09-11", snapshot_sha256: "ee8d78d2992cfd3d3009f39668e32f45e0345002192923aaf3bbca1a692e8c2d", confidence: 0.55}
+  - name: "Confession, communion, and prayer for the pope's intentions (the standard conditions of the plenary indulgence, common to Jubilee and non-Jubilee indulgences alike)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.80}
+
+# ---- outputs ----
+outputs:
+  - name: "Plenary indulgence (the remission of temporal punishment for sin), granted on completion of confession, communion, prayer for the pope's intentions, renunciation of attachment to sin, and a Holy-Door basilica visit"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.82, quoted_span: "The main conditions, however, which do not usually vary, are five: confession, Communion, prayer for the Pope, complete renunciation of all attachment to sin, and visits to the four basilicas during a certain specified period."}
+  - name: "Permanent host-city infrastructure enlargement (Rome transit, road, and public-works capacity, cumulatively invested in at each ordinary Jubilee cycle)"
+    flow_type: matter
+    delanda_flow: material
+    commodity: null                 # [STUB-commodity-enum-gap]: no Commodity value for state host-city-infrastructure output
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - {author: "Collins, Charles (Crux)", work: "Italy unveils ambitious spending plan of nearly $2 billion for 2025 Jubilee", url: "https://cruxnow.com/church-in-europe/2023/01/italy-unveils-ambitious-spending-plan-of-nearly-2-billion-for-2025-jubilee", retrieved: "2026-09-11", snapshot_sha256: "2f35fc6be7a91700a91010b1602a09a239e465d5dbf97a3fa29e28eb9c978a9e", confidence: 0.65}
+  - name: "Free digital Pilgrim's Card and QR-coded event/Holy-Door-visit accreditation (Iubilaeum25 app and portal output)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Dicastery for Evangelization (Dicastero per l'Evangelizzazione)", work: "Pilgrim's Card — iubilaeum2025.va", url: "https://www.iubilaeum2025.va/en/carta-del-pellegrino.html", retrieved: "2026-09-11", snapshot_sha256: "39dce78466f5195bc53dadd32b14da43c235e5185e8fafd52b5f4ed7ca0515dd", confidence: 0.78, quoted_span: "It is a free digital pass bearing the name of the holder, which will be needed to take part in the main Jubilee events and to organise a pilgrimage to the Holy Door."}
+  - name: "Official self-reported pilgrim-count totals and post-event accounting, published by the Dicastery for Evangelization (2025: 33,475,369)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Associated Press (via Washington Times)", work: "Vatican claims a Holy Year success in 2025 with 33 million pilgrims", url: "https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", archive_url: "https://web.archive.org/web/20260107160507/https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", retrieved: "2026-09-11", snapshot_sha256: "ee8d78d2992cfd3d3009f39668e32f45e0345002192923aaf3bbca1a692e8c2d", confidence: 0.55, quoted_span: "The Vatican said 33,475,369 pilgrims had participated and Italy, the U.S. and Spain were the top nationalities represented."}
+  - name: "Sovereign proclaiming legitimacy for the papacy (a successfully administered Jubilee reinforces the pope's standing as the Church's sole discretionary authority over the grant's timing and terms)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", confidence: 0.55}
+
+target: "Deliver the plenary Jubilee indulgence under fixed conditions, on an interval and terms the pope alone sets, through a periodic physical throughput apparatus (papal bull, Holy Door opening/closing, four-basilica pilgrimage, digital accreditation) that survives papal transitions and successive host-sovereignty changes."
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  # Arrow-of-time check: this card t_active_start = 1300, t_active_end = null.
+  - id: coupling:jubilee-instrumented-by-roman-catholic-church
+    target_id: machine:roman-catholic-church-tridentine-1545   # ON DISK; MM; t_active_start=1545, t_active_end=null; window[0]=1545 >= max(1300,1545)=1545, satisfies the two-sided check (both ends null/open beyond that)
+    kind: instrumented_by
+    strength: 0.90
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    causal_kind: structural
+    temporal_window: [1545, null]
+    wave_source: session3ag-cluster-1.7.k
+  - id: coupling:jubilee-depends-on-papal-states-sovereignty
+    target_id: machine:papal-states-administration-756   # ON DISK; MM; t_active_start=756, t_active_end=1870; window must satisfy window[0]>=max(1300,756)=1300 AND window[0]<=min(null,1870)=1870 — genuine co-liveness period 1300-1870, verified via gate_cards.py before authoring (see reply)
+    kind: depends_on
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [1300, 1870]
+    wave_source: session3ag-cluster-1.7.k
+  - id: coupling:jubilee-parallel-class-hajj-saudi-administration
+    target_id: machine:hajj-saudi-administration-class   # ON DISK; MM; t_active_start=1926, t_active_end=null; window[0]=1926 >= max(1300,1926)=1926, satisfies the check
+    kind: parallel_class
+    strength: 0.45
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    causal_kind: associational
+    temporal_window: [1926, null]
+    wave_source: session3ag-cluster-1.7.k
+
+# ---- cross-era couplings (MM -> DM) ----
+# 1 cross-era coupling authored — genuinely apt and well-sourced per H5 (MM cards have no minimum;
+# "2-4 good ones beat 8 thin ones"); two other candidates tested and declined, see the
+# CROSS-ERA COUPLINGS TESTED paragraph in `description` above.
+cross_era_couplings:
+  # TARGET: machine:info-substrate-social-platform-1995 — parent_machine: DM; t_active_start=1995
+  # temporal_window[0] = 2023 (Iubilaeum25 app/portal launch), which is >= max(1300, 1995) = 1995 — satisfies the arrow-of-time floor
+  - id: cross-era:jubilee-adapted-inheritance-web-info-substrate
+    target_id: machine:info-substrate-social-platform-1995   # DM; ON DISK; t_active_start=1995
+    kind: adapted_inheritance
+    path_type: technological
+    temporal_window: [2023, null]
+    strength: 0.55
+    severity_scalar: 0.35
+    confidence: 0.58
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    observable_signal: >-
+      The MM-era apparatus's own pilgrim-accreditation function (previously paper- and
+      in-person-processed) reterritorializes onto DM-era web/app info-substrate via the
+      Iubilaeum25 app and register.iubilaeum2025.va portal: the pilgrim's registration,
+      QR-code issuance, and event/Holy-Door-visit scheduling now all route through this
+      DM-era substrate, while the underlying MM-era grant (the indulgence itself) remains
+      unchanged. This mirrors the hajj-saudi-administration-class sibling's own
+      adapted_inheritance edge toward payment-rail and social-platform DM substrate for its
+      Nusuk digitization.
+    programmer_machine_id: null
+    causal_kind: associational
+    relation_direction: source_to_target  # §B.3.2 — the ACTIVE party for adapted_inheritance is
+      # the RETERRITORIALIZING machine, which is THIS card (the MM apparatus reterritorializing
+      # its own accreditation function), so source_to_target.
+    wave_source: session3ag-cluster-1.7.k
+
+# ---- phase snapshots ----
+phase_snapshots:
+  - id: snapshot-mm-dawn-medieval-formation-1300-1470
+    era: MM
+    phase: dawn
+    year_range: [1300, 1470]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.10, canon_flag: '[EXTRAP]', confidence: 0.40, sources: [{author: "Wikipedia contributors", work: "Pope Boniface VIII", url: "https://en.wikipedia.org/wiki/Pope_Boniface_VIII", oldid: 1369994479, retrieved: "2026-09-11", snapshot_sha256: "bdf4541825902d1bf7cb90ef5ce3293f2abcf6a4c033a64ffed304ee2ae380d4"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: narrative_coherence, value: 0.50, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.45, sources: [{author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", notes: "Fresh but interval-unstable narrative: three interval changes (100->50->33 years) within this single snapshot window alone"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: delanda_coding, value: 0.30, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", notes: "No fixed interval yet settled; three revisions in 170 years"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: opp_strength, value: 0.75, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [{author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", notes: "Before the 1470 substitute-path provision, the Rome pilgrimage was closer to the only path"}], wave_source: session3ag-cluster-1.7.k}
+    throughputs:
+      - name: "Boniface VIII proclaims the first Roman Jubilee, bull Antiquorum habet fida relatio, 22 February 1300"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1300
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.82, quoted_span: 'On 22 February 1300, Boniface published the bull "Antiquorum habet fida relatio", in which, appealing vaguely to the precedent of past ages, he declared "... the most full, pardon of all their sins", to those who fulfill certain conditions.'}
+      - name: "Estimated ~200,000 pilgrims attend the 1300 Jubilee per the chronicler Giovanni Villani, with ~30,000 reported present on a single day"
+        flow_type: matter
+        delanda_flow: biotic
+        quantity: null
+        unit: null
+        year: 1300
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.50
+        sources:
+          - {author: "Wikipedia contributors", work: "Pope Boniface VIII", url: "https://en.wikipedia.org/wiki/Pope_Boniface_VIII", oldid: 1369994479, retrieved: "2026-09-11", snapshot_sha256: "bdf4541825902d1bf7cb90ef5ce3293f2abcf6a4c033a64ffed304ee2ae380d4", confidence: 0.50, notes: "Medieval chronicler estimate, not an audited count"}
+      - name: "Interval shortened 100 -> 50 years (Clement VI, bull Unigenitus, 1343; 1350 Jubilee adds St. John Lateran as a required basilica visit)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1343
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.72}
+      - name: "Interval fixed at 25 years by Pope Paul II, 1470, with the first substitute-path provision for foreigners unable to reach Rome"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1470
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.75, quoted_span: "Another jubilee was proclaimed by Pope Martin V in 1423 (33 years after the last proclaimed jubilee in 1390), but Pope Nicholas V, in 1450, reverted to the quinquagesimal period, while in 1470 Pope Paul II decreed that the jubilee should be celebrated every 25 years, and this has been the normal rule ever since."}
+    coupling_strengths:
+      coupling:jubilee-depends-on-papal-states-sovereignty: 0.60
+    class_agency_delta:
+      Papacy-PilgrimCrowds: 0.30    # the newly-fixed indiction/Holy-Door mechanism begins consolidating papal discretionary control over a previously ad hoc pilgrimage pattern
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.52
+    sources:
+      - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.55}
+      - {author: "Wikipedia contributors", work: "Pope Boniface VIII", url: "https://en.wikipedia.org/wiki/Pope_Boniface_VIII", oldid: 1369994479, retrieved: "2026-09-11", snapshot_sha256: "bdf4541825902d1bf7cb90ef5ce3293f2abcf6a4c033a64ffed304ee2ae380d4", confidence: 0.50}
+    wave_source: session3ag-cluster-1.7.k
+
+  - id: snapshot-mm-dawn-institutionalized-cycle-reformation-1470-1870
+    era: MM
+    phase: dawn
+    year_range: [1470, 1870]
+    year_uncertainty: 15
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.30, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.52, sources: [{author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: narrative_coherence, value: 0.35, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", notes: "LOW POINT: this snapshot spans the Tetzel/Luther episode and the Reformation split, the machine's clearest narrative-coherence trough"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: delanda_coding, value: 0.70, canon_flag: '[EXTRAP]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", notes: "Interval now stable at 25 years; Trent's 1562-63 reform tightly recodifies indulgence-questor practice"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: heretic_density, value: 0.55, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", notes: "HIGH for this snapshot only: the Tetzel/Luther episode is the single clearest heretic-incubation-to-rupture event on this card's whole 726-year record"}], wave_source: session3ag-cluster-1.7.k}
+    throughputs:
+      - name: "Johann Tetzel's aggressive indulgence marketing provokes Martin Luther's Ninety-Five Theses, 1517"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1517
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", confidence: 0.78}
+      - name: "Council of Trent suppresses the office of quaestores and reserves alms-collection and indulgence-publication to accountable canons/bishops, 16 July 1562; declares indulgences salutary while abolishing 'evil gains' in their obtaining, 4 December 1563"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1563
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", confidence: 0.82, quoted_span: 'On 16 July 1562, the Council of Trent suppressed the office of quaestores and reserved the collection of alms to two canon members of the chapter, who were to receive no remuneration for their work; it also reserved the publication of indulgences to the bishop of the diocese. Then, on 4 December 1563, in its final session, the Council addressed the question of indulgences directly, declaring them "most salutary for the Christian people", decreeing that "all evil gains for the obtaining of them be wholly abolished", and instructing bishops to be on the watch for any abuses concerning them.'}
+      - name: "Pope Pius V forbids tying any indulgence to a financial act, including almsgiving, 1567"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1567
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", confidence: 0.80, quoted_span: "In 1567, Pope Pius V forbade tying indulgences to any financial act, even to the giving of alms."}
+      - name: "Ordinary Jubilees proceed roughly on the 25-year cycle through 1600, 1625, 1650, 1675, 1700, 1725, 1750, 1775, 1800/1825 (disrupted by the Napoleonic occupation), and 1850"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.50
+        sources:
+          - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.50, notes: "[STUB]: this card does not individually cite each ordinary Jubilee in this multi-century span; the between-1470-and-1870 instance list is asserted at low confidence as a framing generalization"}
+    coupling_strengths:
+      coupling:jubilee-depends-on-papal-states-sovereignty: 0.55
+      coupling:jubilee-instrumented-by-roman-catholic-church: 0.85
+    class_agency_delta:
+      Papacy-PilgrimCrowds: 0.55    # Trent's reform further consolidates papal/curial control over the grant's administration, away from freelance questor practice
+    pace_layer_mismatch_stress: true    # culture-pace doctrinal stability vs. governance-pace administrative reform (Trent) under acute Reformation-era pressure
+    regime_fragility_counter: 1
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    sources:
+      - {author: "Wikipedia contributors", work: "Indulgence", url: "https://en.wikipedia.org/wiki/Indulgence", oldid: 1373614565, retrieved: "2026-09-11", snapshot_sha256: "2e488d30da87b2c14744090a7268bb54d7c40a3e64f0fe844389ff124e4ab1ec", confidence: 0.60}
+      - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.55}
+    wave_source: session3ag-cluster-1.7.k
+
+  - id: snapshot-mm-dawn-post-papal-states-vatican-city-1870-1978
+    era: MM
+    phase: dawn
+    year_range: [1870, 1978]
+    year_uncertainty: 8
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.42, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [{author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: narrative_coherence, value: 0.55, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.52, sources: [{author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", notes: "Recovering: 1929 Lateran Treaty re-establishes a sovereign host territory (Vatican City State) after the 1870 Papal States collapse had left the apparatus's host-sovereignty status ambiguous"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: opp_strength, value: 0.50, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [{author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab"}], wave_source: session3ag-cluster-1.7.k}
+    throughputs:
+      - name: "1870 Porta Pia: Italian forces occupy Rome, ending Papal States sovereignty; the 1875 Jubilee proceeds under contested political circumstances"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1870
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.55}
+      - name: "20th-century ordinary and extraordinary Jubilees held in 1900, 1925, 1933 (extraordinary, 1900th anniversary of Christ's death and resurrection), 1950, 1965 (post-Second Vatican Council), and 1975"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1933
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.75, quoted_span: "In the 20th century, jubilees were held in 1925, 1933 (in commemoration of the 1900th anniversary of the traditional year of Jesus's death and resurrection), 1950, 1965 (post-Council jubilee), 1975, 1983 (for the Holy Year of the Redemption: the 1950th anniversary of Jesus's death and resurrection) and 2000."}
+    coupling_strengths:
+      coupling:jubilee-instrumented-by-roman-catholic-church: 0.88
+    class_agency_delta:
+      Papacy-PilgrimCrowds: 0.60
+      Papacy-ItalianState: 0.25    # the 1929 Lateran Treaty re-establishes a formal, if much smaller, sovereign-host relationship between the papacy and the Italian state, replacing the pre-1870 Papal-States relationship
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.58}
+    wave_source: session3ag-cluster-1.7.k
+
+  - id: snapshot-mm-dawn-jpii-liberalization-digitization-1978-2026
+    era: MM
+    phase: dawn
+    year_range: [1978, 2026]
+    year_uncertainty: 3
+    regime: complicated
+    state_variables:
+      - {name: legibility_coverage, value: 0.60, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.58, sources: [{author: "Dicastery for Evangelization (Dicastero per l'Evangelizzazione)", work: "Pilgrim's Card — iubilaeum2025.va", url: "https://www.iubilaeum2025.va/en/carta-del-pellegrino.html", retrieved: "2026-09-11", snapshot_sha256: "39dce78466f5195bc53dadd32b14da43c235e5185e8fafd52b5f4ed7ca0515dd"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: narrative_coherence, value: 0.60, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.52, sources: [{author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", notes: "Dips at the 2025 mid-Jubilee papal transition and the December 2024 misinformation episode, both within this snapshot window"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: excess_complexity_index, value: 0.55, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Collins, Charles (Crux)", work: "Italy unveils ambitious spending plan of nearly $2 billion for 2025 Jubilee", url: "https://cruxnow.com/church-in-europe/2023/01/italy-unveils-ambitious-spending-plan-of-nearly-2-billion-for-2025-jubilee", retrieved: "2026-09-11", snapshot_sha256: "2f35fc6be7a91700a91010b1602a09a239e465d5dbf97a3fa29e28eb9c978a9e"}], wave_source: session3ag-cluster-1.7.k}
+      - {name: opp_strength, value: 0.55, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", notes: "JPII's 2000 liberalization (single-basilica visit; any diocese may name a local site) further loosens the already-substitutable path"}], wave_source: session3ag-cluster-1.7.k}
+    throughputs:
+      - name: "John Paul II announces the Great Jubilee of 2000 via Incarnationis mysterium (29 November 1998) and liberalizes conditions: a single basilica visit suffices, and each diocese may name a local pilgrimage site"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1998
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Pope John Paul II", work: "Incarnationis mysterium: Bull of Indiction of the Great Jubilee of the Year 2000", url: "https://www.vatican.va/content/john-paul-ii/en/bulls/documents/hf_jp-ii_doc_19981129_bolla-incarnationis-mysterium.html", retrieved: "2026-09-11", snapshot_sha256: "c13a5ac9970f005cb621a154354b8764133653e9b373086d81771a7f0ef92c74", confidence: 0.80}
+      - name: "Francis proclaims the Extraordinary Jubilee of Mercy (bull Misericordiae Vultus, 11 April 2015), deputizing Missionaries of Mercy through the Apostolic Penitentiary; runs 8 December 2015 to 20 November 2016"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2015
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Jubilee in the Catholic Church", url: "https://en.wikipedia.org/wiki/Jubilee_in_the_Catholic_Church", oldid: 1374163520, retrieved: "2026-09-11", snapshot_sha256: "c188fbb2dce516c834744b0214159da4ddb069b4caeb215a768deeb243b766ab", confidence: 0.82, quoted_span: "On 13 March 2015, Pope Francis announced a special jubilee on the theme of mercy to be held from 8 December 2015, until 20 November 2016, and formally convoked the holy year through the papal bull of indiction, Misericordiae Vultus (The Face of Mercy), on 11 April 2015."}
+          - {author: "Wikipedia contributors", work: "Apostolic Penitentiary", url: "https://en.wikipedia.org/wiki/Apostolic_Penitentiary", oldid: 1372105982, retrieved: "2026-09-11", snapshot_sha256: "43b9fcc3b831569efec0ff6710b5aa6ca261f65cc7d74591aeb74918287ffe81", confidence: 0.75, quoted_span: "Pope Francis decreed that the Church would observe a Special Jubilee Year of Mercy lasting from the Solemnity of the Immaculate Conception of the Blessed Virgin Mary (a Holy Day of Obligation) on Tuesday, December 8, 2015, until the Solemnity of the Feast of Christ the King of the Universe on the last Sunday before Advent, in November 2016."}
+      - name: "Iubilaeum25 app and register.iubilaeum2025.va portal launch, November 2023, offering a free digital Pilgrim's Card"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2023
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Vatican News", work: "New Jubilee app, 'Iubilaeum25', available for download", url: "https://www.vaticannews.va/en/vatican-city/news/2023-11/jubilee-holy-year-iubilaeum25-2025-app.html", retrieved: "2026-09-11", snapshot_sha256: "8282dc22c39f62deddb1d538813b41f05a11807f0ec3e92683fdebc937fd2531", confidence: 0.78, quoted_span: 'The official mobile app for the Holy Year 2025, "Iubilaeum25", is available for download.'}
+      - name: "Italian state announces ~EUR 1.8bn Jubilee-plan host-city infrastructure funding plus ~$542m PNRR-funded projects, January 2023"
+        flow_type: capital
+        commodity: null
+        quantity: null
+        unit: null
+        year: 2023
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - {author: "Collins, Charles (Crux)", work: "Italy unveils ambitious spending plan of nearly $2 billion for 2025 Jubilee", url: "https://cruxnow.com/church-in-europe/2023/01/italy-unveils-ambitious-spending-plan-of-nearly-2-billion-for-2025-jubilee", retrieved: "2026-09-11", snapshot_sha256: "2f35fc6be7a91700a91010b1602a09a239e465d5dbf97a3fa29e28eb9c978a9e", confidence: 0.72, quoted_span: "Italian officials announced plans to spend roughly 1.8 billion Euro, or $1.95 billion, on nearly 100 different projects to update and enhance Rome"}
+      - name: "Pope Francis opens the Holy Door of St. Peter's Basilica, 24 December 2024, opening the 2025 Jubilee of Hope"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2024
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", confidence: 0.80}
+      - name: "Viral social-media misinformation ('spiritual portals'/'Tomb of Lucifer' hoax) spreads on Instagram, TikTok, Reddit and Facebook, December 2024"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2024
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.70
+        sources:
+          - {author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", confidence: 0.70, quoted_span: 'In December 2024, various viral posts on Instagram, TikTok, Reddit, and Facebook claimed falsely that the pope would be opening "spiritual portals" or "sacred portals" in a "never-before-performed" ritual.'}
+      - name: "Pope Francis dies on Easter Monday 2025; Jubilee briefly interrupted; Pope Leo XIV elected 8 May 2025 and closes the Holy Door of St. Peter's on 6 January 2026"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2025
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", confidence: 0.82, quoted_span: "The 2025 Jubilee was briefly interrupted following the death of Pope Francis on Easter Monday. On 8 May, Pope Leo XIV was elected as his successor. This marks the third time two popes have presided over a Jubilee, after those of 1390 (Urban VI and Boniface IX) and 1700 (Innocent XII and Clement XI)."}
+      - name: "Vatican reports 2025 final pilgrim total of 33,475,369, acknowledged by organiser Archbishop Rino Fisichella as an estimate that may include double counting; exceeds the independent pre-event Roma Tre University projection of 31.7 million"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: 33475369
+        unit: "pilgrims"
+        year: 2026
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.55
+        sources:
+          - {author: "Associated Press (via Washington Times)", work: "Vatican claims a Holy Year success in 2025 with 33 million pilgrims", url: "https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", archive_url: "https://web.archive.org/web/20260107160507/https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", retrieved: "2026-09-11", snapshot_sha256: "ee8d78d2992cfd3d3009f39668e32f45e0345002192923aaf3bbca1a692e8c2d", confidence: 0.55, quoted_span: "The official number exceeded the 31.7 million people originally forecast by a study conducted by the Roma Tre University."}
+    coupling_strengths:
+      coupling:jubilee-instrumented-by-roman-catholic-church: 0.90
+      coupling:jubilee-parallel-class-hajj-saudi-administration: 0.45
+      cross-era:jubilee-adapted-inheritance-web-info-substrate: 0.55
+    class_agency_delta:
+      Papacy-PilgrimCrowds: 0.65
+      DicasteryEvangelization-Iubilaeum25Portal: 0.35    # digitization concentrates registration/accreditation agency in the Dicastery's own digital platform, displacing paper/in-person processing
+      OfficialNarrative-ViralMisinformation: 0.15    # rising share of public Jubilee-related narrative content forming outside official Vatican channels, per the heretic_incubation tension
+    pace_layer_mismatch_stress: true    # culture/religion-pace fixed-condition doctrine vs. commerce-pace host-city revenue framing and fashion-pace viral social media: real, recurring mismatch underlying the telos_flow_contradiction and heretic_incubation tensions
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.05
+      disciplined: 0.20
+      transformation: 0.20
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    sources:
+      - {author: "Wikipedia contributors", work: "2025 Jubilee", url: "https://en.wikipedia.org/wiki/2025_Jubilee", oldid: 1373779919, retrieved: "2026-09-11", snapshot_sha256: "8c11cd24b464cba3c6af1a3831ff013f260a624a1fced8920ba1720b1c93d563", confidence: 0.60}
+      - {author: "Associated Press (via Washington Times)", work: "Vatican claims a Holy Year success in 2025 with 33 million pilgrims", url: "https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", archive_url: "https://web.archive.org/web/20260107160507/https://www.washingtontimes.com/news/2026/jan/5/vatican-claims-holy-year-success-2025-33-million-pilgrims/", retrieved: "2026-09-11", snapshot_sha256: "ee8d78d2992cfd3d3009f39668e32f45e0345002192923aaf3bbca1a692e8c2d", confidence: 0.55}
+      - {author: "Collins, Charles (Crux)", work: "Italy unveils ambitious spending plan of nearly $2 billion for 2025 Jubilee", url: "https://cruxnow.com/church-in-europe/2023/01/italy-unveils-ambitious-spending-plan-of-nearly-2-billion-for-2025-jubilee", retrieved: "2026-09-11", snapshot_sha256: "2f35fc6be7a91700a91010b1602a09a239e465d5dbf97a3fa29e28eb9c978a9e", confidence: 0.60}
+    wave_source: session3ag-cluster-1.7.k
+
+# ---- notable instances (7) ----
+notable_instances:
+  - instance_id: null
+    name: "1300 Jubilee (founding Holy Year, Boniface VIII)"
+    t_active_start: 1300
+    t_active_end: 1300
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      The founding instance, proclaimed in the bull Antiquorum habet fida relatio, 22
+      February 1300. An estimated ~200,000 pilgrims attended per the chronicler Giovanni
+      Villani, with ~30,000 reported present on a single day. [CANON-framing;
+      EXTRAP-threshold] on the precise attendance figures, which are medieval chronicler
+      estimates rather than an audited count.
+  - instance_id: null
+    name: "1470 Jubilee (25-year interval fixed, first substitute-path provision)"
+    t_active_start: 1470
+    t_active_end: 1470
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Pope Paul II fixed the ordinary interval at 25 years — the rule that has governed the
+      apparatus ever since — and permitted foreigners unable to reach Rome to substitute a
+      visit to a designated local church, the earliest documented substitute-path provision
+      on this card.
+  - instance_id: null
+    name: "1933 Jubilee (extraordinary; 1900th anniversary of the Crucifixion and Resurrection)"
+    t_active_start: 1933
+    t_active_end: 1933
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      An extraordinary Jubilee proclaimed ad instar jubilaei outside the ordinary 25-year
+      cycle, commemorating the traditional 1900th anniversary of Christ's death and
+      resurrection — an early instance of the discretionary-extraordinary-Jubilee pattern
+      this card's SIGNATURE PROPERTY discussion names.
+  - instance_id: null
+    name: "1983 Holy Year of the Redemption (extraordinary; 1950th anniversary)"
+    t_active_start: 1983
+    t_active_end: 1983
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      A second extraordinary Jubilee commemorating the same Crucifixion/Resurrection
+      anniversary tradition, 50 years after the 1933 instance, proclaimed by Pope John Paul
+      II.
+  - instance_id: null
+    name: "2000 Great Jubilee (millennium Jubilee)"
+    t_active_start: 1999
+    t_active_end: 2001
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Proclaimed by Pope John Paul II via Incarnationis mysterium (29 November 1998),
+      opened Christmas Eve 1999 and closed Epiphany 2001. Liberalized the conditions
+      (single-basilica visit; any diocese may name a local pilgrimage site) and simplified
+      the Holy Door ritual. Press compilations (not independently re-verified here) put
+      attendance at roughly 25 million. [CANON-framing; EXTRAP-threshold] on the attendance
+      figure.
+  - instance_id: null
+    name: "2015-16 Extraordinary Jubilee of Mercy"
+    t_active_start: 2015
+    t_active_end: 2016
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Proclaimed by Pope Francis (bull Misericordiae Vultus, 11 April 2015), ran 8 December
+      2015 to 20 November 2016. Deputized "Missionaries of Mercy" through the Apostolic
+      Penitentiary with faculties to absolve Holy-See-reserved sins for the Jubilee's
+      duration. Press compilations (not independently re-verified here) put attendance at
+      roughly 21 million. [CANON-framing; EXTRAP-threshold] on the attendance figure.
+  - instance_id: null
+    name: "2025 Jubilee of Hope"
+    t_active_start: 2024
+    t_active_end: 2026
+    wallerstein_position_geographic: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Proclaimed by Pope Francis (bull Spes non confundit, 9 May 2024); Holy Door opened 24
+      December 2024, closed by Pope Leo XIV 6 January 2026 following Francis's death on
+      Easter Monday 2025 and Leo XIV's 8 May 2025 election — the third Jubilee in the
+      recorded series presided over by two popes. Vatican self-reported final attendance:
+      33,475,369, acknowledged by the organiser as an estimate that may include double
+      counting; independent pre-event academic projection (Roma Tre University): 31.7
+      million. Italian state host-city infrastructure investment: ~EUR 1.8bn plus ~$542m
+      PNRR-funded projects. A December 2024 viral misinformation episode ("spiritual
+      portals" hoax) is this card's most recent heretic_incubation-tension evidence.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-mm-1300-1470-medieval-formation
+    year_range: [1300, 1470]
+    era: MM
+    tools:
+      - "Papal bull of indiction (Antiquorum habet fida relatio, 1300)"
+      - "Holy Door hammer-and-trowel opening/closing ritual"
+      - "No fixed interval yet; three revisions (100 -> 50 -> 33 -> 25 years) within this generation"
+      - "First substitute-path provision for foreigners (Paul II, 1470)"
+    notes: "Formation tool-set: the core indiction/Holy-Door/indulgence structure is fixed early, but the interval itself is repeatedly recoded before settling in 1470."
+  - generation_id: tools-mm-1470-1562-stable-cycle-pre-reformation
+    year_range: [1470, 1562]
+    era: MM
+    tools:
+      - "Stable 25-year ordinary interval"
+      - "Freelance questor (quaestores) alms-collection and indulgence-marketing practice, unregulated"
+      - "Extraordinary Jubilees ad instar jubilaei at papal discretion"
+    notes: "The 25-year rule stabilizes, but indulgence administration is not yet centrally accountable — the condition that produces the Tetzel/Luther rupture and the Trent reform."
+  - generation_id: tools-mm-1562-1870-trent-reform-papal-states-era
+    year_range: [1562, 1870]
+    era: MM
+    tools:
+      - "Trent's abolition of the questor office (1562) and canon/bishop-accountable alms/indulgence administration"
+      - "Pius V's 1567 prohibition on tying any indulgence to a financial act"
+      - "Jubilee administration nested inside sovereign Papal States territory"
+    notes: "Reform tool-set: the abuse-to-reform-to-non-monetary-grant sequence this card treats as the indulgence economy's honest three-register history, running the length of this generation."
+  - generation_id: tools-mm-1870-1978-vatican-city-state-era
+    year_range: [1870, 1978]
+    era: MM
+    tools:
+      - "Post-Papal-States, pre-Vatican-City-State administrative uncertainty (1870-1929)"
+      - "1929 Lateran Treaty establishes Vatican City State as the apparatus's new sovereign host enclave"
+      - "Broadcast-era publicity of Jubilee proclamations and ceremonies"
+    notes: "Host-sovereignty transition tool-set: the apparatus survives the 1870 collapse of its prior host sovereignty and re-establishes on a categorically smaller enclave."
+  - generation_id: tools-mm-1978-2026-jpii-liberalization-digitization
+    year_range: [1978, 2026]
+    era: MM
+    tools:
+      - "JPII's 2000 liberalization: single-basilica visit; diocesan local-site substitution"
+      - "Simplified (unwalled-before-ceremony) Holy Door opening rite (2000)"
+      - "Missionaries of Mercy faculty-extension mechanism (2015)"
+      - "Iubilaeum25 app and register.iubilaeum2025.va digital Pilgrim's Card portal (2023)"
+      - "Italian-state PNRR-funded host-city infrastructure programme (2023-25)"
+      - "Cross-pontificate administrative continuity through the 2025 Francis-to-Leo-XIV transition"
+    notes: "Digitization tool-set: the apparatus's most recent generation runs on a DM-era web/app accreditation substrate layered onto the unchanged MM-era indulgence-grant core — see the adapted_inheritance cross-era coupling above."
