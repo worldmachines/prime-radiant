@@ -10,6 +10,8 @@ STATUS/PROGRESS/v0.2-surfaces. Corpus 447 -> 451; §1.7.j 15/22 -> 19/22.
 - (nothing yet — orientation complete)
 
 ## IN PROGRESS
+- **Pair 1 dispatched (Sonnet, 2 concurrent)**: `wspu-suffragettes-uk-1903` [MM] and
+  `stonewall-act-up-lgbt-1969` [DM]. They write their card file only; no VCS ops, no commits.
 - Orientation read: brief 3.ac, 3.x/3.ab pattern briefs, CLAUDE.md, HANDOFF_2026-09-10,
   COMMON.md (2026-09-08), meta-supervisor-prompt (Tier-1 template + Live patches),
   v0.2-surfaces 3.x/3.z/3.aa/3.ab.
@@ -19,8 +21,7 @@ STATUS/PROGRESS/v0.2-surfaces. Corpus 447 -> 451; §1.7.j 15/22 -> 19/22.
 - Uncommitted paths: AGENT_STATE.md only.
 
 ## NEXT
-1. Dispatch pair 1 (Sonnet, ≤2 concurrent): `machine:wspu-suffragettes-uk-1903` [MM],
-   `machine:stonewall-act-up-lgbt-1969` [DM].
+1. (dispatched) pair 1.
 2. Gate + commit each (round-trip, validate_card_collection, Tensions + DISTINCT FROM,
    snapshot_sources --verify, bootstrap_aliases, test_ingest_e2e, gate_cards, pre-commit).
 3. Dispatch pair 2: `machine:ada-uncrpd-disability-rights-1990` [DM],
