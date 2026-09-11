@@ -248,14 +248,53 @@
       the agency sites `docs/PROVENANCE.md` §7 tells authors to pin. Remaining 8 §1.7.i ids are
       untouched and still on the seed list in `outputs/batch-3-plan.md` §1.7.i. *(As of 3.w. Four
       of those eight landed in session 3.x above; four remain.)*
-- [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
-    - **19/22 landed** (sessions 3.z + 3.aa + 3.ab + 3.ac, 2026-09-10). Corpus 432 -> 437 -> 442 ->
-      447 -> **451/500**. The whole "Slave / Maroon resistance (4)" sub-list, the whole
-      "Anti-colonial / independence (5)" sub-list, the whole "Civil-rights infrastructure (3)"
-      sub-list, the whole "Indigenous rights / land-back (3)" sub-list and the whole
-      "Feminist / LGBT / disability (4)" sub-list are on disk; **3 §1.7.j seeds remain**, all
-      still listed in `outputs/batch-3-plan.md` §1.7.j (trade-union x3 — `iww-wobblies-1905`,
-      `south-african-cosatu-1985`, `indian-aituc-citu-trade-union-class`).
+- [x] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union) — **CLOSED 22/22**
+    - **22/22 landed — CLUSTER COMPLETE** (sessions 3.z + 3.aa + 3.ab + 3.ac + 3.ad, 2026-09-10).
+      Corpus 432 -> 437 -> 442 -> 447 -> 451 -> **454/500**. Every one of the six sub-lists is on
+      disk: "Slave / Maroon resistance (4)", "Anti-colonial / independence (5)", "Civil-rights
+      infrastructure (3)", "Indigenous rights / land-back (3)", "Feminist / LGBT / disability (4)"
+      and "Trade unions / class-struggle (3)". **0 §1.7.j seeds remain** in
+      `outputs/batch-3-plan.md` §1.7.j.
+    - **Session 3.ad — sub-batch 5 of 5, the closer** (`docs/briefs/2026-09-10/AUTHOR-cards-3ad.md`):
+      `iww-wobblies-1905` [MM instance, 1905-live, lifespan 160, 1440 lines],
+      `indian-aituc-citu-trade-union-class` [MM **class**, 1920-live, 1120 lines],
+      `south-african-cosatu-1985` [**DM** instance, 1985-live, lifespan 60, 1093 lines].
+      Two MM + one DM, closing the "Trade unions / class-struggle (3)" sub-list and the cluster.
+      Authored in the brief's order (iww + aituc-citu concurrent, then cosatu last), never more
+      than two Sonnet authors at a time.
+    - **The through-line for this sub-batch: three answers to the question of what a union should
+      be attached to.** (1) `iww` is the **attached-to-nothing** pole: one big union, no party
+      affiliation, no contracts, direct action at the point of production — a machine that
+      survived its own near-extermination (Bisbee, Everett, Centralia, the Criminal Syndicalism
+      prosecutions, the 1924 schism) as a membership collapse rather than a death, and is
+      therefore authored alive with `t_active_end: null` and `collapse_mode` unset.
+      (2) `indian-aituc-citu` is the **attached-to-many** pole: political pluralisation as the
+      machine's defining structural property — one workforce, many rival federations, each a
+      party's labour arm, competing for recognition at the same plant. (3) `cosatu` is the
+      **attached-to-one** pole and the DM terminus: a single federation, one union per industry,
+      embedded in a governing alliance — the case where the attachment becomes the contradiction,
+      since the strike weapon now points at a government the machine helped elect.
+    - **Provenance**: 35 top-level sources across the three cards, **32 pinned, 1 honestly
+      unpinned, 2 print-monograph exceptions**. **78/78 quoted spans verify** (35 / 22 / 21).
+      `gate_cards.py` 3/3 PASS (0 hard, 0 soft); `validate_card_collection` PASS at 454;
+      `bootstrap_aliases.py` clean; `tests/pipelines/test_ingest_e2e.py` 7 passed after every
+      card; all four pre-commit hooks Passed on every card commit, **none bypassed**. Zero
+      §12.1.6 hard errors, zero id-drift, zero fabricated identifiers. `DISTINCT FROM` banners
+      9 / 8 / 8 = **25**. Couplings **7 intra + 6 cross**. Full suite at close: **1850 passed /
+      3 skipped / 1 xfailed** — identical to the pre-session baseline, so no frozen-count test
+      needed relaxing and **no card was edited to satisfy a census**.
+    - **Two sources were dropped or left unpinned rather than approximated**: "Trade Unions Act,
+      1926" has no dedicated Wikipedia article under either the comma or no-comma title (the
+      statute's detail was sourced through "Trade unions in India" instead), and "South African
+      Railway and Harbour Workers Union" does not resolve as a standalone article title. Both
+      attempts are recorded in the card headers and the source `notes`; neither produced an
+      invented `oldid`.
+    - **The destructive-interference gap fired on all three cards** — the Palmer-raid/Criminal-
+      Syndicalism suppression of the IWW, the 1975-77 Emergency's MISA detention of Indian union
+      officials, and the 1985-90 States of Emergency plus the 2012 Marikana shooting. Four more
+      lost edges, exactly the shape 3.ac predicted the trade-union seeds would want. Every author
+      declined the coupling, wrote the mechanism into DECLINED COUPLINGS prose, and carried it
+      into a Tension. See `outputs/v0.2-surfaces.md` batch-3.ad.
     - **Session 3.ac — sub-batch 4 of 5** (`docs/briefs/2026-09-10/AUTHOR-cards-3ac.md`):
       `wspu-suffragettes-uk-1903` [MM instance, 1903-1917, DEAD, lifespan 14, 1425 lines],
       `stonewall-act-up-lgbt-1969` [**DM** instance-of-lineage, 1969-live, lifespan 80, 1405 lines],

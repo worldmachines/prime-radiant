@@ -1,0 +1,1120 @@
+# Machine Card — Indian Trade Union Federations (AITUC/INTUC/CITU/BMS/HMS), 1920-present
+# Bucket: session 3.ad, cluster §1.7.j Subaltern / resistance / liberation, sub-batch 5 of 5
+#   ("Trade unions / class-struggle")
+# Schema: src/prime_radiant/schema.py (v0.1)
+# Class card: true | parent_machine: MM | class_parent_id: null
+#   This card is about the TYPE of machine — the Indian pluralised, party-affiliated
+#   trade-union federation form — not any single named federation. AITUC, INTUC, CITU, BMS
+#   and HMS are `notable_instances` under this one class card, per guide §B.1.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/indian-national-congress-inc-1885.yaml (same era, same
+#   polity, same cluster, current pinning + DISTINCT FROM + header-comment standard) and
+#   data/01_raw/cards/hawala-islamic-financial-network-class.yaml (CLASS shape with populated
+#   notable_instances). data/01_raw/cards/wspu-suffragettes-uk-1903.yaml read for the current
+#   §1.7.j DISTINCT FROM / DECLINED COUPLINGS / Tensions conventions.
+#
+# CENTRAL CLAIM: this is the machine that converts industrial grievance into PARTY-ALIGNED
+#   collective bargaining under a statutory registration regime (the Trade Unions Act 1926,
+#   the Industrial Disputes Act 1947), and whose distinguishing structural property is
+#   POLITICAL PLURALISATION — one workforce, many rival federations, each the labour arm of a
+#   political party, competing for recognition at the same plant. As of 2002 the Ministry of
+#   Labour recognised 12 central trade union organisations (CTUOs), each carrying an explicit
+#   party affiliation (AITUC-CPI, INTUC-Congress, CITU-CPI(M), BMS-RSS, HMS-nominally
+#   independent-Socialist, LPF-DMK, UTUC-RSP, TUCC-Forward Bloc, and more) — this plurality
+#   IS the machine's defining property, not an accident of its history. Contrast the
+#   one-big-union form (machine:iww-wobblies-1905, this session's sibling) and the
+#   single-federation form (COSATU, via machine:african-national-congress-anc-1912's own
+#   Tripartite Alliance). Its throughputs include withdrawn labour (the all-India general
+#   strike / bandh), which `Commodity` cannot name — see the STUB rule below; four occurrences
+#   are flagged and counted in the report.
+#
+# PHASE-SNAPSHOT vs LINEAGE-BREAK CALL (guide §B.2): this machine spans 106 years and four
+#   successive party-splits (1920 founding as a single body; 1929 Red-TUC secession and 1938
+#   reunification; the 1947 INTUC/1948 HMS/1955 BMS proliferation; the 1964 CPI/CPI(M) split
+#   producing CITU in 1970). Tested: (1) input categories — statutory registration, cadre
+#   subscription, and strike/bandh mobilisation stay recognisable throughout; NOT a break.
+#   (2) substrate set — {social, semiotic, cognitive} throughout; NOT a break. (3)
+#   machine_type — incorporeal throughout (the machine is the federation/bargaining form, not
+#   a physical plant); NOT a break. (4) coupling typology — stays "statutory-bargaining
+#   coupling to the state" throughout, even as the PARTY on the other end of each federation's
+#   `affiliated_with` edge multiplies; arguably NOT a full break, more a multiplication within
+#   the same typology. (5) DeLanda coding — the registration/CTUO-recognition rule-set (Trade
+#   Unions Act 1926 -> Industrial Disputes Act 1947 -> post-2002 verification regime) is
+#   recognisable across the whole span. At most 1 of 5 criteria arguably shifts, well below
+#   the >=2 threshold, and `output_category_replacement` does not fire alone (collective
+#   bargaining was already the output in 1920). Conclusion: ONE class card carrying the
+#   plurality as its own defining property, with successive federations captured as
+#   `notable_instances` rather than lineage successors — a merger/split relationship between
+#   AITUC/INTUC/CITU/BMS/HMS is NOT `successor_of` (none supersedes another; all five remain
+#   simultaneously live in 2026) — it is exactly the multiplicity this card's `pluralism_index`
+#   state variable measures. `successor_of` stays empty; no lineage fields set.
+#
+# SOURCING NOTE: "Trade Unions Act, 1926" and "Trade Unions Act 1926" (with and without comma)
+#   both failed to resolve as standalone Wikipedia article titles this session (the article
+#   does not exist as a dedicated page — `scripts/snapshot_sources.py` returned "no such page"
+#   for both forms). The generic "Trade Union Act" index page (pinned below) confirms only the
+#   Act's existence and its 2020 repeal; the substantive detail on its 1926 enactment,
+#   post-Cawnpore-Conspiracy-Case origin, and registration mechanics is drawn instead from the
+#   "Trade unions in India" article, which discusses the 1926 Act at length and is pinned and
+#   quoted below. This is recorded as an honest sourcing gap, not silently patched over.
+#
+# `destructive_interference` is RESTRICTED (dispatch-common.md, session 3.ad): the
+#   1975-1977 Emergency-era suspension of union rights (MISA detention of militant unionists,
+#   including an INTUC-affiliated leader arrested "despite belonging to the Congress party of
+#   Prime Minister Indira Gandhi") is exactly the destructive-interference shape for which no
+#   coupling kind exists. No coupling is authored for it — see DECLINED COUPLINGS below, and
+#   it is carried into the `legitimacy_debt` Tension.
+#
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:indian-aituc-citu-trade-union-class
+name: "Indian Trade Union Federations (Pluralised, Party-Affiliated Form)"
+
+description: |
+  DISTINCT FROM machine:iww-wobblies-1905 [MM, session sibling, NOT on disk]: the IWW refused
+  party affiliation and the statutory bargaining channel altogether — one big union, organised
+  by industry rather than craft, explicitly hostile to electoral politics and to registering
+  itself as a legally recognised bargaining agent under any state's labour-relations statute.
+  THIS machine IS party affiliation plus statutory bargaining, and — the structural point this
+  card exists to make — several times over in the same workplace: a single Bombay textile mill
+  in 1981 had its officially recognised union (the INTUC-affiliated Rashtriya Mill Mazdoor
+  Sangh) contested by an independent militant leader whose own base of support explicitly
+  REJECTED that recognised union [CANON, quoted below]. Where the IWW's answer to employer
+  power was organisational unity across the whole working class, this machine's answer was
+  registration, recognition, and multiplication along party lines.
+
+  DISTINCT FROM machine:indian-national-congress-inc-1885 [MM, on disk, 1885-open]: the party
+  vs. its labour wing. INTUC is a COMPONENT of the Congress machine's repertoire — founded by
+  Congress leadership, maintaining "very close relationship with All India Congress Committee
+  (AICC)" via a standing joint committee [CANON, quoted below] — not the same machine as the
+  party itself. This card is about the FEDERATION FORM across parties, including federations
+  aligned explicitly AGAINST Congress (CITU under the CPI(M), BMS under the RSS/Jana Sangh
+  lineage that is INC's own historic rival). Where the INC card's `sublimation_coupling` to
+  machine:swadeshi-postdevelopment-india-class documents Congress converting the swadeshi idiom
+  into a governing developmental-state programme, THIS card's BMS instance independently
+  revived "Swadeshi economics" [CANON, quoted below] as a trade-union ideology decades later —
+  the same vocabulary, contested by a different claimant, exactly the tension the INC card
+  itself flags but does not resolve.
+
+  DISTINCT FROM machine:mm-25-trade-union-act-1871 [MM, on disk, 1871-open]: the British
+  template this machine's own statutory registration regime was modelled on (`modeled_on`
+  coupling below), and the sharpest available contrast on OUTCOME. The 1871 Act's operational
+  vessel, the Trades Union Congress, converged into a SINGLE national coordinating body for
+  British organised labour. The near-identical statutory template applied to India — legal
+  recognition of union funds, a registration-and-verification apparatus — produced the OPPOSITE
+  outcome: by 2012 there were "16,154 trade unions" registered under Indian law [CANON, quoted
+  below], organised into a dozen nationally recognised, mutually rival, party-aligned central
+  bodies that have never converged. Same legal machinery, structurally divergent institutional
+  result — see the `coupling_divergence` Tension below.
+
+  DISTINCT FROM machine:socialist-international-second-1889 [MM, on disk, 1889-1914, DEAD]:
+  an internationalist ideological coordination body among European socialist and labour
+  parties, with no statutory-registration or domestic-bargaining function and no permanent
+  institutional survival — it collapsed in 1914 when its constituent national parties backed
+  their own governments into world war. This machine is the opposite kind of object: a
+  domestic, statute-anchored, permanently institutionalised bargaining apparatus that has
+  survived 106 years specifically BECAUSE it plugged into state registration machinery rather
+  than remaining a purely ideological international. The two never coexisted (the Second
+  International dissolved six years before this machine's 1920 founding); no coupling is
+  authored (see DECLINED COUPLINGS) — the contrast itself, not a mechanism, is the point.
+
+  DISTINCT FROM machine:african-national-congress-anc-1912 [MM, on disk, 1912-open]: the
+  session's clearest available contrast on the SINGLE-FEDERATION form. The ANC's own labour
+  wing runs through one Tripartite Alliance partner, COSATU, not a dozen rival, differently
+  party-aligned federations contesting the same workplaces — the ANC card's own text records
+  that "a coupling to machine:mm-25-trade-union-act-1871 was considered (via this machine's
+  Tripartite Alliance partner, COSATU) and declined" for lack of a COSATU-specific mechanism,
+  which is itself evidence that the ANC/COSATU relationship is architecturally singular where
+  this card's form is architecturally plural. No coupling is authored between the two cards
+  (different colonial theatres, no documented operational link); the banner captures the
+  session's brief's own contrast (single-federation vs. pluralised-federation) without
+  inventing a mechanism where none is sourced.
+
+  DISTINCT FROM machine:swadeshi-postdevelopment-india-class [LM, on disk, 1905-live]: that
+  card is the swadeshi/post-development IDIOM as a Liveness-era class — village self-reliance,
+  decentralised production, motor=null because it argues against progress-as-such. THIS
+  machine's BMS instance adopted "Swadeshi economics" as an explicit TRADE-UNION platform
+  within an MM-Day statutory-bargaining machine still oriented toward motor=pull (winning
+  wages and recognition through the very administrative-state apparatus the LM card's idiom
+  refuses), opposing IMF/World Bank conditionality from inside the industrial-relations
+  machinery rather than outside the development paradigm altogether [CANON, quoted below].
+  Where the LM card and the INC card's own sublimation relation already stage one contest over
+  the swadeshi vocabulary, this card's BMS instance is a THIRD claimant, contesting it from a
+  Hindutva-nationalist trade-union position neither of the other two cards represents.
+
+  OVERVIEW. The first trade union federation in India was the All India Trade Union Congress
+  (AITUC), founded at the Empire Theatre, Bombay, on 31 October 1920, "in which 101 delegates
+  from 64 unions with a membership of 1,40,854 from all over India participated" [CANON,
+  quoted, Wikipedia, All India Trade Union Congress, retrieved 2026-09-10]. Lala Lajpat Rai was
+  founding president; the founding conference drew political figures "of various shades of
+  opinions such as Motilal Nehru, M.A. Jinnah, Annie Besant... N.M. Joshi, Joseph Baptista"
+  [CANON, quoted, same source] — at founding, AITUC was a single, cross-ideological national
+  body, not yet the pluralised form this card names. [CANON] "until 1945 when unions became
+  organised on party lines, it was the primary trade union organisation in India" [Wikipedia,
+  All India Trade Union Congress, retrieved 2026-09-10] — the pluralisation this card's central
+  claim rests on is a DATED historical event, not an original condition.
+
+  THE STATUTORY REGISTRATION REGIME. [CANON] "Trade unions in India are registered and file
+  annual returns under the Trade Union Act (1926). Statistics on trade unions are collected
+  annually by the Labour Bureau of the Ministry of Labour, Government of India." [Wikipedia,
+  Trade unions in India, retrieved 2026-09-10]. The Act followed a wave of industrial unrest:
+  [CANON] "Following the rapid growth of unions around the time of the First World War, the
+  Russian Revolution, and the establishment of the ILO, industrial conflict began to rise, with
+  over 1,000 strikes recorded between 1920 and 1924. The situation intensified with the arrest
+  of prominent leaders and trade unionists in the infamous 'Cawnpore Conspiracy Case' of 1924...
+  Subsequently, the Trade Union Act (1926) was enacted, creating rules for the regulation and
+  closer monitoring of trade unions. In the first year of the law's implementation, 28 unions
+  registered and submitted returns, with a total membership of 100,619." [Wikipedia, Trade
+  unions in India, retrieved 2026-09-10]. By 1947, "there were 2,766 registered unions with a
+  combined membership of over 1.66 million" [CANON, same source]. Post-independence, the
+  Industrial Disputes Act, 1947 (Act No. 14 of 1947) became the second statutory pillar: [CANON]
+  "An Act to make provision for the investigation and settlement of industrial disputes, and for
+  certain other purposes... regulated Indian labour law concerning trade unions as well as
+  Individual workman employed in any industry within the territory of Indian mainland."
+  [Wikipedia, Industrial Disputes Act, 1947, retrieved 2026-09-10]. Its Chapter V governs
+  "Strikes and Lockouts," making a legal strike a licensed instrument of "Economic Coercion"
+  rather than an unregulated act, and Chapter V-B (1976, tightened 1982/1984) requires
+  government permission for layoffs and closures above a firm-size threshold [CANON, same
+  source] — this is the specific statutory machinery Datta Samant demanded be scrapped in 1982
+  (see below).
+
+  1929 SPLIT AND 1938 REUNIFICATION — THE FIRST PLURALISATION EVENT. [STUB-citation]: the
+  1929 Red Trade Union Congress secession from AITUC (a Comintern-aligned communist faction
+  breaking away over strategic disagreement) and its 1938 reunification are well established in
+  the labour historiography (Chakrabarty 2007; Revri 1972) but were NOT independently located,
+  verbatim and pinnable, in the Wikipedia sources fetched this session; this card asserts the
+  episode occurred (widely corroborated) but does not assert its specific figures from memory.
+
+  1947-1948-1955-1970 — THE FOUR MAJOR FEDERATIONS THAT DEFINE THIS CARD'S PLURALITY. INTUC
+  was founded first, three months before independence: [CANON] "The INTUC was founded on 3 May
+  1947, three months before India attained independence. Acharya JB Kripalani, who was then
+  President of the Indian National Congress inaugurated the Founding conference of INTUC."
+  [Wikipedia, Indian National Trade Union Congress, retrieved 2026-09-10]. HMS followed in
+  December 1948: [CANON] "The HMS was founded in Howrah in West Bengal on 29 December 1948, by
+  socialists, All India Forward Bloc followers and independent unionists... HMS absorbed the
+  Royist Indian Federation of Labour and the Hind Mazdoor Panchayat, which was formed in 1948 by
+  socialists leaving the increasingly communist dominated AITUC." [Wikipedia, Hind Mazdoor
+  Sabha, retrieved 2026-09-10] — this is a second, internal pluralisation event: socialists
+  fleeing AITUC's own leftward drift to found a rival. BMS followed in 1955, from the opposite
+  end of the political spectrum: [CANON] "The Bharatiya Mazdoor Sangh (BMS)... was founded by
+  Dattopant Thengadi on 23 July 1955. It is the labour wing of the Rashtriya Swayamsevak Sangh,
+  a right-wing Hindutva paramilitary organisation, and forms a part of the Sangh Parivar... The
+  BMS has its origins in the Bharatiya Jan Sangh (BJS), which established its labour wing at its
+  all-India session in Jodhpur in January 1955. In July 1955, its founding conference formally
+  declared it to be the labour front of the Jan Sangh. Subsequently it credited its formation to
+  RSS instead." [Wikipedia, Bharatiya Mazdoor Sangh, retrieved 2026-09-10]. CITU was the last of
+  the five instances this card carries, formed after the 1964 Communist Party split produced the
+  CPI(M): [CANON] "Founded: 1970... The Centre of Indian Trade Unions (CITU) is a National trade
+  union in India. It is associated with the Communist Party of India (Marxist)." [Wikipedia,
+  Centre of Indian Trade Unions, retrieved 2026-09-10] — CITU's Foundation Conference was held
+  in Kolkata, 28-30 May 1970, with B.T. Ranadive as founding president [CANON, same source].
+
+  THE 2002 CTUO VERIFICATION AND THE FULL SCALE OF THE PLURALITY. [CANON] "Firm or
+  industry-level trade unions are often affiliated with larger federations. The largest
+  federations in the country, which represent labour at the national level, are known as
+  central trade union organisations (CTUOs). As of 2002, when the last trade union verification
+  was carried out, there were 12 CTUOs recognised by the Ministry of Labour." [Wikipedia, Trade
+  unions in India, retrieved 2026-09-10]. Each carries an explicit party affiliation: AITUC
+  (Communist Party of India), INTUC (Indian National Congress), CITU (Communist Party of India
+  (Marxist)), BMS (Rashtriya Swayamsevak Sangh), HMS (nominally independent, historically
+  Socialist), LPF (Dravida Munnetra Kazhagam), UTUC (Revolutionary Socialist Party), and TUCC
+  (All India Forward Bloc) among the twelve [CANON, same source, membership table]. By 2013,
+  "INTUC, with a combined membership of 33.3 million, emerged as the largest trade union in
+  India" [CANON, same source] with BMS second (17.1 million) and AITUC third (14.2 million) —
+  three rival, differently party-aligned bodies each claiming double-digit-million membership
+  in the SAME national labour market simultaneously. To acquire CTUO status a federation "must
+  have a verified membership of at least 500,000 workers spread across a minimum of four states
+  and four industries (including agriculture)" [CANON, same source] — the statutory bar that
+  legitimises the plurality rather than resolving it into unity.
+
+  THE 1975-1977 EMERGENCY. Militant unionism drew direct state suppression during the
+  Emergency, including against unionists formally affiliated with the ruling Congress party's
+  OWN labour wing: [CANON] "Samant was arrested in 1975 during the Indian Emergency owing to his
+  reputation as a militant unionist, despite belonging to the Congress party of Prime Minister
+  Indira Gandhi." [Wikipedia, Dutta Samant, retrieved 2026-09-10]. See DECLINED COUPLINGS and
+  the `legitimacy_debt` Tension below — no coupling kind captures this relation.
+
+  THE 1982 GREAT BOMBAY TEXTILE STRIKE — THE CANONICAL CASE OF A STRIKE THAT DESTROYED ITS OWN
+  INDUSTRY. [CANON] "The Great Bombay Textile Strike was a textile strike called on 18 January
+  1982 by the mill workers of Bombay (now Mumbai) under trade union leader Dutta Samant... Nearly
+  250,000 workers of 65 textile mills went on strike in Mumbai." [Wikipedia, Great Bombay
+  textile strike, retrieved 2026-09-10]. Critically, the strike was ALSO an inter-union rivalry
+  within this card's own plurality: [CANON] "Samant was chosen by a large group of Bombay mill
+  workers to lead them... thus rejecting the INTUC-affiliated Rashtriya Mill Mazdoor Sangh (RMMS)
+  which had represented the mill workers for decades." [Wikipedia, Great Bombay textile strike,
+  retrieved 2026-09-10]. Samant's specific demand targeted the statutory single-recognition
+  machinery directly: [CANON] "Samant demanded that, along with wage hikes, the government scrap
+  the Bombay Industrial Act of 1947 and that the RMMS would no longer be the only official union
+  of the city industry." [Wikipedia, Great Bombay textile strike, retrieved 2026-09-10]. The
+  outcome: [CANON] "the strike collapsed with no concessions having been obtained for the
+  workers... The majority of the over 80 mills in Central Mumbai closed during and after the
+  strike, leaving more than 150,000 workers unemployed. The textile industry in Mumbai has
+  largely disappeared." [Wikipedia, Great Bombay textile strike, retrieved 2026-09-10]. See the
+  `telos_flow_contradiction` Tension below.
+
+  LIBERALISATION (1991) TO PRESENT — INFORMALISATION EROSION. [CANON] "The period following
+  economic liberalisation in 1991 was characterised by reduced government intervention in the
+  economy, a decline in public sector employment, and increased encouragement for the private
+  sector. Efforts to unionise in the private sector were often met with opposition, and the
+  general withdrawal of state support for workers further undermined their bargaining power...
+  A gradual shift in focus towards the importance of the informal sector... from the late 1990s
+  onwards led trade unions to also focus on these workers... The central trade union
+  organisations (CTUOs) raised their combined membership from 13.21 million in 1989 to 24.85
+  million in 2002. Nearly all CTUOs now have at least 20 percent of their official members from
+  the informal sector." [Wikipedia, Trade unions in India, retrieved 2026-09-10]. This is the
+  machine's most recent structural pivot: the statutory-registration bargaining form this card
+  names was built for a formal-sector, identifiable-employer world, and its own federations have
+  had to reach into informal-sector organising to sustain membership as that formal-sector base
+  erodes — a pivot the card's `capture_resistance_index`-adjacent gig-platform coupling below
+  extends into the DM era.
+
+  # DECLINED COUPLINGS
+  A coupling was considered between this machine (via its INTUC-affiliated component and, more
+  broadly, any of the five party-aligned federations) and the 1975-1977 Emergency-era
+  suspension of union and civil rights — MISA detention of militant unionists, including a
+  Congress-affiliated leader arrested "despite belonging to the Congress party of Prime Minister
+  Indira Gandhi" [CANON, quoted above] — and DECLINED. This is exactly the destructive-
+  interference shape dispatch-common.md identifies as lacking any coupling kind: the
+  suppressing state apparatus and the labour movement's own Congress-aligned political patron
+  are, in this specific case, the SAME machine (machine:indian-national-congress-inc-1885)
+  already coupled to this card via `affiliated_with` for an entirely different, supportive
+  function (see the coupling below). No single edge can hold both the affiliation and the
+  suppression without conflating them, and `opposes` / `hostile_inheritance` / `parasitic_
+  extraction` all presuppose a single, stable directional relation this case does not have. No
+  coupling is authored; the relation is carried into the `legitimacy_debt` Tension below.
+
+  `parasitic_extraction` was considered against the employer-side machines this session's
+  candidate list surfaced (machine:manchester-cotton-mill-complex-1780, machine:us-steel-
+  corporation-1901, machine:ford-motor-system-1908) and DECLINED across all three: no source
+  fetched this session documents a mechanism connecting THIS machine specifically (as opposed
+  to Indian industrial labour generally, or the Indian National Congress's own Lancashire-cloth
+  boycott, already captured on the INC card) to any of the three named foreign industrial
+  complexes. `manchester-cotton-mill-complex-1780`'s own 1960 closure predates most of this
+  card's mature-plurality phase and the swadeshi/Lancashire-boycott relationship belongs to
+  machine:indian-national-congress-inc-1885, not to this card.
+
+  A coupling to machine:bismarckian-welfare-apparatus-1883 was considered (structural
+  comparandum: both are statutory apparatuses mediating industrial-era class conflict) and
+  DECLINED — no source fetched this session documents a direct institutional or advisory
+  mechanism connecting German welfare-state design specifically to Indian trade-union statute,
+  as opposed to the British colonial-administrative template captured in the `modeled_on`
+  coupling to machine:mm-25-trade-union-act-1871 below.
+
+  A coupling to machine:owenite-cooperatives-1825 was considered and DECLINED: the Owenite
+  movement's own `t_active_end` (1855) predates this machine's 1920 founding by 65 years, no
+  coexistence exists, and no source fetched this session traces a documented institutional
+  transmission from British Owenite cooperativism specifically into the 1920 AITUC founding
+  (as distinct from the general British-labour-movement diffusion already captured via the
+  `modeled_on` coupling below).
+
+  A coupling to machine:socialist-international-second-1889 was considered and DECLINED: the
+  Second International dissolved in 1914, six years before this machine's 1920 founding; no
+  coexistence, and no documented mechanism connects the Second International's collapse
+  specifically to AITUC's founding (which the sourced record instead attributes to the 1917
+  Russian Revolution, the ILO's 1919 establishment, and domestic strike-wave escalation — see
+  OVERVIEW above). The DISTINCT FROM banner above carries the full weight of the contrast.
+
+  A coupling to machine:african-national-congress-anc-1912 was considered and DECLINED: different
+  colonial theatres (British India vs. South Africa), no documented operational link, and the
+  ANC's own card records an identical decline (of a coupling to machine:mm-25-trade-union-act-
+  1871 via COSATU) for the same reason — lack of a party-specific sourced mechanism. The banner
+  above carries the single-federation/pluralised-federation contrast.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM throughout, which carries no cross-era floor (unlike DM
+  >=1 / LM >=3 per §B.3); two edges are authored below (to `uber-rideshare-gig-platform-2009`
+  and `place:mumbai-1850-2025`), and every other DM/LM candidate this session surfaced is
+  declined individually:
+  (1) machine:foxconn-global-assembly-platform-1988 [DM, on disk, 1988-live]: plausible in
+  principle (both are labour-relations machines under statutory regimes), but Foxconn's own
+  China-centred assembly-platform labour regime is not documented this session as directly
+  coupled to Indian trade-union federations specifically, as opposed to global manufacturing
+  labour conditions generally; declined for lack of an India-specific sourced mechanism.
+  (2) machine:filipina-ofw-domestic-worker-network-1974 [DM, on disk, 1974-live]: different
+  national labour-export regime (Philippines), no documented mechanism connecting it to Indian
+  trade-union federations; declined.
+  (3) machine:indian-aanganwadi-childcare-1975 [DM, on disk, 1975-live]: plausible in principle
+  — CITU- and AITUC-affiliated federations are known historically to have organised anganwadi
+  (childcare-scheme) workers — but no source fetched and pinned this session documents this
+  specific mechanism with a quotable span; declined per this session's sourcing discipline
+  rather than asserting an unpinned mechanism (the parallel case to the INC card's own
+  aanganwadi decline).
+  (4) machine:congolese-cobalt-mining-class [DM, on disk, 2002-live]: different continent and
+  extractive-sector context; no documented link to Indian trade-union federations; declined.
+  (5) machine:swadeshi-postdevelopment-india-class [LM, on disk, 1905-live]: the DISTINCT FROM
+  banner above and the BMS "Swadeshi economics" citation carry the full weight of this
+  comparison; no coupling is authored because the relation is a shared-vocabulary CONTEST
+  between three separate claimants (this card's BMS instance, the LM card itself, and
+  machine:indian-national-congress-inc-1885), not a documented operational mechanism between
+  any two of them.
+  (6) machine:ubuntu-cooperatives-southern-africa-class [LM, on disk, 1988-live] and
+  machine:mondragon-cooperative-corporation-1956 [LM, on disk, 1956-live] and
+  machine:cooperative-platform-class / machine:platform-cooperative-federation-class [LM, on
+  disk]: all represent a WORKER-OWNERSHIP alternative to this card's statutory-bargaining form
+  rather than a coupling target — structurally interesting as a contrast (this machine
+  bargains WITH capital under state mediation; the cooperative-class cards replace the
+  capital-labour relation itself) but no session-sourced mechanism connects any specific
+  Indian trade-union federation to any specific LM cooperative instance; declined rather than
+  asserting a thematic resemblance as a mechanism.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:indian-national-congress-inc-1885
+    claim: This machine's INTUC component draws standing legitimacy from its "very close
+      relationship" with the All India Congress Committee, yet during the 1975-1977 Emergency
+      the same Congress-led state apparatus detained militant unionists under MISA, including
+      at least one leader who belonged "to the Congress party of Prime Minister Indira Gandhi"
+      at the time of his arrest — the party a component federation is affiliated to and the
+      apparatus that suspended union organising rights during the Emergency were, for that
+      period, the same machine.
+    rupture_signal: A Congress-INTUC joint statement or constitutional-amendment commitment
+      formally repudiating the Emergency-era detention of its own affiliated unionists, as
+      opposed to the detentions' continued absence from the party's or federation's own
+      institutional memory — checkable against the 44th Amendment's post-1977 restriction of
+      future emergency declarations, which (per the INC card's own resolved reading of the
+      same episode) this card treats as partial resolution.
+    phase: resolved
+  - kind: telos_flow_contradiction
+    counterparty: place:mumbai-1850-2025
+    claim: The 1982 Great Bombay Textile Strike was launched to raise wages and displace a
+      statutorily entrenched rival union — a bargaining-power-maximising act consistent with
+      this machine's stated telos — but its actual throughput was the destruction of the
+      workforce and industry it was organising, leaving "more than 150,000 workers unemployed"
+      and a textile industry that "has largely disappeared" from the city that founded this
+      machine in 1920.
+    rupture_signal: A sustained, independently documented re-growth of organised textile-sector
+      employment in Mumbai's former mill districts under any of this card's federations, as
+      opposed to the mill land's continued post-strike conversion to non-industrial real
+      estate — checkable against Mumbai municipal land-use and employment records.
+    phase: resolved
+  - kind: heretic_incubation
+    counterparty: "independent, enterprise-specific breakaway unions rejecting CTUO-affiliated
+      federation leadership (the Datta Samant/Kamgar Aghadi pattern), no dedicated on-disk card"
+    claim: A militant leader who built his base OUTSIDE a CTUO-recognised federation (Samant,
+      rejecting the INTUC-affiliated RMMS) can draw a workforce of hundreds of thousands away
+      from the statutorily recognised union in a single mobilisation — the same plurality that
+      is this card's defining structural property also creates a standing incentive for any
+      sufficiently charismatic organiser to defect from an established federation and found a
+      rival, rather than contest for influence within it.
+    rupture_signal: A sustained, independently verified shift of CTUO-affiliated membership
+      toward non-CTUO independent unions in a given industrial sector or region, checkable
+      against Ministry of Labour trade-union verification data, as opposed to a single
+      mobilisation event.
+    phase: loading
+  - kind: zombie_load_bearing
+    counterparty: "the Ministry of Labour's CTUO recognition and verification apparatus, no
+      dedicated on-disk card"
+    claim: CTUO status and the resulting recognition, bargaining standing, and reported
+      membership figures this card's OWN description cites (INTUC 33.3 million, BMS 17.1
+      million, AITUC 14.2 million as of 2013) rest on a verification exercise that was, per the
+      source itself, last actually carried out in 2002 — "the last trade union verification was
+      carried out" that year — with even the routinely cited 2012 figures drawn from "returns
+      from 15 states out of a total of 28 states and 9 union territories." The formal
+      recognition apparatus persists and continues to confer standing on that basis while its
+      own evidentiary foundation has gone stale.
+    rupture_signal: A completed, published all-India trade-union verification exercise
+      superseding the 2002-cycle figures still cited in current CTUO recognitions, or an
+      official Ministry of Labour acknowledgment that current CTUO rankings rest on
+      self-reported, unverified figures.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: session-3ad-1.7.j
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+confidence: 0.65
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "All India Trade Union Congress"
+    url: "https://en.wikipedia.org/wiki/All_India_Trade_Union_Congress"
+    oldid: 1368740615
+    retrieved: "2026-09-10"
+    snapshot_sha256: "4603d46c3e3d2add2d0fb0f52a948c2804084a5b1cc780fcb4efdea510fac67d"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Indian National Trade Union Congress"
+    url: "https://en.wikipedia.org/wiki/Indian_National_Trade_Union_Congress"
+    oldid: 1358823924
+    retrieved: "2026-09-10"
+    snapshot_sha256: "fa1588adc4dc6888c0f510173087adee7d826e146ca0cd15aabc3b3219d3e9b5"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Centre of Indian Trade Unions"
+    url: "https://en.wikipedia.org/wiki/Centre_of_Indian_Trade_Unions"
+    oldid: 1364011364
+    retrieved: "2026-09-10"
+    snapshot_sha256: "cda44413d504746a8e7725f414138669cc4b1fe093880f79053ffcdf37629d3e"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Bharatiya Mazdoor Sangh"
+    url: "https://en.wikipedia.org/wiki/Bharatiya_Mazdoor_Sangh"
+    oldid: 1374069391
+    retrieved: "2026-09-10"
+    snapshot_sha256: "3220e3fee896e2fe647f0f9de056f639ab5e76f3595890ce3c1ada6bc9c0bd7c"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Hind Mazdoor Sabha"
+    url: "https://en.wikipedia.org/wiki/Hind_Mazdoor_Sabha"
+    oldid: 1366114425
+    retrieved: "2026-09-10"
+    snapshot_sha256: "f76222efce2eea812e403f51aaa182f0fe306907b4930ae52428befc55d078a7"
+    confidence_class: Medium-High
+    confidence: 0.65
+  - author: "Wikipedia contributors"
+    work: "Trade unions in India"
+    url: "https://en.wikipedia.org/wiki/Trade_unions_in_India"
+    oldid: 1372632058
+    retrieved: "2026-09-10"
+    snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Industrial Disputes Act, 1947"
+    url: "https://en.wikipedia.org/wiki/Industrial_Disputes_Act,_1947"
+    oldid: 1345353007
+    retrieved: "2026-09-10"
+    snapshot_sha256: "f2a476de203dc8701a0cda25e95c83bdb6382bc17fd30ca9bb788d2f3bc7f785"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Trade Union Act"
+    url: "https://en.wikipedia.org/wiki/Trade_Union_Act"
+    oldid: 1343614785
+    retrieved: "2026-09-10"
+    snapshot_sha256: "52cf7869377ad4c8b077096427614a0ab29788e7d914a2a18ffb71272bdb7461"
+    confidence_class: Medium
+    confidence: 0.5
+    notes: "Generic cross-jurisdiction index page, used only to confirm the Trade Unions Act 1926's existence and 2020 repeal; 'Trade Unions Act, 1926' and 'Trade Unions Act 1926' both failed to resolve as dedicated article titles this session (see header comment SOURCING NOTE)."
+  - author: "Wikipedia contributors"
+    work: "Great Bombay textile strike"
+    url: "https://en.wikipedia.org/wiki/Great_Bombay_textile_strike"
+    oldid: 1369389429
+    retrieved: "2026-09-10"
+    snapshot_sha256: "23ce8c2d10e12e490514186ad7fbabdc7c846bfbc741572834d775988b553910"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Dutta Samant"
+    url: "https://en.wikipedia.org/wiki/Dutta_Samant"
+    oldid: 1348951989
+    retrieved: "2026-09-10"
+    snapshot_sha256: "2a488d429925ecbc5b2d452f737de4c525426b01a8478078c11beba5c79b8aab"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Chakrabarty, Bidyut"
+    work: "Communism in India: Events, Processes and Ideologies"
+    year: 2007
+    confidence_class: High
+    notes: "[STUB-citation] print monograph, not fetched this session; standard historiographical source for the 1929 Red Trade Union Congress secession and 1938 AITUC reunification; unpinned per docs/PROVENANCE.md"
+  - author: "Revri, Chaman"
+    work: "The Indian Trade Union Movement: An Outline History, 1880-1947"
+    year: 1972
+    confidence_class: High
+    notes: "[STUB-citation] print monograph, not fetched this session; standard source for the 1920s-1930s AITUC internal-faction history; unpinned per docs/PROVENANCE.md"
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal            # the machine IS the federation/registration/bargaining
+                                     # form itself — cadre structure, statutory registration
+                                     # status, party-affiliation grammar — not a physical plant
+substrate:
+  - social                          # the federation/committee structure of each instance:
+                                     # AITUC/INTUC/CITU/BMS/HMS cadres, CTUO membership rolls
+  - semiotic                        # doctrinal content differentiating each federation's
+                                     # party alignment (communist, Congress, Hindutva-Swadeshi,
+                                     # socialist), plus the statutory-registration grammar
+                                     # (Trade Unions Act 1926, Industrial Disputes Act 1947)
+  - cognitive                       # organising know-how: strike coordination, wage-bargaining
+                                     # negotiation, statutory-registration and verification
+                                     # procedure, CTUO recognition-threshold navigation
+plasticity: plastic                 # repeatedly reorganised and multiplied: single body (1920)
+                                     # -> Red TUC secession (1929) -> reunification (1938) ->
+                                     # INTUC/HMS/BMS proliferation (1947-1955) -> CITU split
+                                     # (1970) -> informal-sector pivot (post-1991)
+has_interiority: true                # extensive self-reporting: Ministry of Labour annual
+                                     # returns under the 1926 Act, CTUO verification exercises,
+                                     # each federation's own claimed-membership disclosures
+actant_type: organization
+mode_set: [POL, ORG, LAW]           # POL: explicit party affiliation as the machine's defining
+                                     # organising axis; ORG: the federation/CTUO committee
+                                     # hierarchy; LAW: the statutory registration/recognition/
+                                     # adjudication regime (1926 Act, 1947 Act, BIR Act 1947)
+                                     # the whole machine is instrumented by
+gravitational_weight: 0.62           # substantial corpus node: 106-year span, statutory
+                                     # apparatus touching tens of millions of workers, but
+                                     # narrower reach than a national ruling party or a colonial
+                                     # administrative state
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                # representative of the machine's founding and majority-
+                                     # historical phase (1920-1991); the post-1991 informal-
+                                     # sector pivot is carried by the fourth phase_snapshot
+                                     # below (phase: dusk), not asserted at the top level
+world_machine_phase: day
+pace_layer: governance              # MM default for state-adjacent labour/bargaining
+                                     # machinery operating through a statutory recognition
+                                     # regime (guide §B.9 table)
+regime: complicated                 # MM default; expert-tractable registration/adjudication
+                                     # system with known (if often contested) causal chains
+machine_lifespan: 150               # [EXTRAP] forward estimate: the machine has run 1920-2026
+                                     # (106 years) with no collapse, comparable to the durable
+                                     # single-federation form (machine:mm-25-trade-union-
+                                     # act-1871, still open 155 years after 1871); 150 reflects
+                                     # genuine plurality-form durability without the near-
+                                     # immortality trend of a chartered state machine
+motor: pull                         # MM canonical: telos of Progress, explicit in the founding
+                                     # 1921 Swaraj resolution "almost eight years before the
+                                     # Congress adopted such resolution in 1929" [CANON,
+                                     # Wikipedia, All India Trade Union Congress]; even the
+                                     # most militant instances (CITU, BMS) pursue recognition
+                                     # and wage gains through the state's own bargaining
+                                     # machinery rather than refusing it, unlike
+                                     # machine:iww-wobblies-1905
+heavy_or_light: heavy_light_asymmetric  # the federation organisational form itself (committee
+                                     # hierarchy, doctrine, registration status) is comparatively
+                                     # light/semiotic; the industrial workplaces it bargains
+                                     # over (textile mills, railways, ports, mines) are
+                                     # maximally heavy physical infrastructure
+wallerstein_position_geographic: semi_periphery  # post-independence India's world-system
+                                     # position, representative of the machine's mature phase
+wallerstein_position_functional: periphery       # organised labour's functional position
+                                     # relative to global capital and to the state/party
+                                     # apparatuses each federation is affiliated to — value-
+                                     # supplying, not value-commanding, even at CTUO scale
+wallerstein_position_trajectory:
+  - [1920, periphery]                # colonial-era: a colonial-subject labour movement with
+                                     # no state power, structurally peripheral to the Raj
+  - [1947, semi_periphery]           # post-independence: operating within a sovereign but not
+                                     # world-system-core state's own statutory apparatus
+artifact_type_in_2026: live         # all five notable instances remain active in 2026;
+                                     # informalisation and gig-platform pressure have eroded but
+                                     # not ended the machine's core registration-bargaining
+                                     # function — not a ghost, not an energetic zombie
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "1929 Red Trade Union Congress secession and 1964 CPI/CPI(M) split, each forcing a new
+      rival federation to form rather than contesting for control of the existing one"
+    target_regimes: ["federation-unity", "party-labour-alignment"]
+    intensity: 0.7
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ad-1.7.j
+  - name: "1975-1977 Emergency-era MISA detention of militant unionists, including federation
+      leaders formally affiliated with the same ruling party that suspended union rights"
+    target_regimes: ["union-organising-rights", "party-federation-legitimacy"]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ad-1.7.j
+  - name: "1982 Great Bombay Textile Strike — a statutorily unrecognised challenger union
+      mobilising 250,000 workers against both the employer and the recognised INTUC-affiliated
+      union, ending in the collapse of the industry itself"
+    target_regimes: ["statutory-single-recognition regime", "textile-employment base"]
+    intensity: 0.9
+    pace_layer: commerce
+    polity_scope: regional
+    wave_source: session-3ad-1.7.j
+  - name: "post-1991 liberalisation and the rise of informal, contractual, and (from 2009) app-
+      mediated platform employment structurally outside the formal-sector registration regime
+      this machine was built for"
+    target_regimes: ["formal-sector-membership-base", "statutory-bargaining-applicability"]
+    intensity: 0.75
+    pace_layer: commerce
+    polity_scope: trans_national
+    wave_source: session-3ad-1.7.j
+
+pressure_response: restructure      # responded to each major pressure (1929 secession, 1947-70
+                                     # proliferation, Emergency repression, 1991 informalisation)
+                                     # by multiplying/restructuring rather than collapsing or
+                                     # converging into unity
+transition_pathway: reconfiguration # the statutory-bargaining coupling typology persists but
+                                     # the SET of federations instrumented by it keeps
+                                     # reconfiguring (1 body -> 2 -> 5+), not a substrate jump
+                                     # and not a full lineage break (see header comment)
+geels_level: regime                 # the dominant form of organised industrial-relations
+                                     # bargaining in India for most of 1947-1991, niche-adjacent
+                                     # in the growing informal/gig sector since 1991
+
+# ---- §3.6 cyclical / structural ----
+tep_paradigm_primary: tep1_industrial   # the machine's core historical activity — organising
+                                     # and bargaining within factory/mill/railway/mine
+                                     # industrial employment — is a canonical TEP1-industrial
+                                     # paradigm instance
+tep_paradigm_secondary: tep5_ict    # the post-1991, and especially post-2009, extension into
+                                     # informal-sector and platform-adjacent organising sits
+                                     # within a tep5_ict-adjacent paradigm shift
+tep_paradigm_contested: true        # genuinely contested within the machine itself: each
+                                     # federation's own economic ideology differs sharply
+                                     # (communist AITUC/CITU vs. Congress-aligned INTUC vs.
+                                     # Hindutva-Swadeshi BMS), per the sourced party-affiliation
+                                     # table above
+tep_phase: turning_point            # sits within an ongoing paradigm-shift dynamic (formal-
+                                     # sector industrial bargaining giving way to, but not
+                                     # replaced by, informal/platform-sector organising)
+kondratiev_wave: K5
+kondratiev_phase: K_A               # [EXTRAP] representative of the post-1991 informalisation/
+                                     # ICT-wave-adjacent period
+
+# ---- §3.7 temporal ----
+t_emerge: 1918                      # [CANON] the Madras Labour Union, "considered" the first
+                                     # REGISTERED trade union in India (1918), and the 1918-20
+                                     # Bombay cotton-mill strike wave that preceded AITUC's
+                                     # founding — the precursor-organising phase
+t_active_start: 1920                # [CANON] AITUC founding conference, Bombay, 31 October 1920
+t_active_end: null                  # [CANON] all five notable instances remain active in 2026;
+                                     # this card asserts no end date
+
+# ---- inputs ----
+inputs:
+  - name: "Statutory registration and legal-recognition machinery under the Trade Unions Act
+      (1926) and, post-independence, the Industrial Disputes Act 1947, permitting unions to
+      register, hold protected funds, and pursue conciliation/arbitration/adjudication"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "Trade unions in India are registered and file annual returns under the Trade Union Act (1926). Statistics on trade unions are collected annually by the Labour Bureau of the Ministry of Labour, Government of India.", confidence: 0.75}
+
+  - name: "Mass cadre membership subscription and organising labour, aggregated through the
+      federation/CTUO committee hierarchy of each of the five party-affiliated instances"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap] #1: no Commodity enum value for membership-
+                      # subscription capital (identical gap to machine:indian-national-
+                      # congress-inc-1885's own four-anna-subscription input)
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-episode; EXTRAP-precise-terms]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "All India Trade Union Congress", url: "https://en.wikipedia.org/wiki/All_India_Trade_Union_Congress", oldid: 1368740615, retrieved: "2026-09-10", snapshot_sha256: "4603d46c3e3d2add2d0fb0f52a948c2804084a5b1cc780fcb4efdea510fac67d", quoted_span: "The founding conference began on 31 October 1920, in Empire Theatre Bombay with Lala Lajpat Rai as the founding President in which 101 delegates from 64 unions with a membership of 1,40,854 from all over India participated", confidence: 0.75}
+
+  - name: "Political-party institutional backing, cadre, and legitimacy transferred from each
+      federation's sponsoring party (Communist Party of India to AITUC; Indian National
+      Congress to INTUC; Communist Party of India (Marxist) to CITU; Rashtriya Swayamsevak
+      Sangh/Bharatiya Jan Sangh to BMS)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Bharatiya Mazdoor Sangh", url: "https://en.wikipedia.org/wiki/Bharatiya_Mazdoor_Sangh", oldid: 1374069391, retrieved: "2026-09-10", snapshot_sha256: "3220e3fee896e2fe647f0f9de056f639ab5e76f3595890ce3c1ada6bc9c0bd7c", quoted_span: "It is the labour wing of the Rashtriya Swayamsevak Sangh, a right-wing Hindutva paramilitary organisation, and forms a part of the Sangh Parivar, a collective of Hindutva organisations.", confidence: 0.75}
+
+# ---- outputs ----
+outputs:
+  - name: "All-India general strikes and bandhs mobilising hundreds of thousands to millions of
+      workers to compel wage, recognition, or policy concessions (e.g. the 1982 Great Bombay
+      Textile Strike, ~250,000 workers)"
+    flow_type: information
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #2: withdrawn labour (the strike/bandh) has
+                      # no Commodity enum member — a flow defined by its ABSENCE, per
+                      # dispatch-common.md's canonical §1.7.j-trade-union case
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources:
+      - {author: "Wikipedia contributors", work: "Great Bombay textile strike", url: "https://en.wikipedia.org/wiki/Great_Bombay_textile_strike", oldid: 1369389429, retrieved: "2026-09-10", snapshot_sha256: "23ce8c2d10e12e490514186ad7fbabdc7c846bfbc741572834d775988b553910", quoted_span: "The Great Bombay Textile Strike was a textile strike called on 18 January 1982 by the mill workers of Bombay (now Mumbai) under trade union leader Dutta Samant.", confidence: 0.8}
+
+  - name: "Withdrawn labour specifically as an ABANDONED negotiating instrument — the 1982
+      strike's outcome, in which withdrawn labour produced no concession and instead
+      permanently withdrew the underlying industrial employment base itself"
+    flow_type: information
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #3: the same withdrawn-labour gap, counted
+                      # separately here because it names the OUTCOME (a strike whose withdrawn-
+                      # labour throughput terminated rather than won) rather than the act
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Great Bombay textile strike", url: "https://en.wikipedia.org/wiki/Great_Bombay_textile_strike", oldid: 1369389429, retrieved: "2026-09-10", snapshot_sha256: "23ce8c2d10e12e490514186ad7fbabdc7c846bfbc741572834d775988b553910", quoted_span: "the strike collapsed with no concessions having been obtained for the workers. The closure of textile mills across the city left tens of thousands of mill workers unemployed and, in the succeeding years, most of the industry moved away from Bombay", confidence: 0.75}
+
+  - name: "Registered-union statistical output feeding the Ministry of Labour's annual and
+      decennial CTUO verification exercises (16,154 unions with 9.18 million combined
+      membership reported for 2012)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "According to the data released for 2012, there were 16,154 trade unions with a combined membership of 9.18 million, based on returns from 15 states out of a total of 28 states and 9 union territories.", confidence: 0.75}
+
+  - name: "Post-1991 informal-sector organising output: expanded CTUO combined membership drawn
+      from workers structurally outside the formal-sector employer-recognition relationship the
+      machine was originally built to bargain within"
+    flow_type: information
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #4: informal/precarious labour organising has
+                      # no Commodity enum member either — flagged here rather than forcing a fit
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "The central trade union organisations (CTUOs) raised their combined membership from 13.21 million in 1989 to 24.85 million in 2002. Nearly all CTUOs now have at least 20 percent of their official members from the informal sector.", confidence: 0.7}
+
+target: >-
+  Convert industrial grievance into party-aligned collective bargaining, organised, registered
+  and verified under a statutory regime (the Trade Unions Act 1926, the Industrial Disputes Act
+  1947), multiplying rather than unifying as successive political and ideological splits (1929,
+  1947-1955, 1964-1970) each spawn a new rival federation contesting recognition at the same
+  workplaces; sustain that bargaining function through Emergency-era state repression (1975-77)
+  and the statutory-single-recognition crises it can itself produce (the 1982 Bombay textile
+  strike); and, since 1991, extend the same registration-and-recognition apparatus into an
+  informal and increasingly platform-mediated labour market it was not originally built for.
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:aituc-citu-class-modeled-on-mm25-tu-act
+    target_id: machine:mm-25-trade-union-act-1871    # ON DISK; MM; t_active [1871, null].
+                                                       # Template/inheritance-family kind
+                                                       # (§B.3.1 exemption): window need not
+                                                       # satisfy the two-sided co-liveness test.
+    kind: modeled_on       # this machine's own statutory apparatus (legal recognition of union
+                           # funds, a registration regime) was modelled on the British Trade
+                           # Union Act 1871 / TUC template inherited through colonial
+                           # administrative practice, then reterritorialised toward an OPPOSITE
+                           # institutional outcome (plurality rather than TUC-style unity) — see
+                           # the DISTINCT FROM banner and coupling_divergence Tension above.
+    path_id: null
+    strength: 0.7
+    temporal_window: [1926, null]   # the moment of the template's transmission into Indian
+                                    # statute (the 1926 Act), not a co-liveness requirement
+    confidence: 0.65
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    wave_source: session-3ad-1.7.j
+
+  - id: coupling:aituc-citu-class-affiliated-with-inc
+    target_id: machine:indian-national-congress-inc-1885   # ON DISK; MM; t_active [1885, null]
+    kind: affiliated_with   # this card's INTUC instance is the labour wing formally affiliated
+                            # to the Indian National Congress; concurrent-interaction kind,
+                            # two-sided window check applies and is satisfied (both open-ended)
+    path_id: null
+    strength: 0.85
+    temporal_window: [1947, null]   # INTUC's own 1947 founding; window[0]=1947 >=
+                                    # max(1885,1920)=1920 and both t_active_end are null
+    confidence: 0.8
+    canon_flag: '[CANON]'
+    wave_source: session-3ad-1.7.j
+
+  - id: coupling:aituc-citu-class-opposes-colonial-railway-state
+    target_id: machine:indian-colonial-railway-state-1853  # ON DISK; MM; t_active [1853, 1947]
+    kind: opposes           # railway-sector unions organised within this card's early
+                            # (pre-1947) plurality against the colonial railway administration's
+                            # wage, hours and recognition practices; concurrent-interaction kind
+    path_id: null
+    strength: 0.55
+    temporal_window: [1920, 1947]   # co-liveness bound: window[0]=1920 >= max(1853,1920)=1920;
+                                    # window[1]=1947 <= min(null,1947)=1947 — the target's own
+                                    # 1947 end BOUNDS this window, per §B.3.1
+    confidence: 0.5
+    canon_flag: '[EXTRAP]'          # confidence < 0.5 threshold not crossed (0.5 exactly), but
+                                    # marked EXTRAP regardless: no session-pinned source
+                                    # documents a railway-specific AITUC mechanism this session,
+                                    # only the general pre-1947 organising-against-the-Raj
+                                    # pattern captured in the OVERVIEW's 1920-24 strike-wave data
+    wave_source: session-3ad-1.7.j
+
+  - id: coupling:aituc-citu-class-parallel-new-deal-admin-state
+    target_id: machine:us-new-deal-admin-state-1933   # ON DISK; MM; t_active [1933, null]
+    kind: parallel_class     # structural analog, not a documented interaction: both are
+                             # state-administered statutory apparatuses that legalise and
+                             # mediate collective bargaining (Wagner-Act-style NLRB machinery
+                             # vs. the Industrial Disputes Act 1947 conciliation/adjudication
+                             # apparatus), emerging in the same interwar-to-postwar window;
+                             # symmetric, no relation_direction needed
+    path_id: null
+    strength: 0.4
+    temporal_window: [1947, null]   # co-liveness bound: window[0]=1947 >= max(1920,1933)=1933
+    confidence: 0.45
+    canon_flag: '[EXTRAP]'
+    wave_source: session-3ad-1.7.j
+
+# ---- cross-era couplings (MM -> DM/LM) ----
+cross_era_couplings:
+  - id: cross_era_coupling:aituc-citu-class-mutualistic-mumbai
+    target_id: place:mumbai-1850-2025   # ON DISK; DM place; t_active [1854, null]
+    kind: mutualistic_coupling   # symmetric: Mumbai's concentrated textile/industrial
+                                 # workforce gave this machine its founding base (AITUC founded
+                                 # in Bombay, 1920) and its recurring mobilisation site (the
+                                 # 1982 strike); this machine's repeated mobilisations in turn
+                                 # shaped the city's own industrial and, after 1982, post-
+                                 # industrial trajectory — both sides materially affected,
+                                 # neither merely a passive substrate
+    path_type: corporeal        # the physical concentration of mill labour and plant in the
+                                # city is the medium of the relation
+    temporal_window: [1920, null]   # co-liveness bound: window[0]=1920 >= max(1920,1854)=1920
+    strength: 0.75
+    confidence: 0.7
+    canon_flag: '[CANON]'
+    observable_signal: "Repeated, independently documented mass mobilisations centred
+      specifically in Mumbai/Bombay across the machine's whole span (the 1920 founding
+      conference, 1920-24 strike wave, the 1982 Great Bombay Textile Strike) rather than a
+      single founding-event fact, distinguishing this coupling from the declined Mumbai
+      coupling on machine:indian-national-congress-inc-1885"
+    wave_source: session-3ad-1.7.j
+
+  - id: cross_era_coupling:aituc-citu-class-sublimation-uber
+    target_id: machine:uber-rideshare-gig-platform-2009  # ON DISK; DM; t_active [2009, null]
+    kind: sublimation_coupling   # the newer machine (app-mediated gig platforms) renders this
+                                 # machine's core operating program — statutory registration
+                                 # against an identifiable employer, then bargaining under the
+                                 # Industrial Disputes Act's recognition machinery — passively
+                                 # irrelevant for the segment of the workforce it captures:
+                                 # there is no single identifiable statutory "employer" to
+                                 # register a union against in the way the 1926/1947 Acts
+                                 # presuppose
+    path_type: technological
+    temporal_window: [2009, null]   # co-liveness bound: window[0]=2009 >= max(1920,2009)=2009
+    strength: 0.4                  # PARTIAL sublimation only — the formal-sector core of the
+                                   # machine (railways, public sector, organised manufacturing)
+                                   # is unaffected; this edge names the gig-platform segment
+                                   # specifically
+    confidence: 0.4                # below 0.5 -> canon_flag MUST include [EXTRAP] (§12.1.7)
+    canon_flag: '[EXTRAP]'
+    observable_signal: "The continued absence, at scale, of any CTUO-recognised federation
+      achieving formal Industrial Disputes Act-style bargaining recognition against a named
+      platform 'employer' for app-based gig workers, as opposed to a platform-specific
+      recognition breakthrough that would indicate the sublimation is reversing"
+    relation_direction: target_to_source   # §B.3.2: sublimation_coupling's active party is
+      # the machine RENDERING the other irrelevant; here that is the TARGET (Uber)
+    wave_source: session-3ad-1.7.j
+
+# ---- §3.10 snapshots / state ----
+state_variables:
+  - name: pluralism_index
+    value: 3.0
+    unit: bits
+    note: >-
+      Authored comparison across this card's whole span (1920-2026): the machine ranges from a
+      single national body at founding (log2(1) = 0 bits) to twelve Ministry-of-Labour-
+      recognised CTUOs by 2002, each party-affiliated and none merged into another
+      ("there were 12 CTUOs recognised by the Ministry of Labour" — Wikipedia, Trade unions in
+      India). 3.0 bits approximates log2(8), a representative mid-corpus value between the
+      2 mature founding-era federations and the ~12 CTUOs of the machine's most pluralised
+      phase; the per-snapshot values below carry the actual trajectory.
+    canon_flag: '[CANON-def; EXTRAP-measurement]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "As of 2002, when the last trade union verification was carried out, there were 12 CTUOs recognised by the Ministry of Labour.", confidence: 0.75}
+    wave_source: session-3ad-1.7.j
+
+  - name: legibility_coverage
+    value: 0.55
+    unit: fraction
+    note: >-
+      Share of the Indian organised-labour workforce operating under this machine's statutory
+      registration regime that is itself legibly counted by the state's own verification
+      apparatus; held at 0.55 (moderate, not high) precisely because the cited 2012 figures rest
+      on "returns from 15 states out of a total of 28 states and 9 union territories" and the
+      last full verification predates them by a decade — see the zombie_load_bearing Tension.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "there were 16,154 trade unions with a combined membership of 9.18 million, based on returns from 15 states out of a total of 28 states and 9 union territories", confidence: 0.75}
+    wave_source: session-3ad-1.7.j
+
+  - name: heretic_density
+    value: 0.3
+    unit: fraction
+    note: >-
+      Proportion-analog measure of the machine's own history of internal defection producing
+      new rival federations rather than reform from within (1929 Red TUC secession, HMS
+      absorbing socialists "leaving the increasingly communist dominated AITUC", the Datta
+      Samant/Kamgar Aghadi break from INTUC's RMMS) — authored moderate-high given four
+      documented major defection episodes across the span; see the heretic_incubation Tension.
+    canon_flag: '[CANON-episodes; EXTRAP-value]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Hind Mazdoor Sabha", url: "https://en.wikipedia.org/wiki/Hind_Mazdoor_Sabha", oldid: 1366114425, retrieved: "2026-09-10", snapshot_sha256: "f76222efce2eea812e403f51aaa182f0fe306907b4930ae52428befc55d078a7", quoted_span: "HMS absorbed the Royist Indian Federation of Labour and the Hind Mazdoor Panchayat, which was formed in 1948 by socialists leaving the increasingly communist dominated AITUC.", confidence: 0.6}
+    wave_source: session-3ad-1.7.j
+
+  - name: class_agency_delta
+    value: -0.2
+    unit: signed_score
+    note: >-
+      Net trajectory across the machine's full span is negative despite absolute membership
+      growth: bargaining power measured against a formal-sector employment base has eroded
+      since 1991 as "efforts to unionise in the private sector were often met with opposition,
+      and the general withdrawal of state support for workers further undermined their
+      bargaining power" — a real but partial and contested decline, not a collapse (hence -0.2,
+      not near -1.0).
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "Efforts to unionise in the private sector were often met with opposition, and the general withdrawal of state support for workers further undermined their bargaining power.", confidence: 0.7}
+    wave_source: session-3ad-1.7.j
+
+  - name: coordination_yield_index
+    value: 0.35
+    unit: normalized_index
+    note: >-
+      Authored low-moderate: the machine's own statutory-bargaining apparatus converts
+      mobilisation into durable wins inconsistently — set against the 1982 strike's zero-
+      concession outcome ("the strike collapsed with no concessions having been obtained for
+      the workers") as the clearest documented negative case, offset by the machine's
+      undisputed durability and continued CTUO-scale membership as evidence coordination does
+      sometimes yield results.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Great Bombay textile strike", url: "https://en.wikipedia.org/wiki/Great_Bombay_textile_strike", oldid: 1369389429, retrieved: "2026-09-10", snapshot_sha256: "23ce8c2d10e12e490514186ad7fbabdc7c846bfbc741572834d775988b553910", quoted_span: "the strike collapsed with no concessions having been obtained for the workers", confidence: 0.8}
+    wave_source: session-3ad-1.7.j
+
+phase_snapshots:
+  - id: snapshot:aituc-citu-class-1920-1947-founding-plurality
+    era: MM
+    phase: day
+    year_range: [1920, 1947]
+    year_uncertainty: 5
+    regime: complicated
+    state_variables:
+      - {name: pluralism_index, value: 1.0, unit: bits, note: "Single founding body (1920) plus the 1929-1938 Red TUC secession/reunification episode; log2(2)=1.0 bits approximates the two-way split at its most fractured pre-independence point.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.5, sources: [{author: "Wikipedia contributors", work: "All India Trade Union Congress", url: "https://en.wikipedia.org/wiki/All_India_Trade_Union_Congress", oldid: 1368740615, retrieved: "2026-09-10", snapshot_sha256: "4603d46c3e3d2add2d0fb0f52a948c2804084a5b1cc780fcb4efdea510fac67d", quoted_span: "until 1945 when unions became organised on party lines, it was the primary trade union organisation in India", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+      - {name: legibility_coverage, value: 0.25, unit: fraction, note: "By 1947, 2,766 registered unions with 1.66 million combined membership under the 1926 Act — a small, though rapidly growing, share of the total industrial workforce.", canon_flag: '[CANON]', confidence: 0.7, sources: [{author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "by the time of India's independence in 1947, there were 2,766 registered unions with a combined membership of over 1.66 million", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+    throughputs:
+      - {name: "1920-1924 strike wave", flow_type: information, is_flow: false, commodity: null, quantity: 1000, unit: "strikes/4yr", year: 1924, canon_flag: '[CANON]', confidence: 0.7, sources: [{author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "industrial conflict began to rise, with over 1,000 strikes recorded between 1920 and 1924", confidence: 0.7}]}
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "All India Trade Union Congress", url: "https://en.wikipedia.org/wiki/All_India_Trade_Union_Congress", oldid: 1368740615, retrieved: "2026-09-10", snapshot_sha256: "4603d46c3e3d2add2d0fb0f52a948c2804084a5b1cc780fcb4efdea510fac67d", confidence: 0.7}
+    wave_source: session-3ad-1.7.j
+
+  - id: snapshot:aituc-citu-class-1947-1970-proliferation
+    era: MM
+    phase: day
+    year_range: [1947, 1970]
+    year_uncertainty: 3
+    regime: complicated
+    state_variables:
+      - {name: pluralism_index, value: 1.6, unit: bits, note: "INTUC (1947), HMS (1948), BMS (1955) join AITUC — log2(4) = 2.0 bits at ceiling; 1.6 reflects that BMS's national reach was still consolidating through this phase.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Bharatiya Mazdoor Sangh", url: "https://en.wikipedia.org/wiki/Bharatiya_Mazdoor_Sangh", oldid: 1374069391, retrieved: "2026-09-10", snapshot_sha256: "3220e3fee896e2fe647f0f9de056f639ab5e76f3595890ce3c1ada6bc9c0bd7c", quoted_span: "It was founded by Dattopant Thengadi on 23 July 1955.", confidence: 0.75}], wave_source: session-3ad-1.7.j}
+      - {name: legibility_coverage, value: 0.45, unit: fraction, note: "Growing formal-sector registration base under the newly enacted Industrial Disputes Act 1947, alongside the 1926 Act's registration regime.", canon_flag: '[CANON-framing; EXTRAP-value]', confidence: 0.5, sources: [{author: "Wikipedia contributors", work: "Industrial Disputes Act, 1947", url: "https://en.wikipedia.org/wiki/Industrial_Disputes_Act,_1947", oldid: 1345353007, retrieved: "2026-09-10", snapshot_sha256: "f2a476de203dc8701a0cda25e95c83bdb6382bc17fd30ca9bb788d2f3bc7f785", quoted_span: "Enacted on 11 March 1947, it came into force 1 April 1947.", confidence: 0.75}], wave_source: session-3ad-1.7.j}
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Indian National Trade Union Congress", url: "https://en.wikipedia.org/wiki/Indian_National_Trade_Union_Congress", oldid: 1358823924, retrieved: "2026-09-10", snapshot_sha256: "fa1588adc4dc6888c0f510173087adee7d826e146ca0cd15aabc3b3219d3e9b5", confidence: 0.7}
+    wave_source: session-3ad-1.7.j
+
+  - id: snapshot:aituc-citu-class-1970-1991-mature-plurality-emergency
+    era: MM
+    phase: day
+    year_range: [1970, 1991]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - {name: pluralism_index, value: 2.3, unit: bits, note: "CITU (1970) joins the four existing major federations; by this phase the Ministry-recognised CTUO count is approaching its eventual 2002 ceiling of 12 — log2(5) ~= 2.3 bits for the five instances this card names directly.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.6, sources: [{author: "Wikipedia contributors", work: "Centre of Indian Trade Unions", url: "https://en.wikipedia.org/wiki/Centre_of_Indian_Trade_Unions", oldid: 1364011364, retrieved: "2026-09-10", snapshot_sha256: "cda44413d504746a8e7725f414138669cc4b1fe093880f79053ffcdf37629d3e", quoted_span: "28-30 May 1970\nFoundation Conference Kolkata", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+      - {name: class_agency_delta, value: 0.1, unit: signed_score, note: "Mixed: rising formal-sector union density and the 1974 railway strike / 1982 textile-strike mobilisation capacity, offset by Emergency-era (1975-77) repression and the 1982 strike's eventual zero-concession collapse — net mildly positive for the phase as a whole, not the later post-1991 decline.", canon_flag: '[CANON-framing; EXTRAP-value]', confidence: 0.45, sources: [{author: "Wikipedia contributors", work: "Dutta Samant", url: "https://en.wikipedia.org/wiki/Dutta_Samant", oldid: 1348951989, retrieved: "2026-09-10", snapshot_sha256: "2a488d429925ecbc5b2d452f737de4c525426b01a8478078c11beba5c79b8aab", quoted_span: "Samant was arrested in 1975 during the Indian Emergency owing to his reputation as a militant unionist, despite belonging to the Congress party of Prime Minister Indira Gandhi.", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+    throughputs:
+      - {name: "1982 Great Bombay Textile Strike", flow_type: information, is_flow: false, commodity: null, quantity: 250000, unit: "workers", year: 1982, canon_flag: '[CANON]', confidence: 0.8, sources: [{author: "Wikipedia contributors", work: "Great Bombay textile strike", url: "https://en.wikipedia.org/wiki/Great_Bombay_textile_strike", oldid: 1369389429, retrieved: "2026-09-10", snapshot_sha256: "23ce8c2d10e12e490514186ad7fbabdc7c846bfbc741572834d775988b553910", quoted_span: "Nearly 250,000 workers of 65 textile mills went on strike in Mumbai.", confidence: 0.8}]}
+    pace_layer_mismatch_stress: true   # the Emergency's national-security-pace suspension of
+                                       # union rights ran directly against the governance-pace
+                                       # statutory bargaining regime this machine depends on
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Dutta Samant", url: "https://en.wikipedia.org/wiki/Dutta_Samant", oldid: 1348951989, retrieved: "2026-09-10", snapshot_sha256: "2a488d429925ecbc5b2d452f737de4c525426b01a8478078c11beba5c79b8aab", confidence: 0.7}
+    wave_source: session-3ad-1.7.j
+
+  - id: snapshot:aituc-citu-class-1991-2026-liberalisation-informalisation
+    era: MM
+    phase: dusk
+    year_range: [1991, 2026]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - {name: class_agency_delta, value: -0.4, unit: signed_score, note: "Sharpest negative trajectory of any phase: 'the general withdrawal of state support for workers further undermined their bargaining power' under liberalisation, partially offset by the informal-sector membership pivot captured in coordination_yield_index for this phase.", canon_flag: '[CANON-framing; EXTRAP-value]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "the general withdrawal of state support for workers further undermined their bargaining power", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+      - {name: legibility_coverage, value: 0.4, unit: fraction, note: "Declining relative to workforce growth despite absolute CTUO membership growth (13.21M in 1989 to 24.85M in 2002), because an increasing share of that growth is informal-sector membership the machine's original registration apparatus was not built to count precisely.", canon_flag: '[CANON-framing; EXTRAP-value]', confidence: 0.5, sources: [{author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", quoted_span: "The central trade union organisations (CTUOs) raised their combined membership from 13.21 million in 1989 to 24.85 million in 2002.", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Trade unions in India", url: "https://en.wikipedia.org/wiki/Trade_unions_in_India", oldid: 1372632058, retrieved: "2026-09-10", snapshot_sha256: "32f31ea8eb871251aaede27e66b4facf243fe8e32f4237e7c1b3d4df206c374e", confidence: 0.75}
+    wave_source: session-3ad-1.7.j
+
+# ---- §3.13 notable instances ----
+notable_instances:
+  - instance_id: instance:aituc-1920
+    name: "All India Trade Union Congress (AITUC)"
+    t_active_start: 1920
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: periphery
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Founding federation, oldest and originally sole national body; "founded on 31 October
+      1920 with Lala Lajpat Rai as its first president"; associated with the Communist Party of
+      India since the 1945 party-lines reorganisation; 14.2 million members (2013).
+
+  - instance_id: instance:intuc-1947
+    name: "Indian National Trade Union Congress (INTUC)"
+    t_active_start: 1947
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: periphery
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      "Founded on 3 May 1947, three months before India attained independence"; affiliated with
+      the Indian National Congress, maintaining "very close relationship with All India Congress
+      Committee (AICC)"; largest CTUO by claimed 2013 membership (33.3 million). Grounds this
+      card's `affiliated_with` coupling to machine:indian-national-congress-inc-1885.
+
+  - instance_id: instance:citu-1970
+    name: "Centre of Indian Trade Unions (CITU)"
+    t_active_start: 1970
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: periphery
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Founded at the Foundation Conference, Kolkata, 28-30 May 1970, following the 1964 CPI/
+      CPI(M) split; "associated with the Communist Party of India (Marxist)"; 5.7 million
+      members (2013); strongest in West Bengal, Kerala, Tamil Nadu.
+
+  - instance_id: instance:bms-1955
+    name: "Bharatiya Mazdoor Sangh (BMS)"
+    t_active_start: 1955
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: periphery
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Founded by Dattopant Thengadi, 23 July 1955, as "the labour front of the Jan Sangh" (later
+      credited to the RSS instead); the only major CTUO explicitly outside any International
+      Trade Union Confederation affiliation; advocates "Swadeshi economics... as an alternative
+      to what it characteristically considers to be an externally imposed developmental model,"
+      opposing IMF/World Bank conditionality; largest CTUO by 2013 claimed membership among the
+      right-aligned federations (17.1 million). Grounds this card's DISTINCT FROM banner to
+      machine:swadeshi-postdevelopment-india-class.
+
+  - instance_id: instance:hms-1948
+    name: "Hind Mazdoor Sabha (HMS)"
+    t_active_start: 1948
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: periphery
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      "Founded in Howrah in West Bengal on 29 December 1948, by socialists, All India Forward
+      Bloc followers and independent unionists"; absorbed the Hind Mazdoor Panchayat, itself
+      "formed in 1948 by socialists leaving the increasingly communist dominated AITUC" — the
+      card's clearest documented case of internal defection producing a new federation, grounding
+      the `heretic_density` state variable and the `heretic_incubation` Tension.
