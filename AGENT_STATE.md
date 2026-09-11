@@ -7,11 +7,15 @@ ni-una-menos), gate + commit each card individually with hooks, close out
 STATUS/PROGRESS/v0.2-surfaces. Corpus 447 -> 451; §1.7.j 15/22 -> 19/22.
 
 ## DONE
-- (nothing yet — orientation complete)
+- `ce2d226` **card 1/4** `wspu-suffragettes-uk-1903` [MM instance, 1903–1917, lifespan 14,
+  1425 lines]. 4 sources / 4 pinned / 0 unpinned; 33/33 spans; 4 intra + 1 cross coupling;
+  4 banners; gate PASS, e2e 7 passed, all 4 hooks Passed.
 
 ## IN PROGRESS
-- **Pair 1 dispatched (Sonnet, 2 concurrent)**: `wspu-suffragettes-uk-1903` [MM] and
-  `stonewall-act-up-lgbt-1969` [DM]. They write their card file only; no VCS ops, no commits.
+- **In flight**: `stonewall-act-up-lgbt-1969` [DM] author (still running) and
+  `ada-uncrpd-disability-rights-1990` [DM] author (dispatched after card 1 committed).
+  `ni-una-menos-argentina-2015` [LM] is dispatched LAST, when a slot frees (≤2 concurrent).
+  Authors write their card file only; no VCS ops, no commits.
 - Orientation read: brief 3.ac, 3.x/3.ab pattern briefs, CLAUDE.md, HANDOFF_2026-09-10,
   COMMON.md (2026-09-08), meta-supervisor-prompt (Tier-1 template + Live patches),
   v0.2-surfaces 3.x/3.z/3.aa/3.ab.
@@ -24,7 +28,7 @@ STATUS/PROGRESS/v0.2-surfaces. Corpus 447 -> 451; §1.7.j 15/22 -> 19/22.
 1. (dispatched) pair 1.
 2. Gate + commit each (round-trip, validate_card_collection, Tensions + DISTINCT FROM,
    snapshot_sources --verify, bootstrap_aliases, test_ingest_e2e, gate_cards, pre-commit).
-3. Dispatch pair 2: `machine:ada-uncrpd-disability-rights-1990` [DM],
+3. Gate + commit stonewall, then ada, then dispatch + gate + commit
    `machine:ni-una-menos-argentina-2015` [LM, EXTRAP everywhere, author LAST].
 4. Full suite credentials-blanked (baseline 1850 / 3 / 1).
 5. Close-out commit: STATUS.md §1.7.j -> 19/22 + corpus 451, PROGRESS.md 3.ac row,
