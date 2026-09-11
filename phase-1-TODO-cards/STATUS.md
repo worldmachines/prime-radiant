@@ -249,11 +249,65 @@
       untouched and still on the seed list in `outputs/batch-3-plan.md` §1.7.i. *(As of 3.w. Four
       of those eight landed in session 3.x above; four remain.)*
 - [ ] **§1.7.j** — Subaltern/resistance/liberation (~22: 4 maroon/slave-resistance + 5 anti-colonial + 3 civil-rights + 3 indigenous + 4 feminist/LGBT/disability + 3 trade-union)
-    - **10/22 landed** (sessions 3.z + 3.aa, 2026-09-10). Corpus 432 -> 437 -> **442/500**. The
-      whole "Slave / Maroon resistance (4)" sub-list, the whole "Anti-colonial / independence (5)"
-      sub-list, and the first "Civil-rights infrastructure" seed are on disk; **12 §1.7.j seeds
-      remain**, all still listed in `outputs/batch-3-plan.md` §1.7.j (civil-rights x2, indigenous
-      x3, feminist/LGBT/disability x4, trade-union x3).
+    - **15/22 landed** (sessions 3.z + 3.aa + 3.ab, 2026-09-10). Corpus 432 -> 437 -> 442 ->
+      **447/500**. The whole "Slave / Maroon resistance (4)" sub-list, the whole
+      "Anti-colonial / independence (5)" sub-list, the whole "Civil-rights infrastructure (3)"
+      sub-list and the whole "Indigenous rights / land-back (3)" sub-list are on disk; **7 §1.7.j
+      seeds remain**, all still listed in `outputs/batch-3-plan.md` §1.7.j
+      (feminist/LGBT/disability x4, trade-union x3).
+    - **Session 3.ab — sub-batch 3 of 5** (`docs/briefs/2026-09-10/AUTHOR-cards-3ab.md`):
+      `sncc-snic-1960` [MM instance, 1960-1970, DEAD, lifespan 10, 1464 lines],
+      `black-panther-party-1966` [MM instance, 1966-1982, DEAD, lifespan 16, 1561 lines],
+      `american-indian-movement-aim-1968` [MM instance, 1968-live, lifespan 100, 1544 lines],
+      `un-drips-indigenous-2007` [**DM** instance, 2007-live, lifespan 120, 1062 lines],
+      `idle-no-more-canada-2012` [**LM** instance, 2012-live, lifespan 35, 1052 lines].
+      Three MM + one DM + one LM — **the first §1.7.j sub-batch spanning all three eras**, and the
+      batch that closes both the civil-rights and the indigenous sub-lists. Authored in the brief's
+      order (sncc + panthers concurrent, then aim + undrip, then idle-no-more last).
+    - **The cluster's through-line for this sub-batch: four forms a rights claim can take once it
+      stops being a war, arranged as a descending ladder of organisational density.**
+      (1) `sncc` is a **direct-action / local-organising** machine set against the NAACP's
+      litigation docket — and it is the corpus's cleanest counter-example to 3.z's
+      success-termination gap: it did NOT end in victory, it eroded (finance, COINTELPRO, the
+      failed 1968 Panther merger), so `collapse_mode: gradual` is SET and argued explicitly
+      against `underground-railroad-1830`'s deliberately-unset field. (2) `black-panther-party`
+      keeps the armed frame but makes **the survival programmes the throughput** — breakfast,
+      clinics, the Oakland Community School are what the machine produced at volume, which is why
+      COINTELPRO's campaign against the breakfast programme (not against its politics) is the
+      card's sharpest evidence. (3) `aim` is the same decade and the same tactic family with a
+      **different sovereignty claim**: treaty-based nation-to-nation standing rather than equal
+      citizenship, with Wounded Knee 1973 load-bearing. (4) `un-drips` moves the same claim into a
+      **declaration machine** whose outputs are legal-normative text and its uptake, with all
+      causal power running through states that have armies and budgets — and records New Zealand's
+      **2023 re-reversal** of its own 2010 endorsement, i.e. uptake is not a one-way ratchet.
+      (5) `idle-no-more` is the LM terminus: a **network with no membership roll, no central
+      command and no headquarters**, propagating by teach-in, round dance and hashtag rather than
+      by continuous organisational operation — authored expressly as the structural contrast to
+      AIM, which has chapters, a Legal Rights Center and a 1993 split into two named successor
+      bodies.
+    - **Provenance**: 44 top-level sources across the five cards, **44 pinned, 0 unpinned** — the
+      second consecutive §1.7.j sub-batch needing no print-monograph exception. **175/175 quoted
+      spans verify** (43 / 44 / 43 / 29 / 16). `gate_cards.py` 5/5 PASS; `validate_card_collection`
+      PASS at 447; `bootstrap_aliases.py` clean; `tests/pipelines/test_ingest_e2e.py` 7 passed;
+      all four pre-commit hooks Passed on every card commit, **none bypassed**. Zero §12.1.6 hard
+      errors, zero id-drift, zero fabricated identifiers. `DISTINCT FROM` banners 11 / 7 / 4 / 3 / 4.
+    - **Seven cross-source discrepancies recorded rather than reconciled**, the most of any §1.7.j
+      sub-batch: AIM's dedicated Alcatraz article flatly denying AIM involvement in the 1969-71
+      occupation (the card follows it and **drops Alcatraz as a throughput**), the Wounded Knee
+      paralysis-victim identity, an internal date conflict inside the Wounded Knee article, the
+      Hampton/Clark raid shot count (80 vs 100+), *The Black Panther*'s peak circulation
+      (250,000 vs 300,000+), SNCC's COFO founding attribution, and Idle No More's own article
+      contradicting itself on November vs December 2012.
+    - **The 3.aa USER ESCALATION was fixed on main before this session dispatched** (`09a1bf8`,
+      `throughput_intensity_index` census relaxed to `>= 35`). Full suite credentials-blanked is
+      back at the 1850/3/1 baseline, green. **No card was edited to satisfy a census, and this
+      session edited no test.**
+    - **Run as a SUCCESSOR session for the second consecutive time.** The first 3.ab supervisor
+      died at a session-limit 429 with four cards committed and card 5 on disk; the orchestrator
+      checkpointed it as a `--no-verify` WIP commit and the successor `reset --soft`-ed that
+      commit away and re-committed card 5 **through the hooks**, so nothing entered history
+      unhooked. 3.aa's successor pattern therefore now has a second, different failure point
+      (mid-batch rather than post-orientation) and it held both times.
     - **Session 3.aa — sub-batch 2 of 5** (`docs/briefs/2026-09-10/AUTHOR-cards-3aa.md`):
       `african-national-congress-anc-1912` [MM instance, 1912-live, lifespan 180, 1448 lines],
       `vietnamese-viet-minh-1941` [MM instance, 1941-1951, DEAD, lifespan 10, 1057 lines],

@@ -1,0 +1,1062 @@
+# Machine Card — United Nations Declaration on the Rights of Indigenous Peoples (UNDRIP), 2007-
+# Bucket: session 3.ab, cluster §1.7.j Subaltern / resistance / liberation
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named, dated UN General Assembly resolution) | parent_machine: DM |
+#   class_card: false, class_parent_id: null — no "UN human-rights declaration machine" class
+#   card exists on disk (§12.1.12, relaxed 2026-09-10); authored as a singular instance.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.3, §B.14
+# Structural model: data/01_raw/cards/cuban-26-of-july-movement-1953.yaml (this cluster's other
+#   DM instance, same session-header conventions), data/01_raw/cards/naacp-civil-rights-1909.yaml
+#   (the corpus's other machine whose throughput is a legal/normative artefact rather than
+#   mobilised people, arms or territory), and data/01_raw/cards/indigenous-data-sovereignty-class.yaml
+#   (the LM-Dawn sibling this card couples forward to).
+#
+# CENTRAL CLAIM (the structural point of this card): this is a DECLARATION machine. It has no
+#   army, no budget, no standing enforcement organ of its own (the UNPFII, its nearest UN-system
+#   neighbour, is a DIFFERENT machine — no card for it exists on disk). Its entire causal power
+#   runs through two throughputs: the fixed 46-article NORMATIVE TEXT itself (A/RES/61/295, never
+#   amended since 2007 — hence `plasticity: rigid` below, deliberately contrasted with the
+#   PLASTIC machines around it in this cluster), and that text's UPTAKE — state endorsements and
+#   the four 2009-2016 no-vote reversals, domestic implementing statutes, citation by other
+#   international bodies (the World Bank's own 2016 ESS7 safeguard standard) and by domestic
+#   courts. `double_click_error: true` names the recurring rhetorical slippage — a document its
+#   own issuing body repeatedly calls "not a legally binding instrument under international law"
+#   [CANON, Wikipedia DRIP] gets cited, invoked and legislated as though it already were one. See
+#   the throughputs and the `## Tensions` heading below for the mechanically-legible version of
+#   this claim, not merely the assertion of it.
+#
+# SOURCING / REFINEMENT FLAG #1 — THE "FOUR STATES REVERSED" FRAMING WAS A COMPRESSED EVENT, NOT
+#   A SINGLE ONE. The dispatch brief states the four no-vote states "later revers[ed]" as a flat
+#   fact. Checked against three independently corroborating sources (Wikipedia DRIP article, the
+#   UN DESA archived page, Wikipedia Indigenous rights), the underlying fact is correct but the
+#   reversal was a SEVEN-YEAR, four-stage, non-uniform process this card's phase_snapshots and
+#   outputs below make explicit rather than treating as one event: Australia (3 April 2009,
+#   unqualified), New Zealand (announced 19 April 2010, after a premature and retracted July 2009
+#   announcement), the United States (16 December 2010, "lend its support"), and Canada in TWO
+#   stages — 12 November 2010 "officially endorsed... but without changing its position that it
+#   was 'aspirational'" [CANON, Wikipedia DRIP], then a SEPARATE full/unqualified reversal in May
+#   2016. Treating "2007-2016" as the reversal window (as this card does) is more accurate than
+#   treating any single year as the reversal date.
+#
+# SOURCING / REFINEMENT FLAG #2 — A FIFTH, LATER REVERSAL THE DISPATCH BRIEF DID NOT ANTICIPATE.
+#   [CANON] "On 24 November 2023, the National-led coalition agreed not to recognize the
+#   declaration as having any binding legal effect on New Zealand as part of the coalition
+#   agreement. This coalition government also agreed to stop all work on He Puapua..." [Wikipedia,
+#   Declaration on the Rights of Indigenous Peoples, retrieved 2026-09-10]. This is a REVERSAL OF
+#   A REVERSAL — New Zealand's own 2010 endorsement being formally walked back thirteen years
+#   later — and is the single most load-bearing fact this card's sourcing pass surfaced beyond the
+#   dispatch brief's own leads. It grounds the `coupling_divergence` Tension below and is the
+#   strongest evidence in the record that this machine's uptake is NOT a one-way ratchet.
+#
+# `Commodity` enum gap: this machine's primary throughput — a normative-legal text and its state
+#   uptake — has no Commodity enum member (no member for a juridical/normative artefact, per
+#   session addenda). Every throughput carrying that flow sets `commodity: null` with an inline
+#   `[STUB-commodity-enum-gap]` comment, the same gap the NAACP card (this cluster's other
+#   legal-artefact machine) and four consecutive prior-session cards have logged.
+#
+# `collapse_mode` deliberately left UNSET: the machine is live, uptake is (on balance, net of the
+#   2023 New Zealand reversal) still expanding, and none of {gradual, catastrophic,
+#   reorganization} honestly names its trajectory.
+#
+# `wallerstein_position_geographic` / `_functional` deliberately left UNSET: this is a universal
+#   instrument adopted by the UN General Assembly with no single geographic or core/periphery
+#   footprint of its own (the states applying or resisting it span every Wallerstein position);
+#   forcing a single value would misrepresent the machine rather than describe it. Per guide §B.7,
+#   an honest null beats a forced value.
+#
+# `parasitic_extraction` is RESTRICTED (session convention): no plausible newer-extracts-older
+#   mechanism was found against any on-disk MM or DM card and none is authored.
+#
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:un-drips-indigenous-2007
+name: "United Nations Declaration on the Rights of Indigenous Peoples (UNDRIP), 2007-present"
+
+description: |
+  DISTINCT FROM machine:american-indian-movement-aim-1968 [session sibling, being authored
+  concurrently in this session, NOT on disk — the dispatch brief tags its era but the card does
+  not yet exist to verify that tag against, so no era claim is repeated here]: AIM (if authored as
+  briefed) is a MOVEMENT — mobilised people, direct-action occupations, a membership organisation
+  with leaders, chapters and a material presence on the ground. This machine is an INSTRUMENT — a
+  single fixed normative TEXT adopted by 143 UN member states in one General Assembly vote, with no
+  membership, no chapters, and no capacity to occupy or mobilise anything itself. Where AIM's
+  throughput (if it mirrors this cluster's other movement cards) is bodies in the street and
+  direct-action events, this machine's throughput is textual language and that language's uptake by
+  OTHER machines — states, courts, multilateral lenders — that do have material capacity. A resource
+  a movement like AIM could cite in a demand is not the same kind of machine as the demand's own
+  eventual object.
+
+  DISTINCT FROM machine:indigenous-data-sovereignty-class [LM, on disk, 2016-live]: that card is a
+  PRACTICE-LEVEL machine — peoples exercising collective, operational authority over their own data
+  under CARE/OCAP-style protocols, enforced through community-level governance and negotiated
+  data-sharing agreements. This machine is a NORMATIVE INSTRUMENT adopted BY STATES, at a UN General
+  Assembly vote, with zero operational enforcement capacity of its own — its own issuing body
+  describes it as "not a legally binding instrument under international law" [CANON, Wikipedia DRIP,
+  retrieved 2026-09-10]. The LM machine is what indigenous peoples DO; this DM machine is what states
+  SAID, in a form indigenous peoples did not themselves control the drafting or enforcement of (the
+  drafting ran through decades of UN working-group process — see FOUNDING below). See the
+  `substrate_provision` cross-era coupling below for the argued (EXTRAP) relationship between the two.
+
+  DISTINCT FROM machine:naacp-civil-rights-1909 [MM, on disk, 1909-live]: both machines are, in the
+  Prime Radiant sense, LEGAL-ARTEFACT machines — the NAACP's own card names this explicitly, calling
+  its throughput "CASES: a docket of individual plaintiffs and criminal defendants... to build
+  binding appellate precedent." That is precisely the contrast: the NAACP accumulates BINDING
+  judicial rulings, one case at a time, inside a single national constitutional order it never
+  contests the legitimacy of. This machine is the OPPOSITE juridical shape — one single document,
+  adopted once, explicitly NON-binding by its own issuing body's account, operating across ~150
+  sovereign jurisdictions simultaneously with no docket, no plaintiffs, and no court of its own to
+  rule in. Where the NAACP's power accumulates through case law, this machine's power (such as it
+  is) accumulates through VOLUNTARY citation, endorsement and domestic transposition — see the
+  `double_click_error` state variable below for the recurring confusion between the two juridical
+  forms in public and even governmental discourse about this machine.
+
+  FOUNDING: A QUARTER-CENTURY UN PROCESS, NOT A SINGLE DRAFTING EVENT. [CANON] "Issues concerning
+  indigenous peoples on a world scale began to be reevaluated in 1982 with the establishment of the
+  Working Group on Indigenous Populations, formed by the Economic and Social Council (ECOSOC)."
+  [Wikipedia, Declaration on the Rights of Indigenous Peoples, retrieved 2026-09-10] — independently
+  corroborated: [CANON] "In 1982, the Working Group on Indigenous Populations was established and
+  was one of the six working groups overseen by the Sub-Commission on the Promotion and Protection
+  of Human Rights, the main subsidiary body of the United Nations Commission on Human Rights (defunct
+  2006)." [UN DESA, "United Nations Declaration on the Rights of Indigenous Peoples", retrieved
+  2026-09-10]. The draft passed through a Sub-Commission approval (1994), an eleven-session
+  Commission on Human Rights working group, and — during the same drafting window — a SEPARATE,
+  legally binding instrument was adopted by a different body entirely: [CANON] "During this the
+  International Labour Organization adopted the Indigenous and Tribal Peoples Convention, 1989
+  (C169)." [Wikipedia, DRIP, retrieved 2026-09-10]. ILO C169 is, per its own Wikipedia article,
+  "the major binding international convention concerning Indigenous peoples and tribal peoples, and
+  a forerunner of the Declaration on the Rights of Indigenous Peoples" [Wikipedia, Indigenous and
+  Tribal Peoples Convention, 1989, retrieved 2026-09-10] — no card for C169 exists on disk, so it is
+  named here as input provenance and drafting-era context, not as a coupling target. The Human
+  Rights Council (the Commission's 2006 successor body) approved the final text first: [CANON] "The
+  final version of the declaration was adopted on June 29, 2006, by the 47-member Human Rights
+  Council (the successor body to the Commission on Human Rights), with 30 member states in favour, 2
+  against, 12 abstentions, and 3 absentees." [Wikipedia, DRIP, retrieved 2026-09-10] — dual-cited:
+  [CANON] "On 29 June 2006, the United Nations Human Rights Council adopted the Declaration on the
+  Rights of Indigenous Peoples." [UN DESA, retrieved 2026-09-10].
+
+  ADOPTION: 13 SEPTEMBER 2007, 143-4-11-34. [CANON] "On Thursday, September 13, 2007, the United
+  Nations voted by a vast majority of 143 in favor (4 against, 11 abstained, and 34 absent) of the
+  declaration." [Wikipedia, DRIP, retrieved 2026-09-10] — independently dual-cited by the issuing
+  body itself: [CANON] "The United Nations Declaration on the Rights of Indigenous Peoples (UNDRIP)
+  was adopted by the General Assembly on Thursday, 13 September 2007, by a majority of 143 states in
+  favour, 4 votes against (Australia, Canada, New Zealand and the United States) and 11 abstentions"
+  [UN DESA, retrieved 2026-09-10] and by a third, independent tertiary source: [CANON] "Four nations
+  with significant indigenous populations voted against the declaration: the United States, Canada,
+  New Zealand and Australia. All four have since then changed their vote in favour." [Wikipedia,
+  Indigenous rights, retrieved 2026-09-10]. All three sources agree exactly on the tally and the four
+  objecting states — no discrepancy found on this core fact, contrary to this session's general
+  expectation of dispatch-brief error.
+
+  THE FOUR NO-VOTES: A SHARED SOVEREIGNTY OBJECTION, NOT FOUR UNRELATED ONES. [CANON] "All four
+  member states that voted against have their origins as settler colonies of the British Empire, and
+  have a majority of non-indigenous population." [Wikipedia, DRIP, retrieved 2026-09-10] Canada's own
+  stated objection was explicitly constitutional-sovereignty framed: [CANON] "The Canadian Government
+  said that while it supported the 'spirit' of the declaration, it contained elements that were
+  'fundamentally incompatible with Canadian Constitution', which includes both the Charter of Rights
+  and Freedoms and Section 35, which enshrines aboriginal and treaty rights." [Wikipedia, DRIP,
+  retrieved 2026-09-10] Australia's Senate objection centred on the same fear in different language:
+  [CANON] "The potential abuse of the right under the declaration for indigenous peoples to
+  unqualified consent on matters affecting them, 'which implies to some readers that they may then be
+  able to exercise a right of veto over all matters of state, which would include national laws and
+  other administrative measures.'" [Wikipedia, DRIP, retrieved 2026-09-10] The United States mission
+  objected on grounds of interpretive ambiguity threatening its own domestic legal order: [CANON]
+  "Speaking for the United States mission to the UN, spokesman Benjamin Chang said, 'What was done
+  today is not clear. The way it stands now is subject to multiple interpretations and doesn't
+  establish a clear universal principle.'" [Wikipedia, DRIP, retrieved 2026-09-10] This shared
+  sovereignty-primacy objection, sourced across all four states, is the mechanism argued in the
+  `hostile_inheritance` cross-era coupling below.
+
+  THE REVERSALS: FOUR STATES, SEVEN YEARS, TWO STAGES FOR CANADA. Australia moved first and cleanly:
+  [CANON] "On April 3, 2009, the Rudd Government formally endorsed the declaration." [Wikipedia,
+  DRIP, retrieved 2026-09-10] New Zealand's reversal was announced, retracted, then confirmed:
+  [CANON] "on April 19, 2010, Sharples announced New Zealand's support of the declaration at a speech
+  in New York." [Wikipedia, DRIP, retrieved 2026-09-10] The United States followed at year's end:
+  [CANON] "On December 16, 2010, President Obama declared that the United States would 'lend its
+  support' to the declaration." [Wikipedia, DRIP, retrieved 2026-09-10] Canada's reversal was the
+  most structurally interesting: an explicitly QUALIFIED first stage — [CANON] "On November 12, 2010,
+  Canada officially endorsed the declaration but without changing its position that it was
+  'aspirational'." [Wikipedia, DRIP, retrieved 2026-09-10] — followed nearly six years later by an
+  explicit, unqualified second stage: [CANON] "In 2016, Canada officially adopted and promised to
+  implement the declaration fully... Indigenous and Northern Affairs Canada minister Carolyn Bennett
+  announced, 'We are now a full supporter of the declaration, without qualification.'" [Wikipedia,
+  DRIP, retrieved 2026-09-10] — dual-cited: [CANON] "In May 2016, Canada officially removed its
+  objector status to UNDRIP, almost a decade after it was adopted by the General Assembly."
+  [Wikipedia, DRIP, retrieved 2026-09-10].
+
+  DOMESTIC TRANSPOSITION: THE FIRST OF THE FOUR TO LEGISLATE IT. Canada also became the first of the
+  four no-vote states to write the declaration into its own domestic statute law: [CANON] "Bill C-15
+  passed Canada's senate on June 16, 2021, and received royal assent on June 21, 2021, to become law.
+  In doing so Canada became the first of the four countries that originally voted against the UNDRIP
+  to adopt it into law." [Wikipedia, DRIP, retrieved 2026-09-10] — the Bill's own legislative record
+  confirms the dates independently: [CANON] "Passed... House of Commons... May 25, 2021... Passed...
+  Senate... June 16, 2021... Royal assent... June 21, 2021" [Wikipedia, United Nations Declaration on
+  the Rights of Indigenous Peoples Act (Canada), retrieved 2026-09-10].
+
+  THE REVERSAL OF A REVERSAL (2023) — see header comment SOURCING FLAG #2. [CANON] "On 24 November
+  2023, the National-led coalition agreed not to recognize the declaration as having any binding
+  legal effect on New Zealand as part of the coalition agreement." [Wikipedia, DRIP, retrieved
+  2026-09-10] This directly grounds the `coupling_divergence` Tension below.
+
+  UPTAKE BEYOND THE FOUR: FPIC AS THE MOST-CITED OPERATIVE CONCEPT. [CANON] "The principle of FPIC
+  within international development is most clearly stated in the United Nations Declaration on the
+  Rights of Indigenous Peoples (UNDRIP). Article 10 states: 'Indigenous Peoples shall not be forcibly
+  removed from their lands or territories. No relocation shall take place without the free, prior and
+  informed consent of the Indigenous Peoples concerned...'" [Wikipedia, Free, prior and informed
+  consent, retrieved 2026-09-10] This same concept was subsequently written into the World Bank's own
+  lending-safeguard apparatus at a materially higher bar than its predecessor policies: [CANON] "In
+  August 2016, the World Bank adopted its new Environmental and Social Standards, including
+  Environmental and Social Standard 7 (ESS7) on Indigenous Peoples... which requires free prior
+  informed consent if the project will [have adverse impacts on customary land, cause relocation, or
+  significantly impact cultural heritage]." [Wikipedia, Free, prior and informed consent, retrieved
+  2026-09-10] — a tightening from the Bank's own earlier "broad community support"-level 2005 policy,
+  which itself only post-dates a 1991 "participation" standard that in turn post-dates a 1987
+  first-generation policy drafted "without consultation of Indigenous People" [Wikipedia, Free, prior
+  and informed consent, retrieved 2026-09-10]. This trajectory is the mechanism argued in the
+  `adapted_inheritance` cross-era coupling below.
+
+  NON-BINDING BY THE ISSUING BODY'S OWN ACCOUNT. [CANON] "As a United Nations General Assembly
+  declaration, UNDRIP is not a legally binding instrument under international law. According to a UN
+  press release it does 'represent the dynamic development of international legal norms and it
+  reflects the commitment of the UN's member states to move in certain directions.'" [Wikipedia,
+  DRIP, retrieved 2026-09-10] — and yet the same UN body's own current description leans toward
+  maximal normative weight: [CANON] "Today the Declaration is the most comprehensive international
+  instrument on the rights of indigenous peoples. It establishes a universal framework of minimum
+  standards for the survival, dignity and well-being of the indigenous peoples of the world." [UN
+  DESA, retrieved 2026-09-10] This tension between the instrument's own explicit non-bindingness and
+  its own issuing body's maximal-comprehensiveness framing is exactly what `double_click_error` below
+  is naming.
+
+  [STUB-commodity-enum-gap]: this machine's defining throughput — a normative-legal text and its
+  state/institutional uptake — has no Commodity enum member; every relevant throughput below sets
+  `commodity: null` with an inline note.
+
+  # INTRA-ERA COUPLING NOTE
+  One intra-era (DM-DM) Coupling is authored — `mutualistic_coupling` -> machine:climate-cop-
+  coordination-system-1995 — sourced via the REDD+ Wikipedia article's own documentation of the
+  Cancún safeguards (COP16, 2010, decision 1/CP.16) and the FPIC Wikipedia article's independent
+  account of that safeguard being read as a direct UNDRIP citation in the REDD+ negotiating record;
+  see the coupling itself for both quotes. Two further candidates were checked and declined:
+  machine:ipcc-climate-science-machine-1988 — no source consulted for this card documents a
+  citable, dated mechanism connecting this machine's text to the IPCC's own assessment-report
+  process specifically (as opposed to the general climate-policy apparatus the COP coupling above
+  already covers); a Wikipedia search for "IPCC and indigenous knowledge" as a standalone article
+  returned no page. machine:conservation-ngo-1960 — the same class-level problem: no source
+  documents a mechanism connecting this machine to conservation NGOs AS A CLASS, as opposed to
+  named individual organisations (Survival International, quoted elsewhere in this card) that are
+  themselves instances under that class card, not couplings to the class itself. The rest of this
+  session's own pre-flighted DM intra-era target list (congolese-cobalt-mining-class,
+  gay-marriage-legalization-2015-class, brics-informal-coordination-2009,
+  info-substrate-social-platform-1995) was checked and found to have no documentable mechanism at
+  all connecting to this machine.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  (1) machine:treaty-of-tordesillas-1494 [MM, on disk, 1494-1750, DEAD]: a plausible doctrinal
+  lineage exists in the literature (Tordesillas as an early instance of the "doctrine of discovery"
+  legal fiction that land-dispossession law descends from, an issue this Declaration's own topic
+  index tags but does not substantively discuss in the sources consulted for this card), but no
+  source consulted here documents the specific mechanism with a citable claim, and authoring it on
+  inference alone — after this session's own header-comment warnings about unsourced leads — is
+  declined. Flagged for a future card with a source that actually establishes the doctrinal chain.
+  (2) machine:us-railway-land-grants-1862 [MM, on disk, 1862-2026] and machine:hudsons-bay-company-1670
+  [MM, on disk, 1670-live]: both are plausible sources of the land-title chains Article 26's
+  restitution language contests, but no source consulted for this card documents either mechanism
+  specifically (as opposed to settler land dispossession in general, which is not itself a
+  citable mechanism); declined for want of a source, not for want of a plausible story.
+  (3) machine:pan-american-union-1890 [MM, on disk, 1890-live]: the OAS's OWN 2016 "American
+  Declaration on the Rights of Indigenous Peoples" is real and sourced — [CANON] "In 2016, the
+  declaration was adopted by 35 member states by consensus while USA and Canada expressed general
+  reservations." [Wikipedia, Indigenous rights, retrieved 2026-09-10] — but no source consulted here
+  documents this machine's text as having caused or modelled that regional instrument, as opposed to
+  the two processes running in parallel within the same normative climate; declined for want of a
+  documented causal or modelling link, not for want of a plausible parallel.
+  (4) machine:naacp-civil-rights-1909 [MM, on disk] and machine:american-indian-movement-aim-1968
+  [session sibling, NOT on disk]: no coupling authored to either — see the DISTINCT FROM banners
+  above for the mechanism contrast; no source documents a direct organisational link, and AIM is not
+  on disk regardless.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:westphalian-nation-state-1648
+    claim: This machine draws its own adopting authority from the UN General Assembly — itself a
+      creature of the Westphalian sovereign-state order — while asserting a self-determination claim
+      (Articles 3-4, the right of indigenous peoples to "freely determine their political status") that
+      the same sovereign-state order's own member states, on their own sourced account, read as a
+      direct threat to their sovereignty and constitutional supremacy. The instrument's legitimacy is
+      borrowed from the very system its central claim unsettles.
+    rupture_signal: A state formally invoking UNDRIP self-determination language in an autonomy or
+      secession claim that a UN body or domestic apex court then rules inadmissible or non-binding
+      specifically on territorial-integrity or sovereignty grounds.
+    phase: latent
+  - kind: coupling_divergence
+    counterparty: "New Zealand's own 2010 and 2023 governments (no dedicated on-disk card)"
+    claim: New Zealand's 2010 endorsement was treated, at the time and for over a decade afterward,
+      as a completed, one-way reversal of its 2007 no-vote — the same reading this card's own dispatch
+      brief assumed for all four states ("later reversing"). The 24 November 2023 coalition agreement
+      to "not recognize the declaration as having any binding legal effect on New Zealand," and to halt
+      the He Puapua implementation work, shows that premise was never secure: a state's own endorsement
+      is not a durable fact about the machine's uptake but a revisable political position, exactly like
+      the "aspirational" qualification Canada itself attached to its own first-stage 2010 endorsement.
+    rupture_signal: The documented, dateable 24 November 2023 New Zealand coalition-agreement clause
+      and the parallel halt of He Puapua implementation work — independently checkable against the
+      record, and already the single most consequential correction this card's sourcing pass made to
+      its own dispatch brief.
+    phase: rupturing
+  - kind: telos_flow_contradiction
+    counterparty: "the ILO Convention 169 consultation standard and the World Bank's own multi-decade
+      policy trajectory (no dedicated on-disk card for either)"
+    claim: This machine's own most-cited operative concept, free, prior and informed CONSENT (Article
+      10's explicit textual standard), is a materially higher bar than the "consultation" standard the
+      binding ILO C169 convention actually requires — [CANON] "The Convention does not allow indigenous
+      people to veto any development since the condition is for consultation, not consent." [Wikipedia,
+      Indigenous and Tribal Peoples Convention, 1989, retrieved 2026-09-10]. The declaration's stated
+      telos (consent) and the operative direction of the binding instruments and lending policies that
+      actually govern most real-world projects (consultation) pull apart — a gap FPIC's own critical
+      literature names directly: "many international conventions and treaties require consultation, not
+      consent, which is a much higher threshold" [Wikipedia, Free, prior and informed consent, retrieved
+      2026-09-10].
+    rupture_signal: A published multilateral-lender or state FPIC-labelled policy document whose own
+      compliance threshold, on inspection, is defined as consultation rather than consent — the World
+      Bank's own pre-2016 policy history (1987, 1991, 2005) is already one documented instance of this
+      gap persisting for decades before ESS7 partially closed it in 2016.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: machine:indigenous-data-sovereignty-class
+    claim: This machine's collective self-determination and cultural/traditional-knowledge language
+      (Articles 3-4, 31) supplied the standing international-human-rights vocabulary a materially more
+      demanding LM-era successor claim — peoples-level, operationally enforced DATA governance
+      authority — grew out of. That successor claim is increasingly the more actionable, legible
+      frontier of the same underlying demand this machine can only state, not enforce.
+    rupture_signal: A sustained, measurable shift in policy and academic citation practice toward CARE
+      Principles / Indigenous Data Sovereignty framework language IN PLACE OF, rather than alongside,
+      UNDRIP citation in indigenous-rights-implementation contexts.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+canon_flag: '[CANON-framing; EXTRAP-threshold]'
+schema_version: v0.1
+confidence: 0.72
+
+sources:
+  - &src-wiki-drip
+    author: "Wikipedia contributors"
+    work: "Declaration on the Rights of Indigenous Peoples"
+    url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples"
+    oldid: 1371011010
+    retrieved: "2026-09-10"
+    snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5"
+    confidence: 0.85
+    confidence_class: High
+  - &src-wiki-fpic
+    author: "Wikipedia contributors"
+    work: "Free, prior and informed consent"
+    url: "https://en.wikipedia.org/wiki/Free,_prior_and_informed_consent"
+    oldid: 1357983497
+    retrieved: "2026-09-10"
+    snapshot_sha256: "0817d5d5f169c7a99e6108cceede6f1c1e569d8019a599bbf3b9a675dd3afa6c"
+    confidence: 0.78
+    confidence_class: High
+  - &src-wiki-unpfii
+    author: "Wikipedia contributors"
+    work: "United Nations Permanent Forum on Indigenous Issues"
+    url: "https://en.wikipedia.org/wiki/United_Nations_Permanent_Forum_on_Indigenous_Issues"
+    oldid: 1339455859
+    retrieved: "2026-09-10"
+    snapshot_sha256: "22bf79e1fc1a790594a0b476e0b060a33d682298d0f8917729a8fae0a14985e6"
+    confidence: 0.72
+    confidence_class: High
+  - &src-wiki-ilo169
+    author: "Wikipedia contributors"
+    work: "Indigenous and Tribal Peoples Convention, 1989"
+    url: "https://en.wikipedia.org/wiki/Indigenous_and_Tribal_Peoples_Convention,_1989"
+    oldid: 1338281870
+    retrieved: "2026-09-10"
+    snapshot_sha256: "3a37827f4137e364dc0548c2932a0d554292a9c03c3ffc152a2bcd8da70bf13b"
+    confidence: 0.75
+    confidence_class: High
+  - &src-wiki-indigrights
+    author: "Wikipedia contributors"
+    work: "Indigenous rights"
+    url: "https://en.wikipedia.org/wiki/Indigenous_rights"
+    oldid: 1362276911
+    retrieved: "2026-09-10"
+    snapshot_sha256: "ccd87d5e16a094335a38d7719b70953883ee8075349627effa2de2608e294209"
+    confidence: 0.72
+    confidence_class: High
+  - &src-un-desa
+    author: "United Nations Department of Economic and Social Affairs, Indigenous Peoples"
+    work: "United Nations Declaration on the Rights of Indigenous Peoples"
+    url: "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html"
+    archive_url: "https://web.archive.org/web/20230309092953/https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html"
+    retrieved: "2026-09-10"
+    snapshot_sha256: "6e4322d2d410925af84f0e88262348971cef98758a2d687ff5b1a833b2862316"
+    confidence: 0.85
+    confidence_class: High
+    notes: "Live URL returned HTTP 403; snapshot taken via automatic Wayback fallback, capture
+      20230309092953 (script: uv run python scripts/snapshot_sources.py --url
+      https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html)."
+  - &src-wiki-canada-act
+    author: "Wikipedia contributors"
+    work: "United Nations Declaration on the Rights of Indigenous Peoples Act (Canada)"
+    url: "https://en.wikipedia.org/wiki/United_Nations_Declaration_on_the_Rights_of_Indigenous_Peoples_Act_(Canada)"
+    oldid: 1309612384
+    retrieved: "2026-09-10"
+    snapshot_sha256: "2cd65c48083909ca4b1d080e0625f8659a78f7caa1acad23b9db6b49147162cc"
+    confidence: 0.8
+    confidence_class: High
+  - &src-wiki-redd
+    author: "Wikipedia contributors"
+    work: "REDD+"
+    url: "https://en.wikipedia.org/wiki/REDD+"
+    oldid: 1371002624
+    retrieved: "2026-09-10"
+    snapshot_sha256: "1516d5021f39044cd7a4948aa7185b38dafea87aacea11f868af2782914291d6"
+    confidence: 0.75
+    confidence_class: High
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal   # a fixed normative text, not a physical plant or standing organ
+substrate:
+  - semiotic     # the 46-article text itself; the vote record; FPIC as a circulated concept
+  - social       # the state-by-state endorsement/reversal network this card's throughputs track
+  - cognitive    # the interpretive framework (self-determination + FPIC + minimum standards)
+                # courts and lenders apply when citing it
+plasticity: rigid   # the TEXT has not been amended since 13 Sept 2007 — deliberately contrasted
+                    # with the plastic organisations elsewhere in this cluster; all the observable
+                    # change happens in the machines that take the text up, not in the text itself
+has_interiority: false   # no standing self-monitoring organ of its own; the UNPFII (est. 2000,
+                         # predates this card) and the Special Rapporteur mechanism are SEPARATE
+                         # machines with no card on disk, not this card's own internal apparatus
+actant_type: document
+mode_set:
+  - POL   # a state-sovereignty-contesting political instrument (self-determination language)
+  - LAW   # cited, and increasingly domestically legislated (Bolivia 2007, Canada 2021), as though
+          # operative law, despite its own non-binding status — the mode `double_click_error` flags
+  - ATT   # the endorsement/reversal/re-reversal dynamic is fundamentally an attachment/legitimacy
+          # campaign among states, not a technical or organisational one
+gravitational_weight: 0.72   # corpus-significant: UN DESA's own description ("the most
+                             # comprehensive international instrument on the rights of Indigenous
+                             # peoples") argues UDHR-tier reference status within its domain; held
+                             # below 0.8 because — unlike the UDHR — its own issuing body repeatedly
+                             # qualifies it as explicitly non-binding
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day   # DM-Day: a mainstream, institutionalised global reference norm operating
+                       # inside the existing UN system, not a DM-Dawn fringe proposal
+world_machine_phase: day
+pace_layer: governance
+regime: complex   # DM default; ~150 sovereign jurisdictions responding non-uniformly and
+                  # non-monotonically (see the 2023 New Zealand reversal-of-a-reversal) is
+                  # definitionally complex, not merely complicated
+machine_lifespan: 120   # [EXTRAP]: norm-instruments of this exact shape (UN General Assembly
+                        # human-rights declarations with no enforcement organ) show long
+                        # institutional-form persistence once adopted — the Universal Declaration
+                        # of Human Rights (1948) is 78 years old in 2026 and remains the base
+                        # reference of its domain with no sign of retirement; this card
+                        # extrapolates a comparable order of magnitude for UNDRIP rather than
+                        # projecting a shorter lifespan with no textual or institutional basis for
+                        # one. 19 years old as of 2026, showing continued (if non-monotonic) uptake.
+motor: push   # DM canonical: the declaration assembled from decades of independent, locally-
+             # grounded indigenous organising (Deskaheh 1923, Ratana 1925, WGIP 1982, the
+             # Indigenous Caucus) converging on one text, not one central pull-telos
+heavy_or_light: light   # no material apparatus of its own — the whole structural point of the card
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Sustained settler-state sovereignty/constitutional-supremacy objection, 2007-2016, from
+      the four no-vote states (Australia, Canada, New Zealand, United States)"
+    target_regimes: ["un-drips-self-determination-and-fpic-provisions"]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+pressure_response: absorb   # the machine's own text never changed in response to the four states'
+                            # sovereignty objections; the STATES absorbed and re-positioned around
+                            # the fixed text instead, over 2009-2016 (and New Zealand partially
+                            # reversed that absorption again in 2023) — matches `plasticity: rigid`
+geels_level: regime   # a mainstream, institutionalised UN-system reference instrument by 2016-2021
+                      # (World Bank ESS7 citation, Canadian domestic legislation), not a niche
+                      # proposal still seeking legitimacy
+
+dm_current: postmodernity   # Rao's "intelligent_ghost" pathology: substantive capacity is fully
+                            # realised (a comprehensive, internally coherent 46-article rights
+                            # framework, per UN DESA's own "most comprehensive international
+                            # instrument" description) while the enforcement "life" of ordinary
+                            # binding law is explicitly, repeatedly withdrawn by the same issuing
+                            # body's own account ("not a legally binding instrument under
+                            # international law") — see `artifact_type_in_2026` below, set to match
+                            # per the guide's own alignment note
+artifact_type_in_2026: intelligent_ghost
+# collapse_mode deliberately left UNSET — see header comment.
+
+# ---- §3.7 temporal ----
+t_emerge: 1982   # [CANON] establishment of the Working Group on Indigenous Populations — the
+                 # documented start of the UN drafting process this text emerged from, a precursor
+                 # phase under a different institutional form, not this card's own adoption date
+t_active_start: 2007   # [CANON] 13 September 2007, UN General Assembly Resolution 61/295 adoption
+t_active_end: null     # [CANON] the declaration remains the current text in 2026; no end date
+
+# ---- inputs ----
+inputs:
+  - name: "A quarter-century UN drafting process: the 1982 Working Group on Indigenous Populations,
+      the 1994 Sub-Commission approval, an eleven-session Commission on Human Rights working group,
+      and the 29 June 2006 Human Rights Council approval (30-2-12-3)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap]
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "The final version of the declaration was adopted on June 29, 2006, by the 47-member Human Rights Council (the successor body to the Commission on Human Rights), with 30 member states in favour, 2 against, 12 abstentions, and 3 absentees.", confidence: 0.75}
+      - {author: "United Nations Department of Economic and Social Affairs, Indigenous Peoples", work: "United Nations Declaration on the Rights of Indigenous Peoples", url: "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html", archive_url: "https://web.archive.org/web/20230309092953/https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html", retrieved: "2026-09-10", snapshot_sha256: "6e4322d2d410925af84f0e88262348971cef98758a2d687ff5b1a833b2862316", quoted_span: "In 1982, the Working Group on Indigenous Populations was established and was one of the six working groups overseen by the Sub-Commission on the Promotion and Protection of Human Rights, the main subsidiary body of the United Nations Commission on Human Rights (defunct 2006).", confidence: 0.75}
+
+  - name: "The Indigenous and Tribal Peoples Convention, 1989 (ILO C169) — a legally binding
+      forerunner instrument adopted by a separate UN-system body during this text's own drafting
+      window, supplying doctrinal precedent (consultation obligations, cultural-integrity
+      provisions) this declaration's drafters worked alongside"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Indigenous and Tribal Peoples Convention, 1989", url: "https://en.wikipedia.org/wiki/Indigenous_and_Tribal_Peoples_Convention,_1989", oldid: 1338281870, retrieved: "2026-09-10", snapshot_sha256: "3a37827f4137e364dc0548c2932a0d554292a9c03c3ffc152a2bcd8da70bf13b", quoted_span: "It is the major binding international convention concerning Indigenous peoples and tribal peoples, and a forerunner of the Declaration on the Rights of Indigenous Peoples.", confidence: 0.7}
+
+  - name: "Decades of indigenous-led international advocacy predating the WGIP itself: Haudenosaunee
+      Chief Deskaheh's and Māori leader T. W. Ratana's 1923-1925 appeals to the League of Nations"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "The groundwork toward this declaration began in 1923 and 1925 with the works of Haudenosaunee Chief Deskaheh and Māori religious leader T. W. Ratana, who attempted to bring attention to Canada's and New Zealand's failure to uphold treaties before the League of Nations, the precursor to the United Nations.", confidence: 0.65}
+
+# ---- outputs ----
+outputs:
+  - name: "The fixed 46-article normative text itself (UN General Assembly Resolution 61/295,
+      A/61/295), adopted 13 September 2007 and never amended since — this machine's PRIMARY
+      throughput"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum member for a normative-legal
+                      # text — the sixth consecutive §1.7.j-cluster session to log this gap
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On Thursday, September 13, 2007, the United Nations voted by a vast majority of 143 in favor (4 against, 11 abstained, and 34 absent) of the declaration.", confidence: 0.85}
+
+  - name: "The four-state, seven-year, two-stage reversal of the original no-votes: Australia (3
+      April 2009), New Zealand (19 April 2010), the United States (16 December 2010), and Canada in
+      two stages (12 November 2010, qualified 'aspirational'; May 2016, unqualified)"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]
+    quantity: 4
+    unit: "reversing states, 2009-2016 (of the original four no-votes)"
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On November 12, 2010, Canada officially endorsed the declaration but without changing its position that it was \"aspirational\".", confidence: 0.8}
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "In May 2016, Canada officially removed its objector status to UNDRIP, almost a decade after it was adopted by the General Assembly.", confidence: 0.8}
+
+  - name: "New Zealand's 24 November 2023 reversal OF its own 2010 reversal: the National-led
+      coalition's agreement to withhold binding legal effect and halt He Puapua implementation work"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On 24 November 2023, the National-led coalition agreed not to recognize the declaration as having any binding legal effect on New Zealand as part of the coalition agreement.", confidence: 0.75}
+
+  - name: "Domestic transposition into binding statute law: Canada's Bill C-15 (United Nations
+      Declaration on the Rights of Indigenous Peoples Act), royal assent 21 June 2021 — the first
+      of the four original no-vote states to legislate the declaration into domestic law"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "Bill C-15 passed Canada's senate on June 16, 2021, and received royal assent on June 21, 2021, to become law. In doing so Canada became the first of the four countries that originally voted against the UNDRIP to adopt it into law.", confidence: 0.82}
+      - {author: "Wikipedia contributors", work: "United Nations Declaration on the Rights of Indigenous Peoples Act (Canada)", url: "https://en.wikipedia.org/wiki/United_Nations_Declaration_on_the_Rights_of_Indigenous_Peoples_Act_(Canada)", oldid: 1309612384, retrieved: "2026-09-10", snapshot_sha256: "2cd65c48083909ca4b1d080e0625f8659a78f7caa1acad23b9db6b49147162cc", confidence: 0.8}
+
+  - name: "Uptake by a multilateral lender's own binding operational policy: the World Bank's August
+      2016 Environmental and Social Standard 7 (ESS7), requiring free, prior and informed CONSENT —
+      a materially higher bar than the Bank's own 2005 'broad community support' predecessor policy"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON-episode; EXTRAP-causal-link]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Free, prior and informed consent", url: "https://en.wikipedia.org/wiki/Free,_prior_and_informed_consent", oldid: 1357983497, retrieved: "2026-09-10", snapshot_sha256: "0817d5d5f169c7a99e6108cceede6f1c1e569d8019a599bbf3b9a675dd3afa6c", quoted_span: "In August 2016, the World Bank adopted its new Environmental and Social Standards, including Environmental and Social Standard 7 (ESS7) on Indigenous Peoples/Sub-Saharan African Historically Underserved Traditional Local Communities (Indigenous Peoples, \"IPs\"), which requires free prior informed consent if the project will:", confidence: 0.5}
+
+target: >-
+  Assemble, over a quarter-century UN drafting process beginning with the 1982 Working Group on
+  Indigenous Populations, a single comprehensive normative text codifying indigenous peoples' rights
+  to self-determination, culture, land, and free, prior and informed consent; secure General Assembly
+  adoption (13 September 2007, 143-4-11-34) despite four settler-state no-votes explicitly grounded in
+  sovereignty and constitutional-supremacy objections; convert those four no-votes into endorsements
+  over the following seven-to-sixteen years (Australia 2009, New Zealand 2010, the United States 2010,
+  Canada in two stages ending 2016) without ever amending the underlying text; propagate the
+  declaration's FPIC standard into other machines with material enforcement capacity the declaration
+  itself lacks (the World Bank's 2016 ESS7, Canada's own 2021 domestic statute); and continue to
+  operate, non-monotonically, into 2026 — including a 2023 New Zealand reversal of its own prior
+  reversal that this card's own dispatch brief did not anticipate.
+
+# ---- intra-era couplings (DM -> DM) ----
+couplings:
+  - id: coupling:un-drips-mutualistic-climate-cop-coordination-system
+    target_id: machine:climate-cop-coordination-system-1995    # ON DISK; DM; t_active [1995, null]
+    kind: mutualistic_coupling   # genuinely two-sided: the COP process incorporated this machine's
+                                 # FPIC/indigenous-rights language into its own binding safeguard
+                                 # architecture — the Cancún safeguards, adopted at COP16 (2010,
+                                 # decision 1/CP.16), explicitly require "respect for the knowledge
+                                 # and rights of Indigenous peoples and local communities and their
+                                 # full and effective participation," and the REDD+ literature
+                                 # documents this safeguard being read as a direct UNDRIP citation:
+                                 # "it was noted that the United Nations General Assembly had
+                                 # adopted UNDRIP, meaning that the Declaration and its FPIC
+                                 # provision applied to the negotiations" — while this machine gains,
+                                 # via that same mechanism, the closest thing to real operational
+                                 # teeth it has anywhere in the corpus: REDD+ results-based climate
+                                 # finance conditioned on documented safeguard-information-system
+                                 # compliance, a materially different form of leverage than a bare
+                                 # state endorsement
+    strength: 0.4
+    severity_scalar: 0.3
+    temporal_window: [2010, null]   # window[0]=2010 (COP16 / decision 1/CP.16, the earliest
+                                    # documented point of the mechanism) >= max(2007,1995)=2007;
+                                    # <= min(null,null)=open — passes the two-sided check; both DM,
+                                    # both still live
+    confidence: 0.45
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    causal_kind: structural
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+
+# ---- cross-era couplings (DM -> MM/LM; floor is >=1 to MM, three authored) ----
+cross_era_couplings:
+  - id: cross_era_coupling:un-drips-hostile-inheritance-westphalian-nation-state
+    target_id: machine:westphalian-nation-state-1648    # ON DISK; MM; t_active [1648, null]
+    kind: hostile_inheritance   # the STILL-FUNCTIONAL Westphalian sovereign-state order actively
+                                # blocked/taxed this machine's central self-determination and FPIC
+                                # claims for years via exactly the sovereignty-primacy objection all
+                                # four no-vote states raised (Canada: "fundamentally incompatible
+                                # with Canadian Constitution"; Australia: fear of a "right of veto
+                                # over all matters of state"; the US: rejecting "a clear universal
+                                # principle") — the older machine's core operating logic, sovereign
+                                # supremacy over domestic legal order, not a special anti-indigenous
+                                # provision, is what blocks the claim, which is the hostile_inheritance
+                                # test per guide §B.3
+    path_type: semiotic   # the mechanism is doctrinal/legal-order, not corporeal, technological or
+                          # energetic
+    temporal_window: [2007, null]   # window[0]=2007 >= max(2007,1648)=2007; <= min(null,null)=open
+                                    # — passes the two-sided check; both machines still live
+    strength: 0.6
+    severity_scalar: 0.55
+    confidence: 0.55
+    observable_signal: >-
+      All four no-vote states' own documented objections trace to sovereignty/constitutional
+      supremacy, not to the declaration's substantive content — Canada's "fundamentally incompatible
+      with Canadian Constitution," Australia's fear of a "right of veto over all matters of state,"
+      and the United States' rejection of "a clear universal principle." Canada's own first-stage
+      2010 endorsement was explicitly qualified as merely "aspirational," precisely preserving
+      sovereign primacy even while nominally endorsing. New Zealand's 2023 reversal of its own 2010
+      endorsement shows this blocking mechanism is still live, not a resolved historical episode.
+    programmer_machine_id: null
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    causal_kind: structural
+    relation_direction: target_to_source   # the BLOCKER/taxer (the Westphalian sovereign-state
+                                           # order) is the active party, and here it is the TARGET
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+
+  - id: cross_era_coupling:un-drips-adapted-inheritance-world-bank-imf
+    target_id: machine:world-bank-imf-complex-1944    # ON DISK; MM; t_active [1944, null]
+    kind: adapted_inheritance   # the STILL-FUNCTIONAL older MM Bretton Woods institution
+                                # reterritorialized its own lending-safeguard apparatus over
+                                # 1987->1991->2005->2016 to progressively track this DM machine's
+                                # own FPIC-consent language, culminating in the August 2016 ESS7
+                                # standard's shift from "consultation"/"broad community support" to
+                                # actual consent — the World Bank adapts to serve this machine's
+                                # newer normative logic, which is exactly the adapted_inheritance test
+    path_type: semiotic   # the mechanism is a policy-standard/normative-language uptake, not a
+                          # corporeal, technological or energetic one
+    temporal_window: [2016, null]   # window[0]=2016 (the ESS7 adoption date, the earliest point at
+                                    # which the mechanism is documented) >= max(2007,1944)=2007;
+                                    # <= min(null,null)=open — passes the two-sided check
+    strength: 0.55
+    severity_scalar: 0.45
+    confidence: 0.48
+    observable_signal: >-
+      The World Bank's own Indigenous Peoples policy trajectory (a 1987 first policy drafted without
+      Indigenous consultation, a 1991 Operational Directive introducing "participation," a 2005 OP
+      4.10 requiring only "broad community support," and an August 2016 ESS7 requiring actual free
+      prior informed CONSENT) tracks this machine's own FPIC standard increasingly closely over time,
+      with the sharpest tightening (consultation to consent) occurring nine years after this
+      machine's own 2007 adoption. No source consulted for this card documents an explicit Bank
+      statement crediting UNDRIP for the 2016 change, so the causal link is [EXTRAP] rather than
+      directly evidenced, but the sourced trajectory and timing are consistent with it. [EXTRAP;
+      confidence < 0.5 -> EXTRAP per P13]
+    programmer_machine_id: null   # path_type is semiotic, not technological — Castells rule N/A
+    canon_flag: '[EXTRAP]'
+    causal_kind: structural
+    relation_direction: target_to_source   # the RETERRITORIALIZING machine (the World Bank, updating
+                                           # its own apparatus to serve this newer normative logic) is
+                                           # the active party, and here it is the TARGET
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+
+  - id: cross_era_coupling:un-drips-substrate-provision-indigenous-data-sovereignty
+    target_id: machine:indigenous-data-sovereignty-class    # ON DISK; LM; t_active [2016, null]
+    kind: substrate_provision   # this STILL-FUNCTIONAL DM machine's collective self-determination
+                                # and cultural/traditional-knowledge provisions (Articles 3-4, 31)
+                                # are the standing international-human-rights-law substrate the
+                                # newer LM-Dawn peoples-level data-governance claim builds upon and
+                                # cites as antecedent — this machine does not modify itself for the
+                                # newer claim's benefit, matching the substrate_provision test
+    path_type: semiotic
+    temporal_window: [2016, null]   # window[0]=2016 (the target's own t_active_start, the earliest
+                                    # point co-liveness is possible) >= max(2007,2016)=2016;
+                                    # <= min(null,null)=open — passes the two-sided check
+    strength: 0.45
+    severity_scalar: 0.35
+    confidence: 0.4
+    observable_signal: >-
+      Domain-standard framing: Indigenous data-sovereignty literature (the CARE Principles, the LM
+      target card's own founding movements) grounds its collective-authority claim in the same
+      existing indigenous-rights instrument vocabulary this machine established at UN level
+      (self-determination, cultural/traditional-knowledge control). No source pinned to THIS card
+      independently re-verifies the CARE Principles' own primary text citing UNDRIP by name, so this
+      edge is authored on general domain-framing grounds rather than a directly quoted causal
+      statement and is flagged [EXTRAP] accordingly. [EXTRAP; confidence < 0.5 -> EXTRAP per P13]
+    programmer_machine_id: null
+    canon_flag: '[EXTRAP]'
+    causal_kind: associational
+    relation_direction: source_to_target   # the substrate PROVIDER (this machine) is the active
+                                           # party, and here it is the SOURCE (edge authored on the
+                                           # provider's own card, the documented alternative
+                                           # authoring position per guide §B.3.2)
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+
+# ---- §3.9 lineage (standalone card — no predecessor) ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+# Standalone instance card. The declaration's own drafting antecedents (WGIP 1982, ILO C169 1989)
+# are documented as inputs above, not as lineage predecessors — this is a single adopted text, not
+# a typology-break successor of an earlier card, and no earlier card for any of those antecedents
+# exists on disk regardless.
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.05   # NEAR-ZERO: the machine has no territory, physical plant, or
+                                   # operational apparatus of its own to territorialize — the whole
+                                   # structural point of the card
+delanda_coding: 0.85   # HIGH: a formally codified, numbered, 46-article legal-normative text is
+                       # about as codified (in DeLanda's sense) as a DM machine can be
+black_box_depth: 3   # UN General Assembly resolution -> Human Rights Council approval -> Working
+                     # Group / Sub-Commission drafting chain
+double_click_error: true   # the recurring POL/ATT-read-as-LAW slippage: a document its own issuing
+                           # body repeatedly and explicitly calls "not a legally binding instrument
+                           # under international law" [CANON, Wikipedia DRIP] is nonetheless
+                           # routinely cited, invoked in domestic courts, and legislated (Bolivia
+                           # 2007, Canada 2021) as though it already carried that binding force —
+                           # see the `## Tensions` telos_flow_contradiction item and the FOUNDING /
+                           # NON-BINDING BY THE ISSUING BODY'S OWN ACCOUNT paragraphs above
+opp_strength: 0.45   # MODERATE: UN DESA's own account claims near-maximal reference status ("the
+                     # most comprehensive international instrument"), but the four original
+                     # no-votes, Canada's own explicitly "aspirational" first-stage endorsement, and
+                     # New Zealand's 2023 reversal all demonstrate that viable alternative routes
+                     # (simply not adopting, or qualifying adoption, or un-adopting) remain very much
+                     # open — this is not a monopoly infrastructure with no substitute path
+dynamics_model: hybrid
+
+# ---- card-level state variables ----
+state_variables:
+  - name: opp_strength
+    value: 0.45
+    unit: fraction
+    note: "MODERATE: near-maximal reference status by the UN's own account, but four states
+      demonstrated a viable non-adoption route at the outset and one (New Zealand, 2023) has since
+      demonstrated a viable un-adoption route — see the coupling_divergence Tension above."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On 24 November 2023, the National-led coalition agreed not to recognize the declaration as having any binding legal effect on New Zealand as part of the coalition agreement.", confidence: 0.5}
+      - *src-un-desa
+    wave_source: wave1-latour
+  - name: narrative_coherence
+    value: 0.6
+    unit: fraction
+    note: "MODERATE-HIGH: a coherent, sustained framing (self-determination + FPIC + minimum
+      standards) held across the UN DESA, DRIP, and FPIC sources independently, but genuinely
+      contested from within by the same states that formally endorsed it (Canada's own 'aspirational'
+      qualifier; New Zealand's 2023 reversal)."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On November 12, 2010, Canada officially endorsed the declaration but without changing its position that it was \"aspirational\".", confidence: 0.48}
+      - *src-un-desa
+    wave_source: wave0-dm
+  - name: double_click_error
+    value: true
+    unit: bool
+    note: "The document is explicitly non-binding by its own issuing body's account yet routinely
+      cited, invoked and legislated as though it already carried binding legal force — see the
+      telos_flow_contradiction Tension and the NON-BINDING BY THE ISSUING BODY'S OWN ACCOUNT
+      paragraph above."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "As a United Nations General Assembly declaration, UNDRIP is not a legally binding instrument under international law.", confidence: 0.55}
+    wave_source: wave1-latour
+  - name: gravitational_weight
+    value: 0.72
+    unit: fraction
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "United Nations Department of Economic and Social Affairs, Indigenous Peoples", work: "United Nations Declaration on the Rights of Indigenous Peoples", url: "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html", archive_url: "https://web.archive.org/web/20230309092953/https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html", retrieved: "2026-09-10", snapshot_sha256: "6e4322d2d410925af84f0e88262348971cef98758a2d687ff5b1a833b2862316", quoted_span: "Today the Declaration is the most comprehensive international instrument on the rights of indigenous peoples.", confidence: 0.5}
+    wave_source: wave1-bryant
+  - name: machine_lifespan
+    value: 120
+    unit: years
+    note: "[EXTRAP]: norm-instrument institutional-form persistence class comparable to the UDHR
+      (78 years and counting, 2026); 19 years old and still gaining uptake as of 2026, non-
+      monotonically (see the 2023 New Zealand reversal)."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.35
+    sources:
+      - {author: "United Nations Department of Economic and Social Affairs, Indigenous Peoples", work: "United Nations Declaration on the Rights of Indigenous Peoples", url: "https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html", archive_url: "https://web.archive.org/web/20230309092953/https://www.un.org/development/desa/indigenouspeoples/declaration-on-the-rights-of-indigenous-peoples.html", retrieved: "2026-09-10", snapshot_sha256: "6e4322d2d410925af84f0e88262348971cef98758a2d687ff5b1a833b2862316", quoted_span: "The UN Declaration on the Rights of Indigenous Peoples was adopted by the General Assembly on 13 September 2007", confidence: 0.35}
+    wave_source: wave0-dm
+  - name: coordination_yield_index
+    value: 0.55
+    unit: normalized_index
+    note: "MODERATE: a text-only instrument with near-zero operational cost of its own has produced
+      a disproportionate amount of coordinated downstream output relative to that cost — a
+      multilateral lender's binding safeguard standard (World Bank ESS7, 2016), one state's domestic
+      statute (Canada, 2021), and citation across UNPFII/CESCR/CERD/HRC bodies — set against the
+      instrument's own zero enforcement/administrative apparatus."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.35
+    sources:
+      - {author: "Wikipedia contributors", work: "Free, prior and informed consent", url: "https://en.wikipedia.org/wiki/Free,_prior_and_informed_consent", oldid: 1357983497, retrieved: "2026-09-10", snapshot_sha256: "0817d5d5f169c7a99e6108cceede6f1c1e569d8019a599bbf3b9a675dd3afa6c", quoted_span: "In August 2016, the World Bank adopted its new Environmental and Social Standards, including Environmental and Social Standard 7 (ESS7) on Indigenous Peoples/Sub-Saharan African Historically Underserved Traditional Local Communities (Indigenous Peoples, \"IPs\"), which requires free prior informed consent if the project will:", confidence: 0.35}
+      - *src-wiki-drip
+    wave_source: wave0-mm
+
+# ---- phase snapshots: the adoption + the staged reversal/uptake trajectory ----
+phase_snapshots:
+  - id: snapshot:un-drips-2007-adoption
+    era: DM
+    phase: day
+    year_range: [2007, 2007]
+    year_uncertainty: 0
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.25
+        unit: fraction
+        note: "LOW at adoption: four major settler states rejecting outright, on record, undercuts
+          any claim to obligatory-passage-point status from the very first day."
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On Thursday, September 13, 2007, the United Nations voted by a vast majority of 143 in favor (4 against, 11 abstained, and 34 absent) of the declaration.", confidence: 0.5}
+        wave_source: wave1-latour
+      - name: narrative_coherence
+        value: 0.55
+        unit: fraction
+        note: "MODERATE at adoption: a coherent minimum-standards framing achieved consensus among
+          143 states, but immediately and publicly contested by the four no-votes' own stated
+          objections."
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "The Canadian Government said that while it supported the \"spirit\" of the declaration, it contained elements that were \"fundamentally incompatible with Canadian Constitution\", which includes both the Charter of Rights and Freedoms and Section 35, which enshrines aboriginal and treaty rights.", confidence: 0.45}
+        wave_source: wave0-dm
+    throughputs:
+      - name: "The 143-4-11-34 adoption vote"
+        flow_type: information
+        commodity: null
+        quantity: 143
+        unit: "states voting in favour, of 192 UN member states at the time"
+        year: 2007
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On Thursday, September 13, 2007, the United Nations voted by a vast majority of 143 in favor (4 against, 11 abstained, and 34 absent) of the declaration.", confidence: 0.85}
+          - *src-un-desa
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources: [*src-wiki-drip, *src-un-desa]
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+
+  - id: snapshot:un-drips-2009-2010-first-reversals
+    era: DM
+    phase: day
+    year_range: [2009, 2010]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.35
+        unit: fraction
+        note: "RISING: three of four no-vote states reverse (Australia 2009; New Zealand and the US
+          2010), but Canada's own first-stage endorsement is explicitly qualified 'aspirational' —
+          the reversal is real but structurally weak."
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On April 3, 2009, the Rudd Government formally endorsed the declaration.", confidence: 0.5}
+        wave_source: wave1-latour
+      - name: narrative_coherence
+        value: 0.5
+        unit: fraction
+        note: "SLIGHT DIP: the qualified nature of Canada's endorsement ('aspirational,' not a change
+          in constitutional position) introduces ambiguity into what 'endorsement' of this machine
+          actually means."
+        canon_flag: '[EXTRAP]'
+        confidence: 0.42
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On November 12, 2010, Canada officially endorsed the declaration but without changing its position that it was \"aspirational\".", confidence: 0.42}
+        wave_source: wave0-dm
+    throughputs:
+      - name: "Three of four no-vote states formally endorse: Australia (3 Apr 2009), New Zealand
+          (19 Apr 2010), the United States (16 Dec 2010); Canada endorses but explicitly qualified
+          as 'aspirational' (12 Nov 2010)"
+        flow_type: information
+        commodity: null
+        quantity: 4
+        unit: "states endorsing (3 unqualified, 1 qualified), 2009-2010"
+        year: 2010
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On December 16, 2010, President Obama declared that the United States would \"lend its support\" to the declaration.", confidence: 0.78}
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources: [*src-wiki-drip]
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+
+  - id: snapshot:un-drips-2016-2021-full-endorsement-and-domestic-law
+    era: DM
+    phase: day
+    year_range: [2016, 2021]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.5
+        unit: fraction
+        note: "PEAK (to date): Canada's own second-stage, unqualified 2016 endorsement ('a full
+          supporter... without qualification') plus the World Bank's own 2016 ESS7 consent
+          requirement plus Canada's own 2021 domestic statute (Bill C-15) together mark the
+          machine's strongest documented uptake period."
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "We are now a full supporter of the declaration, without qualification.", confidence: 0.5}
+          - *src-wiki-canada-act
+        wave_source: wave1-latour
+      - name: narrative_coherence
+        value: 0.65
+        unit: fraction
+        note: "PEAK (to date): coherent uptake accelerating across an independent multilateral
+          lender's own safeguard policy and a state's own domestic statute simultaneously."
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Free, prior and informed consent", url: "https://en.wikipedia.org/wiki/Free,_prior_and_informed_consent", oldid: 1357983497, retrieved: "2026-09-10", snapshot_sha256: "0817d5d5f169c7a99e6108cceede6f1c1e569d8019a599bbf3b9a675dd3afa6c", quoted_span: "In August 2016, the World Bank adopted its new Environmental and Social Standards, including Environmental and Social Standard 7 (ESS7) on Indigenous Peoples/Sub-Saharan African Historically Underserved Traditional Local Communities (Indigenous Peoples, \"IPs\"), which requires free prior informed consent if the project will:", confidence: 0.45}
+        wave_source: wave0-dm
+    throughputs:
+      - name: "Canada's unqualified full endorsement (2016) and domestic statute incorporation
+          (Bill C-15, royal assent 21 June 2021)"
+        flow_type: information
+        commodity: null
+        quantity: 1
+        unit: "state legislating the declaration into domestic statute law (first of the original
+          four no-votes)"
+        year: 2021
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "In doing so Canada became the first of the four countries that originally voted against the UNDRIP to adopt it into law.", confidence: 0.82}
+          - *src-wiki-canada-act
+      - name: "World Bank Environmental and Social Standard 7 (ESS7), requiring free prior informed
+          consent"
+        flow_type: information
+        commodity: null
+        quantity: null
+        unit: null
+        year: 2016
+        is_flow: false
+        canon_flag: '[CANON-episode; EXTRAP-causal-link]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On December 3, 2020, Bill C-15, the United Nations Declaration on the Rights of Indigenous Peoples Act, was introduced to the House of Commons by the Minister of Justice David Lametti that would bring Canadian law into alignment with the UN resolution.", confidence: 0.5}
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.6
+    sources: [*src-wiki-drip, *src-wiki-fpic, *src-wiki-canada-act]
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation
+
+  - id: snapshot:un-drips-2023-partial-retreat
+    era: DM
+    phase: day
+    year_range: [2023, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.42
+        unit: fraction
+        note: "SLIGHT RETREAT from the 2016-2021 peak: New Zealand's own 24 Nov 2023 coalition
+          agreement to withhold binding legal effect demonstrates the 'obligatory' reading of this
+          machine's status is not secure even among states that formally endorsed it thirteen years
+          earlier."
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.48
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On 24 November 2023, the National-led coalition agreed not to recognize the declaration as having any binding legal effect on New Zealand as part of the coalition agreement.", confidence: 0.48}
+        wave_source: wave1-latour
+      - name: narrative_coherence
+        value: 0.55
+        unit: fraction
+        note: "DIP: the 2023 New Zealand reversal-of-a-reversal is a documented, public contradiction
+          of the 'endorsement is durable' narrative this machine's uptake had, until then, seemed to
+          support."
+        canon_flag: '[EXTRAP]'
+        confidence: 0.42
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "This coalition government also agreed to stop all work on He Puapua, which is a report on implementing the goals of UNDRIP in New Zealand.", confidence: 0.42}
+        wave_source: wave0-dm
+    throughputs:
+      - name: "New Zealand's National-led coalition agreement (24 Nov 2023) withholding binding legal
+          effect and halting He Puapua implementation work"
+        flow_type: information
+        commodity: null
+        quantity: 1
+        unit: "state formally reversing a prior formal endorsement"
+        year: 2023
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Declaration on the Rights of Indigenous Peoples", url: "https://en.wikipedia.org/wiki/Declaration_on_the_Rights_of_Indigenous_Peoples", oldid: 1371011010, retrieved: "2026-09-10", snapshot_sha256: "06c3c3d6a7b967920a63f850515c4fdc399dde721631b4a59558b1c568b29dd5", quoted_span: "On 24 November 2023, the National-led coalition agreed not to recognize the declaration as having any binding legal effect on New Zealand as part of the coalition agreement.", confidence: 0.75}
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.55
+    sources: [*src-wiki-drip]
+    wave_source: session-3ab-1.7.j-subaltern-resistance-liberation

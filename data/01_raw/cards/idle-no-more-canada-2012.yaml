@@ -1,0 +1,1052 @@
+# Machine Card — Idle No More (Canada, 2012-present)
+# Bucket: session 3.ab, cluster §1.7.j Subaltern / resistance / liberation. Fifth and last card
+#   this session; the session's LM card.
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named, dated movement) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "Indigenous-led decentralized direct-action network" class
+#   card exists on disk to point at (machine:indigenous-data-sovereignty-class and
+#   machine:extinction-rebellion-network-class are near neighbours, not this movement's class);
+#   per the live patch, an instance with no class card sets class_card:false,
+#   class_parent_id:null rather than authoring a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1 LM machine, §B.3,
+#   §B.3.1, §B.3.2, §B.4.1, §B.13, §B.14.
+# LM hard invariants: motor=null; regime=chaotic; parent_machine=LM; >=3 cross_era_couplings, all
+#   windows opening at or after 2012 (this machine's t_active_start); every field carries an
+#   EXTRAP component; calibration suppressed (Wave 7 Tetlock).
+# Structural model: data/01_raw/cards/extinction-rebellion-network-class.yaml (closest LM
+#   network-form shape on disk — same decentralized "anyone may act in the name of" architecture,
+#   same [EXTRAP]-marking discipline) and data/01_raw/cards/indigenous-data-sovereignty-class.yaml
+#   (LM, Indigenous, on disk). Read against this session's own
+#   data/01_raw/cards/american-indian-movement-aim-1968.yaml (MM, on disk) — the whole structural
+#   point of THIS card is the contrast: AIM is an organisation (chapters, a Legal Rights Center, a
+#   1993 split into two named successor bodies with a Grand Governing Council); this machine has no
+#   membership roll, no central command, no headquarters, and propagates through teach-ins, round
+#   dances and hashtag diffusion rather than continuous organisational operation.
+# Round-trip tested:
+#   uv run python -c "import yaml; from prime_radiant.schema import Machine; \
+#   m = Machine(**yaml.safe_load(open('data/01_raw/cards/idle-no-more-canada-2012.yaml'))); \
+#   print('OK', m.id)"
+#
+# DISCREPANCY FOUND THIS SESSION (flagged per instruction; not silently reconciled): the Idle No
+#   More Wikipedia article is internally inconsistent about its own founding month. The infobox
+#   states "Formation: November 2012" and the History section gives a specific, dated event —
+#   "initiated by activists Nina Wilson, Sheelah McLean, Sylvia McAdam Saysewahum, and Jessica
+#   Gordon in November 2012, during a teach-in at Station 20 West in Saskatoon called 'Idle No
+#   More'" — while the article's own lead paragraph instead states "founded in December 2012 by
+#   four women". This card follows the more specific, dated claim (the named Saskatoon teach-in,
+#   November 2012) over the looser lead-paragraph phrasing, per the same "prefer the more specific,
+#   dated source" discipline machine:american-indian-movement-aim-1968 applied this session. Both
+#   readings agree on the year (2012), which is what t_active_start below records; the
+#   month-level inconsistency is recorded here rather than silently resolved.
+#
+# DISPATCH-LEAD VERIFICATION: the dispatch brief's unverified leads are checked against fetched
+#   sources below. (1) "Founded late 2012 in Saskatchewan by four women" — CONFIRMED (Saskatoon,
+#   Saskatchewan; four women; see above for the November/December month discrepancy).
+#   (2) "in response to an omnibus budget bill (commonly cited as Bill C-45)" — CONFIRMED, and more
+#   precisely: the formal short title is the Jobs and Growth Act, 2012; no dedicated Wikipedia
+#   article exists for the bill itself (a direct `--wikipedia "Bill C-45 (Canada)"` fetch returned
+#   no such page), so this card cites the bill's content and effects through the Idle No More and
+#   First Nations in Canada articles, which both describe it directly. (3) "round dances in
+#   shopping malls" — CONFIRMED with specific malls and dates (Cornwall Centre, Regina; West
+#   Edmonton Mall; Rideau Centre, Ottawa; St. Vital Centre, Winnipeg; Midtown Plaza, Saskatoon;
+#   spreading internationally to the Mall of America, Minnesota). (4) "Chief Theresa Spence's
+#   hunger strike (whether that is Idle No More's own action or a parallel one is for the sources
+#   to say)" — the sources say PARALLEL, not organised by Idle No More: "The protests were timed to
+#   coincide with the announcement that Chief Theresa Spence of Attawapiskat was launching a liquid
+#   diet" [Wikipedia, Idle No More] — timed alongside, not organised by, the four founders; Spence
+#   was never one of the four founders and made her own separate decisions throughout (rejecting
+#   the January 24, 2013 meeting date on her own terms; later rejecting the January 11 meeting
+#   invitation over the Governor General's non-attendance). (5) "a January 2013 national day of
+#   action" — CONFIRMED, and this card records TWO distinct national days of action: December 10,
+#   2012 (coinciding with Amnesty International's Human Rights Day) and January 11, 2013 (the day
+#   of the Harper-AFN meeting, with an estimated 3,000 demonstrators on Parliament Hill alone).
+#   (6) "continuing episodic activity since" — CONFIRMED and specifically dated: the fetched Idle No
+#   More article itself records "In March 2026, there was a proposed revival of the Idle No More
+#   movement, in response to the Canadian government's Bill C-5" — direct, dated evidence of the
+#   network's episodic-reactivation pattern up to the point of this session's own retrieval date.
+#
+# COMMODITY-ENUM GAP: this card's throughputs recur into the same gap this session's siblings
+#   already logged (no Commodity member for a person/founder input, nor for a generic modern
+#   currency/donation capital flow) — not re-reported as new below; see
+#   machine:black-panther-party-1966's header for the single standing log entry.
+#
+# ATTEMPTED-AND-DROPPED SOURCE: `scripts/snapshot_sources.py --wikipedia "Round dance"` resolves to
+#   the ballroom/social-dance article (choreographed Latin/smooth-style ballroom dancing), NOT the
+#   Indigenous round dance / friendship dance tradition the flash mobs below actually perform. No
+#   dedicated Wikipedia article for the Indigenous round dance tradition was found this session;
+#   this card does not cite the ballroom-dance article for any claim and relies instead on the Idle
+#   No More article's own direct description of the flash-mob events.
+
+id: machine:idle-no-more-canada-2012
+name: "Idle No More (Canada), 2012-present"
+
+description: |
+  DISTINCT FROM machine:american-indian-movement-aim-1968 [MM, on disk, session sibling]: this is
+  the central structural contrast this card exists to make legible. AIM is an ORGANISATION — it has
+  named chapters, a Legal Rights Center, an Indian Health Board, a job-training program, survival
+  schools, and, since 1993, two rival successor bodies each with its own leadership (the Grand
+  Governing Council; the International Confederation of Autonomous Chapters) that can be disavowed,
+  split, or reunified because there is a "them" to do the disavowing. THIS machine has no membership
+  roll, no dues, no office, no elected leadership, and no single organisation that can speak for it
+  even in principle — its own founders' January 2013 press release states plainly: "As a grassroots
+  movement, clearly no political organization speaks for Idle No More" [Wikipedia, Idle No More,
+  retrieved 2026-09-10]. It propagates instead through teach-ins, flash-mob round dances, and
+  hashtag-coordinated diffusion — a form that can go dormant for years and reactivate under the same
+  name with an entirely different set of organisers, which is exactly what the sourced March 2026
+  revival (see header) demonstrates and AIM's continuous, named institutional life does not.
+
+  DISTINCT FROM machine:un-drips-indigenous-2007 [DM, on disk]: UNDRIPS is a single, dated juridical
+  artefact — one UN General Assembly resolution (61/295, adopted 13 September 2007) that exists
+  continuously as one fixed text, amendable only by further international instruments. THIS machine
+  is not a text and produced no comparable instrument of its own; it is a decentralized, embodied,
+  episodic mobilization — flash mobs, blockades, a hunger strike by a figure outside its founding
+  group — whose "vision and goals" statement is itself explicitly non-binding and revisable
+  (published as a January 10, 2013 press release, not a ratified declaration). Where UNDRIPS acts by
+  being CITED, this machine acts by being ENACTED, repeatedly, by different people, in different
+  years, against different bills.
+
+  DISTINCT FROM machine:indigenous-data-sovereignty-class [LM, on disk]: the closest LM structural
+  analog on disk — both are decentralized, Indigenous-led forms asserting COLLECTIVE, peoples-level
+  authority against an administrative apparatus built around individual consent or citizenship. But
+  the two operate in entirely different registers. Indigenous data sovereignty is enacted through a
+  METADATA AND POLICY LAYER — CARE Principles, OCAP, Traditional Knowledge Labels attached to
+  records, biobanks, and corpora — a governance claim over information infrastructure that a data
+  repository or an AI lab can technically implement or violate. THIS machine has no metadata layer
+  and no policy standard of its own at all; its claim is enacted entirely through EMBODIED PUBLIC
+  MOBILIZATION over land, water and treaty law — round dances inside shopping malls, blockades of
+  rail lines and border crossings, a hunger strike on Victoria Island near Parliament Hill. Neither
+  machine could substitute for the other's mechanism.
+
+  DISTINCT FROM machine:extinction-rebellion-network-class [LM, on disk]: the closest LM NETWORK-FORM
+  analog on disk — both are leaderless, "anyone who adopts the shared framework may act in its name"
+  coordination forms that replicated rapidly through open, forkable local chapters rather than
+  central command. But their core mechanisms diverge sharply. XR's self-organizing-system doctrine
+  explicitly ENGINEERS mass arrest at a Chenoweth-style 3.5%-mobilization cascade threshold — arrest
+  is the deliberate, doctrinally stated load-bearing throughput of its theory of change. THIS
+  machine's repertoire (round-dance flash mobs, highway and rail blockades, a hunger strike
+  undertaken by someone outside its founding group) was never framed around courting arrest at
+  scale, and no source fetched this session documents an explicit arrest-threshold theory of change
+  anywhere in Idle No More's own founding materials — its theory of change runs through visible
+  spectacle and treaty-rights framing, not custodial confrontation.
+
+  OVERVIEW AND FOUNDING. [CANON] "Idle No More is an ongoing protest movement, founded in December
+  2012 by four women: three First Nations women and one non-Native ally." [Wikipedia, Idle No More,
+  retrieved 2026-09-10] "It is a grassroots movement among the Indigenous peoples in Canada
+  comprising the First Nations, Métis and Inuit peoples and their non-Indigenous supporters in
+  Canada, and to a lesser extent, internationally." [Wikipedia, Idle No More, retrieved 2026-09-10]
+  The dedicated History section gives the more specific founding event this card follows (see
+  DISCREPANCY note above): [CANON] "The movement was initiated by activists Nina Wilson, Sheelah
+  McLean, Sylvia McAdam Saysewahum, and Jessica Gordon in November 2012, during a teach-in at
+  Station 20 West in Saskatoon called 'Idle No More', held in response to the Harper government's
+  introduction of the Jobs and Growth Act (Bill C-45)." [Wikipedia, Idle No More, retrieved
+  2026-09-10] One of the four founders stated the movement's own generational framing directly:
+  [CANON] "Sylvia McAdam, an author and educator from the Nehiyaw (Cree) Nation, stated that 'one of
+  our strongest motivations is our children. We want them to witness that we weren't silent about
+  Bill C-45'." [Wikipedia, Idle No More, retrieved 2026-09-10] The same founder later distanced the
+  movement from its own more disruptive tactics: [CANON] "Sylvia McAdam, a co-founder of the
+  movement, has said that she does not condone the rail or road blockade tactics that some
+  demonstrators have used, and has spoken in support of peaceful protest 'within the legal
+  boundaries'." [Wikipedia, Idle No More, retrieved 2026-09-10] — direct evidence that no single
+  founder controls what happens under the Idle No More name, a load-bearing fact for
+  `capture_resistance_index` below.
+
+  THE GRIEVANCE: BILL C-45. [CANON] "A reaction to alleged legislative abuses of Indigenous treaty
+  rights by then Prime Minister Stephen Harper and the Conservative federal government, the movement
+  takes particular issue with the omnibus bill Jobs and Growth Act (Bill C-45)." [Wikipedia, Idle No
+  More, retrieved 2026-09-10] The specific mechanism is independently corroborated: [CANON] "Bill
+  C-45 overhauled the Navigable Waters Protection Act (NWPA) of 1882, renaming it the Navigation
+  Protection Act (NPA)... Under the new NPA, the approval process would only be required for
+  development around one of a vastly circumscribed list of waterways set by the Minister of
+  Transportation. Many of the newly deregulated waterways passed through traditional First Nations
+  land." [Wikipedia, Idle No More, retrieved 2026-09-10] The First Nations in Canada article
+  independently corroborates the founding-grievance chain in nearly identical terms: [CANON] "The
+  Idle No More protest movement originated among the Aboriginals in Canada and their non-Aboriginal
+  supporters in Canada, and to a lesser extent, internationally. It consisted of a number of
+  political actions worldwide, inspired in part by the hunger strike of Attawapiskat First Nation
+  Chief Theresa Spence and further coordinated via social media. A reaction to alleged abuses of
+  Indigenous treaty rights by the federal government, the movement took particular issue with the
+  omnibus bill Bill C-45." [Wikipedia, First Nations in Canada, retrieved 2026-09-10]
+
+  VISION AND GOALS. [CANON] "The founders of Idle No More outlined the vision and goals of the
+  movement in a January 10, 2013 press release... The Vision [...] revolves around Indigenous Ways
+  of Knowing rooted in Indigenous Sovereignty to protect water, air, land and all creation for
+  future generations." [Wikipedia, Idle No More, retrieved 2026-09-10] By early January the demand
+  had narrowed to a specific structural claim: [CANON] "As of January 4, 2013, the main goals have
+  been narrowed down to (1) the establishment of a nation-to-nation relationship between First
+  Nations and the Government of Canada, rather than a relationship as defined in the Indian Act to
+  address issues and (2) social and environmental sustainability." [Wikipedia, Idle No More,
+  retrieved 2026-09-10]
+
+  THERESA SPENCE'S PARALLEL HUNGER STRIKE. [CANON] "On 11 December 2012 Spence declared a hunger
+  strike. Her hunger strike consisted of a liquid diet of lemon water, medicinal teas, and fish
+  broth." [Wikipedia, Theresa Spence, retrieved 2026-09-10] "The protests were timed to coincide
+  with the announcement that Chief Theresa Spence of Attawapiskat was launching a liquid diet to
+  demand a meeting with Prime Minister Harper and the Governor General of Canada to discuss
+  Aboriginal rights." [Wikipedia, Idle No More, retrieved 2026-09-10] Spence's own protest was
+  independently framed and independently ended, on her own terms: [CANON] "Chief Spence ended her
+  6-week hunger strike on January 24, 2013." [Wikipedia, Theresa Spence, retrieved 2026-09-10] and
+  "Spence's spokesperson stated that the hunger strike would not stop and could continue after
+  January 11" — a decision made on Spence's own initiative, not Idle No More's. [Wikipedia, Theresa
+  Spence, retrieved 2026-09-10]
+
+  ROUND-DANCE FLASH MOBS AND NATIONAL DAYS OF ACTION. [CANON] "The use of flash mobs performing round
+  dances in shopping malls became a recurring theme of the protest during the pre- and post-Christmas
+  shopping season in 2012. On December 17 a flash mob performed a round dance at the Cornwall Centre
+  shopping mall in Regina. The following day a similar flash mob round dance occurred at West
+  Edmonton Mall." [Wikipedia, Idle No More, retrieved 2026-09-10] "The group executed their second
+  round dance flash mob in Saskatchewan on December 20, this time at Midtown Plaza in Saskatoon. Two
+  thousand people filled the upper and lower levels of the mall." [Wikipedia, Idle No More, retrieved
+  2026-09-10] The first national day of action followed the founding teach-ins directly: [CANON]
+  "This led to a series of teach-ins, rallies and protests that were planned by the founders in a
+  National Day Of Action on Dec 10 which coincided with Amnesty International's Human Rights Day."
+  [Wikipedia, Idle No More, retrieved 2026-09-10] Disruptive tactics accompanied the flash mobs:
+  [CANON] "Members of the Sandy Bay First Nation in Manitoba blocked the Trans-Canada Highway on
+  December 15, 2012." [Wikipedia, Idle No More, retrieved 2026-09-10] and "a group believed to be
+  involved with Idle No More blocked the Canadian National main railway line between the country's
+  two largest cities of Toronto and Montreal at a point near Belleville, Ontario for approximately
+  three hours." [Wikipedia, Idle No More, retrieved 2026-09-10] "On January 5, 2013, protests shut
+  down multiple border crossings throughout Canada, including Blue Water Bridge in Sarnia, Ontario,
+  International Bridge in Cornwall, Ontario, the Peace Arch crossing in Surrey, B.C." [Wikipedia,
+  Idle No More, retrieved 2026-09-10] The second national day of action is this card's clearest,
+  most concretely quantified mobilization event: [CANON] "On January 11, 2013, thousands of people
+  participated in Idle No More demonstrations in all regions of Canada." [Wikipedia, Idle No More,
+  retrieved 2026-09-10] "The day of the meeting, members of the Idle No More movement organized
+  protests on Parliament Hill (drawing an estimated 3000 demonstrators), and in cities across
+  Canada." [Wikipedia, Idle No More, retrieved 2026-09-10]
+
+  DIFFUSION VIA SOCIAL MEDIA. [CANON] "inspired in part by the liquid diet hunger strike of
+  Attawapiskat Chief Theresa Spence and further coordinated via social media." [Wikipedia, Idle No
+  More, retrieved 2026-09-10] The mechanism is independently documented by an academic framing
+  analysis of Canadian press coverage: "Using Canada's #IdleNoMore movement as a case, this study
+  uses framing theory to better understand how traditional media are representing activism borne of
+  social media such as Twitter... Emergent frames show that hashtag activism as a catalyst for a
+  social movement was embraced as a theme by one of the publications, therefore helping to legitimize
+  the role of social media tools such as Twitter." [Moscato, "Media Portrayals of Hashtag Activism: A
+  Framing Analysis of Canada's #Idlenomore Movement", Media and Communication 4(2), 2016, retrieved
+  2026-09-10] By December 27, 2012 the protest count had already scaled rapidly: [CANON] "On December
+  27 an online source reported that there had been 100 protests in Canada to date" and "there had
+  been 30 Idle No More protests in the United States, and solidarity protests in Stockholm, Sweden,
+  London, UK, Berlin, Germany, Auckland, New Zealand, and Cairo, Egypt." [Wikipedia, Idle No More,
+  retrieved 2026-09-10]
+
+  THE JANUARY 11, 2013 MEETING AND ITS LIMITS. [CANON] "On January 4, 2013, Prime Minister Harper
+  announced a meeting with a delegation of First Nation leaders coordinated by the Assembly of First
+  Nations (AFN)... His statement announcing the meeting made no mention of Idle No More." [Wikipedia,
+  Idle No More, retrieved 2026-09-10] The AFN's own institutional leadership moved to use the
+  movement's momentum for its own negotiating position, distinct from and not accountable to the
+  founders: [CANON] "By early January 2013, Shawn Atleo, leader of the Assembly of First Nations, and
+  other Chiefs, were beginning to 'use the protests' momentum to press Ottawa on treaty rights and
+  improved living standards.'" [Wikipedia, Idle No More, retrieved 2026-09-10] The meeting's own
+  outcome was explicitly modest, not the demanded nation-to-nation restructuring: [CANON] "Matthew
+  Coon Come, a former AFN National Chief... stated after the meeting that the 'prime minister had
+  moved a couple of posts forward,' furthering discussions on treaty process and specific land
+  claims." [Wikipedia, Idle No More, retrieved 2026-09-10]
+
+  THE 2026 REVIVAL. [CANON] "In March 2026, there was a proposed revival of the Idle No More
+  movement, in response to the Canadian government's Bill C-5. Scott McLeod, the Lake Huron regional
+  chief for the Anishinabek Nation, was particularly vocal in criticizing the legislation."
+  [Wikipedia, Idle No More, retrieved 2026-09-10] — direct, dated evidence of the reactivation
+  pattern this card's `proletarianization_risk` and `machine_lifespan` reasoning rests on: a new
+  named spokesperson, wholly outside the four founders, invoking the same name against a new
+  legislative provocation fourteen years later.
+
+  [STUB-commodity-enum-gap]: see header.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:hudsons-bay-company-1670 was considered and declined. HBC's 1670 royal
+  charter over Rupert's Land, and the Crown's 1869 acquisition of that territory from HBC without any
+  Indigenous party to the transaction, are a genuinely deep historical root of the unilateral
+  Crown-land-title logic Bill C-45 exercises in miniature — but the connection runs through the
+  Canadian federal Crown as an intermediary, not directly between HBC and this machine. No source
+  fetched this session documents a DIRECT dyadic relation between Idle No More and HBC specifically
+  (as opposed to a shared, triangulated historical antecedent), and authoring the edge on HBC would
+  overclaim a link this session did not source.
+
+  A coupling to machine:community-land-trust-class was considered and declined for the same reason
+  machine:american-indian-movement-aim-1968's own card declined it: a community land trust is a legal
+  PROPERTY vehicle operating within existing property law, whereas this machine's claim is to a
+  treaty-based, nation-to-nation relationship that property law does not encode.
+
+  # DECLINED CROSS-ERA COUPLINGS (mechanism-uniqueness check per session addenda)
+  machine:westphalian-nation-state-1648 already carries a `hostile_inheritance` edge from
+  machine:un-drips-indigenous-2007 this session, whose mechanism is UNDRIPS's abstract international-
+  law claim being resisted by state-sovereignty doctrine in general. This card's own edge to the same
+  target below rests on a genuinely different, more concrete mechanism — a single, named, dated 2012
+  Canadian omnibus bill unilaterally stripping consultation requirements from a specific list of
+  named waterways crossing specific First Nations reserve land — and is authored, not declined; noted
+  here so the distinction is explicit rather than assumed.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: "the January 11, 2013 Harper-AFN meeting, no dedicated on-disk card"
+    claim: The founders' own January 4, 2013 narrowed demand was structural — "the establishment of
+      a nation-to-nation relationship between First Nations and the Government of Canada, rather
+      than a relationship as defined in the Indian Act" — but the actual throughput the mobilization
+      produced was a single ceremonial meeting whose most positive assessment, from a former AFN
+      National Chief, was that "the prime minister had moved a couple of posts forward," continuing
+      discussions rather than restructuring the relationship the Indian Act itself defines.
+    rupture_signal: Federal legislation or a negotiated framework formally replacing the Indian Act's
+      governing relationship with a nation-to-nation instrument, as opposed to continued reliance on
+      the same Indian Act administrative frame the January 4 demand named as the problem.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: machine:x-twitter-public-discourse-2006
+    claim: The movement's own reach and coordination speed — from a single Saskatoon teach-in to
+      100+ Canadian protests, 30+ US protests, and solidarity actions on four continents within
+      roughly six weeks — depended on hashtag diffusion the movement does not own or control, as the
+      Moscato (2016) framing analysis documents; the same substrate that carried the movement's
+      reach in 2012-13 has since undergone algorithmic and ownership changes broadly documented as
+      hostile to activist content, a dependency the movement never had to negotiate or pay for and
+      cannot secure against withdrawal.
+    rupture_signal: A measurable, sustained decline in impressions/reach for Idle No More-linked
+      hashtags and accounts following platform algorithm or ownership changes, or documented
+      suspension/throttling of Idle No More-linked accounts, versus the movement's 2012-13
+      hashtag-driven scaling.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: "the Assembly of First Nations' institutional leadership, no dedicated on-disk
+      card"
+    claim: The founders' own self-description insists "no political organization speaks for Idle No
+      More," but the AFN's own national chief and other Chiefs moved within weeks to "use the
+      protests' momentum to press Ottawa on treaty rights" through the AFN's own institutional
+      channel — an organisation the movement never delegated authority to using the movement's own
+      energy for its own separate negotiating position, exactly the premise the founders' statement
+      denies.
+    rupture_signal: A formal statement from Idle No More's founding cohort endorsing or repudiating
+      the AFN's use of the movement's name or momentum in a specific negotiation, as opposed to the
+      current (as of this card's retrieval) silence on the relationship between the two.
+    phase: latent
+  - kind: zombie_load_bearing
+    counterparty: "Chief Theresa Spence's 2012-13 hunger strike, no dedicated on-disk card"
+    claim: The movement's own popular founding narrative remains anchored to Theresa Spence's hunger
+      strike — "inspired in part by the liquid diet hunger strike of Attawapiskat Chief Theresa
+      Spence" per the First Nations in Canada article's own summary — even though Spence was not one
+      of the four founders, never joined the founding teach-in, and made every major decision about
+      her own protest (its start date, its refusal of the January 24 meeting date, its end date) on
+      her own initiative and outside the founders' control. The symbolically load-bearing origin
+      story and the movement's actual decentralized, founder-led operational reality are two
+      different things held together mainly by the coincidence of timing.
+    rupture_signal: A widely cited retrospective account (academic, journalistic, or from the
+      founders themselves) explicitly separating Idle No More's own organisational history from
+      Theresa Spence's hunger strike as two distinct, only loosely coordinated actions, as opposed to
+      the continued conflation visible in most summary accounts as of this card's retrieval.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ab-1.7.j
+canon_flag: "[CANON-history; EXTRAP-LM-framing]"
+schema_version: v0.1
+confidence: 0.5
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Idle No More"
+    url: "https://en.wikipedia.org/wiki/Idle_No_More"
+    oldid: 1372792002
+    retrieved: "2026-09-10"
+    snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Theresa Spence"
+    url: "https://en.wikipedia.org/wiki/Theresa_Spence"
+    oldid: 1372148256
+    retrieved: "2026-09-10"
+    snapshot_sha256: "a51bdfdc481938dde4ff5eb2bbfb9e27cf6c182bcdf09da40ccf7246980a76e9"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "First Nations in Canada"
+    url: "https://en.wikipedia.org/wiki/First_Nations_in_Canada"
+    oldid: 1368976919
+    retrieved: "2026-09-10"
+    snapshot_sha256: "42bb53dfb34ab2bcb020a62acb6c0534153a80833f0e45e26b05a0d0fe9f8449"
+    confidence_class: High
+    confidence: 0.7
+  - author: "Wikipedia contributors"
+    work: "Indigenous peoples in Canada"
+    url: "https://en.wikipedia.org/wiki/Indigenous_peoples_in_Canada"
+    oldid: 1367398301
+    retrieved: "2026-09-10"
+    snapshot_sha256: "4acc8823148406907a4b6b4f8e88b506fb8c80ffd425082b364e7e61a97ec172"
+    confidence_class: High
+    confidence: 0.7
+    notes: "General background on the Indian Act (1876) and the settler-colonial administrative
+      apparatus this movement organizes against; not cited for headline dated facts specific to
+      Idle No More."
+  - author: "Wikipedia contributors"
+    work: "Truth and Reconciliation Commission of Canada"
+    url: "https://en.wikipedia.org/wiki/Truth_and_Reconciliation_Commission_of_Canada"
+    oldid: 1368549801
+    retrieved: "2026-09-10"
+    snapshot_sha256: "673dd088e49db1e596886ea51cedef57be4641dbb7f28c57ea4d80d3e98ee036"
+    confidence_class: High
+    confidence: 0.7
+    notes: "General background: the TRC (2008-2015) ran contemporaneously with Idle No More
+      (2012-13) as a parallel, institutional-juridical channel addressing the same underlying
+      settler-colonial history; not cited for headline dated facts specific to Idle No More."
+  - author: "Wikipedia contributors"
+    work: "Omnibus bill"
+    url: "https://en.wikipedia.org/wiki/Omnibus_bill"
+    oldid: 1344310562
+    retrieved: "2026-09-10"
+    snapshot_sha256: "323d68b290aeb36644c90f8b828cebc50f02f7e257a5bbb98ace1eded76a2086"
+    confidence_class: Medium
+    confidence: 0.55
+    notes: "General background on the omnibus-bill legislative form Bill C-45 instantiates; not
+      cited for any dated fact specific to Bill C-45 or Idle No More."
+  - author: "Moscato, Derek"
+    work: "Media Portrayals of Hashtag Activism: A Framing Analysis of Canada's #Idlenomore
+      Movement"
+    year: 2016
+    doi: "10.17645/mac.v4i2.416"
+    url: "https://doi.org/10.17645/mac.v4i2.416"
+    retrieved: "2026-09-10"
+    snapshot_sha256: "44bc62fbdd15fe78897d65508ebbc4dc27732fe2c9b28582d8c46c37bac7ea09"
+    confidence_class: High
+    confidence: 0.75
+    notes: "Peer-reviewed academic source (Media and Communication 4(2), 2016), independently
+      documenting the hashtag-activism/Twitter diffusion mechanism this card's substrate_provision
+      cross-era coupling to machine:x-twitter-public-discourse-2006 relies on."
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal              # defined by the shared name, the open framework any local
+                                       # group may adopt, and the hashtag/teach-in/round-dance
+                                       # repertoire — not by any office, charter, or physical plant
+                                       # of its own; matches machine:extinction-rebellion-network-
+                                       # class's identical reasoning for the same network-form
+substrate:
+  - social                            # decentralized, forkable local-chapter/participant network;
+                                       # "no political organization speaks for Idle No More"
+  - semiotic                          # the January 10, 2013 vision/goals press release; the
+                                       # #IdleNoMore hashtag; the Twenty-Point-style narrowed
+                                       # January 4, 2013 demand
+  - cognitive                         # treaty-rights framing, the specific Bill C-45/NWPA-to-NPA
+                                       # legal-mechanism literacy the founders' materials convey
+  - corporeal                         # the disruptive act is embodied throughout: round-dance flash
+                                       # mobs inside physical shopping malls, highway and rail
+                                       # blockades, border-crossing shutdowns, a hunger strike on
+                                       # Victoria Island
+plasticity: plastic                   # reorganised repeatedly without a substrate break: a single
+                                       # Saskatoon teach-in (Nov 2012) -> national flash-mob/
+                                       # blockade wave (Dec 2012-Jan 2013) -> diffuse, low-visibility
+                                       # persistence (2013-2025) -> a dated 2026 reactivation under
+                                       # new, non-founding spokespeople against a new bill
+has_interiority: true                 # extensive self-documentation: the founders' own January 10,
+                                       # 2013 vision/goals press release, the further January 4, 2013
+                                       # narrowed-demand statement, and individual founders' own
+                                       # public statements distancing the movement from specific
+                                       # tactics (McAdam on blockades) — self-monitoring of what the
+                                       # name does and does not stand for, without a central office
+actant_type: organization
+mode_set: [POL, ATT, ORG]             # POL: the January 4, 2013 nation-to-nation demand and treaty-
+                                       # modernization goal; ATT: the round dance itself as embodied
+                                       # cultural/ceremonial practice reasserting sovereignty in
+                                       # public space, and Spence's own prayer-focused framing of her
+                                       # parallel action ("to pray for Canada"); ORG: the open,
+                                       # forkable "councils"/chapter-creation structure the January
+                                       # 10 press release itself describes ("Creating chapters across
+                                       # Turtle Island under the umbrella of the main INM")
+gravitational_weight: 0.35            # real, internationally-covered national mobilization (100+
+                                       # Canadian protests and 30+ US protests within weeks; forced a
+                                       # PM-level meeting) but with no durable institutional plant —
+                                       # set below machine:american-indian-movement-aim-1968's 0.5
+                                       # (a formally split but continuously operating organisation)
+                                       # and close to machine:extinction-rebellion-network-class's
+                                       # 0.30 (the nearest LM network-form sibling); [EXTRAP]
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: culture                   # primary: a cultural/ceremonial-political intervention (round
+                                       # dances reasserting Indigenous presence in public/commercial
+                                       # space) more than a governance-institution build; governance
+                                       # is a strong secondary layer (the nation-to-nation demand,
+                                       # the forced Jan 11 PM meeting), carried in landscape_pressure
+                                       # below since pace_layer is schema-scalar, matching
+                                       # machine:extinction-rebellion-network-class's identical
+                                       # citizens'-assembly-demand precedent
+regime: chaotic                       # LM hard invariant (Wave-0 canonical). Neither the success
+                                       # path (a genuine nation-to-nation restructuring) nor the
+                                       # failure path (permanent dormancy) is predictable from first
+                                       # principles; the 2026 revival shows the system remains in a
+                                       # genuinely open, non-equilibrium state fourteen years on
+machine_lifespan: 35                  # [CANON-trend; EXTRAP-LM-value] forward estimate from 2012,
+                                       # not a completed span (t_active_end null; the sourced March
+                                       # 2026 revival is direct evidence the name and tactic-
+                                       # repertoire remain live and reactivatable). Set well below
+                                       # machine:american-indian-movement-aim-1968's 100 (a
+                                       # continuously operating body with legal entities and programs
+                                       # this machine has none of) and well below
+                                       # machine:extinction-rebellion-network-class's 300 (a
+                                       # Wave-0 LM-class generic default for a doctrinally engineered
+                                       # cascade network, which this machine is not — its 2013-2025
+                                       # near-quiescence before reactivating is a genuinely different,
+                                       # more intermittent pattern than XR's sustained campaign
+                                       # cadence). 35 years (to ~2047) is an honest, deliberately
+                                       # uncertain (regime: chaotic) forward read on a name/tactic-
+                                       # repertoire that has already shown one clean 14-year
+                                       # dormancy-then-revival cycle and could either repeat that
+                                       # cadence for decades or be superseded by a later movement
+                                       # name at any point — not a round number chosen to look
+                                       # respectable
+motor: null                           # LM HARD INVARIANT (§12.1.2 / Wave 0 Q2). Never set on an LM
+                                       # card.
+heavy_or_light: light                 # the coordination form (an open name and tactic-repertoire
+                                       # anyone may adopt) is light; individual mobilizations (the
+                                       # Jan 11 3,000-person Parliament Hill demonstration) have
+                                       # heavy moments, matching
+                                       # machine:extinction-rebellion-network-class's identical
+                                       # reasoning
+wallerstein_position_geographic: core # a Canada-embedded movement operating within the world-
+                                       # system's core polity throughout
+wallerstein_position_functional: contested  # not a plain `periphery` reading: the founders' own
+                                       # narrowed January 4, 2013 demand is explicitly a contest over
+                                       # governing RELATIONSHIP itself ("a nation-to-nation
+                                       # relationship... rather than a relationship as defined in the
+                                       # Indian Act"), the same structural move
+                                       # machine:american-indian-movement-aim-1968's card makes for
+                                       # its own `contested` value, though enacted here through mass
+                                       # mobilization rather than a formal secession declaration
+wallerstein_position_trajectory:
+  - [2012, contested]                 # from the founding teach-in onward the demand was already
+                                       # framed as a challenge to the governing relationship, not a
+                                       # request for inclusion within the existing Indian Act frame
+  - [2013, contested]                 # the Jan 11, 2013 meeting's modest, non-binding outcome
+                                       # ("moved a couple of posts forward") leaves the contest
+                                       # exactly where it started
+dm_current: null                      # LM card — not applicable (§B.12)
+artifact_type_in_2026: live           # [CANON] direct sourced evidence: "In March 2026, there was a
+                                       # proposed revival of the Idle No More movement, in response
+                                       # to the Canadian government's Bill C-5" [Wikipedia, Idle No
+                                       # More, retrieved 2026-09-10]
+pressure_response: reorganize         # closest fit among the six PressureResponse values: the
+                                       # pattern is neither `collapse` (the name persists and
+                                       # reactivates) nor `absorb` (the movement visibly changes
+                                       # its active-spokesperson constellation each cycle — 2012-13's
+                                       # four founders vs. 2026's Scott McLeod, entirely outside the
+                                       # founding group) nor a formal `restructure` (there is no
+                                       # structure to restructure) — the network re-forms itself
+                                       # around each new legislative provocation with new people
+                                       # under the same name, which `reorganize` captures better than
+                                       # any other single value, distinct from
+                                       # machine:american-indian-movement-aim-1968's own `reorganize`
+                                       # (a formal 1993 split into two named bodies) and
+                                       # machine:extinction-rebellion-network-class's own
+                                       # `reorganize` (an internal tactical pivot within one
+                                       # continuously active network, not a dormancy-then-revival
+                                       # cycle)
+transition_pathway: reconfiguration   # repeated internal reshaping (new spokespeople, new target
+                                       # bills, same name and repertoire) without ever crossing into
+                                       # a formal split or a substrate change — distinct from
+                                       # machine:american-indian-movement-aim-1968's
+                                       # de_alignment_re_alignment (a genuine formal 1993 split into
+                                       # two named successor bodies), which this machine has no
+                                       # equivalent of
+geels_level: niche                    # never became the dominant institutional form of Indigenous
+                                       # political representation in Canada (the AFN and individual
+                                       # band governments remained the dominant regime-level
+                                       # institutions throughout); a highly visible, agenda-setting
+                                       # insurgent form whose repertoire (round-dance flash mob,
+                                       # hashtag-coordinated national day of action) diffused outward
+                                       # without itself becoming the establishment channel
+
+# ---- §3.7 temporal ----
+t_emerge: 2011                        # [CANON] the precursor condition: "After the May 2, 2011
+                                       # Canadian Federal election, the Conservative federal
+                                       # government, led by Stephen Harper, proposed a number of
+                                       # omnibus bills introducing sweeping changes" [Wikipedia, Idle
+                                       # No More, retrieved 2026-09-10] — the legislative program this
+                                       # movement's founding grievance grew directly out of
+t_active_start: 2012                  # [CANON] founding year; both readings of the internally
+                                       # inconsistent Wikipedia article (November per the History
+                                       # section and infobox; December per the lead paragraph — see
+                                       # DISCREPANCY note above) agree on the year
+t_active_end: null                    # [CANON] the movement remains formally invocable and, per the
+                                       # sourced March 2026 revival, actively reactivated as of this
+                                       # card's own retrieval date — not a fabricated dissolution date
+
+# ---- inputs ----
+inputs:
+  - name: "Founding coalition: Nina Wilson, Sheelah McLean, Sylvia McAdam Saysewahum (Nehiyaw/Cree
+      educator and author), and Jessica Gordon -- three First Nations women and one non-Native ally
+      -- convened at a Station 20 West teach-in, Saskatoon, November 2012"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity member for a person/founder input --
+                      # same gap this session's siblings logged; see header
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "The movement was initiated by activists Nina Wilson, Sheelah McLean, Sylvia McAdam Saysewahum, and Jessica Gordon in November 2012, during a teach-in at Station 20 West in Saskatoon called \"Idle No More\", held in response to the Harper government's introduction of the Jobs and Growth Act (Bill C-45).", confidence: 0.7}
+
+  - name: "Bill C-45 (Jobs and Growth Act, 2012), the omnibus federal budget bill overhauling the
+      Navigable Waters Protection Act -- the movement's proximate legislative grievance"
+    flow_type: information
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "In particular, Bill C-45 overhauled the Navigable Waters Protection Act (NWPA) of 1882, renaming it the Navigation Protection Act (NPA).", confidence: 0.75}
+      - {author: "Wikipedia contributors", work: "First Nations in Canada", url: "https://en.wikipedia.org/wiki/First_Nations_in_Canada", oldid: 1368976919, retrieved: "2026-09-10", snapshot_sha256: "42bb53dfb34ab2bcb020a62acb6c0534153a80833f0e45e26b05a0d0fe9f8449", quoted_span: "A reaction to alleged abuses of Indigenous treaty rights by the federal government, the movement took particular issue with the omnibus bill Bill C-45.", confidence: 0.7}
+
+  - name: "Chief Theresa Spence's parallel liquid-diet hunger strike, Attawapiskat First Nation,
+      declared December 11, 2012 -- a catalytic, coincidentally-timed but organisationally separate
+      input"
+    flow_type: information
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Theresa Spence", url: "https://en.wikipedia.org/wiki/Theresa_Spence", oldid: 1372148256, retrieved: "2026-09-10", snapshot_sha256: "a51bdfdc481938dde4ff5eb2bbfb9e27cf6c182bcdf09da40ccf7246980a76e9", quoted_span: "On 11 December 2012 Spence declared a hunger strike.", confidence: 0.75}
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "The protests were timed to coincide with the announcement that Chief Theresa Spence of Attawapiskat was launching a liquid diet to demand a meeting with Prime Minister Harper and the Governor General of Canada to discuss Aboriginal rights.", confidence: 0.7}
+
+  - name: "Open social-media (hashtag-coordinated) diffusion substrate -- see
+      cross_era_couplings"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-mechanism; EXTRAP-magnitude]"
+    confidence: 0.6
+    sources:
+      - {author: "Moscato, Derek", work: "Media Portrayals of Hashtag Activism: A Framing Analysis of Canada's #Idlenomore Movement", year: 2016, doi: "10.17645/mac.v4i2.416", url: "https://doi.org/10.17645/mac.v4i2.416", retrieved: "2026-09-10", snapshot_sha256: "44bc62fbdd15fe78897d65508ebbc4dc27732fe2c9b28582d8c46c37bac7ea09", quoted_span: "Using Canada’s #IdleNoMore movement as a case, this study uses framing theory to better understand how traditional media are representing activism borne of social media such as Twitter", confidence: 0.7}
+
+# ---- outputs ----
+outputs:
+  - name: "Round-dance flash-mob demonstrations in shopping malls (Cornwall Centre Regina; West
+      Edmonton Mall; Midtown Plaza Saskatoon; Rideau Centre Ottawa; St. Vital Centre Winnipeg; Mall
+      of America, Minnesota)"
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "The use of flash mobs performing round dances in shopping malls became a recurring theme of the protest during the pre- and post-Christmas shopping season in 2012.", confidence: 0.75}
+
+  - name: "Highway, rail-line and border-crossing blockades (Trans-Canada Highway; CN main line near
+      Belleville, Ontario; Blue Water Bridge, International Bridge Cornwall, Peace Arch, Peace
+      Bridge, Deh Cho Bridge -- January 5, 2013)"
+    flow_type: matter
+    commodity: null   # [STUB-commodity-enum-gap]: a blocked-transport-corridor output has no
+                      # matching energy/matter Commodity member
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "On January 5, 2013, protests shut down multiple border crossings throughout Canada, including Blue Water Bridge in Sarnia, Ontario, International Bridge in Cornwall, Ontario, the Peace Arch crossing in Surrey, B.C., The Peace Bridge between Fort Erie and Buffalo in the Niagara region, and NWT's Deh Cho Bridge.", confidence: 0.7}
+
+  - name: "International hashtag-coordinated solidarity diffusion (30+ US protests; Stockholm,
+      London, Berlin, Auckland, Cairo solidarity actions by December 27, 2012)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "On December 27 an online source reported that there had been 30 Idle No More protests in the United States, and solidarity protests in Stockholm, Sweden, London, UK, Berlin, Germany, Auckland, New Zealand, and Cairo, Egypt.", confidence: 0.65}
+
+  - name: "Procedural pressure toward a federal government meeting (the January 11, 2013 Harper-AFN
+      meeting; Governor-General ceremonial session)"
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON-episode; EXTRAP-causal-weight]"
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "On January 4, 2013, Prime Minister Harper announced a meeting with a delegation of First Nation leaders coordinated by the Assembly of First Nations (AFN), to follow up on the issues discussed during the Crown-First Nations Gathering on January 24, 2012.", confidence: 0.6}
+
+  - name: "An invocable name and tactic-repertoire (teach-in, round dance, blockade, hashtag day of
+      action), re-activatable by new organisers outside the founding group under later legislative
+      provocations -- see the 2026 revival in the description above"
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON-instance; EXTRAP-durability]"
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "In March 2026, there was a proposed revival of the Idle No More movement, in response to the Canadian government's Bill C-5.", confidence: 0.65}
+
+target: >
+  Force the Government of Canada to abandon or renegotiate the treaty- and environmental-rights-
+  affecting provisions of Bill C-45 (and later, similarly structured omnibus legislation) and to
+  restructure its relationship with First Nations, Métis and Inuit peoples as a nation-to-nation
+  relationship rather than one defined unilaterally through the Indian Act -- pursued through
+  decentralized, leaderless mass mobilization (teach-ins, round-dance flash mobs, blockades, hashtag-
+  coordinated national days of action) rather than through a single organisation's negotiating
+  position or litigation strategy.
+
+# ---- Intra-LM couplings ----
+couplings:
+  - id: coupling:idle-no-more-to-indigenous-data-sovereignty
+    target_id: machine:indigenous-data-sovereignty-class
+    kind: parallel_class
+    strength: 0.45
+    confidence: 0.4
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: session-3ab-1.7.j
+    # Structural resemblance without a sourced direct operational link this session: both are
+    # decentralized, Indigenous-led LM forms asserting COLLECTIVE peoples-level authority against an
+    # individual-consent-shaped administrative apparatus -- but enacted in different registers (data-
+    # governance metadata layer vs. embodied public mobilization); see the DISTINCT FROM banner above.
+  - id: coupling:idle-no-more-to-extinction-rebellion-network
+    target_id: machine:extinction-rebellion-network-class
+    kind: parallel_class
+    strength: 0.4
+    confidence: 0.38
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: session-3ab-1.7.j
+    # Structural resemblance, not a sourced direct link: both are leaderless "anyone who adopts the
+    # framework may act in its name" network-forms that replicated rapidly through open local
+    # chapters -- but XR's core mechanism doctrinally engineers mass arrest at a cascade threshold,
+    # which this machine's own founding materials never articulate; see the DISTINCT FROM banner
+    # above.
+
+# ---- Cross-era couplings (LM REQUIRES >=3; this card has 4) ----
+# P29 CHECK: every kind below is a CrossEraCouplingKind (§11.19/§11.20 distinction observed).
+# Cross-era ONLY because source.parent_machine=LM != target.parent_machine (MM/DM).
+# Every window opens at 2012 (this machine's own t_active_start), satisfying §B.3.1's two-sided
+# check against every target below (all targets' t_active_start <= 2012; all t_active_end null).
+cross_era_couplings:
+
+  # 1. SUBSTRATE_PROVISION <- DM: X/Twitter Public Discourse Platform (ON DISK, day, 2006)
+  - id: cross_era:idle-no-more-substrate-x-twitter
+    target_id: machine:x-twitter-public-discourse-2006
+    kind: substrate_provision
+    relation_direction: target_to_source   # §B.3.2 -- the ACTIVE party for substrate_provision is
+      # the PROVIDER, and here the provider (Twitter) is the TARGET.
+    path_type: technological
+    temporal_window: [2012, null]
+    strength: 0.75
+    confidence: 0.55
+    observable_signal: >
+      Moscato (2016) documents the mechanism directly: Canadian press coverage framed
+      #IdleNoMore-hashtag-coordinated Twitter activity as the catalyst that let a single Saskatoon
+      teach-in scale to 100+ Canadian protests and international solidarity actions within weeks.
+      The platform's own trending/discovery mechanics were an unquestioned given the movement's
+      organisers did not build or control; substitute path (broadcast press alone) does not
+      reproduce the same diffusion speed. programmer_machine_id null per the Castells
+      substrate_provision rule.
+    programmer_machine_id: null
+    canon_flag: "[CANON-mechanism; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: session-3ab-1.7.j
+
+  # 2. SUBSTRATE_PROVISION <- DM: InfoSubstrate Social Platform (ON DISK, day, 1995)
+  - id: cross_era:idle-no-more-substrate-social-platform
+    target_id: machine:info-substrate-social-platform-1995
+    kind: substrate_provision
+    relation_direction: target_to_source
+    path_type: technological
+    temporal_window: [2012, null]
+    strength: 0.6
+    confidence: 0.45
+    observable_signal: >
+      Distinct mechanism from #1 above: this is the EVENT-LOGISTICS layer (event pages, group
+      messaging) that let dozens of simultaneous, geographically dispersed round-dance flash mobs
+      (Regina, Edmonton, Ottawa, Winnipeg, Saskatoon, and international solidarity sites) be
+      scheduled and coordinated without any central office -- "further coordinated via social
+      media" per the Idle No More article's own lead summary -- rather than #1's public-discourse/
+      hashtag-amplification mechanism. programmer_machine_id null per the Castells rule.
+    programmer_machine_id: null
+    canon_flag: "[CANON-mechanism; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: session-3ab-1.7.j
+
+  # 3. HOSTILE_INHERITANCE <- MM: Westphalian Nation-State (ON DISK, day, 1648)
+  - id: cross_era:idle-no-more-hostile-westphalian-state
+    target_id: machine:westphalian-nation-state-1648
+    kind: hostile_inheritance
+    relation_direction: target_to_source   # active party = the blocker/taxer = the nation-state
+      # (target); see the "already taken" mechanism-uniqueness note in the description above.
+    path_type: semiotic
+    temporal_window: [2012, null]
+    strength: 0.7
+    confidence: 0.6
+    observable_signal: >
+      A single, named, dated exercise of Westphalian legislative sovereignty -- Bill C-45,
+      unilaterally stripping consultation requirements from a specific list of named waterways
+      crossing First Nations reserve land, passed without the nation-to-nation negotiation process
+      the movement demands -- directly and concretely blocks the treaty relationship this machine
+      exists to restore. Distinguished from machine:un-drips-indigenous-2007's own
+      hostile_inheritance edge to the same target (an abstract international-law-vs-sovereignty
+      argument) by being a single concrete 2012 statute, not a general doctrinal claim.
+    programmer_machine_id: null
+    canon_flag: "[CANON-mechanism; EXTRAP-typology]"
+    causal_kind: structural
+    wave_source: session-3ab-1.7.j
+
+  # 4. MUTUALISTIC_COUPLING <- DM: UNDRIPS (ON DISK, day, 2007)
+  - id: cross_era:idle-no-more-mutualistic-undrips
+    target_id: machine:un-drips-indigenous-2007
+    kind: mutualistic_coupling
+    path_type: semiotic
+    temporal_window: [2012, null]
+    strength: 0.35
+    confidence: 0.3
+    observable_signal: >
+      Both machines assert a collective, "nation-to-nation" framing of Indigenous political status
+      against individual-rights-shaped administrative regimes, and a grassroots mobilization of this
+      machine's scale plausibly lends UNDRIPS's 2007 normative text the kind of grassroots
+      enforcement pressure a purely juridical instrument cannot generate on its own, while UNDRIPS's
+      international standing plausibly legitimizes this machine's own framing. Marked low
+      strength/confidence and explicitly [EXTRAP]: no source fetched this session documents Idle No
+      More's founders or press materials directly citing UNDRIPS by name, so this edge rests on
+      thematic and temporal proximity (UNDRIPS 2007, this machine 2012) rather than a demonstrated
+      citation link -- an honest gap, not a silent upgrade to [CANON].
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: session-3ab-1.7.j
+
+# ---- §3.9 Lineage ----
+# Standalone instance card: no lineage chain (this is not a typology-break successor of any prior
+# card on disk).
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+lineage_substrate: technical_memory   # advisory (successor_of empty, §12.1.11 not triggered): the
+                                       # movement's continuity across its 2013-2025 near-quiescence
+                                       # and 2026 revival is NOT institutional (no charter, no
+                                       # continuous custody chain, no persistent office) -- it is
+                                       # carried entirely by the inscribed, freely re-adoptable
+                                       # tactic-repertoire and name (the teach-in/round-dance/
+                                       # blockade/hashtag-day-of-action form and the January 10,
+                                       # 2013 vision statement's own language), re-internalized in
+                                       # 2026 by an entirely new spokesperson (Scott McLeod) outside
+                                       # the founding group -- Stiegler tertiary retention, exactly
+                                       # the LM-distinctive pattern §B.13 names
+proletarianization_risk: 0.3          # MODERATE-LOW: the March 2026 revival is direct, dated
+                                       # evidence the tactic-repertoire and name ARE being
+                                       # successfully re-internalized by living practitioners outside
+                                       # the founding cohort (the opposite of Stiegler's failure
+                                       # mode) -- not set lower because the 13-year gap between the
+                                       # 2012-13 peak and the 2026 revival, and the founders' own
+                                       # explicit statement that "no political organization speaks
+                                       # for Idle No More," mean there is no guaranteed carrier and a
+                                       # given provocation could simply fail to produce a
+                                       # reactivation at all
+
+# ---- §3.10 State variables ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.75
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-mechanism; EXTRAP-metric]"
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "As a grassroots movement, clearly no political organization speaks for Idle No More", confidence: 0.7}
+    wave_source: session-3ab-1.7.j
+    # HIGH: no single entity, budget, office or membership roll to capture -- directly evidenced by
+    # the founders' own press release and by co-founder Sylvia McAdam's own public refusal to
+    # condone tactics used under the movement's own name; not higher because the AFN's institutional
+    # leadership demonstrably captured the movement's MOMENTUM (if not its name) within weeks -- see
+    # the coupling_divergence tension above.
+
+  - name: self_organized_criticality_proximity
+    value: 0.5
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.4
+    sources:
+      - {author: "Moscato, Derek", work: "Media Portrayals of Hashtag Activism: A Framing Analysis of Canada's #Idlenomore Movement", year: 2016, doi: "10.17645/mac.v4i2.416", url: "https://doi.org/10.17645/mac.v4i2.416", retrieved: "2026-09-10", snapshot_sha256: "44bc62fbdd15fe78897d65508ebbc4dc27732fe2c9b28582d8c46c37bac7ea09", confidence: 0.55}
+    wave_source: session-3ab-1.7.j
+    # MODERATE: real, rapid cascade behaviour is documented (single teach-in to 100+ protests within
+    # ~6 weeks), but unlike machine:extinction-rebellion-network-class (0.80) this is not a
+    # doctrinally engineered posture -- no founding text this session fetched articulates a
+    # Chenoweth-style mobilization-threshold theory of change; the cascade appears to have been
+    # organic, not designed.
+
+  - name: liveness_temporal_coupling
+    value: 0.55
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.4
+    sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", confidence: 0.5}]
+    wave_source: session-3ab-1.7.j
+    # MODERATE: a round dance or a border-crossing blockade requires embodied co-presence at a
+    # specific mall or bridge at a specific time, but the hashtag-coordinated national-day-of-action
+    # format is partially time-distributable across a dispersed continent-spanning network -- set
+    # below machine:extinction-rebellion-network-class's 0.75 (road-blocking/lock-on requires even
+    # tighter physical co-presence and sustained custody risk).
+
+  - name: divergence_index
+    value: 0.4
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-mechanism; EXTRAP-metric]"
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "The Idle No More movement outlines ways by which it opposes resource exploitation, although these views are contested within the First Nations population itself.", confidence: 0.6}
+    wave_source: session-3ab-1.7.j
+    # MODERATE: documented internal contestation over both stance (resource-exploitation views
+    # "contested within the First Nations population itself") and tactics (McAdam's own public
+    # refusal to condone blockades some demonstrators used) -- real but not extreme fragmentation;
+    # the shared January 10 vision statement still holds most participants to one common frame.
+
+  - name: new_nature_density
+    value: 0.06
+    unit: normalized_index
+    normalization_range: [0.0, 1.0]
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.3
+    sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", confidence: 0.4}]
+    wave_source: session-3ab-1.7.j
+    # VERY LOW: unlike a rewilding or bioregional-restoration class card, this machine's output is
+    # political mobilization and treaty-rights pressure, not the construction of new technologically-
+    # mediated regulatory regimes of its own; near-zero, matching
+    # machine:extinction-rebellion-network-class's identical reasoning for the same variable.
+
+phase_snapshots:
+  # Snapshot 1: LM-Dawn founding / national mobilization peak (2012-2013)
+  - id: snap:idle-no-more-2012-2013-lm-dawn-founding-peak
+    era: LM
+    phase: dawn
+    year_range: [2012, 2013]
+    year_uncertainty: 1
+    regime: chaotic
+    state_variables:
+      - name: self_organized_criticality_proximity
+        value: 0.65
+        canon_flag: "[CANON-episode; EXTRAP-metric]"
+        confidence: 0.45
+        sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "On December 27 an online source reported that there had been 100 protests in Canada to date", confidence: 0.6}]
+        wave_source: session-3ab-1.7.j
+        # PEAK: 100 Canadian protests within roughly six weeks of the founding teach-in is the
+        # clearest instance of rapid organic cascade behaviour on this card.
+      - name: capture_resistance_index
+        value: 0.8
+        canon_flag: "[CANON]"
+        confidence: 0.5
+        sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "As a grassroots movement, clearly no political organization speaks for Idle No More", confidence: 0.7}]
+        wave_source: session-3ab-1.7.j
+      - name: proletarianization_risk
+        value: 0.1
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", confidence: 0.4}]
+        wave_source: session-3ab-1.7.j
+        # VERY LOW: the four founders were directly active and the repertoire was being originated,
+        # not yet re-internalized by anyone else.
+    class_agency_delta:
+      Idle-No-More-founding-cohort: 0.75
+      Theresa-Spence-parallel-action: 0.5
+      Assembly-of-First-Nations-leadership: 0.35
+      Harper-government: 0.3
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 1
+    canon_flag: "[CANON-episode; EXTRAP-index]"
+    confidence: 0.45
+    sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", confidence: 0.7}]
+    wave_source: session-3ab-1.7.j
+
+  # Snapshot 2: LM-Dawn diffuse persistence and 2026 reactivation (2013-2026)
+  - id: snap:idle-no-more-2013-2026-lm-dawn-diffuse-reactivation
+    era: LM
+    phase: dawn
+    year_range: [2013, 2026]
+    year_uncertainty: 2
+    regime: chaotic
+    state_variables:
+      - name: self_organized_criticality_proximity
+        value: 0.35
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", confidence: 0.4}]
+        wave_source: session-3ab-1.7.j
+        # DECLINING through the long quiescent stretch, then rising again with the dated 2026
+        # reactivation this snapshot's window ends on -- an average over a highly non-uniform
+        # 13-year span, not a steady-state reading.
+      - name: capture_resistance_index
+        value: 0.7
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", quoted_span: "Scott McLeod, the Lake Huron regional chief for the Anishinabek Nation, was particularly vocal in criticizing the legislation.", confidence: 0.55}]
+        wave_source: session-3ab-1.7.j
+        # A named regional chief becoming the visible 2026 spokesperson, entirely outside the 2012
+        # founding group, is itself evidence the name remains uncaptured by any single continuous
+        # leadership.
+      - name: proletarianization_risk
+        value: 0.35
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", confidence: 0.4}]
+        wave_source: session-3ab-1.7.j
+        # RISING through the quiet years relative to the 2012-13 peak (no guaranteed carrier of the
+        # repertoire during a long gap), then partly resolved down by the 2026 revival's evidence of
+        # successful re-internalization -- see the top-level field's reasoning above.
+    class_agency_delta:
+      Idle-No-More-2026-reactivation-cohort: 0.4
+      Anishinabek-Nation-leadership: 0.35
+      Federal-government-2026: 0.3
+    archetype_distribution:
+      continuation: 0.45
+      transformation: 0.3
+      collapse: 0.1
+      disciplined: 0.15
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    canon_flag: "[CANON-episode; EXTRAP-index]"
+    confidence: 0.35
+    sources: [{author: "Wikipedia contributors", work: "Idle No More", url: "https://en.wikipedia.org/wiki/Idle_No_More", oldid: 1372792002, retrieved: "2026-09-10", snapshot_sha256: "9b6043e8fd60ddd8cb0a670d65e7968abefa24618db37121979640999bda0e24", confidence: 0.6}]
+    wave_source: session-3ab-1.7.j
+
+# ---- §3.11 Per-machine indices ----
+delanda_territorialization: 0.15      # VERY LOW: deliberately non-institutional and geographically
+                                       # dispersed, no fixed office or physical headquarters --
+                                       # matches machine:extinction-rebellion-network-class's
+                                       # identical reasoning
+delanda_coding: 0.35                  # MODERATE-LOW: the January 10, 2013 vision/goals statement and
+                                       # the narrowed January 4 demand provide real shared coding, but
+                                       # deliberately non-binding and revisable by anyone adopting the
+                                       # name
+black_box_depth: 1                    # VERY SHALLOW: goals and tactics were published openly in
+                                       # press releases by design, not concealed
+purification_index: 0.15              # LOW: inseparably mixes treaty-rights law, environmental
+                                       # protection, ceremonial/cultural practice (the round dance
+                                       # itself), and media-attention strategy
+double_click_error: false             # explicitly not a "just read the bill and people will act"
+                                       # claim -- the movement insists on embodied, public,
+                                       # ceremonial enactment (the round dance) as necessary, not a
+                                       # transparent information transfer alone
+opp_strength: 0.45                    # MODERATE: the "mass, visible, treaty-rights-framed
+                                       # mobilization forces government engagement" program is
+                                       # compelling and rapidly replicable (the 2026 reactivation is
+                                       # direct evidence) but has not yet delivered the demanded
+                                       # nation-to-nation restructuring anywhere
+proletarianization_risk: 0.3          # see state_variables reasoning above
+
+# ---- §3.12 containment / dynamics ----
+place_id: null
+dynamics_model: abm                   # agent-based: dispersed local organisers, mall/highway/border
+                                       # sites, the AFN's institutional leadership, and the federal
+                                       # government interact locally under shifting legislative
+                                       # provocations; no global telos or central planner drives the
+                                       # dynamics
+
+# ---- §3.13 Notable instances ----
+# class_card=false: no notable_instances section (this IS the named instance).
+
+# ---- §3.14 Embeddings (computed downstream) ----
+schema_version: "v0.1"
