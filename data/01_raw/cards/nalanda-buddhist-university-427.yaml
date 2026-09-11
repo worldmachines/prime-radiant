@@ -1,0 +1,1253 @@
+# Machine Card — Nalanda (Buddhist Mahavihara, Magadha)
+# Session 3.ah, §1.7.l Knowledge / epistemic infrastructure
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named institution) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "royally-endowed examined mahavihara" class card exists on
+#   disk (verified via `ls data/01_raw/cards/` — no mahavihara/monastic-university class file), so
+#   per the live patch this card sets class_card:false, class_parent_id:null rather than authoring
+#   a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/library-of-alexandria-3bc.yaml (this session's freshly
+#   committed sibling; the closest shape match for a dead ancient/medieval knowledge institution
+#   with a contested, multi-episode destruction narrative and a "no coupling kind for
+#   damage/destruction" gap) and data/01_raw/cards/university-medieval-bologna-1088.yaml (a
+#   pre-modern examined higher-learning institution with its own DECLINED COUPLINGS discipline).
+#
+# CENTRAL CLAIM (the structural point of this card, per the dispatch brief): this is a monastic
+#   MAHAVIHARA that is also a residential, EXAMINED, multi-generational teaching machine — the
+#   thing that distinguishes it from an ordinary monastery is the admission examination at the
+#   gate (the dvara-pandita / "gatekeeper-scholar"), a curriculum spanning Buddhist doctrine, logic
+#   (hetuvidya/pramana), grammar (shabdavidya), medicine (chikitsavidya) and more, a resident
+#   population of monks and teachers, a library complex (the Dharmaganja, housing the Ratnasagara,
+#   Ratnodadhi and Ratnaranjaka buildings), and land-grant endowment from kings — Gupta patrons,
+#   then the Pushyabhuti dynasty under Harsha, then the Pala Empire — which is precisely what makes
+#   it die when the patronage does. Its output is trained, EXAMINED scholars plus commentarial
+#   texts, exported along the pilgrim routes to Tibet, China, Korea and Southeast Asia; Xuanzang
+#   (who studied there 630-643 CE) and Yijing (673-700 CE) are the principal eyewitness sources and
+#   are treated throughout as exactly the kind of source that must be attributed ("Xuanzang
+#   reports...", "Yijing's account states..."), never as a census of the institution.
+#
+# THE DESTRUCTION DISPUTE (why this card carries no clean [CANON] single end-event, and why
+#   t_active_end is a modelling choice rather than a dated fact): the raid conventionally
+#   associated with Bakhtiyar Khalji, dated by this card's sources to c. 1200-1202 CE (within
+#   Khalji's broader c. 1197-1206 northern Indian campaigns), is the terminus this card adopts,
+#   carried as CONTESTED in two distinct ways rather than resolved:
+#   (a) WHICH SITE — the single most-quoted primary-source passage (Minhaj-i-Siraj's Tabaqat-i
+#   Nasiri) is, per this card's own pinned Wikipedia synthesis, more precisely a description of the
+#   sack of Odantapura Vihara, a separate monastery a few miles away, misapplied to Nalanda by
+#   later readers: "A passage from Minhaj-i-Siraj's Tabaqat-i Nasiri which actually describes the
+#   destruction of Odantapura Vihar... is offered in support. While such a reading is misplaced, it
+#   is true that Nalanda was raided by Khalji." [Wikipedia, Nalanda mahavihara, retrieved
+#   2026-09-11]. The Bakhtiyar Khalji article independently confirms this is a live historiographic
+#   split, not a settled reading: "Historians Satish Chandra, Mohammad Habib and others have
+#   directly or indirectly implicated Bakhtiyar in the destruction of the Mahaviharas in their
+#   writings, but others like D.N. Jha and Namit Arora have reasoned that Nalanda may not have been
+#   destroyed by him." [Wikipedia, Muhammad Bakhtiyar Khalji, retrieved 2026-09-11]
+#   (b) WHAT SURVIVED — recent scholarship argues Nalanda was already in comparative decline before
+#   1200 (Pala-era Vajrayana foundations at Odantapura, Vikramashila, Somapura and Jagaddala drew
+#   monks away, per the sourced record below) and that teaching activity persisted after the raid:
+#   the Tibetan pilgrim Dharmasvamin visited c. 1235 and found a small remnant still teaching under
+#   the nonagenarian Rahula Sribhadra, and the monk Dhyanabhadra (b. 1289) is recorded attending
+#   Nalanda from age eight — implying activity into the 1290s, decades after the conventional
+#   sack date. This card's own infobox-level source even gives "Abandoned: Around 1400 CE" as a
+#   distinct, later figure from the "Event(s): ...attacked and ransacked... in c. 1200 CE" line —
+#   an internal inconsistency this card records rather than silently resolves. `t_active_end: 1200`
+#   is therefore authored as a MODELLING CHOICE marking the best-evidenced catastrophic event (see
+#   below), not a claim that no teaching activity occurred afterward; the post-1200 remnant is
+#   carried in the description and phase_snapshots as an explicitly non-primary "afterlife" tail,
+#   matching library-of-alexandria-3bc's own terminus-of-convenience discipline.
+#   UNLIKE Alexandria, this card sets `collapse_mode: catastrophic` rather than `gradual`: Alexandria
+#   has no archaeological confirmation of a single institution-ending event, only disputed textual
+#   claims, whereas Nalanda has physical evidence of an actual large fire — "Archeological
+#   excavations at the site during 1920-1921 revealed a thick layer of ashes on the uppermost
+#   strata, across many buildings separated by some distance; this suggests that Nalanda was
+#   subject to a catastrophic fire." [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11] Only the
+#   ATTRIBUTION of that fire to Khalji specifically (as opposed to an earlier or different episode)
+#   and the institution's exact post-fire status are what remain disputed, per (a) and (b) above.
+#
+# FORBIDDEN ASSERTIONS (per the dispatch brief): no manuscript count, no "burned for months"
+#   figure (no source fetched this session makes such a claim; it is not repeated here), and no
+#   student/teacher population figure is asserted as a measurement anywhere on this card. Xuanzang's
+#   and Yijing's population figures (10,000 students/1,500 teachers vs. "over 3,000" monks) are
+#   openly disputed by the sourced record itself — "These numbers, however, may be exaggerated...
+#   inconsistent with the much lower numbers... given by Yijing" [Wikipedia, Nalanda mahavihara,
+#   retrieved 2026-09-11] — and are written below as "X reports N", never as a fact about the
+#   institution. No `quantity` field on any Throughput below carries such a figure.
+#
+# SOURCING: Wikipedia sources fetched and snapshotted this session via scripts/snapshot_sources.py
+#   (`Nalanda`, `Xuanzang`, `Yijing (monk)`, `Bakhtiyar Khalji`, `Tabaqat-i Nasiri`, `Vikramashila`);
+#   one non-Wikipedia web source (a book-excerpt article at theprint.in, Abhay K's "Nalanda: How It
+#   Changed The World", Penguin Random House India) fetched and snapshotted the same way and used
+#   for the dvara-pandita admission-examination material, which the pinned Wikipedia synthesis does
+#   not itself narrate in those terms. Print monographs named in the dispatch brief (Sukumar Dutt,
+#   *Buddhist Monks and Monasteries of India*; Hartmut Scharfe, *Education in Ancient India*; Pintu
+#   Kumar's work on Nalanda's decline) are recorded in `sources` as unpinned — no figure on this
+#   card rests on them; per guide §B.4.1's "leave the pin fields unset and say so" rule. No
+#   oldid/DOI/hash below is fabricated.
+#
+# COMMODITY ENUM GAP (recurring across this session's ancient/medieval knowledge-machine cards):
+#   this machine's primary throughputs — palm-leaf manuscripts, examined scholars, a monastic
+#   curriculum — have no Commodity enum member. `commodity: null` plus inline
+#   `[STUB-commodity-enum-gap]` notes are used throughout; count reported at the end of this file
+#   and in the reply. Village tax-in-kind provisioning (rice, butter, milk per Harsha's own grant)
+#   is modelled with `commodity: grain` as the nearest enum proxy, flagged the same way.
+#
+# NO COUPLING KIND FOR "SACKS / DESTROYS" (known open gap, carried forward from
+#   library-of-alexandria-3bc this same session): none of Coupling's open vocabulary nor
+#   CrossEraCouplingKind's ten (now twelve, with structural_homology and signal_arbitrage) values
+#   fits "military conquest that burned/ended the output of" without either inventing a kind
+#   (forbidden) or mischaracterizing a violent conquest as sustained extraction or inheritance
+#   (neither of which the Khalji raid is — the raiders did not extract Nalanda's ongoing output nor
+#   inherit its institutional form). Carried as a DECLINED COUPLING below, tagged
+#   `[STUB-coupling-kind-gap]`, with the missing suppressor recorded as `[STUB-target:
+#   machine:delhi-sultanate-khalji-dynasty-1206]` (not authored — no such card exists or is
+#   requested this session) and fed into two Tensions.
+
+id: machine:nalanda-buddhist-university-427
+name: "Nalanda (Buddhist Mahavihara, Magadha)"
+
+description: |
+  DISTINCT FROM machine:buddhist-sangha-monastic-economy-500bce [MM, on disk]: the sangha card is
+  the Buddhist monastic economy AS A WHOLE — the incorporeal vinaya-plus-dana rule-set active across
+  South, East and Southeast Asia since ~500 BCE and still alive today; that card's own description
+  already gestures at "Nalanda university precursor institutions (~5th c.)" as one of its own
+  structural phases without modelling the institution itself. THIS card is ONE specific, corporeal,
+  royally endowed, EXAMINED residential teaching institution operating INSIDE the sangha's own
+  vinaya-and-dana framework for roughly 773 years, and it died — a fact with no analogue on the
+  sangha's own card — precisely when its land-grant patronage collapsed. An `instrumented_by`
+  coupling to the sangha card is authored below for exactly this containment relationship.
+
+  DISTINCT FROM machine:university-medieval-bologna-1088 [MM, on disk, 1088-1810, DEAD]: Bologna's
+  own card frames its machine as a self-governing CORPORATE GUILD (universitas magistrorum et
+  scholarium) of masters and scholars holding a Church- or royal-GRANTED charter that confers a
+  degree-granting monopoly (licentia docendi) — legal personhood and corporate self-governance are
+  that card's own stated definitive innovation, and admission is by fee and Latin literacy, not by
+  competitive examination. THIS card's machine has no comparable corporate charter or guild-issued
+  credential: admission runs through a competitive oral EXAMINATION at the gate (the dvara-pandita,
+  "of those from abroad who wished to enter the schools of discussion the majority... withdrew...
+  only two or three out of ten succeeding" per Xuanzang's own report, cited below), and recognition
+  of a scholar's training rests on teacher lineage and reputation rather than a guild-conferred
+  degree. The two institutions overlap 1088-~1200 but no sourced interaction connects them — per
+  the dispatch brief's own instruction, this is therefore authored below as an intra-era
+  `parallel_class` Coupling, not a `structural_homology` CrossEraCoupling (both cards are MM; using
+  a cross-era-only kind between two MM cards is a §12.1.6 hard error the gate checks for).
+
+  DISTINCT FROM machine:library-of-alexandria-3bc [MM, on disk, session sibling]: that card's own
+  central claim is a STATE-FUNDED ACQUISITION-AND-COLLATION machine — royal agents purchasing and
+  seizing an existing Greek textual corpus, salaried scholars editing it, a catalogue (the Pinakes)
+  as the machine's signature output, and NO resident student body or admission process of any kind.
+  THIS card's machine has no comparable acquisition-and-seizure mechanism (it received donated
+  endowment and copied manuscripts in situ rather than confiscating originals from ships and
+  cities) and its defining output is not a catalogue but EXAMINED PEOPLE — trained, credentialed
+  scholars exported along pilgrim routes — plus commentarial texts. Both cards carry a contested,
+  multi-episode destruction narrative and both decline a coupling to each other for want of any
+  sourced interaction between Ptolemaic Alexandria and Gupta-through-Pala Magadha.
+
+  DISTINCT FROM machine:bayt-al-hikma-abbasid-translation-832 [MM, session sibling, NOT on disk]:
+  per SIBLINGS.md, a translation-and-scholarship apparatus under Abbasid caliphal patronage in
+  Baghdad, converting an existing Greek/Syriac corpus into Arabic — an ACQUISITION-AND-TRANSLATION
+  logic closer to Alexandria's than to this card's own admission-examined residential curriculum.
+  No coupling is authored to this not-yet-committed sibling this session.
+
+  DISTINCT FROM machine:toledo-school-of-translators-1085 [MM, session sibling, NOT on disk]: per
+  SIBLINGS.md, an analogous Arabic/Hebrew-to-Latin translation apparatus under Christian Iberian
+  patronage, chronologically overlapping this card's final century but institutionally and
+  geographically disjoint, with no sourced interaction. No coupling is authored to this not-yet-
+  committed sibling this session.
+
+  THE MACHINE. A Buddhist mahavihara (great monastery) in Magadha, near the city of Rajagriha
+  (modern Rajgir), roughly 90 km southeast of Pataliputra (modern Patna). [CANON] "Nalanda... was a
+  renowned Buddhist mahavihara (great monastery) in medieval Magadha (modern-day Bihar), eastern
+  India. Widely considered to be among the greatest centres of learning in the ancient world and
+  often referred to as 'the world's first residential university'." [Wikipedia, Nalanda mahavihara,
+  retrieved 2026-09-11] — a characterisation this card follows the source's own caution on: [CANON]
+  "The characterisation of Nalanda as a 'university' in the modern sense has been challenged by
+  scholars. They argue that while it was undoubtedly a major centre of learning, comparing it
+  directly to a modern university is historically imprecise." [Wikipedia, Nalanda mahavihara,
+  retrieved 2026-09-11]
+
+  FOUNDING — CONVENTIONAL DATE, IMPRECISELY FIXED RECORD. This card follows the conventional 427 CE
+  Gupta foundation date under Kumaragupta I, per the dispatch brief's own framing, while carrying
+  the honest imprecision of the underlying record rather than treating 427 as a securely dated
+  founding-charter event. The infobox-level attribution is direct: [CANON] "Built: 427 CE / Built
+  by: King Kumaragupta I." [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11] The body text shows
+  this rests on an inferential chain rather than a dated foundation document: a site seal names a
+  monarch "Shakraditya (r. c. 415-455 CE)" as founder, and [CANON] "Scholars such as Andrea Pinkney
+  and Hartmut Scharfe conclude that Shakraditya is same as Kumaragupta I... numismatic evidence
+  discovered at Nalanda corroborate that Kumaragupta I was the founder patron of the Nalanda
+  monastery-university." [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11] Negative evidence
+  brackets the founding from below: the Chinese pilgrim Faxian visited the area 399-412 CE and,
+  despite actively collecting Sanskrit texts across India, [CANON] "makes no mention of any
+  monastery or university at Nalanda... the silence in Faxian's memoir suggests that Nalanda
+  monastery-university did not exist around 400 CE." [Wikipedia, Nalanda mahavihara, retrieved
+  2026-09-11] Unlike machine:library-of-alexandria-3bc's own Demetrius-groundwork narrative, no
+  sourced pre-institutional phase precedes this card's own `t_active_start`; `t_emerge` is
+  accordingly left unset.
+
+  THE ADMISSION EXAMINATION — THE MACHINE'S DEFINING INNOVATION, PER THE DISPATCH BRIEF. Nalanda's
+  own sourced record frames competitive oral examination, not fee payment or literacy alone, as the
+  gate function. The dvara-pandita ("scholar at the gate") tested applicants through public
+  disputation before admission was granted: [CANON] "The dvarapandit (Scholar at the gate) engaged
+  in debates with the monks who wanted to study at Nalanda Mahavihara. A large number of them were
+  turned back. 'The keeper of the gate poses some difficult questions; many are unable to answer
+  and retire' Xuanzang notes." [Abhay K, "Nalanda: How It Changed The World", excerpted in ThePrint,
+  retrieved 2026-09-11] Xuanzang's own account, quoted in the same source, gives the examination's
+  severity without resolving into a precise measured rate — this card reports the range rather than
+  picking a figure: [CANON] "Of those from abroad who wished to enter the schools of discussion the
+  majority, beaten by the difficulties of the problems, withdrew; and those who were deeply versed
+  in old and modern learning were admitted, only two or three out of ten succeeding." [Abhay K,
+  "Nalanda: How It Changed The World", excerpted in ThePrint, retrieved 2026-09-11] This is the
+  sourced basis for this card's `opp_strength` state variable and for its `parallel_class` (rather
+  than `template_inheritance`) coupling-kind choice against Bologna above — the two institutions
+  gate entry by fundamentally different mechanisms.
+
+  CURRICULUM — BUDDHIST DOCTRINE PLUS BRAHMINICAL AND GENERAL LEARNING. [CANON] "In his biography
+  of Xuanzang, Hwui-Li states that all the students of Nalanda studied the Great Vehicle (Mahayana)
+  as well as the works of the eighteen Nikaya traditions of Buddhism. In addition to these, they
+  studied other subjects such as the Vedas, Hetuvidya (Logic), Shabdavidya (Grammar and Philology),
+  Chikitsavidya (Medicine), the works on magic (the Atharvaveda), and Samkhya." [Wikipedia, Nalanda
+  mahavihara, retrieved 2026-09-11] Tibetan tradition names four philosophical "doxographies" taught
+  there — Sarvastivada Vaibhashika, Sarvastivada Sautrantika, Madhyamaka (Nagarjuna's Mahayana
+  philosophy), and Chittamatra (Asanga and Vasubandhu's Mahayana philosophy). Competence in Logic
+  was operationally load-bearing, not ornamental: [CANON] "Besides theology and philosophy, frequent
+  debates and discussions necessitated competence in Logic. A student at the Mahavihara had to be
+  well-versed in the systems of Logic associated with all the different schools of thought of the
+  time as he was expected to defend Buddhist systems against the others." [Wikipedia, Nalanda
+  mahavihara, retrieved 2026-09-11] The curriculum's inclusion of the Vedas and Brahminical grammar
+  alongside Buddhist doctrine is the sourced basis for this card's `parallel_class` coupling to
+  machine:hindu-brahmin-vedic-system-class below, and for the card's own header note that "Nalanda
+  is often labelled a Buddhist university" despite "many facets that were not strictly or
+  exclusively Buddhist" — its own Gupta patrons "were adherents of Hinduism, not Buddhism."
+  [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11]
+
+  TEACHERS, RESIDENT SCHOLARS, AND A GRADED HIERARCHY OF COMPETENCE — REPORTED, NOT MEASURED. Rather
+  than assert a headcount, this card carries Xuanzang's own graded account of teaching competence as
+  a REPORT: [CANON] "Xuanzang recorded the number of teachers at Nalanda as being around 1510. Of
+  these, approximately 1000 were able to explain 20 collections of sutras and shastras, 500 were
+  able to explain 30 collections, and only 10 teachers were able to explain 50 collections... only
+  the abbot Shilabhadra had studied all the major collections." [Wikipedia, Nalanda mahavihara,
+  retrieved 2026-09-11] The overall resident-population figures the same pilgrims report are
+  explicitly disputed by the sourced record itself, and this card asserts neither: [CANON] "This
+  supported over 1,500 faculty and 10,000 student monks at Nalanda. These numbers, however, may be
+  exaggerated. They are inconsistent with the much lower numbers (over 3000) given by Yijing... a
+  few decades later. According to Asher, while the excavated Nalanda site is large... they simply
+  cannot support 10,000 or more student monks." [Wikipedia, Nalanda mahavihara, retrieved
+  2026-09-11] Frederick Asher's own skeptical accounting, quoted at length in the ThePrint excerpt,
+  independently stress-tests the higher figure against the surrounding region's food-supply capacity
+  without resolving it. Governance ran by consensus among residents, per Yijing's own account:
+  [CANON] "If the monks had some business, they would assemble to discuss the matter... With the
+  objection of a single monk, it would not pass... No force or coercion was used to convince."
+  [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11]
+
+  THE LIBRARY — THE DHARMAGANJA. Traditional Tibetan sources name a three-building library complex:
+  [CANON] "Traditional Tibetan sources mention the existence of a great library at Nalanda named
+  Dharmaganja (Piety Mart) which comprised three large multi-storeyed buildings, the Ratnasagara
+  (Ocean of Jewels), the Ratnodadhi (Sea of Jewels), and the Ratnaranjaka (Jewel-adorned). Ratnodadhi
+  was nine storeys high and housed the most sacred manuscripts including the Prajnyaparamita Sutra
+  and the Guhyasamaja." [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11] Per this card's own
+  no-manuscript-count discipline (see header comment), this card does NOT assert the collection's
+  size, even though the sourced record itself ventures a range: the source's own hedge is quoted
+  once, here, to show why no figure is adopted: "The exact number of volumes in the Nalanda library
+  is not known, but it is estimated to have been in the hundreds of thousands." [Wikipedia, Nalanda
+  mahavihara, retrieved 2026-09-11] A possible classification scheme is reported rather than
+  asserted: [CANON] "The Nalanda library must have had a classification scheme which was possibly
+  based on a text classification scheme developed by the Sanskrit linguist, Panini." [Wikipedia,
+  Nalanda mahavihara, retrieved 2026-09-11] Pala-era inscriptions attest ongoing manuscript
+  production and at least one prior library fire, predating the 1200 terminus this card adopts:
+  [CANON] "Inscriptions issued between the 9th and 12th centuries attest gifts and support to
+  Nalanda for... copying of palm leaf manuscripts... One inscription also mentions the destruction
+  of a Nalanda library of manuscripts by fire, and support for its restoration." [Wikipedia, Nalanda
+  mahavihara, retrieved 2026-09-11] — evidence, carried here without further weight, that this was
+  not the institution's first fire.
+
+  PATRONAGE TRAJECTORY — GUPTA, THEN PUSHYABHUTI/HARSHA, THEN PALA. [CANON] "Nalanda continued to
+  thrive with the support of the rulers of the Pushyabhuti dynasty (r. 500-647 CE) and the Pala
+  Empire (r. 750-1161 CE). After the fall of the Palas, the monks of Nalanda were patronised by the
+  Pithipatis of Magadha." [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11] Harsha's own grant
+  is the best-documented single endowment act: [CANON] "Harsha himself granted 100 villages and
+  directed 200 households from each of these villages to supply the institution's monks with
+  requisite daily supplies such as of rice, butter, and milk." [Wikipedia, Nalanda mahavihara,
+  retrieved 2026-09-11] — reported by Yijing, a few decades later, as a larger figure of 200
+  villages, a discrepancy this card carries rather than resolves. Cross-regional royal patronage
+  reached as far as maritime Southeast Asia: [CANON] "A copper plate inscription... details an
+  endowment by the Shailendra King, Balaputradeva of Suvarnadvipa (Sumatra in modern-day Indonesia).
+  This Srivijayan king, 'attracted by the manifold excellences of Nalanda' had built a monastery
+  there and had requested Devapala to grant the revenue of five villages for its upkeep." [Wikipedia,
+  Nalanda mahavihara, retrieved 2026-09-11] Under the Palas, doctrinal content shifted even as
+  patronage nominally continued, and NEW, COMPETING foundations drew monks away: [CANON] "under the
+  Palas, the traditional Mahayana Buddhism of Nalanda that inspired East Asian pilgrims such as
+  Xuanzang was superseded by the then newly emerging Vajrayana tradition... they were prolific
+  builders of new monasteries... at Jagaddala, Odantapura, Somapura, and Vikramashila... These
+  competing monasteries, some just a few kilometres away from Nalanda likely drew away a number of
+  learned monks from Nalanda." [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11] This is the
+  sourced basis for this card's `legitimacy_debt` Tension below.
+
+  THE 1200-1202 DESTRUCTION — CARRIED AS A DISPUTE, NOT A CLEAN CANON EVENT. See the header comment
+  for the full two-part dispute (site misattribution; post-raid persistence). The physical evidence
+  of a major fire is solid; its attribution to Khalji specifically, and the institution's exact
+  status after it, are not: [CANON] "Archeological excavations at the site during 1920-1921 revealed
+  a thick layer of ashes on the uppermost strata, across many buildings separated by some distance;
+  this suggests that Nalanda was subject to a catastrophic fire. This is held to be arson, blamed
+  upon the troops of Muhammad Bakhtiyar Khalji who had plundered the region c. 1200 CE." [Wikipedia,
+  Nalanda mahavihara, retrieved 2026-09-11] Bakhtiyar Khalji's own campaign chronology, independently
+  sourced: [CANON] "Khalji's invasions of the Indian subcontinent between 1197 and 1206 led to mass
+  flight and massacres of monks, and caused damage to the traditional Buddhist institutions of
+  higher learning in Northern India... He subjugated much of Bihar in 1200. His invasions destroyed
+  the university establishments at Odantapuri and Vikramashila Mahaviras." [Wikipedia, Muhammad
+  Bakhtiyar Khalji, retrieved 2026-09-11]
+
+  AFTERMATH — TIBETAN RECORDS AND A DOCUMENTED SMALL REMNANT. The most detailed post-raid account is
+  Tibetan: [CANON] "the most useful is the biography of the Tibetan monk-pilgrim Dharmasvamin
+  discovered in 1936... He visited Bihar about 1234, and spent one monsoon season at Nalanda...
+  Dharmasvamin found it 'largely damaged and deserted'. Despite the perils, some had re-gathered and
+  resumed their scholastic activities at Nalanda, but at a vastly smaller scale." [Wikipedia, Nalanda
+  mahavihara, retrieved 2026-09-11] Activity is separately attested into the 1290s: [CANON] "The
+  Buddhist monk Dhyanabhadra, who was born in 1289, is recorded as attending Nalanda from the age of
+  eight indicating that the university was still into the late thirteenth century." [Wikipedia,
+  Nalanda mahavihara, retrieved 2026-09-11] A named scholar frames the whole "sudden end" narrative
+  as itself a simplification, without this card adopting a competing precise end-date in its place:
+  [CANON] "Johan Elverskog... states that it is incorrect to say Nalanda's end was sudden and
+  complete by about 1202, because it continued to have some students well into the 13th century."
+  [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11] The last throne-holder, Shakyashribhadra,
+  fled to Tibet in 1204 with several Indian masters, carrying surviving texts and disciplines with
+  him — the sourced basis for this card's own `template_inheritance` coupling to
+  machine:tibetan-monastic-geluk-1409 below: [CANON] "Tibetan Buddhism is not an invention of the
+  Tibetans. Rather, it is quite clear that it derives from the pure lineage of the tradition of the
+  Nalanda Monastery... The Dalai Lama refers to himself as a follower of the lineage of the
+  seventeen Nalanda masters." [Wikipedia, Nalanda mahavihara, retrieved 2026-09-11]
+
+  [STUB-substrate-enum-gap]: `substrate` uses `corporeal`/`social`/`semiotic`/`cognitive` as the
+  live-patched proxy for the missing `institutional` SubstrateType value, matching the workaround
+  machine:library-of-alexandria-3bc and other §1.7 session cards log for the same enum gap.
+
+  # DECLINED COUPLINGS
+  A coupling to represent the Bakhtiyar Khalji raid itself was considered and declined: no
+  `Coupling.kind` or `CrossEraCouplingKind` fits a military conquest that ended the machine's output
+  without either sustaining, extracting from, or inheriting it, and inventing a kind is forbidden by
+  the live patch. `[STUB-coupling-kind-gap]`. No card exists on disk for the Ghurid/early-Delhi-
+  Sultanate conquest apparatus that carried out the raid; the missing suppressor is recorded as
+  `[STUB-target: machine:delhi-sultanate-khalji-dynasty-1206]` and is NOT authored this session. The
+  episode instead feeds the `coupling_divergence` and `zombie_load_bearing` Tensions below.
+
+  A coupling to machine:shariah-madrasah-system-class was considered and declined as a substitute
+  target for the raid: that card represents Islamic religious-educational institutions generally,
+  not the military/political conquest formation that carried out the sack, and no source fetched
+  this session documents a direct institutional-succession mechanism (madrasah education replacing
+  Nalanda's own curriculum on the same site, shared personnel, or textual transfer) strong enough to
+  author a coupling this session, despite the two forms being historically adjacent in North India.
+
+  A coupling to machine:tang-grand-canal-china-605 was considered and declined: the Canal is an
+  internal Chinese grain-transport corridor with no sourced role in either Xuanzang's overland
+  Silk Road route to India or Yijing's maritime route via Southeast Asia and Sri Lanka — no source
+  fetched this session connects it to pilgrim traffic reaching Nalanda specifically.
+
+  A coupling to machine:khmer-angkor-temple-state-802 was considered and declined: thematically
+  plausible (Indic Buddhist cultural diffusion into Southeast Asia during the card's own operational
+  span) but the sourced cross-regional patronage link this card actually documents runs through the
+  Shailendra/Srivijaya dynasty (Sumatra and Java — Balaputradeva's endowment, cited above), not
+  through Angkor; no source fetched this session documents a direct Nalanda-Khmer institutional
+  link, and none is asserted here for want of sourcing rather than for want of temporal overlap.
+
+  A coupling to machine:mongol-yam-relay-postal-1226 was considered and declined: the Mongol yam
+  system begins in 1226, after this card's own modelled `t_active_end` of 1200, and no source
+  fetched this session documents any mechanism connecting it to Nalanda even during the card's own
+  contested post-1200 afterlife.
+
+  A coupling to machine:info-substrate-scribal-pre-1450 was considered and declined for the same
+  scope-mismatch reason machine:library-of-alexandria-3bc's own card gives against this target: that
+  card is scoped to the GENERIC scribal-manuscript substrate of the medieval LATIN WEST, with no
+  state funder of its own; THIS card's own manuscript culture (palm-leaf, Sanskrit, Pala-era
+  in-house copying under monastic and royal sponsorship, per the inscriptions cited above) is a
+  materially and geographically distinct substrate with no sourced institutional connection to that
+  card's own Carolingian-through-Gutenberg scope.
+
+  A coupling to machine:second-temple-judaism-rabbinic-70 was considered and declined: no source
+  fetched this session documents any mechanism connecting a Magadhan Buddhist mahavihara to
+  post-Temple rabbinic Judaism; the candidate was checked per SIBLINGS.md's own pre-flight list and
+  declined for want of sourcing.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM, which carries no cross-era floor (unlike DM >=1 / LM >=3
+  per guide §B.3). No cross-era edge is authored this session. The natural candidates —
+  machine:bayt-al-hikma-abbasid-translation-832 and machine:toledo-school-of-translators-1085 — are
+  both MM themselves (an intra-era relationship if authored, not cross-era) and, per SIBLINGS.md,
+  NOT yet on disk this session; flagged here for a future session rather than authored against an
+  absent target. No DM- or LM-era candidate surfaced this session whose own defining logic is
+  admission-EXAMINED, resident, multi-subject training (as opposed to custody/acquisition, which is
+  machine:library-of-alexandria-3bc's own better-fitting structural-homology partner in
+  machine:public-interest-internet-archive-class) strongly enough to assert a `structural_homology`
+  edge this session.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: "the successive Gupta, Pushyabhuti/Harsha and Pala patron dynasties, no dedicated
+      on-disk card"
+    claim: Nalanda's institutional eminence was never self-sustaining — it rested on successive
+      royal land-grant endowments whose own religious commitments and political durability the
+      machine did not control. Harsha's patronage came from a king Xuanzang himself describes as "a
+      third generation Hindu king from the Vaishya caste" rather than a Buddhist ruler, and under
+      the Palas, patronage continued nominally even as royal building investment shifted toward
+      competing Vajrayana foundations (Odantapura, Vikramashila, Somapura, Jagaddala) that "likely
+      drew away a number of learned monks from Nalanda" — the same patrons funding Nalanda's rivals.
+    rupture_signal: A sourced instance of a Pala-era or earlier royal patron explicitly redirecting
+      an existing Nalanda endowment (rather than merely founding a new, separate monastery) to a
+      competing foundation, as opposed to the sourced record showing parallel, non-redirected
+      investment in new sites — checkable against the epigraphic record of royal grants at Nalanda,
+      Odantapura, Vikramashila, Somapura and Jagaddala.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: "[STUB-target: machine:delhi-sultanate-khalji-dynasty-1206]"
+    claim: The land-grant endowment coupling that sustained this machine for over seven centuries
+      assumed a durable succession of patrons willing to fund Buddhist monastic education — Gupta,
+      then Pushyabhuti/Harsha, then Pala kings all supplied villages, revenue and provisioning under
+      that same premise. The premise broke when political control of Magadha passed to a conquest
+      apparatus with no comparable commitment: Bakhtiyar Khalji's forces, per the sourced record,
+      caused "mass flight and massacres of monks" and "damage to the traditional Buddhist
+      institutions of higher learning in Northern India" rather than continuing the endowment
+      relationship in any form.
+    rupture_signal: The 1920-1921 excavation's own physical finding — a documented ash layer across
+      multiple Nalanda buildings on the uppermost (most recent) stratum — IS the rupture signal,
+      already realized and sourced, marking the endowment relationship's terminal failure rather
+      than its continuation under new terms.
+    phase: rupturing
+  - kind: zombie_load_bearing
+    counterparty: "the post-1200 remnant community documented by Dharmasvamin and Dhyanabhadra, no
+      dedicated on-disk card"
+    claim: The institution's brand and prestige persisted well past the point where its definitional
+      features (a comprehensive multi-subject examined curriculum, a resident population large
+      enough to support a graded teaching hierarchy, land-grant-scale endowment) had already
+      collapsed to a handful of monks under a single aged teacher — Dharmasvamin's c. 1235 account
+      found the site "largely damaged and deserted" with roughly seventy monks under the
+      nonagenarian Rahula Sribhadra, and "the brand memory of 'Nalanda' remained the most revered in
+      Tibet" even as a wholly separate Tibetan monastery adopted the name in 1351/1436. The form
+      (the name, the reputational weight) outlived the function (the examined, multi-subject,
+      royally endowed teaching machine this card describes).
+    rupture_signal: A sourced instance of a post-1200 Nalanda-site appointment or admission made
+      through the pre-1200 dvara-pandita competitive-examination process, as opposed to the sourced
+      record showing a single-teacher remnant sustained by one lay patron's (Jayadeva's) personal
+      donations — checkable against Dharmasvamin's own biography and any surviving Nalanda-site
+      epigraphy from after 1200.
+    phase: resolved
+  - kind: telos_flow_contradiction
+    counterparty: machine:tibetan-monastic-geluk-1409
+    claim: The machine's stated function — training and examining scholars to sustain Buddhist
+      learning — increasingly produced an OUTFLOW of trained people and texts toward Tibet, China,
+      Korea and Southeast Asia even as its own domestic institutional base in Magadha contracted.
+      Xuanzang alone carried "657 Sanskrit texts and 150 relics... by 20 horses in 520 cases" back
+      to China; Yijing carried 400 more; Thonmi Sambhota "applied the principles of Sanskrit and its
+      grammar to remodel Tibetan language and its script" after training at Nalanda; and the
+      "seventeen Nalanda masters" lineage became foundational to later Tibetan Buddhism entire. The
+      very success of this export function coincided with, and several scholars connect to, the
+      institution's own eventual domestic collapse.
+    rupture_signal: A sourced instance of exported Nalanda-trained scholarship or manuscripts being
+      actively reinvested in strengthening Nalanda's own domestic institutional base (additional
+      endowment, additional resident scholars recruited BACK to Magadha), as opposed to the sourced
+      record showing a one-directional outflow that continued even as domestic competing foundations
+      and eventual conquest weakened the source institution.
+    phase: rupturing
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ah-1.7.l
+canon_flag: '[CANON-episodes; EXTRAP-terminus]'
+schema_version: v0.1
+confidence: 0.58
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Nalanda mahavihara"
+    url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara"
+    oldid: 1370243277
+    retrieved: "2026-09-11"
+    snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a"
+    confidence_class: High
+    confidence: 0.78
+  - author: "Wikipedia contributors"
+    work: "Xuanzang"
+    url: "https://en.wikipedia.org/wiki/Xuanzang"
+    oldid: 1368488500
+    retrieved: "2026-09-11"
+    snapshot_sha256: "9dcc195c0ad61fcb426ee4352a85c2f799c60727ca8bacf6e65e30686088c42b"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Yijing (monk)"
+    url: "https://en.wikipedia.org/wiki/Yijing_(monk)"
+    oldid: 1357333738
+    retrieved: "2026-09-11"
+    snapshot_sha256: "c57fd74a5654033b355e814fe8403fd6b891fbbd5e75df39fa301fce7d9a4f50"
+    confidence_class: High
+    confidence: 0.72
+  - author: "Wikipedia contributors"
+    work: "Muhammad Bakhtiyar Khalji"
+    url: "https://en.wikipedia.org/wiki/Muhammad_Bakhtiyar_Khalji"
+    oldid: 1363806878
+    retrieved: "2026-09-11"
+    snapshot_sha256: "a6449821badddda7c17c87aff07cfa25c2d457795fef353e63627f0a3625950e"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Tabaqat-i Nasiri"
+    url: "https://en.wikipedia.org/wiki/Tabaqat-i_Nasiri"
+    oldid: 1335420837
+    retrieved: "2026-09-11"
+    snapshot_sha256: "692fb8b458186daddd0d96654ce92cdff33c8eeb7b1c204c4a4c988228d04bdc"
+    confidence_class: High
+    confidence: 0.7
+  - author: "Wikipedia contributors"
+    work: "Vikramashila"
+    url: "https://en.wikipedia.org/wiki/Vikramashila"
+    oldid: 1373330706
+    retrieved: "2026-09-11"
+    snapshot_sha256: "dc79cc3d0a213d8c039d7ec146b3a34a6ce155a84880de87f606f426e5c18633"
+    confidence_class: High
+    confidence: 0.65
+  - author: "Abhay K"
+    work: "Nalanda: How It Changed The World (excerpted, 'Nalanda had a scholar at the gate to screen students...')"
+    url: "https://theprint.in/pageturner/excerpt/nalanda-had-a-scholar-at-the-gate-to-screen-students-only-three-out-of-10-were-admitted/2482002/"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "7f12e10c8206cddad0ff62be550eff01e5e9334f15bff3a2b1723ddadee139cc"
+    confidence_class: Medium-High
+    confidence: 0.65
+    notes: >-
+      Book excerpt (Penguin Random House India) published via ThePrint; carries direct Xuanzang/
+      Hwui-Li and Yijing quotations on the dvara-pandita admission examination not narrated in
+      those terms by the pinned Wikipedia synthesis. No oldid applicable (not a Wikipedia source).
+  - author: "Dutt, Sukumar"
+    work: "Buddhist Monks and Monasteries of India: Their History and Contribution to Indian Culture"
+    year: 1962
+    confidence_class: Medium-High
+    confidence: 0.6
+    notes: >-
+      [STUB-unpinned-print] Print monograph (George Allen & Unwin), no stable fetchable URL
+      attempted this session. No figure on this card rests on this work; recorded per guide §B.4.1
+      as an honest unpinned gap.
+  - author: "Scharfe, Hartmut"
+    work: "Education in Ancient India (Handbook of Oriental Studies)"
+    year: 2002
+    confidence_class: Medium-High
+    confidence: 0.6
+    notes: >-
+      [STUB-unpinned-print] Print monograph (Brill), no stable fetchable URL attempted this
+      session — no open-access copy identified. No figure on this card rests on this work.
+  - author: "Kumar, Pintu"
+    work: "On the decline of Buddhist institutions in medieval India, including Nalanda"
+    confidence_class: Medium
+    confidence: 0.45
+    notes: >-
+      [STUB-unpinned-print] Named in the dispatch brief as a relevant author; exact venue/year not
+      independently verified this session (no bibliographic identifier fabricated per the live
+      patch's hard rule). No figure or claim on this card rests on this citation; retained only to
+      flag the author as a follow-up lead for a future session.
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal              # the machine's central artefacts are a physical monastic
+                                     # complex (the excavated 12-hectare Nalanda site), a fixed
+                                     # library complex (the Dharmaganja), and land-grant estates —
+                                     # corporeal instantiation from the outset, matching
+                                     # machine:library-of-alexandria-3bc's own call for a
+                                     # comparable pre-modern, royally-endowed knowledge institution
+substrate:
+  - corporeal                       # the excavated monastic complex, the Dharmaganja library
+                                     # buildings (Ratnasagara, Ratnodadhi, Ratnaranjaka), the
+                                     # land-grant estates that fund it
+  - social                          # the resident monk-and-teacher community, the dvara-pandita
+                                     # examination gate, the consensus-based assembly Yijing
+                                     # describes
+  - semiotic                        # the curriculum corpus (Tripitaka, Vedas, grammar and logic
+                                     # treatises), commentarial texts produced there, the possible
+                                     # Panini-derived library classification scheme
+  - cognitive                       # philology, logic (hetuvidya/pramana), medicine, disputation
+                                     # method as practiced and examined at the mahavihara
+plasticity: rigid                    # the admission-exam-plus-fixed-curriculum-plus-vinaya-
+                                     # discipline grammar held across roughly seven centuries even
+                                     # as doctrinal content shifted Mahayana->Vajrayana under the
+                                     # Palas — institutional FORM stayed rigid while content
+                                     # evolved, matching machine:university-medieval-bologna-1088's
+                                     # own `rigid` call for a comparable long-lived institution
+has_interiority: true                 # extensive self-documentation: site seals and inscriptions,
+                                     # Xuanzang's and Yijing's own detailed institutional
+                                     # descriptions, Yijing's account of the consensus-based
+                                     # monastic assembly procedure
+actant_type: organization
+mode_set: [ORG, ATT, REL]            # ORG: the dvara-pandita examination gate and consensus-based
+                                     # monastic assembly are a genuine organisational apparatus,
+                                     # not informal custom; ATT: disciplines scholarly attention
+                                     # toward the examined curriculum and disputation method; REL:
+                                     # a Buddhist monastic foundation constitutively, operating
+                                     # inside the sangha's own vinaya framework (see the
+                                     # `instrumented_by` coupling below) — mirrors
+                                     # machine:university-medieval-bologna-1088's own [ORG, ATT,
+                                     # REL] call for a comparable religiously-affiliated examined
+                                     # higher-learning institution
+gravitational_weight: 0.86           # paradigm bright-node case in the MM knowledge-infrastructure
+                                     # graph, comparable to or exceeding
+                                     # machine:library-of-alexandria-3bc's own 0.85 and
+                                     # machine:university-medieval-bologna-1088's own 0.82 — Nalanda
+                                     # drew pilgrims and scholars from a wider geographic reach
+                                     # (China, Korea, Tibet, Central Asia, Sumatra/Java) than either
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM                   # schema has no pre-MM era; this card follows the precedent
+                                     # set by machine:library-of-alexandria-3bc,
+                                     # machine:buddhist-sangha-monastic-economy-500bce and
+                                     # machine:info-substrate-scribal-pre-1450 in classifying a
+                                     # pre-1200 institution as MM-Dawn precursor rather than
+                                     # inventing an unschematized era
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: culture                  # MM default for a knowledge/scholarship institution (guide
+                                     # §B.9 table), matching both machine:library-of-alexandria-3bc
+                                     # and machine:university-medieval-bologna-1088's own call; the
+                                     # royal-patronage/POL-adjacent register is carried in couplings
+                                     # and Tensions rather than by a second top-level pace_layer
+regime: complicated                  # MM default; expert-tractable royal-patronage-and-scholarship
+                                     # regime
+machine_lifespan: 773                # [EXTRAP-terminus] 1200 - 427 = 773 nominal years from
+                                     # `t_active_start` to the modelled `t_active_end`. NOT a claim
+                                     # of 773 years of continuous, undiminished function — this
+                                     # card's own description leads with the Pala-era diversion of
+                                     # patronage toward competing Vajrayana foundations well before
+                                     # the terminal date, and the phase_snapshots below carry the
+                                     # honest decline trajectory rather than a flat value. Floor is
+                                     # 1, not 25 (guide's live patch); this number is the honest
+                                     # span of the chosen modelling window, not rounded.
+motor: pull                          # MM canonical: telos of examined scholarly attainment and
+                                     # doctrinal transmission, explicit in the sourced framing of
+                                     # royal patrons' own investment in the institution's prestige
+heavy_or_light: light                 # no fixed industrial capital; land-grant revenue-in-kind plus
+                                     # resident scholars, comparable to
+                                     # machine:library-of-alexandria-3bc's and
+                                     # machine:university-medieval-bologna-1088's own `light` call
+wallerstein_position_geographic: core # Magadha, under Gupta-through-Pala patronage, was the
+                                     # pre-eminent Mahayana Buddhist scholarly centre of its era
+wallerstein_position_functional: core # the pre-eminent examined-scholar-production and
+                                     # doctrinal-transmission centre for Mahayana Buddhism across
+                                     # South, East and Southeast Asia at peak
+wallerstein_position_trajectory:
+  - [427, semi_periphery]            # founding era: one among several emerging Gupta-patronised
+                                     # teaching centres (with Taxila, and later Vikramashila)
+  - [637, core]                      # Xuanzang's visit: "the undisputed scholarly centre of the
+                                     # Mahayana Buddhist world" per the historian William Dalrymple,
+                                     # quoted in the sourced record
+  - [1000, semi_periphery]           # Pala-era: competing Vajrayana foundations (Odantapura,
+                                     # Vikramashila, Somapura, Jagaddala) erode singular centrality
+  - [1200, periphery]                # post-raid: Dharmasvamin's c. 1235 account of a small,
+                                     # damaged remnant under a single teacher
+artifact_type_in_2026: historical    # DEAD; no institutional continuity to the present. The modern
+                                     # Nalanda University (est. 2014 at Rajgir, "established by an
+                                     # Act of Parliament to emulate the famous ancient university")
+                                     # is an explicitly distinct 21st-century legal entity, per the
+                                     # sourced record's own framing — the same discipline
+                                     # machine:library-of-alexandria-3bc applies to the modern
+                                     # Bibliotheca Alexandrina and no lineage edge is authored to it
+collapse_mode: catastrophic          # UNLIKE machine:library-of-alexandria-3bc's own `gradual`
+                                     # choice: Alexandria has no archaeological confirmation of a
+                                     # single institution-ending event, only disputed textual
+                                     # accounts, whereas Nalanda has physical evidence — "a thick
+                                     # layer of ashes on the uppermost strata, across many buildings
+                                     # separated by some distance" — of an actual large fire at the
+                                     # site's most recent construction stratum. Only the
+                                     # ATTRIBUTION of that fire to Bakhtiyar Khalji specifically,
+                                     # and the institution's precise post-fire status, remain
+                                     # contested (see header comment and description body); the
+                                     # fire's occurrence and rough dating are comparatively solid.
+                                     # The PRE-1200 gradual decline (Vajrayana foundations drawing
+                                     # away monks) is carried in phase_snapshots and the
+                                     # `legitimacy_debt` Tension rather than by choosing `gradual`
+                                     # for the card as a whole.
+
+# ---- §3.6 cyclical / structural ----
+tep_paradigm_primary: pre_tep_commercial   # earliest MM-Dawn paradigm stage, matching
+                                     # machine:library-of-alexandria-3bc's own call for a
+                                     # comparable pre-print, pre-Atlantic-commercial institution
+tep_paradigm_contested: false
+secular_cycle_phase: integrative     # dominant characterisation of the card's founding-to-Harsha-
+                                     # peak era (427-c.750); the subsequent Pala-era fragmentation
+                                     # (competing Vajrayana foundations, eventual conquest) is
+                                     # carried in phase_snapshots and Tensions rather than by
+                                     # flipping this single card-level field
+
+# ---- §3.7 temporal ----
+# t_emerge intentionally left unset — see description body: unlike
+# machine:library-of-alexandria-3bc's own Demetrius-groundwork narrative, Faxian's own silence
+# (visiting the area 399-412 CE while actively collecting Sanskrit texts elsewhere in India, and
+# never mentioning a Nalanda monastery) positively suggests NO institution predates the conventional
+# 427 founding, rather than gesturing at an earlier unattested phase.
+t_active_start: 427                  # [CANON, conventional] Kumaragupta I / "Shakraditya"'s
+                                     # founding, per the modern scholarly reading of the site seal
+                                     # and numismatic evidence (see description body); this card's
+                                     # own infobox-level source gives a direct "Built: 427 CE" while
+                                     # the body text's inferential chain (seal attribution ->
+                                     # Shakraditya=Kumaragupta I identification) is the actual
+                                     # underlying evidence — an imprecision this card records
+                                     # rather than silently resolves, per the dispatch brief's own
+                                     # instruction.
+t_active_end: 1200                   # [EXTRAP-terminus] NOT a dated destruction event in the sense
+                                     # of a securely attested final day — a modelling-choice
+                                     # terminus at the best-evidenced catastrophic event (the
+                                     # archaeologically attested fire, conventionally but disputedly
+                                     # attributed to Bakhtiyar Khalji's c. 1197-1206 campaigns, most
+                                     # often dated c. 1200 in this card's own sources). A
+                                     # substantially smaller, contested remnant is separately
+                                     # documented into the 1230s (Dharmasvamin) and 1290s
+                                     # (Dhyanabhadra), and one source even gives "Abandoned: Around
+                                     # 1400 CE" as a distinct later figure — none of this is counted
+                                     # as primary institutional function under this card's own
+                                     # modelling choice. See the header comment and description body
+                                     # for the full argument.
+
+# ---- inputs ----
+inputs:
+  - name: "Royal land-grant endowment — villages assigned in perpetuity by Gupta, then Pushyabhuti/
+      Harsha, then Pala kings, plus cross-regional patronage (the Shailendra/Srivijaya endowment)"
+    flow_type: capital
+    commodity: gold                  # [STUB-commodity-enum-gap adjacent]: no enum value for
+                                     # medieval Indian royal land-grant revenue specifically;
+                                     # `gold` used as the nearest precious-metal proxy, matching
+                                     # machine:university-medieval-bologna-1088's own convention
+                                     # for royal/Church patronage capital
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Rulers in northeast India bequeathed villages to help fund Nalanda; the king of Sumatra contributed villages for the monastery's endowment.", confidence: 0.75}
+
+  - name: "Village tax-in-kind provisioning (rice, butter, milk) supplied by the households of
+      grant villages"
+    flow_type: matter
+    commodity: grain                 # [STUB-commodity-enum-gap]: nearest enum proxy for a mixed
+                                     # rice/butter/milk provisioning obligation; the enum has no
+                                     # dairy member
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Harsha himself granted 100 villages and directed 200 households from each of these villages to supply the institution's monks with requisite daily supplies such as of rice, butter, and milk.", confidence: 0.7}
+
+  - name: "Admission-examined candidates — Indian and foreign monks (China, Korea, Tibet, Central
+      Asia, Sumatra/Java) who passed the dvara-pandita gate examination"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Abhay K", work: "Nalanda: How It Changed The World (excerpted)", url: "https://theprint.in/pageturner/excerpt/nalanda-had-a-scholar-at-the-gate-to-screen-students-only-three-out-of-10-were-admitted/2482002/", retrieved: "2026-09-11", snapshot_sha256: "7f12e10c8206cddad0ff62be550eff01e5e9334f15bff3a2b1723ddadee139cc", quoted_span: "Of those from abroad who wished to enter the schools of discussion the majority, beaten by the difficulties of the problems, withdrew; and those who were deeply versed in old and modern learning were admitted, only two or three out of ten succeeding.", confidence: 0.7}
+
+  - name: "Canonical curriculum corpus — Buddhist Tripitaka and eighteen Nikaya traditions, plus
+      the Vedas, Panini-tradition grammar, Nyaya-adjacent logic treatises, and medical texts"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "they studied other subjects such as the Vedas, Hetuvidyā (Logic), Shabdavidya (Grammar and Philology), Chikitsavidya (Medicine), the works on magic (the Atharvaveda), and Samkhya.", confidence: 0.75}
+
+  - name: "Lay and royal donations (dana) sustaining day-to-day operation alongside land-grant
+      revenue, per the sangha's own dana-merit exchange"
+    flow_type: capital
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Nalanda was established by emperor Kumaragupta I of the Gupta Empire around 427 CE, and was supported by numerous Indian and Javanese patrons – both Buddhists and non-Buddhists.", confidence: 0.5}
+
+# ---- outputs ----
+outputs:
+  - name: "Examined, trained scholar-monks (doctrine, logic, grammar, medicine) exported along
+      pilgrim routes to Tibet, China, Korea and Southeast Asia — this machine's PRIMARY defining
+      output per the dispatch brief's own framing"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "At its peak the school attracted scholars and students from near and far, with some travelling from Tibet, China, Korea, and Central Asia.", confidence: 0.75}
+
+  - name: "Commentarial and philosophical texts composed by resident scholars (Dharmakirti's
+      logical treatises, Shantideva's Bodhisattvacaryavatara, the Mahavairocana Tantra)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Many texts composed at Nalanda played an important role in the development of Mahayana and Vajrayana. They include the works of Dharmakirti, the Sanskrit text Bodhisattvacaryāvatāra of Shantideva, and the Mahavairocana Tantra.", confidence: 0.72}
+
+  - name: "Sanskrit manuscripts carried abroad by pilgrim-scholars for translation (Xuanzang's and
+      Yijing's own attested hauls, later translated in China)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Xuanzang returned to China with 657 Sanskrit texts and 150 relics carried by 20 horses in 520 cases. He translated 74 of the texts himself.", confidence: 0.7}
+
+  - name: "Curriculum and script-reform methods exported to Tibet (Thonmi Sambhota's Sanskrit-
+      grammar-based remodelling of the Tibetan script; the 'seventeen Nalanda masters' lineage
+      foundational to later Tibetan Buddhism)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.68
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Sambhota is credited with applying the principles of Sanskrit and its grammar to remodel Tibetan language and its script.", confidence: 0.68}
+
+target: >-
+  Admit candidates who pass the dvara-pandita gate examination; train and examine resident monks
+  across Buddhist doctrine, logic, grammar, medicine and general learning under a fixed curriculum
+  and vinaya discipline; produce commentarial texts and a Dharmaganja library collection; sustain
+  Magadha's status as the pre-eminent Mahayana Buddhist scholarly centre for as long as royal
+  land-grant patronage permits.
+
+# ---- §3.10 state variables (card-level; dominant-phase values ca. 637 CE, Harsha-era/Xuanzang peak) ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.5
+    unit: fraction
+    note: >-
+      Fraction of the machine's own activity recorded in auditable form: site seals, royal grant
+      inscriptions and pilgrim eyewitness accounts document endowments and curriculum in detail,
+      but even contemporaries disputed basic figures (Yijing's monk count directly contradicts
+      Xuanzang's, a few decades apart), capping this below a state-cadastre-grade figure.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "These numbers, however, may be exaggerated. They are inconsistent with the much lower numbers (over 3000) given by Yijing, another Chinese pilgrim who visited Nalanda a few decades later.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.72
+    unit: fraction
+    note: >-
+      The examined-scholar-production-and-doctrinal-transmission telos coordinated the admission
+      gate, curriculum, and royal patronage consistently through the card's Gupta-to-Harsha peak;
+      declines through the Pala-era phase_snapshot as Vajrayana foundations compete for the same
+      royal attention.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Their curriculum also included other subjects, such as the Vedas, logic, Sanskrit grammar, medicine, and Samkhya.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: fiat_progress_credibility
+    value: 0.55
+    unit: fraction
+    note: >-
+      [EXTRAP] analogical use of an MM-Day-coined variable on a pre-MM institution, matching
+      machine:library-of-alexandria-3bc's own treatment: royal patrons' investment in Nalanda's
+      prestige (Xuanzang's report of "a long succession of kings" building it up till "the whole is
+      truly marvellous to behold") functions as a rough analogue of a state-backed progress telos.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "He states (c. 637 CE), \"a long succession of kings\" had built up Nalanda till \"the whole is truly marvellous to behold\".", confidence: 0.4}
+    wave_source: wave0-mm
+
+  - name: opp_strength
+    value: 0.85
+    unit: fraction
+    note: >-
+      Near-obligatory passage point for advanced Mahayana Buddhist scholarship across Asia at peak,
+      gated by the dvara-pandita competitive examination itself ("only two or three out of ten
+      succeeding" per Xuanzang's own report) — the examination gate IS the operational mechanism
+      that makes this an obligatory passage point rather than an open school.
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Abhay K", work: "Nalanda: How It Changed The World (excerpted)", url: "https://theprint.in/pageturner/excerpt/nalanda-had-a-scholar-at-the-gate-to-screen-students-only-three-out-of-10-were-admitted/2482002/", retrieved: "2026-09-11", snapshot_sha256: "7f12e10c8206cddad0ff62be550eff01e5e9334f15bff3a2b1723ddadee139cc", quoted_span: "only two or three out of ten succeeding.", confidence: 0.6}
+    wave_source: wave1-latour
+
+  - name: delanda_territorialization
+    value: 0.78
+    unit: fraction
+    note: >-
+      Fixed monastic complex, fixed library buildings (the Dharmaganja), and a standing land-grant
+      endowment across three successive dynasties — a genuinely territorialized assemblage, higher
+      than machine:library-of-alexandria-3bc's own 0.7 given the additional cross-regional
+      Shailendra/Srivijaya endowment layer.
+    canon_flag: '[CANON]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.85
+    unit: fraction
+    note: >-
+      A genuinely rule-governed admission-and-curriculum grammar: the dvara-pandita examination,
+      the fixed multi-subject curriculum (Buddhist doctrine plus Vedas, logic, grammar, medicine),
+      and vinaya-based conduct rules Xuanzang describes as unbroken "in the seven hundred years of
+      the monastery's existence."
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Thus in the seven hundred years of the monastery's existence no man has ever contravened the rules of the discipline.", confidence: 0.55}
+    wave_source: wave1-delanda
+
+  - name: gravitational_weight
+    value: 0.86
+    unit: fraction
+    note: >-
+      Paradigm bright-node case in the MM knowledge-infrastructure graph at peak — William
+      Dalrymple's characterisation, quoted in the sourced record, of Nalanda as "the undisputed
+      scholarly centre of the Mahayana Buddhist world," with a documented pilgrim catchment
+      spanning China, Korea, Tibet, Central Asia, Sumatra and Java.
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "The historian William Dalrymple said of Nalanda that \"at its apex, it was the undisputed scholarly centre of the Mahayana Buddhist world\".", confidence: 0.6}
+    wave_source: wave6-machine-substitution-lineage
+
+  - name: zombie_persistence_index
+    value: 0.2
+    unit: fraction
+    note: >-
+      Low at this card-level dominant-phase (Harsha-era peak) value — the classic energetic-zombie
+      signature (institutional NAME outliving institutional FUNCTION) belongs to the terminal
+      phase_snapshot below, where Dharmasvamin's c. 1235 remnant and the 1351/1436 Tibetan
+      "Nalanda monastery" naming both carry a much higher value.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", confidence: 0.4}
+    wave_source: wave-1-dm-four-current
+
+  - name: throughput_intensity_index
+    value: 0.65
+    unit: normalized_index
+    normalization_range: [0.0, 1.0]
+    note: >-
+      Within-corpus ranking against sibling pre-print knowledge-institution cards: higher than
+      machine:library-of-alexandria-3bc's own 0.55, reflecting a larger, more geographically
+      dispersed sustained export of trained examined scholars and manuscripts (documented pilgrim
+      traffic from China, Korea, Tibet, Central Asia, Sumatra and Java over roughly seven
+      centuries) against Alexandria's more geographically concentrated acquisition-and-edit
+      throughput; well below any print-era or later value on this scale.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", confidence: 0.4}
+    wave_source: session-3ah-1.7.l
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:nalanda-instrumented-by-buddhist-sangha
+    target_id: machine:buddhist-sangha-monastic-economy-500bce    # ON DISK; MM; t_active
+                                                                    # [-500, null]
+    kind: instrumented_by    # concurrent-interaction kind; Nalanda's resident monks operate under
+                             # the sangha's own vinaya discipline and dana-merit exchange
+                             # throughout the card's span — the land-grant endowment is an
+                             # ADDITIONAL, royally-sourced revenue layer on top of, not a
+                             # replacement for, the sangha's own dana economy (per this card's
+                             # own "lay and royal donations" input above)
+    strength: 0.75
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [427, 1200]     # window[0]=427 >= max(427,-500)=427; <= min(1200,null)=1200
+                                     # — passes the two-sided check (§B.3.1)
+    wave_source: session-3ah-1.7.l
+
+  - id: coupling:nalanda-parallel-class-hindu-brahmin-vedic
+    target_id: machine:hindu-brahmin-vedic-system-class    # ON DISK; MM; t_active [-900, null]
+    kind: parallel_class     # two coexisting Sanskrit-medium scholarly-educational systems
+                             # sharing curricular content (the Vedas, Panini-tradition grammar,
+                             # logic treatises are taught at Nalanda per the description above)
+                             # without one being administratively part of the other — structurally
+                             # parallel, not a dependency relation
+    strength: 0.5
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    confidence: 0.5
+    causal_kind: structural
+    temporal_window: [427, 1200]     # window[0]=427 >= max(427,-900)=427; <= min(1200,null)=1200
+    wave_source: session-3ah-1.7.l
+
+  - id: coupling:nalanda-template-inheritance-tibetan-geluk
+    target_id: machine:tibetan-monastic-geluk-1409    # ON DISK; MM; t_active [1409, null];
+                                                        # class_card: false
+    kind: template_inheritance    # inheritance-family kind (guide §B.3.1's name-visible exempt
+                                  # list): the target's own founding curriculum and philosophical
+                                  # lineage is built on the "seventeen Nalanda masters" tradition
+                                  # this card's own description quotes the Dalai Lama affirming —
+                                  # exempt from the concurrent-liveness check because the window
+                                  # marks the moment of inheritance (Geluk's 1409 founding), which
+                                  # legitimately postdates this card's own t_active_end of 1200 by
+                                  # over two centuries: the lineage was carried by fleeing monks
+                                  # and surviving texts (Shakyashribhadra's 1204 flight to Tibet,
+                                  # cited above), not by Nalanda itself persisting to teach Geluk
+                                  # directly
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    confidence: 0.45
+    causal_kind: structural
+    temporal_window: [1409, 1409]    # the moment of inheritance (Geluk's own founding), not a
+                                     # co-liveness period; window[0]=1409 equals the target's own
+                                     # t_active_start, matching the convention
+                                     # machine:library-of-alexandria-3bc's own structural_homology
+                                     # edge sets for an exempt-kind window's lower bound
+    wave_source: session-3ah-1.7.l
+
+  - id: coupling:nalanda-parallel-class-bologna
+    target_id: machine:university-medieval-bologna-1088    # ON DISK; MM; t_active [1088, 1810]
+    kind: parallel_class     # both MM, both examined higher-learning institutions coexisting
+                             # 1088-~1200 with no sourced interaction (per this card's own
+                             # DISTINCT FROM banner above) — a structural resemblance without
+                             # dependency, exactly what intra-era `parallel_class` names; NOT
+                             # `structural_homology`, which is a cross-era-only kind and would be
+                             # a §12.1.6 hard error between two MM cards
+    strength: 0.35
+    severity_scalar: 0.2
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    causal_kind: structural
+    temporal_window: [1088, 1200]    # window[0]=1088 >= max(427,1088)=1088; <= min(1200,1810)=1200
+                                     # — passes the two-sided check (§B.3.1); forced narrow by
+                                     # THIS card's own t_active_end of 1200
+    wave_source: session-3ah-1.7.l
+
+# ---- cross-era couplings (MM has no floor; none authored, see DECLINED CROSS-ERA COUPLINGS) ----
+cross_era_couplings: []
+
+# ---- phase snapshots (3 snapshots) ----
+phase_snapshots:
+  - id: snapshot:nalanda-gupta-founding-427-606
+    era: MM
+    phase: dawn
+    year_range: [427, 606]
+    year_uncertainty: 15
+    regime: complicated
+    state_variables:
+      - name: narrative_coherence
+        value: 0.6
+        unit: fraction
+        note: "Founding-and-consolidation phase: Kumaragupta I's founding, extended by his successors Budhagupta, Tathagatagupta, Baladitya and Vajra, with a religiously diverse Gupta-era donor base (Hindu, Buddhist and other seals found at the site) already coordinated around the emerging teaching-institution telos."
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "It is remarkable, states Scharfe, that \"many donors were not Buddhists; the emblems on their seals show Lakshmi, Ganesha, Shivalinga and Durga\".", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: delanda_territorialization
+        value: 0.55
+        unit: fraction
+        note: "Early-phase territorialization: a single founding site extended by successive Gupta emperors building additional monasteries and temples; not yet at the multi-dynasty, cross-regional endowment scale of the later peak."
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "His successors, Budhagupta, Tathagatagupta, Baladitya, and Vajra, later extended and expanded the institution by building additional monasteries and temples.", confidence: 0.5}
+        wave_source: wave1-delanda
+    throughputs:
+      - name: "Gupta-era artwork, iconography and inscriptions attesting a religiously diverse patron base"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 500
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", notes: "[STUB] no reliable count of monks or teachers in this founding period; only patronage and construction evidence"}
+    coupling_strengths: {}
+    class_agency_delta:
+      Resident-Monk-vs-Gupta-Court: 0.05    # early consensus-governed community, per Yijing's later
+                                             # description of the assembly procedure, operating
+                                             # under Gupta patronage without direct court control
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: '[CANON-episode; EXTRAP-framing]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a"}
+    wave_source: session-3ah-1.7.l
+
+  - id: snapshot:nalanda-harsha-pilgrim-peak-606-750
+    era: MM
+    phase: dawn
+    year_range: [606, 750]
+    year_uncertainty: 15
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.88
+        unit: fraction
+        note: "Peak obligatory-passage-point status: Xuanzang's 630-643 residency and Yijing's 673-700 residency both fall in this window, alongside eleven other Chinese and Korean pilgrim visits documented in the thirty years after Xuanzang's return, plus Tibetan pilgrims from Thonmi Sambhota onward."
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "In the thirty years following Xuanzang's return, no fewer than eleven travellers from China and Korea are known to have visited Nalanda, including the monk Yijing.", confidence: 0.6}
+        wave_source: wave1-latour
+      - name: delanda_territorialization
+        value: 0.82
+        unit: fraction
+        note: "Harsha's 100-village grant (200 households each per Xuanzang; 200 villages total per Yijing's later, higher figure) marks the single best-documented endowment expansion of the card's whole span."
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Yijing notes that revenues from 200 villages (as opposed to 100 in Xuanzang's time) had been assigned toward the maintenance of Nalanda.", confidence: 0.6}
+        wave_source: wave1-delanda
+      - name: gravitational_weight
+        value: 0.88
+        unit: fraction
+        note: "Card-level peak: the William Dalrymple 'undisputed scholarly centre' characterisation is anchored to this exact window, and the documented pilgrim catchment (China, Korea, Tibet, Central Asia) is at its widest here."
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", confidence: 0.6}
+        wave_source: wave6-machine-substitution-lineage
+    throughputs:
+      - name: "Xuanzang's return haul (Sanskrit texts and relics, self-translated corpus) — carried, not held, quantity"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 645
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Xuanzang returned to China with 657 Sanskrit texts and 150 relics carried by 20 horses in 520 cases.", confidence: 0.65}
+      - name: "Teaching-competence hierarchy reported by Xuanzang (graded by number of sutra/shastra collections explainable) — reported, not a headcount asserted by this card"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 637
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", notes: "[STUB] no headcount asserted per this card's own no-population-measurement discipline; Xuanzang's own graded-competence report is carried as a report, not a fact about total enrollment"}
+    coupling_strengths:
+      coupling:nalanda-instrumented-by-buddhist-sangha: 0.75
+      coupling:nalanda-parallel-class-hindu-brahmin-vedic: 0.5
+      coupling:nalanda-parallel-class-bologna: 0.0     # Bologna not yet founded
+    class_agency_delta:
+      Resident-Scholar-vs-Royal-Court: 0.1     # scholars held day-to-day academic autonomy under
+                                                # consensus governance, per Yijing's own account,
+                                                # while remaining dependent on royal endowment
+      Nalanda-vs-Rival-Teaching-Centres: 0.4    # peak-era scale advantage over Taxila and the
+                                                 # not-yet-fully-established Vikramashila
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 0
+    canon_flag: '[CANON-episode; EXTRAP-framing]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a"}
+    wave_source: session-3ah-1.7.l
+
+  - id: snapshot:nalanda-pala-decline-raid-contested-afterlife-750-1200
+    era: MM
+    phase: dusk
+    year_range: [750, 1200]
+    year_uncertainty: 20
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.35
+        unit: fraction
+        note: "Competing Pala-era Vajrayana foundations (Odantapura, Vikramashila, Somapura, Jagaddala) erode singular centrality through this whole window, well before the terminal 1200 event; Vikramashila in particular rose as a genuine rival destination."
+        canon_flag: '[CANON-episode; EXTRAP-metric]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "These competing monasteries, some just a few kilometres away from Nalanda likely drew away a number of learned monks from Nalanda.", confidence: 0.5}
+        wave_source: wave1-latour
+      - name: zombie_persistence_index
+        value: 0.7
+        unit: fraction
+        note: "Post-1200 remnant (technically outside this snapshot's own year_range but the direct continuation of its terminal trajectory): Dharmasvamin's c. 1235 account of a 'largely damaged and deserted' site with roughly seventy monks under one aged teacher, and the site's own name persisting in Tibetan reverence and later Tibetan monastery-naming (1351/1436) well past any comparable functional scale — the classic institutional-form-outlives-function signature."
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Dharmasvamin found it \"largely damaged and deserted\".", confidence: 0.5}
+        wave_source: wave-1-dm-four-current
+      - name: narrative_coherence
+        value: 0.3
+        unit: fraction
+        note: "Doctrinal shift toward Vajrayana under the Palas, competing foundations, and the eventual conquest together erode the founding examined-scholar-transmission telos's coherence by the end of this window."
+        canon_flag: '[CANON-episode; EXTRAP-metric]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "the traditional Mahayana Buddhism of Nalanda that inspired East Asian pilgrims such as Xuanzang was superseded by the then newly emerging Vajrayana tradition", confidence: 0.45}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Balaputradeva (Shailendra/Srivijaya) copper-plate endowment of five villages' revenue, 860 CE"
+        flow_type: capital
+        commodity: gold
+        quantity: null
+        unit: null
+        year: 860
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", quoted_span: "Donation of Balaputradeva, the king of Suvarnadvipa of Sailendra dynasty. 860 CE Copperplate found by Hirananda Shastri in 1921 in the antechamber of Monastery 1 at Nalanda.", confidence: 0.65}
+      - name: "Disputed-attribution catastrophic fire, archaeologically attested at the site's uppermost construction stratum, conventionally dated c. 1200-1202"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1200
+        is_flow: false
+        canon_flag: '[CANON-episode; EXTRAP-attribution]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a", notes: "[STUB] no manuscript-loss figure asserted per this card's own no-count discipline; the fire's occurrence and approximate stratigraphic dating are comparatively solid, the Khalji attribution and Nalanda-vs-Odantapuri site identification are contested (see header comment)"}
+    coupling_strengths:
+      coupling:nalanda-instrumented-by-buddhist-sangha: 0.6
+      coupling:nalanda-parallel-class-bologna: 0.35
+    class_agency_delta:
+      Nalanda-vs-Vikramashila-and-Odantapura: -0.45    # the clearest documented shift: Pala-era
+                                                          # royal building investment and monk
+                                                          # migration favour the newer Vajrayana
+                                                          # foundations over this card's machine
+      Nalanda-vs-Delhi-Sultanate-Conquest-Apparatus: -0.8    # the terminal, one-sided collapse of
+                                                                # agency at the raid
+    pace_layer_mismatch_stress: true      # the machine's royal-patronage-dependent culture-pace-
+                                          # layer operation is disrupted first by governance-
+                                          # pace-layer doctrinal/dynastic competition (Pala-era
+                                          # Vajrayana foundations) and then catastrophically by
+                                          # infrastructure/governance-pace-layer conquest
+    regime_fragility_counter: 3
+    canon_flag: '[CANON-episode; EXTRAP-terminus]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Nalanda mahavihara", url: "https://en.wikipedia.org/wiki/Nalanda_mahavihara", oldid: 1370243277, retrieved: "2026-09-11", snapshot_sha256: "97bc5c5ac5d0e2890d9feda7fbeead2701c78212cbf66303e01af7a4cb647b4a"}
+      - {author: "Wikipedia contributors", work: "Muhammad Bakhtiyar Khalji", url: "https://en.wikipedia.org/wiki/Muhammad_Bakhtiyar_Khalji", oldid: 1363806878, retrieved: "2026-09-11", snapshot_sha256: "a6449821badddda7c17c87aff07cfa25c2d457795fef353e63627f0a3625950e", confidence: 0.5}
+    wave_source: session-3ah-1.7.l
