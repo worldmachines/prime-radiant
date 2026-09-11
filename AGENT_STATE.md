@@ -12,18 +12,24 @@ taking the corpus 451 -> 454. Brief: `docs/briefs/2026-09-10/AUTHOR-cards-3ad.md
 - Pre-flight: all three target ids confirmed ABSENT from `data/01_raw/cards/` (451 on disk);
   `gate_cards.py --targets mm-25-trade-union-act-1871` runs clean.
 - Dispatch scaffolding written to scratchpad `3ad/`: `live-patches.md`, `dispatch-common.md`.
+- Baseline full suite confirmed on this worktree at 451 cards: **1850 passed / 3 skipped /
+  1 xfailed** (242 s, credentials blanked).
+- Dispatched both first-wave Sonnet authors (iww + aituc-citu), concurrent, model sonnet.
+- **`d214c0b` data(cards): indian-aituc-citu-trade-union-class** — 1120 lines, 13 sources
+  (11 pinned / 2 print-monograph exceptions), 22/22 spans verify, gate PASS, corpus 452,
+  all 4 pre-commit hooks Passed.
 
 ## IN PROGRESS
-- Nothing uncommitted beyond this file.
+- `iww-wobblies-1905` — Sonnet author still running (card not yet on disk). Nothing else
+  uncommitted beyond this file.
 
 ## NEXT
-1. Dispatch Sonnet authors (model: sonnet, <=2 concurrent) for `iww-wobblies-1905` and
-   `indian-aituc-citu-trade-union-class`.
-2. Gate + commit each card separately (round-trip; validate_card_collection; Tensions +
-   DISTINCT FROM greps; `snapshot_sources.py --verify <BARE STEM>`; `bootstrap_aliases.py`;
-   `pytest tests/pipelines/test_ingest_e2e.py -q`; `gate_cards.py <id>`; `uvx pre-commit run
-   --files <card>`), WITH hooks, no `--no-verify`.
-3. Dispatch `south-african-cosatu-1985` LAST; gate + commit.
+1. When the iww author reports: gate + commit `iww-wobblies-1905`.
+2. Gate = round-trip; validate_card_collection; Tensions + DISTINCT FROM greps (check they are
+   inside `description`); `snapshot_sources.py --verify <BARE STEM>`; `bootstrap_aliases.py`;
+   `pytest tests/pipelines/test_ingest_e2e.py -q`; `gate_cards.py <id>`; commit WITH hooks
+   (no `--no-verify`), staging the card + `conf/base/aliases/` + `data/02_intermediate/source_snapshots/`.
+3. Dispatch `south-african-cosatu-1985` LAST (DM instance, 1985–live); gate + commit.
 4. Full suite credentials-blanked (baseline 1850 passed / 3 skipped / 1 xfailed).
 5. Close-out commit: STATUS.md §1.7.j -> 22/22 CLOSED corpus 454, research/PROGRESS.md 3.ad row,
    v0.2-surfaces.md batch-3.ad entry, DELETE this file.
