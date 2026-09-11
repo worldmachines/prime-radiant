@@ -23,9 +23,14 @@ Author the five §1.7.l knowledge-institution cards of `docs/briefs/2026-09-10/A
   at 473, `--verify` 68/68 cumulative, `bootstrap_aliases.py` clean, `test_ingest_e2e` 7 passed,
   all four pre-commit hooks Passed on every commit, none bypassed.
 
+- `cd6e6d0` wip: orchestrator checkpoint of the dead Toledo author's 12 source snapshots
+  (no card file). Snapshots are a head start only — the successor re-verifies every span.
+
 ## IN PROGRESS
 
-- Dispatching Sonnet author 5: `toledo-school-of-translators-1085`.
+- SUCCESSOR supervisor (took over 2026-09-11 after supervisor + author 5 both died at a 429).
+- Sonnet author 5 re-dispatched for `toledo-school-of-translators-1085` with the 12 committed
+  snapshots handed to it as a head start.
 - Uncommitted: this file only.
 
 ## NEXT
