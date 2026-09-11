@@ -490,10 +490,65 @@
       gap recurs for a **fourth consecutive session** and changes shape — the missing member is
       now a *person*, which a `contraband` member would not fix; plus a new `collapse_mode` gap
       (no member for success-termination) and a line-budget/dense-class-card mismatch.
-- [ ] **§1.7.k** — Ecclesiastical/spiritual-administration (~15: talmud-yeshiva / shari'a-madrasah / brahmin-vedic / tibetan-monastic / daoist / sufi-tariqas / LDS / JW / Bahá'í / Soka-Gakkai / ISKCON / Falun-Gong / Vatican-Jubilee / Sikh-Khalsa / Cao-Đài)
-    - **10/15 landed** (sessions 3.ae + 3.af, 2026-09-11). Corpus 454 -> 459 -> **464/500**.
-      5 §1.7.k seeds remain (Soka-Gakkai, ISKCON, Falun-Gong, Vatican-Jubilee, Cao-Đài) — brief
-      `AUTHOR-cards-3ag.md`.
+- [x] **§1.7.k** — Ecclesiastical/spiritual-administration (~15: talmud-yeshiva / shari'a-madrasah / brahmin-vedic / tibetan-monastic / daoist / sufi-tariqas / LDS / JW / Bahá'í / Soka-Gakkai / ISKCON / Falun-Gong / Vatican-Jubilee / Sikh-Khalsa / Cao-Đài) — **CLOSED 15/15**
+    - **15/15 landed** (sessions 3.ae + 3.af + 3.ag, 2026-09-11). Corpus 454 -> 459 -> 464 ->
+      **469/500 (94%)**. **0 §1.7.k seeds remain** in `outputs/batch-3-plan.md` §1.7.k.
+    - **Session 3.ag — sub-batch 3 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ag.md`), the
+      cluster's **mixed-era closer** — the first §1.7.k sub-batch to cross the MM/DM boundary, and
+      the first in which the corpus's *newest* religious machines appear:
+      `vatican-holy-year-jubilee-administration-class` [MM class, 1300-live, 1159 lines],
+      `cao-dai-vietnamese-syncretism-1926` [MM instance, 1926-live, 950 lines],
+      `soka-gakkai-japan-1930` [DM instance, 1930-live, 1012 lines],
+      `iskcon-hare-krishna-1966` [DM instance, 1966-live, 945 lines],
+      `falun-gong-1992` [DM instance, 1992-live, 1148 lines].
+      Authored in the brief's order (vatican + cao-dai concurrent, then soka + iskcon, then
+      falun-gong last), never more than two Sonnet authors at a time; the four instances all carry
+      `class_card: false` + `class_parent_id: null` under the relaxed §12.1.12 and no stub class
+      card was authored to give any of them a parent.
+    - **The through-line, argued in every card's banners: five answers to what a state does with a
+      religious machine, and what the machine does back.** The Jubilee apparatus is the only one of
+      the five whose doctrinal authority *is* a sovereign and which time-boxes its own throughput —
+      it opens a door, meters arrivals for a year, and closes it, with the host state paying for the
+      surge; Cao Đài is syncretism *promulgated by an administration* that acquired an army
+      contingently, lost it, was confiscated in 1975 and re-recognised in 1997 as a reorganised
+      body whose legitimacy is still disputed by unrecognised and overseas groups; Sōka Gakkai
+      converts households into votes through a legally separated party that has been a governing
+      coalition partner since 1999 — the state-allied pole; ISKCON exports a lineage by making its
+      recruitment gate an *initiation open to anyone*, and built a Governing Body Commission in 1970
+      precisely to survive its founder, which it then had to; and Falun Gong is authored as **three
+      successive machines, not one** — a qigong mass-practice machine inside a sanctioned field
+      (1992-99), the 1999 rupture, and a diaspora media-and-performance apparatus run largely
+      outside the state that banned it. The Sōka Gakkai / Falun Gong pair is the cluster's sharpest
+      contrast and both cards banner against the other.
+    - **Provenance**: 72 top-level works, **57 pinned, 15 honestly unpinned** (all print monographs
+      with edition + page in `notes`, plus one USCIRF page that 404'd with the attempt recorded);
+      **85/85 quoted spans verify** (15/24/16/14/16); zero fabricated identifiers. Two Wayback
+      fallbacks fired correctly on 403s; two Wikipedia titles that would not resolve were left
+      unpinned and their facts taken from already-pinned articles instead.
+    - **12 intra-era + 8 cross-era couplings; 23 `DISTINCT FROM` banner paragraphs; 20 Tension
+      items (4 per card).** `gate_cards.py` 5/5 PASS (0 hard, 0 soft at close — the one soft, a
+      dangling `soka-gakkai -> falun-gong` target, cleared when the last card landed) and `--all`
+      PASS at 469 with the ratchet unchanged at **397 waived / 0 hard**; `validate_card_collection`
+      PASS at 469; `test_ingest_e2e` 7 passed after every card; all four pre-commit hooks Passed on
+      every card commit, **none bypassed**. Full suite credentials-blanked at close **1850 passed /
+      3 skipped / 1 xfailed**, identical to the pre-session baseline measured on this worktree at
+      464 cards, so no frozen-count test needed relaxing and no test was edited.
+    - **The sourcing discipline this session was the self-interested source**, and it held five for
+      five: every denominational and movement figure named as self-reported and paired with an
+      independent estimate where one exists; the Falun Gong card citing Epoch Times, Shen Yun, NTD
+      and Minghui explicitly as movement media about the movement and never as corroboration, the
+      PRC state's characterisations attributed rather than adopted, and the practitioner counts,
+      death tolls and organ-harvesting allegations carried as disputes with named claimants and
+      named rebuttals, none adjudicated. Two authors refused to assert a figure or a finding at all
+      (the Cao Đài Sacerdotal-Council suspension status; an ISKCON litigation finding sourced only
+      to movement-affiliated outlets).
+    - **v0.2 surfaces** (`outputs/v0.2-surfaces.md`, batch-3.ag section): the
+      **destructive-interference** gap recurs for a **seventh** consecutive session with **nine**
+      declined edges and **seven** missing endpoint cards, the Falun Gong suppression edge being the
+      corpus's clearest single instance; `Commodity` for an **eleventh** session at **30** STUBs;
+      and **two corrections to 3.af's type-signature finding** — the DM half of §1.7.k is
+      (`push`, `complex`), not (`pull`, `complicated`), and cross-era kinds are now split
+      4 `adapted_inheritance` / 4 `structural_homology` rather than homology-only.
     - **Session 3.af — sub-batch 2 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3af.md`), the
       cluster's *dated instance* half, **all five MM instances, all alive**:
       `tibetan-monastic-geluk-1409` [MM instance, 1409-live, 1112 lines],
