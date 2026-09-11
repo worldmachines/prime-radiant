@@ -1,0 +1,1440 @@
+# Machine Card — Industrial Workers of the World (IWW / "Wobblies"), 1905-present
+# Bucket: session 3.ad, cluster §1.7.j Subaltern / resistance / liberation, sub-batch 5 of 5
+#   ("Trade unions / class-struggle")
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (single named organisation) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "revolutionary industrial union" / "one-big-union" class
+#   card exists on disk (verified via `ls data/01_raw/cards/`) — machine:indian-aituc-citu-
+#   trade-union-class is being authored in parallel THIS session by a sibling agent and is
+#   explicitly NOT on disk yet, so this card does not point at it as class_parent_id. Per the
+#   live patch, an instance with no class card on disk sets class_card:false and
+#   class_parent_id:null rather than authoring a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/wspu-suffragettes-uk-1903.yaml and
+#   data/01_raw/cards/naacp-civil-rights-1909.yaml — same §1.7.j cluster, same session-sibling
+#   conventions (header comment block, DISTINCT FROM banners, DECLINED COUPLINGS,
+#   DECLINED CROSS-ERA COUPLINGS, `## Tensions`).
+#
+# CENTRAL CLAIM (the structural point of this card): this is the ONE-BIG-UNION machine —
+#   industrial unionism (organise EVERY worker in an industry into a SINGLE union regardless of
+#   craft, race, sex or nationality) against the AFL's craft unionism, with the general strike and
+#   direct action AT THE POINT OF PRODUCTION as the mechanism, rather than collective bargaining,
+#   political-party affiliation, or legislative petition. [CANON] "The IWW promotes the concept of
+#   'One Big Union', and contends that all workers should be united as a social class to supplant
+#   capitalism and wage labor with industrial democracy." [Wikipedia, Industrial Workers of the
+#   World, retrieved 2026-09-10] Its throughput is WITHDRAWN LABOUR organised at industrial scale —
+#   see the [STUB-commodity-enum-gap] throughputs below, which make the point mechanically legible,
+#   and the `throughput_intensity_index` state variable.
+#
+# PHASE-SNAPSHOT vs LINEAGE-BREAK CALL (guide §B.2): this machine spans 121 years (1905-2026) and
+#   includes a real, sourced 1924 internal schism ("the most decisive factor in the decline in IWW
+#   membership and influence...from which the IWW never fully recovered" [Wikipedia, Industrial
+#   Workers of the World, retrieved 2026-09-10]) plus a 1950 splinter (the Metal and Machinery
+#   Workers Industrial Union). Tested against the five discrimination-rule criteria: (1) input
+#   categories — a founding convention delegate pool, willing strikers/withdrawn-labour, and
+#   dues/press subscriptions stay recognisable throughout, from the 1905 Chicago convention through
+#   the 2016 WISERA/Deliveroo courier campaign; NOT a break. (2) substrate set — {corporeal, social,
+#   semiotic, cognitive} throughout: this machine is corporeal from the point-of-production strike
+#   tactic at its 1905 founding through to its present-day courier-organising campaigns; NOT a break
+#   in SET. (3) machine_type — corporeal throughout (direct action, the strike, the withdrawn body
+#   at the point of production, never a purely incorporeal coordination form the way
+#   machine:naacp-civil-rights-1909's litigation docket is); NOT a break. (4) coupling typology — the
+#   1924 schism was a real internal fracture over centralise-vs-decentralise governance, and the
+#   1938 vote "to allow contracts with employers" was a genuine, if partial and contested, tactical
+#   reversal of the founding no-contract doctrine — but in BOTH cases the surviving legal entity
+#   (the General Executive Board-led IWW that persists to this day, c. 12,300 members per its own
+#   current infobox) is the SAME continuous institution the schismatics and MMWIU splinter LEFT, not
+#   a typology flip of the institution itself; arguably 1-2 of 5 at most, below the >=2 threshold.
+#   (5) DeLanda coding — the Preamble ("Between these two classes a struggle must go on until the
+#   workers of the world organize as a class, take possession of the means of production, abolish
+#   the wage system, and live in harmony with the Earth." [Wikipedia, Industrial Workers of the
+#   World, retrieved 2026-09-10]), the red card, "Wobbly" identity, and Wobbly lingo are recognisable
+#   across the whole 1905-2026 span, including through the 1924 schism, the 1938 contract vote, and
+#   the 1960s-70s New Left revival: the SAME founding text is still the union's current constitution.
+#   NOT a break. `output_category_replacement` does not fire alone either (the union's PRIMARY output
+#   — withdrawn labour organised at industrial scale — is unchanged from the 1905-1917 organising
+#   drives through the 2016 Deliveroo courier campaign). Conclusion: ONE card, four `phase_snapshots`
+#   carrying the trajectory. `successor_of` and `preceded_by` stay empty; the 1924 schismatic faction
+#   and the 1950 MMWIU splinter are NOT authored as lineage breaks or couplings on THIS card — neither
+#   has a card of its own on disk this session, and both are treated below as organisational-history
+#   content and as the ground for this card's `heretic_incubation` Tension, the same discipline
+#   machine:naacp-civil-rights-1909 applies to its own Legal Defense Fund spin-off.
+#
+# COLLAPSE_MODE: left UNSET. This machine is explicitly NOT dead (`t_active_end: null`) — per the
+#   brief's own instruction, the 1917-1920s suppression and the 1924 schism are authored as a severe
+#   `phase_snapshots` state-variable COLLAPSE in membership (peak c. 150,000 in August 1917 to
+#   near-extinction by 1955), argued explicitly in prose and in the trajectory below, but the machine
+#   is not killed: it carries a documented recent membership INCREASE (c. 5,000 in 2005 to c. 12,300
+#   per its own current infobox) and ongoing branch activity (WISERA's 2016 Deliveroo courier
+#   campaign; current TEFL/brewery/escape-room organising drives). `collapse_mode` (per schema) is
+#   Optional and, per machine:naacp-civil-rights-1909's own precedent for a still-active machine,
+#   is left unset rather than forced onto a still-live institution.
+#
+# SOURCING NOTE: every fact below is drawn from the fetched-and-snapshotted Wikipedia articles listed
+#   in `sources`, never from the dispatch brief (never a citable source or fact authority this
+#   session). One deliberate sourcing-discipline note: the brief's own framing groups "the 1917-1920s
+#   Palmer-raid/Criminal-Syndicalism-prosecution period" as a single phrase, but the fetched Palmer
+#   raids article's own body text does not name the IWW anywhere (only a "See also" cross-reference
+#   to the Industrial Workers of the World article) — its November 1919-January 1920 raids targeted
+#   named anarchist and Russian-immigrant radical organisations specifically, not the IWW by name.
+#   This card therefore sources the IWW's OWN federal crackdown specifically to the IWW article's own
+#   account of the September 1917 Espionage Act raids and 1918 mass trial, uses the Criminal
+#   syndicalism article (which DOES name the IWW directly and repeatedly) for the state-level
+#   prosecution wave, and cites the Palmer raids article only for general First Red Scare context,
+#   never as direct evidence of an IWW-specific episode — the same sourcing discipline
+#   machine:naacp-civil-rights-1909's card applies to its own Wikipedia-internal-inconsistency note.
+#
+# COMMODITY ENUM GAP (per the live patch — this is now (per this session's own count) at least a
+#   sixth-plus consecutive §1.7.j-cluster session to hit this): this machine's primary throughput —
+#   WITHDRAWN LABOUR (a strike, a flow defined by its own absence) — has no Commodity enum member,
+#   and neither does the union's own "abolition of the wage system" political/economic demand or its
+#   raw willing-striker input. `commodity: null` plus inline `[STUB-commodity-enum-gap]` notes are
+#   used throughout; count (3 throughputs) reported at the end of this file and in the reply.
+#
+# NO COUPLING KIND FOR "DESTROYS/SUPPRESSES THE UNION" (known open gap, per the live patch — sixth
+#   session to hit this, per the brief's own count): the relation between this machine and the
+#   Bisbee Deportation vigilante apparatus, the Everett and Centralia mob/National-Guard violence,
+#   and the state Criminal Syndicalism prosecution wave is exactly this missing shape — none of these
+#   provide substrate to this machine, extract value from it, or block it via export-control-style
+#   denial; they specifically destroy this machine's own throughput (withdrawn labour, organised
+#   membership) and its own members' bodies. No coupling is authored for this relation; it is
+#   documented in prose under DECLINED COUPLINGS below and carried into the `telos_flow_contradiction`
+#   Tension. Logged per the brief's instruction to report this gap when hit.
+#
+# parasitic_extraction is RESTRICTED (per the live patch): no newer-machine-extracts-from-older
+#   mechanism was identified this session for this card; not invoked.
+#
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:iww-wobblies-1905
+name: "Industrial Workers of the World (IWW / \"Wobblies\"), 1905-present"
+
+description: |
+  DISTINCT FROM machine:mm-25-trade-union-act-1871 [MM, on disk, 1871-open]: the legal frame vs the
+  union. The Trade Union Act 1871 is a statute that makes unions lawful entities and channels their
+  activity into a recognised bargaining and legal-personhood framework. THIS machine is an
+  organisation that, from its own 1905 founding through decades of practice, deliberately rejected
+  that bargaining channel itself: [CANON] "The IWW of 1912 disdained collective bargaining
+  agreements and preached instead the need for constant struggle against the boss on the shop
+  floor." [Wikipedia, Industrial Workers of the World, retrieved 2026-09-10] Only in 1938, after
+  three decades of organisational cost from that stance, did the union partially reverse course:
+  [CANON] "In 1938, the IWW voted to allow contracts with employers." [Wikipedia, Industrial
+  Workers of the World, retrieved 2026-09-10] Neither machine substitutes for the other: the Act
+  creates the legal category this machine's own founding doctrine refused to operate inside.
+
+  DISTINCT FROM machine:socialist-international-second-1889 [MM, on disk, 1889-1914, DEAD]: party-
+  political parliamentary internationalism vs syndicalist direct action at the point of production.
+  This machine's own founders included prominent Socialist Party of America and Socialist Labor
+  Party figures (Eugene Debs, Daniel De Leon), but the organisation they built explicitly rejected
+  electoral/parliamentary politics as its PRIMARY mechanism in favour of the general strike and
+  workplace direct action: [CANON] "Instead of the conservative motto, 'A fair day's wage for a
+  fair day's work,' we must inscribe on our banner the revolutionary watchword, 'Abolition of the
+  wage system.'" [Wikipedia, Industrial Workers of the World, retrieved 2026-09-10] No source
+  fetched this session documents an institutional link between this machine and the Second
+  International specifically; see DECLINED COUPLINGS below.
+
+  DISTINCT FROM machine:indian-aituc-citu-trade-union-class [MM, session sibling, NOT on disk]: the
+  closest structural parallel in this session's own cluster — a trade-union-federation class card
+  authored in parallel this session — but this machine is explicitly a SINGLE INDUSTRIAL union
+  spanning every trade within one organisation ("One Big Union"), never a federation of separately
+  chartered craft or sectoral unions coordinating through a congress structure. This machine's own
+  founding convention was called specifically because its delegates "strongly opposed the policies
+  of the American Federation of Labor (AFL)" and "opposed the AFL's acceptance of capitalism and
+  its refusal to include unskilled workers in craft unions." [Wikipedia, Industrial Workers of the
+  World, retrieved 2026-09-10] A trade-union-CONGRESS model coordinating existing separate unions is
+  the AFL's own shape, not this machine's.
+
+  DISTINCT FROM machine:owenite-cooperatives-1825 [MM, on disk, 1825-1855, DEAD]: both are MM
+  machines organised around abolishing wage dependency, but by opposite mechanisms. Owen's
+  cooperative communities sought to build parallel, self-sufficient economic institutions OUTSIDE
+  and separate from industrial capitalism. THIS machine instead organises workers to seize control
+  of production FROM WITHIN existing industrial workplaces through the strike and direct action —
+  its own Preamble calls for workers to "take possession of the means of production" at the point
+  where capital already concentrates them, not to withdraw into a separate cooperative settlement.
+  The two machines also cannot have interacted: Owenite cooperatives had collapsed fifty years
+  before this machine's 1905 founding. See DECLINED COUPLINGS below.
+
+  DISTINCT FROM machine:naacp-civil-rights-1909 [MM, on disk, 1909-present, session sibling]: nearly
+  contemporaneous founding (1905 vs. 1909) and both still active in 2026, but opposite theories of
+  change and opposite substrate. The NAACP's own card treats litigation — a docket of individually
+  adjudicated Supreme Court cases — as its throughput and is incorporeal throughout, "never a
+  physical plant." THIS machine is corporeal throughout: its central artefact is the withdrawn body
+  at the point of production, the strike, the picket line, the general-strike threat — never a
+  courtroom filing. Where the NAACP builds precedent WITHIN the constitutional order it contests,
+  this machine's own founding doctrine explicitly declines the legal-recognition and collective-
+  bargaining channel altogether in favour of direct action outside it.
+
+  OVERVIEW. Founded in Chicago in June 1905. [CANON] "The Industrial Workers of the World (IWW),
+  whose members are nicknamed 'Wobblies', is an international labor union founded in Chicago,
+  Illinois, United States, in 1905." [Wikipedia, Industrial Workers of the World, retrieved
+  2026-09-10] [CANON] "The IWW was officially founded in Chicago, Illinois in June 1905. A
+  convention was held of 200 socialists, anarchists, Marxists (primarily members of the Socialist
+  Party of America and Socialist Labor Party of America), and radical trade unionists from all over
+  the United States (mainly the Western Federation of Miners) who strongly opposed the policies of
+  the American Federation of Labor (AFL)." [Wikipedia, Industrial Workers of the World, retrieved
+  2026-09-10] A preliminary planning meeting had been held the prior year: [CANON] "The first
+  meeting to plan the IWW was held in Chicago in 1904." [Wikipedia, Industrial Workers of the World,
+  retrieved 2026-09-10] — the sourced basis for this card's `t_emerge` below. Founders included
+  Bill Haywood, James Connolly, Daniel De Leon, Eugene V. Debs, Thomas Hagerty, Lucy Parsons, Mary
+  Harris "Mother" Jones, and others. The union's own inclusivity was, for its era, exceptional and
+  immediate rather than gradually won: [CANON] "One of the IWW's most important contributions to
+  the labor movement and broader push of social justice was that, when founded, it was the only
+  American union to welcome all workers, including women, immigrants, African Americans and Asians,
+  into the same organization." [Wikipedia, Industrial Workers of the World, retrieved 2026-09-10] —
+  the sourced basis for this card's LOW `purification_index` below. The Preamble's founding
+  doctrine, still the union's current constitutional text, states its theory of change directly:
+  [CANON] "Between these two classes a struggle must go on until the workers of the world organize
+  as a class, take possession of the means of production, abolish the wage system, and live in
+  harmony with the Earth." [Wikipedia, Industrial Workers of the World, retrieved 2026-09-10]
+
+  EARLY ORGANISING AND THE WFM SCHISM, 1905-1912. The Western Federation of Miners (WFM), whose
+  leaders Bill Haywood and Vincent St. John were instrumental in founding the IWW, affiliated as its
+  "mining section" but split away within two years over autonomy concerns: [CANON] "The Western
+  Federation of Miners left the IWW in 1907, but the IWW wanted the WFM back." [Wikipedia,
+  Industrial Workers of the World, retrieved 2026-09-10] An internal doctrinal split (the Chicago vs
+  Detroit "IWW" factions) followed in 1908, echoed in the union's Australian and New Zealand
+  sections for years afterward. The union's signature tactic — organising the workers craft unions
+  refused — is visible in the Goldfield, Nevada conflict, where the AFL's own Carpenters Union
+  resisted IWW organising in a mining boomtown, and the 1909 Pressed Steel Car Strike. The union's
+  clearest documented VICTORY came in the 1912 Lawrence, Massachusetts textile strike: [CANON]
+  "American Woolen Company agreed to most of the strikers' demands on March 12, 1912." [Wikipedia,
+  1912 Lawrence textile strike, retrieved 2026-09-10] [CANON] "Eugene Debs said of the strike, 'The
+  Victory at Lawrence was the most decisive and far-reaching ever won by organized labor.'"
+  [Wikipedia, 1912 Lawrence textile strike, retrieved 2026-09-10] But the victory illustrates this
+  machine's own structural limit: [CANON] "The strikers, however, lost nearly all of the gains they
+  had won in the next few years. The IWW, disdaining written contracts as encouraging workers to
+  abandon the daily class struggle, thus left the mill owners to chisel away at the improvements in
+  wages and working conditions, to fire union activists, and to install labor spies to keep an eye
+  on workers." [Wikipedia, 1912 Lawrence textile strike, retrieved 2026-09-10] — the sourced ground
+  for this card's `coupling_divergence`-adjacent reading of the no-contract doctrine and for the
+  `zombie_load_bearing` Tension below.
+
+  MARTYRDOM, MOBILISATION, AND THE EVERETT MASSACRE, 1913-1916. Joe Hill, the union's most famous
+  songwriter-organiser, was convicted of murder on circumstantial evidence and executed by firing
+  squad in Utah despite an international clemency campaign and the intervention of President
+  Woodrow Wilson: [CANON] "Hill was executed by firing squad on November 19, 1915." [Wikipedia, Joe
+  Hill (activist), retrieved 2026-09-10] His final telegram to Bill Haywood became one of the
+  union's most durable slogans: [CANON] "He wrote two telegrams to prominent IWW organizer Bill
+  Haywood, writing 'don't waste any time in mourning—organize,' a statement latter shortened to a
+  common radical slogan 'Don't Mourn, Organize.'" [Wikipedia, Joe Hill (activist), retrieved
+  2026-09-10] The following year, a free-speech and shingle-weavers' organising drive in Everett,
+  Washington ended in gunfire: the Everett massacre of 5 November 1916 killed and wounded IWW
+  members and local vigilantes alike, and the union buried its dead publicly, a mass funeral
+  documented in the fetched snapshot's own lead image caption ("Funeral of an IWW member").
+
+  PEAK MEMBERSHIP AND STATE/VIGILANTE SUPPRESSION, 1916-1920. The union reached its historical high
+  point during the First World War: [CANON] "At their peak in August 1917, IWW membership was
+  estimated at more than 150,000, with active wings in the United States, the United Kingdom,
+  Canada, Australia and New Zealand." [Wikipedia, Industrial Workers of the World, retrieved
+  2026-09-10] The same visibility that produced this peak triggered a coordinated destruction of the
+  union's own organising capacity. In Arizona: [CANON] "In the early hours of July 12, hundreds of
+  armed vigilantes rounded up nearly two thousand strikers, of whom 1186 were deported in cattle
+  cars and dumped in the desert of New Mexico." [Wikipedia, Industrial Workers of the World,
+  retrieved 2026-09-10] [CANON] "Nearly 5000 miners worked in Bisbee's mines... The strike was
+  effective and non-violent." [Wikipedia, Industrial Workers of the World, retrieved 2026-09-10] The
+  federal government moved directly against the union's own institutional apparatus: [CANON] "On
+  September 5, 1917, U.S. Department of Justice agents made simultaneous raids on dozens of IWW
+  meeting halls across the country. Minutes books, correspondence, mailing lists, and publications
+  were seized, with the U.S. Department of Justice removing five tons of material from the IWW's
+  General Office in Chicago alone." [Wikipedia, Industrial Workers of the World, retrieved
+  2026-09-10] [CANON] "One hundred and sixty-six IWW leaders were indicted by a Federal Grand Jury
+  in Chicago for conspiring to hinder the draft... under the new Espionage Act. One hundred and one
+  went on trial en masse before Judge Kenesaw Mountain Landis in 1918." [Wikipedia, Industrial
+  Workers of the World, retrieved 2026-09-10] Bill Haywood, the union's own General Secretary-
+  Treasurer, was among the 101: [CANON] "in 1918 he was one of 101 IWW members jailed during the
+  First Red Scare. He was sentenced to twenty years." [Wikipedia, Bill Haywood, retrieved
+  2026-09-10] In 1921, out on appeal bail, Haywood fled to the Soviet Union rather than serve his
+  sentence: [CANON] "On March 31, 1921, he skipped bail while out on appeal and fled to the Russian
+  SFSR." [Wikipedia, Bill Haywood, retrieved 2026-09-10] He died in Moscow in 1928 and is one of
+  only five Westerners buried at the Kremlin Wall Necropolis. Armistice Day 1919 brought the
+  Centralia Tragedy in Washington state: after an American Legion parade attack on the union's own
+  hall, [CANON] "As evening fell on November 11, 1919, popular feeling ran high, and a massive
+  vigilante mob began to form outside the jailhouse... The mob took Wesley Everest from the prison."
+  [Wikipedia, Centralia Tragedy, retrieved 2026-09-10] [CANON] "Everest was taken to the Mellen
+  Street Bridge over the Chehalis River and lynched." [Wikipedia, Centralia Tragedy, retrieved
+  2026-09-10] State legislatures responded with a durable new category of law aimed specifically at
+  this machine: [CANON] "Criminal syndicalism laws were enacted to combat the efforts of radical
+  labor unions. The Industrial Workers of the World (IWW) is one such union in particular. Defining
+  the labor efforts as criminal allowed for the government to stop the Wobblies' activities and the
+  labor problem of World War I and post World War I altogether." [Wikipedia, Criminal syndicalism,
+  retrieved 2026-09-10] [CANON] "By the year 1933, over 700 convictions of criminal syndicalism were
+  made." [Wikipedia, Criminal syndicalism, retrieved 2026-09-10] The union's own General Defense
+  Committee eventually won a partial legal reversal of this apparatus: [CANON] "The defense by the
+  IWW's General Defense Committee in the case of Fiske v. Kansas resulted in a critically important
+  1924 Supreme Court ruling which led to the decline of criminal syndicalism laws as a factor in
+  legislative anti-union initiatives." [Wikipedia, Criminal syndicalism, retrieved 2026-09-10] — the
+  sourced `rupture_signal` for this card's `telos_flow_contradiction` Tension below.
+
+  SCHISM AND LONG DECLINE, 1920-1955. Membership collapsed from its 1917 peak: [CANON] "Membership
+  declined dramatically in the late 1910s and 1920s... Membership also declined due to government
+  crackdowns on radical, anarchist, and socialist groups during the First Red Scare after World War
+  I." [Wikipedia, Industrial Workers of the World, retrieved 2026-09-10] After a brief 1923
+  membership recovery (58,300 estimated dues-payers), internal conflict over centralising vs
+  decentralising the organisation produced the union's deepest self-inflicted wound: [CANON]
+  "Likely the most decisive factor in the decline in IWW membership and influence was a 1924 schism
+  in the organization, from which the IWW never fully recovered." [Wikipedia, Industrial Workers of
+  the World, retrieved 2026-09-10] A second Red Scare and a Cold War-era proscription followed: the
+  union was placed on the Attorney General's List of Subversive Organizations in 1949, and in 1950
+  its own largest surviving branch, the Metal and Machinery Workers Industrial Union, split away
+  entirely — [CANON] "The loss of the MMWIU, at the time the IWW's largest industrial union, was
+  almost a deathblow to the IWW. The union's membership fell to its lowest level in the 1950s during
+  the Second Red Scare, and by 1955, the union's fiftieth anniversary, it was near extinction."
+  [Wikipedia, Industrial Workers of the World, retrieved 2026-09-10]
+
+  NEW LEFT REVIVAL AND THE MODERN GIG-ECONOMY TURN, 1960-2026. The 1960s counterculture and student
+  radicalism brought the union back from the edge of dissolution: campus organising, the Wobbly
+  Shop co-op model (over two dozen print/food co-ops affiliating in the 1960s-80s), and a slow
+  membership climb followed. By the union's centenary it remained tiny relative to mainstream
+  American labour: [CANON] "As of 2005, the 100th anniversary of its founding, the IWW had around
+  5,000 members, compared to 13 million members in the AFL-CIO." [Wikipedia, Industrial Workers of
+  the World, retrieved 2026-09-10] The union's own current infobox nonetheless documents continued
+  growth since: [CANON] "Members: c. 12,300" [Wikipedia, Industrial Workers of the World, retrieved
+  2026-09-10] (infobox). The doctrinal tension between the founding no-contract stance and the 1938
+  partial reversal remains a LIVE, unresolved internal debate in the union's own current branches:
+  [CANON] "There has been some debate within the branch about whether or not union contracts such as
+  this are desirable in the long run, with some members favoring solidarity unionism as opposed to
+  contract unionism and some members believing there is room for both strategies for organizing."
+  [Wikipedia, Industrial Workers of the World, retrieved 2026-09-10] — the sourced basis for this
+  card's `zombie_load_bearing` Tension below. The union's own founding "One Big Union" doctrine is
+  currently applied to precisely the atomised, excluded-from-recognition workforce it was built for
+  in 1905, now in gig-platform form: [CANON] "In 2016, WISERA promoted a campaign targeting couriers
+  working for companies such as Deliveroo." [Wikipedia, Industrial Workers of the World, retrieved
+  2026-09-10] — the sourced basis for the cross-era coupling below.
+
+  [STUB-substrate-enum-gap]: `substrate` uses `corporeal`/`social`/`semiotic`/`cognitive` as the
+  live-patched proxy for the missing `institutional` SubstrateType value (v0.2 gap) — this machine's
+  actual central register is the corporeal body at the point of production (the strike, the picket,
+  Joe Hill's execution, Wesley Everest's lynching), the structural opposite of
+  machine:naacp-civil-rights-1909's purely incorporeal litigation register.
+
+  # DECLINED COUPLINGS
+  A coupling to the Bisbee Deportation vigilante apparatus, the Everett and Centralia mob/National-
+  Guard violence, and the state Criminal Syndicalism prosecution wave was considered and DECLINED
+  for want of a coupling kind: none of these relations provide substrate to this machine, extract
+  value from it, or block it via export-control-style denial; they specifically DESTROY this
+  machine's own throughput (withdrawn labour, membership) and its own members' bodies. This is the
+  destructive-interference shape the live patch names as a known open gap; no coupling kind exists
+  for it and none is invented here. Documented in prose above (OVERVIEW) and carried into the
+  `telos_flow_contradiction` Tension below. Logged per the brief's instruction.
+
+  A coupling to machine:mm-25-trade-union-act-1871 was considered and declined beyond the mandatory
+  DISTINCT FROM banner above: no source fetched this session documents a direct sourced episode of
+  this machine's own UK sections (WISERA) interacting with the 1871 Act specifically, as opposed to
+  the general structural contrast (legal-recognition channel vs. direct-action refusal of it) the
+  banner already carries in full.
+
+  A coupling to machine:socialist-international-second-1889 was considered and declined: despite
+  shared personnel at the margins (founders De Leon and Debs were both prominent US socialists), no
+  source fetched this session documents an institutional link between this machine and the Second
+  International itself, which in any case dissolved in 1914 (per this session's own tag) while this
+  machine's own founding doctrine was explicitly anti-parliamentary and anti-party-affiliation from
+  1905 onward.
+
+  A coupling to machine:owenite-cooperatives-1825 was considered and declined: no co-liveness window
+  exists (Owenite cooperatives collapsed in 1855, fifty years before this machine's 1905 founding)
+  and no sourced inheritance-family mechanism (modeled_on, descends_from) was identified this
+  session — the thematic resemblance (both target abolition of wage dependency) is carried in the
+  DISTINCT FROM banner above, not invented as a coupling.
+
+  A coupling to machine:naacp-civil-rights-1909, machine:african-national-congress-anc-1912,
+  machine:indian-national-congress-inc-1885, machine:sncc-snic-1960, machine:black-panther-party-
+  1966, and machine:wspu-suffragettes-uk-1903 was considered and declined: no source fetched this
+  session documents a direct sourced operational link between this machine and any of these — each
+  belongs to a different national or decades-separated organising wave, and the structural
+  resemblance/contrast to the closest of these (NAACP) is carried in the DISTINCT FROM banner above.
+
+  A coupling to machine:us-railway-land-grants-1862 was considered and declined as a mechanism
+  mismatch, not merely an unsourced one: although one of this machine's own two founding
+  organisational mergers was with the United Brotherhood of Railway Employees (a railway LABOUR
+  body, per the fetched infobox's own "Merger of" field), machine:us-railway-land-grants-1862 is the
+  land-grant railway CORPORATIONS' own card — coupling this machine's founding railway-labour merger
+  to a railway-capital card would misattribute the mechanism, the same discipline
+  machine:naacp-civil-rights-1909's card applies to its own AFL-vs-British-TUC decline. No railway-
+  labour card exists on disk this session to couple to instead.
+
+  A coupling to machine:ford-motor-system-1908, machine:us-steel-corporation-1901,
+  machine:manchester-cotton-mill-complex-1780, machine:bismarckian-welfare-apparatus-1883,
+  machine:us-new-deal-admin-state-1933 (beyond the one authored coupling below),
+  machine:witwatersrand-gold-mining-1886, and machine:indian-colonial-railway-state-1853 was
+  considered and declined: no source fetched this session documents a sourced episode connecting
+  this machine specifically to any of these particular named institutions (Manchester's own cotton-
+  mill complex is a UK institution with no sourced link to this US-founded union's own textile-
+  sector organising, which names American Woolen Company specifically, not a Manchester mill).
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM throughout, which carries no cross-era floor (unlike DM >=1
+  / LM >=3 per §B.3). One cross-era edge is authored below (to machine:uber-rideshare-gig-platform-
+  2009, class card); every other DM/LM candidate this session surfaced is declined individually:
+  (1) machine:congolese-cobalt-mining-class, machine:foxconn-global-assembly-platform-1988,
+  machine:filipina-ofw-domestic-worker-network-1974 [all DM, on disk]: no source fetched this
+  session documents any sourced link between this machine and any of these three; declined for want
+  of sourcing, not for want of thematic resemblance (all three concern excluded-from-recognition
+  labour, this machine's own founding constituency).
+  (2) place:johannesburg-1886-2025, place:mumbai-1850-2025 [both DM, on disk]: this machine's own
+  documented international sections are UK, Canada, Australia, New Zealand, Germany, Iceland, and
+  Greece; no sourced South African or Indian presence exists.
+  (3) machine:ubuntu-cooperatives-southern-africa-class, machine:mondragon-cooperative-corporation-
+  1956, machine:platform-cooperative-federation-class, machine:cooperative-platform-class,
+  machine:swadeshi-postdevelopment-india-class [all LM, on disk]: all four concern worker-owned
+  COOPERATIVE structures, a mechanism this machine's own card distinguishes itself from in the
+  DISTINCT FROM banner against machine:owenite-cooperatives-1825 above (this machine organises
+  workers to seize control of EXISTING industrial workplaces via the strike, not to build parallel
+  cooperative ownership); no organisation-specific sourced mechanism connects this machine to any of
+  the five this session.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: "the Bisbee Deportation vigilante apparatus, the Everett and Centralia mob/
+      National-Guard violence, and the state Criminal Syndicalism prosecution wave (peak 700+
+      convictions by 1933), no dedicated on-disk card"
+    claim: This machine's founding doctrine treats direct action and the general strike at the
+      point of production as a self-sufficient mechanism for winning gains without needing legal
+      recognition or state protection, but the same organising success that produced its August
+      1917 membership peak (150,000+) is precisely what triggered a coordinated legal and
+      extralegal counter-flow — vigilante deportation at Bisbee, mob lynching at Centralia, and a
+      dedicated new category of state law (Criminal Syndicalism statutes, 700+ convictions by 1933)
+      — against which the union's own doctrine, having deliberately declined legal-recognition
+      protections, had no mechanism to defend itself.
+    rupture_signal: The union's own General Defense Committee's Fiske v. Kansas case, which in 1924
+      produced a Supreme Court ruling "which led to the decline of criminal syndicalism laws as a
+      factor in legislative anti-union initiatives" — a documented partial reversal of the
+      suppression apparatus, checkable against the case's own legal record and subsequent state
+      legislative history, as opposed to the apparatus continuing unchecked.
+    phase: resolved
+  - kind: zombie_load_bearing
+    counterparty: machine:us-new-deal-admin-state-1933
+    claim: This machine's own founding no-contract, direct-action-only doctrine persisted as its
+      defining institutional FORM even after the 1912 Lawrence strike's own aftermath had already
+      demonstrated the doctrine's structural cost ("The IWW, disdaining written contracts...left the
+      mill owners to chisel away at the improvements in wages and working conditions"), and even
+      after the New Deal's own Wagner Act (1935) had built a rival, state-administered exclusive-
+      representation bargaining regime that captured the great mass of organised American labour.
+      The 1938 partial reversal ("voted to allow contracts with employers") came only after decades
+      of attrition, and the underlying tension between direct-action "solidarity unionism" and
+      contract unionism remains a live, unresolved debate inside the union's own current branches.
+    rupture_signal: A formal, union-wide constitutional amendment resolving the solidarity-unionism-
+      vs-contract-unionism debate in favour of one model, as opposed to the sourced record of
+      individual branches continuing to debate and choose case by case — checkable against the
+      IWW's own published constitution and branch-level policy statements.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: "Canada's own 'One Big Union' organisation and the 1924 schismatic faction, no
+      dedicated on-disk card"
+    claim: This machine's own founding concept — an inclusive, all-industries 'One Big Union' — was
+      taken up by a RIVAL Canadian organisation of the same name that emerged directly from this
+      machine's own wartime-suppressed milieu and then competed with it for the loyalty of Canadian
+      workers for decades: "The IWW was banned as a subversive organization in Canada during the
+      First World War (and partially replaced by the One Big Union)... Membership slowly decreased
+      during the 1920s and 30s...as the IWW lost ground to the One Big Union." Domestically, the
+      1924 internal schism over centralised vs. decentralised governance produced a permanent
+      organisational fracture "from which the IWW never fully recovered" — a rival successor
+      tendency incubated from inside this machine's own governance structure.
+    rupture_signal: A formal reunification or merger between this machine and any surviving One-Big-
+      Union-descended Canadian labour body, as opposed to the two organisations remaining
+      permanently separate into the present — checkable against each organisation's own current
+      published structure.
+    phase: resolved
+  - kind: coupling_divergence
+    counterparty: machine:info-substrate-newspaper-broadcast-1830
+    claim: The `substrate_provision` coupling below encodes this machine's routine dependence on the
+      still-functional MM print/newspaper substrate for its documented ~90 affiliated newspapers and
+      periodicals in 19 languages, but that substrate's premise — that a lawful union may freely
+      publish and archive its own records — was directly violated at the moment of state
+      confrontation: on 5 September 1917, federal agents raided IWW halls nationwide and "the U.S.
+      Department of Justice remov[ed] five tons of material from the IWW's General Office in Chicago
+      alone," seizing "minutes books, correspondence, mailing lists, and publications." The press
+      substrate this machine treats as a stable dependency proved exactly as seizable as any other
+      physical asset once the state chose to act.
+    rupture_signal: A documented, comparable-scale seizure of a contemporary IWW publication's
+      physical or digital infrastructure (the modern Industrial Worker or an affiliated press
+      outlet), as opposed to the union's continued undisturbed operation of its own press since 1917
+      — checkable against the union's own published record and any press-freedom watchdog reporting.
+    phase: resolved
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ad-1.7.j
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+confidence: 0.6
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Industrial Workers of the World"
+    url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World"
+    oldid: 1373729495
+    retrieved: "2026-09-10"
+    snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Bisbee Deportation"
+    url: "https://en.wikipedia.org/wiki/Bisbee_Deportation"
+    oldid: 1366273944
+    retrieved: "2026-09-10"
+    snapshot_sha256: "4dff0d6d851d0182bd3c95c5da5d6647a2d90343ac06ed57bcd7088525a2f2d9"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Criminal syndicalism"
+    url: "https://en.wikipedia.org/wiki/Criminal_syndicalism"
+    oldid: 1346115795
+    retrieved: "2026-09-10"
+    snapshot_sha256: "58e799ec8760d1da654053c0e31754068aeaec0cf80c260ed7b56daf03a8263e"
+    confidence_class: Medium-High
+    confidence: 0.7
+  - author: "Wikipedia contributors"
+    work: "Palmer raids"
+    url: "https://en.wikipedia.org/wiki/Palmer_raids"
+    oldid: 1361844018
+    retrieved: "2026-09-10"
+    snapshot_sha256: "4ddc9511bbe528781b264cee8fb4c54a2111cfc9c45de554bc46cf993666be03"
+    notes: "General First Red Scare context only — the article's own body text does not name the
+      IWW; used for background, never as direct evidence of an IWW-specific episode. See the
+      SOURCING NOTE in the header comment."
+    confidence_class: Medium
+    confidence: 0.4
+  - author: "Wikipedia contributors"
+    work: "Everett massacre"
+    url: "https://en.wikipedia.org/wiki/Everett_massacre"
+    oldid: 1374215967
+    retrieved: "2026-09-10"
+    snapshot_sha256: "25681f7b62432efd0a6800166a39a1e1378d3f71affe96d2fcf5815a3ae20b86"
+    confidence_class: High
+    confidence: 0.7
+  - author: "Wikipedia contributors"
+    work: "1912 Lawrence textile strike"
+    url: "https://en.wikipedia.org/wiki/1912_Lawrence_textile_strike"
+    oldid: 1371826659
+    retrieved: "2026-09-10"
+    snapshot_sha256: "1782f224b0932fa232def141691fc239a1d3ef1007ba4e139db1584d315b00be"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Bill Haywood"
+    url: "https://en.wikipedia.org/wiki/Bill_Haywood"
+    oldid: 1357518375
+    retrieved: "2026-09-10"
+    snapshot_sha256: "c3e7141b59a525948604ca84b80bc6d14d4e375c301def235dde68939aaa0257"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Centralia Tragedy"
+    url: "https://en.wikipedia.org/wiki/Centralia_Tragedy"
+    oldid: 1372925729
+    retrieved: "2026-09-10"
+    snapshot_sha256: "7b3c554157d31c010062ce506a2cad71273138670e427d86a266753f080a69fe"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Joe Hill (activist)"
+    url: "https://en.wikipedia.org/wiki/Joe_Hill_(activist)"
+    oldid: 1373913362
+    retrieved: "2026-09-10"
+    snapshot_sha256: "e2e32e616838a0aacd0e110ceac0db4a044223bd5d8d9cd239b84759833de1a5"
+    confidence_class: High
+    confidence: 0.8
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal              # the machine's central artefact is direct physical action at
+                                     # the point of production — the withdrawn body, the strike, the
+                                     # picket line — never a purely incorporeal coordination form the
+                                     # way machine:naacp-civil-rights-1909's litigation docket is
+substrate:
+  - corporeal                       # the strike, the picket line, the withdrawn labouring body;
+                                     # Joe Hill's execution and Wesley Everest's lynching
+  - social                          # the General Executive Board -> regional administrations
+                                     # (WISERA, CanROC) -> branches/locals hierarchy; the WFM
+                                     # "mining section" affiliation
+  - semiotic                        # doctrinal content: the Preamble, the red card, "One Big
+                                     # Union," Wobbly lingo, the Little Red Songbook
+  - cognitive                       # organising know-how: the AWO/LWIU migratory-organising
+                                     # method, Joe Hill's songwriting-as-propaganda technique
+plasticity: plastic                 # reorganised itself repeatedly: WFM-affiliated founding (1905)
+                                     # -> WFM departure (1907) -> Chicago/Detroit split (1908) ->
+                                     # peak multi-industry organising (1912-1917) -> 1924 schism ->
+                                     # MMWIU splinter (1950) -> New Left student/co-op revival
+                                     # (1960s-70s) -> modern gig-economy courier organising (2010s+)
+has_interiority: true                # extensive self-documentation: ~90 affiliated newspapers and
+                                     # periodicals in 19 languages, the Little Red Songbook, the
+                                     # union's own archives at Wayne State's Reuther Library
+                                     # spanning 1903-1996
+actant_type: organization
+mode_set: [ORG, POL, ATT]           # ORG: the General Executive Board / regional-administration /
+                                     # branch hierarchy; POL: the revolutionary industrial-unionist
+                                     # political programme (abolition of the wage system); ATT:
+                                     # manufactured martyrdom and memorial ritual — Joe Hill's "Don't
+                                     # Mourn, Organize," Wesley Everest's gravesite, the funeral
+                                     # processions
+gravitational_weight: 0.65           # "an international labor union" with a documented peak of
+                                     # 150,000+ members, 900+ locals across 38 US states/territories
+                                     # and five Canadian provinces, and sections in the UK, Australia,
+                                     # New Zealand, Germany, Iceland and Greece — broader
+                                     # international/organisational footprint than
+                                     # machine:wspu-suffragettes-uk-1903's single-country 0.65, but
+                                     # held at the same level given the much smaller current scale
+                                     # (c. 12,300 members) relative to that historical peak
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                # representative of the machine's founding and majority-
+                                     # historical phase; matches session-cluster convention for MM
+                                     # instance cards
+world_machine_phase: day
+pace_layer: governance              # MM default for labour/rights machinery contesting legislative
+                                     # and legal frameworks (guide §B.9 table); the press/publicity
+                                     # function (90 affiliated newspapers) is a genuine secondary
+                                     # culture-pace activity, carried in landscape_pressure and the
+                                     # substrate_provision coupling below rather than a second
+                                     # top-level pace_layer value
+regime: complicated                 # MM default; expert-tractable (if increasingly violently
+                                     # contested) organising/legislative process
+machine_lifespan: 160                # [EXTRAP] forward estimate. Already 121 years (1905-2026),
+                                     # having survived two separate near-extinction episodes (the
+                                     # 1924 schism and the 1955 fiftieth-anniversary low point) that
+                                     # would have falsified a much lower forward estimate, plus a
+                                     # documented recent membership INCREASE (c. 5,000 in 2005 to c.
+                                     # 12,300 currently). Held well below machine:naacp-civil-rights-
+                                     # 1909's 220 given this machine's far smaller organisational
+                                     # scale and capital base (no comparable endowment, litigation
+                                     # infrastructure, or institutional partner network), but above a
+                                     # naive reading of its repeated near-death experiences, since the
+                                     # empirical record has already falsified terminal decline twice
+motor: pull                         # MM canonical: telos of Progress, explicit in the Preamble's
+                                     # "abolish the wage system, and live in harmony with the Earth"
+heavy_or_light: light                # no fixed capital, no formally organised armed wing — the
+                                     # Everett and Centralia violence was carried out BY vigilantes
+                                     # and a National Guard-adjacent mob AGAINST this machine's own
+                                     # unarmed pickets and hall, not a parallel command structure
+                                     # this machine itself fielded
+wallerstein_position_geographic: core  # a US-founded, multi-core-country (US, UK, Canada,
+                                     # Australia, New Zealand, Germany) labour organisation operating
+                                     # within the world-system's core industrial economies throughout
+                                     # its history
+wallerstein_position_functional: periphery  # never became a governing apparatus or an institutional
+                                     # bargaining partner recognised by the state the way the AFL-CIO
+                                     # eventually was
+wallerstein_position_trajectory:
+  - [1905, periphery]                # founding: a small radical-labour convention with no formal
+                                     # standing
+  - [1917, semi_periphery]           # peak: 150,000+ members, real state-level recognition of the
+                                     # threat (a dedicated Espionage Act mass prosecution, a new
+                                     # category of state Criminal Syndicalism law aimed specifically
+                                     # at this machine)
+  - [1955, periphery]                # near-extinction at the fiftieth anniversary, post-MMWIU split
+                                     # and Second Red Scare proscription
+artifact_type_in_2026: live         # still an active, growing (c. 5,000 in 2005 to c. 12,300
+                                     # currently) organising union in 2026
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "The AFL's own craft-unionism model and its exclusion of unskilled, immigrant, and
+      non-white workers from its member unions, catalysing the 1905 Chicago convention that founded
+      an alternative all-industries organising vehicle"
+    target_regimes: ["labour-movement-organising-model", "craft-vs-industrial-unionism"]
+    intensity: 0.7
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ad-1.7.j
+  - name: "Coordinated vigilante and National Guard violence against this machine's own organising
+      drives (the Everett massacre 1916, the Bisbee Deportation 1917, the Centralia lynching of
+      Wesley Everest 1919), forcing repeated organisational retrenchment"
+    target_regimes: ["organising-capacity", "member-safety-at-point-of-action"]
+    intensity: 0.9
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ad-1.7.j
+  - name: "The federal Espionage Act prosecution wave (September 1917 raids, the 1918 mass trial of
+      101 IWW leaders) and the new state Criminal Syndicalism statutes (700+ convictions by 1933),
+      directly targeting this machine's own institutional apparatus and leadership"
+    target_regimes: ["organisational-legality", "leadership-continuity"]
+    intensity: 0.95
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ad-1.7.j
+  - name: "Internal centralise-vs-decentralise governance conflict, producing the 1924 schism from
+      which the union 'never fully recovered,' compounded by the 1950 MMWIU splinter under Second
+      Red Scare / Taft-Hartley pressure"
+    target_regimes: ["internal-governance-structure", "membership-retention"]
+    intensity: 0.8
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ad-1.7.j
+  - name: "The New Deal-era Wagner Act (1935) and the resulting NLRB-administered exclusive-
+      representation bargaining regime, structurally out-competing this machine's own no-contract
+      doctrine for the mass of organisable American labour and forcing the union's own 1938 partial
+      reversal ('voted to allow contracts with employers')"
+    target_regimes: ["bargaining-model-competition", "membership-scale"]
+    intensity: 0.6
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ad-1.7.j
+
+pressure_response: restructure      # responded to each major pressure (the 1907 WFM departure, the
+                                     # 1908 Chicago/Detroit split, the 1924 schism, the 1938 contract
+                                     # vote, the 1950 MMWIU split, the 1960s-70s student/co-op pivot,
+                                     # the 2010s gig-economy courier-organising turn) by structurally
+                                     # restructuring rather than either collapsing outright or fully
+                                     # abandoning its founding doctrine
+transition_pathway: transformation  # a genuine structural transformation of the same underlying
+                                     # one-big-union/direct-action grammar across dramatic swings in
+                                     # scale (150,000+ in 1917 to near-extinction by 1955 to c. 12,300
+                                     # today), not a substrate jump and not a lineage break; at most
+                                     # 1-2 of 5 discrimination-rule criteria fired (see header comment)
+geels_level: niche                   # always a minority, radical-flank position relative to the much
+                                     # larger AFL/AFL-CIO-dominated regime of American labour
+                                     # relations, even at its own 1917 peak of 150,000+ members
+                                     # against the AFL's larger contemporary membership
+
+# ---- §3.7 temporal ----
+t_emerge: 1904                      # [CANON] "The first meeting to plan the IWW was held in Chicago
+                                     # in 1904."
+t_active_start: 1905                # [CANON] officially founded, Chicago, June 1905
+t_active_end: null                  # [CANON] the machine remains active in 2026 (c. 12,300 members
+                                     # per its own current infobox); this card asserts no end date —
+                                     # the 1917-1955 membership collapse is authored as a
+                                     # `phase_snapshots` trajectory, not as a machine death
+
+# ---- inputs ----
+inputs:
+  - name: "Founding convention delegate pool: 200 socialists, anarchists, Marxists, and radical
+      trade unionists, drawn primarily from the Socialist Party of America, Socialist Labor Party,
+      and the Western Federation of Miners"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: 200
+    unit: "delegates"
+    year: 1905
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "A convention was held of 200 socialists, anarchists, Marxists (primarily members of the Socialist Party of America and Socialist Labor Party of America), and radical trade unionists from all over the United States (mainly the Western Federation of Miners) who strongly opposed the policies of the American Federation of Labor (AFL).", confidence: 0.65}
+
+  - name: "Workers willing to withdraw their own labour and strike, including workers explicitly
+      excluded from AFL craft unions on grounds of skill, race, sex, or nationality — the machine's
+      raw organising input"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for a worker's own
+                      # capacity/willingness to withdraw labour as an organisational input — the
+                      # same category of "person as input" gap machine:naacp-civil-rights-1909's
+                      # card logs for its own plaintiff/defendant inputs
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "it was the only American union to welcome all workers, including women, immigrants, African Americans and Asians, into the same organization.", confidence: 0.6}
+
+  - name: "Member dues and press subscriptions financing the union's ~90 affiliated newspapers and
+      periodicals published in 19 languages"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for modern institutional
+                      # dues/subscription capital — the same gap machine:wspu-suffragettes-uk-1903's
+                      # card logs for its own subscription/donation throughputs
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "Throughout the country, there were 90 newspapers and periodicals affiliated with the IWW, published in 19 different languages.", confidence: 0.4}
+
+# ---- outputs ----
+outputs:
+  - name: "Withdrawn labour organised at industrial scale: strikes across mining (Goldfield 1906-07,
+      Bisbee 1917), textiles (Lawrence 1912), lumber (LWIU 1917-1924), and migratory agriculture
+      (AWO 1915-1917) — this machine's PRIMARY throughput, a flow defined by its own absence"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for withdrawn labour (a
+                      # strike) as an output — the canonical §1.7.j-trade-union case the brief
+                      # itself names, and the clearest instance this session of the gap
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "Between 1915 and 1917, the IWW's Agricultural Workers Organization (AWO) organized more than a hundred thousand migratory farm workers throughout the Midwest and western United States.", confidence: 0.75}
+
+  - name: "The 'One Big Union' doctrine and organising template, propagating internationally (the
+      UK, Canada, Australia, New Zealand, Germany, Iceland, Greece sections; Canada's own rival 'One
+      Big Union' organisation taking up the same name and concept)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "The IWW promotes the concept of \"One Big Union\", and contends that all workers should be united as a social class to supplant capitalism and wage labor with industrial democracy.", confidence: 0.65}
+
+  - name: "A political-economic demand — abolition of the wage system and workers' direct
+      possession of the means of production — as distinct from any single adjudicated legal claim"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for a political/economic
+                      # demand as an output — the same THIRD distinct kind of gap (an
+                      # informational/programmatic artefact, neither a good nor a person)
+                      # machine:naacp-civil-rights-1909's card logs for its own litigated claims
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "Between these two classes a struggle must go on until the workers of the world organize as a class, take possession of the means of production, abolish the wage system, and live in harmony with the Earth.", confidence: 0.7}
+
+  - name: "Manufactured martyrdom and memorial output: Joe Hill's execution and 'Don't Mourn,
+      Organize'; Wesley Everest's lynching and gravesite; the Little Red Songbook"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Joe Hill (activist)", url: "https://en.wikipedia.org/wiki/Joe_Hill_(activist)", oldid: 1373913362, retrieved: "2026-09-10", snapshot_sha256: "e2e32e616838a0aacd0e110ceac0db4a044223bd5d8d9cd239b84759833de1a5", quoted_span: "He wrote two telegrams to prominent IWW organizer Bill Haywood, writing \"don't waste any time in mourning—organize\", a statement latter shortened to a common radical slogan \"Don't Mourn, Organize\".", confidence: 0.7}
+
+target: >-
+  Found an all-industries alternative to AFL craft unionism at a Chicago convention (1905),
+  explicitly welcoming every worker regardless of craft, race, sex or nationality; organise across
+  mining, textiles, lumber and migratory agriculture through the strike and direct action at the
+  point of production rather than collective bargaining (Goldfield 1906-07, Lawrence 1912, the AWO
+  and LWIU drives 1915-1924); absorb the organisational cost of the no-contract doctrine when the
+  1912 Lawrence victory's own gains erode; reach a historical peak of 150,000+ members by August
+  1917, triggering a coordinated legal and vigilante suppression campaign (the Everett massacre
+  1916, the Bisbee Deportation and the September 1917 federal raids, the Centralia lynching of
+  Wesley Everest 1919, a dedicated wave of state Criminal Syndicalism prosecutions); absorb a
+  self-inflicted 1924 governance schism "from which the IWW never fully recovered," partially
+  reverse the founding no-contract doctrine in 1938, and nearly go extinct by 1955 under Second
+  Red Scare pressure and the 1950 loss of its own largest branch (the MMWIU); revive through 1960s-
+  70s New Left student organising and a Wobbly Shop cooperative model; and, since its 2005 centenary
+  (c. 5,000 members), grow to c. 12,300 members while applying its own founding "One Big Union"
+  doctrine to the modern gig-platform economy (the 2016 WISERA campaign organising Deliveroo
+  couriers), continuing to operate as an active organising union into 2026.
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:iww-substrate-provision-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830    # ON DISK; MM; t_active [1830,null]
+    kind: substrate_provision    # the still-functional MM press/print substrate provided the
+                                 # foundational medium for this machine's own ~90 affiliated
+                                 # newspapers and periodicals in 19 languages; per the
+                                 # substrate_provision test (guide §B.3.1), the press substrate is
+                                 # STILL FUNCTIONAL throughout, not failing
+    strength: 0.6
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.5
+    causal_kind: structural
+    temporal_window: [1905, null]   # window[0]=1905 (founding year; the "90 newspapers" claim is
+                                    # dated only generically to "its first decades" in the fetched
+                                    # source, so 1905 is used as the conservative earliest bound) >=
+                                    # max(1905,1830)=1905; <= min(null,null)=open — passes the
+                                    # two-sided check
+    relation_direction: target_to_source   # the substrate PROVIDER (the press substrate) is the
+                                           # TARGET here, matching the preferred authoring position
+    wave_source: session-3ad-1.7.j
+
+  - id: coupling:iww-opposes-new-deal-admin-state
+    target_id: machine:us-new-deal-admin-state-1933    # ON DISK; MM; t_active [1933,null]
+    kind: opposes    # concurrent-interaction default: this machine's own founding no-contract
+                     # doctrine stood in direct, sourced tension with the New Deal's Wagner Act
+                     # (1935) and the resulting NLRB-administered exclusive-representation
+                     # bargaining regime, a tension resolved only partially and late by this
+                     # machine's own 1938 vote to allow employer contracts
+    strength: 0.4
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.45
+    causal_kind: structural
+    temporal_window: [1935, 1938]   # window[0]=1935 (Wagner Act passage) >= max(1905,1933)=1933;
+                                    # window[1]=1938 (this machine's own contract-vote year) <=
+                                    # min(null,null)=open — passes the two-sided check; the narrow
+                                    # window matches the sourced episode's own dating rather than
+                                    # extrapolating an open-ended rivalry
+    wave_source: session-3ad-1.7.j
+
+# ---- cross-era couplings (MM -> DM; no floor for MM, one authored, rest declined above) ----
+cross_era_couplings:
+  - id: cross_era_coupling:iww-hostile-inheritance-uber-gig-platform
+    target_id: machine:uber-rideshare-gig-platform-2009    # ON DISK; DM class card; t_active
+                                                            # [2009,null]
+    kind: hostile_inheritance    # this machine (the OLDER, MM-era institution) actively contests
+                                 # and "taxes" (via unionisation pressure on labour costs and the
+                                 # legal classification of workers) the newer DM-era gig-platform
+                                 # class's own operating model, via a sourced, dated organising
+                                 # campaign: "In 2016, WISERA promoted a campaign targeting couriers
+                                 # working for companies such as Deliveroo." No Deliveroo-specific
+                                 # card exists on disk; machine:uber-rideshare-gig-platform-2009 is
+                                 # itself a CLASS card for the app-mediated on-demand gig-labour
+                                 # platform form generally (class_card: true), not a card about the
+                                 # single company Uber specifically, so coupling this machine's own
+                                 # gig-courier organising campaign to it does not misattribute the
+                                 # mechanism the way coupling to a single-company card would. This is
+                                 # a deliberately stretched but argued use of `hostile_inheritance`'s
+                                 # "blocks/taxes" gloss (§B.3): the union does not block the
+                                 # platform's EXISTENCE, only contests its labour-cost structure and
+                                 # independent-contractor classification — flagged EXTRAP and held at
+                                 # low confidence/strength accordingly, rather than declined outright,
+                                 # since the underlying mechanism (this machine's own founding
+                                 # doctrine of organising the workers craft unions and, now,
+                                 # platform-employment law exclude) is squarely on-topic and sourced
+    path_type: corporeal    # the mechanism is organising living courier-workers' own bodies/labour
+                            # at the point of delivery, not a technological or purely semiotic medium
+    temporal_window: [2016, null]   # `hostile_inheritance` is in the inheritance-family allowlist
+                                    # (name carries "inherit") and is therefore exempt from the
+                                    # strict two-sided co-liveness check per gate_cards.py, but the
+                                    # window also independently passes it: window[0]=2016 >=
+                                    # max(1905,2009)=2009; <= min(null,null)=open
+    strength: 0.3
+    severity_scalar: 0.25
+    confidence: 0.35
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    observable_signal: >-
+      A documented IWW-affiliated (WISERA or another regional administration) organising campaign,
+      strike threat, or legal challenge specifically targeting an app-mediated gig-labour platform's
+      independent-contractor classification or per-delivery pay structure, sourced beyond the single
+      2016 Deliveroo-courier campaign episode.
+    programmer_machine_id: null    # path_type is corporeal, not technological — Castells rule does
+                                   # not apply
+    relation_direction: source_to_target   # this card (the BLOCKER/taxer, per §B.3.2's role table
+                                           # for hostile_inheritance) is the active party; the
+                                           # target (the gig-platform class) is the blocked/taxed
+                                           # passive party
+    causal_kind: structural
+    wave_source: session-3ad-1.7.j
+
+# ---- card-level state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.15
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — LOW: a decentralised, informally organised 'general union' whose own
+      membership rolls are, by its own historians' account, a matter of estimation rather than
+      certainty: extremely high membership turnover (estimated 133% between 1905 and 1915) makes
+      even this machine's OWN records an unreliable census, distinct from
+      machine:naacp-civil-rights-1909's well-documented civil-society legibility"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "the extremely high rate of IWW membership turnover during this era (estimated at 133% between 1905 and 1915) makes it difficult for historians to state membership totals with any certainty", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: fiat_progress_credibility
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE-LOW representative value across the whole 121-year trajectory:
+      high at the 1912 Lawrence victory ('the most decisive and far-reaching [victory] ever won by
+      organized labor' per Eugene Debs), catastrophically damaged by the 1917-1924 suppression wave
+      and the 1924 schism"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "1912 Lawrence textile strike", url: "https://en.wikipedia.org/wiki/1912_Lawrence_textile_strike", oldid: 1371826659, retrieved: "2026-09-10", snapshot_sha256: "1782f224b0932fa232def141691fc239a1d3ef1007ba4e139db1584d315b00be", quoted_span: "Eugene Debs said of the strike, \"The Victory at Lawrence was the most decisive and far-reaching ever won by organized labor.\"", confidence: 0.45}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.4
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE: a genuinely unifying 'One Big Union'/abolition-of-the-wage-
+      system doctrine (the Preamble, unchanged as the union's current constitution across 121 years)
+      sustained through repeated real fractures — the 1907 WFM departure, the 1908 Chicago/Detroit
+      split, the 1924 schism, and the 1950 MMWIU split"
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "Likely the most decisive factor in the decline in IWW membership and influence was a 1924 schism in the organization, from which the IWW never fully recovered.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: mm_byproduct_load
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE-HIGH: real, repeated physical harm across this machine's
+      history — the Everett massacre deaths, the lynching of Wesley Everest at Centralia, Joe Hill's
+      execution, and the Bisbee deportees' overnight abandonment in the New Mexico desert without
+      food or water"
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Centralia Tragedy", url: "https://en.wikipedia.org/wiki/Centralia_Tragedy", oldid: 1372925729, retrieved: "2026-09-10", snapshot_sha256: "7b3c554157d31c010062ce506a2cad71273138670e427d86a266753f080a69fe", quoted_span: "Everest was taken to the Mellen Street Bridge over the Chehalis River and lynched.", confidence: 0.55}
+    wave_source: wave0-mm
+
+  - name: throughput_intensity_index
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    unit: normalized_index
+    note: "normalized index, authored by comparison with named session siblings (guide's
+      energy_rate_density/throughput_intensity_index split, 2026-09-10): this machine's own sourced
+      record documents a dense catalogue of discrete, individually named strikes and organising
+      drives (Goldfield, the Pressed Steel Car Strike, Lawrence, the AWO's 100,000+ migratory
+      farmworkers, the LWIU's lumber drives, Bisbee) across a much longer 121-year span than either
+      machine:wspu-suffragettes-uk-1903's 14 years or machine:naacp-civil-rights-1909's litigation-
+      docket cadence, but the union's own organising intensity fell off a cliff after the 1917-1924
+      suppression/schism period and has never returned to its 1917 peak — set at a comparable
+      MODERATE level to reflect this long-run average rather than the 1917 peak alone"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", confidence: 0.45}
+    wave_source: session-3ad-1.7.j
+
+  - name: gravitational_weight
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "At their peak in August 1917, IWW membership was estimated at more than 150,000, with active wings in the United States, the United Kingdom, Canada, Australia and New Zealand.", confidence: 0.55}
+    wave_source: wave1-bryant
+
+  - name: delanda_territorialization
+    value: 0.6
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE-HIGH: at its peak, '900 unions located in more than 350 cities and towns in 38
+      states and territories of the United States and five Canadian provinces,' plus continuing
+      international sections (UK, Australia, New Zealand, Germany, Iceland, Greece) — broader
+      documented geographic breadth than either machine:wspu-suffragettes-uk-1903's single-country
+      0.45 or machine:naacp-civil-rights-1909's 0.55, though current scale is much smaller than the
+      historical peak this value partly reflects"
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "In its first decades, the IWW created more than 900 unions located in more than 350 cities and towns in 38 states and territories of the United States and five Canadian provinces.", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.75
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "HIGH: an unusually durable and instantly recognisable symbolic/tactical grammar — the
+      'Wobbly' identity, the red membership card, the Preamble text (still the union's CURRENT
+      constitution, unchanged across 121 years), the Little Red Songbook, and 'Wobbly lingo' — higher
+      than machine:naacp-civil-rights-1909's 0.65 and machine:wspu-suffragettes-uk-1903's 0.7,
+      reflecting this machine's own doctrinal grammar surviving unchanged through near-extinction
+      and revival across more than a century and multiple countries"
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "Between these two classes a struggle must go on until the workers of the world organize as a class, take possession of the means of production, abolish the wage system, and live in harmony with the Earth.", confidence: 0.55}
+    wave_source: wave1-delanda
+
+  - name: purification_index
+    value: 0.15
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "LOW: explicitly cross-category inclusive from the moment of founding, not gradually
+      achieved — the only American union at its founding to admit women, immigrants, African
+      Americans and Asians into the SAME organisation simultaneously, lower than
+      machine:naacp-civil-rights-1909's own 0.35 (whose interracial founding coalition was still
+      disproportionately white-led at first) given this machine's stronger, multi-axis, immediate
+      inclusion by explicit founding design"
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "it was the only American union to welcome all workers, including women, immigrants, African Americans and Asians, into the same organization.", confidence: 0.55}
+    wave_source: wave1-latour
+
+  - name: opp_strength
+    value: 0.35
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE-LOW: real but never monopolistic obligatory-passage-point status for excluded
+      American workers — this machine competed throughout its history with the much larger AFL, with
+      the Western Federation of Miners after its 1907 departure, with the Socialist Party's own
+      electoral channel, with Communist-aligned unions (the Workers' Unity League), and with Canada's
+      own rival 'One Big Union' organisation"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", confidence: 0.4}
+    wave_source: wave1-latour
+
+  - name: black_box_depth
+    value: 3
+    unit: count
+    normalization_range: [0, 20]
+    note: "count — MODERATE: General Executive Board -> regional/national administrations (e.g.
+      WISERA, CanROC) -> branches/locals, a genuinely federated (if minimal) structure — deeper than
+      machine:wspu-suffragettes-uk-1903's 2-layer autocratic Pankhurst-to-branch grammar, reflecting
+      this machine's own multi-country regional-administration layer"
+    canon_flag: '[CANON-episode; EXTRAP-count]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "The regional body of the union in the United Kingdom and Ireland is the Wales, Ireland, Scotland, England Regional Administration (WISERA).", confidence: 0.45}
+    wave_source: wave1-latour
+
+  - name: double_click_error
+    value: true
+    unit: bool
+    note: "boolean — the union's own Preamble asserts a totalising, cross-modal claim ('the workers
+      of the world organize as a class') as though solidarity across every craft, industry and
+      nationality were an achieved, transparent fact rather than a continuing organisational
+      achievement (guide P21) — against the same source's own documented 133% membership turnover
+      (1905-1915) and the repeated real splits (1907, 1908, 1924, 1950) that show the totalising
+      claim was never operationally realised at the scale the doctrine asserts"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "the extremely high rate of IWW membership turnover during this era (estimated at 133% between 1905 and 1915) makes it difficult for historians to state membership totals with any certainty", confidence: 0.45}
+    wave_source: wave0-dm
+
+  - name: pace_layer_mismatch_stress
+    value: true
+    unit: bool
+    note: "boolean — a governance/commerce-pace organising structure built for legislative-cycle-
+      scale campaigns (the AWO's 1915-1917 migratory-organising drive) was repeatedly forced into a
+      much faster security-pace crisis tempo: the September 1917 federal raids on dozens of halls
+      simultaneously, the Bisbee deportation executed within a single night, and the Centralia
+      lynching completed within a single evening"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "On September 5, 1917, U.S. Department of Justice agents made simultaneous raids on dozens of IWW meeting halls across the country.", confidence: 0.45}
+    wave_source: wave0-dm
+
+  - name: zombie_persistence_index
+    value: 0.5
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE, a DIFFERENT flavour again from either machine:wspu-suffragettes-uk-1903's (fully
+      dead organisation, persisting only as cultural symbol) or machine:naacp-civil-rights-1909's
+      (institutional-shell reading): this machine's own literal legal entity persists at c. 12,300
+      members — a small fraction of its 150,000+ 1917 peak and negligible relative to its own era's
+      overall labour-relations settlement, but neither a symbolic afterlife nor a hollow shell: the
+      form (General Executive Board, Preamble, branch structure) persists AND continues to act
+      (the 2016 WISERA/Deliveroo campaign), just at greatly reduced functional influence"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "As of 2005, the 100th anniversary of its founding, the IWW had around 5,000 members, compared to 13 million members in the AFL-CIO.", confidence: 0.4}
+    wave_source: wave0-dm
+
+# ---- per-machine indices (top-level mirror of the state_variables above) ----
+delanda_territorialization: 0.6
+delanda_coding: 0.75
+black_box_depth: 3
+purification_index: 0.15
+double_click_error: true
+opp_strength: 0.35
+
+# ---- phase snapshots (4) ----
+phase_snapshots:
+  - id: snapshot-mm-day-1905-1916-founding-organising
+    era: MM
+    phase: day
+    year_range: [1905, 1916]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.2
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.55
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "1912 Lawrence textile strike", url: "https://en.wikipedia.org/wiki/1912_Lawrence_textile_strike", oldid: 1371826659, retrieved: "2026-09-10", snapshot_sha256: "1782f224b0932fa232def141691fc239a1d3ef1007ba4e139db1584d315b00be", notes: "MODERATE-HIGH: the 1912 Lawrence victory, the union's clearest documented win of this period", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.45
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", notes: "MODERATE: already fractured by the 1907 WFM departure and the 1908 Chicago/Detroit split", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.2
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Joe Hill (activist)", url: "https://en.wikipedia.org/wiki/Joe_Hill_(activist)", oldid: 1373913362, retrieved: "2026-09-10", snapshot_sha256: "e2e32e616838a0aacd0e110ceac0db4a044223bd5d8d9cd239b84759833de1a5", quoted_span: "Hill was executed by firing squad on November 19, 1915.", confidence: 0.45}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Founding convention, Chicago, June 1905"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "The IWW was officially founded in Chicago, Illinois in June 1905.", confidence: 0.8}
+      - name: "1907 Western Federation of Miners departure; 1908 Chicago/Detroit factional split"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "The Western Federation of Miners left the IWW in 1907, but the IWW wanted the WFM back.", confidence: 0.65}
+      - name: "1912 Lawrence textile strike victory and its subsequent erosion; Joe Hill's 1915
+          execution and 'Don't Mourn, Organize'"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "1912 Lawrence textile strike", url: "https://en.wikipedia.org/wiki/1912_Lawrence_textile_strike", oldid: 1371826659, retrieved: "2026-09-10", snapshot_sha256: "1782f224b0932fa232def141691fc239a1d3ef1007ba4e139db1584d315b00be", quoted_span: "American Woolen Company agreed to most of the strikers' demands on March 12, 1912.", confidence: 0.75}
+    coupling_strengths:
+      coupling:iww-substrate-provision-newspaper-broadcast: 0.6
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3"}
+    wave_source: session-3ad-1.7.j
+
+  - id: snapshot-mm-day-1916-1920-peak-suppression
+    era: MM
+    phase: day
+    year_range: [1916, 1920]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.1
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.5
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", notes: "MODERATE: the August 1917 150,000+ membership peak, immediately preceding catastrophic decline", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.35
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", notes: "LOW-MODERATE: General Secretary-Treasurer Haywood's own flight to the Soviet Union in 1921 followed directly from this period's prosecutions", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.9
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Centralia Tragedy", url: "https://en.wikipedia.org/wiki/Centralia_Tragedy", oldid: 1372925729, retrieved: "2026-09-10", snapshot_sha256: "7b3c554157d31c010062ce506a2cad71273138670e427d86a266753f080a69fe", quoted_span: "the mob took Wesley Everest from the prison.", confidence: 0.6}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "August 1917: IWW membership peak, estimated 150,000+"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "At their peak in August 1917, IWW membership was estimated at more than 150,000, with active wings in the United States, the United Kingdom, Canada, Australia and New Zealand.", confidence: 0.75}
+      - name: "5 November 1916: Everett massacre; 12 July 1917: Bisbee Deportation (~1,300 deported
+          in cattle cars); 5 September 1917: federal raids on IWW halls nationwide; 1918: mass
+          Espionage Act trial of 101 leaders"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "On September 5, 1917, U.S. Department of Justice agents made simultaneous raids on dozens of IWW meeting halls across the country.", confidence: 0.8}
+      - name: "11 November 1919: Centralia Tragedy — American Legion parade attack on the union hall,
+          followed by the lynching of Wesley Everest"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Centralia Tragedy", url: "https://en.wikipedia.org/wiki/Centralia_Tragedy", oldid: 1372925729, retrieved: "2026-09-10", snapshot_sha256: "7b3c554157d31c010062ce506a2cad71273138670e427d86a266753f080a69fe", quoted_span: "Everest was taken to the Mellen Street Bridge over the Chehalis River and lynched.", confidence: 0.8}
+    coupling_strengths:
+      coupling:iww-substrate-provision-newspaper-broadcast: 0.55
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3"}
+      - {author: "Wikipedia contributors", work: "Centralia Tragedy", url: "https://en.wikipedia.org/wiki/Centralia_Tragedy", oldid: 1372925729, retrieved: "2026-09-10", snapshot_sha256: "7b3c554157d31c010062ce506a2cad71273138670e427d86a266753f080a69fe"}
+    wave_source: session-3ad-1.7.j
+
+  - id: snapshot-mm-day-1920-1955-schism-decline
+    era: MM
+    phase: day
+    year_range: [1920, 1955]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.15
+        canon_flag: '[EXTRAP]'
+        confidence: 0.35
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", confidence: 0.35}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.15
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", notes: "LOW: 'by 1955, the union's fiftieth anniversary, it was near extinction'", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.25
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "Likely the most decisive factor in the decline in IWW membership and influence was a 1924 schism in the organization, from which the IWW never fully recovered.", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.35
+        canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Criminal syndicalism", url: "https://en.wikipedia.org/wiki/Criminal_syndicalism", oldid: 1346115795, retrieved: "2026-09-10", snapshot_sha256: "58e799ec8760d1da654053c0e31754068aeaec0cf80c260ed7b56daf03a8263e", quoted_span: "By the year 1933, over 700 convictions of criminal syndicalism were made.", confidence: 0.4}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "1924 governance schism, 'the IWW never fully recovered'; 1938 vote to allow
+          employer contracts"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "In 1938, the IWW voted to allow contracts with employers.", confidence: 0.7}
+      - name: "1949 Attorney General's List of Subversive Organizations designation; 1950 loss of the
+          Metal and Machinery Workers Industrial Union, 'almost a deathblow'; near-extinction by the
+          1955 fiftieth anniversary"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "The loss of the MMWIU, at the time the IWW's largest industrial union, was almost a deathblow to the IWW.", confidence: 0.75}
+      - name: "Fiske v. Kansas (1924), a Supreme Court ruling won by the IWW's own General Defense
+          Committee, leading to the decline of Criminal Syndicalism laws as an anti-union tool"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Criminal syndicalism", url: "https://en.wikipedia.org/wiki/Criminal_syndicalism", oldid: 1346115795, retrieved: "2026-09-10", snapshot_sha256: "58e799ec8760d1da654053c0e31754068aeaec0cf80c260ed7b56daf03a8263e", quoted_span: "The defense by the IWW's General Defense Committee in the case of Fiske v. Kansas resulted in a critically important 1924 Supreme Court ruling which led to the decline of criminal syndicalism laws as a factor in legislative anti-union initiatives.", confidence: 0.6}
+    coupling_strengths:
+      coupling:iww-opposes-new-deal-admin-state: 0.4
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3"}
+      - {author: "Wikipedia contributors", work: "Criminal syndicalism", url: "https://en.wikipedia.org/wiki/Criminal_syndicalism", oldid: 1346115795, retrieved: "2026-09-10", snapshot_sha256: "58e799ec8760d1da654053c0e31754068aeaec0cf80c260ed7b56daf03a8263e"}
+    wave_source: session-3ad-1.7.j
+
+  - id: snapshot-mm-day-1955-2026-revival-gig-economy
+    era: MM
+    phase: day
+    year_range: [1955, 2026]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.25
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.35
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", notes: "MODERATE: real membership growth (5,000 in 2005 to c. 12,300 currently) but far below the 1917 peak's institutional weight", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.45
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", notes: "MODERATE: the solidarity-unionism-vs-contract-unionism debate remains live and unresolved within current branches", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.1
+        canon_flag: '[EXTRAP]'
+        confidence: 0.35
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", confidence: 0.35}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "1960s-70s New Left student organising and Wobbly Shop cooperative affiliation (over
+          two dozen print/food co-ops)"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "by 1972 had 67% of members under the age of 30, with a total of nearly 500 members.", confidence: 0.65}
+      - name: "2005 centenary (c. 5,000 members) to current infobox figure (c. 12,300 members);
+          2007 Starbucks Workers Union / warehouse-worker organising; 2011 Wisconsin general-strike
+          proposal"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "As of 2005, the 100th anniversary of its founding, the IWW had around 5,000 members, compared to 13 million members in the AFL-CIO.", confidence: 0.75}
+      - name: "2016 WISERA campaign organising gig-economy couriers at companies including Deliveroo"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3", quoted_span: "In 2016, WISERA promoted a campaign targeting couriers working for companies such as Deliveroo.", confidence: 0.7}
+    coupling_strengths: {}
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-episodes; EXTRAP-framing]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Industrial Workers of the World", url: "https://en.wikipedia.org/wiki/Industrial_Workers_of_the_World", oldid: 1373729495, retrieved: "2026-09-10", snapshot_sha256: "9e77b4459655797a04f63d37de5585bf793d6017e6f5bcaa53877735bf6ffee3"}
+    wave_source: session-3ad-1.7.j
+
+# ---- organizational history (founding all-industries union -> peak/suppression -> schism/near-
+#      extinction -> New Left revival/modern gig-economy organising) ----
+organizational_history:
+  - form_id: org-form-founding-organising-1905
+    legal_form: "Unincorporated all-industries general/industrial union, WFM-affiliated at founding"
+    year_start: 1905
+    year_end: 1916
+    notes: "Founding form: an alternative to AFL craft unionism, organising across industries via
+      the strike and direct action; survives the 1907 WFM departure and 1908 Chicago/Detroit split."
+
+  - form_id: org-form-peak-suppression-1916
+    legal_form: "Peak international general union under coordinated legal/vigilante suppression"
+    year_start: 1916
+    year_end: 1920
+    notes: "Historical peak (150,000+ members, August 1917) followed immediately by the Everett
+      massacre, the Bisbee Deportation, the September 1917 federal raids and 1918 mass trial, and
+      the November 1919 Centralia lynching of Wesley Everest."
+
+  - form_id: org-form-schism-decline-1920
+    legal_form: "Reduced general union following internal schism and state proscription"
+    year_start: 1920
+    year_end: 1955
+    notes: "The 1924 centralise-vs-decentralise schism, the 1938 partial contract-vote reversal, the
+      1949 Subversive Organizations listing, and the 1950 MMWIU split; near-extinction by the 1955
+      fiftieth anniversary."
+
+  - form_id: org-form-revival-gig-economy-1955
+    legal_form: "Small, internationally federated general union (regional administrations: WISERA,
+      CanROC, IceROC, GreROC) with a growing membership"
+    year_start: 1955
+    year_end: null
+    notes: "New Left student organising and Wobbly Shop co-ops (1960s-80s); centenary at c. 5,000
+      members (2005) growing to c. 12,300 currently; modern gig-platform courier organising (WISERA's
+      2016 Deliveroo campaign); still active into 2026."
