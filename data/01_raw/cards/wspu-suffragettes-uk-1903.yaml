@@ -1,0 +1,1426 @@
+# Machine Card — Women's Social and Political Union (WSPU), 1903-1917
+# Bucket: session 3.ac, cluster §1.7.j Subaltern / resistance / liberation
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (single named organisation) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "militant direct-action suffrage organisation" class card
+#   exists on disk (verified via `ls data/01_raw/cards/` — no suffrage-class file); per the live
+#   patch, an instance with no class card sets class_card:false and class_parent_id:null rather
+#   than authoring a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/naacp-civil-rights-1909.yaml — same §1.7.j cluster, same
+#   session-sibling shape, same DISTINCT FROM / DECLINED COUPLINGS / Tensions conventions.
+#   data/01_raw/cards/sncc-snic-1960.yaml is the model for a DEAD MM instance's `collapse_mode`
+#   reasoning (gradual vs catastrophic vs reorganization argued by name) and for the
+#   Underground-Railroad "clean victory vs not" comparison this card also draws.
+#
+# CENTRAL CLAIM (the structural point of this card): this is a MILITANT-DIRECT-ACTION machine —
+#   organised illegality is the throughput, not litigation (contrast machine:naacp-civil-rights-
+#   1909) and not participatory mass mobilisation (contrast machine:sncc-snic-1960). [CANON]
+#   "Group members heckled politicians, held demonstrations and marches, broke the law to force
+#   arrests, broke windows in prominent buildings, set fire to or introduced chemicals into
+#   postboxes thus injuring several postal workers, and committed a series of arsons that killed
+#   at least five people and injured at least 24." [Wikipedia, Women's Social and Political Union,
+#   retrieved 2026-09-10] The machine converts subscriptions, recruits, and willing bodies
+#   (arrestable, hunger-strikable) into political salience through deliberately manufactured
+#   illegality and imprisonment — see the `throughput_intensity_index` state variable and the
+#   [STUB-commodity-enum-gap] throughputs below, which make the point mechanically legible.
+#
+# PHASE-SNAPSHOT vs LINEAGE-BREAK CALL (guide §B.2): this machine spans 14 years (1903-1917).
+#   Tested against the five discrimination-rule criteria: (1) input categories — recruits,
+#   subscriptions, and (from 1908) an increasing supply of women willing to be arrested/hunger-
+#   strike stay recognisable throughout, though the DOMINANT category shifts from petitioning
+#   inputs (1903-1908) to militant-willing-body inputs (1909-1914) to war-service inputs
+#   (1914-1917); arguably 1 of 5. (2) substrate set — {corporeal, social, semiotic, cognitive}
+#   throughout: this machine is corporeal from the start (marches, demonstrations) and stays so
+#   even as the corporeal register escalates from marching bodies to arson/bombs to force-fed
+#   bodies; NOT a break in SET, only in intensity. (3) machine_type — corporeal throughout (this
+#   machine's central artefact is direct physical action — window-glass, postboxes, fuses, its own
+#   members' starved and force-fed bodies — never a purely incorporeal coordination form the way
+#   machine:naacp-civil-rights-1909 is); NOT a break. (4) coupling typology — a real escalation
+#   occurs (constitutional petitioning -> "official" property-destruction campaign (1911) ->
+#   arson/bombing campaign (1912-1914) -> wartime patriotic-recruitment machine (1914-1917)), but
+#   this is the SAME organisation under the SAME autocratic Pankhurst leadership escalating and then
+#   redirecting one continuous illegality-as-leverage grammar, not a typology flip in the sense of a
+#   substrate or actant-type change; arguably 1-2 of 5 at most, and even generously counted this
+#   does not clear the >=2 threshold on its own. (5) DeLanda coding — the WSPU's own highly
+#   codified symbolic/operational grammar (the purple-white-green colours adopted 1908, the
+#   "suffragette" identity, the Hunger Strike Medal, the Bodyguard's ju-jitsu-trained evasion
+#   doctrine) is legible across the whole 1903-1917 span, including through the 1914 pivot: the
+#   SAME leadership (Christabel from Paris, Emmeline touring Britain) simply re-pointed the SAME
+#   organisational machinery at a new target (military recruitment instead of the franchise); NOT a
+#   break. At most 1-2 of 5 criteria fire, below the >=2 threshold, and `output_category_replacement`
+#   does not fire alone either (the 1914-1917 output — patriotic recruitment propaganda — IS an
+#   output-category replacement relative to 1903-1913's franchise-agitation output, but it is not
+#   accompanied by a second break criterion, so it alone is insufficient per the guide's own "OR
+#   output_category_replacement fires alone" clause only spawning a break when nothing else does
+#   either — here the SAME machine's own leadership drove a strategic pivot within one continuous
+#   institutional shell, which this card treats as the clearest case for staying on ONE card).
+#   Conclusion: ONE card, four `phase_snapshots` carrying the trajectory. `successor_of` and
+#   `preceded_by` stay empty. The 1917 dissolution into the Women's Party is NOT authored as a
+#   lineage break on THIS card: the Women's Party is a distinct legal entity with its own 1917-1919
+#   lifespan, has no card of its own on disk this session, and this card does not invent one or
+#   point a coupling at it — it is treated below as organisational-history content and as the
+#   subject of a `telos_flow_contradiction` Tension, exactly the discipline
+#   machine:naacp-civil-rights-1909 applies to its own Legal Defense Fund spin-off.
+#
+# COLLAPSE_MODE — argued by name, not defaulted (guide's known-gap note; three prior sessions'
+#   best work argues `gradual` vs `catastrophic` vs `reorganization` explicitly before setting a
+#   value, per machine:sncc-snic-1960's own precedent). Candidates considered:
+#     - `catastrophic`: REJECTED. The 1917 dissolution was not a sudden external shock destroying
+#       the organisation against its own will (contrast the Alabama ban that crippled
+#       machine:naacp-civil-rights-1909's operating capacity); it was a deliberate act BY the
+#       organisation's own controlling leadership.
+#     - `gradual`: REJECTED as the primary characterisation, though militancy itself was already
+#       suspended for the war from August 1914 (a genuine multi-year interregnum). The 1917 act
+#       itself — dissolving WSPU "in favour of the Women's Party" — was a discrete decision by
+#       Christabel and Emmeline Pankhurst, not a slow attrition to zero. [CANON] "In November 1917,
+#       Christabel and Emmeline Pankhurst had meanwhile dissolved WSPU in favour of the Women's
+#       Party." [Wikipedia, Women's Social and Political Union, retrieved 2026-09-10]
+#     - `reorganization`: SET. The same controlling leadership (the Pankhurst family, specifically
+#       Christabel and Emmeline) deliberately restructured the machine into a new institutional
+#       form — a political party contesting seats — under continuous personal control, rather than
+#       the organisation failing or being suppressed. This is genuinely arguable rather than a clean
+#       success-termination, which the enum has no member for anyway (per the brief's own note): the
+#       partial enfranchisement this machine's campaign is most associated with, the Representation
+#       of the People Act 1918 (women over 30 with property qualifications), was passed by
+#       Parliament AFTER this machine had already dissolved itself in November 1917 — [CANON]
+#       "Following the passing of the Parliament (Qualification of Women) Act 1918, the party ran
+#       Christobel in close parliamentary contest in the 1918 general election..." [Wikipedia,
+#       Women's Party (UK), retrieved 2026-09-10] shows the sequence explicitly: Act, THEN election
+#       contest, both after this machine's own dissolution. So this is not "the machine dissolved
+#       because its goal was achieved" (contrast machine:underground-railroad-1830's own unset
+#       `collapse_mode`, "its own goal fulfilled rather than a failure mode") — the goal was not yet
+#       achieved when this machine dissolved, and the successor Women's Party pursued a substantially
+#       different platform (anti-Bolshevik unionism, abolition of trade unions, wartime
+#       nationalism) rather than a pure continuation of the franchise campaign. `reorganization` is
+#       the honest fit: the FORM changed by deliberate leadership choice, not by external
+#       catastrophe or slow decay, and not by goal completion either.
+#
+# SOURCING NOTE: every fact below is drawn from the fetched-and-snapshotted Wikipedia articles
+#   listed in `sources`, not from the dispatch brief (never a citable source or fact authority).
+#   No hard cross-source NUMERICAL conflict was found across the four sources fetched this
+#   session. One internal AMBIGUITY is worth flagging rather than silently resolving: the WSPU
+#   article's own infobox reads "Dissolved 1917/1918" while its body text and the dedicated
+#   Women's Party article both independently and consistently date the dissolution to November
+#   1917 specifically. This card follows the body-text/dedicated-article date (November 1917) as
+#   load-bearing per the brief's own instruction, and records the infobox's looser "1917/1918" as
+#   an internal ambiguity the more specific prose resolves, not as an unreconciled cross-source
+#   conflict.
+#
+# COMMODITY ENUM GAP (per the live patch — six-plus consecutive sessions now): this machine's
+#   primary throughputs — organised illegality (arson, bombing, property destruction), a
+#   franchise/political claim, and imprisoned/hunger-striking human bodies as leverage — have no
+#   Commodity enum member. `commodity: null` plus inline `[STUB-commodity-enum-gap]` notes are used
+#   throughout; count reported at the end of this file and in the reply.
+#
+# parasitic_extraction is RESTRICTED (per the live patch): no newer-machine-extracts-from-older
+#   mechanism was identified this session for this card; not invoked.
+#
+# NO COUPLING KIND FOR "ATTACKS / DESTROYS THE OUTPUT OF" (known open gap, per the live patch): the
+#   Cat and Mouse Act's re-arrest cycle against this machine's own hunger-strike leverage is exactly
+#   this missing-kind shape — the Act does not provide substrate, extract value, or block via
+#   export-control-style denial; it specifically neutralises the EFFECT of this machine's own
+#   signature tactic. No coupling is authored for this relation; it is documented in prose below and
+#   grounds a `zombie_load_bearing`-adjacent framing folded into the Tensions section instead. Logged
+#   per the brief's instruction to report this gap when hit.
+#
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:wspu-suffragettes-uk-1903
+name: "Women's Social and Political Union (WSPU), 1903-1917"
+
+description: |
+  DISTINCT FROM machine:naacp-civil-rights-1909 [MM, on disk, 1909-present]: nearly contemporaneous
+  founding (1903 vs. 1909) but opposite theories of change. THIS machine's throughput is organised
+  ILLEGALITY — window-smashing, arson, bombing, and hunger strikes deliberately engineered to
+  manufacture arrests, imprisonment, and press coverage: "Group members heckled politicians, held
+  demonstrations and marches, broke the law to force arrests, broke windows in prominent buildings,
+  set fire to or introduced chemicals into postboxes thus injuring several postal workers, and
+  committed a series of arsons that killed at least five people and injured at least 24."
+  [Wikipedia, Women's Social and Political Union, retrieved 2026-09-10] The NAACP's own card treats
+  litigation — a docket of individually adjudicated Supreme Court cases — as its throughput and is
+  incorporeal throughout, "never a physical plant." THIS machine is corporeal throughout: its
+  central artefact is physical direct action against property and, via forcible feeding, against
+  its own members' bodies. Neither machine's throughput substitutes for the other's; this is the
+  exact discrimination this card exists to mark.
+
+  DISTINCT FROM machine:sncc-snic-1960 [MM, on disk, 1960-1970, DEAD]: both are direct-action
+  machines whose members courted arrest, but they are opposite in internal GOVERNANCE. SNCC's own
+  card documents a self-consciously "participatory democracy" structure that it later explicitly
+  abandoned only under external and internal strain; THIS machine was never democratic in the first
+  place and its own members record its founder deliberately dismantling the one democratic
+  mechanism it briefly had: "Marie Lawson who chalked pavements for the WSPU and was present at
+  their Old Essex Hall meeting on the Strand where Emmeline Pankhurst abandoned the democratic WSPU
+  constitution." [Wikipedia, Women's Social and Political Union, retrieved 2026-09-10] Its
+  "membership and policies were tightly controlled by Emmeline Pankhurst and her daughters
+  Christabel and Sylvia. Sylvia was eventually expelled." [Wikipedia, Women's Social and Political
+  Union, retrieved 2026-09-10] This machine is also SINGLE-ISSUE and enfranchisement-seeking
+  throughout its life; SNCC's own card documents a broader civil-rights agenda that this machine
+  never carried. Both machines are dead — SNCC dissolved 1970, this machine dissolved 1917 — but
+  SNCC's own card explicitly contrasts ITSELF against a still-earlier dead MM machine
+  (machine:underground-railroad-1830) on exactly the axis this card also uses below.
+
+  DISTINCT FROM machine:underground-railroad-1830 [MM, on disk, 1830-1865, DEAD]: both are dead MM
+  direct-action machines whose end this card had to argue rather than default. The Underground
+  Railroad's own card leaves `collapse_mode` unset because its dissolution "IS its victory" — the
+  Thirteenth Amendment abolished the exact condition (chattel slavery) the machine existed to
+  defeat, and it dissolved only once that condition was gone. THIS machine's 1917 dissolution is
+  structurally the OPPOSITE sequence: the partial enfranchisement most associated with this
+  campaign, the Representation of the People Act 1918, was passed by Parliament AFTER this machine
+  had already dissolved itself into the Women's Party in November 1917 — [CANON] "Following the
+  passing of the Parliament (Qualification of Women) Act 1918, the party ran Christobel in close
+  parliamentary contest in the 1918 general election..." [Wikipedia, Women's Party (UK), retrieved
+  2026-09-10]. This machine dissolved BEFORE its goal was achieved, not because it was achieved —
+  see the `collapse_mode: reorganization` reasoning in the header comment above, the structural
+  mirror image of the Underground Railroad's own deliberately-unset field.
+
+  DISTINCT FROM machine:stonewall-act-up-lgbt-1969 [DM, session sibling, NOT on disk]: a
+  rights-infrastructure machine more than half a century later that ALSO uses deliberately
+  manufactured spectacle and willing arrest as its central tactic — the closest tactical descendant
+  in the corpus's session cohort. The two are not coupled (different eras, no sourced or plausible
+  co-liveness or direct institutional link), but the resemblance in FORM — illegality and
+  confrontation staged for maximum press salience rather than concealed the way
+  machine:underground-railroad-1830's clandestine network was — is the clearest same-era-family
+  parallel this session surfaced; see the `structural_homology` cross-era coupling below to
+  machine:extinction-rebellion-network-class, authored on the same logic against an ON-DISK target
+  since Stonewall/ACT UP has none yet.
+
+  OVERVIEW. Founded 10 October 1903. [CANON] "The Women's Social and Political Union (WSPU) was
+  founded as an independent women's movement on 10 October 1903 at 62 Nelson Street, Manchester,
+  home of the Pankhurst family." [Wikipedia, Women's Social and Political Union, retrieved
+  2026-09-10] The founding was an explicit break from the gender-blindness of the Independent
+  Labour Party: [CANON] "Emmeline Pankhurst had increasingly felt that the ILP was not there for
+  women. On 9 October 1903, she invited a group of ILP women to meet at her home the next day,
+  telling them: 'Women, we must do the work ourselves. We must have an independent women's
+  movement. Come to my house tomorrow and we will arrange it!'" [Wikipedia, Women's Social and
+  Political Union, retrieved 2026-09-10] Membership was deliberately single-category from the
+  start: [CANON] "Membership of the WSPU was open to women only – men could not become members. It
+  also had no party affiliation." [Wikipedia, Women's Social and Political Union, retrieved
+  2026-09-10] — the structural opposite of machine:naacp-civil-rights-1909's explicitly interracial
+  founding coalition, and the sourced basis for this card's HIGH `purification_index` below.
+
+  ESCALATION AND THE LABOUR SPLIT, 1905-1908. An early legislative attempt failed and the
+  organisation's strategy hardened in response: [CANON] "The WSPU changed tactics following the
+  failure of the bill; they focused on attacking whichever political party was in government and
+  refused to support any legislation which did not include enfranchisement of women. This
+  translated into abandoning their initial commitment to also supporting immediate social reforms."
+  [Wikipedia, Women's Social and Political Union, retrieved 2026-09-10] The organisation's own
+  origins in the labour movement fractured when Labour moved LEFT of it: [CANON] "The Labour Party
+  then voted to support universal suffrage. This split them from the WSPU, which had always
+  accepted the property qualifications which already applied to women's participation in local
+  elections. Under Christabel's direction, the group began to more explicitly organise exclusively
+  among middle-class women, and stated their opposition to all political parties. This led a small
+  group of prominent members to leave and form the Women's Freedom League." [Wikipedia, Women's
+  Social and Political Union, retrieved 2026-09-10] This is the sourced basis for the
+  `coupling_divergence` Tension against machine:mm-25-trade-union-act-1871 below, and for this
+  card's HIGH `double_click_error`: a machine campaigning under the banner of women's enfranchisement
+  that deliberately organised itself AWAY from working-class women once a more radical suffrage
+  position became available elsewhere.
+
+  MILITANCY BECOMES PROPERTY DESTRUCTION, 1908-1912. Official colours (purple, white, green) were
+  adopted in 1908 and the organisation staged its largest peaceful rally: a 300,000-strong "Women's
+  Sunday" in Hyde Park. Repeated failure of the Conciliation Bills tipped the organisation into
+  coordinated property destruction: [CANON] "on 21 November 1911, the WSPU carried out an
+  'official' window smash along Whitehall and Fleet Street. Its targets included the offices of the
+  Daily Mail and the Daily News and the official residences or homes of leading Liberal politicians.
+  160 suffragettes were arrested." [Wikipedia, Women's Social and Political Union, retrieved
+  2026-09-10]
+
+  BOMBING, ARSON, AND THE CAT AND MOUSE ACT, 1912-1914. Militancy escalated to explosives: [CANON]
+  "On 19 February 1913, as part of a wider suffragette bombing and arson campaign, a bomb was set
+  off in Pinfold Manor, the country home of the Chancellor of the Exchequer, Lloyd George, which
+  brought down ceilings and cracked walls." [Wikipedia, Women's Social and Political Union,
+  retrieved 2026-09-10] Emmeline Pankhurst claimed personal responsibility and was sentenced to
+  penal servitude; her own hunger strike forced emergency legislation: [CANON] "The Temporary
+  Discharge for Ill Health Bill was rushed through Parliament to ensure that Pankhurst, who had
+  immediately gone on hunger strike, did not die in prison." [Wikipedia, Women's Social and
+  Political Union, retrieved 2026-09-10] The resulting Prisoners (Temporary Discharge for Ill-
+  Health) Act 1913 — the "Cat and Mouse Act" — received royal assent 25 April 1913 and directly
+  targeted this machine's own signature leverage tactic: [CANON] "The Cat and Mouse Act was passed
+  as a response to members of the Women's Social and Political Union (WSPU, commonly referred to as
+  suffragettes) utilising hunger strikes as a form of protest while they were imprisoned for acts of
+  vandalism in support of women's suffrage." [Wikipedia, Prisoners (Temporary Discharge for
+  Ill-Health) Act 1913, retrieved 2026-09-10] The organisation fought back institutionally with a
+  dedicated evasion apparatus: [CANON] "their all-women security team known as the Bodyguard,
+  trained in ju-jitsu by Edith Margaret Garrud and led by Gertrude Harding, protected temporarily
+  released suffragettes from arrest and recommital." [Wikipedia, Women's Social and Political
+  Union, retrieved 2026-09-10] During 1913 the organisation also mounted a sustained pressure
+  campaign against the Established Church over its silence on forcible feeding: [CANON] "During
+  1913, the WSPU directly targeted the Bishop of Winchester, Edward Talbot; the Archbishop of
+  Canterbury, Randall Davidson; the Bishop of London, Arthur Winnington-Ingram; the Archbishop of
+  York, Cosmo Gordon Lang, and the Bishops of Croydon, Lewes, Islington and Stepney. Each one was
+  picketed by deputations at their official residences until granted an audience..." [Wikipedia,
+  Prisoners (Temporary Discharge for Ill-Health) Act 1913, retrieved 2026-09-10] — the sourced basis
+  for the intra-era `opposes` coupling to machine:anglican-church-establishment-1534 below.
+
+  EMILY DAVISON, JUNE 1913. [CANON] "Emily Wilding Davison (11 October 1872 – 8 June 1913) was an
+  English suffragette who fought for votes for women in Britain in the early twentieth century. A
+  member of the Women's Social and Political Union (WSPU) and a militant fighter for her cause, she
+  was arrested on nine occasions, went on hunger strike seven times and was force-fed on
+  forty-nine occasions. She died after being hit by King George V's horse Anmer at the 1913 Derby
+  when she walked onto the track during the race." [Wikipedia, Emily Davison, retrieved 2026-09-10]
+  [CANON] "She died on 8 June, aged 40, from a fracture at the base of her skull." [Wikipedia, Emily
+  Davison, retrieved 2026-09-10] Her funeral became a mass public spectacle of the organisation's
+  own manufacture: [CANON] "Her funeral on 14 June 1913 was organised by the WSPU. A procession of
+  5,000 suffragettes and their supporters accompanied her coffin and 50,000 people lined the route
+  through London..." [Wikipedia, Emily Davison, retrieved 2026-09-10]
+
+  INTERNAL SPLITS. Differences over tactics and class politics produced repeated defections. The
+  Pethick-Lawrences, financiers and editors of Votes for Women, were expelled in 1912 over strategy
+  disagreements. Most consequentially for this card's `heretic_incubation` Tension below: [CANON]
+  "Sylvia Pankhurst and her East London Federation were expelled early in 1914. They had argued for
+  an explicitly socialist organisation, aligned with the Independent Labour Party, and focused on
+  working-class collective action rather than individual attacks on property. They renamed
+  themselves the East London Federation of Suffragettes (ELFS) and launched a newspaper, the
+  Women's Dreadnought." [Wikipedia, Women's Social and Political Union, retrieved 2026-09-10] —
+  Sylvia's expulsion produced a rival organisation returning to exactly the working-class,
+  labour-aligned politics this machine had itself abandoned in 1906-1907 (see above).
+
+  THE WAR PIVOT AND DISSOLUTION, 1914-1917. The outbreak of the First World War produced an abrupt,
+  leadership-driven strategic reversal: [CANON] "The British government, keen to secure the support
+  of these influential militants, released all WSPU suffragettes from prison in August 1914,
+  effectively striking a bargain: the WSPU would suspend its suffrage agitation and devote its
+  energies to recruiting men and mobilising women for war work." [Wikipedia, Women's Social and
+  Political Union, retrieved 2026-09-10] [CANON] "On the outbreak of the First World War in 1914,
+  Christabel Pankhurst was living in Paris, in order to run the organisation without fear of arrest.
+  Her autocratic control enabled her to declare soon after war broke out that the WSPU would
+  abandon its campaigns in favour of patriotic support for King and Country..." [Wikipedia, Women's
+  Social and Political Union, retrieved 2026-09-10] The organisation became the driving force
+  behind a coercive social-shaming campaign: [CANON] "The WSPU was the keen force behind the White
+  Feather Campaign, a prominent enlistment campaign and shaming ritual in Britain during the First
+  World War, in which women gave white feathers to non-enlisting men, symbolising cowardice and
+  shaming them into signing up." [Wikipedia, Women's Social and Political Union, retrieved
+  2026-09-10] The organisation was formally dissolved in favour of a successor political party in
+  November 1917: [CANON] "In November 1917, Christabel and Emmeline Pankhurst had meanwhile
+  dissolved WSPU in favour of the Women's Party." [Wikipedia, Women's Social and Political Union,
+  retrieved 2026-09-10] The successor party's platform marked a sharp break from this machine's
+  founding cause: [CANON] "The Women's Party ran on the slogan 'Victory, National Security and
+  Progress', gave out white feathers to conscientious objectors, and proposed the abolition of
+  trade unions." [Wikipedia, Women's Party (UK), retrieved 2026-09-10] The party contested and
+  narrowly lost one seat in the 1918 general election before winding itself up in June 1919: [CANON]
+  "At the 1918 general election, following the passing of the Parliament (Qualification of Women)
+  Act 1918, the party stood Christabel as a candidate in the Smethwick constituency in Staffordshire.
+  She won 47.8% of the vote, losing by only 778 votes to her only opponent, the Labour Party's John
+  Davison." [Wikipedia, Women's Party (UK), retrieved 2026-09-10] This card does not author a
+  coupling or lineage edge to the Women's Party: it is a distinct legal entity with no card of its
+  own on disk this session (see the header comment's lineage-break discussion above).
+
+  PRESS AND PUBLICITY INFRASTRUCTURE. The organisation ran its own press from an early date: [CANON]
+  "Immediately following the WSPU/WFL split, in autumn 1907, Frederick Pethick-Lawrence and Emmeline
+  Pethick-Lawrence founded the WSPU's own newspaper, Votes for Women." [Wikipedia, Women's Social
+  and Political Union, retrieved 2026-09-10] — the sourced basis for the `substrate_provision`
+  coupling to machine:info-substrate-newspaper-broadcast-1830 below. The organisation was
+  headquartered in London throughout its operational life: [CANON] "4 Clement's Inn, Strand,
+  London;" [Wikipedia, Women's Social and Political Union, retrieved 2026-09-10] (infobox) — the
+  sourced basis for the `substrate_provision` coupling to place:london-1900 below.
+
+  [STUB-substrate-enum-gap]: `substrate` uses `corporeal`/`social`/`semiotic`/`cognitive` as the
+  live-patched proxy for the missing `institutional` SubstrateType value (v0.2 gap) alongside the
+  genuinely corporeal register (property destruction, bodily hunger-strike/force-feeding) this
+  machine actually operates on, distinguishing it from machine:naacp-civil-rights-1909's purely
+  incorporeal/institutional substrate set.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:naacp-civil-rights-1909 was considered and declined: no source reviewed
+  this session documents a direct operational link between the two organisations (as opposed to the
+  structural contrast the DISTINCT FROM banner above already carries in full) — different countries,
+  different decades of peak activity, no sourced transatlantic contact.
+
+  A coupling to machine:sncc-snic-1960 and machine:black-panther-party-1966 was considered and
+  declined: no co-liveness window exists (this machine dissolved in 1917, decades before either
+  begins) and no sourced structural-inheritance link (as opposed to the DISTINCT FROM banner's
+  structural comparison) was identified this session.
+
+  A coupling to machine:american-indian-movement-aim-1968 was considered and declined for the same
+  reasons — no co-liveness, no sourced link.
+
+  A coupling to machine:socialist-international-second-1889 was considered: a genuine temporal
+  co-liveness window exists (1903-1914, before the Second International's own 1916 dissolution and
+  within this machine's active span), but no source fetched this session documents an institutional
+  link between this specifically NON-party, explicitly anti-party-affiliation organisation ([CANON]
+  "It also had no party affiliation." [Wikipedia, Women's Social and Political Union, retrieved
+  2026-09-10]) and the Second International. Declined as unsourced, not as a mechanism mismatch —
+  the mechanism mismatch case is instead made against machine:mm-25-trade-union-act-1871 below,
+  which this machine DID interact with (and diverge from), giving that the coupling instead.
+
+  A coupling to machine:bismarckian-welfare-apparatus-1883, machine:municipal-public-health-act-
+  1848, machine:statistical-public-health-farr-1840, machine:nhs-uk-national-health-service-1948,
+  machine:hindu-marriage-act-india-1955, machine:us-constitutional-convention-1787, and
+  machine:us-new-deal-admin-state-1933 was considered and declined: none has any sourced
+  operational link to this machine, several are in a different jurisdiction entirely (the two US
+  cards), and several postdate this machine's 1917 dissolution by decades with no plausible
+  co-liveness or sourced inheritance mechanism (NHS 1948, per its own 1948 t_active_start).
+
+  A coupling to machine:london-times-1785 specifically was considered and declined in favour of the
+  generic press-substrate coupling to machine:info-substrate-newspaper-broadcast-1830 below: this
+  machine's own sourced press interactions name the Daily Mail and Daily News as attack TARGETS
+  (the 1911 window-smash), not as substrate providers, and no source fetched this session documents
+  a sourced relationship with The Times specifically. Coupling the generic press-substrate class
+  card to this machine's OWN press organ (Votes for Women, founded 1907) is the correctly-scoped
+  mechanism instead, the same discipline machine:naacp-civil-rights-1909's card applies to its own
+  press-substrate coupling.
+
+  A coupling to machine:broadcast-media-bbc-rca-1922 was considered and declined: this machine
+  dissolved in 1917, five years before the BBC's own 1922 t_active_start — no co-liveness window
+  exists and no plausible inheritance-family mechanism (this machine cannot inherit from something
+  that did not yet exist) was identified.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM throughout, which carries no cross-era floor (unlike DM >=1
+  / LM >=3 per §B.3). One cross-era edge is authored below (`structural_homology` to
+  machine:extinction-rebellion-network-class); every other DM/LM candidate this session surfaced is
+  declined:
+  (1) machine:gay-marriage-legalization-2015-class, machine:eu-gdpr-regulatory-apparatus-2018,
+  machine:un-drips-indigenous-2007, machine:bismarckian-pflegeversicherung-1995,
+  machine:singaporean-medisave-1984, machine:indian-aanganwadi-childcare-1975,
+  machine:filipina-ofw-domestic-worker-network-1974, machine:cuban-medical-internationalism-class
+  [all DM, on disk]: no sourced or plausible mechanism connects any of these to this machine; no
+  co-liveness is possible in any case given this machine's 1917 end.
+  (2) machine:info-substrate-social-platform-1995, machine:x-twitter-public-discourse-2006,
+  machine:meta-social-media-platform-2004 [all DM, on disk]: this machine's own press/publicity
+  apparatus (Votes for Women, The Suffragette, Britannia) is print-only and sourced no further; no
+  digital-platform mechanism is sourced or plausible given the 1917 end date.
+  (3) place:new-york-city-2000 [DM, on disk]: this machine's operations were UK-domestic throughout
+  (London headquarters, UK-wide branch network); no sourced US presence exists, unlike
+  machine:naacp-civil-rights-1909's own genuinely US-national footprint.
+  (4) machine:african-feminist-collective-class, machine:idle-no-more-canada-2012,
+  machine:real-autonomy-flow-class, machine:civic-cred-protocol-class, machine:mutual-aid-network-
+  scale-class [all LM, on disk]: no organisation-specific documented mechanism this session
+  connects this machine to any of these classes; declined for want of sourcing, not for want of
+  plausible thematic resemblance (this machine's own militant-suffrage repertoire is a widely-cited
+  historical antecedent for later direct-action feminism in general terms, but no source fetched
+  THIS session pins a specific mechanism to any one of these five cards, so none is authored).
+
+  ## Tensions
+  - kind: heretic_incubation
+    counterparty: machine:mm-25-trade-union-act-1871
+    claim: This machine's own 1903 founding drew directly on the Independent Labour Party milieu
+      (Emmeline Pankhurst's frustration that "the ILP was not there for women"), but when the
+      Labour Party itself moved to support universal (not just propertied) suffrage, this machine
+      split away and organised "more explicitly...exclusively among middle-class women." Sylvia
+      Pankhurst's 1914 expulsion and founding of the explicitly socialist, working-class-aligned
+      East London Federation of Suffragettes is a direct re-incubation, INSIDE this machine's own
+      organisational lineage, of the labour-aligned politics this machine itself had abandoned
+      seven years earlier — a rival successor form growing directly out of this machine's own
+      internal expulsion mechanism.
+    rupture_signal: A formal reunification or explicit doctrinal reconciliation between the
+      Pankhurst-controlled organisation and the East London Federation of Suffragettes, as opposed
+      to the two remaining permanently separate organisations through to this machine's 1917
+      dissolution — checkable against each organisation's own published record and Sylvia
+      Pankhurst's own later writing.
+    phase: rupturing
+  - kind: legitimacy_debt
+    counterparty: "this machine's own 1903 founding self-image as a movement for women's rights,
+      no dedicated on-disk card"
+    claim: This machine's foundational commitment was avowedly to women's political enfranchisement
+      as such, but its own sourced record shows it deliberately narrowing that commitment to
+      propertied, middle-class women once a more inclusive universal-suffrage position became
+      available through the Labour Party — "the WSPU, which had always accepted the property
+      qualifications" and organised "exclusively among middle-class women" by explicit choice, not
+      historical accident.
+    rupture_signal: A documented, organisation-initiated broadening of this machine's own
+      membership or platform toward working-class or universal (non-propertied) suffrage positions
+      during its own 1903-1917 lifespan, as opposed to the sourced record showing the opposite
+      trajectory (narrowing) — checkable against the organisation's own published platform
+      statements and membership composition over time.
+    phase: resolved
+  - kind: telos_flow_contradiction
+    counterparty: "the Women's Party (1917-1919), no dedicated on-disk card"
+    claim: This machine's entire 14-year operational history is organised around a single stated
+      telos — women's enfranchisement — but its own final institutional act was to dissolve itself
+      into a successor body whose platform explicitly de-prioritised that telos in favour of
+      wartime nationalism and even reversed this machine's own labour-movement origins: the
+      Women's Party "proposed the abolition of trade unions" and campaigned on "Victory, National
+      Security and Progress" rather than on suffrage, and the partial enfranchisement this
+      machine's campaign is popularly credited with (the 1918 Act) was passed only AFTER this
+      machine had already redirected its own institutional output away from the suffrage telos
+      entirely.
+    rupture_signal: A Women's Party platform document or public statement (1917-1919) that
+      foregrounds women's suffrage as a primary rather than secondary policy plank, as opposed to
+      the sourced record showing suffrage subordinated to wartime nationalism and anti-union
+      policy throughout the successor party's short life — checkable against the Women's Party's
+      own published platform and 1918 election material.
+    phase: resolved
+  - kind: coupling_divergence
+    counterparty: machine:anglican-church-establishment-1534
+    claim: This machine's 1913 deputations to the Bishops of Winchester, London, Croydon, Lewes,
+      Islington and Stepney and the Archbishops of Canterbury and York presumed the Established
+      Church could be moved by moral pressure into publicly opposing forcible feeding, but the
+      Church's own response — declining to be drawn into the dispute and maintaining that
+      militancy, not forcible feeding, was the proper target of moral concern — shows the premise
+      of the coupling (that ecclesiastical moral authority could be mobilised against the state's
+      own prison-medical practice) was never actually available to this machine, only assumed.
+    rupture_signal: A documented, dated public statement by any of the named Church leaders
+      formally condemning forcible feeding specifically, as opposed to the sourced record in which
+      "the church chose not to be drawn into a battle between the WSPU and the authorities" —
+      checkable against the Church of England's own published record and contemporary press
+      coverage of the 1913 deputations.
+    phase: resolved
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ac-1.7.j
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+confidence: 0.6
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Women's Social and Political Union"
+    url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union"
+    oldid: 1369838095
+    retrieved: "2026-09-10"
+    snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Emily Davison"
+    url: "https://en.wikipedia.org/wiki/Emily_Davison"
+    oldid: 1371413651
+    retrieved: "2026-09-10"
+    snapshot_sha256: "95caea0fd52754f3773ecacc3d7c1a4772d79fa56fb2c452836affd526055be5"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Prisoners (Temporary Discharge for Ill-Health) Act 1913"
+    url: "https://en.wikipedia.org/wiki/Prisoners_(Temporary_Discharge_for_Ill-Health)_Act_1913"
+    oldid: 1367248048
+    retrieved: "2026-09-10"
+    snapshot_sha256: "cf723291851a937fd4ed452624e71b3b199674af8a635f46ee2b14dc70a27edd"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Women's Party (UK)"
+    url: "https://en.wikipedia.org/wiki/Women%27s_Party_(UK)"
+    oldid: 1356291235
+    retrieved: "2026-09-10"
+    snapshot_sha256: "daeae20369c5d9bbcdd43cb848407d7237f94da32f5cf08e9d191cd611ec86c7"
+    confidence_class: High
+    confidence: 0.7
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal              # the machine's central artefact is physical direct action —
+                                     # window-glass, postboxes, fuses, its own members' starved and
+                                     # force-fed bodies — never a purely incorporeal coordination
+                                     # form the way machine:naacp-civil-rights-1909's litigation
+                                     # docket is; the clean opposite call from that sibling card
+substrate:
+  - corporeal                       # property destruction, arson, bombing, marching bodies, and
+                                     # (via forcible feeding) its own members' physical bodies
+  - social                          # branch network, the autocratic Pankhurst-family hierarchy, the
+                                     # Bodyguard security unit
+  - semiotic                        # doctrinal content: the purple-white-green colours, "Votes for
+                                     # Women"/"deeds not words," the Hunger Strike Medal
+  - cognitive                       # organising and evasion know-how: the Bodyguard's ju-jitsu
+                                     # training, the coordinated evasion of Cat and Mouse Act
+                                     # re-arrest
+plasticity: plastic                 # reorganised itself repeatedly and rapidly: petitioning body
+                                     # (1903-1908) -> official property-destruction (1908-1912) ->
+                                     # bombing/arson campaign (1912-1914) -> war-effort recruitment
+                                     # body (1914-1917) -> dissolved into a political party (1917)
+has_interiority: true                # extensive self-documentation: Votes for Women (1907-),
+                                     # Britannia (1915-), the Hunger Strike Medal register, the
+                                     # Brian Harrison Suffrage Interviews oral-history record
+actant_type: organization
+mode_set: [POL, ORG, ATT]           # POL: the central enfranchisement-seeking political campaign;
+                                     # ORG: the branch/Bodyguard hierarchy under tight Pankhurst
+                                     # family control; ATT: manufactured attachment/martyrdom —
+                                     # the Hunger Strike Medal, Emily Davison's funeral procession
+gravitational_weight: 0.65           # "leading militant organisation" in its own sourced
+                                     # description, with an outsized and durable cultural footprint
+                                     # (the word "suffragette" itself) relative to its short,
+                                     # 14-year operational life — lower than
+                                     # machine:naacp-civil-rights-1909's 0.75 given the much shorter
+                                     # span and narrower (UK-only) geographic reach
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                # representative of the machine's entire 1903-1917 span within
+                                     # MM-Day; matches session-cluster convention for MM instance
+                                     # cards
+world_machine_phase: day
+pace_layer: governance              # MM default for rights/enfranchisement machinery targeting
+                                     # Parliament and the franchise (guide §B.9 table); the
+                                     # publicity/press function (Votes for Women, The Suffragette)
+                                     # is a genuine secondary culture-pace activity, carried in
+                                     # landscape_pressure and the substrate_provision coupling below
+                                     # rather than by a second top-level pace_layer value
+regime: complicated                 # MM default; expert-tractable (if increasingly violently
+                                     # contested) parliamentary-legislative process
+machine_lifespan: 14                 # [CANON] 1917 - 1903 = 14. Floor is 1, not 25 (guide's
+                                     # explicit live patch): this machine's honest lifespan is
+                                     # short and is NOT rounded up. Comparable in order of magnitude
+                                     # to other short-lived militant direct-action machines in the
+                                     # corpus and far below machine:naacp-civil-rights-1909's 117
+                                     # years to date — the clearest single numeric marker of how
+                                     # differently these two sibling machines are shaped
+motor: pull                         # MM canonical: telos of Progress (enfranchisement), explicit
+                                     # in the organisation's entire self-description even as its
+                                     # 1914-1917 pivot temporarily substitutes a wartime telos
+heavy_or_light: light                # no fixed capital of consequence, no formally organised armed
+                                     # wing (contrast machine:african-national-congress-anc-1912's
+                                     # heavy_light_asymmetric, which reflects a formally recognised,
+                                     # separately commanded armed wing from 1962) — this machine's
+                                     # arson/bombing campaign was carried out directly by
+                                     # decentralised individual militants under the organisation's
+                                     # general sanction, not by a distinct parallel military
+                                     # command structure
+wallerstein_position_geographic: core  # a UK-embedded civil-society organisation operating within
+                                     # the world-system's core polity throughout its history
+wallerstein_position_functional: periphery  # never became the governing apparatus of the state it
+                                     # pressured; its peak influence was FORCING a specific piece of
+                                     # legislation (the Cat and Mouse Act) rather than legislating
+                                     # itself
+wallerstein_position_trajectory:
+  - [1903, periphery]                # founding: a small, newly independent pressure group with no
+                                     # formal influence over Parliament
+  - [1913, semi_periphery]           # peak: Parliament legislates a bespoke Act specifically in
+                                     # response to this machine's own tactics — real, if narrow and
+                                     # adversarial, state-level recognition of its capacity to force
+                                     # the legislative agenda
+  - [1917, periphery]                # dissolution into a minor political party that never won a
+                                     # seat and wound itself up within two years
+artifact_type_in_2026: historical   # DEAD since 1917; the organisation itself no longer exists,
+                                     # though the "suffragette" identity persists culturally (see
+                                     # `zombie_persistence_index` below)
+collapse_mode: reorganization        # argued explicitly in the header comment above: neither
+                                     # catastrophic (not an external shock; a deliberate leadership
+                                     # act) nor a clean goal-achieved dissolution the way
+                                     # machine:underground-railroad-1830 leaves the field unset —
+                                     # the same controlling leadership restructured the machine into
+                                     # a new institutional form (the Women's Party) before its goal
+                                     # was achieved
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "The Independent Labour Party's own inattention to women's suffrage specifically,
+      catalysing Emmeline Pankhurst's 1903 founding of an independent, women-only political
+      movement where the existing labour-movement vehicle had not delivered one"
+    target_regimes: ["civic-associational-legitimacy", "suffrage-advocacy"]
+    intensity: 0.6
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ac-1.7.j
+  - name: "The Labour Party's own 1906-1907 turn to universal (non-propertied) suffrage support,
+      splitting this machine from its own labour-movement origins and pushing it toward an
+      explicitly middle-class-exclusive, party-independent stance"
+    target_regimes: ["labour-alliance-strategy", "class-composition-of-membership"]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ac-1.7.j
+  - name: "Repeated defeat of the Conciliation Bills (1910-1912) despite sustained peaceful
+      demonstration, driving the organisation's escalation from petitioning into coordinated
+      property destruction from November 1911"
+    target_regimes: ["legislative-strategy", "franchise-bill-passage"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ac-1.7.j
+  - name: "The Prisoners (Temporary Discharge for Ill-Health) Act 1913 ('Cat and Mouse Act'),
+      passed specifically to neutralise this machine's own hunger-strike leverage tactic, forcing
+      the creation of a dedicated evasion apparatus (the Bodyguard) and a wave of public deputations
+      against the Established Church"
+    target_regimes: ["hunger-strike-leverage-tactic", "prisoner-evasion-capacity"]
+    intensity: 0.85
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ac-1.7.j
+  - name: "The August 1914 outbreak of the First World War and the government's amnesty-for-
+      war-service bargain, forcing an abrupt leadership-driven suspension of suffrage militancy and
+      redirection into patriotic recruitment work, culminating in the November 1917 dissolution
+      into the Women's Party"
+    target_regimes: ["organisational-purpose", "wartime-national-loyalty"]
+    intensity: 0.9
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ac-1.7.j
+
+pressure_response: reorganize        # responded to its own terminal pressure (the war) not by
+                                     # collapsing but by deliberately restructuring itself into a
+                                     # new institutional form under continuous leadership — matches
+                                     # the `collapse_mode: reorganization` call above
+transition_pathway: de_alignment_re_alignment  # the 1914-1917 pivot substituted an entirely
+                                     # different organising logic (wartime nationalism, later
+                                     # anti-trade-unionism) for the machine's founding suffrage
+                                     # telos — a genuine de-alignment from its own original purpose
+                                     # and re-alignment around a different one, distinct from
+                                     # machine:naacp-civil-rights-1909's own gradual professionalising
+                                     # `transformation` call
+geels_level: niche                   # this machine was a niche, minority militant wing of a much
+                                     # larger UK suffrage movement dominated by the non-militant
+                                     # NUWSS ("suffragists"); it forced a real regime-level
+                                     # legislative response (the Cat and Mouse Act) without ever
+                                     # becoming the regime-dominant form of suffrage advocacy itself
+
+# ---- §3.7 temporal ----
+t_active_start: 1903                # [CANON] founding, 62 Nelson Street, Manchester, 10 October 1903
+t_active_end: 1917                  # [CANON] dissolved into the Women's Party, November 1917 (see
+                                     # SOURCING NOTE above on the infobox's looser "1917/1918")
+
+# ---- inputs ----
+inputs:
+  - name: "Founding coalition drawn from the Independent Labour Party milieu — Emmeline, Christabel
+      and Sylvia Pankhurst and the ILP women invited to the 9-10 October 1903 founding meeting"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "On 9 October 1903, she invited a group of ILP women to meet at her home the next day, telling them: \"Women, we must do the work ourselves. We must have an independent women's movement. Come to my house tomorrow and we will arrange it!\"", confidence: 0.65}
+
+  - name: "Recruits willing to be arrested, imprisoned, and (from 1909) hunger-strike and undergo
+      forcible feeding — the machine's raw militant-labour input, distinct from ordinary membership
+      subscription"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for a person willing to
+                      # be arrested/hunger-strike as an organisational input (the same "person" gap
+                      # machine:naacp-civil-rights-1909's card logs for its own plaintiff/defendant
+                      # inputs)
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-aggregation]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Emily Davison", url: "https://en.wikipedia.org/wiki/Emily_Davison", oldid: 1371413651, retrieved: "2026-09-10", snapshot_sha256: "95caea0fd52754f3773ecacc3d7c1a4772d79fa56fb2c452836affd526055be5", quoted_span: "she was arrested on nine occasions, went on hunger strike seven times and was force-fed on forty-nine occasions.", confidence: 0.55}
+
+  - name: "Subscriptions and donations financing the organisation's press (Votes for Women, The
+      Suffragette, Britannia), the Woman's Press retail operation, and legal-defence costs"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for modern institutional
+                      # subscription/donation capital (the same gap machine:naacp-civil-rights-1909
+                      # logs for its own 1990s-2000s financial throughputs)
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "The Pethick-Lawrences, who were part of the leadership of the WSPU until 1912, edited the newspaper and supported it financially in the early years.", confidence: 0.4}
+
+# ---- outputs ----
+outputs:
+  - name: "Organised illegality: coordinated window-smashing, postbox arson, and a bombing campaign
+      against government and private property (1911-1914) — this machine's PRIMARY throughput"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for organised political
+                      # property destruction/violence as an output category — the clearest instance
+                      # this session of the gap the brief specifically names
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "Group members heckled politicians, held demonstrations and marches, broke the law to force arrests, broke windows in prominent buildings, set fire to or introduced chemicals into postboxes thus injuring several postal workers, and committed a series of arsons that killed at least five people and injured at least 24.", confidence: 0.75}
+
+  - name: "Manufactured press salience and public spectacle: hunger-strike publicity, Emily
+      Davison's death and mass funeral procession, the White Feather Campaign"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Emily Davison", url: "https://en.wikipedia.org/wiki/Emily_Davison", oldid: 1371413651, retrieved: "2026-09-10", snapshot_sha256: "95caea0fd52754f3773ecacc3d7c1a4772d79fa56fb2c452836affd526055be5", quoted_span: "A procession of 5,000 suffragettes and their supporters accompanied her coffin and 50,000 people lined the route through London", confidence: 0.7}
+
+  - name: "A franchise/enfranchisement claim pressed on Parliament — the organisation's stated
+      political demand, distinct from the illegality that carried it"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity enum value for a juridical/political
+                      # claim (a franchise demand) as an output — the same category of gap
+                      # machine:naacp-civil-rights-1909's card logs for its own litigated claims,
+                      # here in unadjudicated (petition/pressure, not court) form
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "Their demonstrations included \"window smashing, museum-painting slashing, arson, fuse box bombing, and telegraph line cutting,\"", confidence: 0.6}
+
+  - name: "Institutional dissolution output: the Women's Party, founded as the organisation's
+      successor political entity (November 1917) — the terminal output this card's `collapse_mode`
+      and `telos_flow_contradiction` Tension turn on"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Party (UK)", url: "https://en.wikipedia.org/wiki/Women%27s_Party_(UK)", oldid: 1356291235, retrieved: "2026-09-10", snapshot_sha256: "daeae20369c5d9bbcdd43cb848407d7237f94da32f5cf08e9d191cd611ec86c7", quoted_span: "It was founded by Christabel and Emmeline Pankhurst when they dissolved the Women's Social and Political Union in November 1917.", confidence: 0.7}
+
+target: >-
+  Found an independent, women-only political movement where the Independent Labour Party had not
+  served women's suffrage specifically (1903); escalate from petitioning to coordinated property
+  destruction once repeated Conciliation Bill defeats (1910-1912) showed peaceful pressure alone
+  would not move Parliament; sustain the escalation into a bombing/arson campaign and a
+  hunger-strike-and-forcible-feeding cycle (1912-1914) that provoked bespoke government
+  countermeasures (the Cat and Mouse Act) and the organisation's own evasion apparatus (the
+  Bodyguard); absorb the death of Emily Davison (1913) as manufactured martyrdom-spectacle; under
+  the outbreak of the First World War, abruptly suspend militancy in exchange for amnesty and
+  redirect the organisation's entire apparatus into patriotic war-recruitment work, including the
+  coercive White Feather Campaign (1914-1917); and dissolve the organisation in November 1917 into
+  a successor political party (the Women's Party) whose platform substantially abandoned the
+  founding suffrage telos — before Parliament's own partial enfranchisement (the 1918 Act) was even
+  passed.
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:wspu-substrate-provision-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830    # ON DISK; MM; t_active [1830,null]
+    kind: substrate_provision    # the still-functional MM press/print substrate provided the
+                                 # foundational medium for this machine's own press organs (Votes
+                                 # for Women from 1907, The Suffragette, and the wartime Britannia),
+                                 # per the substrate_provision test (guide §B.3.1): the press
+                                 # substrate is STILL FUNCTIONAL throughout, not failing
+    strength: 0.55
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.5
+    causal_kind: structural
+    temporal_window: [1907, 1917]   # window[0]=1907 (Votes for Women's founding year) >=
+                                    # max(1903,1830)=1903; <= min(1917,null)=1917 — passes the
+                                    # two-sided check
+    relation_direction: target_to_source   # the substrate PROVIDER (the press substrate) is the
+                                           # TARGET here, matching the preferred authoring position
+    wave_source: session-3ac-1.7.j
+
+  - id: coupling:wspu-substrate-provision-london-1900
+    target_id: place:london-1900    # ON DISK; MM; t_active [1815,1914]
+    kind: substrate_provision    # London's concentration of Parliament, press, legal talent, and
+                                 # donor capital provided the foundational operational substrate for
+                                 # this machine's national headquarters (4 Clement's Inn, later
+                                 # Lincoln's Inn House, Kingsway)
+    strength: 0.5
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.45
+    causal_kind: structural
+    temporal_window: [1906, 1914]   # window[0]=1906 (approximate HQ-presence date; the sourced
+                                    # Clement's Inn address predates the dedicated 1913 Lincoln's
+                                    # Inn House raid) >= max(1903,1815)=1903; window capped at 1914
+                                    # to respect place:london-1900's own t_active_end (its
+                                    # operational form ends with 1914 WWI mobilisation) even though
+                                    # this machine itself remains active to 1917 — <= min(1917,1914)
+                                    # = 1914 — passes the two-sided check
+    relation_direction: target_to_source   # the substrate PROVIDER (the city) is the TARGET here,
+                                           # matching the preferred authoring position
+    wave_source: session-3ac-1.7.j
+
+  - id: coupling:wspu-opposes-anglican-church-establishment
+    target_id: machine:anglican-church-establishment-1534    # ON DISK; MM; t_active [1534,null]
+    kind: opposes    # concurrent-interaction default: the sourced 1913 deputation campaign against
+                     # named Bishops and Archbishops over their silence on forcible feeding is a
+                     # direct pressure/opposition campaign against the Established Church's own
+                     # moral authority
+    strength: 0.4
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.45
+    causal_kind: structural
+    temporal_window: [1913, 1913]   # window[0]=1913 >= max(1903,1534)=1903; <= min(1917,null)=1917
+                                    # — passes the two-sided check; single-year window matches the
+                                    # sourced episode's own dating ("During 1913...")
+    wave_source: session-3ac-1.7.j
+
+  - id: coupling:wspu-diverged-from-trade-union-act
+    target_id: machine:mm-25-trade-union-act-1871    # ON DISK; MM; t_active [1871,null]; this
+                                                      # card's own description treats the Labour
+                                                      # Party (LRC 1900 -> Labour Party 1906) as its
+                                                      # canonical political-wing output, which is
+                                                      # the correctly-scoped vessel for this
+                                                      # machine's sourced Labour Party interaction
+    kind: diverged_from    # open vocabulary (not in DIRECTION_SENSITIVE_COUPLING_KINDS): this
+                           # machine's own ILP/labour-movement origins split explicitly when the
+                           # Labour Party (this target's own sourced canonical output) voted to
+                           # support universal rather than propertied-only suffrage — this machine
+                           # chose the MORE conservative position and organised away from the
+                           # labour movement rather than with it
+    strength: 0.45
+    canon_flag: '[CANON-episode; EXTRAP-dating]'
+    confidence: 0.45
+    causal_kind: structural
+    temporal_window: [1906, 1907]   # [EXTRAP-dating]: the source narrates the Labour Party's
+                                    # universal-suffrage vote and the resulting WSPU split
+                                    # immediately before describing the "autumn 1907" Votes for
+                                    # Women founding, placing the divergence at approximately
+                                    # 1906-1907 (Labour Party formally renamed/consolidated 1906
+                                    # per machine:mm-25-trade-union-act-1871's own card); window[0]
+                                    # =1906 >= max(1903,1871)=1903; <= min(1917,null)=1917 — passes
+    wave_source: session-3ac-1.7.j
+
+# ---- cross-era couplings (MM -> LM; no floor for MM, one authored, rest declined above) ----
+cross_era_couplings:
+  - id: cross_era_coupling:wspu-structural-homology-extinction-rebellion
+    target_id: machine:extinction-rebellion-network-class    # ON DISK; LM; t_active [2018,null]
+    kind: structural_homology    # this machine's own 1908-1917 repertoire — willing arrest,
+                                 # imprisonment, and hunger strike deliberately staged to convert
+                                 # illegality into press attention and political pressure — and the
+                                 # target class's own sourced theory of change ("mass civil
+                                 # disobedience explicitly designed to court arrest at scale — arrest
+                                 # is the load-bearing throughput") are built the SAME WAY, over a
+                                 # century apart, and the two never interact: this machine dissolves
+                                 # in 1917, 101 years before the target class's own 2018 window
+                                 # opens. `structural_homology` is the cross-era twin of intra-era
+                                 # `parallel_class` for exactly this case (guide's 2026-09-10 patch).
+                                 # No source fetched THIS session documents a claimed institutional
+                                 # lineage between the two (unlike, e.g., machine:black-panther-
+                                 # party-1966's sourced Dean Spade citation for its own mutual-aid
+                                 # homology), so this edge is authored as an author-asserted
+                                 # structural resemblance only, per structural_homology's own
+                                 # definition ("The relation is a RESEMBLANCE, asserted by the
+                                 # author"), and marked accordingly with a lower confidence and
+                                 # [EXTRAP] canon_flag rather than a documented-lineage [CANON] one
+    path_type: semiotic    # the resemblance is legible through the shared tactical/organisational
+                           # grammar (arrest-as-leverage, manufactured spectacle) — a semiotic
+                           # medium, not a corporeal or technological causal path, since no direct
+                           # interaction exists between the two machines
+    temporal_window: [2018, null]   # structural_homology is exempt from the co-liveness check (the
+                                    # window marks the period over which the resemblance is
+                                    # ASSERTED, not a co-liveness period) but not from gate_cards.py
+                                    # §8.1's check that window[0] >= the target's own
+                                    # t_active_start, since the resemblance cannot be asserted
+                                    # before the later-side comparandum exists; 2018 is
+                                    # machine:extinction-rebellion-network-class's own
+                                    # t_active_start, matching the machine:black-panther-party-1966
+                                    # precedent's window convention for this kind
+    strength: 0.45
+    severity_scalar: 0.3
+    confidence: 0.4
+    canon_flag: '[EXTRAP]'
+    observable_signal: >-
+      Both machines run arrest-courting, imprisonment-leveraging direct action explicitly staged
+      for media/press conversion into political pressure (this machine's own sourced arrest/hunger-
+      strike/force-feeding cycle; the target class's own sourced "arrest is the load-bearing
+      throughput" theory of change), under conditions of state countermeasure specifically targeting
+      the tactic itself (this machine's own Cat and Mouse Act; observable analogues would be a
+      comparable bespoke anti-protest legislative response naming the target class specifically).
+    programmer_machine_id: null    # path_type is semiotic, not technological — Castells rule does
+                                   # not apply
+    causal_kind: associational    # a resemblance, not a causal mechanism — no direct interaction
+                                  # exists between the two machines
+    wave_source: session-3ac-1.7.j
+
+# ---- card-level state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.2
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — LOW: a deliberately semi-clandestine militant organisation whose
+      members routinely used false names in prison (e.g. Olive Beamish as 'Phyllis Brady') and
+      evaded state surveillance (the Bodyguard's entire function), the structural opposite of
+      machine:naacp-civil-rights-1909's well-documented civil-society legibility"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "Olive Beamish (who used the false name Phyllis Brady) and Elsie Duval (who used the false name Millicent Dean) were the first prisoners released under the Act.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: fiat_progress_credibility
+    value: 0.4
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE representative value across the whole trajectory: high at
+      the 1908 Women's Sunday peak, badly damaged by the repeated 1910-1912 Conciliation Bill
+      defeats that drove the escalation into property destruction"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.45}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.3
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — LOW: repeatedly fractured by internal splits (the 1907 Women's
+      Freedom League break, the 1912 Pethick-Lawrence expulsion, the 1914 Sylvia Pankhurst/ELFS
+      expulsion), each a real doctrinal fracture over class politics and tactics"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "Sylvia Pankhurst and her East London Federation were expelled early in 1914.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: mm_byproduct_load
+    value: 0.55
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "normalized index — MODERATE-HIGH: unlike machine:naacp-civil-rights-1909's purely
+      administrative byproducts, this machine's own tactics produced direct physical harm — at
+      least five deaths and 24 injuries from the arson campaign alone, plus the physiological harm
+      of repeated forcible feeding documented across dozens of named members"
+    canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "committed a series of arsons that killed at least five people and injured at least 24.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: throughput_intensity_index
+    value: 0.6
+    normalization_range: [0.0, 1.0]
+    unit: normalized_index
+    note: "normalized index, authored by comparison with named session siblings (guide's
+      energy_rate_density/throughput_intensity_index split, 2026-09-10): this machine's own
+      sourced record documents a dense catalogue of discrete, individually named militant acts
+      (window-smashings, specific arsons, the Pinfold Manor bombing, named individual arrests and
+      hunger strikes) across its 14-year span — a shorter span than machine:naacp-civil-rights-
+      1909's 117 years but a comparably or more densely packed sequence of discrete throughput
+      events per year of operation, since NAACP's own docket of individually adjudicated rulings
+      accumulates at a slower per-year rate than this machine's near-continuous 1911-1914 cadence
+      of named militant incidents. Set below NAACP's own 0.75 because NAACP's throughput units
+      (binding appellate rulings) are individually higher-consequence and more durably documented
+      than any single act of property destruction, even though this machine's raw EVENT density is
+      comparable or higher"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.45}
+    wave_source: session-3ac-1.7.j
+
+  - name: gravitational_weight
+    value: 0.65
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "The Women's Social and Political Union (WSPU) was a women-only political movement and leading militant organisation campaigning for women's suffrage in the United Kingdom founded in 1903.", confidence: 0.55}
+    wave_source: wave1-bryant
+
+  - name: delanda_territorialization
+    value: 0.45
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: a UK-wide branch network (Glasgow, Birmingham, Leeds, Croydon, Newcastle,
+      Belfast branches all named in the organisation's own oral-history record) but over a much
+      shorter span than machine:naacp-civil-rights-1909's 0.55 — 14 years vs. 117 — so absolute
+      territorial consolidation is necessarily lower even though reach was national"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "Jessie Stephen, a member of the Glasgow branch of the WSPU who took part in their militant acts before moving to London and joining in WSPU demonstrations.", confidence: 0.45}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.7
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "HIGH: an unusually disciplined and instantly recognisable symbolic/tactical grammar —
+      the purple-white-green colour code (1908), the 'suffragette' identity itself, the formal
+      Hunger Strike Medal, the Bodyguard's own ju-jitsu-based evasion doctrine — higher than
+      machine:naacp-civil-rights-1909's 0.65, reflecting this machine's central claim that
+      manufactured, highly codified illegality (not litigation doctrine) is its throughput"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "In 1908 the WSPU adopted purple, white, and green as its official colours.", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: purification_index
+    value: 0.8
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "HIGH: explicitly single-category by founding rule — 'Membership of the WSPU was open to
+      women only – men could not become members' — the structural opposite of
+      machine:naacp-civil-rights-1909's own explicitly interracial, hybrid founding coalition and
+      its correspondingly LOW 0.35 purification_index"
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "Membership of the WSPU was open to women only – men could not become members.", confidence: 0.6}
+    wave_source: wave1-latour
+
+  - name: opp_strength
+    value: 0.4
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE: real but never singular obligatory-passage-point status for UK women's
+      suffrage — the much larger non-militant NUWSS ('suffragists') ran alongside this machine
+      throughout its life, and this machine was one militant channel among a broader movement, not
+      the movement's sole vessel"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.4}
+    wave_source: wave1-latour
+
+  - name: black_box_depth
+    value: 2
+    unit: count
+    normalization_range: [0, 20]
+    note: "count — SHALLOW: national leadership (the Pankhurst family) directly to branches, with
+      the intervening democratic layer (a WSPU constitution) explicitly abandoned by Emmeline
+      Pankhurst at the Old Essex Hall meeting — far shallower than
+      machine:naacp-civil-rights-1909's 4-layer branch/state-conference/board/convention grammar,
+      reflecting this machine's autocratic rather than federated governance"
+    canon_flag: '[CANON-episode; EXTRAP-count]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "Marie Lawson who chalked pavements for the WSPU and was present at their Old Essex Hall meeting on the Strand where Emmeline Pankhurst abandoned the democratic WSPU constitution.", confidence: 0.4}
+    wave_source: wave1-latour
+
+  - name: double_click_error
+    value: true
+    unit: bool
+    note: "boolean — the machine's own founding self-presentation as a movement FOR women's
+      enfranchisement as such (guide P21: a cross-modal transparent-transfer claim) sits against
+      its own documented, deliberate narrowing to propertied, middle-class women once a more
+      inclusive universal-suffrage position became available through the Labour Party"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "the WSPU, which had always accepted the property qualifications which already applied to women's participation in local elections.", confidence: 0.5}
+    wave_source: wave0-dm
+
+  - name: pace_layer_mismatch_stress
+    value: true
+    unit: bool
+    note: "boolean — governance-pace franchise-campaign structure abruptly forced into a
+      commerce/culture-pace wartime-recruitment mismatch from August 1914, when the organisation's
+      entire apparatus was redirected within weeks of the war's outbreak toward a wholly different
+      operational tempo (mass rallies, White Feather distribution) than its own 1903-1914
+      legislative-cycle cadence"
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "The British government, keen to secure the support of these influential militants, released all WSPU suffragettes from prison in August 1914", confidence: 0.45}
+    wave_source: wave0-dm
+
+  - name: zombie_persistence_index
+    value: 0.6
+    normalization_range: [0.0, 1.0]
+    unit: fraction
+    note: "MODERATE-HIGH, but a different FLAVOUR of zombie-persistence than
+      machine:naacp-civil-rights-1909's own institutional-shell reading: this machine's actual
+      organisation is fully dead (dissolved 1917, no surviving legal entity), yet the 'suffragette'
+      identity and imagery it manufactured (the purple-white-green colours, the Hunger Strike
+      Medal iconography, the word 'suffragette' itself) persist as a durable cultural/symbolic form
+      long after the organisation's own operational death — form persisting past the institution
+      that generated it, rather than an institutional shell persisting past its function"
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "Known from 1906 as the suffragettes, its membership and policies were tightly controlled by Emmeline Pankhurst and her daughters Christabel and Sylvia.", confidence: 0.4}
+    wave_source: wave0-dm
+
+# ---- per-machine indices (top-level mirror of the state_variables above) ----
+delanda_territorialization: 0.45
+delanda_coding: 0.7
+black_box_depth: 2
+purification_index: 0.8
+double_click_error: true
+opp_strength: 0.4
+
+# ---- phase snapshots (4) ----
+phase_snapshots:
+  - id: snapshot-mm-day-1903-1908-founding-petitioning
+    era: MM
+    phase: day
+    year_range: [1903, 1908]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.4
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.55
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", notes: "MODERATE-HIGH: founding energy plus the 1908 300,000-strong Women's Sunday rally", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.5
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", notes: "MODERATE: already fractured once by the 1907 Women's Freedom League split", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.05
+        canon_flag: '[EXTRAP]'
+        confidence: 0.35
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.35}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Founding meeting, 62 Nelson Street, Manchester, 10 October 1903"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "The Women's Social and Political Union (WSPU) was founded as an independent women's movement on 10 October 1903 at 62 Nelson Street, Manchester, home of the Pankhurst family.", confidence: 0.8}
+      - name: "1906-1907 Labour Party split and Women's Freedom League formation; Votes for Women
+          newspaper founded, autumn 1907"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "This led a small group of prominent members to leave and form the Women's Freedom League.", confidence: 0.65}
+      - name: "1908 Women's Sunday rally, Hyde Park — 300,000-strong; adoption of purple/white/green
+          colours"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "June 1908 saw the first major public use of these colours when the WSPU held a 300,000-strong \"Women's Sunday\" rally in Hyde Park.", confidence: 0.75}
+    coupling_strengths:
+      coupling:wspu-diverged-from-trade-union-act: 0.45
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f"}
+    wave_source: session-3ac-1.7.j
+
+  - id: snapshot-mm-day-1908-1912-militancy-escalates
+    era: MM
+    phase: day
+    year_range: [1908, 1912]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.3
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.4
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", notes: "MODERATE-LOW: the 1912 Conciliation Bill defeat by 14 votes despite a decade of campaigning", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.35
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", notes: "LOW-MODERATE: the 1912 Pethick-Lawrence expulsion over strategy disagreement", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.35
+        canon_flag: '[CANON-episode; EXTRAP-aggregation]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "160 suffragettes were arrested.", confidence: 0.45}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "21 November 1911 'official' window-smashing campaign along Whitehall and Fleet
+          Street, targeting the Daily Mail, Daily News, and Liberal politicians' residences"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "on 21 November 1911, the WSPU carried out an \"official\" window smash along Whitehall and Fleet Street.", confidence: 0.75}
+      - name: "Conciliation Bill defeated by 14 votes, March 1912, after a decade of campaigning"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "The Conciliation Bill was debated in March 1912, and was defeated by 14 votes.", confidence: 0.7}
+    coupling_strengths:
+      coupling:wspu-substrate-provision-newspaper-broadcast: 0.55
+      coupling:wspu-substrate-provision-london-1900: 0.5
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f"}
+    wave_source: session-3ac-1.7.j
+
+  - id: snapshot-mm-day-1912-1914-bombing-cat-and-mouse
+    era: MM
+    phase: day
+    year_range: [1912, 1914]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.1
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.25
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Prisoners (Temporary Discharge for Ill-Health) Act 1913", url: "https://en.wikipedia.org/wiki/Prisoners_(Temporary_Discharge_for_Ill-Health)_Act_1913", oldid: 1367248048, retrieved: "2026-09-10", snapshot_sha256: "cf723291851a937fd4ed452624e71b3b199674af8a635f46ee2b14dc70a27edd", notes: "LOW: the Cat and Mouse Act directly neutralised the hunger-strike leverage tactic this machine depended on", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.3
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.75
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "committed a series of arsons that killed at least five people and injured at least 24.", confidence: 0.55}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "19 February 1913 Pinfold Manor bombing (Lloyd George's country home); Emmeline
+          Pankhurst's arrest, hunger strike, and 3 April 1913 sentencing to penal servitude"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "On 19 February 1913, as part of a wider suffragette bombing and arson campaign, a bomb was set off in Pinfold Manor, the country home of the Chancellor of the Exchequer, Lloyd George, which brought down ceilings and cracked walls.", confidence: 0.75}
+      - name: "Prisoners (Temporary Discharge for Ill-Health) Act 1913 ('Cat and Mouse Act'), royal
+          assent 25 April 1913"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Prisoners (Temporary Discharge for Ill-Health) Act 1913", url: "https://en.wikipedia.org/wiki/Prisoners_(Temporary_Discharge_for_Ill-Health)_Act_1913", oldid: 1367248048, retrieved: "2026-09-10", snapshot_sha256: "cf723291851a937fd4ed452624e71b3b199674af8a635f46ee2b14dc70a27edd", quoted_span: "The Prisoners (Temporary Discharge for Ill-Health) Act 1913, commonly referred to as the Cat and Mouse Act, was an act passed by the Parliament of the United Kingdom under H. H. Asquith's Liberal government in 1913.", confidence: 0.8}
+      - name: "Emily Davison's death at the Epsom Derby, 8 June 1913, and her mass public funeral"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Emily Davison", url: "https://en.wikipedia.org/wiki/Emily_Davison", oldid: 1371413651, retrieved: "2026-09-10", snapshot_sha256: "95caea0fd52754f3773ecacc3d7c1a4772d79fa56fb2c452836affd526055be5", quoted_span: "She died after being hit by King George V's horse Anmer at the 1913 Derby when she walked onto the track during the race.", confidence: 0.8}
+      - name: "Bodyguard security unit formed to evade Cat and Mouse Act re-arrests; 1913 deputation
+          campaign against named Anglican bishops and archbishops"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Prisoners (Temporary Discharge for Ill-Health) Act 1913", url: "https://en.wikipedia.org/wiki/Prisoners_(Temporary_Discharge_for_Ill-Health)_Act_1913", oldid: 1367248048, retrieved: "2026-09-10", snapshot_sha256: "cf723291851a937fd4ed452624e71b3b199674af8a635f46ee2b14dc70a27edd", quoted_span: "The act's nickname of \"Cat and Mouse Act\", referring to the way the government seemed to play with prisoners as a cat might with a captured mouse, underlined how the cruelty of repeated releases and re-imprisonments turned the suffragettes from targets of scorn to objects of sympathy.", confidence: 0.7}
+    coupling_strengths:
+      coupling:wspu-opposes-anglican-church-establishment: 0.4
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f"}
+      - {author: "Wikipedia contributors", work: "Emily Davison", url: "https://en.wikipedia.org/wiki/Emily_Davison", oldid: 1371413651, retrieved: "2026-09-10", snapshot_sha256: "95caea0fd52754f3773ecacc3d7c1a4772d79fa56fb2c452836affd526055be5"}
+      - {author: "Wikipedia contributors", work: "Prisoners (Temporary Discharge for Ill-Health) Act 1913", url: "https://en.wikipedia.org/wiki/Prisoners_(Temporary_Discharge_for_Ill-Health)_Act_1913", oldid: 1367248048, retrieved: "2026-09-10", snapshot_sha256: "cf723291851a937fd4ed452624e71b3b199674af8a635f46ee2b14dc70a27edd"}
+    wave_source: session-3ac-1.7.j
+
+  - id: snapshot-mm-day-1914-1917-war-pivot-dissolution
+    era: MM
+    phase: day
+    year_range: [1914, 1917]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.35
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: fiat_progress_credibility
+        value: 0.3
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Party (UK)", url: "https://en.wikipedia.org/wiki/Women%27s_Party_(UK)", oldid: 1356291235, retrieved: "2026-09-10", snapshot_sha256: "daeae20369c5d9bbcdd43cb848407d7237f94da32f5cf08e9d191cd611ec86c7", notes: "LOW-MODERATE: the founding suffrage telos was subordinated to wartime nationalism and the successor party's platform substantially abandoned it", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.25
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", notes: "LOW: the war pivot itself was contested by dissenting militants (Kitty Marion, Dorothy Evans) who formed a rival Independent WSPU", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: mm_byproduct_load
+        value: 0.5
+        canon_flag: '[CANON]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "The WSPU was the keen force behind the White Feather Campaign, a prominent enlistment campaign and shaming ritual in Britain during the First World War, in which women gave white feathers to non-enlisting men, symbolising cowardice and shaming them into signing up.", confidence: 0.45}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "August 1914 general amnesty and suspension of militancy; White Feather Campaign
+          recruitment/shaming drive"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f", quoted_span: "the WSPU would suspend its suffrage agitation and devote its energies to recruiting men and mobilising women for war work.", confidence: 0.75}
+      - name: "November 1917 dissolution of WSPU into the Women's Party"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.8
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Party (UK)", url: "https://en.wikipedia.org/wiki/Women%27s_Party_(UK)", oldid: 1356291235, retrieved: "2026-09-10", snapshot_sha256: "daeae20369c5d9bbcdd43cb848407d7237f94da32f5cf08e9d191cd611ec86c7", quoted_span: "It was founded by Christabel and Emmeline Pankhurst when they dissolved the Women's Social and Political Union in November 1917.", confidence: 0.8}
+      - name: "Representation of the People Act 1918 (partial enfranchisement, women over 30 with
+          property qualifications), passed AFTER this machine's own November 1917 dissolution;
+          Women's Party's near-miss 1918 Smethwick election contest"
+        flow_type: information
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Women's Party (UK)", url: "https://en.wikipedia.org/wiki/Women%27s_Party_(UK)", oldid: 1356291235, retrieved: "2026-09-10", snapshot_sha256: "daeae20369c5d9bbcdd43cb848407d7237f94da32f5cf08e9d191cd611ec86c7", quoted_span: "At the 1918 general election, following the passing of the Parliament (Qualification of Women) Act 1918, the party stood Christabel as a candidate in the Smethwick constituency in Staffordshire.", confidence: 0.75}
+    coupling_strengths: {}
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON-episodes; EXTRAP-framing]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Women's Social and Political Union", url: "https://en.wikipedia.org/wiki/Women%27s_Social_and_Political_Union", oldid: 1369838095, retrieved: "2026-09-10", snapshot_sha256: "da91abf87acec072b4b88e0041911fecedaf5e37f62e9eebf2ad509b093bb28f"}
+      - {author: "Wikipedia contributors", work: "Women's Party (UK)", url: "https://en.wikipedia.org/wiki/Women%27s_Party_(UK)", oldid: 1356291235, retrieved: "2026-09-10", snapshot_sha256: "daeae20369c5d9bbcdd43cb848407d7237f94da32f5cf08e9d191cd611ec86c7"}
+    wave_source: session-3ac-1.7.j
+
+# ---- organizational history (petitioning body -> official militancy -> bombing/Cat-and-Mouse
+#      evasion apparatus -> war-recruitment body -> dissolved into a political party) ----
+organizational_history:
+  - form_id: org-form-founding-petitioning-1903
+    legal_form: "Unincorporated women-only political movement"
+    year_start: 1903
+    year_end: 1908
+    notes: "Founding form: an independent, women-only pressure group emerging from the ILP milieu, pursuing petitioning, parliamentary-bill lobbying, and mass rallies."
+
+  - form_id: org-form-official-militancy-1908
+    legal_form: "Unincorporated militant political movement with dedicated press organ"
+    year_start: 1908
+    year_end: 1912
+    notes: "Adopts official colours and its own press (Votes for Women, 1907); escalates from petitioning to organised, 'official' property destruction (the 1911 window-smash) following repeated Conciliation Bill setbacks."
+
+  - form_id: org-form-bombing-evasion-apparatus-1912
+    legal_form: "Militant movement with a dedicated security/evasion wing (the Bodyguard)"
+    year_start: 1912
+    year_end: 1914
+    notes: "Peak militancy: arson and bombing campaign, hunger strikes, forcible feeding, and (from April 1913) organised evasion of the Cat and Mouse Act's re-arrest cycle via the ju-jitsu-trained Bodyguard unit."
+
+  - form_id: org-form-war-recruitment-dissolution-1914
+    legal_form: "Wartime patriotic-recruitment movement, dissolved into a successor political party"
+    year_start: 1914
+    year_end: 1917
+    notes: "Suspends suffrage militancy under a government amnesty bargain (August 1914); redirects its apparatus into the White Feather Campaign and war-recruitment work; formally dissolves in November 1917 in favour of the Women's Party, a distinct legal entity with no card of its own on disk this session."

@@ -1,0 +1,1117 @@
+# Machine Card — Ni Una Menos (Argentina), 2015-present
+# Bucket: session 3.ac, feminist/mobilization-network cluster. Tier-2 Sonnet card, LM-Dawn.
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named, dated movement and the coordination FORM it became) |
+#   class_card: false | class_parent_id: null. §12.1.12 (relaxed 2026-09-10): no "leaderless,
+#   hashtag-seeded, assembly-governed feminist coordination network" class card exists on disk to
+#   point at — machine:african-feminist-collective-class is a near neighbour (agenda-setting +
+#   regranting-intermediary class for a different continent and a different mechanism, see banner
+#   below), not this movement's class. Per the live patch, an instance with no class card sets
+#   class_card:false, class_parent_id:null rather than authoring a stub class nobody asked for.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1 LM machine, §B.3,
+#   §B.3.1, §B.3.2, §B.4.1, §B.13, §B.14.
+# LM hard invariants: motor=null; regime=chaotic; parent_machine=LM; >=3 cross_era_couplings, all
+#   windows opening at or after 2015 (this machine's t_active_start); every field carries an
+#   EXTRAP component; calibration suppressed (Wave 7 Tetlock).
+# Structural model: data/01_raw/cards/idle-no-more-canada-2012.yaml — the closest exemplar in the
+#   corpus (LM instance, network-form, hashtag-seeded, leaderless, authored last session under
+#   exactly these rules, including the class_card:false / class_parent_id:null decision). Imitated
+#   closely: §B header discipline, the DISTINCT FROM banner grammar, the structural_homology
+#   handling for a co-liveness-impossible MM target, and the phase-snapshot / Tensions shape.
+# Round-trip tested:
+#   uv run python -c "import yaml; from prime_radiant.schema import Machine; \
+#   m = Machine(**yaml.safe_load(open('data/01_raw/cards/ni-una-menos-argentina-2015.yaml'))); \
+#   print('OK', m.id)"
+#
+# DISCREPANCY FOUND THIS SESSION #1 (flagged per instruction; not silently reconciled): the two
+#   fetched Wikipedia articles on the movement disagree on the DATE Chiara Paez's body was found.
+#   The English "Ni una menos" article states: "The protest was organized after the murder of
+#   14-year-old Chiara Paez, found buried underneath her boyfriend's house on 11 May 2015."
+#   [Wikipedia, Ni una menos, retrieved 2026-09-10]. The Spanish "Ni una menos" article instead
+#   gives a two-step chronology one day earlier: the killing on 9 May ("el asesinato de Chiara
+#   Páez, de 14 años, el 9 de mayo de 2015") and the body's discovery the NEXT day, 10 May ("El 10
+#   de mayo de 2015, fue encontrado el cuerpo de Chiara Páez, una adolescente de 14 años, en
+#   Rufino, en Santa Fe") [Wikipedia (es), Ni una menos, retrieved 2026-09-10]. Both readings agree
+#   the murder and discovery both fell in May 2015, which is what this card's inputs record; the
+#   day-level (10 vs. 11 May) discrepancy on the discovery date is recorded here rather than
+#   silently resolved, following the same discipline machine:idle-no-more-canada-2012 applied to
+#   its own founding-month discrepancy last session.
+#
+# DISCREPANCY FOUND THIS SESSION #2: the two articles also disagree on how many Argentine cities
+#   hosted the first 3 June 2015 march. English: "the virality of the hashtag was so big that
+#   protests took place in 70 cities across Argentina." [Wikipedia, Ni una menos, retrieved
+#   2026-09-10]. Spanish, in TWO separate places: "La marcha denominada Ni una menos se realizó
+#   por primera vez el 3 de junio de 2015 en ochenta ciudades de Argentina" and "se realizaron
+#   marchas multitudinarias en más de ochenta ciudades argentinas y en Montevideo." [Wikipedia
+#   (es), Ni una menos, retrieved 2026-09-10]. Both counts are given without a cited source of
+#   their own within the fetched text; this card records both numbers (70 in the English-sourced
+#   throughput, 80+ in the Spanish-sourced one) rather than picking one as authoritative.
+#
+# DISPATCH-LEAD VERIFICATION: the dispatch brief's characterization is checked against fetched
+#   sources. "Began with the 3 June 2015 march in Buenos Aires against femicide" — CONFIRMED,
+#   though the march itself was preceded by a 26 March 2015 reading-marathon precursor event under
+#   the same name (see inputs). "Assemblies" — the fetched sources document a merged ~20-member
+#   organizing collective and locally adapted chapters, not formal deliberative assemblies with
+#   their own dedicated documentation; this card does not overclaim a formal assembly-governance
+#   structure beyond what "This two groups of women... merged into one, comprising a total of 20
+#   members" [Wikipedia, Ni una menos, retrieved 2026-09-10] documents. "The 2016 #NiUnaMenos
+#   women's strike (paro de mujeres) after the Lucía Pérez case" — CONFIRMED and precisely dated:
+#   19 October 2016, "Miércoles negro." "The 8 March international women's strikes" — CONFIRMED via
+#   the separate International Women's Strike article, which documents the 2017/2018 Paro
+#   Internacional de Mujeres co-launched by Argentine and Polish activists. "Spread across Latin
+#   America (Chile, Uruguay, Peru, Mexico) and beyond" — CONFIRMED with a longer country list than
+#   the brief names (also Bolivia, Paraguay, Ecuador, Colombia, Venezuela, Nicaragua, Guatemala,
+#   Honduras, Costa Rica, Dominican Republic, Puerto Rico, Spain, Italy, and reported solidarity
+#   actions on multiple continents).
+#
+# ATTEMPTED-AND-DROPPED SOURCE: a dedicated `--wikipedia "Lucía Pérez"` fetch (both English and
+#   Spanish Wikipedia) resolves to the biography of a Spanish Eurovision singer of the same name,
+#   NOT the 16-year-old Argentine femicide victim whose October 2016 murder in Mar del Plata
+#   triggered the Miércoles Negro strike. The English article carries a hatnote reading "For the
+#   Argentine femicide victim, see NiUnaMenos (Argentina)" — but a direct
+#   `--wikipedia "NiUnaMenos (Argentina)"` fetch resolves (redirects) back to the SAME "Ni una
+#   menos" movement article already cited below, not to a separate biographical page; no dedicated
+#   Wikipedia article for the victim Lucía Pérez was found this session. This card therefore cites
+#   the Lucía Pérez case facts (age, method, location, date) entirely through the "Ni una menos"
+#   movement article's own direct description, which independently corroborates them against the
+#   separately-fetched International Women's Strike article. Neither Lucía Pérez snapshot is used
+#   as a source below; both are logged here so a future author does not repeat the fetch.
+#
+# COMMODITY-ENUM GAP: this card's throughputs recur into the same gap prior sessions logged (no
+#   Commodity member for a person/founder/victim input, nor for a labour-withdrawal/work-stoppage
+#   output) — not re-reported as new; see machine:idle-no-more-canada-2012's header, which itself
+#   points to machine:black-panther-party-1966's header as the standing log entry. This card's own
+#   candidate fifth shape (mobilisation/attention itself) was already logged by
+#   machine:idle-no-more-canada-2012 last session; not re-logged as new here.
+
+id: machine:ni-una-menos-argentina-2015
+name: "Ni Una Menos (Argentina), 2015-present"
+
+description: |
+  DISTINCT FROM machine:wspu-suffragettes-uk-1903 [MM, on disk, 1903-1917, DEAD]: a network vs. an
+  organisation, a century apart. The WSPU was autocratically governed by a single family (the
+  Pankhursts), funded by member subscriptions, single-issue (enfranchisement), and coordinated
+  through its own newspaper as a proprietary organisational substrate — it had officers, a
+  headquarters, and a chain of command that could expel dissenters. THIS machine has none of that:
+  no dues, no office, no elected leadership, and no proprietary publication — it coordinates
+  through borrowed platform substrate (Twitter/X hashtag virality, Facebook event logistics) and an
+  organically merged ~20-person collective that anyone adopting the name and green-pañuelo
+  repertoire may extend without permission. Both machines convert deliberate, embodied public
+  spectacle into political salience and eventual legislative concession, which is a genuine
+  structural resemblance authored below as a `structural_homology` cross-era coupling rather than
+  left unstated — but WSPU is DEAD in 1917, so no co-liveness kind is legal here, and
+  `structural_homology`'s window (which marks the span over which the resemblance is asserted, not
+  a period of joint operation) is set to open at 2015, this machine's own `t_active_start`,
+  satisfying the two-sided arrow-of-time exemption §B.3.1 grants that kind.
+
+  DISTINCT FROM machine:african-feminist-collective-class [LM, on disk]: both are LM-Dawn feminist
+  coordination forms, but they encode entirely different MECHANISMS. That card is a CLASS card for
+  an AGENDA-SETTING-PLUS-REGRANTING-INTERMEDIARY form — the African Women's Development Fund takes
+  Northern donor capital at one end and disburses it against movement-set priorities at the other,
+  absorbing compliance burden so grassroots recipients do not have to become donor-facing
+  contractors; its canonical instances (AWDF, FEMNET) are funding and agenda-setting institutions
+  with charters, boards and grant cycles. THIS machine is a single, dated, named INSTANCE with no
+  funding-intermediary apparatus of any kind — it holds no grants, disburses no capital to anyone,
+  and has no charter comparable to the 2006 Charter of Feminist Principles for African Feminists.
+  Its mechanism is EMBODIED MASS MOBILISATION AND WORK STOPPAGE (a march, a one-hour strike, a
+  hashtag cascade) converting a specific femicide into immediate, dated public pressure, not a
+  standing grantmaking or agenda-setting institution. The two are also geographically and
+  substantively distinct (Latin America / gender-based-violence-and-femicide vs. continental Africa
+  / donor-dependency-and-autonomous-agenda-setting), and no source fetched this session documents a
+  direct link between them.
+
+  DISTINCT FROM machine:idle-no-more-canada-2012 [LM, on disk]: the closest LM NETWORK-FORM analog
+  on disk — both are leaderless, hashtag-seeded, 2010s-founded mobilizations with no membership
+  roll, no dues and no single organisation that can speak for the whole. But their precipitating
+  mechanisms and diffusion patterns diverge. Idle No More was triggered by a single, dated piece of
+  omnibus LEGISLATION (Bill C-45) and its own history shows one clean multi-year dormancy-then-
+  revival cycle (a 2012-13 peak, then near-quiescence until a sourced March 2026 reactivation under
+  an entirely new spokesperson). THIS machine was triggered by a specific FEMICIDE (Chiara Paez, May
+  2015) and — unlike Idle No More — shows NO comparable multi-year dormancy: the fetched sources
+  document an unbroken annual 3 June commemorative march every year since 2015, a second
+  precipitating-femicide strike in 2016, and continuous regional diffusion and international-
+  women's-strike co-founding through 2018, without the long quiet stretch Idle No More's own card
+  documents. The two machines also diffused differently: Idle No More propagated as one name across
+  Canadian and allied chapters; THIS machine propagated as both a directly-copied name/hashtag
+  (#NiUnaMenos marches in Peru, Bolivia, Colombia) AND a locally-renamed but tactically identical
+  form (Poland's Black Protest partnering to co-launch the International Women's Strike; Ireland's
+  Strike4Repeal).
+
+  DISTINCT FROM machine:extinction-rebellion-network-class [LM, on disk]: the closest LM NETWORK-
+  FORM analog for pure coordination architecture — both are leaderless, "anyone who adopts the
+  shared framework and repertoire may act in its name" forms that replicated rapidly through open,
+  forkable local chapters rather than central command. But XR's self-organizing-system doctrine
+  explicitly ENGINEERS mass arrest at a Chenoweth-style mobilization-cascade threshold as its
+  doctrinally stated theory of change. THIS machine's repertoire (marches, a one-hour work/study
+  stoppage, hashtag cascades, green-pañuelo ritual display) was never framed around courting arrest
+  at scale; no source fetched this session documents an arrest-threshold theory of change anywhere
+  in Ni Una Menos's own founding materials. Its theory of change runs through mass VISIBLE
+  SIMULTANEITY (a single day, a single hour, millions of hashtag mentions) converted into media
+  attention and legislative pressure, not custodial confrontation.
+
+  DISTINCT FROM machine:stonewall-act-up-lgbt-1969 [DM, on disk]: a structurally close but
+  independently-arisen cross-era analog. Stonewall/ACT UP's own card describes its mechanism as
+  "bodies in the street, media-captured confrontation... that produces membership, narrative
+  visibility and, eventually, legal-institutional change as raw throughput" — almost exactly what
+  THIS machine does with a different precipitating grievance (homophobic/AIDS-era state violence
+  and neglect vs. femicide and gender-based violence) and a different symbolic register (die-ins and
+  ACT UP's regulatory-expertise confrontation vs. green pañuelos, a named work-stoppage day, and a
+  hashtag cascade). No source fetched this session documents a direct, dated interaction between the
+  two movements, so this is authored below as a `structural_homology` — a genuine resemblance
+  (embodied confrontational spectacle converted into durable organisational form and, eventually,
+  policy change) between machines that do not depend on or act upon one another.
+
+  OVERVIEW AND FOUNDING. [CANON] "Ni una menos (Spanish: [ni ˈuna ˈmenos]; Spanish for "Not one
+  [woman] less") is a Hispanic American fourth-wave grassroots feminist movement, which started in
+  Argentina and has spread across several Hispanic American countries, that campaigns against
+  gender-based violence." [Wikipedia, Ni una menos, retrieved 2026-09-10] Its own self-description
+  is explicit about scope: [CANON] "On its official website, Ni una menos defines itself as a
+  "collective scream against machista violence."" [Wikipedia, Ni una menos, retrieved 2026-09-10]
+  The name itself carries a lineage back to an earlier, unrelated femicide crisis: [CANON] "The
+  collective takes its name from a 1995 phrase by Mexican poet and activist Susana Chávez, "Ni una
+  muerta más" (Spanish for "Not one more [woman] dead"), in protest to the female homicides in
+  Ciudad Juárez." [Wikipedia, Ni una menos, retrieved 2026-09-10]
+
+  THE MARCH 2015 PRECURSOR: A READING MARATHON. [CANON] "After the murder of nineteen-year-old
+  woman Diana Garcia, a couple of Argentinian journalists and writers organized a reading marathon.
+  Vanina Escales was one of those journalists and activists that participated in the organization
+  of the event... "Ni Una Menos" became the slogan to promote the event on Facebook as Escales
+  wanted to bring immediate attention to the alarming increase of femicides. The event took place
+  26 March of 2015 in Buenos Aires' national library." [Wikipedia, Ni una menos, retrieved
+  2026-09-10] The Spanish-language article independently corroborates Escales's specific role in
+  choosing the name: [CANON] "Vanina Escales, comunicadora y activista, propuso «Ni una menos» para
+  llamar a la maratón de lectura del 26 de marzo de 2015 y el nombre se mantuvo para la
+  movilización del 3 de junio de 2015." [Wikipedia (es), Ni una menos, retrieved 2026-09-10]
+
+  THE PRECIPITATING CASE: CHIARA PAEZ. [CANON] "The Ni Una Menos movement was born in Argentina.
+  The protest was organized after the murder of 14-year-old Chiara Paez, found buried underneath
+  her boyfriend's house on 11 May 2015, because she wanted to keep the baby and he did not, so he
+  beat her to death when she was a few weeks pregnant." [Wikipedia, Ni una menos, retrieved
+  2026-09-10] (see DISCREPANCY #1 above on the exact discovery date)
+
+  MARCELA OJEDA'S TWITTER CALL. [CANON] "Argentinian radio journalist Marcela Ojeda who had covered
+  femicide cases, was horrified upon learning about Paez's murder, so she went on Twitter's
+  platform to denounce the alarming increase of femicides in Argentina. She wrote:" [Wikipedia, Ni
+  una menos, retrieved 2026-09-10] — followed by the tweet itself, given in the source's own
+  English translation: [CANON] "Women actors, politicians, artists, entrepreneurs, social
+  activists . . . all women, are we not going to raise our voice? They are killing us." [Wikipedia,
+  Ni una menos, retrieved 2026-09-10]
+
+  THE 3 JUNE 2015 MARCH AND HASHTAG CASCADE. [CANON] "This two groups of women who organized the
+  #NiUnaMenos movement merged into one, comprising a total of 20 members. They worked together to
+  plan a march on 3 June of 2015 to collectively denounce the femicides in Argentina and demand
+  justice for the victims. Both the hashtag and the march were a huge success, the virality of the
+  hashtag was so big that protests took place in 70 cities across Argentina. 200,000 people
+  attended the march in Buenos Aires and 61.2% of the attendees were there because of social media.
+  ...#NiUnaMenos was mentioned 516,000 times that day. Between Ojeda's first tweet and the march,
+  the hashtag was tweeted about 958,000." [Wikipedia, Ni una menos, retrieved 2026-09-10] (see
+  DISCREPANCY #2 above on the city count). The march also had a fixed civic meeting point: [CANON]
+  "The movement became nationally recognized with the use of the hashtag #NiUnaMenos on social
+  media, title under which massive demonstrations were held on 3 June 2015, having the Palace of
+  the Argentine National Congress as a main meeting point. Since the first #NiUnaMenos in 2015,
+  demonstrations take place every year in Argentina on 3 June." [Wikipedia, Ni una menos, retrieved
+  2026-09-10] — direct, dated evidence of the unbroken annual reactivation this card's
+  `proletarianization_risk` reasoning rests on.
+
+  THE 2016 STRIKE: LUCÍA PÉREZ AND MIÉRCOLES NEGRO. [CANON] "On 19 October 2016, the Ni una menos
+  collective organized a first-ever women mass strike in Argentina, in response to the murder of
+  16-year-old Lucía Pérez, who was raped and impaled in the coastal city of Mar del Plata. It
+  consisted of a one-hour pause from work and study early in the afternoon, with protesters dressed
+  in mourning for what was known as Miércoles negro (Spanish for "Black Wednesday"). These protests
+  became region-wide and gave the movement a greater international momentum, with street
+  demonstrations also taking place in Chile, Peru, Bolivia, Paraguay, Uruguay, El Salvador,
+  Guatemala, Mexico and Spain." [Wikipedia, Ni una menos, retrieved 2026-09-10] The separately
+  fetched International Women's Strike article independently corroborates the same case, date and
+  regional spread: [CANON] "19 October 2016, saw the #NiUnaMenos protest against femicide in
+  Argentina, a large-scale response to the murder of 16-year-old Lucía Pérez. Similar demonstrations
+  took place in other Latin American countries including Mexico, El Salvador, Chile, and others. A
+  week later, on 25 October 2017, Brazil held its own #NiUnaMenos strike." [Wikipedia, International
+  Women's Strike, retrieved 2026-09-10]
+
+  DIFFUSION ACROSS LATIN AMERICA (2015-2018). The Spanish-language article gives a fuller,
+  country-by-country diffusion chronology than the English article's own summary: [CANON] "El
+  movimiento también se ha extendido a otros países de Latinoamérica, Europa y Asia, entre ellos
+  Uruguay, el 3 de junio de 2015; México, el 5 de junio de 2015; Ecuador, el 30 de julio de 2015;
+  Perú, el 13 de agosto de 2016; Bolivia, el 18 de octubre de ese mismo año; en Colombia y
+  Venezuela, el 19 de octubre; Nicaragua, Chile, el 21 de octubre; Italia, Francia, Turquía,
+  Alemania, Suiza, Canadá, Estados Unidos, China, Holanda, Bélgica etc y posteriormente en Puerto
+  Rico, a través del Paro de Mujeres convocado por la Colectiva Feminista en Construcción el 8 de
+  marzo de 2017, en Paraguay, el 20 de diciembre de 2017; Guatemala, Costa Rica, Honduras, Bolivia,
+  República Dominicana y España, —cuya primera manifestación contra las violencias hacia las
+  mujeres fue en noviembre de 2015—, e Italia el 8 de marzo de 2018, entre otros países."
+  [Wikipedia (es), Ni una menos, retrieved 2026-09-10] The Peru case is independently documented in
+  the English article with a specific diffusion mechanism this card's `info_substrate_social
+  _platform` cross-era coupling relies on: [CANON] "The resulting protest on 13 August 2016, has
+  been recognized as the largest protest in Peruvian history with hundreds of thousands of people
+  in attendance in Lima. People were mobilized and the march's logistics were planned over Facebook
+  as tensions and frustrations about high levels of feminicide and the lack of a strong state
+  response to this issue increased." [Wikipedia, Ni una menos, retrieved 2026-09-10]
+
+  THE INTERNATIONAL WOMEN'S STRIKE / 8M CO-FOUNDING (2017). [CANON] "Women's groups in Poland,
+  including the All-Poland Women's Strike, who had organised the Black Protests against proposed
+  legislation that would have tightened Polish abortion law in 2016, together with the Argentinian
+  women's rights activists launched the International Women's Strike in 2017." [Wikipedia,
+  International Women's Strike, retrieved 2026-09-10] The strike's global scale is separately
+  documented: [CANON] "The International Women's Strike, also known as Paro Internacional de
+  Mujeres, is a global movement coordinated across over 50 countries on International Women's Day,
+  that started in 2017 and 2018." [Wikipedia, International Women's Strike, retrieved 2026-09-10]
+
+  POLICY AND LEGISLATIVE OUTCOMES, INCLUDING THE ABORTION-RIGHTS DRIFT. [CANON] "As a direct result
+  of Ni Una Menos protests, the Registry of Femicides and the Centre for the Registration,
+  Systematisation, and Monitoring of Feminicides were created to keep a better record of
+  gender-based violence. The government also established the Ministry for Women, Gender, and
+  Diversity. Moreover, Ni Una Menos protests in Argentina are credited as a catalyst for the
+  legalization of first-trimester elective abortion on 30 December 2020." [Wikipedia, Ni una menos,
+  retrieved 2026-09-10] The same source is direct about the mission drift this fact represents: is
+  quoted verbatim, in full, for the Tensions section below: [CANON] "The movement drifted from
+  their original mission to combat violence against women and adopted abortion rights as a key
+  issue in the movement." [Wikipedia, Ni una menos, retrieved 2026-09-10] The mechanism runs through
+  the "Green Tide," a symbol the movement popularized rather than originated: [CANON] "While the
+  symbol and representation behind the green scarf were first started by the National Campaign for
+  Legal, Safe, and Free Abortion, the Ni Una Menos movement is what popularized it and spread the
+  symbol across Latin America." [Wikipedia, Ni una menos, retrieved 2026-09-10]
+
+  CRITICISM, INCLUDING THE MILAGRO SALA DEMAND. [CANON] "The movement has been criticized by some
+  journalists, especially since 2017, for some of its demands, such as the freedom of Milagro Sala
+  in Argentina." [Wikipedia, Ni una menos, retrieved 2026-09-10] — direct evidence the movement's
+  demand-set has, at points, extended beyond femicide/gender-based-violence into contested partisan
+  political territory, grounding the `legitimacy_debt` tension below.
+
+  BACKGROUND: THE ARGENTINE FEMICIDE-DATA GAP THE MOVEMENT ORGANIZES AGAINST. [CANON] "En Argentina
+  no existían estadísticas oficiales sobre femicidios ni violencia de género. Sin embargo, existían
+  relevamientos no oficiales, utilizando los medios de comunicación masivos. El más importante de
+  ellos... es el realizado por el Observatorio de Femicidios en Argentina, creado en 2009... En
+  2014 se produjeron en el país, según estas estadísticas no oficiales ni completas, al menos 277
+  femicidios, a razón de 1 cada 30 horas." [Wikipedia (es), Ni una menos, retrieved 2026-09-10] —
+  the state itself did not count what this movement organizes around; the count came from a
+  non-governmental observatory, until the movement's own pressure produced the official Registry of
+  Femicides cited above.
+
+  [STUB-commodity-enum-gap]: see header.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:gay-marriage-legalization-2015-class was considered and declined for the
+  same reason machine:stonewall-act-up-lgbt-1969's own card declines the identical pairing: that
+  card's throughput is a ratified LEGAL STATUS diffused jurisdiction-by-jurisdiction, whereas THIS
+  machine's throughput is embodied mass mobilization and work stoppage that only sometimes
+  crystallizes into policy. No source fetched this session documents a direct, dated interaction
+  between the two movements — the resemblance, where it exists, is in the DIFFUSION-BY-COPYING
+  pattern both machines' broader rights-family shares, not a sourced dyadic link.
+
+  A coupling naming a hypothetical `place:buenos-aires` card was considered and dropped: no such
+  card exists on disk as of this session (verified via `ls data/01_raw/cards/`), so no coupling
+  points at one.
+
+  A `hostile_inheritance` cross-era coupling was considered against the MM administrative-state
+  apparatus this movement most directly organizes against — the Argentine judiciary and federal
+  government's own documented pattern of institutional impunity in gender-violence cases (per the
+  background note above) — but declined: no MM card on disk represents the Argentine state or
+  judiciary specifically, and pointing the edge at a generic MM administrative-state card not
+  specific to Argentina (e.g. machine:us-new-deal-admin-state-1933) would overclaim a link this
+  session did not source. The impunity dynamic is instead argued in prose in the `legitimacy_debt`
+  tension below.
+
+  ## Tensions
+  - kind: telos_flow_contradiction
+    counterparty: "the National Campaign for Legal, Safe, and Free Abortion (Campaña Nacional por
+      el Derecho al Aborto Legal, Seguro y Gratuito), no dedicated on-disk card"
+    claim: The movement's own founding throughput was a specific, narrow demand — public
+      accountability for femicide and gender-based violence, catalyzed by one named victim at a
+      time — but the sourced record states plainly that "the movement drifted from their original
+      mission to combat violence against women and adopted abortion rights as a key issue,"
+      absorbing and then popularizing a symbol (the green pañuelo) it did not originate; the
+      throughput that reaches the historical record by 2020 (a first-trimester abortion law) is
+      several steps removed from the throughput the 3 June 2015 march was convened to demand.
+    rupture_signal: A widely cited retrospective (academic, journalistic, or from the founding
+      collective itself) explicitly separating the femicide/gender-violence throughput from the
+      abortion-rights throughput as two distinct campaigns under one shared name, as opposed to the
+      continued single-movement framing visible in the sources fetched this session.
+    phase: loading
+  - kind: legitimacy_debt
+    counterparty: "the Argentine federal state and judiciary, no dedicated on-disk card"
+    claim: The movement's own self-description as a "collective scream against machista violence"
+      positions it outside and against state institutions whose documented failure to count
+      femicides (no official statistics existed before the movement's own pressure produced the
+      Registry of Femicides) is part of what it organizes against — yet its most durable
+      achievements (the Registry itself, the Ministry for Women, Gender, and Diversity, the 2020
+      abortion law) are precisely NEW STATE INSTITUTIONS the movement now depends on for its own
+      before/after legibility, legitimizing the same state apparatus whose institutional neglect
+      the movement's own founding grievance names.
+    rupture_signal: Documented budget cuts, defunding, or dissolution of the Ministry for Women,
+      Gender, and Diversity or the Registry of Femicides by a subsequent Argentine government,
+      tested against whether the movement's own mobilization capacity can independently sustain
+      the data-collection and accountability function those institutions now perform.
+    phase: latent
+  - kind: coupling_divergence
+    counterparty: machine:x-twitter-public-discourse-2006
+    claim: The movement's own founding cascade — a single 8 May 2015 tweet reaching roughly 958,000
+      hashtag mentions and a 200,000-person march within weeks — depended on a platform's open,
+      unmoderated trending mechanics that the movement did not own, build, or pay for; the same
+      platform has since undergone algorithmic, ownership and moderation-policy changes broadly
+      documented as less favourable to grassroots activist virality than the 2015 discovery
+      mechanics this movement's cascade depended on.
+    rupture_signal: A measurable, sustained decline in impressions/reach for #NiUnaMenos-linked
+      accounts and hashtags around the annual 3 June commemoration, relative to the movement's
+      2015-16 hashtag-cascade baseline documented above, or a platform policy change specifically
+      throttling gender-based-violence activist content.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: "regional and international #NiUnaMenos-derived offshoots (Strike4Repeal,
+      Ireland; the Aurat March, Pakistan; Day Without a Woman, United States), no dedicated on-disk
+      cards"
+    claim: The name, hashtag form and one-day-mobilization repertoire this movement originated has
+      been directly copied and then locally re-purposed toward demands the Argentine founding
+      collective never made — Irish activists used the international-strike template to demand
+      repeal of the Eighth Amendment specifically, and the movement's own article records
+      uncertainty about its stance on adjacent issues ("it is not exactly clear where the Ni Una
+      Menos collective stands with queer rights") even as LGBTQ+-aligned offshoots (the 2018
+      "Orgasmarathon") organize under the same name. Each locally-adapted offshoot is a candidate to
+      out-diffuse or redefine what "Ni Una Menos" means faster than the founding collective can
+      arbitrate.
+    rupture_signal: A regional offshoot formally renaming itself away from the "Ni Una
+      Menos"/#NiUnaMenos brand while retaining the tactic repertoire, or a founding-cohort statement
+      explicitly disclaiming a specific offshoot's demands as outside the movement's mandate.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ac
+canon_flag: "[CANON-history; EXTRAP-LM-framing]"
+schema_version: v0.1
+confidence: 0.5
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Ni una menos"
+    url: "https://en.wikipedia.org/wiki/Ni_una_menos"
+    oldid: 1373805108
+    retrieved: "2026-09-10"
+    snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Ni una menos"
+    url: "https://es.wikipedia.org/wiki/Ni_una_menos"
+    oldid: 175157518
+    retrieved: "2026-09-10"
+    snapshot_sha256: "e711c15c533f08120f9947fcce3e3b8c1443b5e52abcc1e816aee26980af3185"
+    confidence_class: High
+    confidence: 0.7
+    notes: "Spanish-language Wikipedia article on the same movement; consulted for the
+      country-by-country diffusion chronology, the Escales naming attribution, and the femicide-
+      data-gap background, and cross-checked against the English article (see DISCREPANCY notes
+      #1 and #2 in the header)."
+  - author: "Wikipedia contributors"
+    work: "International Women's Strike"
+    url: "https://en.wikipedia.org/wiki/International_Women%27s_Strike"
+    oldid: 1361105032
+    retrieved: "2026-09-10"
+    snapshot_sha256: "584f890c4684d5a82b8103f91106304a6e3a71562888312983fc924ebf4a1635"
+    confidence_class: High
+    confidence: 0.75
+    notes: "Independently corroborates the Lucía Pérez case, the 19 October 2016 strike date, and
+      the 2017 Argentina-Poland co-founding of the International Women's Strike / Paro
+      Internacional de Mujeres."
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal              # defined by the shared name, hashtag, and locally-adoptable
+                                       # march/strike repertoire — not by any office, charter, or
+                                       # physical plant of its own; the niunamenos.org.ar website is
+                                       # a coordination artifact, not an institutional charter.
+                                       # Matches machine:idle-no-more-canada-2012's identical
+                                       # reasoning for the same network form.
+substrate:
+  - social                            # a merged ~20-member organizing collective plus an
+                                       # indefinitely extensible, forkable participant network with
+                                       # no membership roll
+  - semiotic                          # the #NiUnaMenos hashtag; the "collective scream against
+                                       # machista violence" self-description; the green pañuelo as
+                                       # popularized (not originated) symbol
+  - cognitive                         # femicide-specific legal/statistical literacy the movement's
+                                       # own materials convey (e.g. the femicide-rate figures cited
+                                       # against the state's own data gap)
+  - corporeal                         # embodied throughout: the 3 June 2015 march, the 19 October
+                                       # 2016 one-hour work/study stoppage, green-pañuelo display at
+                                       # physical demonstrations
+plasticity: plastic                   # reorganised repeatedly without a substrate break: a single
+                                       # 26 March 2015 reading marathon -> a national march (3 June
+                                       # 2015) -> a national one-hour strike (19 October 2016) -> a
+                                       # co-founded international strike day (2017-18) -> continued
+                                       # annual 3 June commemoration through at least 2026, absorbing
+                                       # an additional abortion-rights throughput along the way
+has_interiority: true                 # self-documenting: an official website ("niunamenos.org.ar")
+                                       # carrying its own "collective scream" self-description, and a
+                                       # sourced acknowledgment that the movement itself has not
+                                       # settled its own position on some adjacent issues ("it is not
+                                       # exactly clear where the Ni Una Menos collective stands with
+                                       # queer rights") — self-monitoring without a central office
+actant_type: organization
+mode_set: [POL, ATT, ORG]             # POL: the demand for state accountability (femicide registry,
+                                       # a dedicated ministry, legal reform) and, later, the abortion-
+                                       # legalization push; ATT: the "collective scream" framing
+                                       # itself, the green-pañuelo ritual display, and the Miércoles
+                                       # Negro mourning dress; ORG: the merged ~20-member collective
+                                       # and the open, forkable "anyone adopting the name may act in
+                                       # it" chapter structure documented across a dozen countries
+gravitational_weight: 0.6             # LARGE, internationally covered mobilization with concrete
+                                       # legislative outputs credited to it (a femicide registry, a
+                                       # dedicated ministry, a national abortion law) and a
+                                       # multi-country diffusion documented in more than fifteen
+                                       # countries across three continents — set above
+                                       # machine:idle-no-more-canada-2012's 0.35 (a comparable
+                                       # network form with a national, not multi-continental, reach
+                                       # and no comparable durable legislative credit) and close to
+                                       # machine:american-indian-movement-aim-1968's 0.5 (a formally
+                                       # split but continuously operating organisation); [EXTRAP]
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: LM
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: culture                   # PRIMARY: a cultural/ceremonial-political intervention (mass
+                                       # embodied mourning-and-demand ritual, the green pañuelo) more
+                                       # than a governance-institution build; governance is a strong
+                                       # secondary layer (the femicide registry, the dedicated
+                                       # ministry, the abortion law), carried in landscape_pressure
+                                       # below since pace_layer is schema-scalar, matching
+                                       # machine:idle-no-more-canada-2012's identical treatment
+landscape_pressure:
+  - name: "State accountability and legal-reform pressure on Argentina's femicide-data and
+      gender-based-violence apparatus"
+    target_regimes: [governance, culture]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ac
+regime: chaotic                       # LM hard invariant (Wave-0 canonical). Neither the success
+                                       # path (durable, institutionalized reduction in femicide and
+                                       # gender-based violence) nor the failure path (a name that
+                                       # fragments into locally incompatible offshoots, per the
+                                       # heretic_incubation tension) is predictable from first
+                                       # principles; the 2020 abortion law shows real institutional
+                                       # uptake even as the movement's own coherence remains
+                                       # genuinely open
+machine_lifespan: 50                  # [CANON-trend; EXTRAP-LM-value] forward estimate from 2015,
+                                       # not a completed span (t_active_end null). Set well above
+                                       # machine:idle-no-more-canada-2012's 35 (which reflects a
+                                       # genuine multi-year dormancy-then-revival cycle this machine
+                                       # does not share — the sourced record shows an UNBROKEN annual
+                                       # 3 June commemoration since 2015, a second precipitating
+                                       # strike in 2016, and continued regional/international
+                                       # diffusion through 2018 with no comparable quiet stretch) and
+                                       # well below machine:extinction-rebellion-network-class's 300
+                                       # (a Wave-0 LM-CLASS generic default; this is a single named
+                                       # instance, not a class). 50 years (to ~2065) reflects the
+                                       # movement's demonstrated durability and concrete legislative
+                                       # uptake balanced against the genuine, sourced telos-drift and
+                                       # heretic-incubation risks the Tensions above document — not a
+                                       # round number chosen to look respectable
+motor: null                           # LM HARD INVARIANT (§12.1.2 / Wave 0 Q2). Never set on an LM
+                                       # card.
+heavy_or_light: light                 # the coordination form (an open name/hashtag/repertoire
+                                       # anyone may adopt) is light; individual mobilizations (the 3
+                                       # June 2015 march, the 19 October 2016 strike) have heavy
+                                       # moments, matching machine:idle-no-more-canada-2012's
+                                       # identical reasoning
+wallerstein_position_geographic: semi_periphery  # Argentina and the Latin American states this
+                                       # movement diffused through occupy the world-system's
+                                       # semi-periphery throughout the movement's history — distinct
+                                       # from machine:idle-no-more-canada-2012's `core` (Canada);
+                                       # [EXTRAP]
+wallerstein_position_functional: contested  # not a plain `periphery` reading: the movement's own
+                                       # documented outputs (a femicide registry, a dedicated
+                                       # ministry, a national abortion law) are direct contests over
+                                       # STATE FUNCTION — what the state counts, what it funds, what
+                                       # it legislates — not a request for inclusion within an
+                                       # existing frame
+wallerstein_position_trajectory:
+  - [2015, contested]                 # from the founding march onward the demand was already framed
+                                       # as accountability the state itself was not providing (no
+                                       # official femicide statistics existed)
+  - [2020, contested]                 # the December 2020 abortion law is a genuine structural win,
+                                       # but the telos_flow_contradiction tension above shows the
+                                       # contest has not resolved into a settled functional position
+dm_current: null                      # LM card — not applicable (§B.12)
+artifact_type_in_2026: live           # [CANON] direct sourced evidence of continued annual activity:
+                                       # "Since the first #NiUnaMenos in 2015, demonstrations take
+                                       # place every year in Argentina on 3 June." [Wikipedia, Ni una
+                                       # menos, retrieved 2026-09-10]
+pressure_response: reorganize         # closest fit among the six PressureResponse values: neither
+                                       # `collapse` (the name and repertoire persist and diffuse) nor
+                                       # `absorb` (the movement visibly changed its own demand set —
+                                       # the sourced telos drift toward abortion rights) nor a formal
+                                       # `restructure` (there is no formal structure to restructure)
+                                       # — the network re-forms its throughput around each new
+                                       # precipitating case and each new country under the same name,
+                                       # which `reorganize` captures better than any other single
+                                       # value, distinct from machine:idle-no-more-canada-2012's own
+                                       # `reorganize` (a dormancy-then-revival cycle around new
+                                       # spokespeople) — this machine's reorganization is around new
+                                       # ISSUES and new COUNTRIES on an unbroken annual cadence, not
+                                       # around a dormancy gap
+transition_pathway: reconfiguration   # repeated internal reshaping (new precipitating cases, an
+                                       # absorbed abortion-rights throughput, new countries adopting
+                                       # the name) without crossing into a formal split or a
+                                       # substrate change
+geels_level: niche                    # never became the dominant institutional form of Argentine
+                                       # gender-based-violence policy (the state apparatus it
+                                       # pressures — the judiciary, the federal ministries —
+                                       # remained the dominant regime-level institutions throughout);
+                                       # a highly visible, agenda-setting insurgent form whose
+                                       # repertoire (mass march, one-day strike, hashtag cascade)
+                                       # diffused outward without itself becoming the state
+
+# ---- §3.7 temporal ----
+t_active_start: 2015                  # [CANON] 3 June 2015, the founding national march; the 26
+                                       # March 2015 reading-marathon precursor falls in the same year
+                                       # so is not encoded as a separate t_emerge (see inputs below
+                                       # for the precursor event)
+t_active_end: null                    # [CANON] the movement remains actively invocable and, per the
+                                       # sourced unbroken annual 3 June commemoration, continuously
+                                       # reactivated as of this card's own retrieval date — not a
+                                       # fabricated dissolution date
+
+# ---- inputs ----
+inputs:
+  - name: "Founding organizing collective: Vanina Escales and a group of Argentine journalists,
+      writers, artists and activists, later merging with a second group into a ~20-member
+      collective; convened the 26 March 2015 reading marathon at Buenos Aires' national library"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap]: no Commodity member for a person/founder input --
+                      # same gap logged by prior sessions; see header
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "This two groups of women who organized the #NiUnaMenos movement merged into one, comprising a total of 20 members.", confidence: 0.7}
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://es.wikipedia.org/wiki/Ni_una_menos", oldid: 175157518, retrieved: "2026-09-10", snapshot_sha256: "e711c15c533f08120f9947fcce3e3b8c1443b5e52abcc1e816aee26980af3185", quoted_span: "Vanina Escales, comunicadora y activista, propuso «Ni una menos» para llamar a la maratón de lectura del 26 de marzo de 2015 y el nombre se mantuvo para la movilización del 3 de junio de 2015.", confidence: 0.7}
+
+  - name: "The precipitating case: the murder of 14-year-old Chiara Paez, found buried under her
+      boyfriend's family home, Rufino/Santa Fe area, May 2015 (see DISCREPANCY #1 on the exact
+      discovery date)"
+    flow_type: information
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "The protest was organized after the murder of 14-year-old Chiara Paez, found buried underneath her boyfriend's house on 11 May 2015, because she wanted to keep the baby and he did not, so he beat her to death when she was a few weeks pregnant.", confidence: 0.75}
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://es.wikipedia.org/wiki/Ni_una_menos", oldid: 175157518, retrieved: "2026-09-10", snapshot_sha256: "e711c15c533f08120f9947fcce3e3b8c1443b5e52abcc1e816aee26980af3185", quoted_span: "El 10 de mayo de 2015, fue encontrado el cuerpo de Chiara Páez, una adolescente de 14 años, en Rufino, en Santa Fe.", confidence: 0.7}
+
+  - name: "Marcela Ojeda's 8 May 2015 Twitter call to arms ('...NOS ESTAN MATANDO' / 'they are
+      killing us'), the direct trigger for the merged organizing collective"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "Women actors, politicians, artists, entrepreneurs, social activists . . . all women, are we not going to raise our voice? They are killing us.", confidence: 0.7}
+
+  - name: "Open social-media (hashtag-coordinated Twitter/X cascade plus Facebook event-logistics)
+      diffusion substrate -- see cross_era_couplings"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON-mechanism; EXTRAP-magnitude]"
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "Social media was an essential factor in the propagation of the Ni Una Menos movement to other countries and regions.", confidence: 0.7}
+
+  - name: "The Argentine femicide-data gap: no official government statistics existed before this
+      movement's own pressure produced the Registry of Femicides; the best available count before
+      that was a non-governmental observatory's tally"
+    flow_type: information
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://es.wikipedia.org/wiki/Ni_una_menos", oldid: 175157518, retrieved: "2026-09-10", snapshot_sha256: "e711c15c533f08120f9947fcce3e3b8c1443b5e52abcc1e816aee26980af3185", quoted_span: "En Argentina no existían estadísticas oficiales sobre femicidios ni violencia de género.", confidence: 0.65}
+
+# ---- outputs ----
+outputs:
+  - name: "The 3 June 2015 founding march (Buenos Aires, 200,000 attendees, spreading to 70-80
+      Argentine cities depending on source -- see DISCREPANCY #2)"
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "200,000 people attended the march in Buenos Aires and 61.2% of the attendees were there because of social media.", confidence: 0.7}
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://es.wikipedia.org/wiki/Ni_una_menos", oldid: 175157518, retrieved: "2026-09-10", snapshot_sha256: "e711c15c533f08120f9947fcce3e3b8c1443b5e52abcc1e816aee26980af3185", quoted_span: "La marcha denominada Ni una menos se realizó por primera vez el 3 de junio de 2015 en ochenta ciudades de Argentina.", confidence: 0.65}
+
+  - name: "The 19 October 2016 one-hour national women's work/study stoppage ('Miércoles Negro'),
+      Argentina's first women's mass strike, in response to the Lucía Pérez case"
+    flow_type: matter
+    commodity: null   # [STUB-commodity-enum-gap]: a labour/attendance-withdrawal output has no
+                      # matching energy/matter Commodity member
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "It consisted of a one-hour pause from work and study early in the afternoon, with protesters dressed in mourning for what was known as Miércoles negro (Spanish for \"Black Wednesday\").", confidence: 0.75}
+
+  - name: "Regional diffusion of #NiUnaMenos-branded marches and strikes across Latin America
+      (Uruguay, Mexico, Ecuador in 2015; Peru, Bolivia, Colombia, Venezuela, Chile, Nicaragua in
+      2016; Paraguay, Puerto Rico, Guatemala, Costa Rica, Honduras, Dominican Republic, Spain,
+      Italy through 2018)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://es.wikipedia.org/wiki/Ni_una_menos", oldid: 175157518, retrieved: "2026-09-10", snapshot_sha256: "e711c15c533f08120f9947fcce3e3b8c1443b5e52abcc1e816aee26980af3185", quoted_span: "El movimiento también se ha extendido a otros países de Latinoamérica, Europa y Asia,​ entre ellos Uruguay, el 3 de junio de 2015; México, el 5 de junio de 2015;​ Ecuador, el 30 de julio de 2015;​ Perú, el 13 de agosto de 2016; Bolivia, el 18 de octubre de ese mismo año;​ en Colombia y Venezuela, el 19 de octubre;​ Nicaragua,​ Chile, el 21 de octubre; Italia, Francia, Turquía, Alemania, Suiza, Canadá, Estados Unidos, China, Holanda, Bélgica etc​​​​ y posteriormente en Puerto Rico, a través del Paro de Mujeres convocado por la Colectiva Feminista en Construcción el 8 de marzo de 2017, en Paraguay, el 20 de diciembre de 2017;​ Guatemala, Costa Rica, Honduras, Bolivia, República Dominicana​​ y España,​ —cuya primera manifestación contra las violencias hacia las mujeres fue en noviembre de 2015​ —, e Italia el 8 de marzo de 2018,​ entre otros países.", confidence: 0.65}
+
+  - name: "Legislative/policy pressure output: the Registry of Femicides, the Ministry for Women,
+      Gender, and Diversity, and a contributory causal role in the 30 December 2020 first-trimester
+      abortion legalization"
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON-episode; EXTRAP-causal-weight]"
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "As a direct result of Ni Una Menos protests, the Registry of Femicides and the Centre for the Registration, Systematisation, and Monitoring of Feminicides were created to keep a better record of gender-based violence.", confidence: 0.6}
+
+  - name: "Co-founding role in the 2017-2018 International Women's Strike / Paro Internacional de
+      Mujeres, an exported coordination template spanning over 50 countries"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: "[CANON]"
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "International Women's Strike", url: "https://en.wikipedia.org/wiki/International_Women%27s_Strike", oldid: 1361105032, retrieved: "2026-09-10", snapshot_sha256: "584f890c4684d5a82b8103f91106304a6e3a71562888312983fc924ebf4a1635", quoted_span: "together with the Argentinian women's rights activists launched the International Women's Strike in 2017.", confidence: 0.7}
+
+  - name: "An invocable name, hashtag, and one-day-mobilization tactic-repertoire (march, work
+      stoppage, green pañuelo display), re-adopted and locally re-purposed by movements in other
+      countries under different specific demands"
+    flow_type: semiotic
+    is_flow: false
+    canon_flag: "[CANON-instance; EXTRAP-durability]"
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "The Ni Una Menos movement expressed itself as the large scale #MeToo Movement in the United States.", confidence: 0.55}
+
+target: >
+  Force public accountability for femicide and gender-based violence in Argentina -- and, by
+  diffusion, across Latin America and beyond -- through decentralized, leaderless mass mobilization
+  (a founding march, a national one-hour work/study stoppage, hashtag-coordinated national and
+  international days of action) rather than through a single organisation's negotiating position or
+  litigation strategy, converting individual, named femicides into simultaneous, visible,
+  multi-country public demand for legal and institutional reform.
+
+# ---- Intra-LM couplings ----
+couplings:
+  - id: coupling:ni-una-menos-to-african-feminist-collective
+    target_id: machine:african-feminist-collective-class
+    kind: parallel_class
+    strength: 0.4
+    confidence: 0.35
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: session-3ac
+    # Structural resemblance without a sourced direct operational link: both are LM-Dawn feminist
+    # coordination forms asserting collective authority against gendered institutional neglect --
+    # but enacted in different registers (funding/agenda-setting intermediary vs. embodied mass
+    # mobilization and work stoppage); see the DISTINCT FROM banner above.
+  - id: coupling:ni-una-menos-to-idle-no-more
+    target_id: machine:idle-no-more-canada-2012
+    kind: parallel_class
+    strength: 0.5
+    confidence: 0.42
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: session-3ac
+    # Structural resemblance, not a sourced direct link: both are leaderless, hashtag-seeded,
+    # 2010s-founded network-forms with no membership roll or single spokesperson -- but this
+    # machine's precipitating grievance is femicide (not legislation) and its diffusion pattern
+    # (unbroken annual reactivation, multi-country name-copying) differs from Idle No More's
+    # dormancy-then-revival cycle; see the DISTINCT FROM banner above.
+  - id: coupling:ni-una-menos-to-extinction-rebellion-network
+    target_id: machine:extinction-rebellion-network-class
+    kind: parallel_class
+    strength: 0.35
+    confidence: 0.3
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: session-3ac
+    # Structural resemblance in coordination architecture only (leaderless, forkable, "anyone
+    # adopting the framework may act in its name") -- XR's doctrinally engineered arrest-cascade
+    # theory of change has no counterpart in this machine's own founding materials; see the
+    # DISTINCT FROM banner above.
+
+# ---- Cross-era couplings (LM REQUIRES >=3; this card has 4) ----
+# P29 CHECK: every kind below is a CrossEraCouplingKind (§11.19/§11.20 distinction observed).
+# Cross-era ONLY because source.parent_machine=LM != target.parent_machine (MM/DM).
+# The two substrate_provision windows open at 2015 (this machine's own t_active_start), satisfying
+# §B.3.1's two-sided check against both targets (both targets' t_active_start <= 2015; both
+# t_active_end null). The two structural_homology windows are family (2c) -- non-co-liveness,
+# exempt from the two-sided check per the block comment above `class Coupling` in schema.py -- and
+# open at 2015 per the dispatch's own worked formula (start >= both endpoints' t_active_start).
+cross_era_couplings:
+
+  # 1. SUBSTRATE_PROVISION <- DM: X/Twitter Public Discourse Platform (ON DISK, day, 2006)
+  - id: cross_era:ni-una-menos-substrate-x-twitter
+    target_id: machine:x-twitter-public-discourse-2006
+    kind: substrate_provision
+    relation_direction: target_to_source   # §B.3.2 -- the ACTIVE party for substrate_provision is
+      # the PROVIDER, and here the provider (Twitter/X) is the TARGET.
+    path_type: technological
+    temporal_window: [2015, null]
+    strength: 0.8
+    confidence: 0.6
+    observable_signal: >
+      The movement's own founding cascade is directly documented and quantified: a single 8 May
+      2015 tweet by Marcela Ojeda scaled to roughly 958,000 hashtag mentions and a 200,000-person
+      march within weeks, and #NiUnaMenos was mentioned 516,000 times on the day of the march
+      alone. The platform's open trending/discovery mechanics were an unquestioned given the
+      organisers did not build or control; substitute path (broadcast press alone) does not
+      reproduce the same diffusion speed or scale. programmer_machine_id null per the Castells
+      substrate_provision rule.
+    programmer_machine_id: null
+    canon_flag: "[CANON-mechanism; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: session-3ac
+
+  # 2. SUBSTRATE_PROVISION <- DM: InfoSubstrate Social Platform (ON DISK, day, 1995)
+  - id: cross_era:ni-una-menos-substrate-social-platform
+    target_id: machine:info-substrate-social-platform-1995
+    kind: substrate_provision
+    relation_direction: target_to_source
+    path_type: technological
+    temporal_window: [2015, null]
+    strength: 0.6
+    confidence: 0.45
+    observable_signal: >
+      Distinct mechanism from #1 above: this is the EVENT-LOGISTICS layer. The founding 26 March
+      2015 reading marathon was promoted "on Facebook," and the Peru diffusion case is directly
+      documented running through the same layer: "the march's logistics were planned over Facebook
+      as tensions and frustrations about high levels of feminicide... increased." Neither event
+      would have coordinated dispersed participants at a specific place and time without this
+      layer. programmer_machine_id null per the Castells rule.
+    programmer_machine_id: null
+    canon_flag: "[CANON-mechanism; EXTRAP-strength]"
+    causal_kind: structural
+    wave_source: session-3ac
+
+  # 3. STRUCTURAL_HOMOLOGY <-> MM: WSPU Suffragettes UK (ON DISK, 1903-1917, DEAD)
+  - id: cross_era:ni-una-menos-homology-wspu
+    target_id: machine:wspu-suffragettes-uk-1903
+    kind: structural_homology
+    # Symmetric per schema (§B.3.2 / CrossEraCouplingKind docstring): no relation_direction.
+    path_type: corporeal
+    temporal_window: [2015, null]   # family (2c), non-co-liveness; window opens at THIS machine's
+      # own t_active_start per the dispatch's worked formula (start >= max of both t_active_start).
+      # WSPU died in 1917, so no concurrent-interaction kind could be authored here -- this is
+      # exactly the case the kind exists for.
+    strength: 0.5
+    confidence: 0.4
+    observable_signal: >
+      Both machines convert deliberate, embodied, public collective action (WSPU's window-breaking,
+      arson, and hunger strikes; this machine's marches, one-day strike, and green-pañuelo display)
+      into sustained media attention and, eventually, legislative concession -- without either
+      machine depending on, extracting from, or acting upon the other. No source fetched this
+      session documents any direct link between them; the resemblance is one of FORM, a century
+      apart, which is exactly what structural_homology names.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: session-3ac
+
+  # 4. STRUCTURAL_HOMOLOGY <-> DM: Stonewall Uprising -> ACT UP (ON DISK, day, 1969-live)
+  - id: cross_era:ni-una-menos-homology-stonewall-act-up
+    target_id: machine:stonewall-act-up-lgbt-1969
+    kind: structural_homology
+    path_type: corporeal
+    temporal_window: [2015, null]   # family (2c); start = max(1969, 2015) = 2015 per the same
+      # worked formula.
+    strength: 0.5
+    confidence: 0.4
+    observable_signal: >
+      Stonewall/ACT UP's own card names its mechanism as "bodies in the street, media-captured
+      confrontation... that produces membership, narrative visibility and, eventually,
+      legal-institutional change as raw throughput, not... a ratified legal status of its own" --
+      a near-exact structural match to this machine's own mechanism with a different precipitating
+      grievance and symbolic register. No source fetched this session documents a direct, dated
+      interaction between the two movements.
+    programmer_machine_id: null
+    canon_flag: "[EXTRAP]"
+    causal_kind: associational
+    wave_source: session-3ac
+
+# ---- §3.9 Lineage ----
+# Standalone instance card: no lineage chain (this is not a typology-break successor of any prior
+# card on disk).
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+lineage_substrate: technical_memory   # advisory (successor_of empty, §12.1.11 not triggered): the
+                                       # movement's continuity across a decade of annual
+                                       # reactivation, and its diffusion to a dozen-plus other
+                                       # countries, is NOT institutional (no charter, no continuous
+                                       # custody chain, no persistent office of its own) -- it is
+                                       # carried entirely by the inscribed, freely re-adoptable name,
+                                       # hashtag, march/strike repertoire and green-pañuelo symbol,
+                                       # re-internalized independently each year and in each new
+                                       # country by organisers outside the founding collective --
+                                       # Stiegler tertiary retention, exactly the LM-distinctive
+                                       # pattern §B.13 names
+proletarianization_risk: 0.15         # LOW: unlike machine:idle-no-more-canada-2012's 0.3 (a
+                                       # movement with a genuine 13-year dormancy gap before its
+                                       # 2026 revival), the sourced record here shows UNBROKEN annual
+                                       # re-internalization -- a 3 June commemoration every year
+                                       # since 2015, a second precipitating strike in 2016, and
+                                       # continued regional/international diffusion through 2018,
+                                       # with no comparable long quiet stretch. Not set lower because
+                                       # the telos_flow_contradiction and heretic_incubation tensions
+                                       # above document a real risk that the inscribed form
+                                       # fragments into locally incompatible offshoots rather than
+                                       # simply failing to be re-internalized at all
+
+# ---- §3.10 State variables ----
+state_variables:
+  - name: capture_resistance_index
+    value: 0.6
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-mechanism; EXTRAP-metric]"
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "This two groups of women who organized the #NiUnaMenos movement merged into one, comprising a total of 20 members.", confidence: 0.7}
+    wave_source: session-3ac
+    # MODERATE-HIGH: no dues, no office, no membership roll, and no single elected leadership --
+    # but not as high as machine:idle-no-more-canada-2012's 0.75, because unlike Idle No More's own
+    # explicit "no political organization speaks for [us]" disclaimer, this movement has a
+    # continuously identifiable founding collective and an official website, and its outcomes are
+    # increasingly entangled with formal state institutions it helped create (see the
+    # legitimacy_debt tension above), a real, if partial, capture vector Idle No More's card does
+    # not document to the same degree.
+
+  - name: self_organized_criticality_proximity
+    value: 0.75
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-mechanism; EXTRAP-metric]"
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "Between Ojeda's first tweet and the march, the hashtag was tweeted about 958,000.", confidence: 0.6}
+    wave_source: session-3ac
+    # HIGH: a single 8 May 2015 tweet scaled to roughly 958,000 hashtag mentions and a
+    # 200,000-person march within weeks -- set ABOVE machine:idle-no-more-canada-2012's 0.5 because
+    # the documented cascade here is faster and larger by the sources' own numbers, though still
+    # below machine:extinction-rebellion-network-class's 0.80 doctrinally-engineered posture: no
+    # source fetched this session documents an explicit mobilization-threshold theory of change in
+    # this movement's own founding materials -- the cascade reads as organic, not designed.
+
+  - name: divergence_index
+    value: 0.5
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-mechanism; EXTRAP-metric]"
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "The movement drifted from their original mission to combat violence against women and adopted abortion rights as a key issue in the movement.", confidence: 0.7}
+    wave_source: session-3ac
+    # MODERATE: documented internal contestation over both mission scope (the sourced telos drift
+    # toward abortion rights) and demand set (criticism over the Milagro Sala demand, and the
+    # movement's own acknowledged uncertainty about its LGBTQ+ position) -- set above
+    # machine:idle-no-more-canada-2012's 0.4 given the more extensively documented mission-scope
+    # drift here, but not extreme: the shared #NiUnaMenos hashtag and green-pañuelo symbol still
+    # hold most participants to one recognizable frame.
+
+  - name: liveness_temporal_coupling
+    value: 0.5
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 10
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.4
+    sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", confidence: 0.5}]
+    wave_source: session-3ac
+    # MODERATE: a march or a one-hour work-stoppage requires embodied co-presence at a specific
+    # time and place, but the hashtag-coordinated cascade and the multi-country diffusion pattern
+    # are partially time-distributable across a dispersed, multi-continent network -- comparable to
+    # machine:idle-no-more-canada-2012's 0.55.
+
+  - name: new_nature_density
+    value: 0.03
+    unit: normalized_index
+    normalization_range: [0.0, 1.0]
+    pearl_rung: observational
+    canon_flag: "[EXTRAP]"
+    confidence: 0.3
+    sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", confidence: 0.4}]
+    wave_source: session-3ac
+    # VERY LOW: unlike a rewilding or bioregional-restoration class card, this machine's output is
+    # political mobilization and legal/policy pressure, not the construction of new
+    # technologically-mediated regulatory regimes over the natural world; near-zero, matching
+    # machine:idle-no-more-canada-2012's identical reasoning for the same variable.
+
+  - name: mutual_intelligibility
+    value: 0.55
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    time_window: 5
+    pearl_rung: observational
+    canon_flag: "[CANON-mechanism; EXTRAP-metric]"
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "The transnational spread through the use of social media after the movement's birth in Argentina has allowed for different places to adapt to their local needs while maintaining a sense of solidarity.", confidence: 0.6}
+    wave_source: session-3ac
+    # MODERATE: the source's own framing is explicitly two-sided -- local adaptation is real (the
+    # heretic_incubation tension above) but a shared name, hashtag and green-pañuelo symbol still
+    # carries recognizable meaning across the roughly fifteen-plus countries documented above; set
+    # at the midpoint rather than high or low because the sourced record supports both readings
+    # simultaneously and does not resolve them.
+
+phase_snapshots:
+  # Snapshot 1: LM-Dawn founding / first-strike peak (2015-2016)
+  - id: snap:ni-una-menos-2015-2016-lm-dawn-founding-peak
+    era: LM
+    phase: dawn
+    year_range: [2015, 2016]
+    year_uncertainty: 1
+    regime: chaotic
+    state_variables:
+      - name: self_organized_criticality_proximity
+        value: 0.85
+        canon_flag: "[CANON-episode; EXTRAP-metric]"
+        confidence: 0.5
+        sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "#NiUnaMenos was mentioned 516,000 times that day.", confidence: 0.6}]
+        wave_source: session-3ac
+        # PEAK: 958,000 hashtag mentions between the triggering tweet and the march, and 516,000
+        # mentions on the march day alone, is the clearest cascade evidence on this card.
+      - name: capture_resistance_index
+        value: 0.65
+        canon_flag: "[CANON]"
+        confidence: 0.5
+        sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", confidence: 0.6}]
+        wave_source: session-3ac
+      - name: proletarianization_risk
+        value: 0.05
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", confidence: 0.4}]
+        wave_source: session-3ac
+        # VERY LOW: the founding collective was directly active and the repertoire was being
+        # originated, not yet re-internalized by anyone else.
+    class_agency_delta:
+      Ni-Una-Menos-founding-collective: 0.75
+      Lucia-Perez-family-and-Mar-del-Plata-organizers: 0.4
+      Argentine-federal-government-2015-16: 0.3
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 1
+    canon_flag: "[CANON-episode; EXTRAP-index]"
+    confidence: 0.5
+    sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", confidence: 0.7}]
+    wave_source: session-3ac
+
+  # Snapshot 2: LM-Dawn regional diffusion and institutionalization (2017-2026)
+  - id: snap:ni-una-menos-2017-2026-lm-dawn-diffusion-institutionalization
+    era: LM
+    phase: dawn
+    year_range: [2017, 2026]
+    year_uncertainty: 2
+    regime: chaotic
+    state_variables:
+      - name: self_organized_criticality_proximity
+        value: 0.4
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", confidence: 0.4}]
+        wave_source: session-3ac
+        # LOWER: the annual 3 June commemoration has become routinized rather than a sudden cascade
+        # event, though the 2020 abortion-law win and continued international diffusion (the 2018
+        # Orgasmarathon) show the form is still capable of real mobilization, not dormant.
+      - name: capture_resistance_index
+        value: 0.5
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", quoted_span: "The government also established the Ministry for Women, Gender, and Diversity.", confidence: 0.5}]
+        wave_source: session-3ac
+        # LOWER than the founding-peak snapshot: the new Ministry for Women, Gender, and Diversity
+        # and the Registry of Femicides are state institutions the movement's own outcomes now
+        # depend on, a real, if partial, capture vector -- see the legitimacy_debt tension above.
+      - name: proletarianization_risk
+        value: 0.2
+        canon_flag: "[EXTRAP]"
+        confidence: 0.35
+        sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", confidence: 0.4}]
+        wave_source: session-3ac
+        # RISING relative to the founding-peak snapshot, but still well below
+        # machine:idle-no-more-canada-2012's comparable-period value, because the annual
+        # reactivation here has never actually lapsed the way Idle No More's did.
+    class_agency_delta:
+      Ni-Una-Menos-2017-2026-diffused-collectives: 0.5
+      International-Womens-Strike-coalition: 0.4
+      Argentine-Ministry-for-Women-Gender-and-Diversity: 0.3
+    archetype_distribution:
+      continuation: 0.4
+      transformation: 0.35
+      collapse: 0.05
+      disciplined: 0.2
+    pace_layer_mismatch_stress: true
+    regime_fragility_counter: 2
+    canon_flag: "[CANON-episode; EXTRAP-index]"
+    confidence: 0.4
+    sources: [{author: "Wikipedia contributors", work: "Ni una menos", url: "https://en.wikipedia.org/wiki/Ni_una_menos", oldid: 1373805108, retrieved: "2026-09-10", snapshot_sha256: "40b66b39e8ca67502ff83185a0a8287f1f19110e9671ee7352369d5b58a25a82", confidence: 0.6}]
+    wave_source: session-3ac
+
+# ---- §3.11 Per-machine indices ----
+delanda_territorialization: 0.15      # VERY LOW: deliberately non-institutional and geographically
+                                       # dispersed, no fixed office or physical headquarters --
+                                       # matches machine:idle-no-more-canada-2012's identical
+                                       # reasoning
+delanda_coding: 0.4                   # MODERATE: a shared name, hashtag, and green-pañuelo symbol
+                                       # provide real shared coding, but the documented telos drift
+                                       # and the movement's own acknowledged uncertainty on adjacent
+                                       # issues (queer rights) show the coding is contested, not
+                                       # tightly fixed
+black_box_depth: 1                    # VERY SHALLOW: goals and tactics documented openly through an
+                                       # official website and public marches/strikes, not concealed
+purification_index: 0.15              # LOW: inseparably mixes gender-based-violence law, femicide
+                                       # data-collection policy, ceremonial/ritual practice (the
+                                       # green pañuelo, Miércoles Negro mourning dress), abortion-
+                                       # rights politics, and hashtag-media strategy
+double_click_error: false             # explicitly not a "just publish the femicide count and people
+                                       # will act" claim -- the movement insists on embodied, public,
+                                       # simultaneous enactment (the march, the one-hour stoppage) as
+                                       # necessary, not a transparent information transfer alone
+opp_strength: 0.55                    # MODERATE-HIGH: the "mass, visible, simultaneous mobilization
+                                       # forces legislative and institutional accountability" program
+                                       # is compelling and has demonstrated concrete delivered
+                                       # outputs (a femicide registry, a dedicated ministry, a
+                                       # national abortion law) -- set above
+                                       # machine:idle-no-more-canada-2012's 0.45, whose most concrete
+                                       # outcome was a single modest ceremonial meeting
+proletarianization_risk: 0.15         # see state_variables/lineage reasoning above
+
+# ---- §3.12 containment / dynamics ----
+place_id: null
+dynamics_model: abm                   # agent-based: dispersed local organisers across a dozen-plus
+                                       # countries, precipitating-case victims' families, national
+                                       # governments, and international allied movements (Poland's
+                                       # Black Protest) interact locally under shifting precipitating
+                                       # cases; no global telos or central planner drives the
+                                       # dynamics
+
+# ---- §3.13 Notable instances ----
+# class_card=false: no notable_instances section (this IS the named instance).
+
+# ---- §3.14 Embeddings (computed downstream) ----
+schema_version: "v0.1"
