@@ -1,0 +1,1029 @@
+# Machine Card — The Church of Jesus Christ of Latter-day Saints (Brigham Young / Salt Lake line)
+# Bucket: session 3.af, cluster §1.7.k ecclesiastical / spiritual-administration, sub-batch 2 of 3
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Class card: false | parent_machine: MM | class_parent_id: null
+#   INSTANCE card, not a class card (§12.1.12, relaxed 2026-09-10): no class card for "volunteer-
+#   missionary-and-tithing new religious movement" exists on disk in this corpus, so class_card is
+#   set false and class_parent_id left null per the relaxed rule rather than authoring a stub class
+#   card the dispatch explicitly forbids.
+#
+# WHY THE ID SAYS "salt-lake" (load-bearing; argued in full here per dispatch instruction). This
+#   card is NOT "the 1830 Latter Day Saint movement" as a whole. It is specifically the BRIGHAM
+#   YOUNG / SALT LAKE CITY line: the institution that today calls itself The Church of Jesus Christ
+#   of Latter-day Saints (LDS Church), headquartered in Salt Lake City, Utah, and led in unbroken
+#   succession from Brigham Young (1847) through the present First Presidency. [CANON] "For roughly
+#   six months after Smith's death, several people competed to take over his role, the leading
+#   contenders being Sidney Rigdon, Brigham Young, and James Strang. The majority of the Latter Day
+#   Saint movement elected to follow Young's leadership, which eventually resulted in the
+#   establishment of the Church of Jesus Christ of Latter-day Saints (LDS Church), but several
+#   smaller Latter Day Saint churches emerged from the succession crisis." [Wikipedia, Succession
+#   crisis (Latter Day Saints), retrieved 2026-09-11]. The 1844 crisis is real institutional
+#   fission, not noise this card can wave away, and the resulting bodies are NOT this card:
+#   - The COMMUNITY OF CHRIST (formerly the Reorganized Church of Jesus Christ of Latter Day
+#     Saints, RLDS), which followed Joseph Smith III and rejects plural marriage, temple endowment
+#     ordinances, and the LDS Church's post-1844 doctrinal development. On disk under its own name
+#     if a card is ever authored; NOT this card. See machine:community-of-christ if/when authored —
+#     not currently on disk (checked `ls data/01_raw/cards/`).
+#   - The STRANGITES (James Strang), BICKERTONITES (William Bickerton, "Church of Jesus Christ"),
+#     the TEMPLE LOT / HEDRICKITE church (Granville Hendrick), the CUTLERITES (Alpheus Cutler), and
+#     the 20th-century FUNDAMENTALIST LDS movement (John Y. Barlow and successors, itself later
+#     splitting into the FLDS Church, the Apostolic United Brethren, the Kingston Group, and others)
+#     — all descend from the same 1830 organisational origin and are NOT this card.
+#   This card argues `t_active_start: 1830` — the 6 April 1830 organisation at Fayette, New York —
+#   rather than 1847 (the Salt Lake arrival) or 1844 (Young's assumption of leadership), because the
+#   institution's own continuous legal-corporate identity, its scriptural canon (Book of Mormon,
+#   Doctrine and Covenants), and its priesthood-restoration claims are all dated to 1829-1830 and
+#   are carried forward unbroken by the Young line, which explicitly claims to BE the continuation
+#   of the 1830 church rather than a successor institution to it — unlike the RLDS/Community of
+#   Christ, which itself claims the same continuity claim from the other side of the 1844 fork.
+#   Per the §B.2 discrimination rule: none of the five break-dimensions clear the ≥2 threshold
+#   between 1830 and 1844/1847 for the SALT LAKE LINE specifically — input categories (convert
+#   baptism, priesthood ordination), substrate set, machine_type, and DeLanda coding are unchanged
+#   across Kirtland/Missouri/Nauvoo/Salt Lake; only the succession MECHANISM for supreme authority
+#   was contested in 1844 and then settled (in this line) on apostolic Quorum-of-the-Twelve
+#   succession under Young. This card therefore treats 1844 and the 1846-47 westward migration as
+#   PHASE TRANSITIONS within one continuing machine (see `phase_snapshots` below), not as a
+#   `successor_of` lineage break — `successor_of` is deliberately left unset. A card for the wider
+#   pre-1844 movement, or for the Community of Christ / other successor bodies, would be a
+#   DIFFERENT card and is not authored here.
+#
+# DASHBOARD ONE-LINE MACHINERY (per dispatch): a volunteer-missionary-and-tithing machine that
+#   converts a mandatory, self-financed, fixed-term full-time mission served by its own young
+#   members into sustained convert throughput; funds a centrally-held corporate endowment through a
+#   uniform 10% tithe enforced by a periodic worthiness interview; staffs its congregations with an
+#   unpaid lay priesthood organised in quorums; and routes every level of it through a
+#   hierarchically-appointed leadership under a First Presidency and Quorum of the Twelve. The
+#   tithing-settlement / temple-recommend worthiness interview — which couples money (full-tithe-
+#   payer status) directly to ritual eligibility (temple ordinance access) — is this card's most
+#   distinctive single coupling and is foregrounded in the outputs and Tensions below.
+#
+# SOURCING NOTE (this session): 23 Wikipedia articles pinned and snapshotted this session — The
+#   Church of Jesus Christ of Latter-day Saints, Joseph Smith, Brigham Young, Mormon pioneers,
+#   Missionary (LDS Church) [redirects to "Mormon missionary"], Missionary Training Center, Tithing
+#   in Mormonism, Temple recommend [redirects to "Temple (LDS Church)"], Ward (LDS Church), Stake
+#   (Latter Day Saints), Priesthood (Latter Day Saints), General Authority [resolves to "General
+#   authority"], Succession crisis (Latter Day Saints), Community of Christ, Book of Mormon,
+#   Welfare (LDS Church) [no such page — alternative title "Bishop's storehouse" resolved on first
+#   retry], FamilySearch, Ensign Peak Advisors, 1890 Manifesto, Mormonism and polygamy, Black people
+#   and Mormonism [search target "Blacks and the LDS Church"], First Vision, Official Declaration 2
+#   [resolves to "Black people and temple and priesthood policies (LDS Church)"]. All resolved
+#   within one retry; none required the Wayback fallback. Two print monographs (Bushman, Shipps)
+#   are cited with pin fields UNSET per guide §B.4.1 — no online identifier fetched this session —
+#   each with the specific claim it would ground recorded in its own `notes`. Every LDS-published
+#   membership, missionary, congregation, temple or convert-baptism figure below is attributed
+#   in-line as self-reported by the Church ("the Church reports…") per AUTHOR-COMMON.md, and where
+#   an independent estimate exists and differs — which for this body it systematically does — both
+#   figures are carried (see the `legibility_coverage` state variable and the description body's
+#   OVERVIEW AND FOUNDING / SELF-REPORTED VS INDEPENDENT MEMBERSHIP section).
+#
+# CONTESTED MATERIAL CARRIED AS DISPUTES, NOT RESOLVED (per AUTHOR-COMMON.md and guide §3):
+#   (1) THE FIRST VISION AND THE HISTORICITY OF JOSEPH SMITH'S FOUNDING REVELATION. The tradition's
+#   own account (two heavenly personages appearing to the 14-year-old Smith in 1820) is carried
+#   below as [CANON, tradition account]. Independent, sourced critical-scholarship material on the
+#   documented multiplicity and evolution of Smith's own written accounts (1832-1842) is carried
+#   alongside it, attributed, without adjudicating which account is historically accurate.
+#   (2) BOOK OF MORMON HISTORICITY. Not asserted or adjudicated; carried as the tradition's own
+#   scriptural claim, attributed as such throughout.
+#   (3) THE 1844 SUCCESSION CRISIS. Carried as competing claims (Rigdon, Young, Strang, Whitmer,
+#   Law, Wight, and later claimants), not as a settled contest with a predetermined "correct"
+#   winner — this card records that the Young/Twelve line prevailed institutionally and
+#   demographically, without asserting it was the only legitimate claim. See header argument above.
+#   (4) PLURAL MARRIAGE AND THE 1890 MANIFESTO'S COMPLETENESS. Carried factually: the practice, its
+#   theological basis, the federal campaign against it, the 1890 Manifesto, and the documented fact
+#   that plural marriages continued quietly after 1890 until a Second Manifesto in 1904 — without
+#   asserting the practice ended cleanly at any single date. See description body.
+#   (5) THE 1852-1978 PRIESTHOOD-AND-TEMPLE RACIAL RESTRICTION AND ITS 1978 REVOCATION. Carried
+#   factually and attributed, including the Church's own 2013 essay attributing the restriction's
+#   origin "more in racism than the will of God" and the fact that the restriction's scriptural
+#   justifications (Book of Abraham/Book of Moses "curse" passages) remain canonized text even
+#   after the practice ended — see the `zombie_load_bearing` Tension below.
+#
+# `destructive_interference` GAP (AUTHOR-COMMON.md steer — this cluster is made of this shape):
+#   THREE episodes considered and DECLINED, all carried into a single `coupling_divergence` Tension
+#   below, tagged `[STUB-coupling-kind-gap]`:
+#   (a) The 1838 Missouri "Extermination Order" (Governor Lilburn Boggs ordering Mormons
+#   "exterminated or driven from the state") and the associated Haun's Mill massacre and forced
+#   expulsion. Searched `ls data/01_raw/cards/` for a 19th-century Missouri state government card:
+#   NONE EXISTS. No coupling authored; endpoint would be "machine:lds-mormon-salt-lake-1830 <-> [no
+#   on-disk card for the 1838 Missouri state government]".
+#   (b) The 1857-58 Utah War (President Buchanan's dispatch of federal troops against Brigham
+#   Young's Utah Territory theodemocracy). Searched for a 19th-century U.S. federal government
+#   card: NONE EXISTS.
+#   (c) The 1862-1890 federal anti-polygamy campaign (Morrill Anti-Bigamy Act 1862, Edmunds Act
+#   1882, Edmunds-Tucker Act 1887 — which disincorporated the church and directed escheatment of
+#   its assets — culminating in the 1890 Manifesto). Same missing endpoint as (b).
+#   No coupling kind in either vocabulary names a contemporaneous state executing, expelling,
+#   disincorporating or escheating the assets of a religious body's institution while that
+#   institution continues operating (the family-2 inheritance kinds require the OLDER machine as
+#   antecedent and neither episode is a lineage relation; `hostile_inheritance` requires a
+#   cross-era, different-`parent_machine` relation and both would-be endpoints are MM-parented,
+#   19th-century, and the state apparatus in each case has no card at all, not merely the wrong
+#   kind). Reported to the supervisor per AUTHOR-COMMON's instruction, with both endpoint ids named
+#   in each sub-case above.
+#
+# Authored: 2026-09-11
+
+# ---- §3.1 identity / metadata ----
+id: machine:lds-mormon-salt-lake-1830
+name: "The Church of Jesus Christ of Latter-day Saints — Brigham Young / Salt Lake Line"
+
+description: |
+  DISTINCT FROM machine:jehovahs-witnesses-watch-tower-1879 [MM, session sibling, being authored in
+  parallel RIGHT NOW — NOT on disk; checked `ls data/01_raw/cards/`, absent]. This is the sharpest
+  banner on this card. Both machines are 19th-century American new religious movements running
+  global door-to-door proselytising; the difference is the *organ*. This machine runs a FIXED-TERM,
+  SELF-FINANCED, FULL-TIME mission served by YOUNG MEMBERS trained in dedicated centres (three to
+  nine weeks at a Missionary Training Center before deployment), for a fixed 24-month term (men) or
+  18-month term (women), followed by a LIFETIME of unpaid lay-priesthood service back in the home
+  ward and a MANDATORY 10% tithe gated by a periodic WORTHINESS INTERVIEW that controls access to
+  the machine's own most sacred ritual spaces (the temple recommend). The Watch Tower machine, per
+  this cluster's own dispatch brief, runs continuous, lifelong, hours-reported field ministry by
+  the WHOLE baptised membership (not a youth-cohort mission corps), financed by undesignated
+  voluntary donation with NO tithe and NO worthiness-interview gate, organised around a centrally-
+  authored print-publication throughput rather than a missionary-training-center pipeline. Where
+  this machine's admission-to-full-membership track runs through a discrete, dateable, trained
+  MISSION, the Watch Tower's runs through UNBOUNDED ongoing participation with no terminal
+  credential. This machine's worthiness-interview/tithe coupling has no analogue on the Watch Tower
+  side at all — there is no tithe to be worthy of.
+
+  DISTINCT FROM machine:quaker-society-1648 [MM, on disk, 1648-live]. What this machine has that
+  the Quaker meeting structurally refuses: a HIERARCHICAL, APPOINTED PRIESTHOOD (ordained male
+  members organised into quorums under keys-holding presidencies, culminating in a First
+  Presidency and Quorum of the Twelve Apostles who exercise both ecclesiastical and administrative
+  authority) and a CENTRALISED FINANCIAL ORGAN (a uniform mandatory tithe, collected and audited
+  through an annual tithing-settlement interview, feeding a centrally-managed corporate investment
+  endowment — Ensign Peak Advisors, SEC-documented at growing from $7 billion to approximately
+  $37.8 billion between 1997 and 2019 alone). [CANON] "The president heads a hierarchical
+  structure descending from areas to stakes and wards. At the local and regional levels, the
+  church has a volunteer clergy, and wards are led by bishops." [Wikipedia, The Church of Jesus
+  Christ of Latter-day Saints, retrieved 2026-09-11]. The Quaker meeting's unprogrammed worship,
+  absence of any ordained clergy at all, and consensus-based (not keys-and-hierarchy-based)
+  discernment stand in direct structural contrast — this machine has never, at any point in its
+  history, operated without a vertically keyed priesthood chain of command, even where (as at the
+  local ward level) that priesthood is unpaid.
+
+  DISTINCT FROM machine:jesuit-society-of-jesus-1540 [MM, on disk, 1540-live]. Both machines are
+  centrally organised institutions that convert members into a dispatched missionary corps, which
+  makes the contrast in HOW they do it especially sharp. The Society of Jesus trains a small,
+  VOWED, professionally formed corps (years of Ignatian formation, final vows, a lifetime
+  commitment) and deploys it selectively; this machine instead runs its ENTIRE ELIGIBLE YOUNG
+  MEMBERSHIP through a brief, standardised pipeline — three to nine weeks of doctrine and
+  proselyting-method training, sometimes with a language component — before deploying missionaries
+  in the tens of thousands simultaneously: [CANON] "The LDS Church is one of the most active
+  modern practitioners of missionary work, reporting that it had 88,500 full-time missionaries
+  worldwide in 2026." [SELF-REPORTED by the Church, Wikipedia, Mormon missionary, retrieved
+  2026-09-11]. A Jesuit's missionary vocation is a permanent professional identity; this machine's
+  missionary status is a two-year (or 18-month) LIFE-STAGE ASSIGNMENT most members complete once,
+  in their late teens or early twenties, self-financed at an EQUALISED flat monthly rate rather
+  than the Jesuits' order-funded model: [CANON] "In 1990, a new program was introduced to equalize
+  the financial responsibility for each missionary and his or her family. Now, all young
+  missionaries pay a flat monthly rate which is then redistributed according to regional costs of
+  living." [Wikipedia, Mormon missionary, retrieved 2026-09-11] — a mass short-term lay mission
+  against the Jesuits' trained, vowed, centrally-dispatched professional missionary corps.
+
+  DISTINCT FROM machine:roman-catholic-church-tridentine-1545 [MM, on disk, 1545-live]. This
+  machine's own founding doctrine explicitly denies the Catholic Church's central legitimating
+  claim — unbroken apostolic succession of priesthood authority — and asserts that authority was
+  lost entirely and had to be RESTORED by direct revelation to Joseph Smith rather than inherited:
+  [CANON] "The faith itself views other modern Christian faiths as having departed from true
+  Christianity by way of a general apostasy and maintains that it is a restoration of 1st-century
+  Christianity and the only true and authorized Christian church." [Wikipedia, The Church of Jesus
+  Christ of Latter-day Saints, retrieved 2026-09-11]. And more specifically: [CANON] "The LDS
+  Church teaches that, subsequent to the death of Jesus and his original apostles, his church,
+  along with the authority to act in Jesus Christ's name and the church's attendant spiritual
+  gifts, were lost, due to a combination of external persecutions and internal heresies. The
+  'Restoration' ... refers to a return of the authentic priesthood power, spiritual gifts,
+  ordinances, living prophets and revelation of the primitive Church of Christ." [Wikipedia, The
+  Church of Jesus Christ of Latter-day Saints, retrieved 2026-09-11]. This is the sourced basis for
+  the `rival_of` coupling authored below — a documented, doctrinally load-bearing rivalry-of-design
+  claim, not a thematic resemblance.
+
+  OVERVIEW AND FOUNDING (1830, argued in full in the header comment). [CANON] "Founded during the
+  Second Great Awakening, the church is headquartered in Salt Lake City, Utah, United States, and
+  has established congregations and built temples worldwide." [Wikipedia, The Church of Jesus
+  Christ of Latter-day Saints, retrieved 2026-09-11]. The precipitating claim, per the tradition's
+  own account (header comment dispute 1): [CANON, tradition account] "He also introduced the
+  church to a full accounting of his First Vision, in which he claimed that two heavenly
+  'personages' appeared to him at age 14. This vision would come to be regarded by the LDS Church
+  as the most important event in human history since the resurrection of Jesus." [Wikipedia,
+  Joseph Smith, retrieved 2026-09-11]. The critical-scholarship complication, carried alongside
+  without resolving it: [CANON] "Smith wrote several accounts of the vision between 1832 and 1842,
+  two of which were published in his lifetime. Consistency of the accounts is a subject of debate,
+  whether variations are indicators of significant shifts in Smith's theology or are simply
+  changing emphasis of minor details." [Wikipedia, First Vision, retrieved 2026-09-11]. Early
+  persecution and forced relocation (Kirtland, Ohio; Independence and Far West, Missouri; Nauvoo,
+  Illinois) culminated in Smith's 1844 killing by a mob in Carthage, Illinois, and the succession
+  crisis this card's title is designed to date around (header comment argument): [CANON] "For
+  roughly six months after Smith's death, several people competed to take over his role, the
+  leading contenders being Sidney Rigdon, Brigham Young, and James Strang." [Wikipedia, Succession
+  crisis (Latter Day Saints), retrieved 2026-09-11]. Young's Quorum of the Twelve claimed
+  succession of priesthood keys and led the 1846-47 westward exodus: [CANON] "Brigham Young led
+  his followers, later called the Mormon pioneers, westward to Nebraska and then in 1847 on to
+  what later became the Utah Territory ... Around 80,000 settlers arrived between 1847 and 1869."
+  [Wikipedia, The Church of Jesus Christ of Latter-day Saints, retrieved 2026-09-11].
+
+  THE MISSIONARY MACHINERY — THE MACHINE'S SINGLE ADMISSION-AND-EXPANSION MECHANISM. Missionary
+  service is the machine's central engine of convert throughput, structured around a fixed term,
+  self-financing, and dedicated training infrastructure: [CANON] "All able-bodied LDS young men
+  are expected to serve a two-year, full-time proselytizing mission. Missionaries do not choose
+  where they serve or the language in which they will proselytize, and are expected to fund their
+  missions themselves or with the aid of their families ... Unmarried women between the ages of 18
+  and 29 may also serve as missionaries, generally for a term of 18 months." [Wikipedia, Mormon
+  missionary, retrieved 2026-09-11]. The training apparatus: [CANON] "At the beginning of their
+  service, missionaries usually spend 3 to 9 weeks at an MTC where they receive training in
+  doctrine, conduct, proselyting methods, and, when required, a new language ... Missionaries
+  serve in 150 countries teaching in 60 different languages around the world." [Wikipedia,
+  Missionary Training Center, retrieved 2026-09-11]. The self-financing model was itself
+  redesigned in 1990 into an EQUALISED flat-rate system, quoted in full in the Jesuit banner above
+  — a coordination technology that directly grounds the `coordination_yield_index` state variable
+  below. Missionaries are, distinctively, exempt from the very tithe that funds the rest of the
+  machine while they serve: [CANON] "Full-time missionaries, however, are not expected to pay
+  tithing as they are usually paying to be a missionary." [Wikipedia, The Church of Jesus Christ
+  of Latter-day Saints, retrieved 2026-09-11].
+
+  THE TITHE AND THE WORTHINESS-INTERVIEW GATE — THE MACHINE'S MOST DISTINCTIVE COUPLING. Every
+  member, not only missionaries, is expected to tithe ten percent of income: [CANON] "The LDS
+  Church today teaches that tithing is ten percent of one's annual income. It is left to each
+  member to determine what constitutes 'income'." [Wikipedia, Tithing in Mormonism, retrieved
+  2026-09-11]. Compliance is tracked through an annual interview, a direct institutional
+  descendant of 19th-century practice: [CANON] "Today, the bishop or branch president schedules an
+  annual tithing declaration meeting with each member of his ward or branch. In the interview,
+  church members declare their status as tithe-payers, and the leader records this on the church
+  records." [Wikipedia, Tithing in Mormonism, retrieved 2026-09-11]. The coupling of money to
+  ritual eligibility this card foregrounds is explicit and documented, not inferred: [CANON]
+  "Tithes play a role in the eligibility interviews for a temple recommend which is a required
+  document to participate in temple rites. One's status as a tithe payer has been listed as a
+  standard of temple worthiness since the Nauvoo Temple period. As of 2023 the church's General
+  Handbook requires bishops who interview members for temple recommends to ask members if they are
+  currently full tithe payers." [Wikipedia, Tithing in Mormonism, retrieved 2026-09-11]. The
+  recommend interview itself: [CANON] "To enter the temple, an individual must be baptized, and
+  after one year, may seek a temple recommend, which authorizes admission to the temple. The
+  person is interviewed by their bishop, during which the candidate is asked a series of questions
+  to determine worthiness to enter the temple ... Most recommends are valid for two years."
+  [Wikipedia, Temple (LDS Church), retrieved 2026-09-11]. Aggregate tithing revenue is
+  self-reported and contested: [SELF-REPORTED-adjacent, independent estimate] "The LDS Church was
+  estimated to have received tithing donations totaling between $7 billion and $33 billion USD in
+  the year 2012 (equivalent to $9.8 billion to $46.3 billion in 2025)." [Wikipedia, Tithing in
+  Mormonism, retrieved 2026-09-11] — no single official figure is published by the Church itself,
+  so this range is an outside estimate, carried as such rather than as a Church-reported number.
+
+  THE CORPORATE ENDOWMENT — ENSIGN PEAK ADVISORS AND THE 2023 SEC SETTLEMENT. Tithing funds a
+  reserve investment vehicle that grew far beyond public knowledge until a 2019 whistleblower
+  complaint and a 2023 SEC enforcement action: [CANON] "As of 2019, EP's holdings purportedly
+  totaled $100 billion, including $40 billion-worth of U.S. stock." [Wikipedia, Ensign Peak
+  Advisors, retrieved 2026-09-11]. The SEC's own findings, attributed to the regulator rather than
+  asserted as this card's own claim: [CANON] "The SEC found that Ensign Peak and the church's
+  portfolio had increased in value from $7 billion to approximately $37.8 billion ... As a result
+  of these charges, the SEC penalized Ensign Peak $4 million and the LDS Church $1 million."
+  [Wikipedia, Ensign Peak Advisors, retrieved 2026-09-11]. Ongoing member lawsuits alleging the
+  funds were not used as represented to donors were largely dismissed on procedural grounds rather
+  than resolved on the merits: [CANON] "The combined suit was dismissed with prejudice in April
+  2025 by a federal judge, who ruled that the plaintiffs had exceeded the statute of limitations
+  and had failed to meet the legal standard for fraud." [Wikipedia, Ensign Peak Advisors, retrieved
+  2026-09-11] — this is the direct evidentiary basis for the `legitimacy_debt` Tension below.
+
+  THE PRIESTHOOD, QUORUMS AND THE HIERARCHY — WARD, STAKE, GENERAL AUTHORITY. Local congregations
+  are staffed entirely by unpaid lay members holding priesthood office: [CANON] "Local leadership
+  is not paid, and is expected to tithe as well." [Wikipedia, The Church of Jesus Christ of
+  Latter-day Saints, retrieved 2026-09-11]. The territorial hierarchy: wards (local congregations,
+  led by an unpaid bishop) nest within stakes (regional groupings), which report up through areas
+  to the church-wide leadership. [CANON] "Priesthood is structured as a vertical hierarchy with a
+  clear chain of command. At each level in the hierarchy, the priesthood is organized by quorums,
+  led by a presidency, which usually consists of a president and two counselors." [Wikipedia,
+  Priesthood (Latter Day Saints), retrieved 2026-09-11]. Priesthood keys — the right to DIRECT the
+  use of priesthood power, distinct from holding the power itself — is what makes the hierarchy
+  cohere: [CANON] "The President of the Church holds the keys necessary for governing the entire
+  Church. His counselors in the First Presidency and the Quorum of the Twelve Apostles also hold
+  the keys of the kingdom and operate under the President's direction." [Wikipedia, Priesthood
+  (Latter Day Saints), retrieved 2026-09-11]. At the top, general authorities work full-time and
+  are compensated from church funds, a distinct arrangement from the unpaid ward/stake tier:
+  [CANON] "General authorities, general officers and mission presidents work full-time for the
+  church, and typically receive stipends from church funds or investments." [Wikipedia, The Church
+  of Jesus Christ of Latter-day Saints, retrieved 2026-09-11]. Priesthood eligibility has itself
+  been a contested gate historically (header comment dispute 5, below); women are not ordained to
+  priesthood office at all, in any period covered by this card: [CANON] "Women are not ordained to
+  the priesthood but occupy leadership roles in some church organizations." [Wikipedia, The Church
+  of Jesus Christ of Latter-day Saints, retrieved 2026-09-11].
+
+  THE 1852-1978 PRIESTHOOD-AND-TEMPLE RACIAL RESTRICTION AND ITS REVOCATION (header comment dispute
+  5, carried factually). [CANON] "From 1852 to 1978, temple and priesthood policies in the Church
+  of Jesus Christ of Latter-day Saints (LDS Church) prohibited both black women and men from
+  temple ordinances and ordination in the all-male priesthood. In 1978, the church's highest
+  governing body, the First Presidency, declared in the 'Official Declaration 2' statement, that
+  the restriction had been lifted." [Wikipedia, Black people and temple and priesthood policies
+  (LDS Church), retrieved 2026-09-11]. The Church's own more recent accounting of the restriction's
+  origin: [CANON] "In 2013, the church published an essay which said that the ban had its roots
+  more in racism than the will of God." [Wikipedia, Black people and temple and priesthood
+  policies (LDS Church), retrieved 2026-09-11] — carried alongside the fact that the scriptural
+  passages historically cited to justify the restriction remain part of the canonized text; this is
+  the direct basis for the `zombie_load_bearing` Tension below.
+
+  PLURAL MARRIAGE AND THE 1890 MANIFESTO (header comment dispute 4, carried factually, not
+  resolved). [CANON] "Issued by church president Wilford Woodruff in September 1890, the Manifesto
+  was a response to mounting anti-polygamy pressure from the United States Congress, which by 1890
+  had disincorporated the church, escheated its assets to the U.S. federal government, and
+  imprisoned many prominent polygamist Mormons." [Wikipedia, 1890 Manifesto, retrieved 2026-09-11].
+  The Manifesto's incompleteness is itself documented, not this card's inference: [CANON]
+  "Nevertheless, even after the Manifesto, the church quietly continued to perform a small number
+  of plural marriages in the United States, Mexico, and Canada, thus necessitating a Second
+  Manifesto during U.S. congressional hearings in 1904." [Wikipedia, 1890 Manifesto, retrieved
+  2026-09-11]. This episode, and the federal campaign that produced it (Morrill 1862, Edmunds 1882,
+  Edmunds-Tucker 1887), is one of the three declined-coupling episodes in the header comment.
+
+  WELFARE, THE BISHOPS' STOREHOUSE, AND FAMILYSEARCH. A parallel non-tithing charitable channel
+  (fast offerings, a separate voluntary monthly fast-day donation) funds a distinct welfare
+  apparatus: [CANON] "Most of the goods in the storehouse are purchased with fast offering funds
+  or produced on church-owned agricultural property ... As of January 2010 there are 138 bishops'
+  storehouses in operation." [Wikipedia, Bishop's storehouse, retrieved 2026-09-11]. The machine
+  also operates the world's largest genealogical apparatus, built originally to serve its own
+  proxy-temple-ordinance theology but since opened to the public and, distinctively, PARTNERED
+  WITH COMMERCIAL DM-era genealogy platforms: [CANON] "In February 2014, FamilySearch announced
+  partnerships with Ancestry.com, findmypast and MyHeritage, which includes sharing massive
+  amounts of their databases with those companies, and members of the church receiving free
+  subscriptions with these companies." [Wikipedia, FamilySearch, retrieved 2026-09-11]. FamilySearch
+  also independently adopted the same open-source wiki software Wikipedia runs on for its own
+  research wiki: [CANON] "The first version of the wiki was built on the Plone wiki software
+  product, but it was soon discovered that MediaWiki software was much more suitable, so in
+  January 2008 it was moved to the MediaWiki platform." [Wikipedia, FamilySearch, retrieved
+  2026-09-11] — the direct evidentiary basis for the `structural_homology` cross-era coupling
+  authored below.
+
+  SELF-REPORTED VS INDEPENDENT MEMBERSHIP (per AUTHOR-COMMON.md — carry both, never pick one).
+  [SELF-REPORTED by the Church] "According to the church, as of 2024, it had more than 17.5
+  million members, of which more than 6.8 million live in the United States. The church also
+  reports more than 109,000 volunteer missionaries and more than 200 dedicated temples."
+  [Wikipedia, The Church of Jesus Christ of Latter-day Saints, retrieved 2026-09-11]. The Church
+  does not publish activity/attendance figures at all, and independent researcher estimates run
+  far below the self-reported roll: [CANON, independent estimate] "The LDS Church does not
+  release official statistics on church activity, but it is likely that approximately 40 percent
+  of its recorded membership in the U.S. and 30 percent worldwide regularly attend weekly Sunday
+  worship services. A 2016 survey found a majority (54%) of millennials raised in the church had
+  disaffiliated." [Wikipedia, The Church of Jesus Christ of Latter-day Saints, retrieved
+  2026-09-11]. A separate, independently-conducted national survey found still lower
+  self-identification: [CANON, independent estimate] "The 2012 Pew Forum on Religion & Public Life
+  survey, conducted by Princeton Survey Research Associates International, found that
+  approximately 2 percent of the U.S. adult population self-identified as Mormon." [Wikipedia, The
+  Church of Jesus Christ of Latter-day Saints, retrieved 2026-09-11]. This card's
+  `legibility_coverage` state variable is set from the independent activity-rate estimate, not the
+  self-reported roll, per AUTHOR-COMMON's instruction not to present a self-reported roll count as
+  a count of practising members.
+
+  # DECLINED COUPLINGS (destructive-interference gap — see header comment for full argument)
+  Three episodes — the 1838 Missouri Extermination Order and associated violence, the 1857-58 Utah
+  War, and the 1862-1890 federal anti-polygamy campaign culminating in the 1890 Manifesto — were
+  each considered against a would-be 19th-century Missouri-state or U.S.-federal-government
+  endpoint. NEITHER ENDPOINT EXISTS ON DISK (checked `ls data/01_raw/cards/`; no 19th-century
+  Missouri state government card and no 19th-century U.S. federal government card). No coupling
+  kind in either vocabulary names a contemporaneous state executing an extermination order against,
+  militarily besieging, or disincorporating-and-escheating the assets of a religious institution
+  while that institution continues to operate — `hostile_inheritance` requires a cross-era,
+  different-`parent_machine` relation that does not apply here (both would-be endpoints are
+  19th-century and MM-parented), and no family-2 inheritance kind applies because neither episode
+  is a lineage relation. No coupling is authored for any of the three episodes; all three are
+  carried into the `coupling_divergence` Tension below, tagged `[STUB-coupling-kind-gap]`. Reported
+  to the supervisor per AUTHOR-COMMON's instruction, with endpoints named individually in the
+  header comment.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM throughout, carrying no cross-era floor (unlike DM ≥1 / LM
+  ≥3 per guide §B.3). One edge is authored below (`structural_homology` to `machine:wikipedia-2001`,
+  grounded specifically in FamilySearch's own documented 2008 migration to the MediaWiki platform
+  and its volunteer-indexer crowdsourcing model, not reused reflexively from a session sibling's
+  target). The remaining pre-flighted DM/LM candidates are worked and declined individually,
+  matching this session's explicit steer against reaching reflexively for high-degree sinks:
+  (1) `machine:mutual-aid-network-scale-class` [LM, on disk]: the bishops'-storehouse welfare
+  apparatus is a plausible structural analogue (as the session-sibling Khalsa card already argues
+  for its own langar network), but this session did not fetch sourcing specific enough to ground a
+  SEPARATE edge on the same high-degree target beyond the FamilySearch/Wikipedia homology already
+  authored; declined per this session's steer against reflexive reuse of that sink. (2)
+  `machine:info-substrate-social-platform-1995`, `machine:meta-social-media-platform-2004`,
+  `machine:youtube-video-platform-2005` [DM, all on disk]: missionaries and members plainly use
+  social platforms for proselytising and RootsTech/FamilySearch promotion today, but no source
+  fetched this session documents the mechanism at the specificity this corpus requires; declined.
+  (3) `machine:eu-gdpr-regulatory-apparatus-2018` [DM, on disk]: no documented mechanism connecting
+  this machine to EU data-protection regulation, despite FamilySearch holding EU citizens' genealogical
+  data; declined for want of a sourced episode. (4) `machine:lazarus-group-north-korean-apt-class`
+  [DM, on disk]: no documented relation; declined. (5) `machine:indian-aanganwadi-childcare-1975`,
+  `machine:community-radio-india-class`, `machine:swadeshi-postdevelopment-india-class` [DM/LM,
+  all on disk]: India-specific institutions with no documented mechanism connecting them to this
+  machine; declined without reaching for them reflexively. (6)
+  `machine:university-open-knowledge-LM-EXTRAP` [LM, on disk]: no documented mechanism; declined.
+  (7) `machine:decentralized-identity-protocol-class`, `machine:indigenous-data-sovereignty-class`
+  [LM, both on disk]: FamilySearch's genealogical-identity database is thematically adjacent to
+  both, but no source fetched this session documents a specific interaction (technical dependency,
+  data-sharing agreement, or governance dispute) as opposed to a topical resemblance; declined.
+
+  ## Tensions
+  - kind: heretic_incubation
+    counterparty: "the 1844 successor bodies (Community of Christ/RLDS, Strangites, Bickertonites,
+      the Temple Lot/Hedrickite church, the Cutlerites, and the later 20th-century Mormon
+      fundamentalist movement) — none currently on disk as separate cards"
+    claim: This machine's own succession mechanism (Quorum-of-the-Twelve apostolic succession under
+      Brigham Young) was one of at least six competing claims made within months of Joseph Smith's
+      1844 death, several of which formed permanent rival denominations that persist to the present
+      and each claim direct continuity from the same 1830 founding this card also claims — the
+      machine's own admission mechanism (baptism into "the only true and authorized Christian
+      church") has had live, standing, unresolved rivals since before Utah settlement even began.
+    rupture_signal: A documented formal doctrinal reconciliation, merger, or mutual recognition of
+      priesthood authority between the LDS Church and Community of Christ (or another 1844
+      successor body), as opposed to the current pattern of parallel, non-recognising institutional
+      continuity.
+    phase: resolved
+  - kind: legitimacy_debt
+    counterparty: "the Church's own tithe-paying membership"
+    claim: The temple recommend interview conditions access to salvation-necessary ordinances
+      (the endowment, celestial marriage sealing) on documented full-tithe-payer status, coupling
+      economic compliance directly to soteriological standing — a distinctly money-gated authority
+      the Church draws legitimacy from precisely while member lawsuits (2019-2025) alleged the
+      tithing-funded Ensign Peak endowment was not used as represented to donors, and the SEC
+      itself found the Church's own investment manager had for over twenty years used shell
+      companies specifically to avoid disclosing the endowment's size.
+    rupture_signal: A court ruling or independent audit reaching the MERITS of a financial-
+      disclosure or fraud claim against the Church's tithing/endowment practices (as opposed to the
+      documented 2025 dismissal on statute-of-limitations and pleading-standard grounds without
+      reaching the merits).
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: "the 19th-century Missouri state government (1838) and the 19th-century U.S.
+      federal government (1857-1890) — neither has an on-disk card"
+    claim: This machine's founding-era relation to American state power was adversarial and
+      near-existential (an executive extermination order, a federal military expedition, and a
+      disincorporation-and-escheatment campaign), for which no coupling kind exists in either
+      vocabulary [STUB-coupling-kind-gap]; by the 20th-21st century the same machine had become a
+      conspicuously state-legitimated institution — an SEC-regulated investment manager, a
+      federally tax-exempt nonprofit, headquartered in a state (Utah) it once had to be militarily
+      compelled to accept federal governance over. The founding premise of the relation (persecuted
+      outsider versus sovereign) inverted into voluntary regulatory participation without the
+      inversion ever being restated as a formal coupling for want of a kind.
+    rupture_signal: A formal Church or U.S. government acknowledgment (a joint historical marker,
+      an official apology, a documented reconciliation statement) directly linking the 1838-1890
+      persecution episodes to the Church's present-day regulatory-compliance posture, as opposed
+      to the current pattern of the two facts sitting undiscussed side by side in the historical
+      and SEC-enforcement record respectively.
+    rupture_signal_note: "(kept as a single combined signal across the three declined episodes,
+      matching how they are carried together in the DECLINED COUPLINGS prose above)"
+    phase: latent
+  - kind: zombie_load_bearing
+    counterparty: "the pre-1978 priesthood-and-temple racial restriction's doctrinal scaffolding
+      (Book of Abraham 'curse of Ham/Cain' lineage passages) — an internal canonized-scripture
+      artifact of this machine itself, not a separate machine; no dedicated card"
+    claim: The Church's own 2013 essay disavows the DOCTRINAL EXPLANATION for the 1852-1978
+      priesthood-and-temple racial restriction, attributing its origin "more in racism than the
+      will of God" — but the canonized scriptural text historically cited to justify the
+      restriction (Book of Abraham and Book of Moses lineage-curse passages) remains part of the
+      Church's open scriptural canon unchanged, a doctrinal structure whose institutional PRACTICE
+      has been zeroed out (Official Declaration 2, 1978) while its textual scaffolding persists,
+      uncanonically-repudiated but also unremoved.
+    rupture_signal: A formal canonical action (a General Conference vote, a further Official
+      Declaration) removing or materially re-annotating the specific lineage-curse passages
+      historically cited for the restriction, as opposed to the 2013 essay's disavowal of the
+      EXPLANATION while leaving the underlying canonized text itself untouched.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3af-1.7.k
+canon_flag: '[CANON-framing; EXTRAP-threshold]'
+sources:
+  - {author: "Wikipedia contributors", work: "The Church of Jesus Christ of Latter-day Saints", url: "https://en.wikipedia.org/wiki/The_Church_of_Jesus_Christ_of_Latter-day_Saints", oldid: 1374041093, retrieved: "2026-09-11", snapshot_sha256: "0515fabef6326d17d5f69791b3d3b219cbbbeca5bc589aba30081be59a12290a", confidence: 0.8}
+  - {author: "Wikipedia contributors", work: "Joseph Smith", url: "https://en.wikipedia.org/wiki/Joseph_Smith", oldid: 1372902116, retrieved: "2026-09-11", snapshot_sha256: "08fe52bb2444317702c93af47772aec034d0470b36d499dc7cd26c285ad9edfe", confidence: 0.8}
+  - {author: "Wikipedia contributors", work: "Brigham Young", url: "https://en.wikipedia.org/wiki/Brigham_Young", oldid: 1373948373, retrieved: "2026-09-11", snapshot_sha256: "8addb3a67d7c32bc4e8295f18acdfff1ede7ebd27a64f0e0d8756ea911256a36", confidence: 0.8}
+  - {author: "Wikipedia contributors", work: "Mormon missionary", url: "https://en.wikipedia.org/wiki/Mormon_missionary", oldid: 1371330588, retrieved: "2026-09-11", snapshot_sha256: "6d7b4d488cb82a2eab5512a5fbbf275a75edf23422ef52da0df4d767ab9a3a77", confidence: 0.78}
+  - {author: "Wikipedia contributors", work: "Missionary Training Center", url: "https://en.wikipedia.org/wiki/Missionary_Training_Center", oldid: 1364616103, retrieved: "2026-09-11", snapshot_sha256: "c184d2358b2887ace7c1e1c252f32ebd4acd0af0de8910dc11741ff526fa9eb4", confidence: 0.75}
+  - {author: "Wikipedia contributors", work: "Tithing in Mormonism", url: "https://en.wikipedia.org/wiki/Tithing_in_Mormonism", oldid: 1338568774, retrieved: "2026-09-11", snapshot_sha256: "3489bdc3db4560347e803d2d6ece74ef5d1f6f2642e89571a12748a260f6b99a", confidence: 0.78}
+  - {author: "Wikipedia contributors", work: "Temple (LDS Church)", url: "https://en.wikipedia.org/wiki/Temple_(LDS_Church)", oldid: 1368833339, retrieved: "2026-09-11", snapshot_sha256: "734b3a5487f7db9054fa1a5363db3dc496f732121770def8666cc29870ad0894", confidence: 0.78}
+  - {author: "Wikipedia contributors", work: "Priesthood (Latter Day Saints)", url: "https://en.wikipedia.org/wiki/Priesthood_(Latter_Day_Saints)", oldid: 1362432862, retrieved: "2026-09-11", snapshot_sha256: "c465eca64630ec5393e1509e937408b6094ca11f5389fa0b6820f358371ea88b", confidence: 0.75}
+  - {author: "Wikipedia contributors", work: "Ensign Peak Advisors", url: "https://en.wikipedia.org/wiki/Ensign_Peak_Advisors", oldid: 1369754425, retrieved: "2026-09-11", snapshot_sha256: "75b845d442297ba1b2932ddabcaba955f6bf3d3b64dcc9e73bfbb8f1ac9f5b20", confidence: 0.75}
+  - {author: "Wikipedia contributors", work: "Black people and temple and priesthood policies (LDS Church)", url: "https://en.wikipedia.org/wiki/Black_people_and_temple_and_priesthood_policies_(LDS_Church)", oldid: 1373604072, retrieved: "2026-09-11", snapshot_sha256: "a3bf5292905933bb7e05cd39a45bb8cbae1d7aa23611484f61a6484be4cd4c79", confidence: 0.78}
+  - {author: "Richard Lyman Bushman", work: "Joseph Smith: Rough Stone Rolling", year: 2005, notes: "Print monograph (New York: Knopf). No online identifier fetched this session; standard scholarly biography, cited for the historiographical treatment of the First Vision accounts and the 1844 succession crisis (header comment disputes 1 and 3). Pin fields left unset per guide §B.4.1."}
+  - {author: "Jan Shipps", work: "Mormonism: The Story of a New Religious Tradition", year: 1985, notes: "Print monograph (Urbana: University of Illinois Press). No online identifier fetched this session; standard reference for Mormonism's status as a distinct religious tradition rather than a Christian denominational variant, cited in the DISTINCT FROM banner material's framing. Pin fields left unset per guide §B.4.1."}
+
+# ---- §3.3 Bryant ----
+machine_type: corporeal              # the machine's central claim, per dispatch, is heavily about
+                                     # concrete organisational apparatus — missionary training
+                                     # centers, temples, meetinghouses, bishops' storehouses, the
+                                     # Ensign Peak physical/financial asset base — not a purely
+                                     # incorporeal doctrinal-transmission complex; matches the
+                                     # roman-catholic-church-tridentine-1545 sibling's own
+                                     # `corporeal` reasoning ("clergy bodies + buildings + property")
+                                     # rather than the jesuit/lutheran/calvinist/quaker siblings'
+                                     # `incorporeal` setting
+substrate:
+  - corporeal                       # temples, meetinghouses, MTCs, bishops' storehouses, the
+                                     # Ensign Peak asset portfolio
+  - social                          # ward/stake/area territorial hierarchy; priesthood quorums;
+                                     # the missionary corps itself
+  - semiotic                        # scripture (Book of Mormon, D&C), the worthiness-interview
+                                     # declaration, the temple recommend as a legible credential
+# [STUB-substrate-enum-gap]: `Substrate.institutional` is missing from the enum (live patches,
+# 2026-09-10). This machine's centrally-keyed priesthood-hierarchy dimension — the First
+# Presidency/Quorum of the Twelve keys apparatus that gives it a genuinely INSTITUTIONAL, corporate
+# character distinct from an ordinary devotional community — has no clean home in the three values
+# above. Workaround per the live patches: the [corporeal, social, semiotic] triple substrate above
+# stands in for it, matching the session-3af siblings' own workaround.
+plasticity: rigid                    # the fixed mission terms (24/18 months), the fixed 10% tithe
+                                     # rate, the standardised "Preach My Gospel" curriculum taught
+                                     # identically across 60 languages, and the fixed worthiness-
+                                     # interview question set are designed as uniform, non-
+                                     # negotiable structures, not a rapidly-restructuring practice
+has_interiority: true                # extensive self-monitoring via membership records, annual
+                                     # tithing-settlement interviews, missionary/mission-president
+                                     # reporting, and published (if selective) statistical figures
+actant_type: organization
+mode_set: [REL, ORG, POL, ATT]       # REL: restorationist religious claim; ORG: the ward/stake/
+                                     # general-authority administrative apparatus and Ensign Peak
+                                     # corporate-investment organ; POL: historical theodemocratic
+                                     # governance claim (Brigham Young's Utah Territory) and
+                                     # present-day institutional political engagement; ATT: strong
+                                     # bodily/identity markers (temple garments, missionary name
+                                     # tags, the Word of Wisdom dietary code) as permanent
+                                     # identity-attachment devices
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: day                 # MM-Day for the 1830-present span; the machine remains
+                                     # institutionally expanding (self-reported membership growth,
+                                     # continuing temple construction, active missionary program),
+                                     # not in a Dusk-pattern hollowing per this card's own sourcing
+world_machine_phase: day
+pace_layer: governance                # governance pace layer: the ward/stake/general-authority
+                                      # territorial hierarchy, the keys-and-quorums chain of
+                                      # command, and the tithing-settlement/temple-recommend
+                                      # worthiness-gate administrative apparatus are the machine's
+                                      # own distinguishing features relative to the culture-pace-
+                                      # layer lutheran/calvinist/quaker/jesuit siblings (see
+                                      # banners above); `culture`-layer doctrinal/devotional
+                                      # functions are real but secondary to the governance
+                                      # dimension this card's DISTINCT FROM banners foreground,
+                                      # matching the session-3af Khalsa sibling's identical
+                                      # reasoning for an identically governance-heavy machine
+regime: complicated                  # MM default; expert-tractable within the Church's own
+                                     # institutional/legal tradition (General Handbook, tithing
+                                     # settlement, temple-recommend interview procedure) despite
+                                     # genuine internal and external contestation (1844 succession,
+                                     # 1978 revocation, ongoing tithing-fraud litigation)
+machine_lifespan: 500                # [EXTRAP] Current age is 196 years (1830-2026) and the
+                                     # machine shows no terminal indicators (continued self-reported
+                                     # membership growth, active temple construction, an actively
+                                     # managed and growing corporate endowment). Comparable
+                                     # long-lived organised-missionary institutional forms anchor
+                                     # the FORM's expected lifespan rather than current age alone:
+                                     # the Society of Jesus (banner above) has operated
+                                     # continuously for roughly 480 years; this card sets a more
+                                     # conservative 500 given this machine's documented history of
+                                     # near-existential state-suppression episodes in its first six
+                                     # decades (the declined 1838/1857-58/1862-90 episodes above)
+                                     # that a centuries-stabilised order like the Jesuits has not
+                                     # faced at comparable intensity within living memory. Not
+                                     # rounded up to any floor; genuinely estimated.
+motor: pull                          # MM canonical: the machine's own self-understanding is
+                                     # explicitly teleological — the Restoration as fulfillment of
+                                     # a prophesied "dispensation of the fulness of times", not an
+                                     # emergent or independently-forced-together assembly of pushes
+
+# ---- §3.7 temporal ----
+t_active_start: 1830                 # [CANON, tradition-and-legal date, argued in full in header
+                                     # comment] 6 April 1830 organisational meeting, Fayette, New
+                                     # York; the Young/Salt Lake line claims unbroken continuity
+                                     # from this date rather than dating itself from 1844 or 1847
+t_active_end: null                   # [CANON] alive; continuing self-reported membership growth,
+                                     # active missionary program, ongoing temple construction
+
+# ---- §3.8 inputs / outputs / couplings ----
+inputs:
+  - name: "Full-time missionary's self-financed, equalised-cost 18-24 month proselytizing vow —
+      administered by a mission president, following 3-9 weeks of Missionary Training Center
+      instruction in doctrine, conduct and proselyting method"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap] #1: no Commodity enum value for a fixed-term
+                      # labor-and-vow commitment — the same "withdrawn labour" / "a ritual
+                      # performance" gap AUTHOR-COMMON.md names for this cluster
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "The Church of Jesus Christ of Latter-day Saints", url: "https://en.wikipedia.org/wiki/The_Church_of_Jesus_Christ_of_Latter-day_Saints", oldid: 1374041093, retrieved: "2026-09-11", snapshot_sha256: "0515fabef6326d17d5f69791b3d3b219cbbbeca5bc589aba30081be59a12290a", quoted_span: "All able-bodied LDS young men are expected to serve a two-year, full-time proselytizing mission.", confidence: 0.78}
+
+  - name: "Member's tithing declaration — a self-assessed tenth of annual income, verified annually
+      at a tithing-settlement interview with the bishop"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap] #2: no Commodity enum value for a self-assessed
+                      # income-share tithe flow (not a physical good, not a listed currency
+                      # instrument)
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Tithing in Mormonism", url: "https://en.wikipedia.org/wiki/Tithing_in_Mormonism", oldid: 1338568774, retrieved: "2026-09-11", snapshot_sha256: "3489bdc3db4560347e803d2d6ece74ef5d1f6f2642e89571a12748a260f6b99a", quoted_span: "Today, the bishop or branch president schedules an annual tithing declaration meeting with each member of his ward or branch.", confidence: 0.78}
+
+  - name: "Priesthood ordination and keys, conferred by the President of the Church and delegated
+      down through quorum presidencies — the governing authority each ordained member draws on"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Priesthood (Latter Day Saints)", url: "https://en.wikipedia.org/wiki/Priesthood_(Latter_Day_Saints)", oldid: 1362432862, retrieved: "2026-09-11", snapshot_sha256: "c465eca64630ec5393e1509e937408b6094ca11f5389fa0b6820f358371ea88b", quoted_span: "The President of the Church holds the keys necessary for governing the entire Church.", confidence: 0.75}
+
+# ---- outputs ----
+outputs:
+  - name: "Baptised convert — a new member entered on the Church's own membership rolls,
+      self-reported and distinct from active/attending membership"
+    flow_type: information
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #3: a certified/transformed PERSON has no
+                      # Commodity enum member — the "a person" gap this cluster's cards share
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "The Church of Jesus Christ of Latter-day Saints", url: "https://en.wikipedia.org/wiki/The_Church_of_Jesus_Christ_of_Latter-day_Saints", oldid: 1374041093, retrieved: "2026-09-11", snapshot_sha256: "0515fabef6326d17d5f69791b3d3b219cbbbeca5bc589aba30081be59a12290a", quoted_span: "According to the church, as of 2024, it had more than 17.5 million members, of which more than 6.8 million live in the United States.", confidence: 0.7}
+
+  - name: "Temple recommend — the worthiness-gated credential coupling full-tithe-payer status and
+      an interview-verified belief/conduct standard to admission for temple ordinances"
+    flow_type: information
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #4: no Commodity enum value for a worthiness-
+                      # gated ritual-access credential
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Temple (LDS Church)", url: "https://en.wikipedia.org/wiki/Temple_(LDS_Church)", oldid: 1368833339, retrieved: "2026-09-11", snapshot_sha256: "734b3a5487f7db9054fa1a5363db3dc496f732121770def8666cc29870ad0894", quoted_span: "The person is interviewed by their bishop, during which the candidate is asked a series of questions to determine worthiness to enter the temple.", confidence: 0.78}
+
+  - name: "Ensign Peak Advisors corporate investment endowment — the tithing-funded reserve
+      investment vehicle managed independently of, but wholly owned by, the Church"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap] #5: no Commodity enum value for a managed
+                      # equities/securities investment portfolio
+    quantity: 37800000000
+    unit: "USD, SEC-documented portfolio value growth endpoint, 2019 (up from $7B in 1997)"
+    year: 2019
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Ensign Peak Advisors", url: "https://en.wikipedia.org/wiki/Ensign_Peak_Advisors", oldid: 1369754425, retrieved: "2026-09-11", snapshot_sha256: "75b845d442297ba1b2932ddabcaba955f6bf3d3b64dcc9e73bfbb8f1ac9f5b20", quoted_span: "The SEC found that Ensign Peak and the church's portfolio had increased in value from $7 billion to approximately $37.8 billion.", confidence: 0.75}
+
+  - name: "Bishops' storehouse welfare goods — basic food and household items distributed to
+      needy members and non-members through a fast-offering-funded (not tithing-funded) channel"
+    flow_type: matter
+    commodity: food_kcal
+    quantity: 138
+    unit: "storehouses in operation (facility count, January 2010)"
+    year: 2010
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Wikipedia contributors", work: "Bishop's storehouse", url: "https://en.wikipedia.org/wiki/Bishop%27s_storehouse", oldid: 1322599220, retrieved: "2026-09-11", snapshot_sha256: "5ee3fb7930b62222525e4ad290a4518571ff3e06d72d225cf21d16d55dc2f226", quoted_span: "As of January 2010 there are 138 bishops' storehouses in operation.", confidence: 0.72}
+
+target: >-
+  Convert prospective believers into baptised members through a proselytising machine staffed by
+  the machine's own young members serving a fixed-term (18-24 month), self-financed, equalised-cost
+  full-time mission after brief centralised training; sustain the machine and fund a centrally-held
+  corporate investment endowment through a uniform 10% tithe on every member's income, enforced and
+  made legible through a periodic worthiness interview that couples money directly to ritual
+  eligibility (the temple recommend); staff every congregation with an unpaid lay priesthood
+  organised into keys-holding quorums under a hierarchically appointed First Presidency and Quorum
+  of the Twelve Apostles; and reproduce the machine through the collapse or hostility of any single
+  antagonist — Missouri expulsion, federal military and legal campaigns, a fractured 1844
+  succession, and a self-acknowledged racially exclusionary priesthood policy — without ever
+  ceasing institutional operation.
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:lds-parallel-jesuit-missionary-corps
+    target_id: machine:jesuit-society-of-jesus-1540   # ON DISK; MM; t_active [1540, null]
+    kind: parallel_class     # structural analog, not a documented interaction: both machines are
+                             # institutionally organised MISSIONARY-DISPATCH machines that convert
+                             # their own members into a trained missionary corps deployed globally
+                             # — the recruitment/training/duration logic diverges sharply (mass
+                             # short-term lay call vs. small vowed professional corps, per the
+                             # DISTINCT FROM banner above), which is exactly what makes the
+                             # structural parallel (both ARE missionary-corps machines) worth
+                             # naming rather than erasing; symmetric, no relation_direction needed
+    path_id: null
+    strength: 0.4
+    temporal_window: [1830, null]   # co-liveness bound: window[0]=1830 >= max(1830,1540)=1830;
+                                    # both t_active_end null so only the lower bound binds
+    confidence: 0.42
+    canon_flag: '[EXTRAP]'
+    wave_source: session-3af-1.7.k
+
+  - id: coupling:lds-parallel-quaker-unpaid-clergy
+    target_id: machine:quaker-society-1648   # ON DISK; MM; t_active [1648, null]
+    kind: parallel_class     # structural analog on ONE axis (unpaid local leadership) that
+                             # coexists with the sharp contrast the DISTINCT FROM banner draws on
+                             # a DIFFERENT axis (hierarchical priesthood vs. no clergy at all):
+                             # this machine's ward-level bishops and quorum presidents are unpaid
+                             # lay members, structurally resembling the Quaker meeting's own
+                             # lay-led, unsalaried local governance despite this machine's
+                             # hierarchical keys-and-quorums chain of command having no Quaker
+                             # analogue whatsoever; symmetric, no relation_direction needed
+    path_id: null
+    strength: 0.3
+    temporal_window: [1830, null]   # co-liveness bound: window[0]=1830 >= max(1830,1648)=1830;
+                                    # both t_active_end null so only the lower bound binds
+    confidence: 0.4
+    canon_flag: '[EXTRAP]'
+    wave_source: session-3af-1.7.k
+
+  - id: coupling:lds-rival-catholic-apostolic-authority
+    target_id: machine:roman-catholic-church-tridentine-1545   # ON DISK; MM; t_active [1545, null]
+    kind: rival_of            # this machine's own founding doctrine explicitly names the
+                              # "general apostasy" — the loss of the very apostolic-succession
+                              # authority the Catholic Church's own legitimacy claim rests on — as
+                              # the condition its Restoration claim exists to remedy; a real,
+                              # sourced, doctrinally load-bearing rivalry-of-design, quoted in full
+                              # in the DISTINCT FROM banner above; concurrent-interaction kind, the
+                              # two-sided window check applies and both machines are alive
+                              # throughout; symmetric doctrinal-rivalry framing, no
+                              # relation_direction needed
+    path_id: null
+    strength: 0.5
+    temporal_window: [1830, null]   # co-liveness bound: window[0]=1830 >= max(1830,1545)=1830;
+                                    # both t_active_end null so only the lower bound binds
+    confidence: 0.55
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    wave_source: session-3af-1.7.k
+
+# ---- cross-era couplings (MM -> DM/LM) ----
+cross_era_couplings:
+  - id: cross_era_coupling:lds-familysearch-structural-homology-wikipedia
+    target_id: machine:wikipedia-2001   # ON DISK; DM; t_active [2001, null]
+    kind: structural_homology   # both machines operate a free, volunteer-editable, MediaWiki-
+                                # software-based crowdsourced knowledge commons (FamilySearch's own
+                                # Research Wiki explicitly migrated to the MediaWiki platform in
+                                # January 2008) with a volunteer-indexer/editor contribution model,
+                                # without either depending on or extracting from the other —
+                                # FamilySearch would function with a different wiki engine, and
+                                # Wikipedia gains nothing from FamilySearch's adoption of the same
+                                # software; grounded specifically in this card's own FamilySearch
+                                # sourcing rather than reused reflexively from a session sibling's
+                                # identical target; symmetric, no relation_direction needed
+    path_type: technological    # the medium of the resemblance is the shared open-source software
+                                # platform (MediaWiki) each machine's knowledge-commons apparatus
+                                # runs on
+    temporal_window: [2008, null]   # exempt from the co-liveness/empty-window test per
+                                    # CrossEraCouplingKind's own doc: marks the period over which
+                                    # the resemblance is asserted, anchored to FamilySearch
+                                    # Research Wiki's own documented January 2008 MediaWiki
+                                    # migration
+    strength: 0.35
+    confidence: 0.55
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    observable_signal: "A documented instance of FamilySearch adopting Wikipedia/Wikimedia
+      Foundation editorial or dispute-resolution governance norms (as opposed to only the
+      underlying software platform), which would sharpen the homology from a shared technical
+      substrate toward a shared governance form specifically."
+    wave_source: session-3af-1.7.k
+
+# ---- §3.10 snapshots / state ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.3
+    unit: fraction
+    note: >-
+      Authored from the independent researcher activity-rate estimate (worldwide), NOT the
+      Church's own self-reported membership roll, per AUTHOR-COMMON.md's instruction not to
+      present a self-reported roll count as a count of practising members: "researchers estimate
+      that attendance at weekly LDS worship services globally is around 4 million" against a
+      self-reported roll of "more than 17.5 million" (2024) — a worldwide attendance/roll ratio the
+      article's own separate "approximately... 30 percent worldwide" activity estimate corroborates
+      directly. This measures the fraction of the machine's own self-reported membership that is
+      administratively/religiously LEGIBLE to the machine's own apparatus (regular attendance,
+      tithing-settlement participation, temple-recommend eligibility) rather than nominal roll
+      membership, which the machine itself does not treat as equivalent to active participation.
+    canon_flag: '[CANON-framing; EXTRAP-proxy]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "The Church of Jesus Christ of Latter-day Saints", url: "https://en.wikipedia.org/wiki/The_Church_of_Jesus_Christ_of_Latter-day_Saints", oldid: 1374041093, retrieved: "2026-09-11", snapshot_sha256: "0515fabef6326d17d5f69791b3d3b219cbbbeca5bc589aba30081be59a12290a", quoted_span: "it is likely that approximately 40 percent of its recorded membership in the U.S. and 30 percent worldwide regularly attend weekly Sunday worship services.", confidence: 0.7}
+    wave_source: session-3af-1.7.k
+
+  - name: pluralism_index
+    value: 3.0
+    unit: bits
+    normalization_range: [0, 6]
+    note: >-
+      Authored from the machine's own directly-sourced 1844-succession taxonomy at stub-appropriate
+      scope: eight distinguishable Latter Day Saint movement denominations are directly evidenced
+      this session as descending from the 1830 founding — the LDS Church (Young line, this card),
+      the Rigdonites, the Strangites, the Community of Christ (RLDS, Joseph Smith III line), the
+      Bickertonites, the Cutlerites, the Temple Lot/Hedrickite church, and the later 20th-century
+      Fundamentalist LDS movement (John Y. Barlow) — log2(8)=3.0 bits. This likely undercounts the
+      full taxonomy (the Fundamentalist movement's own later internal splits into the FLDS Church,
+      the Apostolic United Brethren, the Kingston Group and others are named but not independently
+      enumerated with sourcing this session), matching the session-3af Khalsa sibling's own
+      directly-quoted-enumeration methodology rather than a fuller count not evidenced this session.
+      `normalization_range: [0, 6]` declared per the dictionary's own instruction (§3 pluralism_index)
+      to avoid the [0,1]-fallback clamping defect the dictionary documents on 54 other cards.
+    canon_flag: '[CANON-episode; EXTRAP-value]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Succession crisis (Latter Day Saints)", url: "https://en.wikipedia.org/wiki/Succession_crisis_(Latter_Day_Saints)", oldid: 1372819398, retrieved: "2026-09-11", snapshot_sha256: "52295f274ec1aae583cc443ebec3bcee5dfbf7362acd931e2783fc99fcb37545", quoted_span: "Upon Smith's death, claimed successors included Sidney Rigdon, David Whitmer, William Law, James Strang, Lyman Wight, and Brigham Young.", confidence: 0.75}
+    wave_source: session-3af-1.7.k
+
+  - name: mutual_intelligibility
+    value: 0.75
+    unit: fraction
+    note: >-
+      Authored moderate-high: the machine's own MTC training apparatus deliberately enforces a
+      SINGLE standardised curriculum ("Preach My Gospel: A Guide to Sharing the Gospel of Jesus
+      Christ") across every language and mission field, functioning as a documented mutual-
+      intelligibility-preserving technology across a genuinely global, multilingual membership
+      operating in 150 countries and 60 languages. Held moderate-high rather than higher because
+      the 1844 succession fragmentation (see `pluralism_index` above) and the documented millennial
+      disaffiliation rate ("a majority (54%) of millennials raised in the church had disaffiliated")
+      indicate real, non-trivial comprehension/commitment divergence even within the surviving
+      Young-line institution.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Missionary Training Center", url: "https://en.wikipedia.org/wiki/Missionary_Training_Center", oldid: 1364616103, retrieved: "2026-09-11", snapshot_sha256: "c184d2358b2887ace7c1e1c252f32ebd4acd0af0de8910dc11741ff526fa9eb4", quoted_span: "Missionaries serve in 150 countries teaching in 60 different languages around the world.", confidence: 0.75}
+    wave_source: session-3af-1.7.k
+
+  - name: class_agency_delta
+    value: 0.15
+    unit: signed_score
+    note: >-
+      Net trajectory mildly positive on balance across two documented, directly-opposed episodes
+      this card carries as disputes rather than resolving: the 1978 Official Declaration 2 reversal
+      of the 1852-1978 priesthood-and-temple racial restriction is a genuine, large, documented
+      enfranchisement (the previously excluded class gaining substantial new agency, though the
+      doctrinal scaffolding that justified the restriction remains canonized — see the
+      `zombie_load_bearing` Tension); against this, women remain wholly unordained to priesthood
+      office in every period this card covers, with no comparable enfranchisement episode
+      documented this session ("Women are not ordained to the priesthood but occupy leadership
+      roles in some church organizations"). Held only mildly positive, not strongly so, because the
+      women's-ordination axis shows no trajectory at all across the full 1830-2026 span, offsetting
+      the real but single-axis 1978 gain.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.48
+    sources:
+      - {author: "Wikipedia contributors", work: "Black people and temple and priesthood policies (LDS Church)", url: "https://en.wikipedia.org/wiki/Black_people_and_temple_and_priesthood_policies_(LDS_Church)", oldid: 1373604072, retrieved: "2026-09-11", snapshot_sha256: "a3bf5292905933bb7e05cd39a45bb8cbae1d7aa23611484f61a6484be4cd4c79", quoted_span: "In 1978, the church's highest governing body, the First Presidency, declared in the \"Official Declaration 2\" statement, that the restriction had been lifted.", confidence: 0.78}
+    wave_source: session-3af-1.7.k
+
+  - name: coordination_yield_index
+    value: 0.65
+    unit: normalized_index
+    note: >-
+      Authored moderate-high by analogy to the dictionary's own `double_entry_bookkeeping` worked
+      example (0.92, "a coordination technology with near-zero administrative overhead per unit of
+      coordination it enables"): the 1990 equalised-cost missionary-funding redistribution program
+      is a directly comparable coordination technology — it converts a highly variable, regionally
+      unequal cost burden (self-funded missions in expensive vs. cheap fields) into a single flat
+      monthly rate redistributed centrally, achieving comparable-outcome mission deployment
+      worldwide from unequal individual/family financial starting points. Held below the
+      bookkeeping benchmark because the redistribution mechanism itself requires a standing
+      administrative apparatus (mission presidencies, a general missionary fund, tithing-settlement
+      infrastructure) that pure double-entry bookkeeping does not, so the overhead-per-unit-of-
+      coordination is real, not negligible.
+    canon_flag: '[CANON-episode; EXTRAP-value]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Mormon missionary", url: "https://en.wikipedia.org/wiki/Mormon_missionary", oldid: 1371330588, retrieved: "2026-09-11", snapshot_sha256: "6d7b4d488cb82a2eab5512a5fbbf275a75edf23422ef52da0df4d767ab9a3a77", quoted_span: "In 1990, a new program was introduced to equalize the financial responsibility for each missionary and his or her family.", confidence: 0.78}
+    wave_source: session-3af-1.7.k
+
+phase_snapshots:
+  - id: snapshot:lds-1830-1839-ohio-missouri-gathering
+    era: MM
+    phase: day
+    year_range: [1830, 1839]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.03
+        unit: fraction
+        note: >-
+          [EXTRAP] A tiny, geographically scattered founding-era membership with no standing
+          administrative apparatus of the kind the machine later builds; set very low by analogy to
+          the guide's own `info-substrate-scribal-pre-1450` = 0.02 worked example (near-total
+          administrative illegibility at the earliest phase of a form's life), adjusted slightly
+          upward given the machine's documented, comparatively rapid early organisational
+          activity (Kirtland Temple construction, missionary dispatches to Europe by the mid-1830s).
+        canon_flag: '[CANON-framing; EXTRAP-value]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Joseph Smith", url: "https://en.wikipedia.org/wiki/Joseph_Smith", oldid: 1372902116, retrieved: "2026-09-11", snapshot_sha256: "08fe52bb2444317702c93af47772aec034d0470b36d499dc7cd26c285ad9edfe", quoted_span: "Smith and his followers left Ohio and Missouri after the collapse of the church-sponsored Kirtland Safety Society and violent skirmishes with non-Mormon Missourians escalated into the Mormon extermination order.", confidence: 0.75}
+        wave_source: session-3af-1.7.k
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON-episode; EXTRAP-value]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Joseph Smith", url: "https://en.wikipedia.org/wiki/Joseph_Smith", oldid: 1372902116, retrieved: "2026-09-11", snapshot_sha256: "08fe52bb2444317702c93af47772aec034d0470b36d499dc7cd26c285ad9edfe", quoted_span: "Governor Lilburn Boggs then ordered that the Mormons be \"exterminated or driven from the state\".", confidence: 0.78}
+    wave_source: session-3af-1.7.k
+
+  - id: snapshot:lds-1839-1846-nauvoo-succession-crisis
+    era: MM
+    phase: day
+    year_range: [1839, 1846]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: pluralism_index
+        value: 1.5
+        unit: bits
+        normalization_range: [0, 6]
+        note: >-
+          [CANON-episode; EXTRAP-value] Within months of Smith's 1844 death at least six named
+          claimants (Rigdon, Young, Strang, Whitmer, Law, Wight) contested succession, an
+          approximate log2(3)=1.58 bits if the three leading contenders (Rigdon, Young, Strang) are
+          weighted as the effectively competitive set per the Succession crisis article's own
+          framing ("the leading contenders being Sidney Rigdon, Brigham Young, and James Strang"),
+          rounded to 1.5 for the snapshot's stub-appropriate precision; substantially lower than the
+          card-level 3.0-bit figure because most of the eventual eight-denomination taxonomy had not
+          yet formed by 1846.
+        canon_flag: '[CANON-episode; EXTRAP-value]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Succession crisis (Latter Day Saints)", url: "https://en.wikipedia.org/wiki/Succession_crisis_(Latter_Day_Saints)", oldid: 1372819398, retrieved: "2026-09-11", snapshot_sha256: "52295f274ec1aae583cc443ebec3bcee5dfbf7362acd931e2783fc99fcb37545", quoted_span: "For roughly six months after Smith's death, several people competed to take over his role, the leading contenders being Sidney Rigdon, Brigham Young, and James Strang.", confidence: 0.78}
+        wave_source: session-3af-1.7.k
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON-episode; EXTRAP-value]'
+    confidence: 0.62
+    sources:
+      - {author: "Wikipedia contributors", work: "Succession crisis (Latter Day Saints)", url: "https://en.wikipedia.org/wiki/Succession_crisis_(Latter_Day_Saints)", oldid: 1372819398, retrieved: "2026-09-11", snapshot_sha256: "52295f274ec1aae583cc443ebec3bcee5dfbf7362acd931e2783fc99fcb37545", quoted_span: "The majority of the Latter Day Saint movement elected to follow Young's leadership, which eventually resulted in the establishment of the Church of Jesus Christ of Latter-day Saints (LDS Church), but several smaller Latter Day Saint churches emerged from the succession crisis.", confidence: 0.78}
+    wave_source: session-3af-1.7.k
+
+  - id: snapshot:lds-1846-1896-exodus-utah-war-polygamy-campaign
+    era: MM
+    phase: day
+    year_range: [1846, 1896]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.4
+        unit: fraction
+        note: >-
+          [CANON-episode; EXTRAP-value] The Utah Territory theodemocracy under Brigham Young's
+          governorship built a comparatively dense administrative apparatus over a geographically
+          concentrated settler population (the Mormon Corridor colonisation, ~80,000 settlers
+          1847-1869) — legible to the machine's own leadership even where openly resisted by
+          federal territorial officials, which is precisely what precipitated the Utah War. Set well
+          below the modern card-level 0.3 WORLDWIDE-activity figure's own later, far more
+          geographically dispersed membership base would suggest, because this snapshot measures
+          legibility to the machine's OWN administration within its then-concentrated territorial
+          base specifically, not a global figure.
+        canon_flag: '[CANON-episode; EXTRAP-value]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Brigham Young", url: "https://en.wikipedia.org/wiki/Brigham_Young", oldid: 1373948373, retrieved: "2026-09-11", snapshot_sha256: "8addb3a67d7c32bc4e8295f18acdfff1ede7ebd27a64f0e0d8756ea911256a36", quoted_span: "He exerted considerable power over the territory through his theocratic political system, theodemocracy.", confidence: 0.78}
+        wave_source: session-3af-1.7.k
+    pace_layer_mismatch_stress: true
+    canon_flag: '[CANON-episode; EXTRAP-value]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Brigham Young", url: "https://en.wikipedia.org/wiki/Brigham_Young", oldid: 1373948373, retrieved: "2026-09-11", snapshot_sha256: "8addb3a67d7c32bc4e8295f18acdfff1ede7ebd27a64f0e0d8756ea911256a36", quoted_span: "Young declared martial law and re-activated the Nauvoo Legion, beginning the Utah War.", confidence: 0.78}
+      - {author: "Wikipedia contributors", work: "1890 Manifesto", url: "https://en.wikipedia.org/wiki/1890_Manifesto", oldid: 1355806284, retrieved: "2026-09-11", snapshot_sha256: "a56bfd137f7e33375fec3b2a29db22c4d6aa30f9e07c4c2c7ba4395c7b1065ce", quoted_span: "the Manifesto was a response to mounting anti-polygamy pressure from the United States Congress, which by 1890 had disincorporated the church, escheated its assets to the U.S. federal government, and imprisoned many prominent polygamist Mormons.", confidence: 0.78}
+    wave_source: session-3af-1.7.k
+
+  - id: snapshot:lds-1896-2026-modern-global-missionary-tithing-machine
+    era: MM
+    phase: day
+    year_range: [1896, 2026]
+    year_uncertainty: 1
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.3
+        unit: fraction
+        note: >-
+          [CANON-framing; EXTRAP-proxy] Repeats the card-level figure for this current, final
+          snapshot: worldwide activity estimated at "approximately... 30 percent worldwide" against
+          the self-reported ~17.5 million-member roll, per the description body's SELF-REPORTED VS
+          INDEPENDENT MEMBERSHIP section.
+        canon_flag: '[CANON-framing; EXTRAP-proxy]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "The Church of Jesus Christ of Latter-day Saints", url: "https://en.wikipedia.org/wiki/The_Church_of_Jesus_Christ_of_Latter-day_Saints", oldid: 1374041093, retrieved: "2026-09-11", snapshot_sha256: "0515fabef6326d17d5f69791b3d3b219cbbbeca5bc589aba30081be59a12290a", quoted_span: "it is likely that approximately 40 percent of its recorded membership in the U.S. and 30 percent worldwide regularly attend weekly Sunday worship services.", confidence: 0.7}
+        wave_source: session-3af-1.7.k
+      - name: class_agency_delta
+        value: 0.15
+        unit: signed_score
+        note: >-
+          [CANON-framing; EXTRAP-value] Repeats the card-level figure for this snapshot, which is
+          where the 1978 Official Declaration 2 episode this value is grounded in actually falls
+          chronologically (see the card-level `class_agency_delta` note above for the full
+          reasoning).
+        canon_flag: '[CANON-framing; EXTRAP-value]'
+        confidence: 0.48
+        sources:
+          - {author: "Wikipedia contributors", work: "Black people and temple and priesthood policies (LDS Church)", url: "https://en.wikipedia.org/wiki/Black_people_and_temple_and_priesthood_policies_(LDS_Church)", oldid: 1373604072, retrieved: "2026-09-11", snapshot_sha256: "a3bf5292905933bb7e05cd39a45bb8cbae1d7aa23611484f61a6484be4cd4c79", quoted_span: "In 1978, the church's highest governing body, the First Presidency, declared in the \"Official Declaration 2\" statement, that the restriction had been lifted.", confidence: 0.78}
+        wave_source: session-3af-1.7.k
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "The Church of Jesus Christ of Latter-day Saints", url: "https://en.wikipedia.org/wiki/The_Church_of_Jesus_Christ_of_Latter-day_Saints", oldid: 1374041093, retrieved: "2026-09-11", snapshot_sha256: "0515fabef6326d17d5f69791b3d3b219cbbbeca5bc589aba30081be59a12290a", quoted_span: "According to the church, as of 2024, it had more than 17.5 million members, of which more than 6.8 million live in the United States.", confidence: 0.75}
+    wave_source: session-3af-1.7.k
