@@ -1,0 +1,1093 @@
+# Machine Card — Congress of South African Trade Unions (COSATU), 1985-present
+# Bucket: session 3.ad, cluster §1.7.j Subaltern / resistance / liberation, sub-batch 5 of 5
+#   ("Trade unions / class-struggle") — LAST card of the cluster.
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named federation) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "single-federation, alliance-embedded labour machine"
+#   class card exists on disk to point at; per the live patch, an instance with no class card
+#   sets class_card:false and class_parent_id:null rather than authoring a stub class nobody
+#   asked for. COSATU is a single named federation (launched Durban, 30 November 1985 / officially
+#   established 1 December 1985), not a type.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.3, §B.3.1,
+#   §B.3.2, §B.14.
+# Structural model: data/01_raw/cards/indian-aituc-citu-trade-union-class.yaml (this session's
+#   immediate sibling — same §1.7.j trade-union conventions, DISTINCT FROM / DECLINED COUPLINGS /
+#   Tensions shape, though that card is MM class and this one is DM instance);
+#   data/01_raw/cards/african-national-congress-anc-1912.yaml (same polity, this card's alliance
+#   partner — read in full for its own Tripartite Alliance / COSATU mentions and its own declined
+#   coupling to machine:mm-25-trade-union-act-1871 "via this machine's Tripartite Alliance partner,
+#   COSATU"); data/01_raw/cards/stonewall-act-up-lgbt-1969.yaml (a recent DM instance card from
+#   this same cluster, read for the DM-specific field shape: dm_current, artifact_type_in_2026
+#   alignment discipline, and the DECLINED COUPLINGS / DECLINED CROSS-ERA COUPLINGS prose format).
+#
+# CENTRAL CLAIM: COSATU is the SINGLE-FEDERATION, ALLIANCE-EMBEDDED labour machine — built
+#   1985-1994 as anti-apartheid insurgent infrastructure (the "one union, one industry, one
+#   federation" founding premise; the Living Wage Campaign's May 1987 2.5-million-worker
+#   stay-away; the 26 July 1989 National Defiance Campaign with the UDF and the Mass Democratic
+#   Movement) during the period the ANC itself was banned and COSATU was the legal above-ground
+#   body that could still mobilise — and which then became a GOVERNING-ALLIANCE PARTNER after 1994
+#   via the Tripartite Alliance (forged 11 February 1990, formalised with the ANC and the SACP).
+#   The card's structural point is that this is exactly the transition that produces the machine's
+#   central tension: a federation whose disruptive capacity (withdrawn labour, the general strike)
+#   is its founding product now shares a cabinet with the employer-of-last-resort it helped elect.
+#   The 2012 Marikana massacre (NUM's own declining authority against the AMCU breakaway) and the
+#   8 November 2014 expulsion of NUMSA — COSATU's own largest affiliate, for calling on COSATU to
+#   break the Tripartite Alliance — are where that tension becomes observable and, in NUMSA's case,
+#   organisationally rupturing.
+#
+# WORKERIST VS POPULIST/CHARTERIST — RESOLVED AT FOUNDING, RE-OPENED BY NUMSA. COSATU's own 1985
+#   founding merger fused two rival internal traditions this card documents with primary sources:
+#   FOSATU's (1979-1985) explicitly workerist constitution — "worker independence from party
+#   politics" [CANON, quoted below] — dissolved directly into COSATU on its founding day, against
+#   COSATU's own second-congress decision (July 1987) to adopt the explicitly party-political
+#   Freedom Charter on a motion from NUM. The debate did not end there: NUMSA's 2013 rejection of
+#   the Tripartite Alliance explicitly invoked the FOSATU-descended workerist position against the
+#   Alliance-embedded charterist mainstream — see the `zombie_load_bearing` Tension below.
+#
+# DESTRUCTIVE-INTERFERENCE SCHEMA GAP (flagged per dispatch-common.md; the sixth session to want
+#   this kind): COSATU's own record includes at least two "attacks/destroys the output of"
+#   relations with NO CrossEraCouplingKind or intra-era Coupling vocabulary member to carry them —
+#   (1) the 1985-1990 apartheid States of Emergency, under which COSATU officials were detained
+#   without trial and the federation itself operated under direct state repression even as it
+#   remained (barely) legal where the ANC did not; (2) the 16 August 2012 Marikana shooting, in
+#   which the SAPS — commanded by the very ANC-led state COSATU's own Tripartite Alliance helped
+#   elect and sustain — killed 34 miners during a strike NUM (COSATU's largest mining affiliate at
+#   the time) had refused to endorse. Neither is authored as a coupling below; both are logged in
+#   DECLINED COUPLINGS / DECLINED CROSS-ERA COUPLINGS and carried into the Tensions below.
+#
+# COMMODITY-ENUM GAP: this machine's defining throughputs are withdrawn labour (the stay-away, the
+#   general strike — a flow defined by its ABSENCE) and organisational/political-alliance outputs,
+#   neither of which has a Commodity enum member. `commodity: null` with an inline
+#   `[STUB-commodity-enum-gap]` note on each relevant throughput; counted in the report, not
+#   re-litigated per field.
+#
+# `collapse_mode` is deliberately left UNSET: COSATU is live (`t_active_end: null`) and none of
+#   {gradual, catastrophic, reorganization} honestly names an ongoing, non-terminal trajectory —
+#   and per the dispatch brief, `collapse_mode` has no `mission_completion` member in any case, and
+#   COSATU did not complete its mission in 1994 (it became a governing-alliance partner, not a
+#   dissolved insurgent body).
+#
+# SOURCING NOTE: "South African Railway and Harbour Workers Union" (SARHWU), named in the dispatch
+#   brief, does NOT resolve as a standalone Wikipedia article title this session
+#   (`scripts/snapshot_sources.py` returned "no such page"). SARHWU appears only in the COSATU
+#   article's own current/former-affiliates table (founded 1936, merged into SATAWU in 2000) —
+#   too thin to source a dedicated 1987 SARHWU-strike claim. The 1987 NUM/mineworkers' strike the
+#   brief also names IS independently sourced below, via Cyril Ramaphosa's and Zwelinzima Vavi's
+#   own biographical articles, neither of which gives it a dedicated title. This is recorded as an
+#   honest sourcing gap for SARHWU specifically, not silently patched over.
+#
+# Authored: 2026-09-10
+
+# ---- §3.1 identity / metadata ----
+id: machine:south-african-cosatu-1985
+name: "Congress of South African Trade Unions (COSATU), 1985-present"
+
+description: |
+  DISTINCT FROM machine:african-national-congress-anc-1912 [MM, on disk, 1912-open]: the
+  ALLIANCE PARTNER, not the same machine. The ANC is a national-liberation-movement-turned-ruling-
+  party with its own branch-to-national committee hierarchy, its own membership roll, and (per its
+  own card) a formally recognised armed wing it ran 1962-1990; it does not itself hold a mass
+  workplace-subscription base and has no strike weapon of its own. COSATU has both: a federation
+  built from workplace-level union subscriptions across 21+ affiliates, and a withdrawn-labour
+  capacity (the stay-away, the general strike) it has used AGAINST the very ANC-led government its
+  Tripartite Alliance helped elect — the SACP and COSATU together described the ANC government's
+  own 1996 GEAR macroeconomic programme as a "class project" that entrenched capitalist interests
+  [CANON, quoted below]. Where the ANC governs by holding parliamentary seats and cabinet posts,
+  COSATU's leverage is the capacity to stop production nationally; the two are formally allied, not
+  the same organisation, and the alliance's own asymmetry (COSATU and the SACP "have not contested
+  any democratic election in South Africa" [CANON, quoted below], while the ANC holds the
+  parliamentary plurality) is the structural fact this card's central Tension turns on.
+
+  DISTINCT FROM machine:indian-aituc-citu-trade-union-class [MM, on disk, 1920-open, this
+  session's other §1.7.j trade-union sibling]: the sharpest available contrast on FORM. That card's
+  central claim is PLURALISATION — a single Indian workforce contested by a dozen Ministry-
+  recognised, rival, party-aligned central trade union organisations (AITUC/INTUC/CITU/BMS/HMS and
+  others) that have never converged in over a century. THIS machine's own founding premise was the
+  opposite: "To establish one union for each industry within six months" [CANON, quoted below],
+  fusing dozens of previously fragmented, often race-divided unions (FOSATU's affiliates, the small
+  National Federation of Workers, independent unions including NUM) into ONE national federation in
+  a single 1985 merger. COSATU's own rivals (NACTU, FEDUSA) remain marginal by national-membership
+  comparison, in sharp contrast to India's near-parity multi-federation landscape. Only after 2013-14
+  does this card's own single-federation premise begin to crack — see the `heretic_incubation`
+  Tension below, itself the structural mirror of the pluralised form the Indian card names as its
+  own defining property from the outset.
+
+  DISTINCT FROM machine:iww-wobblies-1905 [MM, on disk, 1905-open, this session's sibling]: one-big-
+  union syndicalism that refused party affiliation and any statutory bargaining channel entirely —
+  organisation BY industry rather than by craft, but explicitly outside and against electoral
+  politics. THIS machine's own founding tradition includes exactly that refusal (FOSATU's
+  constitution "enshrined... worker independence from party politics" [CANON, quoted below]) but
+  COSATU did not keep it: five years after founding it formally joined a governing political
+  alliance (11 February 1990) with a ruling party and a vanguard communist party, and two years
+  before that its own second congress had already voted to adopt the explicitly political Freedom
+  Charter. Where the IWW's answer to employer power was organisational unity that refused the state
+  entirely, COSATU's answer, in the end, was organisational unity THROUGH formal alignment with the
+  state's own governing coalition — the opposite resolution of the same workerist-vs-political
+  question the FOSATU inheritance briefly held open.
+
+  DISTINCT FROM machine:witwatersrand-gold-mining-1886 [MM, on disk, 1886-open]: the EMPLOYER-
+  SUBSTRATE this machine organises against, not a labour machine itself. That card's own record
+  documents a machine built on a closed migrant-labour compound system and a colour-bar wage
+  hierarchy, whose gold output peaked around 1970 at "over two-thirds of global gold output" and
+  whose employment then collapsed from roughly 493,000 workers in 2007 "to a small fraction of
+  that" (per that card's own sourced record, `artifact_type_in_2026: energetic_zombie`). NUM — this
+  machine's founding mining affiliate — was built in 1982 specifically to organise Chamber-of-Mines
+  labour on that substrate; COSATU's own mining-sector membership base therefore depends on an
+  employer machine that is itself in structural decline, precisely the `zombie_dependency` cross-
+  era coupling authored below, not a mirror-image labour machine of the same kind.
+
+  DISTINCT FROM machine:mm-25-trade-union-act-1871 [MM, on disk, 1871-open]: the British statutory
+  template already flagged, on the Indian card's own record, as producing OPPOSITE outcomes when
+  applied in different colonial theatres — a single converged national body (the Trades Union
+  Congress) in Britain, a dozen permanently rival party-aligned federations in India. COSATU was
+  NOT modelled on the 1871 Act (its own statutory bargaining architecture derives from South
+  Africa's apartheid-era and post-1994 industrial-relations law, not from British colonial-
+  administrative transmission — no source fetched this session documents that specific mechanism);
+  it nonetheless arrived, independently and by a different route, at the SAME single-federation
+  outcome the 1871 Act's own TUC produced, in sharp resemblance rather than descent. This is
+  authored below as a `structural_homology`, not a `modeled_on` inheritance edge — see the coupling
+  and the DECLINED COUPLINGS note on why the stronger claim is not made.
+
+  DISTINCT FROM machine:ubuntu-cooperatives-southern-africa-class [LM, on disk, 1988-open]: a
+  WORKER-OWNERSHIP alternative to this card's statutory-bargaining-with-capital form, not a
+  coupling target. THIS machine bargains WITH capital under a state-mediated statutory regime
+  (industrial councils, the post-1994 Labour Relations Act framework); the LM cooperative-class
+  card replaces the capital-labour relation itself rather than negotiating within it. No session-
+  sourced mechanism connects any specific COSATU affiliate to any specific Southern African
+  cooperative instance; the contrast is structural, not a documented operational link — see
+  DECLINED CROSS-ERA COUPLINGS below.
+
+  FOUNDING: THE 1979-1985 UNITY PROCESS AND THE DURBAN LAUNCH. COSATU's own immediate predecessor
+  tradition begins with the "Durban Moment" — the spontaneous 1973 Durban and Pinetown strike wave
+  — which produced the unions that formed the Federation of South African Trade Unions (FOSATU) in
+  1979. [CANON] "FOSATU's constitution enshrined the principles of workers' control of their trade
+  unions, non-racialism, worker independence from party politics, international worker solidarity
+  and trade union unity." [Wikipedia, Federation of South African Trade Unions, retrieved
+  2026-09-10] FOSATU argued explicitly for the "one union, one industry" principle that would become
+  COSATU's own founding resolution. After four years of unity talks: [CANON] "On 30 November 1985,
+  33 unions met at the University of Natal for talks on forming a federation of trade unions."
+  [Wikipedia, Congress of South African Trade Unions, retrieved 2026-09-10] [CANON] "COSATU was
+  officially established on 1 December 1985." [Wikipedia, Congress of South African Trade Unions,
+  retrieved 2026-09-10] [CANON] "Among the founding unions were the affiliates of the Federation of
+  South African Trade Unions (FOSATU), the small National Federation of Workers, and some
+  independent unions, notably the National Union of Mineworkers." [Wikipedia, Congress of South
+  African Trade Unions, retrieved 2026-09-10] [CANON] "Elijah Barayi was the organisation's first
+  president and Jay Naidoo the first general secretary." [Wikipedia, Congress of South African
+  Trade Unions, retrieved 2026-09-10] FOSATU itself did not survive as a separate body: [CANON]
+  "On 1 December 1985, following four years of unity talks between competing trade union
+  federations, FOSATU upheld this pledge by dissolving into the newly formed Congress of South
+  African Trade Unions (COSATU)." [Wikipedia, Federation of South African Trade Unions, retrieved
+  2026-09-10] The launch rally itself was in Durban: [CANON] "He delivered a keynote address at
+  Cosatu's launch rally in Durban in December 1985." [Wikipedia, Cyril Ramaphosa, retrieved
+  2026-09-10] (Ramaphosa, NUM's own founding general secretary, speaking as NUM's representative.)
+  COSATU's founding resolutions were explicit about the single-federation, one-union-per-industry
+  premise: [CANON] "To establish one union for each industry within six months." [Wikipedia,
+  Congress of South African Trade Unions, retrieved 2026-09-10] A second, older federation
+  tradition also fed into COSATU, though later: the Congress-Alliance-aligned South African
+  Congress of Trade Unions (SACTU, founded 1955) had been driven into exile by 1965 [CANON]
+  "By 1965, the federation had largely ceased to operate in South Africa, although it continued to
+  operate in exile" [Wikipedia, South African Congress of Trade Unions, retrieved 2026-09-10] and
+  finally dissolved itself into COSATU around the ANC's 1990 unbanning: [CANON] "Instead, before
+  the end of the year, the federation dissolved itself, with its remaining members transferring to
+  COSATU." [Wikipedia, South African Congress of Trade Unions, retrieved 2026-09-10]
+
+  NUM: THE FOUNDING MINING AFFILIATE, 1982-1985. [CANON] "The union was founded in 1982 as a black
+  mine workers union, on the initiative of the Council of Unions of South Africa. Its first leader
+  was Cyril Ramaphosa, under whom it grew rapidly, winning bargaining recognition from the Chamber
+  of Mines in 1983." [Wikipedia, National Union of Mineworkers (South Africa), retrieved 2026-09-10]
+  [CANON] "The union was a founding affiliate of the Congress of South African Trade Unions in
+  1985." [Wikipedia, National Union of Mineworkers (South Africa), retrieved 2026-09-10] NUM's own
+  weight inside COSATU is directly sourced from the record of its biggest strike: [CANON] "As
+  general secretary, he, James Motlatsi (president of NUM), and Elijah Barayi (vice-president of
+  NUM) also led the mineworkers in one of the biggest strikes ever in South African history."
+  [Wikipedia, Cyril Ramaphosa, retrieved 2026-09-10] Independent corroboration of that same 1987
+  strike, from a different sourced biography, gives its date and consequence: [CANON] "He was fired
+  from AngloGold in 1987 following a massive miners' strike which crippled the Chamber of Mines."
+  [Wikipedia, Zwelinzima Vavi, retrieved 2026-09-10]
+
+  THE LIVING WAGE CAMPAIGN AND THE 1987 COSATU HOUSE BOMBING. [CANON] "On 5-6 May 1987 a strike as
+  part of COSATU's Living Wage Campaign was held coinciding with 1987 General Election. More than
+  2.5 million workers took part in the stay-away." [Wikipedia, Congress of South African Trade
+  Unions, retrieved 2026-09-10] The federation's own headquarters was bombed two days later, per the
+  same source, in the same paragraph the campaign is documented in.
+
+  1989: THE MASS DEMOCRATIC MOVEMENT AND THE NATIONAL DEFIANCE CAMPAIGN. [CANON] "On 26 July 1989,
+  COSATU, the United Democratic Front and the Mass Democratic Movement, instigated the National
+  Defiance Campaign, in which facilities reserved for whites were invaded, and organisation that had
+  been banned by the state declared themselves 'unbanned'." [Wikipedia, Congress of South African
+  Trade Unions, retrieved 2026-09-10] This is the machine's clearest above-ground mobilisation during
+  the very years the ANC itself remained a banned organisation — the structural role the dispatch
+  brief names as central to this card's founding decade.
+
+  1990: THE TRIPARTITE ALLIANCE AND THE GOVERNING-PARTNER TRANSITION. [CANON] "The Tripartite
+  Alliance is an alliance between the African National Congress (ANC), the Congress of South African
+  Trade Unions (COSATU) and the South African Communist Party (SACP)." [Wikipedia, Tripartite
+  Alliance, retrieved 2026-09-10] [CANON] "The Alliance was forged in 1990 after the release of
+  Nelson Mandela." [Wikipedia, Tripartite Alliance, retrieved 2026-09-10] [CANON] "The ANC holds a
+  plurality in the South African parliament, while the SACP and COSATU have not contested any
+  democratic election in South Africa." [Wikipedia, Tripartite Alliance, retrieved 2026-09-10] This
+  is the pivot the central claim above turns on: COSATU's own disruptive capacity becomes,
+  structurally, an unelected partner's leverage inside a governing coalition.
+
+  GEAR, 1996: THE ALLIANCE'S FIRST OPEN RUPTURE. [CANON] "The South African Communist Party (SACP),
+  a key ally in the Tripartite Alliance, and the Congress of South African Trade Unions (COSATU)
+  were particularly vocal and described GEAR as a 'class project' that entrenched capitalist
+  interests and constrained the government's ability to implement the National Democratic
+  Revolution (NDR) effectively." [Wikipedia, Growth, Employment and Redistribution, retrieved
+  2026-09-10] COSATU's own governing-alliance partner adopted, and COSATU publicly denounced, the
+  same macroeconomic programme — see the `legitimacy_debt` Tension below.
+
+  2012: MARIKANA AND THE NUM-AMCU COLLAPSE. NUM's own weakening authority inside its historic
+  mining-sector base is the direct backdrop: [CANON] "The NUM was the largest affiliate of the
+  Congress of South African Trade Unions (Cosatu), which in turn was allied with South Africa's
+  ruling party, the African National Congress (ANC), and has contributed many of the ANC's senior
+  leaders." [Wikipedia, Marikana massacre, retrieved 2026-09-10] The Association of Mineworkers and
+  Construction Union, NUM's own 1998 breakaway, drove the rivalry: [CANON] "The Association of
+  Mineworkers and Construction Union (AMCU) was formed in Mpumalanga, South Africa, in 1998 as a
+  breakaway faction of the COSATU-affiliated National Union of Mineworkers (NUM)." [Wikipedia,
+  Association of Mineworkers and Construction Union, retrieved 2026-09-10] [CANON] "Competition with
+  NUM over bargaining rights, especially at the Impala Platinum and Lonmin mines in the Rustenburg
+  area culminated in the violent Marikana miners' strike and what became known as the Marikana
+  Massacre on 16 August 2012, in which police shot and killed over 30 strikers." [Wikipedia,
+  Association of Mineworkers and Construction Union, retrieved 2026-09-10] The dedicated article
+  gives the precise, independently corroborated toll: [CANON] "The Marikana massacre was the killing
+  of thirty-four miners by the South African Police Service (SAPS) on 16 August 2012 during a
+  six-week wildcat strike at the Lonmin platinum mine at Marikana near Rustenburg in South Africa's
+  North West province." [Wikipedia, Marikana massacre, retrieved 2026-09-10] The internal union
+  breakdown preceded the police shooting by five days: [CANON] "On 10 August 2012, thousands of NUM
+  members began a series of wildcat strikes at Lonmin's Marikana mines linked to demands for
+  increased pay." [Wikipedia, National Union of Mineworkers (South Africa), retrieved 2026-09-10]
+  [CANON] "The following day, NUM leaders allegedly opened fire on striking NUM members who were
+  marching to their offices to demand support from their union" [Wikipedia, National Union of
+  Mineworkers (South Africa), retrieved 2026-09-10] and, five days after that: [CANON] "On 16
+  August, police opened fire on a group of miners who had gathered on a hill near Nkaneng, at least
+  34 people were killed at Marikana, 78 were injured and 259 were arrested." [Wikipedia, National
+  Union of Mineworkers (South Africa), retrieved 2026-09-10] Cyril Ramaphosa — NUM's own founder,
+  by 2012 a Lonmin director — is independently sourced calling for state action against the strike
+  days before the shooting: [CANON] "On 15 August 2012 he called for action against the Marikana
+  miners' strike, which he called 'dastardly criminal' conduct that needed 'concomitant action' to
+  be taken." [Wikipedia, Cyril Ramaphosa, retrieved 2026-09-10] The rivalry's outcome is directly
+  documented: [CANON] "The rival union the Association of Mineworkers and Construction Union (AMCU)
+  has increased in membership since the Marikana shootings and now represents over 40% of employees
+  at Amplats and 70% at Lonmin." [Wikipedia, National Union of Mineworkers (South Africa), retrieved
+  2026-09-10]
+
+  2013-2014: NUMSA'S REJECTION AND EXPULSION — THE SHARPEST RUPTURE OF THE TRIPARTITE-ALLIANCE
+  TENSION. NUMSA — by then COSATU's own largest single affiliate — broke first with the ANC and the
+  SACP: [CANON] "At the conclusion on 20 December 2013 of a special national congress held in
+  Boksburg, NUMSA withdrew support from the ANC and SACP altogether, and called for an alternative
+  movement of the working class." [Wikipedia, National Union of Metalworkers of South Africa,
+  retrieved 2026-09-10] [CANON] "It called for COSATU to break from the Tripartite Alliance and form
+  a united front of left-wing forces similar to the United Democratic Front (UDF) during the
+  struggle against Apartheid." [Wikipedia, National Union of Metalworkers of South Africa, retrieved
+  2026-09-10] COSATU's own leadership responded by expelling NUMSA: [CANON] "The National Union of
+  Metalworkers of South Africa (NUMSA) is the biggest single trade union in South Africa with more
+  than 338,000 members, and prior to its expulsion on 8 November 2014, the largest affiliate of the
+  Congress of South African Trade Unions (COSATU), the country's largest trade union federation."
+  [Wikipedia, National Union of Metalworkers of South Africa, retrieved 2026-09-10] [CANON] "In the
+  early hours of the morning of 8 November 2014, after an 'excruciating' 15-hour debate, the
+  delegates of COSATU's Central Executive Committee (CEC) voted 33-24 in favour of expelling NUMSA
+  from the trade union federation." [Wikipedia, National Union of Metalworkers of South Africa,
+  retrieved 2026-09-10] COSATU's own general secretary, Zwelinzima Vavi, opposed the expulsion and
+  was himself pushed out for it: [CANON] "Vavi has spoken out against the expulsion of NUMSA, the
+  metalworkers union, which used to be the largest union in the COSATU federation. This is one of
+  the major factors contributing to Vavi's expulsion from COSATU." [Wikipedia, Zwelinzima Vavi,
+  retrieved 2026-09-10] [CANON] "On 30 March 2015 the Central Executive Committee (CEC) voted to
+  expel Vavi. The vote was 31-1 in favour of expelling Vavi." [Wikipedia, Zwelinzima Vavi, retrieved
+  2026-09-10] (Vavi had also been suspended in 2013: [CANON] "Vavi was suspended from the Cosatu
+  secretary-general position in 2013 after a rape accusation." [Wikipedia, Zwelinzima Vavi,
+  retrieved 2026-09-10] — a separate matter this card records without conflating it with the
+  NUMSA-support basis for his 2015 expulsion, per the source's own explicit framing of both as
+  distinct contributing episodes.) NUMSA went on to found the South African Federation of Trade
+  Unions (SAFTU); as of December 2025 the split remained unresolved rather than healed: [CANON]
+  "SAFTU rejected what it described as a 'dishonest come back home narrative', stating that claims
+  about a return to COSATU falsely suggested organisational continuity and ignored the circumstances
+  under which SAFTU was formed following NUMSA's expulsion from COSATU." [Wikipedia, National Union
+  of Metalworkers of South Africa, retrieved 2026-09-10]
+
+  PRESENT DAY: MEMBERSHIP EROSION, CONTINUED ALLIANCE MEMBERSHIP. [CANON] "By 2012 the trade union
+  had a total of 2,191,016 members and 20 affiliated unions. Since then Cosatu experienced a large
+  drop in membership partially due to a decline in affiliate membership numbers, between 2015 and
+  2022 it lost over 416 000 members." [Wikipedia, Congress of South African Trade Unions, retrieved
+  2026-09-10] COSATU remains formally the largest of South Africa's trade union federations and
+  remains, per machine:african-national-congress-anc-1912's own sourced record, a Tripartite
+  Alliance partner through the ANC's post-2024 Government of National Unity period.
+
+  [STUB-commodity-enum-gap]: this machine's defining throughputs — withdrawn labour (the stay-away,
+  the general strike) and organisational/political-alliance outputs (the founding merger, the
+  Tripartite Alliance, the NUMSA/SAFTU split) — have no Commodity enum member; every relevant
+  throughput below sets `commodity: null` with this note, not re-logged per field.
+
+  # DECLINED COUPLINGS (intra-era, DM -> DM)
+  `mm-25-trade-union-act-1871` is MM, so any edge to it is necessarily cross-era (authored below as
+  `structural_homology`, not intra-era); no intra-era coupling is declined for it here.
+  A coupling to `uber-rideshare-gig-platform-2009` (sublimation_coupling, on the model of the
+  Indian sibling card's own edge to the same target) was considered and DECLINED: no source fetched
+  this session documents a South-Africa-specific mechanism — a COSATU-affiliated union's own
+  bargaining-recognition attempt against a named gig-platform employer, or its absence — as opposed
+  to the general global gig-platform-vs-statutory-union pattern the Indian card already carries.
+  Declined for want of a South-Africa-specific sourced mechanism, not for want of a plausible story.
+  `congolese-cobalt-mining-class`, `foxconn-global-assembly-platform-1988`,
+  `filipina-ofw-domestic-worker-network-1974`, `place:mumbai-1850-2025`,
+  `cuban-medical-internationalism-class` (a mismatched-mechanism case, not merely unsourced: the
+  real, well-attested Cuba-South Africa relationship runs through the ANC's own armed wing and
+  Cuban MILITARY support in Angola, already outside this card's own scope and not medical-
+  internationalism at all), `machine:stonewall-act-up-lgbt-1969`, `ada-uncrpd-disability-rights-1990`,
+  `un-drips-indigenous-2007`, `climate-cop-coordination-system-1995`, `conservation-ngo-1960`,
+  `australian-iron-ore-pilbara-class`, `brics-informal-coordination-2009` (South Africa is a BRICS
+  member since 2010, but no source fetched this session documents a COSATU-specific — as opposed to
+  ANC-government-level — mechanism connecting the two), `swift-network-1973`,
+  `factory-fishing-fleet-class`, and `gay-marriage-legalization-2015-class` were all checked against
+  this session's own pre-flighted DM intra-era target list and found to have no session-sourced,
+  South-Africa-specific mechanism connecting to this machine; none is authored. This is a longer
+  decline list than the Indian sibling card's own, reflecting that this session's fetched sources
+  are COSATU/South-Africa-specific (Wikipedia articles on COSATU, NUM, NUMSA, AMCU, Marikana,
+  Ramaphosa, Vavi, FOSATU, the Tripartite Alliance, GEAR, SACTU) rather than global-platform-scale.
+  The 16 August 2012 Marikana police shooting is a real, sourced "attacks/destroys the output of"
+  relation, but — per the DESTRUCTIVE-INTERFERENCE SCHEMA GAP note in the header comment — no
+  Coupling or CrossEraCoupling kind exists to carry it; no edge is authored, and the relation is
+  carried into the `telos_flow_contradiction` and `legitimacy_debt` Tensions below.
+
+  # DECLINED CROSS-ERA COUPLINGS (DM -> MM / DM -> LM)
+  A `modeled_on` edge to `machine:mm-25-trade-union-act-1871` was considered and DECLINED in favour
+  of the weaker, better-supported `structural_homology` edge authored below: no source fetched this
+  session documents a direct colonial-administrative-transmission mechanism from the 1871 Act into
+  South African statutory labour law specifically (as distinct from the general British-common-law
+  legal inheritance South Africa shares with many former colonies); the single-federation OUTCOME
+  resemblance is real and sourced, the DESCENT claim is not.
+  A `zombie_dependency` or `substrate_provision` edge to `machine:us-new-deal-admin-state-1933` was
+  considered and DECLINED: South Africa's own statutory industrial-relations architecture (the
+  Industrial Conciliation Act lineage, the post-1994 Labour Relations Act) has no documented Wagner-
+  Act-style transmission mechanism in any source fetched this session; the structural-analog case
+  the Indian sibling card makes (via `parallel_class`) is not remade here for want of a South
+  Africa-specific source.
+  A `hostile_inheritance` edge to `machine:mm-25-trade-union-act-1871` or to any generic MM colonial-
+  administrative-state card was considered, for the 1985-1990 apartheid States of Emergency
+  repression of COSATU officials, and DECLINED: apartheid South Africa's own repressive apparatus
+  is not itself represented by any on-disk card this session's target list surfaces (the Witwatersrand
+  gold-mining card documents the labour REGIME, not the security-state repression apparatus
+  specifically), and forcing the relation onto an ill-fitting target would misattribute the
+  mechanism. The relation is instead carried into the `legitimacy_debt` Tension below, per the
+  DESTRUCTIVE-INTERFERENCE SCHEMA GAP note.
+  A coupling to `machine:ubuntu-cooperatives-southern-africa-class` [LM, on disk, 1988-open] was
+  considered and DECLINED per the DISTINCT FROM banner above: a structurally interesting worker-
+  ownership contrast, not a documented operational link — no session-sourced mechanism connects any
+  specific COSATU affiliate to any specific Southern African cooperative instance.
+  `african-feminist-collective-class`, `mondragon-cooperative-corporation-1956`,
+  `cooperative-platform-class`, `platform-cooperative-federation-class`, `ni-una-menos-argentina-2015`,
+  and `idle-no-more-canada-2012` were all checked against this session's own LM target list and
+  found to have no session-sourced, South-Africa-specific mechanism connecting to this machine;
+  none is authored.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:african-national-congress-anc-1912
+    claim: COSATU's own governing-alliance legitimacy runs through the Tripartite Alliance forged
+      11 February 1990, yet COSATU and the SACP together denounced the ANC government's own 1996
+      GEAR programme as a "class project" that entrenched capitalist interests, and by 2012 the
+      same ANC-led state's own police force killed 34 miners at Marikana during a strike COSATU's
+      largest mining affiliate at the time (NUM) had refused to endorse — the alliance partner
+      COSATU helped install turned its coercive apparatus against organised labour in the same
+      sector COSATU's own founding affiliate was built to represent, while COSATU itself remained
+      formally within the same governing coalition throughout.
+    rupture_signal: COSATU formally suspending or exiting the Tripartite Alliance (as opposed to
+      continued formal membership despite public criticism of specific ANC-government policies and
+      actions, which is the pattern documented through 2024), or an official state acknowledgment
+      assigning direct governmental culpability for the Marikana killings rather than the divided
+      blame the Farlam Commission's own inquiry returned.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: "the National Union of Metalworkers of South Africa (NUMSA) and the South African
+      Federation of Trade Unions (SAFTU), no dedicated on-disk card"
+    claim: NUMSA — COSATU's own largest affiliate, contributing "R800 000" in monthly subscription
+      fees before its expulsion — built its 2013 rejection of the Tripartite Alliance from entirely
+      WITHIN COSATU's own workerist inheritance (FOSATU's founding "worker independence from party
+      politics" principle, absorbed into COSATU at the 1985 merger), called explicitly for COSATU
+      itself to break the Alliance and re-form a UDF-style united front, and was expelled 8 November
+      2014 by a 33-24 Central Executive Committee vote before founding a rival federation (SAFTU) —
+      directly contradicting the single-federation structural claim this card's own DISTINCT FROM
+      banner rests on, and as of December 2025 the split remained unresolved: SAFTU itself publicly
+      rejected reported "come back home" reconciliation talk with COSATU.
+    rupture_signal: A sustained, independently documented shift of combined South African trade-
+      union membership toward SAFTU and away from COSATU (checkable against Ministry of Employment
+      and Labour or Department of Labour union-registration statistics), as opposed to SAFTU
+      remaining a minority federation relative to COSATU's own (declining but still larger)
+      membership base, or conversely a documented, COSATU-confirmed NUMSA reaffiliation.
+    phase: rupturing
+  - kind: telos_flow_contradiction
+    counterparty: "the National Union of Mineworkers (NUM) and the Association of Mineworkers and
+      Construction Union (AMCU), no dedicated on-disk card for either"
+    claim: COSATU's founding telos is to convert withdrawn labour into wage and recognition gains
+      for its member unions, but at Marikana in August 2012 NUM's own senior officials allegedly
+      "opened fire on striking NUM members" marching to demand union support, and NUM's general
+      secretary subsequently defended the police response that killed 34 more strikers five days
+      later — COSATU's own largest mining-sector affiliate turned its authority against the workers
+      it existed to represent, directly precipitating the collapse of NUM's own majority-bargaining-
+      agent status to AMCU, which by 2013 already represented over 70% of Lonmin employees against
+      NUM's remainder.
+    rupture_signal: A sustained, independently verified return of COSATU-affiliated majority
+      bargaining-agent status in the Rustenburg platinum belt, as opposed to AMCU's continued
+      majority representation at Amplats and Lonmin (the documented, still-standing outcome as of
+      this session's own sourced record).
+    phase: resolved
+  - kind: zombie_load_bearing
+    counterparty: "FOSATU's own 1979-1985 founding tradition of party-political worker
+      independence, absorbed into COSATU at the 1 December 1985 founding merger, no dedicated
+      on-disk card"
+    claim: FOSATU's founding constitution "enshrined... worker independence from party politics" as
+      a foundational principle, and FOSATU dissolved directly into COSATU on COSATU's own founding
+      day — yet COSATU's own second congress had already voted, in July 1987, to adopt the
+      explicitly party-political Freedom Charter on a motion from NUM, and by February 1990 COSATU
+      had formally joined a governing political alliance with a ruling party and a vanguard
+      communist party. The founding workerist commitment persists as invoked heritage — NUMSA's own
+      2013 rejection of the Alliance explicitly drew on this same tradition — while COSATU's actual
+      operative structure has been alliance-embedded for thirty-six years and counting.
+    rupture_signal: A COSATU national congress resolution formally repudiating or renouncing its
+      own FOSATU-inherited party-independence tradition (as opposed to the tradition's continued
+      invocation by internal critics such as NUMSA/SAFTU without COSATU itself ever formally
+      renouncing or reclaiming it), or conversely COSATU formally exiting the Tripartite Alliance to
+      reclaim that independence outright.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ad-1.7.j
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+confidence: 0.62
+
+sources:
+  - &src-wiki-cosatu
+    author: "Wikipedia contributors"
+    work: "Congress of South African Trade Unions"
+    url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions"
+    oldid: 1373127932
+    retrieved: "2026-09-10"
+    snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3"
+    confidence_class: High
+    confidence: 0.8
+  - &src-wiki-tripartite
+    author: "Wikipedia contributors"
+    work: "Tripartite Alliance"
+    url: "https://en.wikipedia.org/wiki/Tripartite_Alliance"
+    oldid: 1335094262
+    retrieved: "2026-09-10"
+    snapshot_sha256: "041d13b5ef36ee862c5d9de4da9a7d044ec6a2500965002f297cea4dbd36acf4"
+    confidence_class: High
+    confidence: 0.75
+  - &src-wiki-num
+    author: "Wikipedia contributors"
+    work: "National Union of Mineworkers (South Africa)"
+    url: "https://en.wikipedia.org/wiki/National_Union_of_Mineworkers_(South_Africa)"
+    oldid: 1350003520
+    retrieved: "2026-09-10"
+    snapshot_sha256: "efe06d35422c96be8c767e71a6460a7dd6da600d81acdaaba48369dc46e224a8"
+    confidence_class: High
+    confidence: 0.8
+  - &src-wiki-numsa
+    author: "Wikipedia contributors"
+    work: "National Union of Metalworkers of South Africa"
+    url: "https://en.wikipedia.org/wiki/National_Union_of_Metalworkers_of_South_Africa"
+    oldid: 1373128199
+    retrieved: "2026-09-10"
+    snapshot_sha256: "d5bc1efce12333dc428dcf1b68a1dc123e25daa699552d126f119702fa360e24"
+    confidence_class: High
+    confidence: 0.8
+  - &src-wiki-marikana
+    author: "Wikipedia contributors"
+    work: "Marikana massacre"
+    url: "https://en.wikipedia.org/wiki/Marikana_massacre"
+    oldid: 1372888860
+    retrieved: "2026-09-10"
+    snapshot_sha256: "7520f4e2aeee0a9064bbfaf3eba1c5130de8e9dc2074a35efb4732b982fbd8e9"
+    confidence_class: High
+    confidence: 0.85
+  - &src-wiki-amcu
+    author: "Wikipedia contributors"
+    work: "Association of Mineworkers and Construction Union"
+    url: "https://en.wikipedia.org/wiki/Association_of_Mineworkers_and_Construction_Union"
+    oldid: 1349863868
+    retrieved: "2026-09-10"
+    snapshot_sha256: "f24f058b58ae510e8586c068e529d6f9a90b7162e0f56e9df3ca531371667dfc"
+    confidence_class: Medium-High
+    confidence: 0.7
+  - &src-wiki-ramaphosa
+    author: "Wikipedia contributors"
+    work: "Cyril Ramaphosa"
+    url: "https://en.wikipedia.org/wiki/Cyril_Ramaphosa"
+    oldid: 1370687151
+    retrieved: "2026-09-10"
+    snapshot_sha256: "3d927825ca249aaa203da6d928e39b1e328167c7813ab459a7c291d289c77a06"
+    confidence_class: High
+    confidence: 0.75
+  - &src-wiki-vavi
+    author: "Wikipedia contributors"
+    work: "Zwelinzima Vavi"
+    url: "https://en.wikipedia.org/wiki/Zwelinzima_Vavi"
+    oldid: 1340092986
+    retrieved: "2026-09-10"
+    snapshot_sha256: "34c6ea42c1fff7d4ae07969eacf3aab69a1a80dd6f1349123b22fc1c230ffe26"
+    confidence_class: Medium-High
+    confidence: 0.65
+  - &src-wiki-fosatu
+    author: "Wikipedia contributors"
+    work: "Federation of South African Trade Unions"
+    url: "https://en.wikipedia.org/wiki/Federation_of_South_African_Trade_Unions"
+    oldid: 1348462979
+    retrieved: "2026-09-10"
+    snapshot_sha256: "13210babd7019a709e1d4ff39a7666ac095b775e5338749cc2ffbbfea259f11e"
+    confidence_class: High
+    confidence: 0.75
+  - &src-wiki-gear
+    author: "Wikipedia contributors"
+    work: "Growth, Employment and Redistribution"
+    url: "https://en.wikipedia.org/wiki/Growth,_Employment_and_Redistribution"
+    oldid: 1353493973
+    retrieved: "2026-09-10"
+    snapshot_sha256: "4f9863f150e69b5f27c0d78f64ccd47b967df526498807210db733d342bff0d6"
+    confidence_class: Medium-High
+    confidence: 0.65
+  - &src-wiki-sactu
+    author: "Wikipedia contributors"
+    work: "South African Congress of Trade Unions"
+    url: "https://en.wikipedia.org/wiki/South_African_Congress_of_Trade_Unions"
+    oldid: 1355875222
+    retrieved: "2026-09-10"
+    snapshot_sha256: "4e55fd30c140abc11baf660e9c025499edefffadf5cb44e047775a9e90c2bbf7"
+    confidence_class: Medium-High
+    confidence: 0.65
+  - &src-wiki-naidoo
+    author: "Wikipedia contributors"
+    work: "Jay Naidoo"
+    url: "https://en.wikipedia.org/wiki/Jay_Naidoo"
+    oldid: 1298519506
+    retrieved: "2026-09-10"
+    snapshot_sha256: "379ae89fc1912d8bdf4e5d13c8e2928ebd714c0015607436a0b463ddcf65ab97"
+    confidence_class: Medium-High
+    confidence: 0.65
+  - author: "Wikipedia contributors"
+    work: "South African Railway and Harbour Workers Union (SARHWU)"
+    confidence_class: Low
+    notes: "[STUB-citation] 'South African Railway and Harbour Workers Union' does NOT resolve as a
+      standalone Wikipedia article title this session (scripts/snapshot_sources.py: no such page).
+      SARHWU appears only inside the Congress of South African Trade Unions article's own
+      current/former-affiliates table (founded 1936, merged into SATAWU in 2000), too thin to
+      source a dedicated 1987 SARHWU-strike claim; see the header comment SOURCING NOTE. Unpinned
+      per docs/PROVENANCE.md; no oldid or URL invented."
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal            # the machine IS the federation/statutory-bargaining/
+                                     # governing-alliance form itself — committee hierarchy,
+                                     # affiliate structure, alliance membership status — not a
+                                     # physical plant; the mines, factories and ports its affiliates
+                                     # organise are separate machines (e.g.
+                                     # machine:witwatersrand-gold-mining-1886)
+substrate:
+  - social                          # the federation/CEC/affiliate committee structure; the
+                                     # membership rolls of 21+ affiliated unions
+  - semiotic                        # doctrinal content: the FOSATU-inherited workerist tradition,
+                                     # the Freedom Charter (adopted 1987), the Tripartite Alliance's
+                                     # own political programme, the statutory-registration/
+                                     # bargaining-council grammar
+  - cognitive                       # organising know-how: stay-away/general-strike coordination,
+                                     # industrial-council/bargaining-council negotiation, CEC
+                                     # internal-discipline procedure (the NUMSA/Vavi expulsion
+                                     # votes)
+plasticity: plastic                 # repeatedly restructured without a full substrate break:
+                                     # FOSATU+independents merger (1985) -> Tripartite Alliance
+                                     # formation (1990) -> GEAR-era internal rupture (1996) ->
+                                     # NUMSA/Vavi expulsion and SAFTU formation (2014-2015) ->
+                                     # continued membership erosion (2015-2022)
+has_interiority: true                # extensive self-reporting: COSATU's own congress resolutions
+                                     # and CEC minutes/votes (the 33-24 NUMSA vote, the 31-1 Vavi
+                                     # vote), affiliate membership disclosures, its own submission to
+                                     # the Farlam Commission (via NUM)
+actant_type: organization
+mode_set: [POL, ORG, LAW]           # POL: explicit governing-alliance membership as a defining
+                                     # organising axis (Tripartite Alliance); ORG: the CEC/
+                                     # affiliate-federation committee hierarchy; LAW: the statutory
+                                     # bargaining-council/industrial-relations regime the whole
+                                     # machine is instrumented by
+gravitational_weight: 0.72           # corpus-significant: formal seat in South Africa's governing
+                                     # coalition since 1990, largest of the country's trade union
+                                     # federations even after 2015-2022 membership losses, and the
+                                     # direct organisational context for the Marikana and NUMSA/SAFTU
+                                     # ruptures; held below machine:african-national-congress-
+                                     # anc-1912's own weight because COSATU does not itself hold
+                                     # elected office or command the state apparatus
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: DM
+phase_in_parent: day                # representative of the machine's dominant, most-institutional
+                                     # phase (the governing-alliance-partner era, 1990-present); the
+                                     # 1985-1990 insurgent-founding phase is carried in the first
+                                     # phase_snapshot below (phase: dawn) rather than in this
+                                     # single representative field
+world_machine_phase: day
+pace_layer: governance              # PRIMARY: a statutory-bargaining, governing-alliance-embedded
+                                     # labour machine, matching the DM default for state-adjacent
+                                     # labour machinery. SECONDARY (commerce): affiliate-level wage
+                                     # bargaining itself, encoded via `landscape_pressure.pace_layer`
+                                     # entries and this description per the guide's multi-pace-layer
+                                     # authoring note (pace_layer is a scalar enum)
+regime: complex                     # DM default; a multi-actor, schismatic, non-linear federation —
+                                     # the NUM/AMCU rivalry, the NUMSA/Vavi expulsions and SAFTU
+                                     # formation, and the ongoing workerist/charterist internal
+                                     # contest are definitionally complex, not merely complicated
+machine_lifespan: 60                 # [EXTRAP] forward estimate, not a completed span (the machine
+                                     # remains formally active, t_active_end null). 41 years elapsed
+                                     # by 2026 (1985-2026). Set well below
+                                     # machine:african-national-congress-anc-1912's own forward
+                                     # estimate (a ruling party with state-apparatus continuity) and
+                                     # below the Indian sibling card's 150 (a pluralised, self-
+                                     # replicating multi-federation form): COSATU is a SINGLE
+                                     # federation that has already lost its largest affiliate and
+                                     # over 416,000 members in seven years (2015-2022), a real and
+                                     # ongoing erosion trend this card does not round away, though
+                                     # its continued Tripartite Alliance seat and 2026 status as
+                                     # still the country's largest federation argue against a much
+                                     # shorter honest number
+motor: push                         # DM default: independent, affiliate-level organising forces
+                                     # (each union's own shop-steward/factory-floor base, per
+                                     # FOSATU's own "organic intellectuals" tradition) converging on
+                                     # federation-level coordinated action, not a single central
+                                     # pull-telos
+heavy_or_light: heavy_light_asymmetric  # the federation form itself (CEC, congress, affiliate
+                                     # committee structure) is comparatively light/semiotic; the
+                                     # workplaces its affiliates organise (deep-level mines,
+                                     # metalworking/auto plants, ports, railways) are maximally
+                                     # heavy physical infrastructure
+wallerstein_position_geographic: semi_periphery  # post-apartheid South Africa's own world-system
+                                     # position, representative of the machine's mature governing-
+                                     # alliance phase
+wallerstein_position_functional: contested  # neither straightforwardly value-supplying (periphery,
+                                     # like the Indian sibling card's own choice) nor value-
+                                     # commanding (core): COSATU holds genuine governing-alliance
+                                     # access unavailable to most labour federations, yet that same
+                                     # access has not prevented GEAR's adoption over its own
+                                     # objection or the ANC-led state's own police killing 34
+                                     # miners its largest mining affiliate had organised — the
+                                     # position is actively and observably contested, not settled
+wallerstein_position_trajectory:
+  - [1985, "periphery"]              # founding decade: an illegal-adjacent, above-ground insurgent
+                                     # labour federation under direct apartheid-state repression,
+                                     # structurally peripheral to formal state power
+  - [1990, "contested"]              # post-Tripartite-Alliance formation: formal governing-
+                                     # coalition access without direct command of the state
+dm_current: metamodernity           # [EXTRAP-judgment] Rao's synthesis-attempt/oscillation
+                                     # pathology: COSATU has never fully resolved the workerist-vs-
+                                     # charterist question its own 1985 founding merger papered
+                                     # over — it oscillates between insurgent/oppositional identity
+                                     # (denouncing GEAR, opposing NUMSA's expulsion internally) and
+                                     # governing-partner identity (remaining formally allied through
+                                     # 2024's GNU era) without either synthesis or full capture by
+                                     # either pole; NOT postmodernity (its capacity is not merely
+                                     # intact-but-withdrawn — it remains an active mobiliser) and NOT
+                                     # divergentism (the documented ruptures — Marikana, NUMSA/SAFTU
+                                     # — are real pathology-adjacent tension, not a clean positive
+                                     # case)
+artifact_type_in_2026: live         # despite the metamodernity diagnosis above, COSATU remains
+                                     # factually live in 2026: still the country's largest trade
+                                     # union federation, still holding congresses and CEC votes,
+                                     # still a formal Tripartite Alliance partner — this card does
+                                     # not force full alignment with the dm_current pathology table's
+                                     # naive `ennervated_necromancy` mapping (guide §B.12) where the
+                                     # sourced record shows continued, not merely residual, function
+pressure_response: restructure      # responded to each major pressure (FOSATU/independents merger
+                                     # 1985, Tripartite Alliance formation 1990, GEAR rupture 1996,
+                                     # NUMSA/Vavi expulsion 2014-15) by restructuring internally
+                                     # rather than collapsing or being absorbed outright
+transition_pathway: reconfiguration # the statutory-bargaining/governing-alliance coupling typology
+                                     # persists but the SET of affiliates and the internal
+                                     # workerist/charterist balance keeps reconfiguring, not a full
+                                     # lineage break and not a substrate jump
+geels_level: regime                  # the dominant labour-federation form in South African
+                                     # industrial relations since 1985, and still the largest
+                                     # federation despite 2015-2022 losses and the NUMSA/SAFTU split
+
+# ---- §3.6 cyclical / structural ----
+tep_paradigm_primary: tep1_industrial   # the machine's founding core (mining, via NUM; metalworking,
+                                     # via NUMSA before its expulsion) is a canonical TEP1-industrial
+                                     # paradigm instance
+tep_paradigm_secondary: tep4_oil_auto   # NUMSA's own motor-industry weight (organising South African
+                                     # Ford/BMW/Nissan plants) sits within a tep4_oil_auto-adjacent
+                                     # paradigm, even though NUMSA itself left the federation in 2014
+tep_paradigm_contested: true        # genuinely contested within the machine's own history: NUMSA's
+                                     # explicit Marxist-Leninist orientation and its rejection of the
+                                     # Alliance's own developmental-state framing is exactly the kind
+                                     # of internal economic-paradigm contest this field flags
+tep_phase: turning_point            # sits within an ongoing paradigm-shift dynamic (governing-
+                                     # alliance-embedded statutory bargaining under sustained
+                                     # internal and membership-erosion pressure, not yet resolved
+                                     # into a new stable form)
+kondratiev_wave: K5
+kondratiev_phase: K_A               # [EXTRAP] representative of the post-1990 liberalisation/
+                                     # globalisation-adjacent period spanning the machine's mature
+                                     # governing-alliance phase
+
+# ---- §3.7 temporal ----
+t_emerge: 1973                      # [CANON] the "Durban Moment" — the spontaneous 1973 Durban and
+                                     # Pinetown strike wave that produced the unions from which
+                                     # FOSATU (1979), COSATU's own direct organisational predecessor,
+                                     # was built
+t_active_start: 1985                # [CANON] founding meeting 30 November 1985, University of
+                                     # Natal, Durban; officially established 1 December 1985
+t_active_end: null                  # [CANON] COSATU remains formally active in 2026; this card
+                                     # asserts no end date, per the dispatch brief's instruction
+
+# ---- inputs ----
+inputs:
+  - name: "FOSATU's 1979-1985 workerist organisational tradition and affiliate base, transferred
+      whole at the 1 December 1985 founding merger, alongside the small National Federation of
+      Workers and independent unions including NUM"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap]
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", quoted_span: "Among the founding unions were the affiliates of the Federation of South African Trade Unions (FOSATU), the small National Federation of Workers, and some independent unions, notably the National Union of Mineworkers.", confidence: 0.75}
+
+  - name: "Mass cadre subscription membership aggregated across affiliated unions at founding (33
+      unions meeting at the founding congress) and subsequently (2,191,016 members / 20 affiliated
+      unions by 2012), including NUMSA's own R800,000-a-month subscription while it remained
+      affiliated"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-episode; EXTRAP-precise-terms]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "National Union of Metalworkers of South Africa", url: "https://en.wikipedia.org/wiki/National_Union_of_Metalworkers_of_South_Africa", oldid: 1373128199, retrieved: "2026-09-10", snapshot_sha256: "d5bc1efce12333dc428dcf1b68a1dc123e25daa699552d126f119702fa360e24", quoted_span: "NUMSA remained a COSATU affiliate until 8 November 2014, although it resolved to cease its R800 000 monthly subscription fee payments to the federation.", confidence: 0.75}
+
+  - name: "Reciprocal political-alliance backing and governing-coalition access from the ANC and the
+      SACP, formalised via the 11 February 1990 Tripartite Alliance"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources:
+      - {author: "Wikipedia contributors", work: "Tripartite Alliance", url: "https://en.wikipedia.org/wiki/Tripartite_Alliance", oldid: 1335094262, retrieved: "2026-09-10", snapshot_sha256: "041d13b5ef36ee862c5d9de4da9a7d044ec6a2500965002f297cea4dbd36acf4", quoted_span: "The Tripartite Alliance is an alliance between the African National Congress (ANC), the Congress of South African Trade Unions (COSATU) and the South African Communist Party (SACP).", confidence: 0.8}
+
+# ---- outputs ----
+outputs:
+  - name: "Withdrawn labour: nationwide general strikes and stay-aways compelling wage, recognition,
+      or political concessions (the Living Wage Campaign's May 1987 stay-away, over 2.5 million
+      workers; the 1991 nationwide strike Jay Naidoo led, around 3.5 million participants)"
+    flow_type: information
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #1: withdrawn labour (the stay-away/general
+                      # strike) has no Commodity enum member — a flow defined by its ABSENCE, per
+                      # dispatch-common.md's canonical §1.7.j-trade-union case
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources:
+      - {author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", quoted_span: "On 5–6 May 1987 a strike as part of COSATU's Living Wage Campaign was held coinciding with 1987 General Election. More than 2.5 million workers took part in the stay-away.", confidence: 0.8}
+      - {author: "Wikipedia contributors", work: "Jay Naidoo", url: "https://en.wikipedia.org/wiki/Jay_Naidoo", oldid: 1298519506, retrieved: "2026-09-10", snapshot_sha256: "379ae89fc1912d8bdf4e5d13c8e2928ebd714c0015607436a0b463ddcf65ab97", quoted_span: "In this capacity, he led the country's largest ever nationwide strike with around 3.5 million participants in 1991, paralyzing factories and businesses across South Africa and leaving people without the basic services normally provided by black employees.", confidence: 0.7}
+
+  - name: "The 26 July 1989 National Defiance Campaign, a joint mobilisation with the United
+      Democratic Front and the Mass Democratic Movement invading whites-only facilities and
+      declaring banned organisations 'unbanned'"
+    flow_type: semiotic
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap]
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", quoted_span: "On 26 July 1989, COSATU, the United Democratic Front and the Mass Democratic Movement, instigated the National Defiance Campaign, in which facilities reserved for whites were invaded, and organisation that had been banned by the state declared themselves 'unbanned'.", confidence: 0.75}
+
+  - name: "Governing-alliance electoral mobilisation and campaign capacity delivered to the ANC/SACP
+      since the 1990 Tripartite Alliance formation, offset by public policy dissent (the GEAR
+      'class project' denunciation)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Growth, Employment and Redistribution", url: "https://en.wikipedia.org/wiki/Growth,_Employment_and_Redistribution", oldid: 1353493973, retrieved: "2026-09-10", snapshot_sha256: "4f9863f150e69b5f27c0d78f64ccd47b967df526498807210db733d342bff0d6", quoted_span: "The South African Communist Party (SACP), a key ally in the Tripartite Alliance, and the Congress of South African Trade Unions (COSATU) were particularly vocal and described GEAR as a \"class project\" that entrenched capitalist interests and constrained the government's ability to implement the National Democratic Revolution (NDR) effectively.", confidence: 0.75}
+
+  - name: "Internal-schism output: the 8 November 2014 expulsion of NUMSA (COSATU's own largest
+      affiliate) and the 30 March 2015 expulsion of general secretary Zwelinzima Vavi, producing
+      the rival South African Federation of Trade Unions (SAFTU)"
+    flow_type: information
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #2: an organisational-schism output (a federation
+                      # producing a rival federation) has no Commodity enum member either
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources:
+      - {author: "Wikipedia contributors", work: "National Union of Metalworkers of South Africa", url: "https://en.wikipedia.org/wiki/National_Union_of_Metalworkers_of_South_Africa", oldid: 1373128199, retrieved: "2026-09-10", snapshot_sha256: "d5bc1efce12333dc428dcf1b68a1dc123e25daa699552d126f119702fa360e24", quoted_span: "In the early hours of the morning of 8 November 2014, after an \"excruciating\" 15-hour debate, the delegates of COSATU's Central Executive Committee (CEC) voted 33–24 in favour of expelling NUMSA from the trade union federation.", confidence: 0.8}
+
+target: >-
+  Convert withdrawn labour and mass affiliate membership into wage, recognition, and political
+  concessions under a single, unified national federation ("one union for each industry"),
+  mobilising as above-ground insurgent infrastructure while the ANC itself remained banned
+  (1985-1990); convert into formal governing-alliance access via the Tripartite Alliance (1990-
+  present) while sustaining the capacity to withdraw labour against that same alliance's own
+  government when its policy diverges from the federation's own; and preserve single-federation
+  unity against both external rival unions (AMCU) and internal defection (NUMSA/SAFTU) — a target
+  this card's own sourced record shows only partially achieved since 2012.
+
+# ---- intra-era couplings (DM <-> DM) ----
+couplings:
+  - id: coupling:cosatu-mutualistic-johannesburg
+    target_id: place:johannesburg-1886-2025   # ON DISK; DM place; t_active [1886, null].
+    kind: mutualistic_coupling   # symmetric: COSATU's own headquarters (Cosatu House, 110 Jorissen
+                                 # Street, Johannesburg) and its 1987 bombing anchor the federation
+                                 # physically and symbolically in the city; Johannesburg's own dense
+                                 # industrial/mining concentration (Witwatersrand-adjacent) gave NUM
+                                 # and the wider federation its founding base and recurring
+                                 # mobilisation site, mirroring the Indian sibling card's own
+                                 # Mumbai edge — both sides materially affected, neither a passive
+                                 # substrate
+    path_id: null
+    strength: 0.7
+    temporal_window: [1985, null]   # co-liveness bound: window[0]=1985 >= max(1985,1886)=1985;
+                                    # both t_active_end null
+    confidence: 0.65
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    wave_source: session-3ad-1.7.j
+
+# ---- cross-era couplings (DM -> MM) ----
+cross_era_couplings:
+  - id: cross_era_coupling:cosatu-mutualistic-anc
+    target_id: machine:african-national-congress-anc-1912   # ON DISK; MM; t_active [1912, null]
+    kind: mutualistic_coupling   # symmetric: the Tripartite Alliance, forged 11 February 1990 —
+                                 # COSATU delivers electoral mobilisation and campaign capacity;
+                                 # the ANC delivers governing-alliance access unavailable to any
+                                 # non-allied labour federation. Both sides materially gain even as
+                                 # the relation is also the site of the card's central tension (see
+                                 # the legitimacy_debt Tension) — the coupling names the formal,
+                                 # reciprocal structure, not an absence of conflict within it
+    path_type: semiotic         # the alliance is fundamentally a political-programmatic/legitimacy
+                                # relation (shared Freedom Charter/RDP-descended programme, formal
+                                # alliance membership), not a physical or technological medium
+    temporal_window: [1990, null]   # co-liveness bound: window[0]=1990 >= max(1985,1912)=1985;
+                                    # both t_active_end null. Window opens at the Alliance's own
+                                    # 1990 founding, not COSATU's 1985 founding
+    strength: 0.85
+    confidence: 0.75
+    canon_flag: '[CANON]'
+    observable_signal: "COSATU's continued formal Tripartite Alliance membership through the ANC's
+      2024 Government of National Unity period (per machine:african-national-congress-anc-1912's
+      own sourced record), as opposed to a formal COSATU suspension or exit from the Alliance"
+    wave_source: session-3ad-1.7.j
+
+  - id: cross_era_coupling:cosatu-zombie-dependency-witwatersrand
+    target_id: machine:witwatersrand-gold-mining-1886   # ON DISK; MM; t_active [1886, null]
+    kind: zombie_dependency     # COSATU's own founding mining affiliate (NUM, founded 1982,
+                                # founding COSATU affiliate 1985) depends on a still-nominally-
+                                # active but structurally FAILING employer substrate: that card's
+                                # own sourced record documents gold output collapsing from its
+                                # ~1970 peak and employment falling from roughly 493,000 workers in
+                                # 2007 "to a small fraction of that"
+                                # (artifact_type_in_2026: energetic_zombie on that card). COSATU/
+                                # NUM's membership base in this sector persists on a substrate that
+                                # can no longer reproduce the conditions (deep-level, high-grade,
+                                # abundant ore) that made it viable at founding — the distinguishing
+                                # test in guide §B.3.1: the older machine is not simply gone
+                                # (which would call for an inheritance-family kind instead), it
+                                # persists WHILE FAILING, which is exactly zombie_dependency
+    path_type: corporeal        # the physical mining substrate (shafts, ore body, employment) is
+                                # the medium of the relation
+    temporal_window: [1985, null]   # co-liveness bound: window[0]=1985 >= max(1985,1886)=1985;
+                                    # both t_active_end null
+    strength: 0.55
+    confidence: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'   # the specific NUM-COSATU-substrate mechanism
+                                                       # is a reasoned synthesis of two on-disk
+                                                       # cards' own sourced records (this card's own
+                                                       # NUM-founding citations plus
+                                                       # machine:witwatersrand-gold-mining-1886's own
+                                                       # sourced peak/decline/employment figures,
+                                                       # not a single directly-fetched source this
+                                                       # session connecting the two explicitly)
+    observable_signal: "Continued, independently documented mine closures or care-and-maintenance
+      mothballing at named deep-level Witwatersrand gold operations, alongside continued NUM/
+      COSATU membership decline in the mining sector specifically, as opposed to a sustained
+      reversal of South African gold-mining employment"
+    relation_direction: source_to_target   # §B.3.2: zombie_dependency's active party is the
+      # DEPENDENT; here that is COSATU/NUM, which is the SOURCE (this card)
+    wave_source: session-3ad-1.7.j
+
+  - id: cross_era_coupling:cosatu-structural-homology-mm25-tu-act
+    target_id: machine:mm-25-trade-union-act-1871   # ON DISK; MM; t_active [1871, null]
+    kind: structural_homology   # two machines in different eras, built by entirely different
+                                # routes (British 19th-century statutory registration vs. South
+                                # African anti-apartheid unity-congress merger), that independently
+                                # arrived at the SAME single-federation structural outcome — the
+                                # 1871 Act's own Trades Union Congress converged British organised
+                                # labour into one national body; COSATU's 1985 founding merger did
+                                # the same for South Africa. No documented interaction or descent
+                                # mechanism connects the two (see DECLINED COUPLINGS above, which
+                                # DECLINES the stronger modeled_on claim for want of a source);
+                                # symmetric resemblance only, per §B.3.1's family (2c)
+    path_type: semiotic         # the resemblance is in institutional/organisational FORM (single-
+                                # federation convergence), not a physical, technological, or energy
+                                # medium
+    temporal_window: [1985, null]   # exempt from the co-liveness test (§B.3.1 family 2c) but NOT
+                                    # from §8.1: window[0] >= max(src.t_active_start=1985,
+                                    # tgt.t_active_start=1871) = 1985. Window marks the span over
+                                    # which the resemblance holds, from COSATU's own founding to the
+                                    # present, per the 3.ac live-patch rule
+    strength: 0.5
+    confidence: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    observable_signal: "Both machines' continued status, independently, as the single dominant
+      national labour-federation form in their respective polities (the TUC in Britain; COSATU,
+      still the largest of South Africa's federations despite 2015-2022 losses, in South Africa),
+      as opposed to either polity's labour movement re-fragmenting into multiple comparably-sized
+      rival federations (which would weaken the homology's own continued applicability)"
+    wave_source: session-3ad-1.7.j
+
+# ---- §3.10 snapshots / state ----
+state_variables:
+  - name: pluralism_index
+    value: 1.0
+    unit: bits
+    note: >-
+      Authored comparison across this card's whole span (1985-2026): near-zero at founding (33
+      previously fragmented unions and two rival federation traditions, FOSATU and SACTU, converge
+      into ONE body, "to establish one union for each industry within six months" — Wikipedia,
+      Congress of South African Trade Unions), rising only after the 2013-14 NUMSA break and SAFTU's
+      subsequent founding introduce a second substantial national federation for the first time in
+      COSATU's own history. 1.0 bit approximates log2(2), a representative mid-span value between
+      the founding-era near-unity and the still-nascent COSATU/SAFTU split; the per-snapshot values
+      below carry the actual trajectory.
+    canon_flag: '[CANON-def; EXTRAP-measurement]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", quoted_span: "To establish one union for each industry within six months.", confidence: 0.7}
+    wave_source: session-3ad-1.7.j
+
+  - name: class_agency_delta
+    value: -0.1
+    unit: signed_score
+    note: >-
+      Net trajectory across the machine's full span is mildly negative overall despite strong
+      positive gains during the anti-apartheid founding decade (the 1987 Living Wage Campaign's
+      2.5-million-worker stay-away; the 1991 3.5-million-participant nationwide strike): the 2012
+      Marikana rupture and the 2014-15 NUMSA/Vavi expulsions, followed by membership losses of "over
+      416,000" between 2015 and 2022, outweigh the founding-era gains in this whole-span authored
+      value, though not so sharply negative as to erase them entirely.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", quoted_span: "By 2012 the trade union had a total of 2,191,016 members and 20 affiliated unions. Since then Cosatu experienced a large drop in membership partially due to a decline in affiliate membership numbers, between 2015 and 2022 it lost over 416 000 members.", confidence: 0.7}
+    wave_source: session-3ad-1.7.j
+
+  - name: heretic_density
+    value: 0.35
+    unit: fraction
+    note: >-
+      Moderate-high, grounded in two connected, major, documented internal-defection episodes: the
+      NUMSA break (December 2013 special congress, expelled 8 November 2014 by a 33-24 CEC vote)
+      and the Vavi expulsion (30 March 2015, 31-1 CEC vote, explicitly linked to his opposition to
+      the NUMSA expulsion) — both producing the rival SAFTU federation, directly contradicting this
+      card's own founding single-federation premise; see the heretic_incubation Tension.
+    canon_flag: '[CANON-episodes; EXTRAP-value]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "National Union of Metalworkers of South Africa", url: "https://en.wikipedia.org/wiki/National_Union_of_Metalworkers_of_South_Africa", oldid: 1373128199, retrieved: "2026-09-10", snapshot_sha256: "d5bc1efce12333dc428dcf1b68a1dc123e25daa699552d126f119702fa360e24", quoted_span: "In the early hours of the morning of 8 November 2014, after an \"excruciating\" 15-hour debate, the delegates of COSATU's Central Executive Committee (CEC) voted 33–24 in favour of expelling NUMSA from the trade union federation.", confidence: 0.75}
+    wave_source: session-3ad-1.7.j
+
+  - name: coordination_yield_index
+    value: 0.45
+    unit: normalized_index
+    note: >-
+      Authored moderate: the federation's own statutory/mass-mobilisation apparatus converts
+      coordinated action into durable wins inconsistently — set against the Marikana strike's own
+      documented outcome (an 11-22% wage increase reached only after 34 deaths and NUM's own loss of
+      majority status to AMCU) as a mixed case, offset by clearer documented wins during the
+      founding decade (the Living Wage Campaign, the 1991 general strike) and the federation's
+      undisputed continued centrality in South African industrial relations.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Marikana massacre", url: "https://en.wikipedia.org/wiki/Marikana_massacre", oldid: 1372888860, retrieved: "2026-09-10", snapshot_sha256: "7520f4e2aeee0a9064bbfaf3eba1c5130de8e9dc2074a35efb4732b982fbd8e9", quoted_span: "The Marikana massacre was the killing of thirty-four miners by the South African Police Service (SAPS) on 16 August 2012 during a six-week wildcat strike at the Lonmin platinum mine at Marikana near Rustenburg in South Africa's North West province.", confidence: 0.8}
+    wave_source: session-3ad-1.7.j
+
+  - name: zombie_persistence_index
+    value: 0.4
+    unit: fraction
+    note: >-
+      Moderate: COSATU's own FOSATU-inherited workerist self-image persists as invoked heritage
+      (NUMSA's own 2013 rejection of the Alliance explicitly drew on it) even as the federation's
+      operative structure has been alliance-embedded since 1990; and the federation's own
+      institutional form persists — still the country's largest — even as it has lost its largest
+      affiliate and over 416,000 members since 2015. Held moderate rather than high because COSATU
+      remains an actively mobilising, not merely residual, organisation per its own current-status
+      record (still holding congresses and CEC votes, still a formal Alliance partner through 2024).
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Federation of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Federation_of_South_African_Trade_Unions", oldid: 1348462979, retrieved: "2026-09-10", snapshot_sha256: "13210babd7019a709e1d4ff39a7666ac095b775e5338749cc2ffbbfea259f11e", quoted_span: "FOSATU's constitution enshrined the principles of workers' control of their trade unions, non-racialism, worker independence from party politics, international worker solidarity and trade union unity.", confidence: 0.7}
+    wave_source: session-3ad-1.7.j
+
+phase_snapshots:
+  - id: snapshot:cosatu-1985-1990-insurgent-founding
+    era: DM
+    phase: dawn
+    year_range: [1985, 1990]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - {name: pluralism_index, value: 0.2, unit: bits, note: "Near-unity at founding: 33 unions and two prior federation traditions (FOSATU, and eventually SACTU) converge into one body; the lowest point of this card's own trajectory.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.6, sources: [{author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", quoted_span: "On 30 November 1985, 33 unions met at the University of Natal for talks on forming a federation of trade unions.", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+      - {name: class_agency_delta, value: 0.5, unit: signed_score, note: "Strongly positive founding-decade phase: the 1987 Living Wage Campaign stay-away (over 2.5 million workers) and the 1989 National Defiance Campaign both register as major, largely successful mobilisations against the apartheid state, during the period the ANC itself remained banned.", canon_flag: '[CANON-framing; EXTRAP-value]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", quoted_span: "On 26 July 1989, COSATU, the United Democratic Front and the Mass Democratic Movement, instigated the National Defiance Campaign, in which facilities reserved for whites were invaded, and organisation that had been banned by the state declared themselves 'unbanned'.", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+    throughputs:
+      - {name: "1987 Living Wage Campaign stay-away", flow_type: information, is_flow: false, commodity: null, quantity: 2500000, unit: "workers", year: 1987, canon_flag: '[CANON]', confidence: 0.8, sources: [{author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", quoted_span: "On 5–6 May 1987 a strike as part of COSATU's Living Wage Campaign was held coinciding with 1987 General Election. More than 2.5 million workers took part in the stay-away.", confidence: 0.8}]}
+    pace_layer_mismatch_stress: true   # the apartheid state's national-security-pace States of
+                                       # Emergency repression ran directly against the governance-
+                                       # pace statutory/insurgent-mobilisation cycle this machine
+                                       # depended on in this phase
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Congress of South African Trade Unions", url: "https://en.wikipedia.org/wiki/Congress_of_South_African_Trade_Unions", oldid: 1373127932, retrieved: "2026-09-10", snapshot_sha256: "797b1d6b709199b5dc4149ef4b50703c80b7836af57546049c0e7588bb31ebe3", confidence: 0.75}
+    wave_source: session-3ad-1.7.j
+
+  - id: snapshot:cosatu-1990-2012-governing-alliance
+    era: DM
+    phase: day
+    year_range: [1990, 2012]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - {name: class_agency_delta, value: -0.15, unit: signed_score, note: "Mixed-to-negative: formal governing-alliance access (1990) is offset by GEAR's 1996 adoption over COSATU/SACP's own public objection ('a class project that entrenched capitalist interests') and by NUM's own gradually declining authority in the platinum sector through the 2000s, the direct backdrop to Marikana.", canon_flag: '[CANON-framing; EXTRAP-value]', confidence: 0.5, sources: [{author: "Wikipedia contributors", work: "Growth, Employment and Redistribution", url: "https://en.wikipedia.org/wiki/Growth,_Employment_and_Redistribution", oldid: 1353493973, retrieved: "2026-09-10", snapshot_sha256: "4f9863f150e69b5f27c0d78f64ccd47b967df526498807210db733d342bff0d6", quoted_span: "The South African Communist Party (SACP), a key ally in the Tripartite Alliance, and the Congress of South African Trade Unions (COSATU) were particularly vocal and described GEAR as a \"class project\" that entrenched capitalist interests and constrained the government's ability to implement the National Democratic Revolution (NDR) effectively.", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+      - {name: pluralism_index, value: 0.3, unit: bits, note: "Still near-unity: COSATU remains the single dominant federation throughout this phase; AMCU (founded 1998) is a growing but not yet comparably-sized rival within the mining sector specifically, not yet a cross-sectoral rival federation.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Association of Mineworkers and Construction Union", url: "https://en.wikipedia.org/wiki/Association_of_Mineworkers_and_Construction_Union", oldid: 1349863868, retrieved: "2026-09-10", snapshot_sha256: "f24f058b58ae510e8586c068e529d6f9a90b7162e0f56e9df3ca531371667dfc", quoted_span: "The Association of Mineworkers and Construction Union (AMCU) was formed in Mpumalanga, South Africa, in 1998 as a breakaway faction of the COSATU-affiliated National Union of Mineworkers (NUM).", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+    throughputs:
+      - {name: "1991 nationwide general strike", flow_type: information, is_flow: false, commodity: null, quantity: 3500000, unit: "workers", year: 1991, canon_flag: '[CANON]', confidence: 0.7, sources: [{author: "Wikipedia contributors", work: "Jay Naidoo", url: "https://en.wikipedia.org/wiki/Jay_Naidoo", oldid: 1298519506, retrieved: "2026-09-10", snapshot_sha256: "379ae89fc1912d8bdf4e5d13c8e2928ebd714c0015607436a0b463ddcf65ab97", quoted_span: "In this capacity, he led the country's largest ever nationwide strike with around 3.5 million participants in 1991, paralyzing factories and businesses across South Africa and leaving people without the basic services normally provided by black employees.", confidence: 0.7}]}
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Tripartite Alliance", url: "https://en.wikipedia.org/wiki/Tripartite_Alliance", oldid: 1335094262, retrieved: "2026-09-10", snapshot_sha256: "041d13b5ef36ee862c5d9de4da9a7d044ec6a2500965002f297cea4dbd36acf4", confidence: 0.7}
+    wave_source: session-3ad-1.7.j
+
+  - id: snapshot:cosatu-2012-2026-marikana-numsa-fragmentation
+    era: DM
+    phase: day
+    year_range: [2012, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - {name: class_agency_delta, value: -0.55, unit: signed_score, note: "Sharpest negative phase: Marikana (2012, 34 dead, NUM's own majority-bargaining-agent status lost to AMCU) followed by the NUMSA (2014) and Vavi (2015) expulsions and SAFTU's founding, then a further loss of 'over 416,000 members' between 2015 and 2022.", canon_flag: '[CANON]', confidence: 0.6, sources: [{author: "Wikipedia contributors", work: "National Union of Mineworkers (South Africa)", url: "https://en.wikipedia.org/wiki/National_Union_of_Mineworkers_(South_Africa)", oldid: 1350003520, retrieved: "2026-09-10", snapshot_sha256: "efe06d35422c96be8c767e71a6460a7dd6da600d81acdaaba48369dc46e224a8", quoted_span: "The rival union the Association of Mineworkers and Construction Union (AMCU) has increased in membership since the Marikana shootings and now represents over 40% of employees at Amplats and 70% at Lonmin.", confidence: 0.7}], wave_source: session-3ad-1.7.j}
+      - {name: pluralism_index, value: 1.6, unit: bits, note: "Sharpest rise in the trajectory: NUMSA's departure and SAFTU's subsequent founding introduce, for the first time in this card's span, a second substantial national federation alongside COSATU itself, plus AMCU's now-majority position in the platinum sector specifically.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "National Union of Metalworkers of South Africa", url: "https://en.wikipedia.org/wiki/National_Union_of_Metalworkers_of_South_Africa", oldid: 1373128199, retrieved: "2026-09-10", snapshot_sha256: "d5bc1efce12333dc428dcf1b68a1dc123e25daa699552d126f119702fa360e24", quoted_span: "SAFTU rejected what it described as a “dishonest ‘come back home’ narrative”, stating that claims about a return to COSATU falsely suggested organisational continuity and ignored the circumstances under which SAFTU was formed following NUMSA’s expulsion from COSATU.", confidence: 0.65}], wave_source: session-3ad-1.7.j}
+    pace_layer_mismatch_stress: true   # the Marikana shooting's own governance/national-security-
+                                       # pace state action ran directly against the commerce-pace
+                                       # wage-bargaining process it interrupted
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Marikana massacre", url: "https://en.wikipedia.org/wiki/Marikana_massacre", oldid: 1372888860, retrieved: "2026-09-10", snapshot_sha256: "7520f4e2aeee0a9064bbfaf3eba1c5130de8e9dc2074a35efb4732b982fbd8e9", confidence: 0.75}
+    wave_source: session-3ad-1.7.j
