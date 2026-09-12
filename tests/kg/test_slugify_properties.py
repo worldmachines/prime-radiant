@@ -14,7 +14,9 @@ breaks them. ``tests/test_roundtrip.py`` covers the example-based side.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
+import yaml
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
@@ -78,22 +80,75 @@ def test_card_slug_strips_only_the_outer_prefix() -> None:
     assert _card_slug("machine:machine:x") == "machine:x"
 
 
-def test_non_ascii_letters_are_dropped_not_transliterated() -> None:
-    """PINNED HAZARD, not an endorsement.
+def test_accented_latin_folds_to_its_ascii_base() -> None:
+    """Accents are folded, not dropped.
 
-    ``_SLUG_RE`` is ``[^a-z0-9]+``, applied after ``.lower()``, so any letter
-    outside plain ASCII is replaced by a hyphen rather than transliterated:
-    "Ström" becomes "str-m", and "Ström"/"Strom" do NOT collide while
-    "Ström"/"Str m" do. For a corpus carrying non-English author names this is a
-    real collision surface — two distinct authors can land on one slug and be
-    silently merged by canonicalize.
+    Before this was fixed, ``_SLUG_RE`` ran straight over the lower-cased string
+    and every non-ASCII letter became a hyphen. That did two kinds of damage at
+    once, and both were found in the live corpus:
 
-    This test exists so that adding transliteration is a deliberate change that
-    has to update a test, rather than a quiet shift in every alias key.
+      - it merged distinct names: "Müller" and "Möller" both gave ``m-ller``,
+        one graph node for two people;
+      - it split one name into two: "Gøsta" gave ``esping-andersen-g-sta`` while
+        "Gosta" gave ``esping-andersen-gosta``, two nodes for one person. Six
+        such pairs were sitting in conf/base/aliases/authors.yaml.
     """
-    assert slugify("Ström") == "str-m"
-    assert slugify("ÜBER--Ström") == "ber-str-m"
-    assert slugify("Ström") != slugify("Strom")
+    assert slugify("Müller") == "muller"
+    assert slugify("Möller") == "moller"
+    assert slugify("Müller") != slugify("Möller")
+
+    assert slugify("Gøsta") == slugify("Gosta") == "gosta"
+    assert slugify("Coedès") == slugify("Coedes") == "coedes"
+    assert slugify("Académie des sciences") == "academie-des-sciences"
+    assert slugify("İnalcık, Halil") == "inalcik-halil"
+
+
+def test_non_latin_scripts_still_reduce_to_hyphens() -> None:
+    """Pinned limit: folding is Latin-only, on purpose.
+
+    Romanising Han, Cyrillic or Devanagari would invent a spelling nobody wrote,
+    and the transliteration chosen would silently become the entity's identity.
+    In this corpus those characters only ever appear as a parenthetical beside a
+    Latin name, so dropping them costs nothing.
+    """
+    assert slugify("24 solar terms (節氣) intercalation framework") == (
+        "24-solar-terms-intercalation-framework"
+    )
+
+
+@given(st.text())
+@settings(max_examples=400)
+def test_folding_never_introduces_a_non_ascii_character(value: str) -> None:
+    assert all(ord(c) < 128 for c in slugify(value))
+
+
+def test_alias_files_hold_one_key_per_entity() -> None:
+    """Regression guard for the six duplicate authors this change merged.
+
+    Two alias keys whose originals share a slug are two records for one entity.
+    Because ``_merge`` preserves existing keys by design, nothing else would ever
+    notice; the drift check only asks whether bootstrap is stable, and it was
+    stable while wrong.
+    """
+    import collections
+
+    aliases_dir = (
+        Path(__file__).resolve().parents[2] / "conf" / "base" / "aliases"
+    )
+    offenders: dict[str, list] = {}
+    for path in sorted(aliases_dir.glob("*.yaml")):
+        by_slug: dict[str, set] = collections.defaultdict(set)
+        for key, originals in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items():
+            for original in originals or []:
+                by_slug[slugify(str(original))].add(key)
+        split = {slug: sorted(keys) for slug, keys in by_slug.items() if len(keys) > 1}
+        if split:
+            offenders[path.name] = sorted(split.items())
+
+    assert not offenders, (
+        "alias keys that are two records for one entity; merge them under the "
+        f"shared slug and re-run scripts/bootstrap_aliases.py: {offenders}"
+    )
 
 
 def test_all_ascii_punctuation_collapses_to_empty() -> None:

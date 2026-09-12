@@ -134,11 +134,29 @@ targets `slugify` because that function keys the alias files and `canonicalize`
 fails closed on an unknown author or tool, so a shape change there breaks ingest
 rather than producing a wrong answer.
 
-It pins one hazard worth knowing about: `_SLUG_RE` is `[^a-z0-9]+` applied after
-`.lower()`, so non-ASCII letters are **dropped, not transliterated**. "Ström"
-becomes `str-m`. For a corpus carrying non-English author names that is a real
-collision surface — two distinct authors can land on one slug and be silently
-merged. The test exists so that adding transliteration has to be deliberate.
+Writing it found a live defect, which is the argument for the technique. The old
+`slugify` ran `[^a-z0-9]+` straight over the lower-cased string, so every
+non-ASCII letter became a hyphen. That damaged identity in both directions:
+
+- **two people, one node.** "Müller" and "Möller" both gave `m-ller`.
+- **one person, two nodes.** "Gøsta" gave `esping-andersen-g-sta` while "Gosta"
+  gave `esping-andersen-gosta`. Six such pairs were sitting in
+  `conf/base/aliases/authors.yaml`: Bettencourt, Coedès, Esping-Andersen,
+  Halévy, Hidalgo and İnalcık each existed twice.
+
+`slugify` now folds accented Latin to its ASCII base (NFKD with combining marks
+dropped, plus a small table for the letters that do not decompose, such as ø and
+ß). Non-Latin scripts still reduce to hyphens on purpose: romanising them would
+invent a spelling nobody wrote, and in this corpus they only ever appear as a
+parenthetical beside a Latin name.
+
+The six duplicate authors are merged, and
+`test_alias_files_hold_one_key_per_entity` guards against the class returning.
+That guard matters because nothing else would have caught it: `_merge` preserves
+existing keys by design, so the alias-drift check was stable while wrong.
+
+`tools/query.py` carried a second copy of the slug regex, which had already
+drifted on the empty-string case. It now delegates to the one implementation.
 
 `[tool.mutmut]` is scoped to `schema.py`, `validators.py` and `gate_cards.py`.
 The question it answers is whether the suite actually constrains the gate that

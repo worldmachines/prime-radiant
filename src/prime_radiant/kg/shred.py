@@ -17,6 +17,7 @@ Both spellings are honoured.
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 # Subject identity is the card id verbatim (already URI-shaped: ``machine:<slug>``).
@@ -62,10 +63,44 @@ Triple = tuple[str, str, Any, dict[str, Any]]
 
 _SLUG_RE = re.compile(r"[^a-z0-9]+")
 
+# Latin letters that carry no combining mark, so NFKD leaves them alone. Without
+# these, "Gøsta" and "Gosta" slug differently and become two authors.
+_TRANSLITERATE = {
+    "ß": "ss",
+    "ø": "o",
+    "æ": "ae",
+    "œ": "oe",
+    "đ": "d",
+    "ð": "d",
+    "þ": "th",
+    "ł": "l",
+    "ı": "i",
+    "ħ": "h",
+    "ŋ": "n",
+    "ŧ": "t",
+}
+
 
 def slugify(value: str) -> str:
-    """Lower-case kebab slug used for URI suffixes."""
+    """Lower-case kebab slug used for URI suffixes.
+
+    Accented Latin letters are folded to their ASCII base rather than dropped:
+    "Coedès" gives ``coedes``, not ``coed-s``. This matters because the slug is
+    the identity of an author, tool or commodity in the graph. Dropping the
+    letter both mangles the slug and silently decides identity — "Müller" and
+    "Möller" both became ``m-ller``, one node for two people, while "Gøsta" and
+    "Gosta" became two nodes for one person.
+
+    Folding is NFKD decomposition with the combining marks discarded, plus
+    ``_TRANSLITERATE`` for the Latin letters that do not decompose. Non-Latin
+    scripts still reduce to hyphens, since romanising them would invent a
+    spelling nobody wrote; in this corpus they only ever appear as parentheticals
+    beside a Latin name.
+    """
     s = (value or "").lower().strip()
+    s = "".join(_TRANSLITERATE.get(ch, ch) for ch in s)
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(ch for ch in s if not unicodedata.combining(ch))
     s = _SLUG_RE.sub("-", s)
     return s.strip("-")
 

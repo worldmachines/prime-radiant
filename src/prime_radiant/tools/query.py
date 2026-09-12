@@ -24,9 +24,10 @@ CardSummary shape (§13.2):
 from __future__ import annotations
 
 import json
-import re
 from collections import deque
 from typing import Any, Literal
+
+from ..kg.shred import slugify as _kg_slugify
 
 # Channel → (column name, expected dimension). HNSW indices exist for all
 # five but we use brute-force ``array_cosine_distance`` so tests pass on
@@ -49,9 +50,14 @@ def _error(code: str, message: str) -> dict[str, Any]:
 
 
 def _slugify(value: str) -> str:
-    """Lowercase, hyphenated, alnum-only slug used by closed-set property URIs."""
-    out = re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
-    return out or "unknown"
+    """Slug for closed-set property URIs, with ``"unknown"`` for an empty result.
+
+    Delegates to the one implementation in ``kg.shred`` rather than repeating the
+    regex. These URIs have to match the ones the shredder writes into the graph,
+    and a second copy is a second thing to forget when the rule changes — it had
+    already drifted on the empty-string case.
+    """
+    return _kg_slugify(value) or "unknown"
 
 
 def _predicate_suffix(predicate: str) -> str:
