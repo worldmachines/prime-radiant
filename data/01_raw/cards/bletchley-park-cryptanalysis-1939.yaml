@@ -1,0 +1,1543 @@
+# Machine Card — Bletchley Park / Government Code and Cypher School wartime
+#   cryptanalysis, 1939-1946
+# Bucket: Phase 1 session 3.aj, cluster §1.7.l Knowledge / epistemic infrastructure —
+#   sub-batch 3 of 3
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named, dated wartime cryptanalytic organisation) | parent_machine: MM
+#   | class_card: false, class_parent_id: null — no "wartime state cryptanalysis bureau" class
+#   card exists on disk (§12.1.12, relaxed 2026-09-10); authored as a singular instance.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B + §C.1 + §B.14
+# Structural model: data/01_raw/cards/cuban-26-of-july-movement-1953.yaml (short-lived honest-
+#   lifespan DEAD instance shape) and data/01_raw/cards/toledo-school-of-translators-1085.yaml
+#   (DEAD MM knowledge instance with an honestly-argued end-state and a DISTINCT-FROM /
+#   DECLINED-COUPLINGS / DECLINED-CROSS-ERA-COUPLINGS grammar this card follows closely).
+# ERA / SCOPE BOUND (load-bearing): this card models ONLY the wartime organisation at Bletchley
+#   Park, 1939-1946 (GC&CS's own Bletchley chapter). GC&CS itself predates this card (founded
+#   1919; see t_emerge) and outlives it as GCHQ (renamed 1946, moved to Eastcote then
+#   Cheltenham) — the GCHQ succession is carried in TERMINATION below and is deliberately NOT
+#   modelled as a lineage edge: no GCHQ card exists on disk in this session's target list, and
+#   forcing successor_of/preceded_by onto an unauthored id would be exactly the kind of invented
+#   reference §B.7 forbids. t_active_end is fixed at 1946 and is not extended past it.
+# TERMINATION SHAPE / v0.2 SURFACE (report this): collapse_mode, pressure_response and
+#   transition_pathway are all LEFT UNSET. This machine did not collapse under a pressure it
+#   failed to survive (the toledo-school-of-translators-1085 shape: patron dies, successor
+#   dismantles the apparatus) — it completed its wartime task and was DELIBERATELY dissolved
+#   into a peacetime successor while still fully functional. None of CollapseMode {gradual,
+#   catastrophic, reorganization}, PressureResponse {none, absorb, reform, restructure, collapse,
+#   reorganize} or TransitionPathway {transformation, reconfiguration, technological_substitution,
+#   de_alignment_re_alignment, substrate_jump} has a member that names "successful task
+#   completion followed by planned demobilisation into a distinct, out-of-scope successor
+#   agency" without either (a) asserting institutional continuity across the 1946 boundary that
+#   this card's own scoping deliberately declines to model, or (b) implying decline/failure that
+#   the sources do not support (Ultra was, per Hinsley, judged to have shortened the war, not to
+#   have failed at anything). See TERMINATION in `description` for the full argument. This is the
+#   same gap the dispatch brief flagged as surfaced by prior sessions; reported to the
+#   supervisor per the brief's own instruction.
+# Provenance follows WS-P1 (2026-09-08) pin discipline in guide §B.4.1 — fifteen Wikipedia
+#   articles fetched and snapshotted this session (2026-09-11); no print-monograph-only claim is
+#   made on this card (Hinsley & Stripp, Welchman, Copeland and Smith are the standard further
+#   reading but nothing here rests on them unpinned, since every claim used was independently
+#   available in the pinned Wikipedia snapshots).
+# Authored: 2026-09-11
+
+# ---- §3.1 identity / metadata ----
+id: machine:bletchley-park-cryptanalysis-1939
+name: "Bletchley Park / Government Code and Cypher School wartime cryptanalysis, 1939-1946"
+
+description: |
+  DISTINCT FROM machine:diffie-hellman-rsa-public-key-1976 [DM, session sibling, NOT on disk]:
+  secret STATE cryptanalysis of an adversary's own traffic vs PUBLISHED academic cryptography
+  that any two strangers may use without a shared secret. This machine's entire operating logic
+  depends on (a) the mathematics of Enigma and Lorenz being effectively a state monopoly's
+  military secret rather than public knowledge, (b) the target being unaware its own cipher is
+  broken — "properly used, the German Enigma and Lorenz ciphers should have been virtually
+  unbreakable, but flaws in German cryptographic procedures, and poor discipline among the
+  personnel carrying them out, created vulnerabilities" [CANON] [Bletchley Park, Wikipedia,
+  retrieved 2026-09-11] — and (c) total compartmentalised secrecy about the BREAK itself,
+  enforced by criminal law: "he was required to sign the Official Secrets Act, in which he agreed
+  not to disclose anything about his work at Bletchley, with severe legal penalties for violating
+  the Act" [CANON] [Alan Turing, Wikipedia, retrieved 2026-09-11]. Diffie-Hellman's own protocol
+  is the structural photographic negative: it is designed to work precisely because the algorithm
+  is PUBLIC and the adversary is assumed to already know it — "Published in 1976 by Diffie and
+  Hellman, this is the earliest publicly known work that proposed the idea of a private key and a
+  corresponding public key" [CANON] [Diffie-Hellman key exchange, Wikipedia, retrieved
+  2026-09-11] — and its security rests on a hard mathematical problem, not on the adversary's own
+  ignorance of a procedure. The boundary is not even clean: [CANON] "in 1997 it was revealed that
+  James H. Ellis, Clifford Cocks, and Malcolm J. Williamson of GCHQ, the British signals
+  intelligence agency, had previously shown in 1969 how public-key cryptography could be
+  achieved" [Diffie-Hellman key exchange, Wikipedia, retrieved 2026-09-11] — GCHQ, this card's
+  own direct institutional successor (see TERMINATION below), had a genuine internal priority
+  claim on the public-key idea and SAT ON IT under the identical secrecy discipline this machine
+  originated, rather than publish. A second, more precisely dated pinned source narrows the
+  internal chronology (and disagrees with the first on the year by one to four years, carried
+  honestly rather than silently reconciled — see GCHQ'S OWN CONTESTED PRIORITY CLAIM below):
+  [CANON] "In 1970, James H. Ellis, a British cryptographer at the UK Government Communications
+  Headquarters (GCHQ), conceived of the possibility of 'non-secret encryption'... In 1973, his
+  colleague Clifford Cocks implemented what has become known as the RSA encryption algorithm...
+  and in 1974 another GCHQ mathematician and cryptographer, Malcolm J. Williamson, developed what
+  is now known as Diffie-Hellman key exchange. These discoveries were not publicly acknowledged
+  until the research was declassified by the British government in 1997." [Public-key
+  cryptography, Wikipedia, retrieved 2026-09-11] The same institutional descendant that inherited
+  this machine's secrecy reflex independently reinvented the DM sibling's own mathematics and
+  chose silence over priority — the sharpest possible illustration of the DISTINCT-FROM boundary.
+
+  DISTINCT FROM machine:ussr-military-industrial-complex-1930 [MM, on disk]: an episodic,
+  single-mission, alliance-embedded cryptanalytic organisation that DISSOLVES on task completion
+  vs. a durable, self-perpetuating state-military-production complex with no comparable single
+  telos or terminus (`t_active_end: null`, ongoing to the present). This machine's entire
+  physical and organisational apparatus (huts, Bombes, Colossus, ~9,000 staff at peak) existed
+  for exactly one purpose — breaking a specific, time-bound set of enemy ciphers — and was
+  deliberately wound down within a year of that purpose being achieved; the Soviet MIC has no
+  such single achievable objective to complete and no comparable off-ramp. The two machines'
+  actual documented relationship during this card's own lifespan is neither substrate-sharing nor
+  simple alliance: Britain ran a wartime cryptanalytic relationship toward the USSR that
+  oscillated between ally and covert target within these seven years (see the `opposes` coupling
+  and the `legitimacy_debt` tension below) — a texture the Soviet MIC's own card, aimed at Nazi
+  Germany and (later) NATO, does not share.
+
+  DISTINCT FROM machine:bayt-al-hikma-abbasid-translation-832 [MM, on disk, session sibling,
+  750-950 DEAD]: both machines are, at the most abstract level, translation processes — this
+  machine converts enemy ciphertext into legible plaintext intelligence exactly as Baghdad's own
+  translators converted Greek and Syriac science into Arabic — but where Baghdad's own output was
+  designed for onward circulation and built the Abbasid caliphate's own scholarly prestige economy
+  around PUBLISHING what it produced, this machine's entire design goal was that its own output
+  never be attributable to its own existence: Ultra intelligence was distributed under conditions
+  where "the standard procedure was for the liaison officer to present the intelligence summary to
+  the recipient, stay with him while he studied it, then take it back and destroy it" [CANON]
+  [Ultra (cryptography), Wikipedia, retrieved 2026-09-11], and on occasion the Allies deliberately
+  fabricated a false attribution (a fictitious spy) rather than let a battlefield success reveal
+  that the cipher itself was broken (see TELOS below). A translation machine that classifies its
+  own output as urgently as it classifies its own method is functionally the inverse of one built
+  to circulate.
+
+  WHAT THIS MACHINE IS. A British state signals-intelligence organisation that converted
+  intercepted Axis (and, intermittently, Soviet) radio and teleprinter traffic into decrypted,
+  sanitised, compartmentalised intelligence (codenamed Ultra) at an industrial scale its own
+  founders did not anticipate in 1939, growing from a few hundred staff to a peak wartime
+  workforce and from hand cryptanalysis to purpose-built electromechanical and then electronic
+  machines. [CANON] "Bletchley Park is an English country house and estate in Bletchley, Milton
+  Keynes (Buckinghamshire), that became the principal centre of Allied code-breaking during the
+  Second World War. During World War II, the estate housed the Government Code and Cypher School
+  (GC&CS), which regularly penetrated the secret communications of the Axis powers - most
+  importantly the German Enigma and Lorenz ciphers." [Bletchley Park, Wikipedia, retrieved
+  2026-09-11] [CANON] "The first personnel of the Government Code and Cypher School (GC&CS) moved
+  to Bletchley Park on 15 August 1939." [Bletchley Park, Wikipedia, retrieved 2026-09-11] The
+  1939 move is this card's own `t_active_start` — GC&CS itself is much older (see t_emerge below)
+  and the organisation this card models is specifically GC&CS's own Bletchley chapter, not GC&CS
+  as a whole.
+
+  PHASE ONE (1939-1940): THE POLISH HANDOVER AND THE FIRST BOMBE. This machine did not start from
+  first principles. [CANON] "Five weeks before the outbreak of World War II, on 25 July 1939, in
+  Warsaw, the Polish Cipher Bureau revealed its Enigma-decryption techniques and equipment to
+  representatives of French and British military intelligence, which had been unable to make any
+  headway against Enigma." [Cipher Bureau (Poland), Wikipedia, retrieved 2026-09-11] This Polish
+  transfer — a reconstructed Enigma clone plus the cryptologic-bomba design and the "Zygalski
+  sheets" method — is this card's own single most important founding INPUT (see inputs below).
+  On this base, [CANON] "the initial design of the British bombe was produced in 1939 at the UK
+  Government Code and Cypher School (GC&CS) at Bletchley Park by Alan Turing, with an important
+  refinement devised in 1940 by Gordon Welchman." [Bombe, Wikipedia, retrieved 2026-09-11] [CANON]
+  "The first bombe, code-named Victory, was installed in March 1940 while the second version,
+  Agnus Dei or Agnes, incorporating Welchman's new design, was working by August 1940." [Bombe,
+  Wikipedia, retrieved 2026-09-11] Welchman's own diagonal-board refinement is what turned Turing's
+  theoretically-workable design into an operationally fast one: [CANON] "This regularity was
+  exploited by Welchman's 'diagonal board' enhancement to the bombe, which vastly increased its
+  efficiency." [Bombe, Wikipedia, retrieved 2026-09-11]
+
+  PHASE TWO (1941-1942): NAVAL ENIGMA, HUT 8, THE SHARK BLACKOUT. Breaking naval Enigma took far
+  longer than the other services' traffic because of stricter German naval procedure; [CANON] "In
+  1939, it was generally believed at the British Government Code and Cypher School at Bletchley
+  Park that naval Enigma could not be broken. Only the head of the German Naval Section, Frank
+  Birch, and the mathematician Alan Turing believed otherwise." [Battle of the Atlantic, Wikipedia,
+  retrieved 2026-09-11] Turing led Hut 8 specifically on this problem: [CANON] "He led Hut 8, the
+  section responsible for German naval cryptanalysis." [Alan Turing, Wikipedia, retrieved
+  2026-09-11] The breakthrough into sustained, timely naval reading came only in mid-1941: [CANON]
+  "It was not until June 1941 that Bletchley Park was able to read a significant amount of this
+  traffic contemporaneously. Transatlantic convoys were then diverted away from the U-boat
+  'wolfpacks', and the U-boat supply vessels were sunk." [Ultra (cryptography), Wikipedia,
+  retrieved 2026-09-11] Decrypted naval Enigma flowed to the Royal Navy through a dedicated
+  channel: [CANON] "Naval Enigma decrypted in Hut 8 was forwarded from Hut 4 to the Admiralty's
+  Operational Intelligence Centre (OIC), which distributed it initially under the codeword
+  'HYDRO'." [Ultra (cryptography), Wikipedia, retrieved 2026-09-11] — the documented basis for the
+  `instruments` coupling to machine:royal-navy-british-1660 below. This advantage did not hold:
+  [CANON] "On 1 February 1942, Enigma U-boat traffic became unreadable because of the introduction
+  of a different 4-rotor Enigma machine. This situation persisted until December 1942, although
+  other German naval Enigma messages were still being deciphered." [Ultra (cryptography),
+  Wikipedia, retrieved 2026-09-11] — the ten-month "Shark" blackout this card's phase-two snapshot
+  models honestly as a period of degraded, not zero, output (other naval traffic remained
+  readable throughout). The overall wartime verdict on this phase's stakes, carried with its own
+  historiographical hedge rather than asserted as settled: [CANON] "the war would have been
+  something like two years longer, perhaps three years longer, possibly four years longer than it
+  was" [Ultra (cryptography), Wikipedia, retrieved 2026-09-11], attributed there to Sir Harry
+  Hinsley, Bletchley veteran and official historian — a claim other historians (John Keegan,
+  cited in the same source) dispute in favour of a much smaller effect. Both sides of that dispute
+  are carried; neither is picked as this card's own settled fact.
+
+  PHASE THREE (1943-1944): LORENZ, COLOSSUS, MACHINE-SCALE AUTOMATION. A second, higher-grade
+  German cipher — the twelve-rotor Lorenz SZ40/42 teleprinter attachment used for top-level
+  Wehrmacht High Command traffic, codenamed "Tunny" by its own Bletchley attackers — was broken
+  by pure mathematical reverse-engineering before the codebreakers had ever seen the machine:
+  [CANON] "British cryptographers at Bletchley Park had deduced the operation of the machine by
+  January 1942 without ever having seen a Lorenz machine, a feat made possible thanks to mistakes
+  made by German operators." [Lorenz cipher, Wikipedia, retrieved 2026-09-11] Exploiting that
+  breakthrough at wartime speed required purpose-built electronics, not more clerks: [CANON]
+  "Colossus was designed by General Post Office (GPO) research telephone engineer Tommy Flowers,
+  based on plans developed by mathematician Max Newman at the Government Code and Cypher School at
+  Bletchley Park." [Colossus computer, Wikipedia, retrieved 2026-09-11] [CANON] "The prototype,
+  Colossus Mark 1, was working by December 1943 and was in use at Bletchley Park by early 1944."
+  [Colossus computer, Wikipedia, retrieved 2026-09-11] Colossus is the first programmable
+  electronic digital computer, and its very existence was one of the war's best-kept secrets:
+  [CANON] "Colossus and the reasons for its construction were highly secret and remained so for 30
+  years after the War." [Colossus computer, Wikipedia, retrieved 2026-09-11] [CANON] "All but two
+  machines were dismantled into such small parts that their use could not be inferred." [Colossus
+  computer, Wikipedia, retrieved 2026-09-11] This phase also formalised transatlantic cooperation:
+  [CANON] "The 1943 British-US Communication Intelligence Agreement, BRUSA, connected the signal
+  intercept networks of the GC&CS and the US National Security Agency (NSA)." [Government Code and
+  Cypher School, Wikipedia, retrieved 2026-09-11] (the source's own anachronistic "NSA" label for
+  1943 is carried as printed — NSA itself was not created until 1952; BRUSA in fact connected
+  GC&CS to the US Army and Navy's own wartime SIGINT organisations, the NSA's later
+  predecessors). Turing himself crossed the Atlantic during this phase: [CANON] "Turing travelled
+  to the United States in November 1942 and worked with US Navy cryptanalysts on the naval Enigma
+  and bombe construction in Washington." [Alan Turing, Wikipedia, retrieved 2026-09-11] [CANON]
+  "During this trip, he also assisted at Bell Labs with the development of secure speech devices.
+  He returned to Bletchley Park in March 1943." [Alan Turing, Wikipedia, retrieved 2026-09-11] —
+  the documented basis for the `mutualistic_coupling` to machine:bell-system-att-1876 below.
+
+  PHASE FOUR (1944-1946): PEAK STAFFING, D-DAY, DISSOLUTION. Colossus reached full production just
+  in time for the invasion of Europe: [CANON] "an improved Colossus Mark 2 which used shift
+  registers to run five times faster first ran successfully on 1 June 1944, just in time for the
+  Normandy landings on D-Day." [Colossus computer, Wikipedia, retrieved 2026-09-11] [CANON] "By
+  the time of V-E Day there were ten Colossi working at Bletchley Park and a start had been made on
+  assembling an eleventh." [Colossus computer, Wikipedia, retrieved 2026-09-11] Staffing peaked
+  just before the war's final months: [CANON] "In January 1945, at the peak of codebreaking
+  efforts, 8,995 personnel were working at Bletchley and its outstations. About three-quarters of
+  these were women." [Bletchley Park, Wikipedia, retrieved 2026-09-11] — the source for this
+  card's own `~9,000` peak-staffing figure. The dissolution followed within a year of V-E/V-J Day
+  (see TERMINATION below).
+
+  SECRECY AS A LOAD-BEARING COMPONENT, NOT A SIDE EFFECT. Every staff member's entry into this
+  machine was itself a legal act: [CANON] "On 4 September 1939, the day after the UK declared war
+  on Germany, Turing reported to Bletchley Park, the wartime station of GC&CS. Like all others who
+  came to Bletchley, he was required to sign the Official Secrets Act, in which he agreed not to
+  disclose anything about his work at Bletchley, with severe legal penalties for violating the
+  Act." [Alan Turing, Wikipedia, retrieved 2026-09-11] The obligation did not lapse with victory:
+  [CANON] "At the end of the war, a memo was sent to all those who had worked at Bletchley Park,
+  reminding them that the code of silence dictated by the Official Secrets Act did not end with
+  the war but would continue indefinitely." [Alan Turing, Wikipedia, retrieved 2026-09-11] The
+  consequence reached even the machine's own most celebrated contributor: [CANON] "Thus, even
+  though Turing was appointed an Officer of the Order of the British Empire (OBE) in 1946 by King
+  George VI for his wartime services, his work remained secret for many years." [Alan Turing,
+  Wikipedia, retrieved 2026-09-11] Public acknowledgment of the machine's own existence was
+  delayed three decades: [CANON] "With the publication of F. W. Winterbotham's The Ultra Secret in
+  1974 public discussion of Bletchley Park's work in the English speaking world finally became
+  accepted, although some former staff considered themselves bound to silence forever." [Bletchley
+  Park, Wikipedia, retrieved 2026-09-11] Churchill's own retrospective epithet for the staff
+  captures the design intent precisely: [CANON] "Churchill referred to the Bletchley staff as 'the
+  geese that laid the golden eggs and never cackled'." [Bletchley Park, Wikipedia, retrieved
+  2026-09-11]
+
+  TELOS UNDER ITS OWN CONSTRAINT: WHEN THE MACHINE DECLINED TO USE ITS OWN OUTPUT. The machine's
+  stated purpose — win the war by reading the enemy's traffic — was in genuine, documented tension
+  with the imperative to protect the source of that reading, sometimes at direct tactical cost.
+  Distribution itself was built to be self-erasing (see the liaison-officer "present... then take
+  it back and destroy it" quotation above), and on at least one occasion the Allies fabricated a
+  false attribution for an Ultra-guided attack specifically to protect the secret rather than
+  accept a smaller, safer intelligence advantage — see `telos_flow_contradiction` in Tensions
+  below.
+
+  GC&CS'S OWN CONTESTED SOVIET RELATIONSHIP, CARRIED RATHER THAN RESOLVED. This machine's
+  relationship to the USSR does not reduce to either "ally" or "target." [CANON] "In contrast, the
+  Soviet Union was never officially told of Bletchley Park and its activities, a reflection of
+  Churchill's distrust of the Soviets even during the US-UK-USSR alliance imposed by the Nazi
+  threat." [Bletchley Park, Wikipedia, retrieved 2026-09-11] Yet GC&CS ran active cryptanalytic
+  sections against Soviet traffic within this card's own lifespan, paused only for the alliance
+  and then quietly resumed: [CANON] "In 1939-40, John Tiltman (who had worked on Russian Army
+  traffic from 1930) set up two Russian sections at Wavendon... and at Sarafand in Palestine. Two
+  Russian high-grade army and navy systems were broken early in 1940... In June 1941, when the
+  Soviet Union became an ally, Churchill ordered a halt to intelligence operations against it. In
+  December 1941, the Russian section was closed down, but in late summer 1943 or late 1944, a
+  small GC&CS Russian cypher section was set up in London." [Bletchley Park, Wikipedia, retrieved
+  2026-09-11] The secrecy this machine depended on was in fact breached from within, toward
+  exactly that same ally: [CANON] "Bletchley Park was infiltrated by the Soviet mole John
+  Cairncross, a member of the Cambridge Spy Ring, who leaked Ultra material to Moscow." [Bletchley
+  Park, Wikipedia, retrieved 2026-09-11] A separate, more sensational theory — that Britain
+  deliberately laundered Ultra to Moscow through a fictitious "Lucy" spy ring rather than admit the
+  Enigma break — is carried as contested rather than endorsed: the official historian's own
+  verdict was negative — [CANON] "there is no truth in the much-publicized claim that the British
+  authorities made use of the 'Lucy' ring" [Ultra (cryptography), Wikipedia, retrieved 2026-09-11]
+  — though the claim itself remains circulated in the literature. See the `opposes` coupling to
+  machine:ussr-military-industrial-complex-1930 and the `legitimacy_debt` tension below.
+
+  TERMINATION: TASK COMPLETION AND DELIBERATE DISSOLUTION INTO AN OUT-OF-SCOPE SUCCESSOR, NOT A
+  COLLAPSE. Unlike toledo-school-of-translators-1085's own patron-succession rupture (a monarch
+  dies, his successor deliberately dismantles the apparatus he inherited), this machine's own end
+  is not a failure event at all. The organisation was fully functional, its wartime mission was
+  won, and its own peacetime continuation was a planned, orderly renaming and relocation — CARRIED
+  IN PROSE ONLY, per this card's own scoping, and specifically NOT modelled as a lineage edge
+  (`successor_of`/`preceded_by` are both empty below; no GCHQ card exists on disk this session to
+  point at, and this card's own `t_active_end` is not extended past 1946 to absorb it). Two
+  independently pinned sources agree on the substance and disagree, honestly carried, on the exact
+  month: [CANON] "The Government Code & Cypher School became the Government Communications
+  Headquarters (GCHQ), moving to Eastcote in 1946 and to Cheltenham in 1951." [Bletchley Park,
+  Wikipedia, retrieved 2026-09-11] [CANON] "GC&CS was renamed the Government Communications
+  Headquarters (GCHQ) in June 1946." [Government Code and Cypher School, Wikipedia, retrieved
+  2026-09-11] against [CANON] "In April 1946, GC&CS became GCHQ, and the now GCHQ Security section
+  moved from Oxford to join the rest of the organisation at Eastcote later that year." [GCHQ,
+  Wikipedia, retrieved 2026-09-11] — April vs June 1946 across two of this card's own pinned
+  Wikipedia articles; both dates fall within this card's own `t_active_end: 1946`, so the
+  discrepancy does not affect the year used here, only the month, and is carried rather than
+  silently picked. The move itself is independently attested for the retained Colossus hardware:
+  [CANON] "Two Colossi, along with two Tunny machines, were retained and moved to GCHQ's new
+  headquarters at Eastcote in April 1946, and then to Cheltenham between 1952 and 1954." [Colossus
+  computer, Wikipedia, retrieved 2026-09-11] (a third source giving 1951 for the Cheltenham move
+  specifically, against these two giving 1952-1954 — again carried, not reconciled). Given this
+  shape — full function preserved, mission accomplished, a NAMED and DOCUMENTED planned
+  succession rather than a scramble — none of `collapse_mode`, `pressure_response` or
+  `transition_pathway` is set; see the note at the top of this file for the full argument and the
+  v0.2 gap this surfaces.
+
+  [STUB-substrate-enum-gap]: `substrate` uses `social` as the live-patched proxy for the missing
+  `institutional` SubstrateType value (per bayt-al-hikma-abbasid-translation-832's and
+  toledo-school-of-translators-1085's own identical workaround). [STUB-commodity-enum-gap]:
+  wartime state secrecy capital, cryptanalytic method/technique, and decrypted intelligence itself
+  have no Commodity enum member; every input/output below with a capital- or information-type flow
+  sets `commodity: null` with an inline tag rather than stretching an existing member. No exact
+  Bombe count, Colossus count beyond the pinned "ten... and an eleventh," or precise 1945
+  intelligence-volume figure beyond the pinned "approximately 4,000 messages per day" is asserted
+  as a measurement anywhere on this card beyond what is pinned above.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:bipm-weights-measures-paris-1875 (MM, 1875-, genuinely co-live 1939-1946
+  per this session's own cross-era-coupling steering note) was considered and declined. The
+  intuitive mechanism — precise, internationally synchronised timing underlying radio direction-
+  finding and interception — does not actually run through BIPM in this period: BIPM's own remit
+  in 1939-1946 was physical mass and length prototypes: metrology history places international
+  TIME-signal standardisation with the separate Bureau International de l'Heure at the Paris
+  Observatory (folded into BIPM only in 1987, well after this card's own `t_active_end`), not with
+  BIPM itself. No pinned source on this card documents Bletchley's own radio-interception timing
+  apparatus (the Y-station network) drawing on BIPM specifically, and asserting the edge anyway
+  would be inventing a mechanism to fill a co-liveness window rather than reporting one — exactly
+  what the two-sided check's exemption for genuine co-liveness is not license to do.
+
+  A coupling to machine:us-new-deal-admin-state-1933 was considered and declined in favour of the
+  more precisely targeted couplings actually authored (to machine:royal-navy-british-1660 and
+  machine:bell-system-att-1876) and the BRUSA/UKUSA prose above. The real documented US partner
+  for BRUSA (1943) and the later UKUSA Agreement (1946) is the US Army and Navy's own wartime
+  signals-intelligence organisations (OP-20-G, the Army Signal Security Agency, and their post-war
+  descendant NSA) — a distinct military-technical apparatus, not the domestic administrative-
+  regulatory-welfare New Deal state this card's session target names. Routing the edge through the
+  New Deal card would overstate a real mechanism by attaching it to the wrong institution.
+
+  A coupling to machine:broadcast-media-bbc-rca-1922 was considered and declined for want of a
+  documented operational mechanism. Both machines process foreign radio signals into
+  government-usable intelligence during the identical years, but on structurally different
+  channels — this machine breaks ENCIPHERED military and diplomatic traffic; the BBC Monitoring
+  Service (which is not this card's own Radio Security Service, a distinct War Office body)
+  transcribed OPEN foreign broadcasts. No pinned source on this card documents direct operational
+  coordination, shared personnel, or a shared reporting chain between the two, as opposed to both
+  separately feeding the same wartime Whitehall intelligence-assessment apparatus at one remove —
+  too diffuse a resemblance to license a coupling on this card's own sourcing.
+
+  A coupling to machine:royal-society-1660 was considered and declined: the actual documented
+  personnel-supply mechanism runs through the universities (Cambridge and Oxford specifically —
+  see the `sourced_from` coupling to machine:post-humboldtian-research-university-1810 below), not
+  through the Royal Society as a scientific institution in its own right. No pinned source places
+  the Royal Society itself, as an organisation, in a documented relationship with this machine.
+
+  A coupling to machine:us-postal-service-1775 was considered and declined outright: that card is
+  the US CIVILIAN postal system, institutionally unrelated to the UK's own General Post Office
+  (GPO) Research Station at Dollis Hill, which is this card's own actual documented engineering
+  partner (Tommy Flowers, Colossus) — no GPO card exists on disk in this session's target list to
+  point at instead, so the mechanism is carried in prose (see PHASE THREE above) rather than
+  misattached to the wrong postal institution.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  Ten DM/LM cards are arithmetically co-live with this card's own 1939-1946 window per
+  `scripts/gate_cards.py --targets` (machine:joint-stock-company-industrial-1850,
+  machine:relocalization-currency-class, machine:soka-gakkai-japan-1930,
+  machine:swadeshi-postdevelopment-india-class, machine:tyson-broiler-chicken-system-1935,
+  place:cairo-1800-2025, place:johannesburg-1886-2025, place:mexico-city-1500-2025,
+  place:mumbai-1850-2025, place:sao-paulo-1890-2025) — none is asserted here for want of any
+  documented mechanism connecting this machine to any of them; a shared 1939-1946 calendar window
+  is not evidence of an edge. A coupling to machine:iso-international-standards-1947 was
+  considered — this card's own thesis (secrecy discipline, compartmentalisation, classification
+  regimes) superficially resembles the LATER logic of international standardisation bodies — and
+  declined: `iso-international-standards-1947`'s own `t_active_start` (1947) postdates this card's
+  own `t_active_end` (1946) by one year, making it family-2-only per this session's own steering
+  note, and no pinned source documents any specific mechanism (personnel, method, or institutional
+  descent) connecting this machine to ISO specifically, as opposed to the two merely sharing a
+  broad mid-century impulse toward technical standardisation and classification that many
+  unrelated MM and DM institutions of the period also share. `machine:military-drone-and-cyber-2000`
+  and `machine:lazarus-group-north-korean-apt-class` are both family-2-only for this card (DM,
+  founded 2000 and 2009 respectively, well after this card's own 1946 death) and ARE authored
+  below, per this session's own cross-era-coupling steering note that a dead source still permits
+  inheritance-family and structural-homology edges.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:ussr-military-industrial-complex-1930
+    claim: This machine drew on the wartime Grand Alliance for its own strategic legitimacy (the
+      USSR's Eastern Front absorbed the bulk of the Wehrmacht this machine's own Ultra
+      intelligence was targeted against) while simultaneously running intermittent cryptanalytic
+      sections against Soviet traffic itself and deliberately withholding the fact of the Enigma
+      break from its own ally — a withholding that was in any case compromised from within by a
+      Soviet mole inside this very machine, per Cairncross above.
+    rupture_signal: A primary British or Soviet archival document showing the wartime GC&CS
+      Russian-traffic sections' own output being formally weighed against, or reconciled with,
+      officially-acknowledged Ultra-derived intelligence shared with Moscow through declared
+      channels, rather than the two tracks running silently in parallel.
+    phase: resolved
+  - kind: telos_flow_contradiction
+    counterparty: "the machine's own Special Liaison Unit distribution discipline (no dedicated
+      on-disk card)"
+    claim: This machine's stated purpose was to use decrypted intelligence to win the war, yet its
+      own distribution apparatus was built to make that same intelligence self-erasing at the
+      point of use (present, then destroy) and, on at least one documented occasion, the Allies
+      fabricated a false non-Ultra attribution for an Ultra-guided attack specifically to protect
+      the secret of the break rather than accept a smaller but safer intelligence advantage — the
+      machine's own core purpose and its own core survival strategy pulled in opposite directions.
+    rupture_signal: A documented case where an Ultra-derived tactical opportunity was declined or
+      delayed specifically because acting on it risked revealing the source, as opposed to cases
+      (the more common pattern) where a cover story was successfully substituted without forgoing
+      the action.
+    phase: resolved
+  - kind: zombie_load_bearing
+    counterparty: "the Official Secrets Act 1911 secrecy regime this machine operated under (on
+      disk as a citation source only, not a Machine card)"
+    claim: The total-secrecy discipline that was operationally necessary while the war was live
+      and the German cipher's weakness remained exploitable persisted, by explicit written
+      instruction, "indefinitely" after the war's own end and this machine's own dissolution — long
+      after its own operational justification (an active adversary who might change its ciphers if
+      warned) had lapsed — denying figures central to this machine's own history, Turing above all,
+      contemporaneous recognition for work this card's own sources treat as decisive.
+    rupture_signal: The 1974 Winterbotham publication and the subsequent decades-long declassification
+      process (Colossus's own construction remaining secret for "30 years after the War," per
+      above) are the actual observed resolution of this tension — a rupture_signal already fired
+      historically, which is why phase is resolved rather than loading.
+    phase: resolved
+  - kind: heretic_incubation
+    counterparty: machine:post-humboldtian-research-university-1810
+    claim: This machine's own Newmanry (Max Newman's section) incubated, under total wartime
+      secrecy, the stored-program electronic-computing discipline that would shortly render this
+      machine's own hybrid human-labour-plus-single-purpose-hardware cryptanalytic model
+      obsolete — Newman himself carried that discipline directly into a research university
+      (Manchester) once this machine dissolved, and Turing's own parallel post-war work (the
+      Automatic Computing Engine at the National Physical Laboratory) was the same succession
+      pattern: the successor discipline gestated inside the very machine it would supersede,
+      un-nameable at the time because the machine that produced it was itself unnameable.
+    rupture_signal: A documented instance of Colossus's own specific electronic design (as opposed
+      to only its personnel and general know-how) being cited as a direct technical precedent in
+      an early post-war stored-program computer's own published design record, rather than the
+      influence running only through un-citable personal knowledge carried by veterans under the
+      Official Secrets Act.
+    phase: resolved
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.68
+
+sources:
+  - &src-wiki-bletchley
+    author: "Wikipedia contributors"
+    work: "Bletchley Park"
+    url: "https://en.wikipedia.org/wiki/Bletchley_Park"
+    oldid: 1374325703
+    retrieved: "2026-09-11"
+    snapshot_sha256: "5ac345c90de0cdcd9e1be935e47606c169874f5464e8cd6f39dc556c3485a67a"
+    confidence: 0.85
+    confidence_class: High
+    notes: "The dedicated article for the estate and wartime organisation this card models; its
+      own periodization, the 15 August 1939 move date, the January 1945 peak-staffing figure, and
+      the GCHQ succession paragraph are this card's primary basis."
+  - &src-wiki-gccs
+    author: "Wikipedia contributors"
+    work: "Government Code and Cypher School"
+    url: "https://en.wikipedia.org/wiki/Government_Code_and_Cypher_School"
+    oldid: 1373839361
+    retrieved: "2026-09-11"
+    snapshot_sha256: "cf8e92f4a8083dea0732b1a3391f1345c15f36b7f7b4709ffafbf50a445ae909"
+    confidence: 0.82
+    confidence_class: High
+    notes: "GC&CS's own institutional history (founded 1919) beyond the Bletchley chapter; source
+      for t_emerge, the BRUSA agreement, and the GCHQ renaming date (June 1946, vs GCHQ's own
+      article's April 1946 — carried as a discrepancy in TERMINATION above)."
+  - &src-wiki-turing
+    author: "Wikipedia contributors"
+    work: "Alan Turing"
+    url: "https://en.wikipedia.org/wiki/Alan_Turing"
+    oldid: 1374322134
+    retrieved: "2026-09-11"
+    snapshot_sha256: "9d2aa224a137c0a180b940b72faaa0449000ed0cd5a69b4c20398fa25a863fb8"
+    confidence: 0.85
+    confidence_class: High
+    notes: "Source for the Official Secrets Act signing/enforcement quotations, Hut 8, the 1942-43
+      US trip and Bell Labs assistance, and the post-war secrecy consequences."
+  - &src-wiki-colossus
+    author: "Wikipedia contributors"
+    work: "Colossus computer"
+    url: "https://en.wikipedia.org/wiki/Colossus_computer"
+    oldid: 1371956527
+    retrieved: "2026-09-11"
+    snapshot_sha256: "7bb12c92adff2ec5f9631ff3435ec17622f10ec3b253d0d9ed040a47a32feefa"
+    confidence: 0.85
+    confidence_class: High
+  - &src-wiki-atlantic
+    author: "Wikipedia contributors"
+    work: "Battle of the Atlantic"
+    url: "https://en.wikipedia.org/wiki/Battle_of_the_Atlantic"
+    oldid: 1373416561
+    retrieved: "2026-09-11"
+    snapshot_sha256: "c4ab97375852f9fb52b6e2cd18c2d8f1cc3e9253fcea7c9d4b5f58202834c34e"
+    confidence: 0.78
+    confidence_class: High
+  - &src-wiki-cipherbureau
+    author: "Wikipedia contributors"
+    work: "Cipher Bureau (Poland)"
+    url: "https://en.wikipedia.org/wiki/Cipher_Bureau_(Poland)"
+    oldid: 1367408480
+    retrieved: "2026-09-11"
+    snapshot_sha256: "ccf4f82d0c275ee48352e2a33a0179857de526d89b4e9023d7899aaf58ba2aa0"
+    confidence: 0.85
+    confidence_class: High
+    notes: "Source for the 25 July 1939 Pyry handover, this card's own single most important
+      founding input."
+  - &src-wiki-gchq
+    author: "Wikipedia contributors"
+    work: "GCHQ"
+    url: "https://en.wikipedia.org/wiki/GCHQ"
+    oldid: 1373590348
+    retrieved: "2026-09-11"
+    snapshot_sha256: "3c074754de56491aad94a38f6c005621023f279b194855b9f83248a7223e1cfd"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Cited ONLY for the (out-of-scope, prose-only) 1946 succession and the Ellis/Cocks/
+      Williamson public-key priority claim; not a claim this card makes about GCHQ as a machine in
+      its own right."
+  - &src-wiki-ultra
+    author: "Wikipedia contributors"
+    work: "Ultra (cryptography)"
+    url: "https://en.wikipedia.org/wiki/Ultra_(cryptography)"
+    oldid: 1369239970
+    retrieved: "2026-09-11"
+    snapshot_sha256: "860c2f6329916cd3678a300d202c56dcfca4d550a910dc7063d54632e55d1b04"
+    confidence: 0.82
+    confidence_class: High
+    notes: "Source for the Hinsley two-to-four-year estimate (and its own dispute), the naval
+      Enigma/Shark blackout dates, the SLU distribution discipline, and the Lucy-ring theory and
+      its rejection."
+  - &src-wiki-ukusa
+    author: "Wikipedia contributors"
+    work: "UKUSA Agreement"
+    url: "https://en.wikipedia.org/wiki/UKUSA_Agreement"
+    oldid: 1370988778
+    retrieved: "2026-09-11"
+    snapshot_sha256: "a699d14458b60f2199fc42b75d3e05b622cf426cf7ecdb1440608f164e193d45"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Cited only for the March 1946 signing date, which falls after this card's own
+      t_active_end and is therefore prose-only context, not a coupling target."
+  - &src-wiki-bombe
+    author: "Wikipedia contributors"
+    work: "Bombe"
+    url: "https://en.wikipedia.org/wiki/Bombe"
+    oldid: 1371956337
+    retrieved: "2026-09-11"
+    snapshot_sha256: "4ef47e0c2dfd98acf440c60d3e7d4f19f25ba3b0aedc5969347a42c400ccf2b0"
+    confidence: 0.85
+    confidence_class: High
+  - &src-wiki-lorenz
+    author: "Wikipedia contributors"
+    work: "Lorenz cipher"
+    url: "https://en.wikipedia.org/wiki/Lorenz_cipher"
+    oldid: 1374270393
+    retrieved: "2026-09-11"
+    snapshot_sha256: "eae6fe8bc6701e5493c7f5efd2e366a2867f749e76cf550399ee956595363ada"
+    confidence: 0.82
+    confidence_class: High
+  - &src-wiki-pkc
+    author: "Wikipedia contributors"
+    work: "Public-key cryptography"
+    url: "https://en.wikipedia.org/wiki/Public-key_cryptography"
+    oldid: 1373732909
+    retrieved: "2026-09-11"
+    snapshot_sha256: "27e8cfe469a6df00d3c78cab2cf0e278e4ee16973e4d10303e388d2332518733"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Gives the more granular 1970/1973/1974 Ellis/Cocks/Williamson chronology, against the
+      Diffie-Hellman article's own 1969 framing — both carried, neither silently reconciled."
+  - &src-wiki-dh
+    author: "Wikipedia contributors"
+    work: "Diffie-Hellman key exchange"
+    url: "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange"
+    oldid: 1363829068
+    retrieved: "2026-09-11"
+    snapshot_sha256: "49e09835ddf9470f90ba9d0f1d561c3e0ca7debc4e38e15618feca3d1ce10337"
+    confidence: 0.80
+    confidence_class: High
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal   # the machine IS the cryptanalytic-intelligence-production PROCESS
+                            # (personnel, method, distribution discipline) across its four
+                            # documented phases; the Bombes, Colossus, huts and the estate itself
+                            # are its substrate and tools, not the machine itself — matches
+                            # toledo-school-of-translators-1085's and
+                            # bayt-al-hikma-abbasid-translation-832's own identical reasoning for a
+                            # text/intelligence-production complex
+substrate:
+  - corporeal    # the physical Bombes, Colossus valves and paper tape, the estate's huts, and the
+                 # intercepted radio signals themselves as the raw physical material this machine
+                 # processes
+  - social       # [STUB-substrate-enum-gap] proxy for missing `institutional`; the shifting,
+                 # multi-service, multi-national body of personnel (civilian, WAAF/Wren/RAF
+                 # service staff, later US Army/Navy liaison) that constitutes the organisation
+  - semiotic     # ciphertext, plaintext, the cipher systems themselves (Enigma, Lorenz/Tunny) as
+                 # sign systems to be broken, and the classification/codeword apparatus (Ultra,
+                 # HYDRO) governing what may say what to whom
+  - cognitive    # cryptanalysis as interpretive, statistical, and (via Colossus) automated
+                 # inferential labour — Banburismus, crib-based deduction, and Tutte's own
+                 # reverse-engineering of the Lorenz logical structure are all explicitly cognitive
+                 # acts, not rote processing
+plasticity: plastic   # repeated internal restructuring across a seven-year life: an academic-
+                      # cottage-industry hut system in 1939-40 gives way to dedicated sections
+                      # (Hut 8, Hut 6), then to entirely new units built around new machines
+                      # (the Newmanry, the Testery) that did not exist in the org chart two years
+                      # earlier, then to an industrial-scale ~9,000-person peak-1945 workforce —
+                      # no fixed institutional form survives the whole span
+has_interiority: true   # extensive, explicitly documented self-monitoring: Banburismus itself is
+                        # a statistical self-check on cryptanalytic confidence; the two-person
+                        # team assigned specifically to determine whether the Germans had detected
+                        # the naval-code break (Battle of the Atlantic source, B-Dienst section)
+                        # is a direct instance of the machine monitoring its own security state
+actant_type: organization
+mode_set:
+  - TEC   # the cryptanalytic and (from 1943) electronic-computing method itself is the machine's
+          # core technical activity — Bombe, Banburismus, Colossus
+  - ORG   # a genuinely novel, purpose-built bureaucratic-industrial organisation (Huts, the
+          # Newmanry, the Testery, Special Liaison Units) assembled specifically for this mission
+  - LAW   # the Official Secrets Act discipline is not incidental context but a load-bearing
+          # component of the machine's own design, per SECRECY AS A LOAD-BEARING COMPONENT above —
+          # this card's own one-line thesis names it explicitly
+gravitational_weight: 0.88   # historiographically very heavy: Hinsley's own contested-but-widely-
+                             # cited "shortened the war by two to four years" claim, the direct
+                             # documented seeding of post-war stored-program computing (Turing's
+                             # ACE, Newman's Manchester lab), and the direct institutional lineage
+                             # into GCHQ/NSA/Five Eyes — but structurally lighter than a state or a
+                             # standing military service: no independent legal personality, no
+                             # budget of its own beyond wartime emergency allocation, and a
+                             # deliberately engineered seven-year lifespan
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM   # matches the era-tagged sibling target list's own MM classification for this
+                     # cluster; a 1939-1946 wartime state bureaucratic-industrial organisation is
+                     # squarely MM-Day, not yet MM-Dusk pathology
+phase_in_parent: day   # matches machine:us-new-deal-admin-state-1933's, machine:ussr-military-
+                       # industrial-complex-1930's and machine:broadcast-media-bbc-rca-1922's own
+                       # phase_in_parent for the identical 1930s-40s MM-Day window
+world_machine_phase: day
+pace_layer: governance   # PRIMARY: a state secrets-and-intelligence apparatus; SECONDARY
+                         # (infrastructure — the Bombe/Colossus engineering programme; culture —
+                         # the postwar secrecy mythos) carried via landscape_pressure entries
+                         # below per the Live-patch scalar-pace_layer convention
+regime: complex   # multiple parallel, only loosely coordinated sections (Hut 6, Hut 8, the
+                  # Newmanry, the Testery, the Far East outpost), a genuine internal rivalry
+                  # between competing successor-Bombe designs (Cobra vs Mammoth, per the Bombe
+                  # source), and a multinational Polish-French-British-later-American input
+                  # stream — not complicated (too orderly a picture) nor chaotic (the machine's
+                  # own output was highly reliable once broken)
+machine_lifespan: 7   # HONEST: 1946 - 1939 = 7. The floor per the 2026-09-10 patch is 1; this is
+                      # well clear of it and is NOT rounded up to a conventional "generation" figure
+                      # — see the note at the top of this file and TERMINATION above
+motor: pull   # MM canonical; the telos of Allied victory, not an independent DM-style push force —
+             # every phase of this machine's own life is organised around a single external goal
+             # (defeat the Axis) rather than emergent from within
+heavy_or_light: heavy_light_asymmetric   # HEAVY in state backing once secured (Churchill's own
+                                         # "ACTION THIS DAY... report to me that this has been
+                                         # done" response to the October 1941 staffing crisis) but
+                                         # LIGHT in formal organisational structure especially
+                                         # early on — the "Golf, Cheese and Chess Society" self-
+                                         # description and the genuinely informal, ad hoc academic-
+                                         # recruitment culture of 1939-40 are the clearest evidence
+                                         # — echoing toledo-school-of-translators-1085's identical
+                                         # pick for an analogous reason
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Total war urgency: an existential national threat (the U-boat blockade specifically,
+      per Churchill's own 'only thing that ever really frightened me' remark) demanded results at
+      a speed no peacetime cryptanalytic bureau had ever been required to produce"
+    target_regimes: ["staffing-scale", "method-innovation-rate"]
+    intensity: 0.90
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Engineering-pace mismatch: the cryptanalytic problem (naval Enigma's 4th rotor, Lorenz's
+      12-wheel complexity) repeatedly outran the electromechanical Bombe's own processing pace,
+      forcing an infrastructure-pace jump to purpose-built electronics (Colossus) within a
+      governance-pace organisation not originally built to run an engineering programme"
+    target_regimes: ["cryptanalytic-throughput", "engineering-development-cycle"]
+    intensity: 0.75
+    pace_layer: infrastructure
+    polity_scope: national
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Absolute secrecy discipline imposed a permanent, self-reinforcing culture-pace
+      constraint on an otherwise fast-moving technical organisation: every new hire, every
+      transatlantic liaison, and every distributed intelligence summary had to pass through a
+      compartmentalisation and destruction protocol that the machine's own core mission (speed)
+      was constantly straining against"
+    target_regimes: ["intelligence-distribution-speed", "cross-organisational-trust"]
+    intensity: 0.70
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Alliance-management pressure toward the Soviet Union: the strategic need to keep the
+      USSR fighting on the Eastern Front sat in permanent tension with the security imperative
+      never to reveal the Enigma break to a partner Churchill did not fully trust, per GC&CS'S OWN
+      CONTESTED SOVIET RELATIONSHIP above"
+    target_regimes: ["alliance-intelligence-sharing", "source-protection"]
+    intensity: 0.60
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+pressure_response: null   # UNSET — see the note at the top of this file and TERMINATION above:
+                          # this machine's own end was a planned, successful dissolution into an
+                          # out-of-scope successor, not a response to a pressure it failed to
+                          # survive; no PressureResponse member names that shape without either
+                          # overstating continuity or implying failure the sources do not support
+collapse_mode: null   # UNSET for the identical reason — see above
+transition_pathway: null   # UNSET for the identical reason — see above
+geels_level: regime   # over seven years this machine reshaped the operative practice of SIGINT
+                      # and (via Colossus) originated a new computing paradigm entirely — a
+                      # regime-level transformation, not a localized niche innovation, even though
+                      # its own institutional lifespan was short
+
+# ---- §3.6 cyclical / structural position ----
+tep_paradigm_primary: tep4_oil_auto   # the surrounding wartime industrial economy (mechanised,
+                                     # oil-and-internal-combustion-based total war) this machine
+                                     # operated inside
+tep_paradigm_secondary: tep5_ict   # Colossus is a direct, documented precursor of the ICT
+                                  # techno-economic paradigm (electronic stored-program computing)
+                                  # that would not become dominant for another generation — this
+                                  # machine incubated the NEXT paradigm while embedded in tep4's own
+                                  # dominant one, matching the `heretic_incubation` tension above
+tep_paradigm_contested: true   # genuinely straddles two paradigms rather than cleanly belonging to
+                               # one — see tep_paradigm_secondary reasoning above
+secular_cycle_phase: integrative   # across its own 1939-1946 run this machine steadily accumulates
+                                   # capability (Polish input -> Bombe fleet -> naval Enigma ->
+                                   # Colossus -> peak 1945 staffing) rather than disintegrating; the
+                                   # 1946 dissolution is a successful hand-off, not a decay
+wallerstein_position_geographic: core   # Britain, a core wartime belligerent power, is this
+                                        # machine's own home base throughout
+wallerstein_position_functional: core
+wallerstein_position_trajectory:
+  - [1939, semi_periphery]   # newly arrived, small, still catching up to Polish cryptanalytic
+                             # capability inherited wholesale at Pyry — functionally marginal to
+                             # Allied strategy until the Bombe fleet and naval-Enigma breakthrough
+  - [1941, core]             # June 1941 contemporaneous naval-Enigma reading onward: directly
+                             # shaping Battle-of-the-Atlantic convoy routing and North African
+                             # operations — core to Allied strategic decision-making
+  - [1946, core]             # dissolution does not demote the FUNCTION — it is absorbed at an
+                             # even more central Cold War core (GCHQ/NSA/UKUSA), per TERMINATION
+                             # above, even as this card's own instance ends
+artifact_type_in_2026: historical   # dead as an organisation since 1946; its function and much of
+                                    # its personnel and method persist only as transmitted,
+                                    # institutionally mediated inheritance (GCHQ/NSA), which this
+                                    # card deliberately does not model as its own continuation
+
+# ---- §3.7 temporal ----
+t_emerge: 1919   # [CANON] GC&CS's own founding, well before this card's own Bletchley chapter:
+                # "The Government Code and Cypher School (GC&CS) was a British signals
+                # intelligence agency set up in 1919." — NOT a claim that the Bletchley-specific
+                # organisation this card models existed before 1939; matches
+                # toledo-school-of-translators-1085's own t_emerge/t_active_start convention for a
+                # precursor institution distinct from the machine actually modelled
+t_active_start: 1939   # [CANON] "The first personnel of the Government Code and Cypher School
+                       # (GC&CS) moved to Bletchley Park on 15 August 1939."
+t_active_end: 1946   # [CANON] the GC&CS-to-GCHQ renaming and Eastcote relocation (April or June
+                     # 1946 depending on source — see TERMINATION above); fixed per this card's
+                     # own scoping and NOT extended to cover the GCHQ successor
+
+# ---- §3.9 lineage ----
+successor_of: []   # deliberately empty — no on-disk predecessor card for GC&CS's pre-1939 London
+                   # chapter exists in this session's target list, and none is invented
+preceded_by: []   # deliberately empty — the GCHQ succession is prose-only per this card's own
+                  # scoping; see TERMINATION above and the note at the top of this file
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.55   # MODERATE: a genuine fixed physical locus (the Bletchley Park
+                                   # estate itself, huts purpose-built from late 1939) but also
+                                   # significantly distributed across outstations (Adstock,
+                                   # Wavendon, Gayhurst, Stanmore, Eastcote) and overseas (the Far
+                                   # East Combined Bureau) — higher than
+                                   # toledo-school-of-translators-1085's own 0.20 (a single-site
+                                   # cathedral-then-scriptorium operation) given the purpose-built
+                                   # estate, but well short of a fully centralised single-site
+                                   # apparatus
+delanda_coding: 0.85   # VERY HIGH: an extensively codified, written rule-set — standardised
+                       # indicator procedures, QEP-book-style settings distribution (on the Lorenz
+                       # side), Banburismus's own formalised statistical method, the SLU
+                       # distribution protocol, and the Official Secrets Act's own written
+                       # discipline — substantially more codified than
+                       # toledo-school-of-translators-1085's own 0.62
+black_box_depth: 5   # War Cabinet / Chiefs of Staff -> Bletchley Park director (Denniston, then
+                     # Travis) -> section head (Hut 6, Hut 8, Newmanry, Testery) -> individual
+                     # cryptanalyst or machine operator -> Special Liaison Unit officer at the
+                     # receiving military command — one tier deeper than
+                     # toledo-school-of-translators-1085's own black_box_depth=3, reflecting the
+                     # machine's own multi-tier military command-and-distribution structure
+purification_index: null   # no internal ritual/boundary-purity axis is documented for this
+                           # machine's own operation; the compartmentalisation discipline
+                           # documented above is a SECURITY apparatus, not a purity/pollution
+                           # boundary in the DeLanda/Latour sense
+double_click_error: false   # represents the actual wartime cryptanalytic-organisation PROCESS,
+                            # not merely the surviving Bombe/Colossus artifacts or published
+                            # histories — see the note at the top of this file on scoping
+opp_strength: 0.85   # VERY HIGH: for the specific traffic this machine attacked, it was for
+                     # practical purposes the sole channel through which raw intercepted signals
+                     # became usable Allied intelligence — no substitute path existed for Ultra-
+                     # grade decryption during this card's own lifespan, unlike
+                     # toledo-school-of-translators-1085's own deliberately LOW 0.35 (a milieu of
+                     # independently-programmed translators with no single gate)
+dynamics_model: hybrid
+
+# ---- state variables (card-level; representative of the machine's combined run, weighted toward
+#      the 1943-1945 industrial-scale peak) ----
+state_variables:
+  - name: mutual_intelligibility
+    value: 0.80
+    unit: fraction
+    note: "The machine's own core output: converting adversary ciphertext into legible, actionable
+      plaintext intelligence for Allied commanders. Not higher: naval Enigma specifically resisted
+      contemporaneous reading until June 1941 and again went dark for the ten-month Shark
+      blackout (Feb-Dec 1942), and Lorenz/Tunny traffic was broken by logical inference months
+      before the underlying machine was ever physically seen — intelligibility was hard-won and
+      intermittent, not immediate."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.58
+    sources: [*src-wiki-ultra, *src-wiki-atlantic]
+    wave_source: wave0-mm
+  - name: legibility_overhead
+    value: 0.78
+    unit: fraction
+    note: "HIGH: the Official Secrets Act discipline, hut-by-hut compartmentalisation ('need to
+      know'), and the self-destroying SLU distribution protocol all impose a heavy, deliberately
+      engineered cost on the machine's own internal and external legibility — most staff, per the
+      sources above, never knew the overall significance of their own work."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-turing, *src-wiki-ultra]
+    wave_source: wave0-mm
+  - name: excess_complexity_index
+    value: 0.72
+    unit: normalized_index
+    note: "MODERATE-HIGH: multiple parallel sections (Hut 6, Hut 8, Newmanry, Testery), two
+      structurally distinct target ciphers (Enigma, Lorenz) each requiring different machines and
+      methods, an overseas outpost (FECB), and a genuine internal rivalry between competing
+      successor-Bombe designs (Cobra vs Mammoth) — comparable to, and slightly above,
+      toledo-school-of-translators-1085's own 0.58 for an analogous two-target-language,
+      two-patron complexity."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources: [*src-wiki-bombe, *src-wiki-lorenz]
+    wave_source: wave0-mm
+  - name: opp_strength
+    value: 0.85
+    unit: fraction
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources: [*src-wiki-ultra]
+    wave_source: wave1-latour
+  - name: delanda_territorialization
+    value: 0.55
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources: [*src-wiki-bletchley]
+    wave_source: wave1-delanda
+  - name: delanda_coding
+    value: 0.85
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-bletchley, *src-wiki-lorenz]
+    wave_source: wave1-delanda
+  - name: black_box_depth
+    value: 5
+    unit: count
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources: [*src-wiki-ultra, *src-wiki-bletchley]
+    wave_source: wave1-bryant
+  - name: gravitational_weight
+    value: 0.88
+    unit: fraction
+    canon_flag: '[EXTRAP]'
+    confidence: 0.55
+    sources: [*src-wiki-ultra, *src-wiki-colossus]
+    wave_source: wave1-bryant
+  - name: machine_lifespan
+    value: 7
+    unit: years
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.70
+    sources: [*src-wiki-bletchley, *src-wiki-gccs]
+    wave_source: wave0-mm
+  - name: throughput_intensity_index
+    value: 0.82
+    unit: normalized_index
+    note: "Within-corpus ranking (NOT Chaisson's erg/s/g energy_rate_density — §9.4 split,
+      2026-09-10), authored by comparison with this session's named siblings: HIGHER than
+      toledo-school-of-translators-1085's own 0.72 and bayt-al-hikma-abbasid-translation-832's own
+      0.68 — 'at its peak, GC&CS was reading approximately 4,000 messages per day' [Bletchley
+      Park, Wikipedia, retrieved 2026-09-11] at an ~8,995-person peak industrial workforce, a
+      volume and organisational scale neither pre-modern translation milieu approached — but not
+      at the ceiling, since the naval and Lorenz traffic specifically resisted timely reading for
+      extended periods within this same run."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources: [*src-wiki-bletchley]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- inputs ----
+inputs:
+  - name: "The Polish Cipher Bureau's Enigma-decryption techniques and equipment, handed over at
+      Pyry on 25 July 1939, including a reconstructed Enigma machine and the cryptologic-bomba
+      design"
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Cipher Bureau (Poland)", url: "https://en.wikipedia.org/wiki/Cipher_Bureau_(Poland)", oldid: 1367408480, retrieved: "2026-09-11", snapshot_sha256: "ccf4f82d0c275ee48352e2a33a0179857de526d89b4e9023d7899aaf58ba2aa0", quoted_span: "Five weeks before the outbreak of World War II, on 25 July 1939, in Warsaw, the Polish Cipher Bureau revealed its Enigma-decryption techniques and equipment to representatives of French and British military intelligence, which had been unable to make any headway against Enigma.", confidence: 0.85}
+  - name: "Multilingual, mathematically-trained personnel recruited principally from Cambridge and
+      Oxford, deliberately favoured by the estate's own location on the Oxford-Cambridge Varsity
+      Line"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Bletchley Park", url: "https://en.wikipedia.org/wiki/Bletchley_Park", oldid: 1374325703, retrieved: "2026-09-11", snapshot_sha256: "5ac345c90de0cdcd9e1be935e47606c169874f5464e8cd6f39dc556c3485a67a", quoted_span: "It was almost immediately adjacent to Bletchley railway station, where the \"Varsity Line\" between Oxford and Cambridge – whose universities were expected to supply many of the code-breakers – met the main West Coast railway line connecting London, Birmingham, Manchester, Liverpool, Glasgow and Edinburgh.", confidence: 0.80}
+  - name: "Wartime government funding and extreme operational priority, secured directly from
+      Churchill after an October 1941 staffing crisis"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]: wartime state emergency-priority capital has no
+                      # Commodity enum member
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Bletchley Park", url: "https://en.wikipedia.org/wiki/Bletchley_Park", oldid: 1374325703, retrieved: "2026-09-11", snapshot_sha256: "5ac345c90de0cdcd9e1be935e47606c169874f5464e8cd6f39dc556c3485a67a", quoted_span: "His response was \"Action this day make sure they have all they want on extreme priority and report to me that this has been done.\"", confidence: 0.78}
+  - name: "Intercepted Axis (and, intermittently, Soviet) radio and teleprinter traffic, gathered
+      by a dedicated Y-station network"
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Lorenz cipher", url: "https://en.wikipedia.org/wiki/Lorenz_cipher", oldid: 1374270393, retrieved: "2026-09-11", snapshot_sha256: "eae6fe8bc6701e5493c7f5efd2e366a2867f749e76cf550399ee956595363ada", quoted_span: "Tunny traffic was known by Y Station operators used to listening to Morse code transmission as \"new music\".", confidence: 0.75}
+  - name: "General Post Office (GPO) Research Station electrical-engineering expertise (Tommy
+      Flowers and colleagues, Dollis Hill), applied to Colossus's electronic design"
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Colossus computer", url: "https://en.wikipedia.org/wiki/Colossus_computer", oldid: 1371956527, retrieved: "2026-09-11", snapshot_sha256: "7bb12c92adff2ec5f9631ff3435ec17622f10ec3b253d0d9ed040a47a32feefa", quoted_span: "Colossus was designed by General Post Office (GPO) research telephone engineer Tommy Flowers, based on plans developed by mathematician Max Newman at the Government Code and Cypher School at Bletchley Park.", confidence: 0.82}
+
+# ---- outputs ----
+outputs:
+  - name: "Ultra intelligence: decrypted, sanitised, and compartmentalised summaries distributed to
+      Allied commands via Special Liaison Units, under a self-destroying distribution protocol"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Ultra (cryptography)", url: "https://en.wikipedia.org/wiki/Ultra_(cryptography)", oldid: 1369239970, retrieved: "2026-09-11", snapshot_sha256: "860c2f6329916cd3678a300d202c56dcfca4d550a910dc7063d54632e55d1b04", quoted_span: "The standard procedure was for the liaison officer to present the intelligence summary to the recipient, stay with him while he studied it, then take it back and destroy it.", confidence: 0.80}
+  - name: "The Bombe (electromechanical Enigma-key-search machine), including Welchman's own
+      diagonal-board refinement"
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Bombe", url: "https://en.wikipedia.org/wiki/Bombe", oldid: 1371956337, retrieved: "2026-09-11", snapshot_sha256: "4ef47e0c2dfd98acf440c60d3e7d4f19f25ba3b0aedc5969347a42c400ccf2b0", quoted_span: "This regularity was exploited by Welchman's \"diagonal board\" enhancement to the bombe, which vastly increased its efficiency.", confidence: 0.82}
+  - name: "Colossus, the first programmable electronic digital computer, built to attack the Lorenz
+      cipher"
+    flow_type: information
+    delanda_flow: material
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Colossus computer", url: "https://en.wikipedia.org/wiki/Colossus_computer", oldid: 1371956527, retrieved: "2026-09-11", snapshot_sha256: "7bb12c92adff2ec5f9631ff3435ec17622f10ec3b253d0d9ed040a47a32feefa", quoted_span: "The prototype, Colossus Mark 1, was working by December 1943 and was in use at Bletchley Park by early 1944.", confidence: 0.82}
+  - name: "Trained cryptanalytic and computing personnel who seeded post-war British electronic
+      computing (Turing to the National Physical Laboratory's ACE; Newman to Manchester
+      University's Computing Machine Laboratory)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Alan Turing", url: "https://en.wikipedia.org/wiki/Alan_Turing", oldid: 1374322134, retrieved: "2026-09-11", snapshot_sha256: "9d2aa224a137c0a180b940b72faaa0449000ed0cd5a69b4c20398fa25a863fb8", quoted_span: "In 1948, Turing joined Max Newman's Computing Machine Laboratory at the University of Manchester, where he contributed to the development of early Manchester computers and became interested in mathematical biology.", confidence: 0.80}
+
+target: >-
+  Convert intercepted Axis (and, intermittently, Soviet) enciphered radio and teleprinter traffic
+  into decrypted, actionable, and rigorously compartmentalised intelligence for Allied military
+  and political leadership, at whatever industrial scale of personnel and purpose-built machinery
+  (Bombe, then Colossus) the problem required — NOT to publish, credential, or otherwise circulate
+  its own methods or output beyond a strictly need-to-know military channel (see DISTINCT FROM
+  machine:bayt-al-hikma-abbasid-translation-832 above), and not to persist as an institution one
+  day longer than its wartime mission required (see TERMINATION above).
+
+# ---- intra-era couplings (MM <-> MM; both this card and every listed target are parent_machine:
+#      MM) ----
+couplings:
+  - id: coupling:bletchley-instruments-royal-navy
+    target_id: machine:royal-navy-british-1660   # ON DISK; MM; t_start=1660, t_end=null
+    kind: instruments   # inverse-named, self-evident direction: decrypted naval Enigma was
+                        # forwarded from Hut 4 to the Admiralty's own Operational Intelligence
+                        # Centre and used directly for convoy routing and U-boat hunting — this
+                        # machine instruments the Navy's own operations, not the reverse
+    strength: 0.85
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1940, 1946]   # family-1 concurrent kind; two-sided check: max(1939,1660)=
+                                    # 1939<=1940; min(1946,null)=1946>=1946. Spans from the first
+                                    # naval-Enigma breaks (April-May 1940) through this card's own
+                                    # end; the June 1941 contemporaneous-reading breakthrough (see
+                                    # description above) is this coupling's own peak, not its start
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:bletchley-sourced-from-humboldtian-university
+    target_id: machine:post-humboldtian-research-university-1810   # ON DISK; MM; t_start=1810,
+                                                                    # t_end=null
+    kind: sourced_from   # inverse-named; Cambridge (Turing, Welchman, Twinn's own Oxford
+                         # counterpart) supplied the core mathematical personnel this machine's
+                         # own cryptanalytic method depended on, per WHAT THIS MACHINE IS above
+    strength: 0.75
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    causal_kind: structural
+    temporal_window: [1939, 1945]   # family-1 concurrent kind; two-sided check: max(1939,1810)=
+                                    # 1939<=1939; min(1946,null)=1946>=1945. Bounded to this card's
+                                    # own active recruitment period; Turing/Welchman's own 1938
+                                    # pre-war training at GC&CS in London predates this card's own
+                                    # t_active_start and is not asserted as part of this window
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:bletchley-mutualistic-bell-system
+    target_id: machine:bell-system-att-1876   # ON DISK; MM; t_start=1876, t_end=1984
+    kind: mutualistic_coupling   # SYMMETRIC: Turing's own November 1942-March 1943 US trip
+                                 # included direct assistance to Bell Labs' secure-speech
+                                 # (vocoder/SIGSALY-adjacent) development, while Bell System
+                                 # telecommunications and engineering culture reciprocally
+                                 # reinforced Allied secure-communications capacity more broadly —
+                                 # a documented personnel exchange rather than a one-directional
+                                 # dependency, hence mutualistic rather than substrate_provision
+    strength: 0.40
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [1942, 1943]   # family-1 concurrent kind; two-sided check: max(1939,1876)=
+                                    # 1939<=1942; min(1946,1984)=1946>=1943. Bounded to Turing's
+                                    # own documented US trip
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:bletchley-opposes-ussr-mic
+    target_id: machine:ussr-military-industrial-complex-1930   # ON DISK; MM; t_start=1930,
+                                                                # t_end=null
+    kind: opposes   # this machine ran intermittent cryptanalytic sections specifically targeting
+                    # Soviet traffic within its own lifespan (1939-41, paused for the wartime
+                    # alliance, quietly resumed 1943/44) even while the USSR was formally an ally —
+                    # see GC&CS'S OWN CONTESTED SOVIET RELATIONSHIP above; `opposes` is used rather
+                    # than a direction-sensitive kind because neither side extracted from, depended
+                    # on, or provided substrate to the other — this is parallel cryptanalytic
+                    # targeting, not extraction or dependency
+    strength: 0.35   # LOW-MODERATE, deliberately: the targeting was real but genuinely
+                     # intermittent (paused for roughly two years of the alliance) and ran
+                     # alongside, not instead of, formal wartime cooperation against the shared
+                     # Axis enemy
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    causal_kind: associational
+    temporal_window: [1939, 1946]   # family-1 concurrent kind; two-sided check: max(1939,1930)=
+                                    # 1939<=1939; min(1946,null)=1946>=1946. Spans the whole
+                                    # intermittent relationship honestly, including its own
+                                    # documented 1941-43 pause narrated in description above
+                                    # (the schema's own single-tuple window cannot itself encode
+                                    # the internal gap)
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- cross-era couplings (MM -> DM; both family-2-only per this session's own steering note,
+#      since this card's own t_active_end (1946) predates both targets' own t_active_start) ----
+cross_era_couplings:
+  - id: cross_era_coupling:bletchley-adapted-inheritance-military-drone-cyber
+    target_id: machine:military-drone-and-cyber-2000   # ON DISK; DM; t_start=2000, t_end=null —
+                                                        # founded 54 years after this card's own
+                                                        # death; family-2-only, inheritance-family
+                                                        # kind required
+    kind: adapted_inheritance   # the modern state military-cyber apparatus reterritorializes this
+                                # machine's own operating template (a compartmentalised, civil-
+                                # military-industrial-academic fusion SIGINT organisation that
+                                # converts technical exploitation of an adversary's own signals
+                                # into strategic effect) to serve a wholly new era's own logic
+                                # (drone warfare, offensive and defensive cyber operations) — the
+                                # institutional lineage runs continuously through this machine's
+                                # own direct successor (GCHQ, 1946) and the UKUSA/Five Eyes
+                                # alliance (1946) into today's national cyber and signals commands,
+                                # even though GCHQ itself is not modelled on this card (see
+                                # TERMINATION above)
+    path_type: technological
+    relation_direction: target_to_source   # §B.3.2: the ACTIVE party for adapted_inheritance is
+                                           # "the machine that RETERRITORIALIZES" — here that is
+                                           # the TARGET (the modern DM machine adapting this
+                                           # machine's own WWII template to its own era), so
+                                           # target_to_source
+    strength: 0.55
+    severity_scalar: 0.50
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45   # <0.5 -> [EXTRAP] per Wave 1 cross-era-coupling-typology constraint (B.4)
+    observable_signal: "A modern national cyber/signals command's own institutional history or
+      doctrine document explicitly tracing its organisational model (fusion of academic
+      mathematical talent, industrial-scale engineering, and compartmentalised military
+      command-and-distribution) to the GC&CS/Bletchley template specifically, rather than to
+      SIGINT practice generally."
+    programmer_machine_id: null
+    temporal_window: [2000, 2010]   # inheritance-family kind; window marks the span of the
+                                    # inheritance itself, not a co-liveness period, and per
+                                    # gate_cards.py check 2 (§8.1, applies to every kind) must still
+                                    # open no earlier than the ACTIVE party's own start — the active
+                                    # party here is the TARGET (the reterritorializing machine),
+                                    # so the window cannot open before its own 2000 founding even
+                                    # though the antecedent (this card) died in 1946; bounded to the
+                                    # target's own founding decade, when its own institutional model
+                                    # is asserted to have drawn on the inherited GC&CS/GCHQ template
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - id: cross_era_coupling:bletchley-structural-homology-lazarus-group
+    target_id: machine:lazarus-group-north-korean-apt-class   # ON DISK; DM; t_start=2009,
+                                                               # t_end=null — founded 63 years
+                                                               # after this card's own death;
+                                                               # family-2-only
+    kind: structural_homology   # SYMMETRIC, non-interacting resemblance (2026-09-10 addition,
+                                # exempt from the co-liveness check per its own family-2c status):
+                                # both machines are small, elite, extremely secretive state-run
+                                # technical units achieving strategically disproportionate effect
+                                # through cryptological/signals craft rather than mass force — the
+                                # resemblance is asserted honestly ALONGSIDE a real disanalogy this
+                                # card does not paper over: this machine was a DEFENSIVE decryption
+                                # organisation inside a declared, multilateral wartime alliance,
+                                # while Lazarus is an OFFENSIVE exploitation/theft/espionage unit
+                                # for an unrecognised, unallied state outside any declared war — no
+                                # interaction, lineage, or mechanism is asserted between the two,
+                                # only the form
+    path_type: technological
+    strength: 0.35   # kept deliberately modest given the documented disanalogy (defensive vs
+                     # offensive; alliance-embedded vs unallied) alongside the genuine formal
+                     # resemblance
+    canon_flag: '[EXTRAP]'
+    confidence: 0.40   # <0.5 -> [EXTRAP] per Wave 1 cross-era-coupling-typology constraint (B.4)
+    observable_signal: "A documented case of a national cyber-intelligence unit modelled in the
+      Lazarus Group's own institutional shape (small, compartmentalised, state-directed, achieving
+      strategic financial or intelligence effect disproportionate to its size) citing wartime
+      SIGINT bureaus like Bletchley Park as an explicit organisational template, as opposed to the
+      resemblance being independently convergent on the general logic of clandestine state
+      technical units."
+    temporal_window: [2009, null]   # family-2c (structural_homology) — the window marks the span
+                                    # over which the resemblance holds, not a co-liveness period,
+                                    # and is bounded by the TARGET's own active span (Lazarus,
+                                    # 2009-present) since that is when the resembling form is
+                                    # observable, matching the Alexandria/Internet-Archive
+                                    # 1996-present convention this session's steering note cites
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- phase snapshots (4) ----
+phase_snapshots:
+  - id: snapshot-bletchley-arrival-polish-handover-1939-1940
+    era: MM
+    phase: day
+    year_range: [1939, 1940]
+    year_uncertainty: 5
+    regime: complicated   # the earliest phase is closer to tractable: a single dramatic external
+                          # input (the Polish handover) plus a small, informally organised staff
+                          # working through a known method, before the later phases' own
+                          # multi-section complexity emerges
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.35, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [*src-wiki-bombe], wave_source: wave0-mm}
+      - {name: delanda_coding, value: 0.45, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [*src-wiki-bombe], wave_source: wave1-delanda}
+      - {name: opp_strength, value: 0.55, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.40, sources: [*src-wiki-cipherbureau], wave_source: wave1-latour}
+    throughputs:
+      - name: "Polish Cipher Bureau handover at Pyry (25 July 1939); GC&CS personnel move to
+          Bletchley Park (15 August 1939); Turing's own bombe design produced, first machine
+          Victory installed March 1940, Welchman's diagonal-board Agnes working by August 1940"
+        flow_type: information
+        delanda_flow: material
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1940
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Bombe", url: "https://en.wikipedia.org/wiki/Bombe", oldid: 1371956337, retrieved: "2026-09-11", snapshot_sha256: "4ef47e0c2dfd98acf440c60d3e7d4f19f25ba3b0aedc5969347a42c400ccf2b0", quoted_span: "The first bombe, code-named Victory, was installed in March 1940 while the second version, Agnus Dei or Agnes, incorporating Welchman's new design, was working by August 1940.", confidence: 0.85}
+    coupling_strengths: {}
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.68
+    sources: [*src-wiki-bletchley, *src-wiki-cipherbureau, *src-wiki-bombe]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-bletchley-naval-enigma-shark-1941-1942
+    era: MM
+    phase: day
+    year_range: [1941, 1942]
+    year_uncertainty: 3
+    regime: complex   # Hut 8's own naval breakthrough, the OIC distribution channel, and the
+                      # abrupt loss and partial retention of naval-Enigma readability (Shark
+                      # blackout, with other naval traffic still readable) — no single simple
+                      # trajectory across this phase
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.65, unit: fraction, canon_flag: '[CANON]', confidence: 0.55, sources: [*src-wiki-ultra], wave_source: wave0-mm}
+      - {name: opp_strength, value: 0.75, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [*src-wiki-atlantic], wave_source: wave1-latour}
+      - {name: excess_complexity_index, value: 0.60, unit: normalized_index, canon_flag: '[EXTRAP]', confidence: 0.42, sources: [*src-wiki-atlantic], wave_source: wave0-mm}
+    throughputs:
+      - name: "June 1941: Bletchley Park first able to read naval Enigma contemporaneously;
+          convoys diverted from U-boat wolfpacks"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1941
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Ultra (cryptography)", url: "https://en.wikipedia.org/wiki/Ultra_(cryptography)", oldid: 1369239970, retrieved: "2026-09-11", snapshot_sha256: "860c2f6329916cd3678a300d202c56dcfca4d550a910dc7063d54632e55d1b04", quoted_span: "It was not until June 1941 that Bletchley Park was able to read a significant amount of this traffic contemporaneously.", confidence: 0.80}
+      - name: "1 February 1942: a new 4-rotor naval Enigma renders U-boat traffic unreadable (the
+          'Shark' blackout), persisting until December 1942, while other naval Enigma traffic
+          remains readable throughout"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1942
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Ultra (cryptography)", url: "https://en.wikipedia.org/wiki/Ultra_(cryptography)", oldid: 1369239970, retrieved: "2026-09-11", snapshot_sha256: "860c2f6329916cd3678a300d202c56dcfca4d550a910dc7063d54632e55d1b04", quoted_span: "On 1 February 1942, Enigma U-boat traffic became unreadable because of the introduction of a different 4-rotor Enigma machine. This situation persisted until December 1942, although other German naval Enigma messages were still being deciphered, such as those of the U-boat training command at Kiel.", confidence: 0.82}
+    coupling_strengths:
+      coupling:bletchley-instruments-royal-navy: 0.85
+      coupling:bletchley-opposes-ussr-mic: 0.30
+    class_agency_delta:
+      Hut-8-Naval-Section-vs-Whole-Organisation: 0.30   # naval cryptanalysis becomes the phase's
+                                                         # own most strategically visible function,
+                                                         # gaining agency relative to the org as a
+                                                         # whole even while other sections continue
+                                                         # their own separate work
+    pace_layer_mismatch_stress: true   # the governance-pace organisation's own distribution and
+                                       # trust apparatus (culture-pace secrecy discipline) strained
+                                       # against the sheer tactical urgency of the U-boat war —
+                                       # exactly the dynamic the Shark blackout exposed when it hit
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.35
+      collapse: 0.10
+      disciplined: 0.40
+      transformation: 0.15
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources: [*src-wiki-ultra, *src-wiki-atlantic]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-bletchley-colossus-lorenz-automation-1943-1944
+    era: MM
+    phase: day
+    year_range: [1943, 1944]
+    year_uncertainty: 2
+    regime: complex   # Lorenz/Tunny's own logical reverse-engineering, the Newmanry/Testery split,
+                      # Colossus's rapid Mark 1 -> Mark 2 iteration timed against D-Day, and the
+                      # formalisation of US-UK cooperation (BRUSA) all inside a single 18-month
+                      # window
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.82, unit: fraction, canon_flag: '[CANON]', confidence: 0.58, sources: [*src-wiki-lorenz], wave_source: wave0-mm}
+      - {name: excess_complexity_index, value: 0.78, unit: normalized_index, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-colossus], wave_source: wave0-mm}
+      - {name: throughput_intensity_index, value: 0.80, unit: normalized_index, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [*src-wiki-colossus], wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure}
+    throughputs:
+      - name: "British cryptographers deduce the Lorenz/Tunny logical structure by January 1942
+          without having seen the machine; Colossus Mark 1 operational by early 1944; Mark 2 (five
+          times faster) operational 1 June 1944, in time for D-Day"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1944
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Colossus computer", url: "https://en.wikipedia.org/wiki/Colossus_computer", oldid: 1371956527, retrieved: "2026-09-11", snapshot_sha256: "7bb12c92adff2ec5f9631ff3435ec17622f10ec3b253d0d9ed040a47a32feefa", quoted_span: "An improved Colossus Mark 2 which used shift registers to run five times faster first ran successfully on 1 June 1944, just in time for the Normandy landings on D-Day.", confidence: 0.82}
+      - name: "The 1943 British-US Communication Intelligence Agreement (BRUSA) connects GC&CS's
+          own signal-intercept network with the US Army and Navy's wartime SIGINT organisations;
+          Turing assists Bell Labs on secure-speech devices during his own Nov 1942-Mar 1943 US
+          trip"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1943
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - {author: "Wikipedia contributors", work: "Government Code and Cypher School", url: "https://en.wikipedia.org/wiki/Government_Code_and_Cypher_School", oldid: 1373839361, retrieved: "2026-09-11", snapshot_sha256: "cf8e92f4a8083dea0732b1a3391f1345c15f36b7f7b4709ffafbf50a445ae909", quoted_span: "The 1943 British–US Communication Intelligence Agreement, BRUSA, connected the signal intercept networks of the GC&CS and the US National Security Agency (NSA).", confidence: 0.75}
+    coupling_strengths:
+      coupling:bletchley-mutualistic-bell-system: 0.40
+      coupling:bletchley-sourced-from-humboldtian-university: 0.75
+    class_agency_delta:
+      Newmanry-Machine-Section-vs-Human-Cryptanalyst-Testery: 0.35   # machine-scale automation
+                                                                      # (the Newmanry) gains agency
+                                                                      # relative to the still
+                                                                      # human-labour-intensive
+                                                                      # Testery within this same
+                                                                      # phase
+    pace_layer_mismatch_stress: true   # infrastructure-pace electronic engineering (Colossus) now
+                                       # runs ahead of the governance-pace organisational structure
+                                       # originally built around clerical and electromechanical
+                                       # methods — the mismatch that produced the Newmanry as a new
+                                       # organisational form
+    regime_fragility_counter: 1
+    archetype_distribution:
+      continuation: 0.20
+      collapse: 0.05
+      disciplined: 0.35
+      transformation: 0.40
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources: [*src-wiki-colossus, *src-wiki-lorenz, *src-wiki-gccs, *src-wiki-turing]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-bletchley-peak-staffing-dissolution-1944-1946
+    era: MM
+    phase: day
+    year_range: [1944, 1946]
+    year_uncertainty: 1
+    regime: complex   # peak industrial-scale operation (ten Colossi, ~9,000 staff) giving way
+                      # within eighteen months to a planned, orderly dissolution and renaming — two
+                      # very different organisational states inside one snapshot window
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.85, unit: fraction, canon_flag: '[CANON]', confidence: 0.60, sources: [*src-wiki-colossus], wave_source: wave0-mm}
+      - {name: opp_strength, value: 0.88, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-bletchley], wave_source: wave1-latour}
+      - {name: legibility_overhead, value: 0.82, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.52, sources: [*src-wiki-turing], wave_source: wave0-mm}
+    throughputs:
+      - name: "January 1945: peak of 8,995 personnel working at Bletchley and its outstations,
+          about three-quarters women; ten Colossi operational by V-E Day and an eleventh being
+          assembled"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1945
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Bletchley Park", url: "https://en.wikipedia.org/wiki/Bletchley_Park", oldid: 1374325703, retrieved: "2026-09-11", snapshot_sha256: "5ac345c90de0cdcd9e1be935e47606c169874f5464e8cd6f39dc556c3485a67a", quoted_span: "In January 1945, at the peak of codebreaking efforts, 8,995 personnel were working at Bletchley and its outstations.", confidence: 0.85}
+      - name: "GC&CS renamed Government Communications Headquarters (GCHQ), moving to Eastcote in
+          1946 (April per GCHQ's own article, June per GC&CS's own article) and on to Cheltenham
+          shortly after — this card's own t_active_end, dissolution into a successor deliberately
+          not modelled on this card"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1946
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Wikipedia contributors", work: "Government Code and Cypher School", url: "https://en.wikipedia.org/wiki/Government_Code_and_Cypher_School", oldid: 1373839361, retrieved: "2026-09-11", snapshot_sha256: "cf8e92f4a8083dea0732b1a3391f1345c15f36b7f7b4709ffafbf50a445ae909", quoted_span: "GC&CS was renamed the Government Communications Headquarters (GCHQ) in June 1946.", confidence: 0.80}
+    coupling_strengths:
+      coupling:bletchley-instruments-royal-navy: 0.60
+      coupling:bletchley-opposes-ussr-mic: 0.40
+    class_agency_delta:
+      Peacetime-GCHQ-Successor-Function-vs-Wartime-Bletchley-Form: 0.50   # the peacetime
+                                                                           # successor form gains
+                                                                           # decisive agency over
+                                                                           # this card's own
+                                                                           # wartime instance,
+                                                                           # which is precisely why
+                                                                           # this card treats 1946
+                                                                           # as its own end rather
+                                                                           # than a mid-life
+                                                                           # transition
+    pace_layer_mismatch_stress: false   # by this phase the organisation's own scale and method had
+                                        # caught up with the wartime demand that had earlier
+                                        # outrun it; the closing mismatch is resolved by planned
+                                        # demobilisation rather than by further internal strain
+    regime_fragility_counter: 0
+    archetype_distribution:
+      continuation: 0.15
+      collapse: 0.05
+      disciplined: 0.20
+      transformation: 0.60
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources: [*src-wiki-bletchley, *src-wiki-gccs, *src-wiki-gchq, *src-wiki-colossus]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Alastair Denniston, GC&CS's operational head from 1919 and Bletchley Park's own first
+      wartime director"
+    t_active_start: 1939
+    t_active_end: 1942
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Operational head of GC&CS since its 1919 founding; led the organisation through the 1939
+      move to Bletchley Park and the Polish handover, before Edward Travis succeeded him as
+      operational head in 1942.
+  - instance_id: null
+    name: "Alan Turing, mathematician, Hut 8 head, Bombe designer"
+    t_active_start: 1939
+    t_active_end: 1945
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Reported to Bletchley Park on 4 September 1939; designed the British bombe's functional
+      specification, led Hut 8 on naval Enigma, invented Banburismus, and travelled to the US
+      (Nov 1942-Mar 1943) to coordinate with the US Navy and assist Bell Labs on secure speech.
+      Went on to design the ACE at the National Physical Laboratory post-war; his own wartime work
+      remained classified for decades under the Official Secrets Act.
+  - instance_id: null
+    name: "Gordon Welchman, Hut 6 head, diagonal-board Bombe refinement"
+    t_active_start: 1939
+    t_active_end: 1945
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Began training with Turing at Cambridge in 1938 and reported to Bletchley the day after war
+      was declared; devised the diagonal-board enhancement that made the Bombe operationally
+      fast, and organised Hut 6's own traffic-analysis discipline.
+  - instance_id: null
+    name: "Dilly Knox, senior GC&CS cryptanalyst, Pyry delegation, Abwehr Enigma"
+    t_active_start: 1939
+    t_active_end: 1943
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Represented Britain at the 25 July 1939 Pyry meeting alongside Denniston; broke commercial
+      Enigma before the war and later the Abwehr's own four-rotor machine with his own section of
+      women cryptanalysts ("Dilly's Fillies," including Mavis Lever and Margaret Rock).
+  - instance_id: null
+    name: "Tommy Flowers, GPO research engineer, Colossus designer"
+    t_active_start: 1941
+    t_active_end: 1945
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      General Post Office Research Station (Dollis Hill) engineer, recommended to Max Newman by
+      Turing in 1941; designed and built Colossus against considerable initial scepticism, using
+      his own money for the project; was later ordered to destroy the documentation and burnt it
+      in a furnace.
+  - instance_id: null
+    name: "Max Newman, mathematician, Newmanry head"
+    t_active_start: 1942
+    t_active_end: 1945
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Headed the "Newmanry," the machine-methods section responsible for the Lorenz/Tunny attack;
+      developed the plans Flowers built into Colossus, and went on after the war to found the
+      Royal Society Computing Machine Laboratory at Manchester University, where Turing later
+      joined him — the direct documented basis for this card's own `heretic_incubation` tension.
+  - instance_id: null
+    name: "Edward Travis, GC&CS's operational head from 1942, oversaw the transition to GCHQ"
+    t_active_start: 1942
+    t_active_end: 1946
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Succeeded Denniston as operational head in 1942; presided over the peak wartime workforce
+      and Colossus deployment, and over the 1946 renaming and relocation this card's own
+      TERMINATION documents but does not model as its own continuation.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-bletchley-1939-1940-polish-inherited-bombe
+    year_range: [1939, 1940]
+    era: MM
+    tools:
+      - "Polish-derived Enigma cryptanalysis: the reconstructed Enigma clone and Zygalski-sheet
+        method inherited at Pyry"
+      - "The bombe: Turing's own functional design (1939), first machine Victory (March 1940),
+        Welchman's diagonal-board Agnes (August 1940)"
+      - "A small, informally organised, academically-recruited staff working largely by hand"
+    notes: "Founding, Polish-technique-inherited generation; the machine's own method is still
+      recognisably an extension of the pre-war Polish approach rather than an independent British
+      invention."
+  - generation_id: tools-bletchley-1940-1943-bombe-fleet-naval-enigma
+    year_range: [1940, 1943]
+    era: MM
+    tools:
+      - "A dispersed Bombe fleet (outstations at Adstock, Wavendon, Gayhurst, later Stanmore and
+        Eastcote) run substantially by Wrens"
+      - "Banburismus: Turing's own statistical technique to reduce Bombe search time on naval
+        Enigma"
+      - "Hut-based sectional organisation (Hut 6 for Army/Air Force Enigma, Hut 8 for naval
+        Enigma, Hut 4 for naval intelligence translation) with a formal OIC distribution channel"
+    notes: "Mature electromechanical generation; naval Enigma's own 1941 breakthrough and 1942
+      Shark blackout both fall inside this generation's own tool set, which did not yet include
+      Colossus."
+  - generation_id: tools-bletchley-1943-1946-colossus-machine-scale-automation
+    year_range: [1943, 1946]
+    era: MM
+    tools:
+      - "Colossus Mark 1 (December 1943) and Mark 2 (June 1944), the first programmable electronic
+        digital computers, purpose-built against Lorenz/Tunny"
+      - "The Newmanry (machine-methods section) and the Testery (human cryptanalytic section for
+        Tunny), a formal organisational split introduced specifically for this generation's own
+        problem"
+      - "BRUSA-formalised cooperation with US Army/Navy SIGINT organisations"
+      - "Industrial-scale peacetime-incompatible staffing (peaking at 8,995 in January 1945)"
+    notes: "Final, industrial-scale generation; ends with the January-1945 staffing peak and the
+      1946 renaming into GCHQ, which this card's own TERMINATION documents in prose only."

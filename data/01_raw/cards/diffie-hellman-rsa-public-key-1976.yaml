@@ -1,0 +1,1445 @@
+# Machine Card — Diffie-Hellman / RSA public-key cryptography protocol family, 1976-
+# Bucket: Phase 1 session 3.aj, cluster §1.7.l Knowledge / epistemic infrastructure —
+#   sub-batch 3 of 3 (LAST card of the session; closes the cluster)
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: false — this card models the PROTOCOL FAMILY opened by Diffie and
+#   Hellman's "New Directions in Cryptography" (IEEE Trans. Inform. Theory, Nov 1976),
+#   not one single algorithm. class_card: false, class_parent_id: null (§12.1.12
+#   relaxation, 2026-09-10) — no "public-key-cryptography-class" card exists on disk;
+#   RSA, ElGamal, ECDH, TLS, PGP, Signal and ML-KEM are notable_instances of this same
+#   family, not separate cards (none of them has ≥2 of the §B.1 promotion criteria on
+#   this session's own target list).
+# DM floor: 4 cross-era couplings to MM machines (bletchley-park-cryptanalysis-1939 —
+#   family-2 structural_homology, mandatory since no co-liveness window exists per
+#   `gate_cards.py --targets`; bell-system-att-1876 — substrate_provision, real
+#   1976-1984 co-liveness window; us-new-deal-admin-state-1933 — hostile_inheritance,
+#   the Crypto Wars; industrial-era-patent-system-1790 — substrate_provision, the RSA
+#   patent). Three intra-era couplings to DM siblings.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B + §C.1 + §B.14
+# Provenance follows WS-P1 (2026-09-08) pin discipline in guide §B.4.1. Ten Wikipedia
+#   articles + the original 1976 IEEE paper (Stanford EE reprint PDF) fetched and
+#   snapshotted this session (2026-09-11). The IEEE DOI (10.1109/TIT.1976.1055638)
+#   returned HTTP 202 (content-type text/html) — the Wayback fallback does not fire on
+#   202 per this session's own tooling note — and is left honestly unpinned; the
+#   Stanford PDF of the same paper is pinned instead and used for every claim that
+#   would otherwise have rested on the DOI.
+# Authored: 2026-09-11
+
+id: machine:diffie-hellman-rsa-public-key-1976
+name: "Diffie-Hellman / RSA public-key cryptography protocol family, 1976-"
+
+description: |
+  DISTINCT FROM machine:bletchley-park-cryptanalysis-1939 [MM, session sibling, on
+  disk]: that machine is secret STATE cryptanalysis — breaking an adversary's own
+  ciphers inside a compartmentalised military monopoly, where the mathematics of the
+  break is itself the classified secret and total silence about the break is enforced
+  by criminal law. This machine is the structural photographic negative: PUBLISHED
+  academic cryptography, built on Kerckhoffs's principle that the adversary is told
+  everything about the algorithm except the key, and its central social claim is that
+  the resulting protocol may be used by any two strangers who have never met, not by a
+  cleared insider inside a state apparatus. [CANON] "Published in 1976 by Diffie and
+  Hellman, this is the earliest publicly known work that proposed the idea of a private
+  key and a corresponding public key" [Diffie-Hellman key exchange, Wikipedia, retrieved
+  2026-09-11]. The boundary between the two machines is not even clean, and that is the
+  sharpest fact on this card: Bletchley's own direct institutional descendant, GCHQ, had
+  the identical mathematics six years before this machine's public founding and chose
+  the secrecy discipline Bletchley originated rather than publish. [CANON] "In 1973,
+  his colleague Clifford Cocks implemented what has become known as the RSA encryption
+  algorithm, giving a practical method of 'non-secret encryption', and in 1974 another
+  GCHQ mathematician and cryptographer, Malcolm J. Williamson, developed what is now
+  known as Diffie-Hellman key exchange" [Public-key cryptography, Wikipedia, retrieved
+  2026-09-11]. [CANON] "These discoveries were not publicly acknowledged until the
+  research was declassified by the British government in 1997" [Public-key
+  cryptography, Wikipedia, retrieved 2026-09-11]. GCHQ ran the same construction under
+  Bletchley's own inherited secrecy reflex for a full generation while this machine ran
+  it in the open from day one — see the `structural_homology` cross-era coupling below,
+  and the `coupling_divergence` Tension that follows directly from it: a coupling this
+  card must author as non-interacting resemblance rather than dependency, precisely
+  because GCHQ chose not to interact.
+
+  DISTINCT FROM machine:coinbase-crypto-exchange-2012 [DM, on disk]: that machine is a
+  regulated financial exchange business — a licensed money-transmitter and custodian
+  bound by KYC/AML law and securities regulation, with a balance sheet, a headquarters,
+  and a share price. This machine is the mathematics and protocol specifications
+  (Diffie-Hellman, RSA, ElGamal, ECDH) that Coinbase's own wallet key pairs and
+  transaction signatures are built out of; it has no balance sheet, custodies nothing,
+  charges no fees, and would remain exactly as true if Coinbase were liquidated
+  tomorrow. Coinbase depends on this machine's outputs (see the `substrate_provided_to`
+  coupling below); this machine does not depend on Coinbase, or on any single exchange,
+  wallet vendor, or company surviving.
+
+  DISTINCT FROM machine:icann-ietf-w3c-internet-governance-1998 [DM, on disk]: what
+  depends on this machine versus what this machine IS. This machine is a body of
+  publishable, independently provable mathematics — the algorithms remain exactly as
+  true and usable if every standards body on Earth vanished tomorrow, and predate
+  IETF's own TLS specification work by more than two decades, and are used in systems
+  (offline PGP key exchange, air-gapped signing, cryptocurrency wallets) that no IETF
+  or W3C document ever touches. ICANN/IETF/W3C is the standards-governance machine that
+  specifies WHERE and HOW this machine's algorithms get deployed at internet scale —
+  [CANON] "TLS is a proposed Internet Engineering Task Force (IETF) standard, first
+  defined in 1999, and the current version is TLS 1.3, defined in August 2018"
+  [Transport Layer Security, Wikipedia, retrieved 2026-09-11] — via RFC 8446 (TLS 1.3),
+  RFC 2631 (Diffie-Hellman key agreement) and the X.509 PKI certificate profile RFCs.
+  This is a THIRD, different claim on ICANN from the two this session's sibling cards
+  already carry: `ieee-electrical-electronics-standards-1963` argues a link-layer
+  `substrate_provision` (physical/electrical standards under the wire) and
+  `iso-international-standards-1947` argues a `sublimation_coupling` (the OSI Protocol
+  Wars). This card's own claim is narrower and specifically about cryptographic
+  transport-layer specification: IETF/W3C ratify and version the wire protocol that
+  carries this machine's mathematics; they do not do the mathematics, and could not
+  retroactively make RSA or Diffie-Hellman untrue by deprecating a TLS version.
+
+  WHAT THIS MACHINE IS. In November 1976, Whitfield Diffie and Martin Hellman published
+  "New Directions in Cryptography" in IEEE Transactions on Information Theory,
+  proposing that two parties who share no prior secret could nonetheless agree on one
+  over a public channel, and that a corresponding "public key" / "private key" split
+  could replace symmetric shared-secret cryptography for both key agreement and digital
+  signatures. [CANON] "IEEE TRANSACTIONS ON INFORMATION THEORY, VOL. IT-22, NO. 6,
+  NOVEMBER 1976 ... WHITFIELD DIFFIE AND MARTIN E. HELLMAN, MEMBER, IEEE" [Diffie,
+  Whitfield and Hellman, Martin E., "New Directions in Cryptography", retrieved
+  2026-09-11]. Ralph Merkle's independently conceived "Merkle's puzzles" is the
+  acknowledged antecedent Hellman himself credited: in 2006 Hellman proposed the
+  construction be called "Diffie-Hellman-Merkle key exchange... a concept developed by
+  Merkle" (per the pinned Wikipedia article). Within a year, Ron Rivest, Adi Shamir and
+  Leonard Adleman generalised an equivalent one-way trapdoor construction (RSA) using
+  integer factorisation rather than the discrete-logarithm problem. [CANON] "In 1977, a
+  generalization of Cocks's scheme was independently invented by Ron Rivest, Adi Shamir
+  and Leonard Adleman, all then at MIT" [Public-key cryptography, Wikipedia, retrieved
+  2026-09-11]. The card models the FAMILY these two 1976-77 papers opened — the
+  protocol logic of published, peer-checkable public-key mathematics — not either
+  algorithm alone; RSA, ElGamal (1985), elliptic-curve Diffie-Hellman, PGP (1991),
+  TLS/HTTPS, the Signal double ratchet (2013), and the post-quantum ML-KEM/Kyber
+  migration (standardized 2024) are `notable_instances` below, each a distinct
+  cryptographic construction sharing the family's founding logic: confidentiality and
+  authentication as a property of published mathematics, not of a state's or vendor's
+  monopoly on secrecy.
+
+  PHASE 1 (1976-1977) — THE PAPERS. Diffie-Hellman (Nov 1976) and RSA (described in
+  Scientific American, Aug 1977; filed as a patent Dec 1977) establish the family in
+  roughly a single year, both from US university research programmes (Stanford;
+  MIT) with no direct institutional continuity from any prior cryptographic
+  organisation, secret or public.
+
+  PHASE 2 (1977-1997) — CRYPTO WARS I. The US and UK treated strong cryptography as a
+  munition. [CANON] "encryption technology (techniques as well as equipment and, after
+  computers became important, crypto software) was included in the United States
+  Munitions List, as a Category XIII item" [Crypto Wars, Wikipedia, retrieved
+  2026-09-11]. Phil Zimmermann's 1991 release of PGP, built on RSA and (from PGP 3)
+  ElGamal, was the first mass individual-level test of that regime: [CANON] "in
+  February 1993 Zimmermann became the formal target of a criminal investigation by the
+  US Government for 'munitions export without a license'" [Pretty Good Privacy,
+  Wikipedia, retrieved 2026-09-11] — a case closed in 1996 without charges. The NSA's
+  Clipper chip (1993-1996) attempted a mandated key-escrow backdoor into commercial
+  voice encryption and was abandoned after academics demonstrated flaws in its own
+  escrow protocol. The RSA patent (US 4,405,829, filed Dec 1977, granted 1983)
+  meanwhile gave MIT / RSA Data Security a 17-year US licensing monopoly over the
+  algorithm's commercial use, restricting who could freely implement it even as the
+  underlying mathematics was fully public.
+
+  PHASE 3 (1997-2000) — DECLASSIFICATION AND LIBERALISATION. Britain's own GCHQ
+  admitted its 1970-74 priority claim in 1997 (see the banner above and the
+  `structural_homology` coupling below); the same years saw US export-control law
+  liberalised, culminating in the RSA patent's own early release to the public domain.
+  [CANON] "the patent was about to expire on 21 September 2000, but RSA Security
+  released the algorithm to the public domain on 6 September 2000" [RSA cryptosystem,
+  Wikipedia, retrieved 2026-09-11].
+
+  PHASE 4 (2000-2013) — MASS TLS DEPLOYMENT. With the patent expired and export
+  controls loosened, Diffie-Hellman/RSA/elliptic-curve variants became the near-default
+  substrate of the commercial web via SSL/TLS: [CANON] "TLS is a proposed Internet
+  Engineering Task Force (IETF) standard, first defined in 1999, and the current
+  version is TLS 1.3, defined in August 2018" [Transport Layer Security, Wikipedia,
+  retrieved 2026-09-11]. The CA/browser trust-store model became the mass-market
+  interface, re-introducing a small set of trusted third parties into a protocol family
+  whose founding claim was precisely that none should be required (see the
+  `telos_flow_contradiction` Tension below).
+
+  PHASE 5 (2013-present) — SNOWDEN, CRYPTO WARS II, POST-QUANTUM MIGRATION. The 2013
+  Snowden disclosures revealed the NSA's Bullrun program had been deliberately
+  weakening the standards this family depends on: [CANON] "it was reported on December
+  20, 2013, that RSA had accepted a payment of $10 million from the NSA to set the
+  random number generator as the default" [Crypto Wars, Wikipedia, retrieved
+  2026-09-11] — referring to the backdoored Dual_EC_DRBG generator RSA Security had
+  shipped as default since a documented 2007 flaw was known. The same period produced
+  the family's most consequential recent evolution: the Signal double-ratchet protocol
+  ([CANON] "The protocol was developed by Open Whisper Systems in 2013 and was
+  introduced in the open-source TextSecure app, which later became Signal" [Signal
+  Protocol, Wikipedia, retrieved 2026-09-11]) and the post-quantum migration, forced by
+  Shor's algorithm's threat to both integer-factorisation and discrete-logarithm
+  hardness: [CANON] "ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism), also
+  known by its original name Kyber, is a key encapsulation mechanism (KEM) designed to
+  be resistant to cryptanalytic attacks with future powerful quantum computers that was
+  standardized in 2024" [ML-KEM, Wikipedia, retrieved 2026-09-11], now deployed as a
+  hybrid alongside classical elliptic-curve Diffie-Hellman rather than a wholesale
+  replacement (Signal's own PQXDH, and Cloudflare/browser X25519MLKEM768 hybrids). This
+  is read as within-card evolution rather than a lineage break (§B.2): the discrimination
+  rule's own test — input categories, substrate, machine_type, coupling typology,
+  DeLanda coding — stays recognisable across the swap of hard-problem primitive
+  (factoring/discrete-log to lattice problems); the FAMILY's typology (published,
+  peer-checkable, Kerckhoffs-compliant protocol logic) is exactly what persists.
+
+  CROSS-ERA COUPLINGS — RATIONALE (see the coupling entries themselves for fields).
+  `bletchley-park-cryptanalysis-1939`: `gate_cards.py --targets` confirms no co-liveness
+  window exists (this card's earliest legal start, 1976, postdates Bletchley's own 1946
+  end by thirty years) — a family-2-only target per this session's own steering note.
+  `structural_homology` is the correct kind, not an inheritance kind: GCHQ's 1970-74
+  work and this card's own 1976-77 papers are mathematically the same construction,
+  arrived at with no documented transmission between the two research lines (the
+  opposite of inheritance, which requires one side to take up the other's form).
+  Window [1976, null]: `gate_cards.py`'s own §8.1 arrow-of-time floor applies to every
+  kind, including `structural_homology` — a window cannot start before either endpoint
+  exists, so 1976 (this card's own start) is the earliest legal value even though GCHQ's
+  own priority (1970-74) predates it; the resemblance is asserted from the point both
+  sides of it exist, continuing to the present since the mathematical equivalence
+  remains true and part of the historical record indefinitely. `bell-system-att-1876`: a genuine 1976-1984 co-liveness window
+  (Bell System dissolved 1984); this machine's own founding paper cites Bell Labs'
+  Claude Shannon by name as its information-theoretic foundation (see the Shannon
+  citation in `inputs` below) — `substrate_provision`, not `zombie_dependency`, because
+  Bell Labs' research capacity was still fully functional in 1976-1984, not decaying.
+  `us-new-deal-admin-state-1933`: `hostile_inheritance` was tested first, per this
+  session's own steering note that there is no `destructive_interference` kind, and it
+  fits — the US export-control and signals-intelligence apparatus actively blocked
+  (ITAR munitions classification, the Zimmermann investigation, the Clipper chip) and
+  later covertly taxed (Bullrun, the RSA/Dual_EC_DRBG arrangement) this machine's own
+  outputs across a continuous forty-year pattern (Crypto Wars I and II), rather than
+  merely providing substrate or fading into irrelevance. `industrial-era-patent-system-
+  1790`: `substrate_provision` — the US patent system (still fully functional) gave the
+  RSA patent its 17-year commercialisation structure and remains the substrate that
+  post-quantum candidates' own patent status (see NTRU's fallback-option framing in
+  ML-KEM's own standardization history) continues to be evaluated against.
+
+  DECLINED COUPLINGS. `machine:lazarus-group-north-korean-apt-class` [DM, on disk,
+  session sibling already carries a `structural_homology` FROM `bletchley-park-
+  cryptanalysis-1939`]: considered and declined this session. Lazarus Group's
+  documented cryptocurrency thefts (e.g. bridge and exchange compromises reported in
+  the 2020s) exploit private-key custody, phishing and supply-chain weaknesses
+  adjacent to this machine's own protocols, not a break of the underlying
+  Diffie-Hellman/RSA/ECDSA mathematics itself — and no source for a specific incident
+  was fetched and snapshotted this session, so authoring a coupling here would rest on
+  background knowledge rather than a pinned citation, which §B.4.1 and this card's own
+  honesty standard both forbid. Left undeclared rather than authored on an unpinned
+  claim. `machine:swift-network-1973` [DM, on disk]: SWIFT's messaging security has
+  incorporated public-key mechanisms over time, but no pinned source distinguishing
+  that relationship from the far stronger, already-authored TLS/PKI and wallet-custody
+  couplings was fetched this session; declined for the same reason.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:us-new-deal-admin-state-1933
+    claim: This machine's core social claim — that confidentiality and authentication
+      are properties of open, peer-checkable mathematics rather than of a state's
+      monopoly on secrecy — was undermined from within by the same state apparatus's
+      own documented interference (the NSA's Bullrun program and its arrangement with
+      RSA Security over the backdoored Dual_EC_DRBG default) even as this machine's
+      ongoing legitimacy still runs through that state's own standards process (NIST
+      FIPS publication, in which ML-KEM itself was standardized in 2024).
+    rupture_signal: RSA Security's own September 2013 discontinuation of Dual_EC_DRBG
+      as a default, following the Snowden-era revelations, is the specific instance
+      that already fired; a broader, still-open rupture_signal would be a NIST
+      standard being withdrawn or re-derived specifically because of documented
+      government tampering, independent of routine cryptanalytic advance.
+    phase: rupturing
+  - kind: coupling_divergence
+    counterparty: machine:bletchley-park-cryptanalysis-1939
+    claim: The `structural_homology` coupling's own premise — non-interacting,
+      independent parallel discovery — is complicated by the fact that GCHQ, Bletchley's
+      own direct institutional descendant, possessed the identical mathematics for up
+      to six years (1970-1976) before this card's own public founding and chose
+      classified silence under the secrecy discipline Bletchley itself originated,
+      rather than publish. "Non-interaction" here names a deliberate institutional
+      choice, not an absence of opportunity.
+    rupture_signal: Discovery of a genuine (rather than independently parallel)
+      transmission channel between GCHQ's classified 1970s research and the
+      Diffie/Hellman/Rivest/Shamir/Adleman research programmes prior to the 1997
+      declassification, which would convert this edge from a homology into an
+      undisclosed dependency and require re-authoring its kind.
+    phase: latent
+  - kind: heretic_incubation
+    counterparty: machine:coinbase-crypto-exchange-2012
+    claim: The same asymmetric-key mathematics this machine established to let two
+      strangers transact without a trusted third party is, via its cryptocurrency-
+      wallet application, incubating a settlement logic (self-custody, DeFi) explicitly
+      designed to make regulated custodial exchanges like Coinbase unnecessary — the
+      machine's own "no trusted third party required" logic is the seed of a successor
+      financial-infrastructure pattern that competes with the institutions that built
+      mass-market legitimacy on top of it.
+    rupture_signal: A measurable, sustained shift of transaction volume or custodied
+      value from centralized-exchange custodial wallets to non-custodial self-custody
+      wallets, reported independently of exchange-industry marketing claims.
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: "the CA/browser root-store trust oligopoly this machine's own TLS
+      mass deployment produced (no single on-disk card; concentrated among a small
+      number of certificate authorities and browser vendors)"
+    claim: The family's founding telos was to let any two strangers establish secure
+      communication without relying on a pre-existing trusted authority, yet its own
+      most successful mass deployment (TLS/HTTPS) re-introduced exactly such a
+      trusted-third-party dependency in the form of a small number of certificate
+      authorities and root-stores whose compromise or coercion can subvert the
+      "no trusted third party" guarantee the underlying mathematics itself still
+      provides.
+    rupture_signal: A widely-trusted root certificate authority being removed from
+      major browser trust stores following a documented case of coerced or fraudulent
+      certificate issuance for a nation-state surveillance purpose.
+    phase: loading
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+canon_flag: '[CANON]'
+schema_version: v0.1
+
+sources:
+  - author: "Diffie, Whitfield and Hellman, Martin E."
+    work: "New Directions in Cryptography"
+    year: 1976
+    url: "https://ee.stanford.edu/~hellman/publications/24.pdf"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "87046278dd91d9736cf780eff8f662efa49dc2664249533e75f746071ff97efb"
+    confidence: 0.92
+    notes: >-
+      Original 1976 IEEE Trans. Inform. Theory paper, reprinted at Stanford EE. The
+      IEEE/DOI copy (10.1109/TIT.1976.1055638) returned HTTP 202 (content-type
+      text/html) via `uv run python scripts/snapshot_sources.py --doi
+      10.1109/TIT.1976.1055638` — unsupported, no Wayback fallback fires on 202 per
+      this session's own tooling note — and is left unpinned; this Stanford reprint is
+      used for every claim that would otherwise rest on the DOI.
+  - author: "Wikipedia contributors"
+    work: "Diffie-Hellman key exchange"
+    url: "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange"
+    oldid: 1363829068
+    retrieved: "2026-09-11"
+    snapshot_sha256: "49e09835ddf9470f90ba9d0f1d561c3e0ca7debc4e38e15618feca3d1ce10337"
+    confidence: 0.90
+  - author: "Wikipedia contributors"
+    work: "Public-key cryptography"
+    url: "https://en.wikipedia.org/wiki/Public-key_cryptography"
+    oldid: 1373732909
+    retrieved: "2026-09-11"
+    snapshot_sha256: "27e8cfe469a6df00d3c78cab2cf0e278e4ee16973e4d10303e388d2332518733"
+    confidence: 0.90
+  - author: "Wikipedia contributors"
+    work: "RSA cryptosystem"
+    url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+    oldid: 1372995407
+    retrieved: "2026-09-11"
+    snapshot_sha256: "fe43ab44fc0286de830a13415a15af3a7d520e235b2b7d0d513bea61fefc26b9"
+    confidence: 0.90
+  - author: "Wikipedia contributors"
+    work: "Pretty Good Privacy"
+    url: "https://en.wikipedia.org/wiki/Pretty_Good_Privacy"
+    oldid: 1371155923
+    retrieved: "2026-09-11"
+    snapshot_sha256: "d617f802154e677b300113f66b818b9bef1f1564971736d85ea14bd000ce32e6"
+    confidence: 0.85
+  - author: "Wikipedia contributors"
+    work: "Crypto Wars"
+    url: "https://en.wikipedia.org/wiki/Crypto_Wars"
+    oldid: 1368627051
+    retrieved: "2026-09-11"
+    snapshot_sha256: "df7c52bff9fdd552047251cd068bad31250d2c09e0304b01e9a20f6c504f8486"
+    confidence: 0.85
+  - author: "Wikipedia contributors"
+    work: "Transport Layer Security"
+    url: "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+    oldid: 1374358959
+    retrieved: "2026-09-11"
+    snapshot_sha256: "920e021627f68fda2c65ccbe71d3d372c8a957e18f5221c1efd3584c7e098ba3"
+    confidence: 0.88
+  - author: "Wikipedia contributors"
+    work: "ML-KEM"
+    url: "https://en.wikipedia.org/wiki/ML-KEM"
+    oldid: 1373595822
+    retrieved: "2026-09-11"
+    snapshot_sha256: "26e8cd6e0c277ff6448b1c6e80cc43e72a9b6ea419b56c970a456114e5c13129"
+    confidence: 0.85
+  - author: "Wikipedia contributors"
+    work: "Signal Protocol"
+    url: "https://en.wikipedia.org/wiki/Signal_Protocol"
+    oldid: 1371124539
+    retrieved: "2026-09-11"
+    snapshot_sha256: "31fcbcda8f6a52ebaade19e1c7d0429a90c308b264552c483b6d549b55323f0c"
+    confidence: 0.85
+  - author: "Wikipedia contributors"
+    work: "ElGamal encryption"
+    url: "https://en.wikipedia.org/wiki/ElGamal_encryption"
+    oldid: 1373205550
+    retrieved: "2026-09-11"
+    snapshot_sha256: "778070730576f408521edf7553460467807863c11b2c68082649858624c61dcb"
+    confidence: 0.85
+  - author: "Wikipedia contributors"
+    work: "GCHQ"
+    url: "https://en.wikipedia.org/wiki/GCHQ"
+    oldid: 1373590348
+    retrieved: "2026-09-11"
+    snapshot_sha256: "3c074754de56491aad94a38f6c005621023f279b194855b9f83248a7223e1cfd"
+    confidence: 0.80
+    notes: "Background only, for the GCHQ/Bletchley institutional-succession framing; the specific Ellis/Cocks/Williamson dates are cited from Public-key cryptography above."
+
+confidence: 0.85
+
+is_place: false
+is_path: false
+
+machine_type: incorporeal
+substrate: [incorporeal, semiotic, cognitive, social]
+plasticity: plastic
+# The FAMILY is highly plastic (ElGamal, ECDH, X3DH, PQXDH, ML-KEM hybrids all spawned
+# from the same founding logic across 50 years); any single deployed instantiation, once
+# widely adopted, is comparatively rigid (TLS version deprecation takes years).
+has_interiority: true
+# Tracks its own state via CVE disclosure, protocol-version deprecation timetables
+# (RFC 8996 formally deprecating TLS 1.0/1.1), and NIST's own PQC competition process.
+actant_type: infrastructure
+# Not `organization` (no institutional body — Diffie/Hellman/Rivest/Shamir/Adleman are
+# individuals, not a standing org) and not `artifact` alone: at its current scale (TLS/
+# PKI underlying the commercial internet) it functions as global critical infrastructure,
+# matching pace_layer=infrastructure and the very high opp_strength below.
+mode_set: [TEC, LAW, POL]
+# TEC: the mathematics/protocols themselves. LAW: patent (RSA 4,405,829), export-control
+# classification, and First Amendment code-as-speech rulings (Bernstein, Junger). POL:
+# Crypto Wars I and II are irreducibly political contests over who may use cryptography.
+gravitational_weight: 0.92
+# Near-universal OPP for internet security, e-commerce and digital identity; effectively
+# no alternative path exists for authenticated confidential communication at internet
+# scale that does not route through this family or a close variant.
+
+parent_machine: DM
+phase_in_parent: day
+world_machine_phase: day
+pace_layer: infrastructure
+regime: complex
+machine_lifespan: 150
+# [EXTRAP] Estimated persistence of the FAMILY (not any one algorithm): the 1976-2026
+# span already covers one full hard-problem substitution (factoring/discrete-log to
+# lattice problems, forced by Shor's algorithm) without a typology break per §B.2 (see
+# PHASE 5 above); 150 years is a deliberately conservative extrapolation of a protocol
+# LOGIC (published, peer-checkable, Kerckhoffs-compliant key agreement) rather than of
+# any single mathematical hardness assumption, several of which are not expected to
+# survive that long.
+motor: push
+# DM default. Not `flywheel`: this is not a two-sided platform with network-effect
+# monetisation: it is a mathematical protocol logic adopted independently by many
+# unrelated actors (academic publication → RFC adoption → commercial deployment), the
+# textbook DM push pattern (Wave 0 Q8): independent small-scale forces, not one company's
+# own growth loop.
+heavy_or_light: light
+# No physical infrastructure of its own; purely mathematical/protocol.
+dm_current: late_modernity
+# [CANON-framing; EXTRAP-threshold] energetic_zombie-leaning pathology: massive ongoing
+# deployment energy (TLS on effectively the entire commercial internet) coexisting with a
+# documented capture episode (NSA Bullrun/Dual_EC_DRBG) in which the state apparatus this
+# machine was meant to place a check on partially corrupted a NIST-blessed default from
+# within. A case for `divergentism` (the positive DM-Day stance) could be made on the
+# strength of the family's genuine, still-ongoing evolutionary responsiveness (ECC,
+# Signal's ratchet, the post-quantum migration) — flagged here rather than silently
+# decided, since the guide directs `divergentism` be used "sparingly."
+artifact_type_in_2026: live
+# Fully functional and expanding (post-quantum migration actively underway) as of 2026.
+
+t_active_start: 1976
+t_active_end: null
+
+target: >-
+  Let any two parties who have never met establish a shared secret, encrypt data, and
+  verify identity using only published mathematics and a public channel — making
+  confidentiality and authentication a property of open, peer-checkable computation
+  rather than of a state's or vendor's monopoly on secrecy.
+
+inputs:
+  - name: "Shannon information-theoretic secrecy foundations (Bell System, 1949)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - author: "Diffie, Whitfield and Hellman, Martin E."
+        work: "New Directions in Cryptography"
+        year: 1976
+        url: "https://ee.stanford.edu/~hellman/publications/24.pdf"
+        retrieved: "2026-09-11"
+        snapshot_sha256: "87046278dd91d9736cf780eff8f662efa49dc2664249533e75f746071ff97efb"
+        quoted_span: "C. E. Shannon, “Communication theory of secrecy systems,” Bell"
+        confidence: 0.90
+  - name: "University research base (Stanford EE; MIT Laboratory for Computer Science)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Public-key cryptography"
+        url: "https://en.wikipedia.org/wiki/Public-key_cryptography"
+        oldid: 1373732909
+        retrieved: "2026-09-11"
+        snapshot_sha256: "27e8cfe469a6df00d3c78cab2cf0e278e4ee16973e4d10303e388d2332518733"
+        quoted_span: "a generalization of Cocks's scheme was independently invented by Ron Rivest, Adi Shamir and Leonard Adleman, all then at MIT"
+        confidence: 0.85
+  - name: "Patent-mediated commercialization capital (RSA Data Security licensing, 1977-2000)"
+    flow_type: capital
+    commodity: capital_florin
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - author: "Wikipedia contributors"
+        work: "RSA cryptosystem"
+        url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+        oldid: 1372995407
+        retrieved: "2026-09-11"
+        snapshot_sha256: "fe43ab44fc0286de830a13415a15af3a7d520e235b2b7d0d513bea61fefc26b9"
+        confidence: 0.80
+
+outputs:
+  - name: "Diffie-Hellman key exchange protocol"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:diffie-hellman-rsa-public-key-1976
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: '[CANON]'
+    confidence: 0.92
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Diffie-Hellman key exchange"
+        url: "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange"
+        oldid: 1363829068
+        retrieved: "2026-09-11"
+        snapshot_sha256: "49e09835ddf9470f90ba9d0f1d561c3e0ca7debc4e38e15618feca3d1ce10337"
+        quoted_span: "Published in 1976 by Diffie and Hellman, this is the earliest publicly known work that proposed the idea of a private key and a corresponding public key."
+        confidence: 0.90
+  - name: "RSA public-key cryptosystem (Rivest-Shamir-Adleman, 1977)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:diffie-hellman-rsa-public-key-1976
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: '[CANON]'
+    confidence: 0.92
+    sources:
+      - author: "Wikipedia contributors"
+        work: "RSA cryptosystem"
+        url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+        oldid: 1372995407
+        retrieved: "2026-09-11"
+        snapshot_sha256: "fe43ab44fc0286de830a13415a15af3a7d520e235b2b7d0d513bea61fefc26b9"
+        quoted_span: "The initialism \"RSA\" comes from the last-names of Ron Rivest, Adi Shamir and Leonard Adleman, who publicly described the algorithm in 1977."
+        confidence: 0.90
+  - name: "TLS/HTTPS transport-layer security specification"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:diffie-hellman-rsa-public-key-1976
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Transport Layer Security"
+        url: "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+        oldid: 1374358959
+        retrieved: "2026-09-11"
+        snapshot_sha256: "920e021627f68fda2c65ccbe71d3d372c8a957e18f5221c1efd3584c7e098ba3"
+        quoted_span: "TLS is a proposed Internet Engineering Task Force (IETF) standard, first defined in 1999, and the current version is TLS 1.3, defined in August 2018."
+        confidence: 0.88
+  - name: "Post-quantum key-encapsulation mechanisms (ML-KEM / Kyber, NIST FIPS 203)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:diffie-hellman-rsa-public-key-1976
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - author: "Wikipedia contributors"
+        work: "ML-KEM"
+        url: "https://en.wikipedia.org/wiki/ML-KEM"
+        oldid: 1373595822
+        retrieved: "2026-09-11"
+        snapshot_sha256: "26e8cd6e0c277ff6448b1c6e80cc43e72a9b6ea419b56c970a456114e5c13129"
+        quoted_span: "ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism), also known by its original name Kyber, is a key encapsulation mechanism (KEM) designed to be resistant to cryptanalytic attacks with future powerful quantum computers that was standardized in 2024."
+        confidence: 0.88
+  - name: "End-to-end encrypted messaging ratchets (Signal Double Ratchet / X3DH / PQXDH)"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: true
+    programmer_machine_id: machine:diffie-hellman-rsa-public-key-1976
+    directionality: unidirectional
+    materiality: digital
+    canon_flag: '[CANON]'
+    confidence: 0.88
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Signal Protocol"
+        url: "https://en.wikipedia.org/wiki/Signal_Protocol"
+        oldid: 1371124539
+        retrieved: "2026-09-11"
+        snapshot_sha256: "31fcbcda8f6a52ebaade19e1c7d0429a90c308b264552c483b6d549b55323f0c"
+        quoted_span: "The protocol was developed by Open Whisper Systems in 2013 and was introduced in the open-source TextSecure app, which later became Signal."
+        confidence: 0.85
+
+delanda_territorialization: 0.12
+# Very low: purely mathematical/protocol, no physical footprint or headquarters; the
+# small residual is the US/UK academic-and-signals-intelligence origin of the family.
+delanda_coding: 0.90
+# Very high: RFCs, FIPS standards and the underlying mathematical proofs are extremely
+# precisely specified (MUST/SHOULD/MAY language, formal security reductions).
+black_box_depth: 4
+# Hard mathematical primitive -> protocol/handshake specification (TLS, X3DH) ->
+# library implementation (OpenSSL, BoringSSL, libsodium) -> application-level "padlock"
+# user interface.
+purification_index: 0.50
+# Moderate: the family's own rhetoric claims pure, apolitical mathematics (Kerckhoffs's
+# principle, "math beats politics"), but the documented Dual_EC_DRBG/Bullrun episode and
+# NIST curve-selection controversies show the standards layer was not, in fact, purified
+# from state interest.
+double_click_error: true
+# The browser "padlock" icon presents "secure connection" as a simple transparent binary
+# to ordinary users, masking the real, auditable-only-by-specialists dependency on a
+# specific certificate authority's own judgment and the CA/root-store trust model's own
+# failure modes (see the `telos_flow_contradiction` Tension above) — a textbook
+# transparent-transfer claim per the broadened P21 definition.
+opp_strength: 0.90
+# Very high: essentially no confidential, authenticated communication happens at
+# internet scale today without routing through this family or a close variant (TLS,
+# SSH, PGP, Signal, cryptocurrency wallets all depend on it).
+
+couplings:
+  - id: coupling:diffie-hellman-specified-by-icann-ietf-w3c
+    target_id: machine:icann-ietf-w3c-internet-governance-1998
+    # ON DISK — parent_machine: DM — intra-era. THIRD distinct ICANN claim this
+    # session (TLS/PKI transport-layer specification): ieee-electrical-electronics-
+    # standards-1963 already carries a link-layer substrate_provision -> ICANN, and
+    # iso-international-standards-1947 already carries a sublimation_coupling -> ICANN
+    # (the OSI Protocol Wars). This claim is narrower: IETF/W3C ratify and version the
+    # wire protocol (TLS, X.509) that carries this card's own mathematics; they do not
+    # do the mathematics itself.
+    kind: specified_by
+    strength: 0.80
+    temporal_window: [1999, null]   # family-1 concurrent kind; two-sided check:
+                                    # max(1976,1986)=1986<=1999; min(null,null) open.
+                                    # 1999 = RFC 2246, TLS 1.0's own first specification.
+    confidence: 0.85
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:diffie-hellman-substrate-provided-to-coinbase
+    target_id: machine:coinbase-crypto-exchange-2012
+    # ON DISK — parent_machine: DM — intra-era. ECDSA/EdDSA public-key signatures
+    # (this family's elliptic-curve variants) generate every wallet keypair and sign
+    # every transaction Coinbase custodies; see the DISTINCT FROM banner above.
+    kind: substrate_provided_to
+    strength: 0.85
+    temporal_window: [2012, null]   # family-1 concurrent kind; two-sided check:
+                                    # max(1976,2012)=2012<=2012; min(null,null) open.
+    confidence: 0.80
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:diffie-hellman-substrate-provided-to-cloudflare
+    target_id: machine:cloudflare-internet-middleware-2010
+    # ON DISK — parent_machine: DM — intra-era. Cloudflare's own TLS-termination-at-
+    # the-edge business (and its own X25519MLKEM768 post-quantum hybrid deployment,
+    # per the ML-KEM source above) is built directly on this family's protocols.
+    kind: substrate_provided_to
+    strength: 0.82
+    temporal_window: [2010, null]   # family-1 concurrent kind; two-sided check:
+                                    # max(1976,2010)=2010<=2010; min(null,null) open.
+    confidence: 0.80
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+
+cross_era_couplings:
+  - id: cross_era_coupling:diffie-hellman-structural-homology-bletchley-park
+    target_id: machine:bletchley-park-cryptanalysis-1939
+    # MANDATORY DM-floor edge. MM, 1939-1946 DEAD. `gate_cards.py --targets` confirms
+    # NO co-liveness window (earliest legal start 1976 > last shared year 1946) --
+    # family-2-only. structural_homology is EXEMPT from the two-sided check (its
+    # window is the resemblance span, not co-liveness) per this session's own rule.
+    kind: structural_homology
+    path_type: semiotic
+    temporal_window: [1976, null]   # resemblance span. §8.1 (gate_cards.py) is a
+                                    # floor that applies to EVERY kind including
+                                    # structural_homology: a window cannot start before
+                                    # either endpoint EXISTS, so 1970 (Ellis's own first
+                                    # GCHQ insight) is illegal even though the empty-
+                                    # window co-liveness check (family-2 exempt) is not
+                                    # at issue here -- this card itself did not exist
+                                    # until 1976, so the resemblance cannot be asserted
+                                    # before that; continuing to the present since the
+                                    # mathematical identity is a permanent fact of the
+                                    # historical record.
+    strength: 0.75
+    severity_scalar: 0.55
+    confidence: 0.82
+    observable_signal: >-
+      GCHQ's own internal 1970 (Ellis, non-secret encryption concept), 1973 (Cocks,
+      RSA-equivalent) and 1974 (Williamson, Diffie-Hellman-equivalent) results are
+      mathematically identical to this card's own 1976-77 public discoveries, with no
+      documented contact between the two research lines; declassified by the British
+      government in 1997.
+    canon_flag: '[CANON]'
+    causal_kind: associational
+    # No relation_direction: structural_homology is symmetric per §11.19/RelationDirection.
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - id: cross_era_coupling:diffie-hellman-substrate-provision-bell-system
+    target_id: machine:bell-system-att-1876
+    # MM, 1876-1984. Genuine 1976-1984 co-liveness window (Bell System dissolved 1984).
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [1976, 1984]   # family-1 concurrent kind; two-sided check:
+                                    # max(1976,1876)=1976<=1976; min(null,1984)=1984>=1976.
+    strength: 0.55
+    severity_scalar: 0.45
+    confidence: 0.78
+    observable_signal: >-
+      Diffie and Hellman's own 1976 founding paper cites Claude Shannon's 1949 Bell
+      System Technical Journal paper "Communication theory of secrecy systems" as the
+      information-theoretic foundation ("perfect secrecy", the one-time-pad proof)
+      their own construction departs from and improves on; Bell Labs (AT&T) was still
+      fully functional research capacity throughout the 1976-1984 window, not decaying
+      substrate -- substrate_provision, not zombie_dependency.
+    programmer_machine_id: null
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    relation_direction: target_to_source   # §B.3.2: the active party for
+      # substrate_provision is the PROVIDER; here the provider (Bell System) is the
+      # TARGET, so target_to_source, matching the preferred authoring position of
+      # placing the edge on the dependent (newer) card.
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - id: cross_era_coupling:diffie-hellman-hostile-inheritance-us-new-deal-admin-state
+    target_id: machine:us-new-deal-admin-state-1933
+    # MM, 1933-live. There is no destructive_interference kind (this session's own
+    # steering note); hostile_inheritance was tested first and fits: the US regulatory/
+    # signals-intelligence apparatus actively BLOCKED (ITAR munitions classification,
+    # the Zimmermann criminal investigation, the Clipper chip) and later covertly TAXED
+    # (Bullrun, the RSA/Dual_EC_DRBG arrangement) this machine's own outputs.
+    kind: hostile_inheritance
+    path_type: semiotic
+    temporal_window: [1977, null]   # family-1 concurrent kind (both machines fully
+                                    # alive throughout); two-sided check:
+                                    # max(1976,1933)=1976<=1977; min(null,null) open.
+                                    # 1977 = the RSA patent filing / early ITAR-era
+                                    # export-control friction; the pattern (Crypto Wars
+                                    # I 1977-2000, Crypto Wars II / Bullrun 2013-present)
+                                    # recurs across the whole window rather than being a
+                                    # single bounded episode.
+    strength: 0.68
+    severity_scalar: 0.65
+    confidence: 0.82
+    observable_signal: >-
+      Cryptographic software was classified as a Category XIII munition on the US
+      Munitions List; Phil Zimmermann was the formal target of a criminal "munitions
+      export without a license" investigation (Feb 1993, closed 1996) for publishing
+      PGP; the Clipper chip (1993-1996) attempted a mandated key-escrow backdoor; the
+      NSA's Bullrun program (revealed 2013) deliberately weakened commercial
+      cryptographic standards, including a reported $10M arrangement with RSA Security
+      over the backdoored Dual_EC_DRBG default (Sept 2013 discontinuation).
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    relation_direction: target_to_source   # active party (the blocker/taxer) is the
+      # TARGET (the US regulatory/signals-intelligence state), per the §B.3.2 role
+      # table for hostile_inheritance.
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - id: cross_era_coupling:diffie-hellman-substrate-provision-patent-system
+    target_id: machine:industrial-era-patent-system-1790
+    # MM, 1790-live.
+    kind: substrate_provision
+    path_type: semiotic
+    temporal_window: [1977, null]   # family-1 concurrent kind; two-sided check:
+                                    # max(1976,1790)=1976<=1977; min(null,null) open.
+                                    # 1977 = the RSA patent's own filing date.
+    strength: 0.60
+    severity_scalar: 0.40
+    confidence: 0.80
+    observable_signal: >-
+      US patent 4,405,829 (filed Dec 1977, granted 1983) gave MIT / RSA Data Security a
+      17-year US licensing structure over the algorithm's commercial use, ending with
+      its 6 September 2000 public-domain release; the still-fully-functional patent
+      system continues to structure the family's post-quantum successors too (NTRU's
+      own patent status was an explicit consideration in NIST's ML-KEM standardization
+      process as late as the 2020s).
+    programmer_machine_id: null
+    canon_flag: '[CANON]'
+    causal_kind: structural
+    relation_direction: target_to_source   # provider (the patent system) is the TARGET.
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+
+state_variables:
+  - name: opp_strength
+    value: 0.90
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    note: >-
+      Near-universal obligatory passage point for confidential/authenticated internet
+      communication as of 2026; not 1.0 because non-family alternatives (pure symmetric
+      pre-shared-key systems, air-gapped one-time pads) remain legal, if marginal, paths.
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Transport Layer Security"
+        url: "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+        oldid: 1374358959
+        retrieved: "2026-09-11"
+        snapshot_sha256: "920e021627f68fda2c65ccbe71d3d372c8a957e18f5221c1efd3584c7e098ba3"
+        confidence: 0.85
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - name: capture_resistance_index
+    value: 0.58
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    note: >-
+      2026 basis. Reduced from the family's founding ideal by documented state capture
+      attempts (Bullrun, Dual_EC_DRBG) that partially succeeded before public exposure;
+      not lower because the exposure itself, and the family's continued open evolution
+      (PQC migration), demonstrate real resistance rather than total capture.
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Pretty Good Privacy"
+        url: "https://en.wikipedia.org/wiki/Pretty_Good_Privacy"
+        oldid: 1371155923
+        retrieved: "2026-09-11"
+        snapshot_sha256: "d617f802154e677b300113f66b818b9bef1f1564971736d85ea14bd000ce32e6"
+        quoted_span: "in February 1993 Zimmermann became the formal target of a criminal investigation by the US Government for \"munitions export without a license\""
+        confidence: 0.85
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - name: push_fragmentation_count
+    value: 7
+    unit: count
+    normalization_range: [0, 20]
+    note: >-
+      2026 basis: DH (finite-field + elliptic-curve variants), RSA, ElGamal, X3DH/PQXDH
+      (Signal), and the ML-KEM/ML-DSA/HQC post-quantum family (NIST FIPS 203/204 plus
+      the HQC fallback) all coexist as independently maintained, non-interoperable
+      constructions within the same protocol family.
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - author: "Wikipedia contributors"
+        work: "ML-KEM"
+        url: "https://en.wikipedia.org/wiki/ML-KEM"
+        oldid: 1373595822
+        retrieved: "2026-09-11"
+        snapshot_sha256: "26e8cd6e0c277ff6448b1c6e80cc43e72a9b6ea419b56c970a456114e5c13129"
+        confidence: 0.80
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - name: pluralism_index
+    value: 3.6
+    unit: bits
+    normalization_range: [0.0, 6.0]
+    note: >-
+      2026 basis: diversity of independently maintained implementations (OpenSSL,
+      BoringSSL, LibreSSL, libsodium, wolfSSL, national/regional crypto suites) and
+      standards bodies (NIST, IETF, national agencies) with real influence over the
+      family's own evolution.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.60
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Transport Layer Security"
+        url: "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+        oldid: 1374358959
+        retrieved: "2026-09-11"
+        snapshot_sha256: "920e021627f68fda2c65ccbe71d3d372c8a957e18f5221c1efd3584c7e098ba3"
+        confidence: 0.70
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - name: delanda_coding
+    value: 0.90
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - author: "Wikipedia contributors"
+        work: "RSA cryptosystem"
+        url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+        oldid: 1372995407
+        retrieved: "2026-09-11"
+        snapshot_sha256: "fe43ab44fc0286de830a13415a15af3a7d520e235b2b7d0d513bea61fefc26b9"
+        confidence: 0.80
+    wave_source: wave-1-delanda
+  - name: purification_index
+    value: 0.50
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    note: >-
+      Moderate rather than high: the family's own rhetoric claims pure, apolitical
+      mathematics, but the Dual_EC_DRBG/Bullrun episode is documented state interest
+      successfully embedded in a nominally neutral technical standard for years before
+      exposure.
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Crypto Wars"
+        url: "https://en.wikipedia.org/wiki/Crypto_Wars"
+        oldid: 1368627051
+        retrieved: "2026-09-11"
+        snapshot_sha256: "df7c52bff9fdd552047251cd068bad31250d2c09e0304b01e9a20f6c504f8486"
+        quoted_span: "it was reported on December 20, 2013, that RSA had accepted a payment of $10 million from the NSA to set the random number generator as the default"
+        confidence: 0.80
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+  - name: gravitational_weight
+    value: 0.92
+    unit: fraction
+    normalization_range: [0.0, 1.0]
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Transport Layer Security"
+        url: "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+        oldid: 1374358959
+        retrieved: "2026-09-11"
+        snapshot_sha256: "920e021627f68fda2c65ccbe71d3d372c8a957e18f5221c1efd3584c7e098ba3"
+        confidence: 0.82
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+
+phase_snapshots:
+  - id: snapshot:diffie-hellman-rsa-1976-1977-founding-papers
+    era: DM
+    phase: dawn
+    year_range: [1976, 1977]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.05
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Diffie-Hellman key exchange"
+            url: "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange"
+            oldid: 1363829068
+            retrieved: "2026-09-11"
+            snapshot_sha256: "49e09835ddf9470f90ba9d0f1d561c3e0ca7debc4e38e15618feca3d1ce10337"
+            confidence: 0.80
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+      - name: capture_resistance_index
+        value: 0.95
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        note: "Fully open academic publication; no state export-control or patent friction has yet been asserted against it."
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - author: "Diffie, Whitfield and Hellman, Martin E."
+            work: "New Directions in Cryptography"
+            year: 1976
+            url: "https://ee.stanford.edu/~hellman/publications/24.pdf"
+            retrieved: "2026-09-11"
+            snapshot_sha256: "87046278dd91d9736cf780eff8f662efa49dc2664249533e75f746071ff97efb"
+            confidence: 0.85
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+      - name: push_fragmentation_count
+        value: 1
+        unit: count
+        normalization_range: [0, 20]
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Public-key cryptography"
+            url: "https://en.wikipedia.org/wiki/Public-key_cryptography"
+            oldid: 1373732909
+            retrieved: "2026-09-11"
+            snapshot_sha256: "27e8cfe469a6df00d3c78cab2cf0e278e4ee16973e4d10303e388d2332518733"
+            quoted_span: "In 1977, a generalization of Cocks's scheme was independently invented by Ron Rivest, Adi Shamir and Leonard Adleman, all then at MIT."
+            confidence: 0.85
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+    throughputs:
+      - name: "Founding papers published (New Directions in Cryptography; RSA description)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: 2.0
+        unit: papers
+        year: 1977
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - author: "Diffie, Whitfield and Hellman, Martin E."
+            work: "New Directions in Cryptography"
+            year: 1976
+            url: "https://ee.stanford.edu/~hellman/publications/24.pdf"
+            retrieved: "2026-09-11"
+            snapshot_sha256: "87046278dd91d9736cf780eff8f662efa49dc2664249533e75f746071ff97efb"
+            confidence: 0.90
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Diffie-Hellman key exchange"
+        url: "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange"
+        oldid: 1363829068
+        retrieved: "2026-09-11"
+        snapshot_sha256: "49e09835ddf9470f90ba9d0f1d561c3e0ca7debc4e38e15618feca3d1ce10337"
+        confidence: 0.85
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot:diffie-hellman-rsa-1977-1997-crypto-wars-i
+    era: DM
+    phase: dawn
+    year_range: [1977, 1997]
+    year_uncertainty: 2
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.35
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Pretty Good Privacy"
+            url: "https://en.wikipedia.org/wiki/Pretty_Good_Privacy"
+            oldid: 1371155923
+            retrieved: "2026-09-11"
+            snapshot_sha256: "d617f802154e677b300113f66b818b9bef1f1564971736d85ea14bd000ce32e6"
+            confidence: 0.78
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+      - name: capture_resistance_index
+        value: 0.55
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        note: "Heavy state pressure across this window: ITAR munitions classification, the Zimmermann criminal investigation, the Clipper chip, and the RSA patent's own licensing restriction on free implementation."
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Crypto Wars"
+            url: "https://en.wikipedia.org/wiki/Crypto_Wars"
+            oldid: 1368627051
+            retrieved: "2026-09-11"
+            snapshot_sha256: "df7c52bff9fdd552047251cd068bad31250d2c09e0304b01e9a20f6c504f8486"
+            quoted_span: "encryption technology (techniques as well as equipment and, after computers became important, crypto software) was included in the United States Munitions List, as a Category XIII item"
+            confidence: 0.85
+          - author: "Wikipedia contributors"
+            work: "Pretty Good Privacy"
+            url: "https://en.wikipedia.org/wiki/Pretty_Good_Privacy"
+            oldid: 1371155923
+            retrieved: "2026-09-11"
+            snapshot_sha256: "d617f802154e677b300113f66b818b9bef1f1564971736d85ea14bd000ce32e6"
+            quoted_span: "in February 1993 Zimmermann became the formal target of a criminal investigation by the US Government for \"munitions export without a license\""
+            confidence: 0.85
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+      - name: push_fragmentation_count
+        value: 3
+        unit: count
+        normalization_range: [0, 20]
+        note: "DH, RSA, and ElGamal (1985) coexist by the end of this window."
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - author: "Wikipedia contributors"
+            work: "ElGamal encryption"
+            url: "https://en.wikipedia.org/wiki/ElGamal_encryption"
+            oldid: 1373205550
+            retrieved: "2026-09-11"
+            snapshot_sha256: "778070730576f408521edf7553460467807863c11b2c68082649858624c61dcb"
+            quoted_span: "It was described by Taher Elgamal in 1985."
+            confidence: 0.85
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+    throughputs:
+      - name: "RSA patent-restricted commercial licensing (RSA Data Security / RSADSI)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: 17.0
+        unit: years
+        year: 1983
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - author: "Wikipedia contributors"
+            work: "RSA cryptosystem"
+            url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+            oldid: 1372995407
+            retrieved: "2026-09-11"
+            snapshot_sha256: "fe43ab44fc0286de830a13415a15af3a7d520e235b2b7d0d513bea61fefc26b9"
+            quoted_span: "When the patent was issued, terms of patent were 17 years. The patent was about to expire on 21 September 2000, but RSA Security released the algorithm to the public domain on 6 September 2000."
+            confidence: 0.88
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Crypto Wars"
+        url: "https://en.wikipedia.org/wiki/Crypto_Wars"
+        oldid: 1368627051
+        retrieved: "2026-09-11"
+        snapshot_sha256: "df7c52bff9fdd552047251cd068bad31250d2c09e0304b01e9a20f6c504f8486"
+        confidence: 0.85
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot:diffie-hellman-rsa-1997-2000-declassification-liberalization
+    era: DM
+    phase: day
+    year_range: [1997, 2000]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: capture_resistance_index
+        value: 0.70
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        note: "GCHQ's own 1997 declassification vindicates open cryptography's priority claim; the Clipper chip was abandoned by 1996; export controls liberalized by 2000."
+        canon_flag: '[CANON]'
+        confidence: 0.78
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Public-key cryptography"
+            url: "https://en.wikipedia.org/wiki/Public-key_cryptography"
+            oldid: 1373732909
+            retrieved: "2026-09-11"
+            snapshot_sha256: "27e8cfe469a6df00d3c78cab2cf0e278e4ee16973e4d10303e388d2332518733"
+            quoted_span: "These discoveries were not publicly acknowledged until the research was declassified by the British government in 1997."
+            confidence: 0.85
+          - author: "Wikipedia contributors"
+            work: "Crypto Wars"
+            url: "https://en.wikipedia.org/wiki/Crypto_Wars"
+            oldid: 1368627051
+            retrieved: "2026-09-11"
+            snapshot_sha256: "df7c52bff9fdd552047251cd068bad31250d2c09e0304b01e9a20f6c504f8486"
+            quoted_span: "The effort was finally abandoned by 1996."
+            confidence: 0.80
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+      - name: opp_strength
+        value: 0.55
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - author: "Wikipedia contributors"
+            work: "RSA cryptosystem"
+            url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+            oldid: 1372995407
+            retrieved: "2026-09-11"
+            snapshot_sha256: "fe43ab44fc0286de830a13415a15af3a7d520e235b2b7d0d513bea61fefc26b9"
+            confidence: 0.78
+        wave_source: wave-1-latour
+      - name: push_fragmentation_count
+        value: 4
+        unit: count
+        normalization_range: [0, 20]
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - author: "Wikipedia contributors"
+            work: "RSA cryptosystem"
+            url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+            oldid: 1372995407
+            retrieved: "2026-09-11"
+            snapshot_sha256: "fe43ab44fc0286de830a13415a15af3a7d520e235b2b7d0d513bea61fefc26b9"
+            confidence: 0.75
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Public-key cryptography"
+        url: "https://en.wikipedia.org/wiki/Public-key_cryptography"
+        oldid: 1373732909
+        retrieved: "2026-09-11"
+        snapshot_sha256: "27e8cfe469a6df00d3c78cab2cf0e278e4ee16973e4d10303e388d2332518733"
+        confidence: 0.82
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot:diffie-hellman-rsa-2000-2013-mass-tls-deployment
+    era: DM
+    phase: day
+    year_range: [2000, 2013]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.85
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        note: "TLS/HTTPS becomes the near-default e-commerce and web-security substrate; patent expiry (2000) removes the last major commercialization friction."
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Transport Layer Security"
+            url: "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+            oldid: 1374358959
+            retrieved: "2026-09-11"
+            snapshot_sha256: "920e021627f68fda2c65ccbe71d3d372c8a957e18f5221c1efd3584c7e098ba3"
+            quoted_span: "TLS is a proposed Internet Engineering Task Force (IETF) standard, first defined in 1999, and the current version is TLS 1.3, defined in August 2018."
+            confidence: 0.85
+        wave_source: wave-1-latour
+      - name: capture_resistance_index
+        value: 0.65
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        note: "Patent-free and export-liberalized, but mass deployment concentrates trust in a small CA/root-store oligopoly (see the telos_flow_contradiction Tension)."
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - author: "Wikipedia contributors"
+            work: "RSA cryptosystem"
+            url: "https://en.wikipedia.org/wiki/RSA_cryptosystem"
+            oldid: 1372995407
+            retrieved: "2026-09-11"
+            snapshot_sha256: "fe43ab44fc0286de830a13415a15af3a7d520e235b2b7d0d513bea61fefc26b9"
+            quoted_span: "When the patent was issued, terms of patent were 17 years. The patent was about to expire on 21 September 2000, but RSA Security released the algorithm to the public domain on 6 September 2000."
+            confidence: 0.85
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+      - name: push_fragmentation_count
+        value: 5
+        unit: count
+        normalization_range: [0, 20]
+        canon_flag: '[CANON]'
+        confidence: 0.72
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Transport Layer Security"
+            url: "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+            oldid: 1374358959
+            retrieved: "2026-09-11"
+            snapshot_sha256: "920e021627f68fda2c65ccbe71d3d372c8a957e18f5221c1efd3584c7e098ba3"
+            confidence: 0.75
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Transport Layer Security"
+        url: "https://en.wikipedia.org/wiki/Transport_Layer_Security"
+        oldid: 1374358959
+        retrieved: "2026-09-11"
+        snapshot_sha256: "920e021627f68fda2c65ccbe71d3d372c8a957e18f5221c1efd3584c7e098ba3"
+        confidence: 0.85
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot:diffie-hellman-rsa-2013-2026-snowden-pq-migration
+    era: DM
+    phase: day
+    year_range: [2013, 2026]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - name: opp_strength
+        value: 0.92
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - author: "Wikipedia contributors"
+            work: "ML-KEM"
+            url: "https://en.wikipedia.org/wiki/ML-KEM"
+            oldid: 1373595822
+            retrieved: "2026-09-11"
+            snapshot_sha256: "26e8cd6e0c277ff6448b1c6e80cc43e72a9b6ea419b56c970a456114e5c13129"
+            confidence: 0.82
+        wave_source: wave-1-latour
+      - name: capture_resistance_index
+        value: 0.58
+        unit: fraction
+        normalization_range: [0.0, 1.0]
+        note: "Bullrun/Dual_EC_DRBG revelations show documented NSA weakening of standards; renewed public defense (Signal, default-encryption norms) partially offsets it."
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Crypto Wars"
+            url: "https://en.wikipedia.org/wiki/Crypto_Wars"
+            oldid: 1368627051
+            retrieved: "2026-09-11"
+            snapshot_sha256: "df7c52bff9fdd552047251cd068bad31250d2c09e0304b01e9a20f6c504f8486"
+            quoted_span: "it was reported on December 20, 2013, that RSA had accepted a payment of $10 million from the NSA to set the random number generator as the default"
+            confidence: 0.85
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+      - name: push_fragmentation_count
+        value: 7
+        unit: count
+        normalization_range: [0, 20]
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - author: "Wikipedia contributors"
+            work: "ML-KEM"
+            url: "https://en.wikipedia.org/wiki/ML-KEM"
+            oldid: 1373595822
+            retrieved: "2026-09-11"
+            snapshot_sha256: "26e8cd6e0c277ff6448b1c6e80cc43e72a9b6ea419b56c970a456114e5c13129"
+            confidence: 0.78
+        wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+    throughputs:
+      - name: "Signal double-ratchet / X3DH deployment"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2013
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - author: "Wikipedia contributors"
+            work: "Signal Protocol"
+            url: "https://en.wikipedia.org/wiki/Signal_Protocol"
+            oldid: 1371124539
+            retrieved: "2026-09-11"
+            snapshot_sha256: "31fcbcda8f6a52ebaade19e1c7d0429a90c308b264552c483b6d549b55323f0c"
+            quoted_span: "The protocol was developed by Open Whisper Systems in 2013 and was introduced in the open-source TextSecure app, which later became Signal."
+            confidence: 0.85
+      - name: "ML-KEM / Kyber NIST standardization (FIPS 203)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 2024
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.88
+        sources:
+          - author: "Wikipedia contributors"
+            work: "ML-KEM"
+            url: "https://en.wikipedia.org/wiki/ML-KEM"
+            oldid: 1373595822
+            retrieved: "2026-09-11"
+            snapshot_sha256: "26e8cd6e0c277ff6448b1c6e80cc43e72a9b6ea419b56c970a456114e5c13129"
+            quoted_span: "ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism), also known by its original name Kyber, is a key encapsulation mechanism (KEM) designed to be resistant to cryptanalytic attacks with future powerful quantum computers that was standardized in 2024."
+            confidence: 0.88
+    pace_layer_mismatch_stress: true
+    # TRUE: Snowden-era revelations and NSA standards-weakening moved at signals-
+    # intelligence pace, far faster than the NIST/IETF multi-year consensus cycles that
+    # were supposed to be the trusted, deliberate venue for this family's own evolution.
+    regime_fragility_counter: 1
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - author: "Wikipedia contributors"
+        work: "Crypto Wars"
+        url: "https://en.wikipedia.org/wiki/Crypto_Wars"
+        oldid: 1368627051
+        retrieved: "2026-09-11"
+        snapshot_sha256: "df7c52bff9fdd552047251cd068bad31250d2c09e0304b01e9a20f6c504f8486"
+        confidence: 0.85
+    wave_source: wave9-atlas-dm-cluster-knowledge-epistemic-infrastructure
+
+tool_set_generations:
+  - generation_id: tools-1976-1977-founding-papers
+    year_range: [1976, 1977]
+    tools:
+      - diffie_hellman_key_exchange_1976
+      - rsa_cryptosystem_1977
+    era: DM
+    notes: "The two founding constructions: discrete-logarithm key agreement (DH) and integer-factorization trapdoor (RSA)."
+  - generation_id: tools-1985-1999-elgamal-pgp-ssl
+    year_range: [1985, 1999]
+    tools:
+      - elgamal_encryption_1985
+      - pgp_zimmermann_1991
+      - ssl_netscape_1994
+      - tls_1_0_rfc2246_1999
+    era: DM
+    notes: "Crypto Wars I-era proliferation: ElGamal (1985), PGP (1991), Netscape SSL (1994), first IETF TLS spec (RFC 2246, 1999)."
+  - generation_id: tools-2000-2013-mass-deployment-and-ecc
+    year_range: [2000, 2013]
+    tools:
+      - rsa_public_domain_2000
+      - elliptic_curve_dh_deployment
+      - tls_1_2_rfc5246_2008
+    era: DM
+    notes: "Patent-free mass commercial deployment; elliptic-curve variants become standard for performance/security tradeoffs."
+  - generation_id: tools-2013-2026-ratchets-and-post-quantum
+    year_range: [2013, 2026]
+    tools:
+      - signal_double_ratchet_x3dh_2013
+      - tls_1_3_rfc8446_2018
+      - ml_kem_fips203_2024
+      - pqxdh_signal_hybrid_2023
+    era: DM
+    notes: "Post-Snowden generation: forward-secret ratcheting (Signal), TLS 1.3, and the post-quantum hybrid migration (ML-KEM/Kyber + classical ECC)."
+
+notable_instances:
+  - instance_id: null
+    name: "RSA (Rivest-Shamir-Adleman cryptosystem)"
+    t_active_start: 1977
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: >-
+      Integer-factorization trapdoor construction, publicly described 1977 (Scientific
+      American, Aug 1977), patented as US 4,405,829 (filed Dec 1977, granted 1983,
+      public domain since 6 Sept 2000). An equivalent construction was independently
+      developed and classified by GCHQ's Clifford Cocks in 1973 (declassified 1997).
+  - instance_id: null
+    name: "ElGamal encryption"
+    t_active_start: 1985
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: "Described by Taher Elgamal in 1985; a Diffie-Hellman-based public-key scheme used in GNU Privacy Guard and later PGP versions."
+  - instance_id: null
+    name: "Elliptic-curve Diffie-Hellman (ECDH) and elliptic-curve cryptography"
+    t_active_start: 1985
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: >-
+      [EXTRAP-date] Elliptic-curve variants of the family's discrete-logarithm
+      construction; the 1985 date reflects the standard historical account (Miller and
+      Koblitz) and is not independently pinned by a snapshot fetched this session — flagged
+      honestly rather than asserted at full confidence. Now the majority deployment for
+      TLS and cryptocurrency-wallet key generation.
+  - instance_id: null
+    name: "SSL / TLS (HTTPS transport-layer security)"
+    t_active_start: 1994
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: "SSL developed by Netscape from 1994; renamed and standardized as TLS by the IETF from 1999 (RFC 2246); current version TLS 1.3 (RFC 8446, Aug 2018)."
+  - instance_id: null
+    name: "PGP (Pretty Good Privacy)"
+    t_active_start: 1991
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: "Phil Zimmermann's 1991 mass individual-level encryption program; RSA-based, later ElGamal-based (PGP 3+); the vehicle for the Crypto Wars I export-control test case."
+  - instance_id: null
+    name: "Signal Protocol (Double Ratchet / X3DH / PQXDH)"
+    t_active_start: 2013
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: "Developed by Open Whisper Systems from 2013; combines Diffie-Hellman ratcheting with prekeys for forward-secret end-to-end messaging; implemented by WhatsApp, Google Messages RCS, and others; added the post-quantum PQXDH hybrid in 2023."
+  - instance_id: null
+    name: "ML-KEM / Kyber (post-quantum key encapsulation, NIST FIPS 203)"
+    t_active_start: 2017
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    artifact_type_in_2026: live
+    notes: "Submitted to NIST's post-quantum standardization process in 2017 under the name Kyber; standardized as FIPS 203 (ML-KEM) in 2024; deployed as a hybrid alongside classical elliptic-curve Diffie-Hellman (e.g. X25519MLKEM768) rather than a wholesale replacement."
