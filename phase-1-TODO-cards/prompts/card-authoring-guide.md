@@ -136,6 +136,16 @@ start that postdates the target's death is the normal case, not an error:
   contained inherit/descend/succeed and deleted all three; they were restored. **Test what the
   relation means, never how its name is spelled.** The list is not closed.
 
+It also does **not** apply to the **non-interacting family (2c)** — `structural_homology`
+(2026-09-10), where the window means *the span over which the resemblance holds* and is a
+claim about form, not about a period the two machines jointly ran. Alexandria's homology to the
+Internet Archive is windowed 1996–present although Alexandria died in antiquity; that is the
+correct window, and `gate_cards.py` exempts the kind from the empty-window check for exactly
+this reason (family 2c in `INHERITANCE_FAMILY_KINDS`). Do **not** demand that a homology window
+sit inside both endpoints' active spans — it usually cannot, and an author who applies the
+two-sided test to it will decline a real edge. (`parallel_class`, the intra-era twin, is NOT
+exempt: within one era co-liveness is the normal case and the window does mean that.)
+
 The full statement of both families lives in the block comment above `class Coupling` in
 `src/prime_radiant/schema.py`. No validator enforces this — the check is yours.
 
@@ -955,6 +965,8 @@ Author Machine Cards for: <SEED CONCEPT LIST>. Each card class-first (classes by
      of inheritance rather than a co-liveness period, and MAY postdate the target's end —
      including `modeled_on`, `tool_set_evolution_of` and `instance_of`, whose names carry no
      inherit/descend/succeed token. Test the relation's meaning, not the spelling of its kind.
+     ALSO EXEMPT: `structural_homology` (family 2c, non-interacting) — its window is the span
+     over which the resemblance holds and may sit entirely outside one endpoint's active span.
    - substrate_provision requires the older machine STILL FUNCTIONAL (typology §1.5);
      zombie_dependency is for one persisting while failing. NEVER argue for either kind FROM
      the older machine being dead ("long dissolved, which is exactly what substrate_provision
@@ -1024,7 +1036,8 @@ Run through this for every card. The list is short on purpose — these are the 
    SOURCE card's end date too, not only the target's. The one-sided `max(...)` form alone is
    wrong — it never reads an end date. Skip the check only for the
    inheritance/succession/descent/template family, including `modeled_on`,
-   `tool_set_evolution_of` and `instance_of`, whose names do not say so.
+   `tool_set_evolution_of` and `instance_of`, whose names do not say so — and for
+   `structural_homology` (family 2c), whose window is a resemblance span, not co-liveness.
 7. **Provenance**: every state_var/coupling has `canon_flag`, `sources`, `confidence`, `wave_source`.
 8. **Lineage**: if `successor_of` non-empty, then `identity_lineage_id`, `succession_type`, `typology_break_pattern` all set.
 9. **`gravitational_type` NOT set directly** (derived; let the engine compute).

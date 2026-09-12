@@ -469,7 +469,9 @@ MUST ride in every dispatch prompt's constraints block:
   edge leaves no trace outside prose). `structural_homology`: two machines in different eras built
   the same way that do NOT interact — the cross-era twin of intra-era `parallel_class`. Symmetric, so
   no `relation_direction`, and its `temporal_window` is the span over which the resemblance holds,
-  not a co-liveness period. `signal_arbitrage`: one machine prices, times or routes against a signal
+  not a co-liveness period — so the §B.3.1 two-sided check does NOT apply to it (the guide's
+  exemption list now says so; the gate already exempted it, and 3.ah's Alexandria → Internet
+  Archive edge windowed 1996–present passed 0 hard / 0 soft). `signal_arbitrage`: one machine prices, times or routes against a signal
   another emits WITHOUT depending on it (hawala settling against the official rate it is escaping) —
   asymmetric, so set `relation_direction` with the arbitrageur as the active party, and the window IS
   a co-liveness period because you cannot price against a rate nobody is publishing.
