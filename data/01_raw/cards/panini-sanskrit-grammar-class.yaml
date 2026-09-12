@@ -1,0 +1,1045 @@
+# Machine Card — Pāṇini's Aṣṭādhyāyī (Generative Sanskrit Grammar Machine)
+# Bucket: session 3.ai, cluster §1.7.l knowledge / epistemic infrastructure. Authored FIRST in
+#   this session (companion card: machine:cairo-geniza-1000).
+# Schema: src/prime_radiant/schema.py (v0.2)
+# Class card: true | parent_machine: MM | class_parent_id: null
+#   This card is about the TYPE of machine — the generative rule-system (sutras + metarules +
+#   phoneme inventory + derivational algorithm) together with the commentarial and pedagogical
+#   tradition that keeps it executable. It is deliberately narrower than, and DISTINCT FROM,
+#   machine:hindu-brahmin-vedic-system-class (the wider hereditary ritual-and-transmission
+#   machine): that card trains PRIESTS: this card GENERATES STRINGS.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/hindu-brahmin-vedic-system-class.yaml (MM class card,
+#   same civilisational substrate, DISTINCT FROM + Tensions + DECLINED COUPLINGS standard,
+#   phase_in_parent=dawn convention for pre-MM-origin machines) and
+#   data/01_raw/cards/linnaean-taxonomy-1735.yaml (MM class card, a closed formal rule-system
+#   with a curatorial apparatus — the nearest structural analogue on disk, coupled below).
+#
+# CENTRAL CLAIM: Pāṇini's Aṣṭādhyāyī is a self-contained FORMAL GENERATIVE SYSTEM — a phoneme
+#   inventory (the Śivasūtras), a lexicon of roots and stems (Dhātupāṭha, Gaṇapāṭha), roughly
+#   4,000 metarule-governed derivation rules (sūtras), and an explicit self-referential
+#   conflict-resolution apparatus (paribhāṣā, most famously 1.4.2 vipratiṣedhe paraṃ kāryam) —
+#   whose test of correctness is DERIVATIONAL (does the rule-chain licensing a form terminate
+#   correctly), not ritual, legal, or social. It is kept EXECUTABLE, not merely preserved, by an
+#   unbroken commentarial chain (Kātyāyana's Vārttikas, Patañjali's Mahābhāṣya, Bhartṛhari's
+#   Vākyapadīya, Bhaṭṭoji Dīkṣita's Siddhāntakaumudī) and a pedagogical apparatus running from
+#   the ancient gurukula through the colonial-era Benares Sanskrit College (1791) to today's
+#   Sanskrit pāṭhaśālās and university Vyākaraṇa departments — including live 21st-century
+#   scholarly re-engineering of its own metarule system (Rajpopat 2021, Cambridge PhD thesis,
+#   cited below).
+#
+# SOURCING NOTE: all 13 citations below were fetched and snapshotted this session (2026-09-11)
+#   via `scripts/snapshot_sources.py`. Twelve are Wikipedia articles (pinned url+oldid) plus one
+#   RFC (pinned url); two are DOI-resolved sources (Ingerman 1967, resolved via Wayback capture
+#   after the live ACM host returned HTTP 403; Rajpopat 2021, resolved via live fetch to the
+#   Cambridge repository landing page). Neither the Ingerman nor the Rajpopat landing page
+#   exposes full body text (paywall / repository metadata page respectively); their quoted_spans
+#   below are therefore drawn only from the visible bibliographic metadata (title, author, date),
+#   never from inferred body content. The exact sūtra count is genuinely disputed IN THE SOURCES
+#   THEMSELVES (3,983 per the Aṣṭādhyāyī article; 3,996 per the Pāṇini article; 3,981 implied by
+#   the Mahābhāṣya article's "1228 of the 3981 sūtras") — carried here as a real range, not
+#   silently resolved to one false-precise figure.
+#
+# Authored: 2026-09-11
+
+# ---- §3.1 identity / metadata ----
+id: machine:panini-sanskrit-grammar-class
+name: "Pāṇini's Aṣṭādhyāyī (Generative Sanskrit Grammar Machine)"
+
+description: |
+  DISTINCT FROM machine:hindu-brahmin-vedic-system-class [MM, on disk, -900–]: that card is the
+  hereditary SOCIAL-REPRODUCTION machine — a birth-recruited household/lineage transmission
+  system that trains ritual specialists (purohita) and performs the śrauta/gṛhya rites the Vedic
+  corpus's own doctrine holds to make it operative; its test of success is correct RITUAL
+  PERFORMANCE for a paying client, and admission is by varna birth, never by demonstrated
+  competence. THIS card is a different kind of machine entirely: a closed, self-contained FORMAL
+  RULE-SYSTEM — a phoneme inventory plus a fixed set of metarule-governed derivation rules
+  operating on a root/stem lexicon to generate licensed Sanskrit utterances — whose test of
+  success is DERIVATIONAL WELL-FORMEDNESS, not ritual correctness, and whose commentarial
+  lineage (Kātyāyana, Patañjali, Bhartṛhari, Bhaṭṭoji Dīkṣita) is a chain of technical argument,
+  not an ordination register. The two machines are genuinely coupled — Vyākaraṇa is one of the
+  six Vedāṅgas the sibling card's own gurukula curriculum transmits, and [CANON] "Pāṇini's
+  Aṣṭādhyāyī is the most ancient extant manuscript on Vyākaraṇa. It is a complete and
+  descriptive treatise on Sanskrit grammar in aphoristic sutras format" [Wikipedia, Vyākaraṇa,
+  retrieved 2026-09-11] — but they are not the same machine, and this card authors a
+  `vedanga_output_of` coupling to the sibling card below rather than treating the two as
+  interchangeable.
+
+  DISTINCT FROM machine:hindu-vedic-panchanga-calendar-class [MM, on disk, 400–]: that card is a
+  CALENDRICAL COMPUTATION machine — a distributed jyotiṣī pipeline recomputing five
+  interlocking astronomical quantities (tithi, vāra, nakṣatra, yoga, karaṇa) to produce a dated
+  almanac. Jyotiṣa and Vyākaraṇa are SIBLING Vedāṅgas under the same wider Brahmanical
+  curriculum, not producer-and-product of each other — the panchanga card's own machine does not
+  consume THIS card's grammatical output as raw material the way, say, a court poet's Sanskrit
+  composition does. THIS card generates well-formed UTTERANCES; the panchanga card computes
+  DATES. Beyond both being closed, hereditary-adjacent rule-systems with no single administering
+  body able to resolve their own internal plurality, no sourced mechanism connects the two
+  directly, and no coupling is authored between them below (see DECLINED COUPLINGS).
+
+  DISTINCT FROM machine:linnaean-taxonomy-1735 [MM, on disk, 1735–]: the nearest STRUCTURAL
+  analogue on disk, and a `parallel_class` coupling is authored below on exactly that basis —
+  both are closed, rank/rule-governed formal nomenclature systems maintained for centuries past
+  their founder's death by a commentarial and curatorial apparatus, and both persist as the
+  normative reference standard in their domain today. The mechanism differs: Linnaean taxonomy
+  is a five-rank CLASSIFICATORY hierarchy assigning fixed organisms to fixed type-slots via a
+  binomial label — it names. THIS card's system is a GENERATIVE derivational algorithm that
+  takes lexical material as input and, via ordered rule-application and explicit metarule
+  conflict-resolution, PRODUCES licensed strings that did not exist as entries to begin with —
+  it derives. The closer functional analogue for this card's own mechanism, argued at length
+  below via `structural_homology`, is not a taxonomy at all but a 20th-century formal-grammar
+  notation for specifying which strings a language licenses.
+
+  OVERVIEW — A GENERATIVE RULE-SYSTEM, NOT A DESCRIPTIVE GRAMMAR IN THE MODERN SENSE. The
+  Aṣṭādhyāyī ("eight chapters") is organised into eight adhyāyas of four pādas each (32 pādas
+  total) containing, depending on which source's recension count you take, somewhere between
+  3,981 and 3,996 sūtras: [CANON] "The Aṣṭādhyāyī consists of 3,983 sūtras in eight chapters,
+  which are each subdivided into four sections or pādas" [Wikipedia, Aṣṭādhyāyī, retrieved
+  2026-09-11]; against this, [CANON] "Pāṇini's work has been one of the important sources... His
+  work is known for his text Ashtadhyayi... which consists of 3,996 verses" [paraphrased for
+  length; verbatim in citation below] [Wikipedia, Pāṇini, retrieved 2026-09-11]; and
+  independently, [CANON] "The extant Mahābhāṣya text is available on 1228 of the 3981 sūtras of
+  the Aṣṭādhyāyī" [Wikipedia, Mahabhashya, retrieved 2026-09-11] implies a fourth figure again.
+  This card carries the exact count as genuinely unsettled across the tradition's own recensions
+  rather than picking one number and presenting it as precise. Mechanically, the text is not a
+  grammar in the sense of a European reference grammar (a catalogue of paradigms and
+  exceptions) but an algorithm: [CANON] "The text takes material from lexical lists (Dhātupāṭha,
+  Gaṇapāṭha) as input and describes algorithms to be applied to them for the generation of
+  well-formed words. It is highly systematised and technical... The text applies the minimum
+  description length principle, maximizing both concision and completeness" [Wikipedia,
+  Aṣṭādhyāyī, retrieved 2026-09-11]. Brevity was a deliberate design constraint of an oral-first
+  system: [CANON] "In order to ensure wide dissemination, Pāṇini is said to have preferred
+  brevity over clarity – it can be recited end-to-end in two hours" [Wikipedia, Aṣṭādhyāyī,
+  retrieved 2026-09-11] — the entire ~4,000-rule generative system is compact enough to recite
+  from memory in a single sitting, a design fact this card's `delanda_coding` state variable
+  reads as evidence of extreme formal compression, not merely of a long list.
+
+  THE ŚIVASŪTRAS: A CLOSED PHONEME INVENTORY AS THE SYSTEM'S TYPE ALPHABET. Fourteen brief lines
+  prefixed to the Aṣṭādhyāyī define the phoneme classes ("pratyāhāras") the rest of the system
+  refers to throughout: [CANON] "The Śiva·sūtras, technically akṣara·samāmnāya... refer to a set
+  of fourteen aphorisms devised as an arrangement of the sounds of Sanskrit for the purposes of
+  grammatical exposition as carried out by the grammarian Pāṇini in the Aṣṭādhyāyī" [Wikipedia,
+  Shiva Sutras, retrieved 2026-09-11] — note this is the Māheśvara-sūtra phonological text used
+  by Pāṇini, NOT the unrelated philosophical "Shiva Sutras of Vasugupta" of Kashmir Shaivism; the
+  two share a name and nothing else, and this card's citation is independently verified to be
+  the correct (grammatical) article. Each line groups phonemes and closes with a metalinguistic
+  "IT marker," letting later sūtras refer compactly to an entire phoneme class (a "pratyāhāra")
+  by naming only its first member and its terminal marker — functionally a type-alphabet
+  definition a modern formal-grammar author would recognise immediately.
+
+  THE PARIBHĀṢĀ METARULE APPARATUS: A GRAMMAR-OF-THE-GRAMMAR, SELF-REFERENTIALLY MANAGING ITS
+  OWN RULE CONFLICTS. Beyond the ~4,000 operative (vidhi) rules, Pāṇini supplies explicit
+  metarules governing how the rules themselves interact when more than one applies at once. The
+  central metarule is famous enough to have a live 21st-century research literature: [CANON] "In
+  the Aṣṭādhyāyī, Pāṇini has taught only one metarule, namely, 1.4.2 vipratiṣedhe paraṁ kāryam,
+  to address this problem. Traditional scholars interpret it as follows: 'in the event of a
+  conflict between two rules of equal strength, the rule that comes later in the serial order of
+  the Aṣṭādhyāyī, wins.'" [Rajpopat, In Pāṇini We Trust, Cambridge PhD thesis, 2021, retrieved
+  2026-09-11]. That the traditional interpretation is imperfect, and that a Cambridge PhD
+  dissertation as recent as 2021 could still propose a materially different resolution algorithm
+  (reclassifying conflicts as same-operand vs different-operand interactions and re-deriving
+  1.4.2's force from Pāṇini's own composition style) is this card's clearest evidence that the
+  system is not merely preserved text but an ACTIVE, still-not-fully-solved formal object —
+  `artifact_type_in_2026: live` is authored on that basis, not on ritual-continuity grounds
+  alone.
+
+  THE COMMENTARIAL CHAIN THAT KEEPS THE SYSTEM EXECUTABLE ("TRIMUNI VYĀKARAṆA" AND AFTER). The
+  system did not stay static; it stayed alive by continuous commentary. Kātyāyana's Vārttikas
+  (critical notes on the sūtras, composed sometime between Pāṇini and Patañjali) fed directly
+  into Patañjali's Mahābhāṣya ("Great Commentary"), dated independently to roughly the 2nd
+  century BCE: [CANON] "Mahabhashya... attributed to Patañjali, is a commentary on selected
+  rules of Sanskrit grammar from Pāṇini's treatise, the Aṣṭādhyāyī, as well as Kātyāyana's
+  Vārttika-sūtra, an elaboration of Pāṇini's grammar. It is dated to the 2nd century BCE"
+  [Wikipedia, Mahabhashya, retrieved 2026-09-11]. Patañjali's own stance toward his two
+  predecessors is recorded as neither pure defence nor pure extension: he "attacks Kātyāyana
+  rather severely" even while functioning, per the tradition's own reading, "to be a defence of
+  Pāṇini" [Wikipedia, Aṣṭādhyāyī, retrieved 2026-09-11] — commentary-as-live-argument, not
+  commentary-as-veneration. Centuries later, Bhartṛhari (traditionally dated 485–540 CE: [CANON]
+  "it is assumed, and accepted by scholars, that he lived between 485 and 540 CE" [Wikipedia,
+  Bhartṛhari, retrieved 2026-09-11]) shifted the tradition from rule-technical commentary toward
+  a full philosophy of language in the Vākyapadīya, including the sphoṭa theory of meaning and
+  the three-level (paśyantī / madhyamā / vaikharī) model of speech, holding that "by
+  understanding grammar one can attain spiritual liberation" [Wikipedia, Bhartṛhari, retrieved
+  2026-09-11] — grammar as soteriology, not merely as correctness-checking. Roughly a millennium
+  later still, Bhaṭṭoji Dīkṣita's Siddhāntakaumudī (traditional floruit early 17th century CE;
+  [EXTRAP-threshold] this session's Wikipedia snapshot of the article gives only an 1870 PRINT
+  edition date, not a composition date — the ~1620s CE floruit is standard scholarly convention,
+  carried here honestly as not independently pinned this session) solved a real USABILITY
+  problem without touching the underlying rule-set: [CANON] "In the ancient practice of studying
+  Paṇiniyān grammar, the order of Paniniya sutrapath was considered as the basis. This sequence
+  was difficult from the point of view of experiment, because formulas of different chapters had
+  to be used to do the same experiment" [Wikipedia, Siddhantakaumudi, retrieved 2026-09-11] — so
+  Bhaṭṭoji Dīkṣita reorganised the SAME ~4,000 rules topically (by derivational operation rather
+  than by original sūtra-order) into what became, per the same source, "more popular than
+  Ashtadhyayi" as the working teaching text. This is a within-card tool-set reorganisation, not a
+  lineage break (the discrimination rule's ≥2-pattern threshold is not met: substrate, input
+  categories and coupling typology are all unchanged; only the DISPLAY/PEDAGOGICAL ordering of
+  the same rule-set changes) — recorded via `tool_set_generations`-style commentary in the
+  phase_snapshots below rather than spawning a successor card.
+
+  RIVAL GRAMMARS FROM OUTSIDE THE BRAHMANICAL FOLD. Pāṇini's system was never the ONLY formal
+  grammar of Sanskrit, though it became the base reference one. Three well-documented rivals
+  arose specifically from Buddhist and Jain communities the Brahmanical tradition did not fully
+  serve: [CANON] "Non-Hindu texts and traditions on grammar emerged after Patañjali, some of
+  which include the Sanskrit grammar text of Jainendra of Jainism and the Chandra school of
+  Buddhism" [Wikipedia, Aṣṭādhyāyī, retrieved 2026-09-11]. The Kātantra, attributed to
+  Śarvavarman, is explicitly a simplification rather than a competing system built from scratch:
+  [CANON] "The Katantra... is a treatise on Sanskrit grammar (Vyakarana) attributed to
+  Sharvavarman... It is a simplified and abridged version of Pāṇini's Aṣṭādhyāyī" [Wikipedia,
+  Katantra, retrieved 2026-09-11]. The Cāndra school's founder is independently attested as a
+  Buddhist teacher based at the great Buddhist university of Nālandā: [CANON] "Chandragomin...
+  was an Indian Buddhist lay scholar and poet... Chandragomin was a teacher at Nalanda Monastic
+  University during the 5th century" [Wikipedia, Chandragomin, retrieved 2026-09-11] — meaning
+  the rival grammar's institutional home was itself a rival MM machine (Nālandā, on disk as
+  machine:nalanda-buddhist-university-427, a session-3.ah sibling card), not an offshoot of the
+  Brahmanical gurukula system this card's own sibling card describes. This card's
+  `pluralism_index` state variable is grounded directly in this sourced count (Pāṇinian +
+  Kātantra + Cāndra + Jainendra = 4 independently attested rule-systems for the same language),
+  and the `heretic_incubation` Tension below argues these outside-origin rivals as a genuine,
+  if never fully successful, contestation of Pāṇinian authority.
+
+  A GENUINE CROSS-ERA STRUCTURAL HOMOLOGY: FORMAL GRAMMAR NOTATION FOR MACHINE-READABLE
+  LANGUAGES. Computer scientists have independently noticed that Pāṇini's derivational notation
+  anticipates a 20th-century formal-grammar convention used to specify programming-language and
+  protocol syntax. Wikipedia's own Aṣṭādhyāyī article states this directly: [CANON] "A
+  consequence of his grammar's focus on brevity is its highly unintuitive structure, reminiscent
+  of modern notations such as the "Backus–Naur form"" [Wikipedia, Aṣṭādhyāyī, retrieved
+  2026-09-11]. The connection has its own citable primary-source history: in 1967, computer
+  scientist Peter Zilahy Ingerman published a one-page note in Communications of the ACM
+  proposing the notation be renamed in Pāṇini's honour — the citation itself (title, author,
+  venue, date) is independently pinned below, though the ACM page is paywalled and this card
+  therefore does not quote body argument beyond the title and bibliographic metadata it can
+  verify. The living continuation of that convention is the IETF/W3C standards culture's own
+  formal-grammar notation, Augmented Backus-Naur Form (ABNF), which — like Pāṇini's own
+  rule-plus-metarule-plus-commentary structure — is maintained through a documented chain of
+  supersession and amendment rather than a single frozen text: the current ABNF specification
+  itself is RFC 5234, whose own header records "Obsoletes: 4234" [RFC Editor, RFC 5234,
+  retrieved 2026-09-11] — RFC 5234 in turn superseding RFC 2234, an errata/revision culture
+  structurally analogous to Vārttika-upon-sūtra and Bhāṣya-upon-Vārttika. `machine:icann-ietf-
+  w3c-internet-governance-1998` [DM, on disk, 1986–] is coupled below via `structural_homology`
+  on exactly this basis: BOTH machines are formal generative rule-systems, maintained by a
+  standing community empowered to issue amendments and errata rather than rewrite the base text,
+  whose correctness test is conformance/derivability rather than social or ritual legitimacy —
+  and, per the family-2 exemption (guide §B.3.1), this is a resemblance-of-form claim that does
+  NOT require the two machines to interact, so it is authored without regard to the two-sided
+  co-liveness check.
+
+  THE COLONIAL ENCOUNTER: STUDIED EXTENSIVELY, BUT NOT CAPTURED THE WAY DHARMAŚĀSTRA WAS.
+  European Orientalist scholarship engaged the Aṣṭādhyāyī seriously and early — Otto Böhtlingk's
+  German critical edition (1887, per the Aṣṭādhyāyī article's own editions list) remains a
+  standard reference today — but, unlike the sibling vedic-system card's dharmaśāstra output
+  (formally codified by British colonial administrators as statutory Anglo-Hindu personal law),
+  no source fetched this session documents the colonial state formally CAPTURING Pāṇini's
+  grammar as an instrument of administration; its authority stayed internal to scholarship and
+  pedagogy. This card's `capture_resistance_index` is authored comparatively higher than the
+  sibling card's own value on that basis.
+
+  A GENUINE GAP: NO KIND EXISTS FOR ACTIVE, DIRECTED SUPPRESSION OF AN OLDER MACHINE BY A YOUNGER
+  ONE. The colonial encounter did carry a directed, sourced, ACTIVE-suppression mechanism —
+  distinct from mere scholarly study — that this card cannot honestly author as any existing
+  coupling kind. Thomas Babington Macaulay, on India's Supreme Council from 1834, is
+  independently documented as follows: [CANON] "Macaulay wanted the government to spend money
+  only on imparting Western education and not on oriental education. He advocated the shutting
+  down of all colleges where only eastern philosophy and subjects were taught" [Wikipedia,
+  Macaulayism, retrieved 2026-09-11] — a directed attempt by a YOUNGER machine
+  (machine:british-empire-state-machine-1815 [MM, on disk, 1815-1914, DEAD]) to defund and close
+  the very institutional apparatus (traditional Sanskrit pāṭhaśālās, including grammar
+  instruction) that keeps THIS card's own machine executable. Neither `hostile_inheritance`
+  (defined as the OLDER machine blocking the newer — backwards here, since the suppressing
+  machine is younger) nor any other CrossEraCouplingKind or open-vocabulary intra-era label this
+  card's authors could find names "a younger machine actively defunds/closes an older machine's
+  reproduction apparatus" without either inverting the typology's own direction convention or
+  inventing a bespoke kind against the dispatch brief's explicit caution. No coupling is
+  authored for this mechanism; see DECLINED COUPLINGS below, and this gap is flagged to the
+  supervisor as instructed.
+
+  MODERN STATUS: LIVE AS THE NORMATIVE AUTHORITY, WITH A NOW-EMPTY LIVING-SPEAKER BACKSTOP.
+  Pāṇini's own system explicitly grounded correctness partly in living usage among "śiṣṭa"
+  (cultured/model speakers) of his own time — [CANON] "It describes the language as current in
+  his time, specifically the dialect and register of an elite of model speakers, referred to by
+  Pāṇini himself as śiṣṭa" [Wikipedia, Aṣṭādhyāyī, retrieved 2026-09-11] — but that living-usage
+  backstop has no referent left today: [CANON] "There are no known native speakers of Sanskrit"
+  [Wikipedia, Sanskrit, retrieved 2026-09-11], and even the decennial-census self-reports are
+  read by scholars as aspirational rather than linguistic fact: [CANON] "In each of India's
+  recent decennial censuses, several thousand citizens have reported Sanskrit to be their mother
+  tongue, but the numbers are thought to signify a wish to be aligned with the prestige of the
+  language" [Wikipedia, Sanskrit, retrieved 2026-09-11]. The formal teaching apparatus is
+  nonetheless genuinely live and has been continuously since long before independence: [CANON]
+  "The oldest Sanskrit college is the Benares Sanskrit College founded in 1791 during East India
+  Company rule" [Wikipedia, Sanskrit, retrieved 2026-09-11], and Sanskrit's constitutional status
+  persists today ("inclusion in the Constitution of India's Eighth Schedule languages," same
+  source). This split — a living-speaker backstop that has emptied out, running alongside a
+  formal rule-apparatus and teaching institution that remains fully live and is still being
+  actively re-engineered (Rajpopat 2021) — is this card's `zombie_load_bearing` Tension below.
+
+  ## Tensions
+  - kind: zombie_load_bearing
+    counterparty: "the śiṣṭa/native-speaker usage-arbitration function Pāṇini's own system names
+      as its tacit backstop for cases its rules and metarules do not cleanly resolve; no
+      dedicated on-disk card"
+    claim: Pāṇini's system names living native usage among cultured model speakers (śiṣṭa) as
+      the implicit backstop for derivational disputes the ~4,000 rules and their metarules do
+      not cleanly settle, but — per the sourced record — "There are no known native speakers of
+      Sanskrit" today, so the arbitration authority the system quietly depends on for hard cases
+      is now empty even as the formal rule-apparatus itself remains actively taught, applied,
+      and (per Rajpopat 2021) still being re-engineered by working scholars.
+    rupture_signal: A major Sanskrit university, the Sanskrit Commission, or a comparable
+      standard-setting body formally replacing appeal to "śiṣṭa prayoga" (learned usage) with a
+      different, explicitly codified tie-breaking authority in its own pedagogical standard,
+      rather than continuing to invoke living usage as the nominal backstop.
+    phase: resolved
+  - kind: telos_flow_contradiction
+    counterparty: "the living vernacular speech communities of the Indian subcontinent; no
+      dedicated on-disk card"
+    claim: Pāṇini's stated purpose was to fix correct usage of "the language as current in his
+      time" — a living contemporary elite register, not a liturgical relic — but for roughly two
+      millennia the throughput this machine actually governs has drifted entirely away from
+      that telos: today it licenses a scholarly, liturgical, and administrative register with no
+      first-language speakers at all, rather than anyone's everyday speech, and the drift shows
+      no sign of reversing.
+    rupture_signal: A sourced, non-trivial revival producing a stable community of children
+      acquiring Sanskrit as a genuine first language (as opposed to isolated, individually
+      reported household experiments), which would restore rather than merely commemorate the
+      grammar's original living-speech telos.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: machine:icann-ietf-w3c-internet-governance-1998
+    claim: The structural_homology coupling below asserts a resemblance of FORM between
+      Pāṇini's rule-and-commentary architecture and IETF/W3C's ABNF-plus-errata standards
+      culture, but the two systems' actual grounding-in-practice is pulling apart rather than
+      converging: Pāṇini's system ultimately deferred to a living-speaker community that (per
+      the zombie_load_bearing Tension above) no longer exists, while IETF/W3C's correctness test
+      — interoperability among running, actively multiplying implementations — is if anything
+      strengthening. The resemblance in form is stable even as what each system's correctness
+      claim actually rests on diverges.
+    rupture_signal: A scholarly or standards-body publication explicitly retracting or
+      substantially qualifying the Pāṇini/BNF-ABNF structural comparison on the grounds that the
+      two systems' correctness-arbitration mechanisms are no longer usefully analogous.
+    phase: latent
+  - kind: heretic_incubation
+    counterparty: "Kātantra, Cāndra-vyākaraṇa and Jainendra-vyākaraṇa — rival simplified
+      grammars originating from Buddhist and Jain communities adjacent to the Brahmanical
+      tradition; cited via Wikipedia (Katantra, Chandragomin) but no dedicated Machine card for
+      any of the three exists on disk"
+    claim: Rival, more easily learned grammars arose repeatedly from religious communities the
+      Brahmanical tradition did not fully serve — Śarvavarman's Kātantra explicitly abridged and
+      simplified the Aṣṭādhyāyī for easier study, and the Cāndra-vyākaraṇa (whose author,
+      Chandragomin, taught at the rival Buddhist university of Nālandā) and the Jain
+      Jainendra-vyākaraṇa both produced complete alternative rule-systems from OUTSIDE the
+      Brahmanical fold, positioned in their own communities to supplant Pāṇinian authority
+      rather than merely gloss it — even though none ultimately displaced Pāṇini's system as the
+      base reference grammar for Classical Sanskrit as such.
+    rupture_signal: A modern Sanskrit-medium, Buddhist, or Jain educational institution adopting
+      Kātantra, Cāndra, or Jainendra grammar as its PRIMARY teaching grammar in preference to
+      Pāṇini's Aṣṭādhyāyī/Siddhāntakaumudī, rather than teaching a rival system only as a
+      historical curiosity alongside the Pāṇinian base curriculum.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: session-3ai-1.7.l
+canon_flag: '[CANON-episodes; EXTRAP-framing]'
+schema_version: v0.1
+confidence: 0.63
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Aṣṭādhyāyī"
+    url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB"
+    oldid: 1362951891
+    retrieved: "2026-09-11"
+    snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Pāṇini"
+    url: "https://en.wikipedia.org/wiki/P%C4%81%E1%B9%87ini"
+    oldid: 1369342891
+    retrieved: "2026-09-11"
+    snapshot_sha256: "0c5dbf2d883d7bbed12afcc1649bae07058b1899d75c7625ee828529e9c88336"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Shiva Sutras"
+    notes: "The grammatical Māheśvara-sūtra article (used by Pāṇini), NOT the unrelated
+      philosophical 'Shiva Sutras of Vasugupta' of Kashmir Shaivism — the article carries an
+      explicit disambiguation note to that effect, independently confirmed in the snapshot."
+    url: "https://en.wikipedia.org/wiki/Shiva_Sutras"
+    oldid: 1365834313
+    retrieved: "2026-09-11"
+    snapshot_sha256: "81c70f5ef70daf7ca692a5dad35bcf2040af1f39785a5ac86f77be46d8579a22"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Mahabhashya"
+    url: "https://en.wikipedia.org/wiki/Mahabhashya"
+    oldid: 1335438260
+    retrieved: "2026-09-11"
+    snapshot_sha256: "c0d05283e8c4743b4324bbe76a6aeb7eef2ae98473f2fb94458a9bb39e2a294d"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Vyākaraṇa"
+    url: "https://en.wikipedia.org/wiki/Vy%C4%81kara%E1%B9%87a"
+    oldid: 1370818659
+    retrieved: "2026-09-11"
+    snapshot_sha256: "18ca566e4131e6bc8ff312214b03c61913742d5b92e04b79ea0fabe81e3e2adf"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Bhartṛhari"
+    url: "https://en.wikipedia.org/wiki/Bhart%E1%B9%9Bhari"
+    oldid: 1374322469
+    retrieved: "2026-09-11"
+    snapshot_sha256: "f18be34a58339e8f87eac49dfa81b6d3db850ff9b7929998559810d936232473"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Siddhantakaumudi"
+    notes: "Thin stub article; gives only an 1870 print-edition date, not Bhaṭṭoji Dīkṣita's
+      composition date. This card's ~1620s CE floruit for the author is standard scholarly
+      convention, carried honestly as NOT independently pinned this session."
+    url: "https://en.wikipedia.org/wiki/Siddhantakaumudi"
+    oldid: 1335439466
+    retrieved: "2026-09-11"
+    snapshot_sha256: "7d577b0b8db1d5047c41abc70d515223f8b50edcc3793ae9a73350c8cee3a79d"
+    confidence_class: Medium
+    confidence: 0.55
+  - author: "Wikipedia contributors"
+    work: "Katantra"
+    url: "https://en.wikipedia.org/wiki/Katantra"
+    oldid: 1335437824
+    retrieved: "2026-09-11"
+    snapshot_sha256: "45d7482c85b26cfd7934b69d667dea1fb1c6edcfc17849916cea0273481a2f10"
+    confidence_class: Medium-High
+    confidence: 0.65
+  - author: "Wikipedia contributors"
+    work: "Chandragomin"
+    url: "https://en.wikipedia.org/wiki/Chandragomin"
+    oldid: 1358314980
+    retrieved: "2026-09-11"
+    snapshot_sha256: "2e2a78a75846e8b1b7386d74df9a30aa20c25917a148088094eb793e3d9cb16e"
+    confidence_class: Medium-High
+    confidence: 0.65
+  - author: "Wikipedia contributors"
+    work: "Sanskrit"
+    url: "https://en.wikipedia.org/wiki/Sanskrit"
+    oldid: 1371160894
+    retrieved: "2026-09-11"
+    snapshot_sha256: "d38846bb53c5fb43332f8eed628546199aca608d33a9d685a091252c2d597cde"
+    confidence_class: High
+    confidence: 0.8
+  - author: "Wikipedia contributors"
+    work: "Macaulayism"
+    url: "https://en.wikipedia.org/wiki/Macaulayism"
+    oldid: 1368931507
+    retrieved: "2026-09-11"
+    snapshot_sha256: "b6004cfbc3b6ccff097fe172435a19dc4312ced44f5456636cbb148e974bf3c1"
+    confidence_class: Medium-High
+    confidence: 0.7
+  - author: "Ingerman, Peter Zilahy"
+    work: '"Pānini-Backus Form" suggested (Communications of the ACM, vol. 10, no. 3, p. 137)'
+    year: 1967
+    notes: "ACM landing page only (paywalled body text); fetched via Wayback capture after the
+      live ACM host returned HTTP 403. Citation and quoted_span below are drawn from visible
+      bibliographic metadata only, never from inferred article body."
+    doi: "10.1145/363162.363165"
+    url: "https://doi.org/10.1145/363162.363165"
+    archive_url: "https://web.archive.org/web/20241224025456/https://dl.acm.org/doi/10.1145/363162.363165"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "111cbe1510b9b7cf5ae514e125c44fed7f992f5d4422d54c933d03df045909e0"
+    confidence_class: Medium
+    confidence: 0.55
+  - author: "Rajpopat, Rishi"
+    work: "In Pāṇini We Trust: Discovering the Algorithm for Rule Conflict Resolution in the
+      Aṣṭādhyāyī (PhD dissertation, University of Cambridge)"
+    year: 2021
+    notes: "Cambridge repository landing/metadata page (live fetch); abstract text visible and
+      quoted below, full thesis PDF not independently re-verified this session."
+    doi: "10.17863/CAM.80099"
+    url: "https://doi.org/10.17863/CAM.80099"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "b10377a548608dbec836159c93834bd10ff55f84298dcea2acfcd19fa7a2174b"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Crocker, D. and P. Overell"
+    work: "Augmented BNF for Syntax Specifications: ABNF (RFC 5234, STD 68)"
+    year: 2008
+    url: "https://www.rfc-editor.org/rfc/rfc5234"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "bf2f7f9574a1f13630645ebd24a44b38396a5a5ff728f095a4cb0de6e34d0218"
+    confidence_class: High
+    confidence: 0.85
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal          # the machine IS the rule-system-plus-competence complex —
+                                    # phoneme inventory, derivation rules, metarules, trained
+                                    # derivational competence — not any one physical site; no
+                                    # physical plant is required beyond a recited/written text and
+                                    # trained cognitive competence (cf. Linnaean taxonomy's
+                                    # identical incorporeal framing)
+substrate:
+  - semiotic                       # the sūtra-text itself: phoneme inventory (Śivasūtras),
+                                    # derivation rules, metarules, technical metalanguage
+  - cognitive                      # the derivational competence a trained grammarian
+                                    # internalises — recitable end-to-end in two hours; the
+                                    # capacity to apply the algorithm to generate or validate a
+                                    # form
+  - social                         # the guru-śiṣya / pāṭhaśālā / university transmission chain
+                                    # and the standing commentarial community (Kātyāyana →
+                                    # Patañjali → Bhartṛhari → Bhaṭṭoji Dīkṣita → modern Vyākaraṇa
+                                    # departments) that keeps the system executable and
+                                    # continues to extend/re-solve it (Rajpopat 2021)
+plasticity: rigid                  # the ~4,000-sūtra rule-set and Śivasūtra phoneme inventory
+                                    # are closed and fixed — no new sūtras are added; pedagogical
+                                    # REORGANISATION happens (Siddhāntakaumudī reorders the same
+                                    # rules topically) but the underlying rule-set itself does not
+                                    # drift, matching Linnaean taxonomy's identical "rigid" call
+has_interiority: true              # strong, unusually EXPLICIT self-monitoring: Pāṇini built a
+                                    # self-referential conflict-resolution apparatus (paribhāṣā,
+                                    # esp. 1.4.2) directly into the rule-system to govern how its
+                                    # own rules interact, and the commentarial tradition continues
+                                    # to actively re-examine and re-solve that apparatus today
+                                    # (Rajpopat 2021) — self-monitoring built into the object
+                                    # itself, not merely external scholarly attention to it
+actant_type: organization           # the rule-text bundled with the standing commentarial and
+                                    # pedagogical apparatus that keeps it executable, matching the
+                                    # sibling vedic-system card's identical choice for a
+                                    # transmitted-corpus-plus-living-practice machine
+mode_set: [TEC, ORG, ATT]           # TEC: the formal rule-and-metarule apparatus itself; ORG:
+                                    # the commentarial/pedagogical institutional chain (gurukula →
+                                    # Benares Sanskrit College 1791 → modern Vyākaraṇa
+                                    # departments); ATT: the tradition's own reverence for the
+                                    # "Trimuni Vyākaraṇa" (Pāṇini-Kātyāyana-Patañjali) as an
+                                    # enduring object of study and identity
+gravitational_weight: 0.58          # a narrower, more specialised node than the wider
+                                    # hindu-brahmin-vedic-system-class sibling (0.68), but a real
+                                    # corpus hub: coupled to by a DM structural_homology target,
+                                    # and referenced by name from the vedic-system sibling card's
+                                    # own Vyākaraṇa Vedāṅga discussion
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM
+phase_in_parent: dawn              # deep pre-MM origin (t_active_start=-500) carried into MM as
+                                    # a still-active founding machine, matching the vedic-system
+                                    # and panchanga sibling cards' identical treatment
+world_machine_phase: dawn
+pace_layer: culture                # scholarship, pedagogy, and linguistic meaning-making; not
+                                    # governance despite the colonial-encounter episode, which is
+                                    # a landscape_pressure on a culture-pace machine, matching the
+                                    # sibling cards' identical reasoning
+regime: complicated                # Cynefin-complicated: the derivational algorithm is
+                                    # tractable within any one trained grammarian's competence;
+                                    # the complication is coordinating across ~2,500 years of
+                                    # commentarial argument and rival grammatical traditions with
+                                    # no single administering body, not opacity within one
+                                    # derivation
+machine_lifespan: 2526             # t_active_start=-500 to 2026 = 2,526 years of continuous
+                                    # (if contested-dated) operation; honest floor-respecting
+                                    # figure, not rounded
+motor: pull                        # MM canonical: telos of correct, licensed utterance as an end
+                                    # in itself — even the rival Buddhist/Jain grammars (heretic_
+                                    # incubation Tension) pursued the SAME telos (a correct formal
+                                    # grammar of Sanskrit) rather than refusing it
+heavy_or_light: light               # the core machine (rule-text + trained cognitive competence)
+                                    # carries minimal physical footprint — unlike the sibling
+                                    # vedic-system card's heavy agrahara/temple/matha
+                                    # infrastructure, this card's own dedicated institutions
+                                    # (Benares Sanskrit College 1791; modern Sanskrit
+                                    # universities) are real but comparatively recent and light,
+                                    # not constitutive of the machine itself
+
+wallerstein_position_geographic: semi_periphery   # historical core in the Indian subcontinent;
+                                    # peripheralised geographically relative to the post-1800
+                                    # capitalist world-system core
+wallerstein_position_functional: core      # functionally core to Sanskrit-language scholarship,
+                                    # composition, and pedagogy for the whole span — an
+                                    # obligatory passage point for "correct" classical Sanskrit
+artifact_type_in_2026: live         # formal rule-apparatus actively taught, applied, and
+                                    # re-engineered (Rajpopat 2021); constitutionally recognised
+                                    # (Eighth Schedule); not zombie, not ghost — though its own
+                                    # living-speaker backstop is empty (zombie_load_bearing
+                                    # Tension), the machine's core generative/pedagogical function
+                                    # remains genuinely live
+secular_cycle_phase: disintegrative # declining traditional-pāṭhaśālā enrolment and a
+                                    # near-total loss of the living-speaker backstop the system
+                                    # was built to consult, running alongside (not cancelled by)
+                                    # renewed state university-level institutional support
+tep_paradigm_primary: pre_tep_atlantic     # active since -500; long pre-Atlantic-TEP arc
+tep_paradigm_secondary: tep5_ict    # [EXTRAP] contemporary computational re-engineering of the
+                                    # system itself (Rajpopat 2021's algorithmic resolution of
+                                    # Pāṇini's own metarule; broader Sanskrit computational-
+                                    # linguistics/NLP engagement with the Aṣṭādhyāyī as a
+                                    # formal-parsing target) — a genuinely distinct SECOND
+                                    # paradigm-engagement from the sibling vedic-system card's own
+                                    # colonial/administrative secondary paradigm
+tep_paradigm_contested: false
+
+# ---- §3.7 temporal ----
+t_emerge: -700                     # [EXTRAP-threshold] the pre-Pāṇinian grammatical tradition
+                                    # Pāṇini himself cites as building on: [CANON] "Pāṇini cites
+                                    # at least ten earlier grammarians and linguists: Āpiśali,
+                                    # Kāśyapa, Gārgya, Gālava, Cākravarmaṇa, Bhāradvāja,
+                                    # Śākaṭāyana, Śākalya, Senaka, Sphoṭāyana, and Yaska"
+                                    # [Wikipedia, Pāṇini] — -700 is a loose, order-of-magnitude
+                                    # anchor for this precursor tradition, not a precise date
+t_active_start: -500                # [EXTRAP-threshold; CONTESTED, see description] the
+                                    # conventional anchor. Scholarly range genuinely spans the
+                                    # 7th/6th to 4th centuries BCE: [CANON] "Pāṇini has been dated
+                                    # between the 7th or 6th and 4th century BCE" [Wikipedia,
+                                    # Pāṇini, retrieved 2026-09-11]. Later-end arguments:
+                                    # [CANON] "George Cardona (1997) notes that available
+                                    # evidence strongly supports a date no earlier than 400 BCE,
+                                    # whereas earlier dates rely on interpretations that are not
+                                    # probative" and [CANON] "Oskar von Hinüber (1989) and Harry
+                                    # Falk (1993) place Pāṇini in the mid-4th century BCE"
+                                    # [Wikipedia, Pāṇini, retrieved 2026-09-11] (numismatic
+                                    # argument from Pāṇini's own references to 4th-century-BCE
+                                    # coin types). Earlier-end arguments (Bod, Keith, Scharfe;
+                                    # linguistic proximity to late Vedic/Upanishadic Sanskrit)
+                                    # place him as early as the 7th-6th century BCE. This card
+                                    # anchors t_active_start at the guide's own instructed -500 —
+                                    # the midpoint of the disputed range, not a resolution of the
+                                    # dispute — and carries the full range honestly in the
+                                    # description above rather than silently picking Cardona's or
+                                    # von Hinüber/Falk's later date.
+t_active_end: null                  # [CANON] the machine remains active in 2026: continuously
+                                    # taught, applied as the normative reference grammar, and
+                                    # actively re-engineered (Rajpopat 2021)
+
+# ---- inputs ----
+inputs:
+  - name: "Contemporary elite spoken register of Sanskrit (bhāṣā), as observed by śiṣṭa
+      (cultured/model speakers) of Pāṇini's own time and region — the object-language material
+      the grammar systematises"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap] #1: no Commodity enum value for "an observed
+                      # living speech register" as processed raw material
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Aṣṭādhyāyī", url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB", oldid: 1362951891, retrieved: "2026-09-11", snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57", quoted_span: "It describes the language as current in his time, specifically the dialect and register of an elite of model speakers, referred to by Pāṇini himself as śiṣṭa.", confidence: 0.75}
+
+  - name: "Pre-Pāṇinian grammatical tradition: named predecessor grammarians and linguists
+      (Āpiśali, Kāśyapa, Gārgya, Gālava, Śākaṭāyana, Yāska, Sphoṭāyana and others) whose
+      terminology and analysis Pāṇini inherits and systematises"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Pāṇini", url: "https://en.wikipedia.org/wiki/P%C4%81%E1%B9%87ini", oldid: 1369342891, retrieved: "2026-09-11", snapshot_sha256: "0c5dbf2d883d7bbed12afcc1649bae07058b1899d75c7625ee828529e9c88336", quoted_span: "Pāṇini cites at least ten earlier grammarians and linguists: Āpiśali, Kāśyapa, Gārgya, Gālava, Cākravarmaṇa, Bhāradvāja, Śākaṭāyana, Śākalya, Senaka, Sphoṭāyana, and Yaska.", confidence: 0.7}
+
+  - name: "Lexical root and stem lists (Dhātupāṭha, Gaṇapāṭha) supplied as raw material for the
+      derivational algorithm to operate on"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources:
+      - {author: "Wikipedia contributors", work: "Aṣṭādhyāyī", url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB", oldid: 1362951891, retrieved: "2026-09-11", snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57", quoted_span: "The text takes material from lexical lists (Dhātupāṭha, Gaṇapāṭha) as input and describes algorithms to be applied to them for the generation of well-formed words.", confidence: 0.8}
+
+  - name: "State- and university-level funding for Sanskrit departments and Vyākaraṇa-Ācārya
+      degree programmes (contemporary institutional continuation of the pathshala/gurukula
+      teaching function)"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap] #2: "university departmental funding for a
+                      # specific scholarly discipline" has no Commodity enum match
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Sanskrit", url: "https://en.wikipedia.org/wiki/Sanskrit", oldid: 1371160894, retrieved: "2026-09-11", snapshot_sha256: "d38846bb53c5fb43332f8eed628546199aca608d33a9d685a091252c2d597cde", quoted_span: "The oldest Sanskrit college is the Benares Sanskrit College founded in 1791 during East India Company rule.", confidence: 0.7}
+
+# ---- outputs ----
+outputs:
+  - name: "Licensed, well-formed Sanskrit word-forms and utterances (sādhu śabda), generated via
+      the derivational algorithm from lexical roots and affixation/substitution rules"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #3: "a well-formed derived word-string" is a
+                      # flow defined by an algorithmic OUTCOME, not a transferable good
+    canon_flag: '[CANON]'
+    confidence: 0.8
+    sources:
+      - {author: "Wikipedia contributors", work: "Aṣṭādhyāyī", url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB", oldid: 1362951891, retrieved: "2026-09-11", snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57", quoted_span: "The text takes material from lexical lists (Dhātupāṭha, Gaṇapāṭha) as input and describes algorithms to be applied to them for the generation of well-formed words.", confidence: 0.75}
+
+  - name: "The paribhāṣā metarule apparatus itself: a self-referential conflict-resolution
+      grammar-of-the-grammar (e.g. sūtra 1.4.2, vipratiṣedhe paraṃ kāryam) governing how the
+      object-level rules interact"
+    flow_type: information
+    is_flow: false
+    commodity: null
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Rajpopat, Rishi", work: "In Pāṇini We Trust: Discovering the Algorithm for Rule Conflict Resolution in the Aṣṭādhyāyī", year: 2021, doi: "10.17863/CAM.80099", url: "https://doi.org/10.17863/CAM.80099", retrieved: "2026-09-11", snapshot_sha256: "b10377a548608dbec836159c93834bd10ff55f84298dcea2acfcd19fa7a2174b", quoted_span: "In the Aṣṭādhyāyī, Pāṇini has taught only one metarule, namely, 1.4.2 vipratiṣedhe paraṁ kāryam, to address this problem.", confidence: 0.75}
+
+  - name: "Trained grammarian competence (Vaiyākaraṇa), certified through mastery of the
+      sūtra-vārttika-bhāṣya commentarial stack, available to teach, adjudicate correct usage,
+      and produce further commentary"
+    flow_type: information
+    is_flow: false
+    commodity: null   # [STUB-commodity-enum-gap] #4: "a certified grammatical competence" has
+                      # no Commodity enum match — the canonical shape-of-gap this cluster's
+                      # sibling cards also record
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Mahabhashya", url: "https://en.wikipedia.org/wiki/Mahabhashya", oldid: 1335438260, retrieved: "2026-09-11", snapshot_sha256: "c0d05283e8c4743b4324bbe76a6aeb7eef2ae98473f2fb94458a9bb39e2a294d", quoted_span: "Patañjali is one of the three most famous Sanskrit grammarians of ancient India, other two being Pāṇini and Kātyāyana who preceded Patañjali", confidence: 0.7}
+
+  - name: "Commentarial and exegetical literature itself: Kātyāyana's Vārttikas, Patañjali's
+      Mahābhāṣya, Bhartṛhari's Vākyapadīya, and Bhaṭṭoji Dīkṣita's topically-reorganised
+      Siddhāntakaumudī"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    commodity: null
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Siddhantakaumudi", url: "https://en.wikipedia.org/wiki/Siddhantakaumudi", oldid: 1335439466, retrieved: "2026-09-11", snapshot_sha256: "7d577b0b8db1d5047c41abc70d515223f8b50edcc3793ae9a73350c8cee3a79d", quoted_span: "Bhattoji Dixit composed Siddhanta Kaumudi on the basis of Prakriyakaumudi.", confidence: 0.6}
+
+target: >-
+  Systematise, via a closed phoneme inventory (Śivasūtras), a lexicon of roots and stems
+  (Dhātupāṭha, Gaṇapāṭha), and roughly four thousand metarule-governed derivation rules, the
+  generation of well-formed Sanskrit utterances from the contemporary elite spoken register of
+  Pāṇini's own time; keep the system executable — not merely preserved — through an unbroken
+  commentarial chain (Kātyāyana, Patañjali, Bhartṛhari, Bhaṭṭoji Dīkṣita) and a pedagogical
+  apparatus running from the ancient gurukula through the colonial-era Benares Sanskrit College
+  to today's Sanskrit universities; and continue to be actively re-engineered by working
+  scholars even after the living-speaker community the system was built to consult has
+  effectively disappeared.
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:panini-grammar-vedanga-output-of-brahmin-vedic
+    target_id: machine:hindu-brahmin-vedic-system-class   # ON DISK; MM; t_active [-900, null]
+    kind: vedanga_output_of         # this card's grammar is produced AS one of the six Vedāṅgas
+                                    # the sibling card's own gurukula/śāstra curriculum
+                                    # transmits, and continues to be taught through the same
+                                    # wider institutional matrix (pāṭhaśālā, university Sanskrit
+                                    # departments); concurrent-interaction kind, two-sided window
+                                    # check applies
+    path_id: null
+    strength: 0.75
+    temporal_window: [-500, null]   # co-liveness bound: window[0]=-500 >= max(-900,-500)=-500;
+                                    # both t_active_end null
+    confidence: 0.65
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    wave_source: session-3ai-1.7.l
+
+  - id: coupling:panini-grammar-parallel-linnaean-taxonomy
+    target_id: machine:linnaean-taxonomy-1735   # ON DISK; MM; t_active [1735, null]
+    kind: parallel_class            # structural analog: both are closed, rank/rule-governed
+                                    # formal nomenclature systems maintained for centuries past
+                                    # their founder's death by a commentarial/curatorial
+                                    # apparatus and persisting as the live normative reference
+                                    # standard in their domain today; symmetric, no
+                                    # relation_direction needed
+    path_id: null
+    strength: 0.55
+    temporal_window: [1735, null]   # co-liveness bound: window[0]=1735 >= max(-500,1735)=1735;
+                                    # both t_active_end null
+    confidence: 0.5
+    canon_flag: '[EXTRAP]'
+    wave_source: session-3ai-1.7.l
+
+  - id: coupling:panini-grammar-parallel-talmud-yeshiva
+    target_id: machine:talmud-yeshiva-system-class   # ON DISK; MM; t_active [225, null]
+    kind: parallel_class            # structural analog: both are closed base-text-plus-layered-
+                                    # commentary rule-systems (sūtra→vārttika→bhāṣya vs.
+                                    # Mishnah→Gemara→later commentaries) with an oral/memorization
+                                    # pedagogy component and a standing community empowered to
+                                    # extend the commentarial stack; symmetric
+    path_id: null
+    strength: 0.5
+    temporal_window: [225, null]    # co-liveness bound: window[0]=225 >= max(-500,225)=225
+    confidence: 0.45
+    canon_flag: '[EXTRAP]'
+    wave_source: session-3ai-1.7.l
+
+# ---- cross-era couplings (MM <-> DM/LM) ----
+cross_era_couplings:
+  - id: cross_era_coupling:panini-grammar-homology-ietf-abnf
+    target_id: machine:icann-ietf-w3c-internet-governance-1998   # ON DISK; DM; t_active [1986, null]
+    kind: structural_homology       # family 2c, non-interacting: BOTH machines are formal
+                                    # generative rule-systems (a closed derivation-rule-plus-
+                                    # metarule apparatus vs. ABNF-specified protocol grammars)
+                                    # maintained by a standing community empowered to issue
+                                    # amendments/errata rather than rewrite the base text, whose
+                                    # correctness test is conformance/derivability rather than
+                                    # social or ritual legitimacy — see description for the
+                                    # Ingerman 1967 "Pānini-Backus Form" precedent and RFC 5234's
+                                    # own "Obsoletes: 4234" amendment chain. EXEMPT from the
+                                    # two-sided co-liveness check (guide §B.3.1); the window below
+                                    # marks the span over which the resemblance is asserted for
+                                    # the specific IETF/W3C instantiation, not a period the two
+                                    # machines interacted
+    path_type: semiotic              # the resemblance is in formal notation/rule-structure, not
+                                    # a physical or technological dependency
+    temporal_window: [1986, null]    # the span over which the specific IETF-instantiation
+                                    # resemblance holds (IETF founded 1986); the broader
+                                    # Pāṇini-to-formal-language-theory recognition (Ingerman 1967)
+                                    # predates this specific institutional target by ~19 years —
+                                    # a separate, earlier-recognised instance of the same general
+                                    # homology, not double-counted into this window
+    strength: 0.5
+    confidence: 0.55
+    observable_signal: "Both systems are taught/cited via a formal derivation-rule notation
+      (Pāṇinian sūtra-plus-metarule vs. ABNF) rather than prose description, both are extended
+      via a standing community's amendments rather than a single author rewriting the base text
+      (Vārttika/Bhāṣya/Siddhāntakaumudī vs. RFC 5234 obsoleting RFC 4234), and both have been
+      independently, explicitly compared in the citable record (Ingerman 1967; Wikipedia's own
+      Aṣṭādhyāyī article naming Backus-Naur form directly)."
+    canon_flag: '[CANON-framing; EXTRAP-strength]'
+    wave_source: session-3ai-1.7.l
+
+  # DECLINED CROSS-ERA COUPLINGS
+  # A coupling (structural_homology, or any interaction kind) toward machine:chatgpt-instance-2022
+  # and machine:openai-foundation-model-lab-2015 was considered and DECLINED. Modern large
+  # language models are trained statistical systems with no explicit rule-and-metarule apparatus;
+  # no sourced mechanism this session connects Pāṇini's SPECIFIC derivational-rule architecture to
+  # how transformer language models are built or trained, and asserting structural_homology would
+  # require "built the same way" to be true, which it is not — an LLM's correctness test is
+  # nothing like derivability from a closed rule-set. Declined for want of a genuine "built the
+  # same way" claim, not merely for want of a citation.
+
+# ---- §3.10 snapshots / state ----
+state_variables:
+  - name: delanda_coding
+    value: 0.95
+    unit: fraction
+    note: >-
+      Authored very high: the rule-set is compact enough to be "recited end-to-end in two
+      hours" while still generating the full space of licensed Sanskrit derivations, applies
+      (per the Wikipedia Aṣṭādhyāyī article) "the minimum description length principle,
+      maximizing both concision and completeness," and contains an explicit self-referential
+      metarule apparatus governing its own rule conflicts — a degree of formal engineering a
+      2021 Cambridge PhD thesis could still find something genuinely new to say about. Among the
+      most rigidly and self-consciously coded rule-systems in the whole corpus, comparable to or
+      exceeding the vedic-system sibling card's own pāṭha-recitation coding.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Aṣṭādhyāyī", url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB", oldid: 1362951891, retrieved: "2026-09-11", snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57", quoted_span: "The text applies the minimum description length principle, maximizing both concision and completeness.", confidence: 0.7}
+    wave_source: session-3ai-1.7.l
+
+  - name: pluralism_index
+    value: 2.0
+    unit: bits
+    note: >-
+      log2(4), grounded in the sourced count of independently attested formal Sanskrit grammar
+      systems for the same language: the Pāṇinian system itself, plus three rival traditions
+      arising from outside the Brahmanical fold — the Kātantra (Śarvavarman), the Cāndra school
+      (Chandragomin, Buddhist, Nālandā), and the Jainendra grammar (Jain) — per the Aṣṭādhyāyī
+      article's own listing. This is a narrower count than the vedic-system sibling card's
+      ten-fold regional pluralism_index (3.3 bits), reflecting that THIS card's plurality is
+      about rival rule-systems, not regional transmission communities within one system.
+    canon_flag: '[CANON-episode; EXTRAP-value]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Aṣṭādhyāyī", url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB", oldid: 1362951891, retrieved: "2026-09-11", snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57", quoted_span: "Non-Hindu texts and traditions on grammar emerged after Patañjali, some of which include the Sanskrit grammar text of Jainendra of Jainism and the Chandra school of Buddhism.", confidence: 0.75}
+    wave_source: session-3ai-1.7.l
+
+  - name: capture_resistance_index
+    value: 0.75
+    unit: fraction
+    note: >-
+      Authored comparatively high: unlike the sibling vedic-system card's dharmaśāstra output
+      (formally codified by British colonial administrators as statutory Anglo-Hindu personal
+      law), no source fetched this session documents the colonial state formally capturing
+      Pāṇini's grammar as an instrument of administration. Colonial-era Orientalist scholarship
+      studied it extensively and produced standard critical editions (Böhtlingk, 1887) but this
+      is STUDY, not CAPTURE — the grammar's authority stayed internal to scholarship and
+      pedagogy. Not authored higher than 0.75 because the colonial encounter did carry a genuine,
+      directed funding-suppression mechanism against the pedagogical apparatus (Macaulay; see
+      description's destructive-interference gap), which this card cannot cleanly separate from
+      capture_resistance without a dedicated state variable this registry does not offer.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Aṣṭādhyāyī", url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB", oldid: 1362951891, retrieved: "2026-09-11", snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57", confidence: 0.65}
+      - {author: "Wikipedia contributors", work: "Macaulayism", url: "https://en.wikipedia.org/wiki/Macaulayism", oldid: 1368931507, retrieved: "2026-09-11", snapshot_sha256: "b6004cfbc3b6ccff097fe172435a19dc4312ced44f5456636cbb148e974bf3c1", quoted_span: "He advocated the shutting down of all colleges where only eastern philosophy and subjects were taught", confidence: 0.65}
+    wave_source: session-3ai-1.7.l
+
+  - name: zombie_persistence_index
+    value: 0.55
+    unit: fraction
+    note: >-
+      Moderate-high: the specific living-speaker arbitration function the system names as its
+      own backstop for hard derivational cases (śiṣṭa prayoga) is empty — "There are no known
+      native speakers of Sanskrit" — while the formal rule-apparatus, teaching institutions, and
+      commentarial-scholarly community persist genuinely live (Rajpopat 2021). See the
+      zombie_load_bearing Tension, which names the LIVING-SPEAKER BACKSTOP specifically as the
+      zombie element, not the machine as a whole.
+    canon_flag: '[CANON-episode; EXTRAP-value]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Sanskrit", url: "https://en.wikipedia.org/wiki/Sanskrit", oldid: 1371160894, retrieved: "2026-09-11", snapshot_sha256: "d38846bb53c5fb43332f8eed628546199aca608d33a9d685a091252c2d597cde", quoted_span: "There are no known native speakers of Sanskrit.", confidence: 0.8}
+    wave_source: session-3ai-1.7.l
+
+  - name: mutual_intelligibility
+    value: 0.05
+    unit: fraction
+    note: >-
+      Authored very low as of 2026: mutual intelligibility between the grammar's codified
+      classical register and any living vernacular of the Indian subcontinent today is minimal —
+      "no first-language speakers of Sanskrit in India," and decennial-census self-reports are
+      read by scholars as aspirational rather than linguistic fact. This is a sharp decline from
+      the founding-era value (the grammar originally codified a living elite spoken register;
+      see the -500..-100 phase_snapshot below), directly grounding the telos_flow_contradiction
+      Tension above.
+    canon_flag: '[CANON-framing; EXTRAP-value]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Sanskrit", url: "https://en.wikipedia.org/wiki/Sanskrit", oldid: 1371160894, retrieved: "2026-09-11", snapshot_sha256: "d38846bb53c5fb43332f8eed628546199aca608d33a9d685a091252c2d597cde", quoted_span: "In each of India's recent decennial censuses, several thousand citizens have reported Sanskrit to be their mother tongue, but the numbers are thought to signify a wish to be aligned with the prestige of the language.", confidence: 0.65}
+    wave_source: session-3ai-1.7.l
+
+phase_snapshots:
+  - id: snapshot:panini-grammar-formation-trimuni
+    era: MM
+    phase: dawn
+    year_range: [-500, -100]
+    year_uncertainty: 150
+    regime: complicated
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.85, unit: fraction, note: "High at formation: the grammar codifies 'the language as current in his time, specifically the dialect and register of an elite of model speakers' — a living contemporary register, not yet a liturgical relic.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Aṣṭādhyāyī", url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB", oldid: 1362951891, retrieved: "2026-09-11", snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57", quoted_span: "It describes the language as current in his time, specifically the dialect and register of an elite of model speakers, referred to by Pāṇini himself as śiṣṭa.", confidence: 0.7}], wave_source: session-3ai-1.7.l}
+      - {name: delanda_coding, value: 0.85, unit: fraction, note: "High but not yet at final consolidation: Pāṇini's own sūtras are already maximally compressed, but the Vārttika (Kātyāyana) and Mahābhāṣya (Patañjali) commentarial layers that fully stabilise the system's interpretive apparatus are still being composed within this phase.", canon_flag: '[CANON]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Mahabhashya", url: "https://en.wikipedia.org/wiki/Mahabhashya", oldid: 1335438260, retrieved: "2026-09-11", snapshot_sha256: "c0d05283e8c4743b4324bbe76a6aeb7eef2ae98473f2fb94458a9bb39e2a294d", quoted_span: "It is dated to the 2nd century BCE.", confidence: 0.7}], wave_source: session-3ai-1.7.l}
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Pāṇini", url: "https://en.wikipedia.org/wiki/P%C4%81%E1%B9%87ini", oldid: 1369342891, retrieved: "2026-09-11", snapshot_sha256: "0c5dbf2d883d7bbed12afcc1649bae07058b1899d75c7625ee828529e9c88336", confidence: 0.7}
+    wave_source: session-3ai-1.7.l
+
+  - id: snapshot:panini-grammar-classical-medieval-rival-traditions
+    era: MM
+    phase: day
+    year_range: [-100, 1757]
+    year_uncertainty: 100
+    regime: complicated
+    state_variables:
+      - {name: pluralism_index, value: 2.0, unit: bits, note: "Full rival-tradition consolidation within this long phase: Bhartṛhari's philosophical elaboration (5th-6th c. CE), the Cāndra school (5th c. CE, Nālandā), Jainendra grammar, and the Kātantra abridgement are all established well before this phase's close; Bhaṭṭoji Dīkṣita's Siddhāntakaumudī pedagogical reorganisation (traditional floruit ~1620s CE) also falls within this phase without breaking the underlying rule-set.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.5, sources: [{author: "Wikipedia contributors", work: "Bhartṛhari", url: "https://en.wikipedia.org/wiki/Bhart%E1%B9%9Bhari", oldid: 1374322469, retrieved: "2026-09-11", snapshot_sha256: "f18be34a58339e8f87eac49dfa81b6d3db850ff9b7929998559810d936232473", quoted_span: "it is assumed, and accepted by scholars, that he lived between 485 and 540 CE", confidence: 0.7}], wave_source: session-3ai-1.7.l}
+      - {name: mutual_intelligibility, value: 0.4, unit: fraction, note: "Declining across this long phase as spoken Prakrits and later Apabhraṃśa/early vernaculars diverge progressively further from the codified classical register the grammar generates; still meaningfully higher than the 2026 value, since Classical Sanskrit remained a genuinely used literary and administrative link-language across this span.", canon_flag: '[EXTRAP]', confidence: 0.4, sources: [{author: "Wikipedia contributors", work: "Sanskrit", url: "https://en.wikipedia.org/wiki/Sanskrit", oldid: 1371160894, retrieved: "2026-09-11", snapshot_sha256: "d38846bb53c5fb43332f8eed628546199aca608d33a9d685a091252c2d597cde", quoted_span: "The Sanskrit language created a pan-Indo-Aryan accessibility to information and knowledge in the ancient and medieval times, in contrast to the Prakrit languages which were understood just regionally.", confidence: 0.6}], wave_source: session-3ai-1.7.l}
+    throughputs:
+      - {name: "Siddhāntakaumudī: topical reorganisation of the same ~4,000 sūtras for pedagogical use", flow_type: information, is_flow: false, commodity: null, quantity: null, unit: null, year: 1620, canon_flag: '[EXTRAP-threshold]', confidence: 0.5, sources: [{author: "Wikipedia contributors", work: "Siddhantakaumudi", url: "https://en.wikipedia.org/wiki/Siddhantakaumudi", oldid: 1335439466, retrieved: "2026-09-11", snapshot_sha256: "7d577b0b8db1d5047c41abc70d515223f8b50edcc3793ae9a73350c8cee3a79d", quoted_span: "This sequence was difficult from the point of view of experiment, because formulas of different chapters had to be used to do the same experiment.", confidence: 0.55}]}
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Aṣṭādhyāyī", url: "https://en.wikipedia.org/wiki/A%E1%B9%A3%E1%B9%AD%C4%81dhy%C4%81y%C4%AB", oldid: 1362951891, retrieved: "2026-09-11", snapshot_sha256: "f0274a9712580926b8cdce1d9c2d151adeb06d24c675a57c825a3174b8821b57", confidence: 0.7}
+    wave_source: session-3ai-1.7.l
+
+  - id: snapshot:panini-grammar-colonial-encounter
+    era: MM
+    phase: day
+    year_range: [1757, 1947]
+    year_uncertainty: 10
+    regime: complicated
+    state_variables:
+      - {name: capture_resistance_index, value: 0.75, unit: fraction, note: "High for this phase specifically: colonial Orientalist scholarship studied the grammar intensively (Böhtlingk's 1887 critical edition) and Benares Sanskrit College (1791) opened its study to a wider institutional base under East India Company rule, but no source documents the colonial state formally capturing the grammar itself as a legal/administrative instrument the way dharmaśāstra was captured. Simultaneously, Macaulay's documented push (from 1834) to defund traditional oriental-learning colleges is this phase's own destructive-interference episode (see description) — held apart from this variable's own scope.", canon_flag: '[CANON]', confidence: 0.55, sources: [{author: "Wikipedia contributors", work: "Macaulayism", url: "https://en.wikipedia.org/wiki/Macaulayism", oldid: 1368931507, retrieved: "2026-09-11", snapshot_sha256: "b6004cfbc3b6ccff097fe172435a19dc4312ced44f5456636cbb148e974bf3c1", quoted_span: "Macaulay wanted the government to spend money only on imparting Western education and not on oriental education.", confidence: 0.7}], wave_source: session-3ai-1.7.l}
+    throughputs:
+      - {name: "Benares Sanskrit College founding", flow_type: information, is_flow: false, commodity: null, quantity: 1, unit: "college founded", year: 1791, canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "Wikipedia contributors", work: "Sanskrit", url: "https://en.wikipedia.org/wiki/Sanskrit", oldid: 1371160894, retrieved: "2026-09-11", snapshot_sha256: "d38846bb53c5fb43332f8eed628546199aca608d33a9d685a091252c2d597cde", quoted_span: "The oldest Sanskrit college is the Benares Sanskrit College founded in 1791 during East India Company rule.", confidence: 0.75}]}
+    pace_layer_mismatch_stress: true    # governance-pace colonial funding policy (Macaulay,
+                                        # 1835-onward) running directly against the culture-pace
+                                        # pedagogical apparatus this machine operates at
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Macaulayism", url: "https://en.wikipedia.org/wiki/Macaulayism", oldid: 1368931507, retrieved: "2026-09-11", snapshot_sha256: "b6004cfbc3b6ccff097fe172435a19dc4312ced44f5456636cbb148e974bf3c1", confidence: 0.7}
+    wave_source: session-3ai-1.7.l
+
+  - id: snapshot:panini-grammar-modern-recomputation
+    era: MM
+    phase: dusk
+    year_range: [1947, 2026]
+    year_uncertainty: 2
+    regime: complicated
+    state_variables:
+      - {name: mutual_intelligibility, value: 0.05, unit: fraction, note: "Sharpest decline: post-independence India records no native speakers of Sanskrit at all, and census self-reports are read as aspirational rather than linguistic.", canon_flag: '[CANON]', confidence: 0.6, sources: [{author: "Wikipedia contributors", work: "Sanskrit", url: "https://en.wikipedia.org/wiki/Sanskrit", oldid: 1371160894, retrieved: "2026-09-11", snapshot_sha256: "d38846bb53c5fb43332f8eed628546199aca608d33a9d685a091252c2d597cde", quoted_span: "There are no known native speakers of Sanskrit.", confidence: 0.8}], wave_source: session-3ai-1.7.l}
+      - {name: zombie_persistence_index, value: 0.55, unit: fraction, note: "Rises sharply in this phase: the living-speaker backstop empties out entirely even as the formal apparatus is actively re-engineered by working scholars within the same phase (Rajpopat 2021), the clearest single-phase instance of the zombie_load_bearing pattern this card names.", canon_flag: '[CANON-episode; EXTRAP-value]', confidence: 0.6, sources: [{author: "Rajpopat, Rishi", work: "In Pāṇini We Trust: Discovering the Algorithm for Rule Conflict Resolution in the Aṣṭādhyāyī", year: 2021, doi: "10.17863/CAM.80099", url: "https://doi.org/10.17863/CAM.80099", retrieved: "2026-09-11", snapshot_sha256: "b10377a548608dbec836159c93834bd10ff55f84298dcea2acfcd19fa7a2174b", quoted_span: "2021-07-15", confidence: 0.75}], wave_source: session-3ai-1.7.l}
+    throughputs:
+      - {name: "Rajpopat PhD thesis: new algorithmic resolution of Pāṇini's 1.4.2 metarule", flow_type: information, is_flow: false, commodity: null, quantity: 1, unit: "PhD dissertation", year: 2021, canon_flag: '[CANON]', confidence: 0.75, sources: [{author: "Rajpopat, Rishi", work: "In Pāṇini We Trust: Discovering the Algorithm for Rule Conflict Resolution in the Aṣṭādhyāyī", year: 2021, doi: "10.17863/CAM.80099", url: "https://doi.org/10.17863/CAM.80099", retrieved: "2026-09-11", snapshot_sha256: "b10377a548608dbec836159c93834bd10ff55f84298dcea2acfcd19fa7a2174b", quoted_span: "In Pāṇini We Trust: Discovering the Algorithm for Rule Conflict Resolution in the Aṣṭādhyāyī", confidence: 0.8}]}
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Sanskrit", url: "https://en.wikipedia.org/wiki/Sanskrit", oldid: 1371160894, retrieved: "2026-09-11", snapshot_sha256: "d38846bb53c5fb43332f8eed628546199aca608d33a9d685a091252c2d597cde", confidence: 0.75}
+    wave_source: session-3ai-1.7.l
+
+# ---- §3.13 notable instances ----
+notable_instances:
+  - instance_id: instance:katyayana-varttikas
+    name: "Kātyāyana's Vārttikas (critical notes on Pāṇini's sūtras)"
+    t_active_start: -250
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Composed sometime between Pāṇini and Patañjali; survives only through Patañjali's own
+      quotation and rebuttal of it in the Mahābhāṣya — "Kātyāyana's work (nearly 1500 verses on
+      Pāṇini) is available only through references in Patañjali's work" (Wikipedia, Mahabhashya).
+      t_active_start of -250 is a loose EXTRAP anchor, not independently pinned this session
+      to a precise date.
+
+  - instance_id: instance:patanjali-mahabhashya
+    name: "Patañjali's Mahābhāṣya (\"Great Commentary\")"
+    t_active_start: -150
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Dated to "the 2nd century BCE" per this session's Wikipedia snapshot; the text through
+      which Kātyāyana's own Vārttikas are known today. Standard critical edition: Kielhorn
+      (1892-1909), per the same article's bibliography.
+
+  - instance_id: instance:bhartrihari-vakyapadiya
+    name: "Bhartṛhari's Vākyapadīya (\"Treatise on Sentences and Words\")"
+    t_active_start: 485
+    t_active_end: 540
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Traditional dates for Bhartṛhari's life per this session's Wikipedia snapshot; shifts the
+      commentarial tradition from rule-technical argument toward a full philosophy of language
+      (sphoṭa theory; the three-level paśyantī/madhyamā/vaikharī model of speech). The text
+      itself remains an active object of philosophical study today, hence artifact_type_in_2026
+      live despite the author's own t_active_end.
+
+  - instance_id: instance:bhattoji-diksita-siddhantakaumudi
+    name: "Bhaṭṭoji Dīkṣita's Siddhāntakaumudī (topically-reorganised teaching text)"
+    t_active_start: 1620
+    t_active_end: null
+    wallerstein_position_geographic: semi_periphery
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      [EXTRAP-threshold] traditional floruit ~1620s CE; this session's thin Wikipedia snapshot
+      gives only an 1870 print-edition date, not composition date, honestly carried as a gap
+      rather than invented precision. Per the same source, this reorganised text "is more
+      popular than Ashtadhyayi" as the working teaching text today — the same underlying
+      rule-set, reordered for pedagogical use, not a lineage break.
