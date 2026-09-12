@@ -790,7 +790,80 @@
       and the **MM `regime` split** — ISO and the IEEE both took `complex` over the `complicated`
       default, following the OED, which qualifies 3.ag's "MM = (pull, complicated)" type signature
       for consensus-document machines.
-- [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network)
+- [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network) — **5/14**
+    - **Session 3.ak — sub-batch 1 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ak.md`), the
+      cluster's **state-intelligence opener** — five MM machines, all live, two instances and
+      three classes, and the first sub-batch in the corpus whose five cards are all the *same
+      kind of organ in five different states*: `five-eyes-anglo-intelligence-1946` [MM instance,
+      1946–live, 1723 lines], `kgb-fsb-svr-russian-intelligence-class` [MM class, 1917–live,
+      1363 lines], `mossad-aman-shin-bet-israeli-intelligence-class` [MM class, 1948–live,
+      1462 lines], `isi-pakistani-intelligence-1948` [MM instance, 1948–live, 1311 lines],
+      `raw-india-research-analysis-1968` [MM instance, 1968–live, 1358 lines]. The two instances
+      carry `class_card: false` + `class_parent_id: null` under the relaxed §12.1.12; no stub
+      class cards were authored. Corpus 484 -> **489/500 (98%)**. **9 §1.7.m seeds remain** in
+      `outputs/batch-3-plan.md` §1.7.m.
+    - **The through-line, argued in every card's banners: five different answers to who is allowed
+      to know, and each answer is a different shape of machine.** Five Eyes is an *alliance* — five
+      sovereign agencies with a written second-party/third-party sharing convention and no power to
+      task each other by order, which is why its distinctive throughput is product crossing a
+      sovereignty boundary rather than collection as such. The Russian class is *fusion*: foreign
+      intelligence, counter-intelligence and internal political policing in one organ under one
+      chain of command, which is exactly what lets it treat a church, a party or an archive as a
+      target. The Israeli class is *separation*: the same three functions split across Mossad, Aman
+      and Shin Bet under one prime-ministerial apex — five reform commissions recommended splitting
+      Aman out of the IDF chain and none implemented it. The ISI is the *inter-services* middle
+      position, a military directorate with a combined foreign-and-internal mandate whose relation
+      to the civilian executive is documented, by Pakistan's own commission, as periodically
+      inverted. And RAW is *authorised invisibility*: a civilian, foreign-only wing with **no
+      statutory charter at all**, RTI-exempt and unaudited in public — the machine whose defining
+      feature is the absence of the document that would define it. The cluster that will end in
+      private military contractors begins with the state organs they are contracted to replace.
+    - **`machine:westphalian-nation-state-1648` took four distinct claims in one session**, which
+      is the sharpest demonstration yet of 3.aj's differentiation practice: Mossad
+      `constituted_and_commanded_by` (plain constitutional subordination), the ISI
+      `constituted_by_civilian_state_yet_documented_to_periodically_supersede_it` (sourced to the
+      Hamoodur Rahman Commission's own language), RAW
+      `constituted_by_executive_order_and_held_exempt_from_parliamentary_oversight_by`, and Five
+      Eyes a `mutualistic_coupling`. One node, four non-redundant relations to the same abstraction.
+      `machine:military-drone-and-cyber-2000` took four differentiated edges the same way
+      (`substrate_provision` ×2 on different mechanisms, `adapted_inheritance`,
+      `mutualistic_coupling`) and the fifth author **declined it rather than write a redundant
+      edge** — the first time a session has produced a deliberate non-edge on differentiation
+      grounds.
+    - **The mirror-image pair was authored from identical pins.** The brief required
+      `isi-pakistani-intelligence-1948` and `raw-india-research-analysis-1968` to rest on the same
+      sources wherever they exist. The ISI author went first and handed over five shared
+      content-addressed pins (1965 war, Bangladesh Liberation War, Kashmir conflict, Kargil,
+      Soviet–Afghan War); the RAW author **reused four of them by `snapshot_sha256` without
+      re-fetching**, checked the fifth and honestly reported it carried nothing usable on India.
+      The two cards narrate 1965, 1971, Kashmir and Kargil from the same revisions, each telling
+      its own machine's role without adjudicating the other's. This is the first adversary pair in
+      the corpus built this way and the pattern should be reused for every future one.
+    - **Gate**: `gate_cards.py` 5/5 PASS (**0 hard, 1 soft** — the RAW card's deliberately empty
+      `cross_era_couplings`); `--all` PASS at 489, 0 hard, corpus soft 240 -> **241**;
+      `validate_card_collection` PASS at 489; `snapshot_sources.py --verify` **105/105** quoted
+      spans (18/19/24/17/27); **62 distinct works, 62 PINNED, 0 unpinned — the first sub-batch in
+      Phase 1 with a 100% pin rate**; **21 intra-era + 12 cross-era couplings**; 19 `DISTINCT FROM`
+      banner paragraphs; 20 Tension items (4 per card); 24 phase-snapshots; zero fabricated
+      identifiers surviving to commit; `test_ingest_e2e` + `test_slugify_properties` 19 passed
+      after every card; all pre-commit hooks Passed on every card commit, **none bypassed**. Full
+      suite credentials-blanked **1867 passed / 3 skipped / 1 xfailed in 240 s**, identical to the
+      pre-session worktree baseline; no test was edited and no card was edited to satisfy a test.
+    - **The pin gate caught a fabrication for the third consecutive session, and this time it was
+      unambiguous.** The Israeli card's author wrote an Eli Cohen `quoted_span` from general
+      knowledge rather than copying it from the snapshot; `--verify` failed it, and the author
+      fetched the actual article, pinned it, and rewrote the claim. Seven spans failed on that card
+      in total before it came clean. This is the strongest evidence yet that `quoted_span` +
+      `--verify` is doing the job it was built for — it is catching invention, not formatting.
+    - **Two supervisor interventions the gate could not have made.** (1) The KGB card shipped a
+      `parasitic_extraction` edge to `machine:meta-social-media-platform-2004` at 0 hard / 0 soft
+      that violated the older-extracts-newer polarity rule *and* whose own `observable_signal`
+      admitted the sources did not distinguish the FSB/SVR from the GRU or the Internet Research
+      Agency; it was withdrawn into DECLINED prose. (2) The ISI card first shipped with **2
+      couplings** against its siblings' 5–6 and was sent back; three more were found and sourced
+      (the [1979,1989] madrasah recruitment channel, `opposes` the KGB over the Soviet–Afghan war,
+      and the Hamoodur-Rahman-sourced supersession relation). Neither defect is machine-detectable,
+      and both were the difference between a passing card and a good one.
 - [ ] **§1.7.n** — Gift/reciprocity/non-market (~12: ayni / jajmani / potlatch / kula-ring / sikh-langar / shtetl-mutual-aid / time-banks / grameen / BRAC / M-Pesa / WeChat-Alipay / bKash)
 - [ ] **§1.7.o** — Trader-diaspora networks (~8: marwari-gujarati / armenian-julfan / greek-levantine / hokkien-overseas-chinese / lebanese-west-africa / sephardic / parsi-zoroastrian / hokkien-SEA)
 - [ ] **§1.7.p** — Space/extra-terrestrial substrate (~10: NASA / Roscosmos / ISRO / CNSA / ESA / JAXA / ITER / LIGO / CERN / SKA)
