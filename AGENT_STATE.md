@@ -12,7 +12,9 @@ Branch: `worktree-agent-ad8ad9cf419e1b721`, base `fabfac9` (corpus 479).
   **1867 passed / 3 skipped / 1 xfailed (273 s)**; `gate_cards.py --all` PASS at 479
   (**0 hard / 397 waived / 240 soft**).
 - Card 1 `bipm-weights-measures-paris-1875` (MM instance, 1875-live, 1522 lines) — committed here.
-- Card 2 `iso-international-standards-1947` (MM instance, 1947-live, 1628 lines) — committed next.
+- Card 2 `iso-international-standards-1947` (MM instance, 1947-live, 1628 lines) — committed `fe4af21`.
+- Card 3 `ieee-electrical-electronics-standards-1963` (MM instance, 1963-live, 1407 lines) — committed here.
+- Card 4 `bletchley-park-cryptanalysis-1939` (MM instance, 1939-1946 DEAD, lifespan 7, 1543 lines) — next.
 - Gate on both: round-trip OK, `gate_cards.py` 0 hard / 0 soft, `--verify` **45/45** spans,
   `bootstrap_aliases.py` clean, `test_ingest_e2e` + `test_slugify_properties` 19 passed,
   `uvx pre-commit` all Passed.
@@ -21,19 +23,22 @@ Branch: `worktree-agent-ad8ad9cf419e1b721`, base `fabfac9` (corpus 479).
 - Nothing uncommitted beyond the card being committed in this same commit.
 
 ## NEXT
-1. Wave 2: dispatch `ieee-electrical-electronics-standards-1963` + `bletchley-park-cryptanalysis-1939`
-   (see scratchpad `3aj/DISPATCH-NOTES.md` for the per-card task blocks and steering).
-2. Gate + commit each (round-trip, `gate_cards.py`, PIN GATE, `bootstrap_aliases.py`,
-   `test_ingest_e2e` + `test_slugify_properties`, `uvx pre-commit run --files ...`), hooks ON.
-3. Wave 3: `diffie-hellman-rsa-public-key-1976` (DM - needs >=1 cross-era coupling to an MM card).
-4. Close-out commit: STATUS.md §1.7.l -> 15/15, PROGRESS.md 3.aj row, v0.2-surfaces 3.aj section,
+1. Wave 3: `diffie-hellman-rsa-public-key-1976` (DM - needs >=1 cross-era coupling to an MM card).
+2. Close-out commit: STATUS.md §1.7.l -> 15/15, PROGRESS.md 3.aj row, v0.2-surfaces 3.aj section,
    delete this file. Full suite credentials-blanked first (>=1865 passed; baseline here 1867/3/1).
 
 ## SURFACES SO FAR (for the close-out v0.2 section)
-- `phase_snapshots` 2-4 soft ceiling tripped AGAIN: BIPM 5, ISO 5 (3.ai already logged Timbuktu 5
-  and OED 5 -> this is now 4 cards in 2 sessions).
-- `Commodity` enum gap: BIPM 3 tags, ISO 2 tags (14th consecutive session).
-- `Substrate.institutional` gap: BIPM 1, ISO 1.
+- `phase_snapshots` 2-4 soft ceiling tripped AGAIN: BIPM 5, ISO 5, IEEE 5 (3.ai logged Timbuktu 5
+  and OED 5 -> now 5 cards in 2 sessions).
+- `Commodity` enum gap: BIPM 3, ISO 2, IEEE 2, Bletchley 2 (14th consecutive session).
+- `Substrate.institutional` gap: BIPM 1, ISO 1, IEEE 2, Bletchley 2.
+- `collapse_mode`/`pressure_response`/`transition_pathway` success-termination gap hit AGAIN:
+  Bletchley left all three unset - it completed its task and was dissolved into GCHQ while fully
+  functional, and no member names "successful task completion -> planned succession".
+- IEEE settled the brief's open question as `substrate_provision` (not `structural_homology`) to
+  ICANN, on the TCP/IP-model link-layer argument, and named what would flip it. ISO's edge to the
+  same target is a distinct `sublimation_coupling` (Protocol Wars) - two edges, two arguments,
+  the 3.ai differentiation practice applied deliberately.
 - MM `regime` splits from the `complicated` default for a SECOND cluster card: ISO takes `complex`
   with an argued comment citing the OED precedent (OED did the same in 3.ai) -> 3.ag's
   "MM = (pull, complicated)" type-signature claim needs qualifying for consensus-document machines.
