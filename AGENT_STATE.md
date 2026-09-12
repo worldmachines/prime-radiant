@@ -20,24 +20,28 @@ Branch: worktree-agent-ae0ab885840465cd3  (base main d9da644, corpus 474)
   (incl. parallel_class -> dunhuang at window [1000,1000]) + 1 cross
   (structural_homology -> public-interest-internet-archive-class), 3 banners.
   Gate 0 hard / 1 soft (dangling dunhuang target — resolves in wave 2).
+- `bfc17af` data(cards): dunhuang-mogao-cave-manuscripts-class (MM class, 400-1002, DEAD, 1341
+  lines). 5 citations / 4 pinned / 1 unpinned (Rong 2013 monograph), 21/21 spans, 3 intra
+  (incl. reciprocal parallel_class -> cairo-geniza at [1000,1002]) + 1 cross
+  (structural_homology -> public-interest-internet-archive-class). 3 banners. 0 hard / 0 soft,
+  and the geniza card's dangling target now resolves.
+- `8ac10a8` data(cards): timbuktu-manuscripts-mali-class (MM class, 1300-live, 1344 lines).
+  10 citations / 8 pinned / 2 unpinned (Hunwick 1999, Saad 1983 print), 21/21 spans, 3 intra +
+  2 cross (substrate_provision -> internet-archive; structural_homology ->
+  indigenous-data-sovereignty-class), 5 phase_snapshots (2012-13 occupation is #5), 3 banners.
+  0 hard / 0 soft. Soft MachineCardWarning: 5 phase_snapshots vs the 2-4 default.
+- `3ba44e6` chore: AGENT_STATE after the host kill.
+
 
 ## 3. IN PROGRESS
-- **HOST KILL at ~19:30 PT 2026-09-11**: the Claude Code host process exited and killed the
-  supervisor plus BOTH wave-2 Sonnet authors before either wrote a card file. Nothing was lost
-  beyond in-flight prose: panini and cairo-geniza were already committed. Orphan source snapshots
-  from the dead authors (7 .json/.txt pairs + a modified index.jsonl) were LEFT IN PLACE — the
-  snapshot store is content-addressed, so re-pinning the same URL reuses them; they are swept into
-  the next card commit by staging the whole source_snapshots directory.
-- Wave 2 (dunhuang + timbuktu) **re-dispatched fresh** at ~20:10 PT, 2 Sonnet authors concurrent.
-- Uncommitted paths: AGENT_STATE.md (this file); orphan snapshots as above.
+- Wave 3: `oed-oxford-english-dictionary-1857` dispatched to a Sonnet author (last card).
+- Uncommitted paths: AGENT_STATE.md (this file).
 
 ## 4. NEXT
-1. Wave 2: dunhuang + timbuktu -> gate each -> commit each (hooks on).
-   NOTE: dunhuang's t_active_end must be >= 1000 or the geniza parallel_class
-   window [1000,1000] breaks; re-gate cairo-geniza-1000 after dunhuang lands.
-2. Wave 3: oed -> gate -> commit.
-4. Full suite credentials-blanked (>= 1850 passed / 3 skipped / 1 xfailed).
-5. Close-out commit: STATUS.md §1.7.l -> 10/15, research/PROGRESS.md 3.ai row,
+1. Wave 3: oed -> gate -> commit (hooks on).
+2. Full suite credentials-blanked (>= 1850 passed / 3 skipped / 1 xfailed):
+   export CF_AI_TOKEN="" CLOUDFLARE_ACCOUNT_ID="" ANTHROPIC_API_KEY="" OPENAI_API_KEY="" ; uv run pytest -q
+3. Close-out commit: STATUS.md §1.7.l -> 10/15, research/PROGRESS.md 3.ai row,
    phase-1-TODO-cards/outputs/v0.2-surfaces.md batch-3.ai section, delete AGENT_STATE.md.
 
 ## 5. HOW TO RESUME
