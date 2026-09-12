@@ -629,7 +629,7 @@
       corpus-shape finding — all five cards carry the identical (`motor: pull`,
       `regime: complicated`, `pace_layer: culture`) triple, so those three fields discriminate
       nothing inside this cluster.
-- [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED) — **10/15 IN PROGRESS**
+- [x] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED) — **CLOSED 15/15**
     - **Session 3.ah — sub-batch 1 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ah.md`), the
       cluster's **ancient-and-medieval opener** and the corpus's **first all-DEAD sub-batch** —
       five MM instances, every one of them a machine that has stopped:
@@ -721,6 +721,75 @@
       of sourced transmission; and a **new cross-card defect note**: the on-disk
       `machine:mali-empire-mansa-musa-1312` repeats the al-Sahili-as-architect story as fact where
       this session's pinned sources call it a myth (not fixed — existing cards are immutable here).
+    - **Session 3.aj — sub-batch 3 of 3, CLUSTER CLOSED** (`docs/briefs/2026-09-10/AUTHOR-cards-3aj.md`),
+      the cluster's **standards-and-cryptography closer** and the first §1.7.l sub-batch that is
+      entirely modern — four MM instances and the cluster's only DM instance, four live and one
+      dead: `bipm-weights-measures-paris-1875` [MM instance, 1875–live, 1523 lines],
+      `iso-international-standards-1947` [MM instance, 1947–live, 1629 lines],
+      `ieee-electrical-electronics-standards-1963` [MM instance, 1963–live, 1408 lines],
+      `bletchley-park-cryptanalysis-1939` [MM instance, 1939–1946, DEAD, lifespan **7**, 1544 lines],
+      `diffie-hellman-rsa-public-key-1976` [DM instance, 1976–live, 1446 lines]. All five carry
+      `class_card: false` + `class_parent_id: null` under the relaxed §12.1.12; no stub class cards
+      were authored. Corpus 479 -> **484/500 (97%)**. **0 §1.7.l seeds remain** in
+      `outputs/batch-3-plan.md` §1.7.l — **§1.7.l CLOSED 15/15.**
+    - **The through-line: five machines that manufacture agreement, and five different franchises
+      for who gets to agree.** The BIPM's franchise is the *artefact* — it realises the units
+      physically and disseminates them down a calibration chain, so its authority is traceability
+      and not a vote. ISO's is the *national member body*: one country one vote, a document voted
+      into existence and made mandatory by reference. The IEEE's is the *individual credentialled
+      engineer* in an open working group, which is why it can standardise a bus protocol that no
+      delegation would have tabled. Bletchley's franchise is the opposite of all three — a state
+      monopoly on the mathematics, where the agreement is that nobody may be told — and it is the
+      card that shows the cost: the same public-key insight was reached first inside it (Ellis
+      1970, Cocks 1973, Williamson 1974) and could do nothing, because a secret machine cannot
+      deploy a protocol that only works when everybody has it. Public-key cryptography's franchise
+      is *everyone*, Kerckhoffs's principle and a published algorithm, and it remade the world in
+      twenty years. The cluster that began with sealed repositories ends with the question of who
+      is allowed to hold the key.
+    - **Gate**: `gate_cards.py` 5/5 PASS (0 hard, **0 soft**) and `--all` PASS at 484 with the
+      ratchet unchanged at **397 waived / 0 hard** and the corpus soft count unchanged at 240 — the
+      five new cards contributed **zero** soft findings; `validate_card_collection` PASS at 484;
+      `snapshot_sources.py --verify` **94/94** quoted spans (25/20/12/16/21); **61 distinct works,
+      57 pinned, 4 honestly unpinned** (all four print monographs — Alder 2002, Quinn 2011, Kuert
+      1997, Yates & Murphy — each with edition or chapter in `notes` and no figure resting on any
+      of them); **13 intra-era + 15 cross-era couplings** — the highest cross-era degree of any
+      §1.7.l sub-batch by a factor of two; 19 `DISTINCT FROM` banner paragraphs; 20 Tension items
+      (4 per card); 24 phase-snapshots; zero fabricated identifiers; `test_ingest_e2e` +
+      `test_slugify_properties` 19 passed after every card; all four pre-commit hooks Passed on
+      every card commit, **none bypassed**. Full suite credentials-blanked **1867 passed / 3
+      skipped / 1 xfailed in 268 s**, identical to the pre-session baseline measured in the same
+      worktree, so no frozen-count test needed relaxing and no test was edited.
+    - **Three authors reached one target and were made to argue three different things.** ISO, the
+      IEEE and public-key cryptography all couple to `icann-ietf-w3c-internet-governance-1998`, and
+      each dispatch after the first was told the prior edge existed and asked to differentiate or
+      redirect — the practice 3.ai recommended, applied deliberately for the first time. ISO's is
+      `sublimation_coupling` (the OSI stack rendered irrelevant by TCP/IP in the Protocol Wars);
+      the IEEE's is `substrate_provision` (802.3 and 802.11 sit *below* IP, and the TCP/IP model's
+      own layering leaves the link layer assumed rather than defined); Diffie–Hellman's is an
+      intra-era `specified_by` (TLS and the PKI are where the primitives get told what to do). One
+      node, three non-redundant claims.
+    - **The brief's open question settled with the mechanism, not the resemblance.** Asked whether
+      IEEE→ICANN is `structural_homology` or `substrate_provision`, the author found a documented
+      layering *dependency* rather than a documented standards-war defeat, took
+      `substrate_provision`, and named in the card what would flip the verdict — the second
+      consecutive session to answer a brief question in the card rather than in a report.
+    - **Host kill, and the state-file protocol held a third time.** The Claude Code host exited at
+      ~22:30 PT and killed the supervisor and the wave-3 author before either wrote anything. The
+      tree was clean at `b5e8796` with four cards committed; a successor read `AGENT_STATE.md` and
+      `git log`, trusted no memory of the dead attempt, re-dispatched card 5 fresh and lost only
+      the in-flight draft. Same shape as 3.ai's kill, one wave later and cheaper.
+    - **v0.2 surfaces** (`outputs/v0.2-surfaces.md`, batch-3.aj section): the
+      destructive-interference gap **did not recur** — the session's one suppression-shaped edge
+      (the NSA against academic cryptography) fit `hostile_inheritance` honestly, breaking a
+      nine-session streak and **bounding the ask**; `Commodity` for a **fourteenth** (11 tags on
+      four of five; the DM card hit none); `Substrate.institutional` six times on four cards; the
+      `collapse_mode` success-termination gap hit again and in its **purest** form yet (Bletchley
+      completed its task and was dissolved *while fully functional*); the `phase_snapshots` 2–4
+      ceiling tripped **four more times** (seven cards in two sessions); a **new** gate-vs-guide
+      gap (§8.1's floor binds `structural_homology` even though the empty-window check exempts it);
+      and the **MM `regime` split** — ISO and the IEEE both took `complex` over the `complicated`
+      default, following the OED, which qualifies 3.ag's "MM = (pull, complicated)" type signature
+      for consensus-document machines.
 - [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network)
 - [ ] **§1.7.n** — Gift/reciprocity/non-market (~12: ayni / jajmani / potlatch / kula-ring / sikh-langar / shtetl-mutual-aid / time-banks / grameen / BRAC / M-Pesa / WeChat-Alipay / bKash)
 - [ ] **§1.7.o** — Trader-diaspora networks (~8: marwari-gujarati / armenian-julfan / greek-levantine / hokkien-overseas-chinese / lebanese-west-africa / sephardic / parsi-zoroastrian / hokkien-SEA)
