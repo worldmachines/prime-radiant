@@ -28,7 +28,10 @@ uv sync                                  # install deps from uv.lock
 cp .env.example .env                     # then fill in ANTHROPIC_API_KEY, CLOUDFLARE_ACCOUNT_ID, CF_AI_TOKEN
 
 # Tests
-uv run pytest                            # full suite (214 passed, 1 xfailed as of 2026-07-06)
+uv run pytest                            # full suite (1858 passed, 1 xfailed as of 2026-09-11)
+uv run ruff check                        # lint — gating in CI; see docs/TOOLING.md
+uv run basedpyright                      # type check — report-only, 432 errors as of 2026-09-11
+uv run python scripts/export_card_schema.py --check   # card JSON Schema is in sync
 
 # Kedro pipeline operations
 uv run kedro registry list               # show registered pipelines
@@ -98,8 +101,7 @@ The gating that used to live here is resolved: all 30 research briefs are accept
 When launching parallel `claude` subagents (research, implementation, drafter, etc.):
 
 - **ALWAYS use worktrees, NEVER tabs in the shared working tree.** Pattern: `supacode repo worktree-new --branch <name> --base main` first, then `supacode tab new -i 'claude --dangerously-skip-permissions "<prompt>"'` inside that worktree. Reason: agents in a shared worktree clobber each other's branch state via `git checkout`, silently overwriting uncommitted work. Incident: 2026-05-27 — Foundation, AI Interfaces, and Drafter all reported HEAD shifting mid-session when launched as tabs sharing a worktree; MVP_PLAN.md edits were lost when Foundation's branch operations reverted the working tree.
-- **Always interactive `claude`, never `claude --print`.** The user prefers to attach to any tab and intervene mid-run. Headless removes that affordance and is explicitly disallowed.
-- **Always pass `--dangerously-skip-permissions`** to subagents. The user has pre-authorized this for parallel dispatching workflows; without it agents block on every tool call.
+- **Interactive `claude` only, and always `--dangerously-skip-permissions`.** Both rules, and the reasoning, are in the global `~/.claude/CLAUDE.md`, which loads alongside this file — not restated here.
 - **Completion detection via sentinel file** (e.g. `/tmp/pr-<name>-DONE.txt`) **watched with the `Monitor` tool**. Don't poll tab buffers. Supacode-tab subagents run as independent claude processes outside your harness — there is **no auto-notification**. Unless you arm a watcher, you'll only know the agent finished when the user tells you. **Arm a `Monitor` for every worktree subagent you dispatch.** Pattern (load-bearing — copy verbatim and edit the two `<name>` / `<branch>` placeholders):
 
   ```python
@@ -141,6 +143,9 @@ The research/ tree is run by a supervisor agent (`research/SUPERVISOR_PROMPT.md`
 - `docs/PLAN_TRUNK_AND_HEADS.md` — **authoritative plan for current scope** (trunk + four heads + six workstreams + decision log A–G). Supersedes the "three interaction modes" framing wherever older docs use it.
 - `2026-04-27.md` — long-horizon PRD; **Gap Analysis** + **Spike** sections are still current, the rest is being superseded by MVP_PLAN.md. Stays in-place as a journal exception. (The Calvino-layer design §193–246 is the story head's spec.)
 - `MVP_PLAN.md` — the original trunk build plan; still authoritative for Tiers 1–4 / Phases 0–5 execution detail; its interaction-mode framing is superseded by PLAN_TRUNK_AND_HEADS.md.
+- `docs/TOOLING.md` — what lints, type-checks, fuzzes and gates this code, why each rule is
+  on or off, and what was deliberately not adopted. Read before adding a linter or widening a
+  rule set.
 - `research/README.md` — world-machines lens, folder map.
 - `research/PROGRESS.md` — live status of dispatched research agents (the user's primary visibility).
 - `research/SUPERVISOR_PROMPT.md` — the supervisor's operating manual; treat as authoritative for research dispatch mechanics.

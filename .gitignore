@@ -47,8 +47,15 @@ scratch.md
 *.pdf
 
 
-# Claude Code agent-runtime state (lock files, scheduled-task state, etc.)
-.claude/
+# Claude Code. `.claude/*` rather than `.claude/` so the negations below work —
+# git will not re-include a path whose parent directory is excluded. The project
+# settings and the PostToolUse hook are committed on purpose: an editor extension
+# only reaches the session attached to the editor, so a hook is the only way a
+# check reaches an agent running in a worktree. Local overrides, the worktrees
+# themselves and lock files stay out.
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
 
 # PoC built artifacts (parquet, duckdb, batch logs); only commit *.md results
 # Use `data/poc/*` (not `data/poc/`) so `!` re-includes still match.

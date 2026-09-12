@@ -1,0 +1,24 @@
+// markdownlint config — keep the rules that catch breakage, drop the cosmetic
+// ones. 495 markdown files live here, including very long HANDOFF and plan
+// docs. The Problems panel is the channel an agent reads after every edit, so a
+// rule that fires on correct prose is not free: it buries the rules that find
+// real damage (bad link fragments, duplicate anchors, broken reference links).
+{
+  "default": true,
+
+  "MD013": false, // line length — this repo's prose is deliberately long-form
+  "MD033": false, // inline HTML — used in docs/ and the roadmap pages
+  "MD024": false, // duplicate headings — HANDOFF docs reuse section names
+  "MD036": false, // emphasis as heading — used as a deliberate sub-label
+  "MD041": false, // first line must be top-level heading — journals start mid-doc
+  "MD029": false, // ordered list numbering style
+  "MD040": false, // fenced code language — many blocks are plain output
+
+  // Kept on deliberately, these find real problems:
+  //   MD011 reversed link syntax      MD039 spaces inside link text
+  //   MD042 empty links               MD051 broken link fragments
+  //   MD052 undefined reference links MD053 unused link definitions
+  "MD051": true,
+  "MD052": true,
+  "MD053": true
+}

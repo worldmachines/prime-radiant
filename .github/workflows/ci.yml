@@ -1,6 +1,10 @@
 # CI — see docs/CI.md for what runs where and why.
 #
-# Two jobs on every push / PR to main:
+# Three jobs on every push / PR to main:
+#   lint   — ruff (gating) plus a report-only basedpyright pass. Ruff's rule set
+#            is narrow by design, so a finding here is worth a red build; the
+#            type-check number is logged, not enforced, until annotations catch
+#            up. See docs/TOOLING.md.
 #   test   — `uv sync --frozen` + the full pytest suite. Tests that need
 #            Cloudflare / Anthropic credentials skip themselves (their
 #            skipif markers read the env, and no secrets are exposed here).
@@ -40,6 +44,51 @@ env:
   UV_FROZEN: "1"
 
 jobs:
+  lint:
+    name: ruff + types
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv (+ Python 3.13, cached)
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Sync dependencies from the lockfile
+        run: uv sync --frozen
+
+      # Gating. The rule set is narrow on purpose (pyproject [tool.ruff.lint]),
+      # so anything it reports is worth stopping for.
+      - name: Ruff lint
+        run: uv run ruff check --output-format=github
+
+      # Report-only. basedpyright is the same engine Pylance runs in the editor,
+      # so this is what the author already sees on screen. 290 of 1,049 defs in
+      # src/ carry no return annotation, so gating on it today would be red on
+      # arrival; the log is here to watch the number come down.
+      - name: Type check (report only)
+        continue-on-error: true
+        run: uv run basedpyright --outputjson > pyright.json || true
+
+      - name: Type-check summary
+        if: always()
+        run: |
+          python - <<'EOF'
+          import json, pathlib
+          p = pathlib.Path("pyright.json")
+          if not p.exists():
+              print("no pyright output"); raise SystemExit(0)
+          d = json.loads(p.read_text() or "{}")
+          s = d.get("summary", {})
+          print(f"basedpyright: {s.get('errorCount', '?')} errors, "
+                f"{s.get('warningCount', '?')} warnings, "
+                f"{s.get('filesAnalyzed', '?')} files")
+          EOF
+
   test:
     name: pytest (py3.13)
     runs-on: ubuntu-latest
@@ -93,6 +142,11 @@ jobs:
           set -o pipefail
           uv run python scripts/gate_cards.py --all --json | tee gate_report.json >/dev/null
           uv run python scripts/gate_cards.py --all --quiet-soft
+
+      # The committed JSON Schema is what the editor validates cards against.
+      # If it drifts from schema.py, every author is checking last month's shape.
+      - name: Card JSON Schema is in sync with schema.py
+        run: uv run python scripts/export_card_schema.py --check
 
       - name: Alias bootstrap drift (conf/base/aliases)
         run: uv run python scripts/precommit_check_cards.py --check-aliases

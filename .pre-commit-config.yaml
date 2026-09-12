@@ -58,3 +58,11 @@ repos:
         language: system
         types: [python]
 
+      - id: card-schema-drift
+        name: Card JSON Schema is in sync with schema.py
+        # schema/machine-card.schema.json is generated and committed so the
+        # editor validates cards on a fresh clone. That means it can go stale.
+        entry: uv run --no-sync python scripts/export_card_schema.py --check
+        language: system
+        files: ^(src/prime_radiant/schema\.py|schema/machine-card\.schema\.json|scripts/export_card_schema\.py)$
+        pass_filenames: false

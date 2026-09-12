@@ -1,0 +1,31 @@
+// Editor configuration for the hand-written browser JS under site/.
+//
+// The 250-odd HTML files here are build-script output (scripts/build_almanac.py,
+// scripts/export_atlas.py); the hand-written surface is this directory's
+// functions/api/*.js (Cloudflare Pages Functions), atlas/app.js, atlas/verify.mjs
+// and inquiry/{app,logbook,minimap,prompts}.js.
+//
+// checkJs is OFF, on evidence. Measured 2026-09-11 with tsc --checkJs over the
+// hand-written files: 120 errors, of which 101 were TS2339 on objects that are
+// legally extended after creation, 2 were TS2307 on `import ... from
+// "https://cdn.jsdelivr.net/..."` (browser ESM that tsc cannot resolve), and 1
+// was TS18047 where tsc cannot narrow a variable assigned inside a forEach
+// callback. Zero real defects. Turning it on would inject 120 findings into the
+// Problems panel, which is the channel an agent reads after every edit.
+//
+// To opt a single file in once it has been tidied, put `// @ts-check` on its
+// first line. That is the intended path forward, file by file.
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["functions/**/*.js", "atlas/*.js", "atlas/*.mjs", "inquiry/*.js"],
+  "exclude": ["_build", "poc", "**/data/**"]
+}

@@ -1,0 +1,3642 @@
+{
+  "$comment": "GENERATED FILE — do not edit by hand. Produced from src/prime_radiant/schema.py by scripts/export_card_schema.py. Shape only; cross-card rules live in src/prime_radiant/validators.py and are enforced by the card gate, not here.",
+  "$defs": {
+    "ActantType": {
+      "enum": [
+        "human",
+        "organization",
+        "artifact",
+        "infrastructure",
+        "document",
+        "place",
+        "quasi_object"
+      ],
+      "title": "ActantType",
+      "type": "string"
+    },
+    "ArtifactTypeIn2026": {
+      "enum": [
+        "live",
+        "energetic_zombie",
+        "intelligent_ghost",
+        "ennervated_necromancy",
+        "historical"
+      ],
+      "title": "ArtifactTypeIn2026",
+      "type": "string"
+    },
+    "CalibrationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "brier_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Brier Score"
+        },
+        "forecast_style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ForecastStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "forecast_value": {
+          "title": "Forecast Value",
+          "type": "number"
+        },
+        "overconfidence_flag": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Overconfidence Flag"
+        },
+        "prediction_id": {
+          "title": "Prediction Id",
+          "type": "string"
+        },
+        "realized_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Realized Value"
+        },
+        "regime_tag": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Regime"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reliability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reliability"
+        },
+        "resolution": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty"
+        }
+      },
+      "required": [
+        "prediction_id",
+        "forecast_value"
+      ],
+      "title": "CalibrationRecord",
+      "type": "object"
+    },
+    "CausalKind": {
+      "enum": [
+        "structural",
+        "behavioral",
+        "associational"
+      ],
+      "title": "CausalKind",
+      "type": "string"
+    },
+    "CollapseMode": {
+      "enum": [
+        "gradual",
+        "catastrophic",
+        "reorganization"
+      ],
+      "title": "CollapseMode",
+      "type": "string"
+    },
+    "Commodity": {
+      "enum": [
+        "coal",
+        "oil",
+        "gas",
+        "electricity",
+        "biomass",
+        "nuclear",
+        "hydro",
+        "solar",
+        "wind",
+        "steel",
+        "cement",
+        "ammonia",
+        "plastic",
+        "aluminum",
+        "copper",
+        "timber",
+        "charcoal",
+        "grain",
+        "wool",
+        "cloth",
+        "food_kcal",
+        "silver",
+        "gold",
+        "spice",
+        "capital_florin"
+      ],
+      "title": "Commodity",
+      "type": "string"
+    },
+    "ConfidenceClass": {
+      "enum": [
+        "High",
+        "Medium-High",
+        "Medium",
+        "Low"
+      ],
+      "title": "ConfidenceClass",
+      "type": "string"
+    },
+    "Coupling": {
+      "additionalProperties": false,
+      "description": "Intra-era coupling. `kind` is an open vocabulary string per §11.60.\n\n`temporal_window` semantics are kind-dependent — see the block comment\nabove this class. For concurrent-interaction kinds the window is a\nco-liveness period; for the inheritance / succession / descent / TEMPLATE\nfamily it is the moment of inheritance and MAY postdate the target's\n``t_active_end``. That is valid data and must not be \"fixed\". The template\nmembers — ``modeled_on``, ``tool_set_evolution_of``, ``instance_of`` —\ncarry no inherit/descend/succeed token in their names, so a substring test\nmisses them; test the semantics, not the spelling.",
+      "properties": {
+        "canon_flag": {
+          "minLength": 1,
+          "title": "Canon Flag",
+          "type": "string"
+        },
+        "causal_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CausalKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "path_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path Id"
+        },
+        "relation_direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelationDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "severity_scalar": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity Scalar"
+        },
+        "strength": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Strength"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "temporal_window": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temporal Window"
+        },
+        "wave_source": {
+          "title": "Wave Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "target_id",
+        "kind",
+        "canon_flag",
+        "wave_source"
+      ],
+      "title": "Coupling",
+      "type": "object"
+    },
+    "CrossEraCoupling": {
+      "additionalProperties": false,
+      "description": "Cross-era coupling.\n\n`temporal_window` semantics are kind-dependent exactly as on `Coupling` —\nsee the block comment above that class. For the inheritance / succession /\ndescent / template family (`adapted_inheritance`, `hostile_inheritance`,\nany kind whose name carries inherit/descend/succeed, PLUS the\nname-invisible template kinds `modeled_on`, `tool_set_evolution_of` and\n`instance_of`) the window start denotes the moment of inheritance and MAY\nlegitimately postdate the target's ``t_active_end``; that is valid and must\nnot be swept as a defect. For concurrent-interaction kinds the window is a\nco-liveness period, and the test is two-sided: ``window[0]`` must be at\nleast ``max`` of the two ``t_active_start`` values AND at most ``min`` of\nthe two ``t_active_end`` values (nulls open). A start after either\nendpoint's ``t_active_end`` is a real defect.",
+      "properties": {
+        "canon_flag": {
+          "minLength": 1,
+          "title": "Canon Flag",
+          "type": "string"
+        },
+        "causal_kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CausalKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/CrossEraCouplingKind"
+        },
+        "observable_signal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observable Signal"
+        },
+        "path_type": {
+          "$ref": "#/$defs/PathType"
+        },
+        "programmer_machine_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Programmer Machine Id"
+        },
+        "relation_direction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelationDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "severity_scalar": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity Scalar"
+        },
+        "strength": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Strength",
+          "type": "number"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "temporal_window": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          ],
+          "title": "Temporal Window",
+          "type": "array"
+        },
+        "wave_source": {
+          "title": "Wave Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "target_id",
+        "kind",
+        "path_type",
+        "temporal_window",
+        "strength",
+        "confidence",
+        "canon_flag",
+        "wave_source"
+      ],
+      "title": "CrossEraCoupling",
+      "type": "object"
+    },
+    "CrossEraCouplingKind": {
+      "description": "The closed vocabulary for `CrossEraCoupling.kind`.\n\nThe first ten are v0.1. The last two were added 2026-09-10 after four\nconsecutive authoring sessions declined real edges for want of them — a\ndeclined edge leaves no trace outside a card's prose, so the loss was\ninvisible in the graph (SMOKE-REPORT-3w §C3).\n\n`structural_homology` — two machines in different eras are built the same\n    way and do NOT interact. The cross-era twin of intra-era\n    `parallel_class`; session 3.v declined seven edges for want of it.\n    Symmetric, so it takes no `relation_direction`. **Family (2)** in the\n    `Coupling` block comment's sense — the relation makes no claim that both\n    machines ever ran at once (that is the whole point of a homology across\n    eras), so its `temporal_window` marks the period over which the\n    resemblance is asserted, not a co-liveness period, and it must be exempt\n    from the gate's empty-window check.\n\n`signal_arbitrage` — one machine prices, times or routes against a signal\n    another machine emits, WITHOUT depending on it: remove the signal and the\n    arbitrageur loses an input, not its existence. Session 3.w declined\n    `hawala-settlement -> machine:central-bank-fiat-post-nixon-1971` — hawala\n    settles against the official rate it is escaping — because all ten\n    v0.1 kinds presume a provider/dependent, extractor/victim or\n    blocker/blocked relation and none of those is true here. Asymmetric, so\n    it is direction-sensitive: the active party is the arbitrageur.\n    **Family (1)** — you cannot price against a rate nobody is publishing,\n    so the signal must be live while the arbitrage runs, and the window IS a\n    co-liveness period. This is exactly what separates it from\n    `zombie_dependency`, where the antecedent is precisely what can no\n    longer reproduce itself.",
+      "enum": [
+        "zombie_dependency",
+        "adapted_inheritance",
+        "hostile_inheritance",
+        "parasitic_extraction",
+        "substrate_provision",
+        "sublimation_coupling",
+        "black_hole_dependency",
+        "withholds_from",
+        "tool_set_evolution_of",
+        "mutualistic_coupling",
+        "structural_homology",
+        "signal_arbitrage"
+      ],
+      "title": "CrossEraCouplingKind",
+      "type": "string"
+    },
+    "DMFourCurrent": {
+      "enum": [
+        "late_modernity",
+        "postmodernity",
+        "metamodernity",
+        "divergentism"
+      ],
+      "title": "DMFourCurrent",
+      "type": "string"
+    },
+    "DatorArchetype": {
+      "enum": [
+        "continuation",
+        "collapse",
+        "disciplined",
+        "transformation"
+      ],
+      "title": "DatorArchetype",
+      "type": "string"
+    },
+    "DelandaFlow": {
+      "enum": [
+        "material",
+        "biotic",
+        "linguistic"
+      ],
+      "title": "DelandaFlow",
+      "type": "string"
+    },
+    "Directionality": {
+      "enum": [
+        "unidirectional",
+        "bidirectional"
+      ],
+      "title": "Directionality",
+      "type": "string"
+    },
+    "DynamicsModel": {
+      "enum": [
+        "scm",
+        "sd",
+        "abm",
+        "hybrid"
+      ],
+      "title": "DynamicsModel",
+      "type": "string"
+    },
+    "Era": {
+      "enum": [
+        "MM",
+        "DM",
+        "LM"
+      ],
+      "title": "Era",
+      "type": "string"
+    },
+    "FlowAggregationLevel": {
+      "enum": [
+        "city",
+        "metro",
+        "sub_national",
+        "national",
+        "trans_national"
+      ],
+      "title": "FlowAggregationLevel",
+      "type": "string"
+    },
+    "FlowType": {
+      "enum": [
+        "energy",
+        "matter",
+        "information",
+        "semiotic",
+        "capital"
+      ],
+      "title": "FlowType",
+      "type": "string"
+    },
+    "ForecastStyle": {
+      "enum": [
+        "fox",
+        "hedgehog"
+      ],
+      "title": "ForecastStyle",
+      "type": "string"
+    },
+    "GaWCTier": {
+      "enum": [
+        "Alpha++",
+        "Alpha+",
+        "Alpha",
+        "Beta",
+        "Gamma",
+        "Sufficiency"
+      ],
+      "title": "GaWCTier",
+      "type": "string"
+    },
+    "GeelsLevel": {
+      "enum": [
+        "niche",
+        "regime",
+        "landscape"
+      ],
+      "title": "GeelsLevel",
+      "type": "string"
+    },
+    "GravitationalType": {
+      "enum": [
+        "bright",
+        "dim",
+        "dark",
+        "rogue",
+        "satellite",
+        "black_hole"
+      ],
+      "title": "GravitationalType",
+      "type": "string"
+    },
+    "HeavyOrLight": {
+      "enum": [
+        "heavy",
+        "light",
+        "heavy_light_asymmetric"
+      ],
+      "title": "HeavyOrLight",
+      "type": "string"
+    },
+    "InstanceRef": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_type_in_2026": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ArtifactTypeIn2026"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "instance_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instance Id"
+        },
+        "motor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Motor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "promotion_candidate": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Promotion Candidate"
+        },
+        "t_active_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "T Active End"
+        },
+        "t_active_start": {
+          "title": "T Active Start",
+          "type": "integer"
+        },
+        "wallerstein_position_functional": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallersteinPosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wallerstein_position_geographic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallersteinPosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name",
+        "t_active_start"
+      ],
+      "title": "InstanceRef",
+      "type": "object"
+    },
+    "JurisdictionSplit": {
+      "additionalProperties": false,
+      "properties": {
+        "jurisdiction_name": {
+          "title": "Jurisdiction Name",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "regulator_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regulator Ids"
+        },
+        "split_id": {
+          "title": "Split Id",
+          "type": "string"
+        },
+        "wallerstein_position_geographic": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WallersteinPosition"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "year_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year End"
+        },
+        "year_start": {
+          "title": "Year Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "split_id",
+        "jurisdiction_name",
+        "year_start"
+      ],
+      "title": "JurisdictionSplit",
+      "type": "object"
+    },
+    "KondratievPhase": {
+      "enum": [
+        "K_A",
+        "K_B"
+      ],
+      "title": "KondratievPhase",
+      "type": "string"
+    },
+    "KondratievWave": {
+      "enum": [
+        "K1",
+        "K2",
+        "K3",
+        "K4",
+        "K5",
+        "K6"
+      ],
+      "title": "KondratievWave",
+      "type": "string"
+    },
+    "LandscapePressure": {
+      "additionalProperties": false,
+      "properties": {
+        "intensity": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Intensity",
+          "type": "number"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "pace_layer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PaceLayer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "polity_scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolityScope"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target_regimes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Target Regimes",
+          "type": "array"
+        },
+        "wave_source": {
+          "title": "Wave Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "target_regimes",
+        "intensity",
+        "wave_source"
+      ],
+      "title": "LandscapePressure",
+      "type": "object"
+    },
+    "LifecycleStatus": {
+      "enum": [
+        "stub",
+        "proposed",
+        "reviewed",
+        "integrated",
+        "retired"
+      ],
+      "title": "LifecycleStatus",
+      "type": "string"
+    },
+    "LineageSubstrate": {
+      "enum": [
+        "institutional",
+        "technical_memory",
+        "hybrid"
+      ],
+      "title": "LineageSubstrate",
+      "type": "string"
+    },
+    "MachineSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "archetype_distribution": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              "propertyNames": {
+                "$ref": "#/$defs/DatorArchetype"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Archetype Distribution"
+        },
+        "brier_update": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalibrationRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "canon_flag": {
+          "minLength": 1,
+          "title": "Canon Flag",
+          "type": "string"
+        },
+        "cia_matrix": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cia Matrix"
+        },
+        "class_agency_delta": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Class Agency Delta"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "coupling_strengths": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Coupling Strengths"
+        },
+        "developed_scenarios": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Developed Scenarios"
+        },
+        "era": {
+          "$ref": "#/$defs/Era"
+        },
+        "gravitational_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GravitationalType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "pace_layer_mismatch_stress": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pace Layer Mismatch Stress"
+        },
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "quadrant_scenarios": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quadrant Scenarios"
+        },
+        "ranked_forces": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ranked Forces"
+        },
+        "regime": {
+          "$ref": "#/$defs/Regime"
+        },
+        "regime_fragility_counter": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regime Fragility Counter"
+        },
+        "robust_strategies": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Robust Strategies"
+        },
+        "signposts": {
+          "anyOf": [
+            {
+              "items": {},
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signposts"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceCitation"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "state_variables": {
+          "items": {
+            "$ref": "#/$defs/StateVariable"
+          },
+          "minItems": 1,
+          "title": "State Variables",
+          "type": "array"
+        },
+        "steeped_catalog": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Steeped Catalog"
+        },
+        "throughputs": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Throughput"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Throughputs"
+        },
+        "wave_source": {
+          "title": "Wave Source",
+          "type": "string"
+        },
+        "year_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Year Range",
+          "type": "array"
+        },
+        "year_uncertainty": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year Uncertainty"
+        }
+      },
+      "required": [
+        "id",
+        "era",
+        "phase",
+        "year_range",
+        "regime",
+        "state_variables",
+        "canon_flag",
+        "sources",
+        "wave_source"
+      ],
+      "title": "MachineSnapshot",
+      "type": "object"
+    },
+    "MachineType": {
+      "enum": [
+        "corporeal",
+        "incorporeal"
+      ],
+      "title": "MachineType",
+      "type": "string"
+    },
+    "Materiality": {
+      "enum": [
+        "corporeal",
+        "digital",
+        "hybrid"
+      ],
+      "title": "Materiality",
+      "type": "string"
+    },
+    "ModeCode": {
+      "enum": [
+        "TEC",
+        "POL",
+        "LAW",
+        "ORG",
+        "ATT",
+        "REL",
+        "FIC",
+        "MOR",
+        "MET",
+        "HAB",
+        "REF",
+        "REP",
+        "NET",
+        "PRE",
+        "DC"
+      ],
+      "title": "ModeCode",
+      "type": "string"
+    },
+    "Motor": {
+      "enum": [
+        "pull",
+        "push",
+        "emergence",
+        "flywheel"
+      ],
+      "title": "Motor",
+      "type": "string"
+    },
+    "OrganizationalForm": {
+      "additionalProperties": false,
+      "properties": {
+        "form_id": {
+          "title": "Form Id",
+          "type": "string"
+        },
+        "legal_form": {
+          "title": "Legal Form",
+          "type": "string"
+        },
+        "nesting": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Nesting"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "year_end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year End"
+        },
+        "year_start": {
+          "title": "Year Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "form_id",
+        "legal_form",
+        "year_start"
+      ],
+      "title": "OrganizationalForm",
+      "type": "object"
+    },
+    "PaceLayer": {
+      "enum": [
+        "nature",
+        "culture",
+        "governance",
+        "infrastructure",
+        "commerce",
+        "fashion"
+      ],
+      "title": "PaceLayer",
+      "type": "string"
+    },
+    "PathMediationKind": {
+      "enum": [
+        "transport",
+        "transform"
+      ],
+      "title": "PathMediationKind",
+      "type": "string"
+    },
+    "PathType": {
+      "enum": [
+        "corporeal",
+        "technological",
+        "semiotic",
+        "energetic"
+      ],
+      "title": "PathType",
+      "type": "string"
+    },
+    "PearlRung": {
+      "enum": [
+        "observational",
+        "interventional",
+        "counterfactual"
+      ],
+      "title": "PearlRung",
+      "type": "string"
+    },
+    "Phase": {
+      "enum": [
+        "dawn",
+        "day",
+        "dusk",
+        "gramsci_gap",
+        "periphery_irruption"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "PlaceSubtype": {
+      "enum": [
+        "generic",
+        "global_city",
+        "polity",
+        "region"
+      ],
+      "title": "PlaceSubtype",
+      "type": "string"
+    },
+    "PlasticityType": {
+      "enum": [
+        "rigid",
+        "plastic"
+      ],
+      "title": "PlasticityType",
+      "type": "string"
+    },
+    "PolityScope": {
+      "enum": [
+        "local",
+        "regional",
+        "national",
+        "trans_national",
+        "planetary"
+      ],
+      "title": "PolityScope",
+      "type": "string"
+    },
+    "PowerGeometryPosition": {
+      "additionalProperties": false,
+      "properties": {
+        "agency_over_flows": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Agency Over Flows",
+          "type": "number"
+        },
+        "connectivity_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Connectivity Score",
+          "type": "number"
+        },
+        "mobility_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Mobility Score",
+          "type": "number"
+        }
+      },
+      "required": [
+        "mobility_score",
+        "connectivity_score",
+        "agency_over_flows"
+      ],
+      "title": "PowerGeometryPosition",
+      "type": "object"
+    },
+    "Pre1962Proxy": {
+      "enum": [
+        "braudel_hub",
+        "maddison_gdp",
+        "smil_energy",
+        "tech_diffusion",
+        "trade_diversity"
+      ],
+      "title": "Pre1962Proxy",
+      "type": "string"
+    },
+    "PressureResponse": {
+      "enum": [
+        "none",
+        "absorb",
+        "reform",
+        "restructure",
+        "collapse",
+        "reorganize"
+      ],
+      "title": "PressureResponse",
+      "type": "string"
+    },
+    "Regime": {
+      "enum": [
+        "clear",
+        "complicated",
+        "complex",
+        "chaotic"
+      ],
+      "title": "Regime",
+      "type": "string"
+    },
+    "RelationDirection": {
+      "description": "v0.2 — which endpoint plays the ACTIVE role in the relation named by `kind`.\n\nTHE PROBLEM THIS SOLVES. A `kind` value names a relation but not its\ndirection, so an edge labelled `substrate_provision` between A and B is\nequally readable as \"A provides substrate to B\" and \"A depends on substrate\nfrom B\". Authors split into two coherent, incompatible conventions and the\nKG received the same label pointing opposite ways. A 2026-08-27 corpus audit\nover 420 cards found `substrate_provision` split **199 / 121** (+16\nindeterminate) across 231 source cards, and `parasitic_extraction` split\n**48 / 65** (+3). `adapted_inheritance` (194/134) and `sublimation_coupling`\n(58/58) show the same fracture, so this is a defect CLASS, not two bugs.\n\nTHE SEMANTICS. `relation_direction` names which ENDPOINT is the active\nparty — the machine that *does* the thing `kind` names. It is a property of\nthe RELATION, not of the card the edge happens to be authored on:\n\n    source_to_target — the SOURCE card (the card carrying this edge) is the\n                       active party; `target_id` is the passive party.\n    target_to_source — the TARGET (`target_id`) is the active party; the\n                       card carrying this edge is the passive party.\n\nBecause it is authored-side-independent, correcting a mis-directed edge is\nnow a FIELD WRITE. It never requires relocating the edge to the other card\n— which is what made the 121 legacy `substrate_provision` edges unsweepable\n(relocation can drop a DM card below the §B.3 floor of ≥1 cross-era coupling\nand collides with §12.1.6). **The field, not the authoring convention, is the\nsource of truth for direction.**\n\nNORMATIVE ROLE TABLE. The active party is the grammatical subject of the\nkind's own gloss in `card-authoring-guide.md` §B.3:\n\n| kind                    | §B.3 gloss                                       | ACTIVE party (subject)      | passive party (object)   |\n|-------------------------|--------------------------------------------------|-----------------------------|--------------------------|\n| substrate_provision     | \"older's outputs are foundational substrate\"      | the substrate PROVIDER      | the dependent            |\n| parasitic_extraction    | \"newer extracts older's value flows\"              | the EXTRACTOR               | the extracted-from        |\n| zombie_dependency       | \"newer needs older, older can't reproduce\"        | the DEPENDENT               | the unreproducible antecedent |\n| black_hole_dependency   | \"single-node existential dependency\"              | the DEPENDENT               | the single-node chokepoint |\n| adapted_inheritance     | \"older reterritorializes to serve new era's logic\"| the RETERRITORIALIZING machine | the era-logic beneficiary |\n| hostile_inheritance     | \"older actively blocks/taxes newer\"               | the BLOCKER / taxer         | the blocked               |\n| sublimation_coupling    | \"newer renders older's OPP irrelevant\"            | the machine RENDERING it irrelevant | the sublimated machine |\n| signal_arbitrage        | \"prices against a signal it does not depend on\"    | the ARBITRAGEUR             | the signal's emitter     |\n\nWORKED EXAMPLES — `substrate_provision`:\n\n  * Authored per §B.3 (edge sits on the DEPENDENT and points at the older\n    PROVIDER), e.g. `wikipedia-2001 -> machine:mm-print-culture-1450`.\n    The active party (the provider) is the TARGET, so:\n        relation_direction: target_to_source\n  * Authored the other way (edge sits on the PROVIDER and points at the\n    dependent), e.g.\n    `national-electrical-grid-insull-1882 -> aws-cloud-infrastructure-2006`\n    — \"I provide substrate TO AWS\". The active party (the provider) is the\n    SOURCE, so:\n        relation_direction: source_to_target\n\nWORKED EXAMPLES — `parasitic_extraction` (the active party is the EXTRACTOR,\nwhich the §11.19 definition pins as the NEWER machine):\n\n  * Edge on the newer extractor pointing at the older victim, e.g.\n    `chatgpt-instance-2022 -> newspapers`. Extractor is the SOURCE:\n        relation_direction: source_to_target\n  * Edge on the older victim pointing at the newer extractor, e.g.\n    `bollywood-mumbai-cinema-1913 -> netflix`. Extractor is the TARGET:\n        relation_direction: target_to_source\n\nNote that the two kinds resolve OPPOSITELY under one and the same authoring\nconvention. Take \"the edge sits on the OLDER card\": for\n`substrate_provision` the older card is the provider (active) →\n`source_to_target`; for `parasitic_extraction` the older card is the victim\n(passive) → `target_to_source`. That is exactly why direction cannot be read\noff the authoring position and must be stated.\n\nOPTIONAL BY CONSTRUCTION. Omitting the field is legal and keeps all 420\nv0.1 cards valid; a direction-sensitive `kind` without it emits a soft\n`MachineCardWarning` (never an error).",
+      "enum": [
+        "source_to_target",
+        "target_to_source"
+      ],
+      "title": "RelationDirection",
+      "type": "string"
+    },
+    "RelationType": {
+      "enum": [
+        "symbiotic",
+        "parasitic",
+        "competitive",
+        "neutral"
+      ],
+      "title": "RelationType",
+      "type": "string"
+    },
+    "ScalingState": {
+      "additionalProperties": false,
+      "properties": {
+        "beta_individual": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beta Individual"
+        },
+        "beta_infrastructure": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beta Infrastructure"
+        },
+        "beta_innovation": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beta Innovation"
+        },
+        "beta_socioeconomic": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Beta Socioeconomic"
+        },
+        "canon_flag": {
+          "minLength": 1,
+          "title": "Canon Flag",
+          "type": "string"
+        },
+        "capability_bundle": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capability Bundle"
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta"
+        },
+        "density_frontier": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Density Frontier"
+        },
+        "eci": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eci"
+        },
+        "pre_1962_proxy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pre1962Proxy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "pre_1962_proxy_extension": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pre 1962 Proxy Extension"
+        },
+        "product_basket": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Basket"
+        },
+        "product_diversity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Diversity"
+        },
+        "scaling_era": {
+          "$ref": "#/$defs/Era"
+        },
+        "y0_reference_city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Y0 Reference City"
+        }
+      },
+      "required": [
+        "scaling_era",
+        "canon_flag"
+      ],
+      "title": "ScalingState",
+      "type": "object"
+    },
+    "SecularCyclePhase": {
+      "enum": [
+        "integrative",
+        "disintegrative"
+      ],
+      "title": "SecularCyclePhase",
+      "type": "string"
+    },
+    "SourceCitation": {
+      "additionalProperties": false,
+      "description": "One citation. Provenance fields (WS-P1, 2026-09-08) give it a resolvable\nidentity and a local, content-addressed snapshot so verification is\n*fetch once at authoring time, verify offline forever after*.\n\nAll provenance fields are optional so the pre-WS-P1 corpus stays valid;\nthe authoring guide (§B.4) requires them on every new citation. Field\nsemantics and the snapshot-store layout are in ``docs/PROVENANCE.md``.",
+      "properties": {
+        "archive_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Archive Url"
+        },
+        "author": {
+          "title": "Author",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "confidence_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConfidenceClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "doi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Doi"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "notes_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes Path"
+        },
+        "oldid": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Oldid"
+        },
+        "quoted_span": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quoted Span"
+        },
+        "retrieved": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved"
+        },
+        "snapshot_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot Sha256"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "wiki_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wiki Path"
+        },
+        "work": {
+          "title": "Work",
+          "type": "string"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        }
+      },
+      "required": [
+        "author",
+        "work"
+      ],
+      "title": "SourceCitation",
+      "type": "object"
+    },
+    "SpatialExtent": {
+      "enum": [
+        "city",
+        "city_state",
+        "region",
+        "empire",
+        "continent"
+      ],
+      "title": "SpatialExtent",
+      "type": "string"
+    },
+    "StateVariable": {
+      "additionalProperties": false,
+      "properties": {
+        "canon_flag": {
+          "minLength": 1,
+          "title": "Canon Flag",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "normalization_range": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Normalization Range"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "pearl_rung": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PearlRung"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceCitation"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "time_window": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Time Window"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/StateVariableUnit"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value": {
+          "title": "Value"
+        },
+        "wave_source": {
+          "title": "Wave Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "canon_flag",
+        "sources",
+        "wave_source"
+      ],
+      "title": "StateVariable",
+      "type": "object"
+    },
+    "StateVariableUnit": {
+      "description": "The closed unit vocabulary for `StateVariable.unit` (§9.2 step B).\n\nTwelve tokens, which is the whole vocabulary the corpus was actually using\nonce the author's notes were taken out of the field (step A, 2026-09-10,\n`scripts/migrate_state_variable_units.py`). Every row of\n`STATE_VARIABLE_DOMAINS` is one of these by construction — the table is\ngenerated from `docs/DATA_DICTIONARY.md` and the generator refuses a unit\nthat is not a member — so the dictionary, the domain table and this enum\ncannot drift apart.\n\n`fraction` vs `normalized_index` is the one distinction worth stating: both\nare stored on [0, 1], and the dictionary separates them by whether there is\na named denominator to be a share OF. When in doubt the dictionary entry\nfor the variable decides; an author's own gloss does not.",
+      "enum": [
+        "fraction",
+        "normalized_index",
+        "count",
+        "bits",
+        "years",
+        "erg/s/g",
+        "multiplier",
+        "signed_score",
+        "sigma",
+        "simplex",
+        "bool",
+        "enum"
+      ],
+      "title": "StateVariableUnit",
+      "type": "string"
+    },
+    "SubstrateType": {
+      "enum": [
+        "inanimate",
+        "animate",
+        "cognitive",
+        "social",
+        "semiotic",
+        "corporeal",
+        "incorporeal"
+      ],
+      "title": "SubstrateType",
+      "type": "string"
+    },
+    "SuccessionType": {
+      "enum": [
+        "substitution",
+        "adaptation",
+        "hostile_takeover",
+        "branching",
+        "merger",
+        "vestigial",
+        "crypto_continuation",
+        "de_alignment_reconfig",
+        "proletarianization_terminus"
+      ],
+      "title": "SuccessionType",
+      "type": "string"
+    },
+    "TepParadigm": {
+      "enum": [
+        "pre_tep_commercial",
+        "pre_tep_printing",
+        "pre_tep_atlantic",
+        "tep1_industrial",
+        "tep2_steam_railways",
+        "tep3_steel_electricity",
+        "tep4_oil_auto",
+        "tep5_ict",
+        "tep6_ai_biotech"
+      ],
+      "title": "TepParadigm",
+      "type": "string"
+    },
+    "TepPeriod": {
+      "enum": [
+        "installation",
+        "deployment"
+      ],
+      "title": "TepPeriod",
+      "type": "string"
+    },
+    "TepPhase": {
+      "enum": [
+        "irruption",
+        "frenzy",
+        "turning_point",
+        "synergy",
+        "maturity"
+      ],
+      "title": "TepPhase",
+      "type": "string"
+    },
+    "Throughput": {
+      "additionalProperties": false,
+      "properties": {
+        "canon_flag": {
+          "minLength": 1,
+          "title": "Canon Flag",
+          "type": "string"
+        },
+        "commodity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Commodity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "control_actor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Control Actor"
+        },
+        "delanda_flow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DelandaFlow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "destination_node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Destination Node"
+        },
+        "directionality": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Directionality"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "energy_rate_density": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Energy Rate Density"
+        },
+        "eroi": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Eroi"
+        },
+        "flow_type": {
+          "$ref": "#/$defs/FlowType"
+        },
+        "is_blocked": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Is Blocked"
+        },
+        "is_flow": {
+          "default": false,
+          "title": "Is Flow",
+          "type": "boolean"
+        },
+        "latency": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency"
+        },
+        "materiality": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Materiality"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "origin_node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin Node"
+        },
+        "programmer_machine_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Programmer Machine Id"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/SourceCitation"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "temporal_signature": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temporal Signature"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "volume": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Volume"
+        },
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Year"
+        }
+      },
+      "required": [
+        "name",
+        "flow_type",
+        "canon_flag",
+        "sources"
+      ],
+      "title": "Throughput",
+      "type": "object"
+    },
+    "ToolSetGeneration": {
+      "additionalProperties": false,
+      "properties": {
+        "era": {
+          "$ref": "#/$defs/Era"
+        },
+        "generation_id": {
+          "title": "Generation Id",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tools",
+          "type": "array"
+        },
+        "year_range": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Year Range",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generation_id",
+        "year_range",
+        "tools",
+        "era"
+      ],
+      "title": "ToolSetGeneration",
+      "type": "object"
+    },
+    "TransitionPathway": {
+      "enum": [
+        "transformation",
+        "reconfiguration",
+        "technological_substitution",
+        "de_alignment_re_alignment",
+        "substrate_jump"
+      ],
+      "title": "TransitionPathway",
+      "type": "string"
+    },
+    "TypologyBreakPattern": {
+      "enum": [
+        "substrate_replacement",
+        "substrate_addition",
+        "input_set_replacement",
+        "output_category_replacement",
+        "coupling_typology_shift",
+        "operational_grammar_collapse"
+      ],
+      "title": "TypologyBreakPattern",
+      "type": "string"
+    },
+    "WallersteinPosition": {
+      "enum": [
+        "core",
+        "semi_periphery",
+        "periphery",
+        "contested"
+      ],
+      "title": "WallersteinPosition",
+      "type": "string"
+    },
+    "WorldMachinePhase": {
+      "enum": [
+        "dawn",
+        "day",
+        "dusk",
+        "gramsci_gap"
+      ],
+      "title": "WorldMachinePhase",
+      "type": "string"
+    }
+  },
+  "$id": "https://prime-radiant.invalid/schema/machine-card.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Top-level Machine card. Discriminators is_place / is_path gate §7 / §8 fields.",
+  "properties": {
+    "actant_type": {
+      "$ref": "#/$defs/ActantType"
+    },
+    "aps_export_orientation": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Aps Export Orientation"
+    },
+    "artifact_type_in_2026": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ArtifactTypeIn2026"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "bidirectional": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bidirectional"
+    },
+    "black_box_depth": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Black Box Depth"
+    },
+    "business_services_share": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Business Services Share"
+    },
+    "canon_flag": {
+      "minLength": 1,
+      "title": "Canon Flag",
+      "type": "string"
+    },
+    "class_card": {
+      "default": true,
+      "title": "Class Card",
+      "type": "boolean"
+    },
+    "class_parent_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Class Parent Id"
+    },
+    "collapse_mode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/CollapseMode"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "command_function_density": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Command Function Density"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Confidence"
+    },
+    "contained_machine_ids": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Contained Machine Ids"
+    },
+    "couplings": {
+      "items": {
+        "$ref": "#/$defs/Coupling"
+      },
+      "title": "Couplings",
+      "type": "array"
+    },
+    "cross_era_couplings": {
+      "items": {
+        "$ref": "#/$defs/CrossEraCoupling"
+      },
+      "title": "Cross Era Couplings",
+      "type": "array"
+    },
+    "delanda_coding": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Delanda Coding"
+    },
+    "delanda_territorialization": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Delanda Territorialization"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "dm_current": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DMFourCurrent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "dormancy_period_years": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Dormancy Period Years"
+    },
+    "double_click_error": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Double Click Error"
+    },
+    "dynamics_model": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DynamicsModel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "expulsion_index_city": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Expulsion Index City"
+    },
+    "financial_services_share": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Financial Services Share"
+    },
+    "flow_aggregation_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FlowAggregationLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "flows_in": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Flows In"
+    },
+    "flows_out": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Flows Out"
+    },
+    "gawc_tier": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GaWCTier"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "geels_level": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GeelsLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "graph_emb": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Graph Emb"
+    },
+    "gravitational_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GravitationalType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "gravitational_weight": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Gravitational Weight"
+    },
+    "has_interiority": {
+      "title": "Has Interiority",
+      "type": "boolean"
+    },
+    "headquarters_count": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Headquarters Count"
+    },
+    "heavy_or_light": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/HeavyOrLight"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "identity_lineage_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Identity Lineage Id"
+    },
+    "inputs": {
+      "items": {
+        "$ref": "#/$defs/Throughput"
+      },
+      "minItems": 1,
+      "title": "Inputs",
+      "type": "array"
+    },
+    "is_path": {
+      "default": false,
+      "title": "Is Path",
+      "type": "boolean"
+    },
+    "is_place": {
+      "default": false,
+      "title": "Is Place",
+      "type": "boolean"
+    },
+    "jurisdiction_splits": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/JurisdictionSplit"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Jurisdiction Splits"
+    },
+    "kondratiev_phase": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/KondratievPhase"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "kondratiev_wave": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/KondratievWave"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "labour_polarization_index": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Labour Polarization Index"
+    },
+    "landscape_pressure": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/LandscapePressure"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Landscape Pressure"
+    },
+    "lat": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lat"
+    },
+    "lifecycle_status": {
+      "$ref": "#/$defs/LifecycleStatus"
+    },
+    "lineage_substrate": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LineageSubstrate"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "local_time_rate": {
+      "anyOf": [
+        {
+          "maximum": 10.0,
+          "minimum": 0.1,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Local Time Rate"
+    },
+    "lon": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lon"
+    },
+    "machine_lifespan": {
+      "maximum": 100000,
+      "minimum": 1,
+      "title": "Machine Lifespan",
+      "type": "integer"
+    },
+    "machine_type": {
+      "$ref": "#/$defs/MachineType"
+    },
+    "mode_set": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/ModeCode"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Mode Set"
+    },
+    "motor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Motor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "motor_secondary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Motor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "network_centrality": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Network Centrality"
+    },
+    "notable_instances": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/InstanceRef"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notable Instances"
+    },
+    "opp_strength": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Opp Strength"
+    },
+    "organizational_history": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/OrganizationalForm"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Organizational History"
+    },
+    "outputs": {
+      "items": {
+        "$ref": "#/$defs/Throughput"
+      },
+      "minItems": 1,
+      "title": "Outputs",
+      "type": "array"
+    },
+    "pace_layer": {
+      "$ref": "#/$defs/PaceLayer"
+    },
+    "parent_machine": {
+      "$ref": "#/$defs/Era"
+    },
+    "path_mediation_kind": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PathMediationKind"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "path_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PathType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "phase_in_parent": {
+      "$ref": "#/$defs/Phase"
+    },
+    "phase_snapshots": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/MachineSnapshot"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Phase Snapshots"
+    },
+    "place_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Place Id"
+    },
+    "place_subtype": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlaceSubtype"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "plasticity": {
+      "$ref": "#/$defs/PlasticityType"
+    },
+    "power_geometry_position": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PowerGeometryPosition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "preceded_by": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preceded By"
+    },
+    "pressure_response": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PressureResponse"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "programmer_machine_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Programmer Machine Id"
+    },
+    "proletarianization_risk": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proletarianization Risk"
+    },
+    "purification_index": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Purification Index"
+    },
+    "regime": {
+      "$ref": "#/$defs/Regime"
+    },
+    "relation_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RelationType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "scaling_state": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScalingState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "schema_version": {
+      "default": "v0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "secular_cycle_phase": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SecularCyclePhase"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "semantic_emb": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Semantic Emb"
+    },
+    "source_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Id"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceCitation"
+      },
+      "minItems": 1,
+      "title": "Sources",
+      "type": "array"
+    },
+    "spatial_extent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SpatialExtent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "state_emb": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "State Emb"
+    },
+    "state_variables": {
+      "items": {
+        "$ref": "#/$defs/StateVariable"
+      },
+      "minItems": 1,
+      "title": "State Variables",
+      "type": "array"
+    },
+    "stories_so_far": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stories So Far"
+    },
+    "substrate": {
+      "items": {
+        "$ref": "#/$defs/SubstrateType"
+      },
+      "minItems": 1,
+      "title": "Substrate",
+      "type": "array"
+    },
+    "succession_date_range": {
+      "anyOf": [
+        {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Succession Date Range"
+    },
+    "succession_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SuccessionType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "successor_of": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Successor Of"
+    },
+    "t_active_end": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T Active End"
+    },
+    "t_active_start": {
+      "title": "T Active Start",
+      "type": "integer"
+    },
+    "t_emerge": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "T Emerge"
+    },
+    "target": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target"
+    },
+    "target_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Id"
+    },
+    "temporal_rate": {
+      "anyOf": [
+        {
+          "maximum": 100000.0,
+          "minimum": 0.001,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Temporal Rate"
+    },
+    "tep_paradigm_contested": {
+      "default": false,
+      "title": "Tep Paradigm Contested",
+      "type": "boolean"
+    },
+    "tep_paradigm_primary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TepParadigm"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tep_paradigm_secondary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TepParadigm"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tep_period": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TepPeriod"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tep_phase": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TepPhase"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "tool_set_generations": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/ToolSetGeneration"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tool Set Generations"
+    },
+    "transition_pathway": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TransitionPathway"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "typology_break_pattern": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/TypologyBreakPattern"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Typology Break Pattern"
+    },
+    "wallerstein_position_functional": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WallersteinPosition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "wallerstein_position_geographic": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WallersteinPosition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "wallerstein_position_trajectory": {
+      "anyOf": [
+        {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "$ref": "#/$defs/WallersteinPosition"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wallerstein Position Trajectory"
+    },
+    "wave_source": {
+      "title": "Wave Source",
+      "type": "string"
+    },
+    "world_machine_phase": {
+      "$ref": "#/$defs/WorldMachinePhase"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "description",
+    "lifecycle_status",
+    "wave_source",
+    "canon_flag",
+    "sources",
+    "machine_type",
+    "substrate",
+    "plasticity",
+    "has_interiority",
+    "actant_type",
+    "parent_machine",
+    "phase_in_parent",
+    "world_machine_phase",
+    "pace_layer",
+    "regime",
+    "machine_lifespan",
+    "t_active_start",
+    "inputs",
+    "outputs",
+    "state_variables"
+  ],
+  "title": "Machine",
+  "type": "object"
+}
