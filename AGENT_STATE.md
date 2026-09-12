@@ -13,13 +13,22 @@ No push, no merge, no touching main.
 - Sibling era/window spot-check run against disk: the brief's pre-flighted list is accurate.
 
 ## 3. IN PROGRESS
-- Nothing uncommitted.
+- **Wave 1 dispatched** (2 concurrent Sonnet authors via the Agent tool, `model: sonnet`, no
+  worktree isolation, writing into this worktree):
+  - `machine:five-eyes-anglo-intelligence-1946` -> `data/01_raw/cards/five-eyes-anglo-intelligence-1946.yaml`
+  - `machine:kgb-fsb-svr-russian-intelligence-class` -> `data/01_raw/cards/kgb-fsb-svr-russian-intelligence-class.yaml`
+  Authors do NOT commit; the supervisor gates and commits each card as it lands.
+  On resume after a kill: a card file present but uncommitted must be gated and committed; a card
+  file absent must be re-dispatched FRESH (never trust a dead author's partial draft). Orphan
+  content-addressed snapshots under `data/02_intermediate/source_snapshots/` are safe to keep —
+  re-pinning reuses them.
 
 ## 4. NEXT (in order)
-1. Wave 1 (2 concurrent Sonnet authors, no worktree isolation, absolute path
-   `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/.claude/worktrees/agent-aa2f73bfa66f900f9`):
-   `machine:five-eyes-anglo-intelligence-1946` (FIRST) + `machine:kgb-fsb-svr-russian-intelligence-class`.
-2. Gate + commit each card separately, hooks ON, subject date = card `t_active_start`.
+1. Gate + commit each wave-1 card separately, hooks ON, subject date = the card's
+   `t_active_start` (1946 for five-eyes, 1917 for the KGB class).
+2. Stage snapshots and aliases WITH the card (pre-commit stash hazard):
+   `scripts/bootstrap_aliases.py` first, then add
+   `data/02_intermediate/source_snapshots/` + `conf/base/aliases/` in the same commit.
 3. Wave 2: `machine:mossad-aman-shin-bet-israeli-intelligence-class` +
    `machine:isi-pakistani-intelligence-1948`.
 4. Wave 3: `machine:raw-india-research-analysis-1968` (LAST; reuses ISI's pinned sources).
