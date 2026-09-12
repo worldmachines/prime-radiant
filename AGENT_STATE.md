@@ -6,21 +6,41 @@ Worktree: `/Users/aneeshsathe/Code/worldmachines-related/prime-radiant/.claude/w
 Branch: `worktree-agent-ad8ad9cf419e1b721`, base `fabfac9` (corpus 479).
 
 ## DONE
-- (nothing yet — orientation reads complete: 3aj/3x/3ai briefs, meta-supervisor prompt + Live
-  patches, card-authoring-guide, HANDOFF_2026-09-10 tail, COMMON.md §3, 3.ai surfaces section)
+- Orientation reads complete (3aj/3x/3ai briefs, meta-supervisor prompt + Live patches,
+  card-authoring-guide, HANDOFF_2026-09-10 tail, COMMON.md §3, 3.ai surfaces section).
+- Pre-session baselines measured in THIS worktree: full suite credentials-blanked
+  **1867 passed / 3 skipped / 1 xfailed (273 s)**; `gate_cards.py --all` PASS at 479
+  (**0 hard / 397 waived / 240 soft**).
+- Card 1 `bipm-weights-measures-paris-1875` (MM instance, 1875-live, 1522 lines) — committed here.
+- Card 2 `iso-international-standards-1947` (MM instance, 1947-live, 1628 lines) — committed next.
+- Gate on both: round-trip OK, `gate_cards.py` 0 hard / 0 soft, `--verify` **45/45** spans,
+  `bootstrap_aliases.py` clean, `test_ingest_e2e` + `test_slugify_properties` 19 passed,
+  `uvx pre-commit` all Passed.
 
 ## IN PROGRESS
-- Nothing uncommitted.
+- Nothing uncommitted beyond the card being committed in this same commit.
 
 ## NEXT
-1. Wave 1: dispatch Sonnet authors for `bipm-weights-measures-paris-1875` and
-   `iso-international-standards-1947` (<=2 concurrent, no worktree isolation).
-2. Gate + commit each card (round-trip, `gate_cards.py`, PIN GATE, `bootstrap_aliases.py`,
+1. Wave 2: dispatch `ieee-electrical-electronics-standards-1963` + `bletchley-park-cryptanalysis-1939`
+   (see scratchpad `3aj/DISPATCH-NOTES.md` for the per-card task blocks and steering).
+2. Gate + commit each (round-trip, `gate_cards.py`, PIN GATE, `bootstrap_aliases.py`,
    `test_ingest_e2e` + `test_slugify_properties`, `uvx pre-commit run --files ...`), hooks ON.
-3. Wave 2: `ieee-electrical-electronics-standards-1963` + `bletchley-park-cryptanalysis-1939`.
-4. Wave 3: `diffie-hellman-rsa-public-key-1976` (DM - needs >=1 cross-era coupling to an MM card).
-5. Close-out commit: STATUS.md §1.7.l -> 15/15, PROGRESS.md 3.aj row, v0.2-surfaces 3.aj section,
-   delete this file. Full suite credentials-blanked first (>=1865 passed).
+3. Wave 3: `diffie-hellman-rsa-public-key-1976` (DM - needs >=1 cross-era coupling to an MM card).
+4. Close-out commit: STATUS.md §1.7.l -> 15/15, PROGRESS.md 3.aj row, v0.2-surfaces 3.aj section,
+   delete this file. Full suite credentials-blanked first (>=1865 passed; baseline here 1867/3/1).
+
+## SURFACES SO FAR (for the close-out v0.2 section)
+- `phase_snapshots` 2-4 soft ceiling tripped AGAIN: BIPM 5, ISO 5 (3.ai already logged Timbuktu 5
+  and OED 5 -> this is now 4 cards in 2 sessions).
+- `Commodity` enum gap: BIPM 3 tags, ISO 2 tags (14th consecutive session).
+- `Substrate.institutional` gap: BIPM 1, ISO 1.
+- MM `regime` splits from the `complicated` default for a SECOND cluster card: ISO takes `complex`
+  with an argued comment citing the OED precedent (OED did the same in 3.ai) -> 3.ag's
+  "MM = (pull, complicated)" type-signature claim needs qualifying for consensus-document machines.
+- BIPM: pinned sources place the BIPM at Saint-Cloud / Pavillon de Breteuil, not Sevres as the brief
+  says; author carried the discrepancy honestly in the card rather than silently correcting.
+- ISO: its main Wikipedia source self-contradicts on member count (170 infobox vs 175 body) and an
+  Intermodal-container sentence appears to conflate ISO with the IMO; both carried honestly.
 
 ## HOW TO RESUME
 - `cd` to the worktree path above; `git log --oneline` to see which cards are committed.
