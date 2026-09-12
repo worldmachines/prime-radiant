@@ -1,0 +1,1303 @@
+# Machine Card — Section 702 of FISA: the US statutory foreign-intelligence
+#   surveillance-targeting programme, 2008-2026 (DEAD)
+# Bucket: Phase 1 session 3.al, cluster continuing 3.ak's surveillance/security-institutions work.
+# Schema: src/prime_radiant/schema.py (v0.2)
+# Instance card: true (one named statute-and-certification apparatus) | parent_machine: DM |
+#   class_card: false, class_parent_id: null — no "statutory foreign-intelligence targeting
+#   authority" class card exists on disk (§12.1.12, relaxed 2026-09-10); authored as a singular
+#   instance, not a type.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B (all subsections),
+#   §C.1, §B.14, §F, §G read in full before writing.
+# Structural models read in full: data/01_raw/cards/five-eyes-anglo-intelligence-1946.yaml
+#   (nearest in subject — the SIGINT alliance of which NSA is one member; MM, not DM, so its own
+#   intra/cross split does NOT transfer here) and data/01_raw/cards/eu-gdpr-regulatory-apparatus-
+#   2018.yaml (nearest in SHAPE — a DM instance/class card for a statutory-regulatory apparatus,
+#   and this card's own counter-machine via Schrems II).
+#
+# ERA / SHAPE DECISION: DM instance (parent_machine: DM), argued from the machine's own form —
+#   a STATUTE with a sunset clause, an annual executive certification cycle, and a dedicated
+#   Article-I-adjacent court (FISC) reviewing targeting/minimisation PROCEDURES rather than
+#   individual warrants — a DM-Day legal-institutional machine that legislates and re-legislates
+#   itself on a short cycle (5-year, then 6-year, then 2-year reauthorisation windows), not an
+#   MM-style permanent bureaucratic organ. `class_card: false` per the relaxed 2026-09-10 rule:
+#   this is one named statutory programme, not a class of such programmes, and no class card
+#   exists on disk to point at.
+#
+# *** MAJOR FINDING — READ BEFORE TRUSTING THE DISPATCH BRIEF'S "2008-live" WINDOW ***
+#   The dispatch brief's one-line orientation states "Window: 2008-live" and is explicitly NOT a
+#   citable source. The pinned FISA Amendments Act of 2008 Wikipedia snapshot (oldid 1368859389,
+#   retrieved 2026-09-12 — the same day this card is authored) carries, as the final two entries
+#   of its own "Legislative history" section: [CANON] "April 20, 2024: President Joe Biden signed
+#   H.R. 7888 which reauthorizes Section 702 for 2 years." [FISA Amendments Act of 2008,
+#   Wikipedia, retrieved 2026-09-12] immediately followed by [CANON] "June 12, 2026: Section 702
+#   expired without being reauthorized." [FISA Amendments Act of 2008, Wikipedia, retrieved
+#   2026-09-12] This is independently corroborated by a wholly separate article's own 2026
+#   content on the machine's own EO 14086/DPRC extension (see COUPLING DECLINED / Tensions below)
+#   — two independently-fetched sources converge on the same live 2026 political moment, which is
+#   this card's own positive evidence the entries are deliberate current-events content in this
+#   corpus's own timeline rather than vandalism. This card therefore sets `t_active_end: 2026`,
+#   NOT null, and `machine_lifespan: 18` (2026-2008), honestly, per the 2026-09-10 floor patch's
+#   own "never round a lifespan to clear a floor" instruction read in its complementary direction
+#   — never round a genuinely dead machine UP to "live" because a dispatch brief's own orientation
+#   line said so. This is flagged prominently in this session's own reply to the supervisor.
+#   NOTE ON THE DATE ITSELF: a strict "2 years from April 20, 2024" reading would put expiry at
+#   April 20, 2026, roughly seven weeks before the pinned June 12, 2026 date. This card does NOT
+#   resolve that gap by editing the sourced date to match the arithmetic; it carries the pinned
+#   June 12, 2026 date as authoritative and offers, as [EXTRAP] structural context only, the
+#   Protect America Act of 2007's own documented "continuation of existing orders" mechanic
+#   (certifications already in force continue "until the [FISC] issues an order with respect to
+#   that certification" — see PRECURSOR below) as a plausible, NOT confirmed-for-this-cycle,
+#   explanation for why an operational cessation date can postdate a bare legislative
+#   reauthorisation span. See PHASE FIVE below.
+#
+# SOURCING NOTE: sixteen sources fetched and snapshotted for this card (nine of them already on
+#   disk from a previous, killed attempt at this same card — `scripts/snapshot_sources.py` is
+#   content-addressed and idempotent, so re-verifying an existing snapshot's sha256 rather than
+#   re-fetching is the correct move and is what this session did). All Wikipedia sources pinned
+#   with oldid + snapshot_sha256; one (EFF's case page for United States v. Hasbajrami, which has
+#   no dedicated Wikipedia article) pinned by URL + snapshot_sha256 only, no oldid, per the
+#   guide's "no oldid for a non-Wikipedia source" convention.
+#
+# ENUM / SCHEMA GAPS HIT THIS SESSION (report once, per the dispatch brief's own instruction):
+#   `Commodity` has no member for classified intelligence product, raw signals traffic, or
+#   classified budget appropriations — every such input/output below sets `commodity: null` with
+#   an inline `[STUB-commodity-enum-gap]` note, per the identical workaround 3.ak's five sibling
+#   cards used. `SubstrateType.institutional` remains missing from the enum; `social` is used as
+#   the live-patched proxy, tagged `[STUB-substrate-enum-gap]`.
+#
+# Authored: 2026-09-12
+
+# ---- §3.1 identity / metadata ----
+id: machine:us-nsa-section-702-surveillance-2008
+name: "Section 702 of FISA (US statutory foreign-intelligence surveillance-targeting programme, 2008-2026, DEAD)"
+
+description: |
+  DISTINCT FROM machine:five-eyes-anglo-intelligence-1946 [MM, on disk]: Five Eyes is a
+  multilateral SIGINT-SHARING ALLIANCE among five sovereign agencies, governed by a still
+  partly-classified 1946 executive agreement with no sunset clause, no reauthorisation politics,
+  and no reviewing court. This machine is the opposite shape on every one of those axes: ONE
+  country's DOMESTIC statute, with a named court (the FISC) reviewing annual executive
+  certifications, a hard sunset clause written into its own text, and a reauthorisation fight
+  every few years that this card's own PHASE FIVE shows it eventually lost. Five Eyes' own PRISM
+  throughput is downstream of, and legally authorised BY, this machine — [CANON] "PRISM collects
+  stored internet communications based on demands made to internet companies such as Google and
+  Apple under Section 702 of the FISA Amendments Act of 2008 to turn over any data that match
+  court-approved search terms." [PRISM, Wikipedia, retrieved 2026-09-12] — this machine is the
+  legal-institutional MACHINE that makes PRISM and Upstream possible, not a sharing arrangement
+  that happens to use them. Five Eyes' own card already carries a `hostile_inheritance` cross-era
+  coupling naming this exact PRISM/Section-702 directive mechanism against
+  machine:meta-social-media-platform-2004; this card's OWN couplings below to Meta and to Google
+  are deliberately differentiated (see DECLINED / DIFFERENTIATED COUPLINGS) rather than re-filing
+  the identical fact under a new id.
+
+  DISTINCT FROM machine:eu-gdpr-regulatory-apparatus-2018 [DM, on disk]: this machine's own
+  legitimacy runs through a SECRET court (the FISC, whose opinions were entirely classified until
+  the 2013 disclosures forced partial declassification) and EXECUTIVE CERTIFICATION (the Attorney
+  General and Director of National Intelligence jointly authorising annual programmatic
+  certifications, reviewed by the FISC for the LAWFULNESS OF THE PROCEDURE rather than for
+  probable cause against any named target). GDPR's own legitimacy runs through PUBLIC adequacy
+  decisions, published DPA enforcement actions, and litigable INDIVIDUAL rights (access,
+  erasure, portability) enforceable by any EU data subject in an open court. The two machines are
+  each other's clearest counter-machine in this corpus: GDPR's own Schrems II ruling struck down
+  the EU-US Privacy Shield specifically because this machine's own targeting and minimisation
+  procedures gave EU data subjects no independent, effective remedy — [CANON] "The EU–US Privacy
+  Shield for data sharing was struck down by the European Court of Justice on the grounds it did
+  not provide adequate protections to EU citizens from government surveillance." [EU-US Privacy
+  Shield, Wikipedia, retrieved 2026-09-12] — and this machine's own executive branch then built,
+  specifically to answer that ruling, an extrajudicial tribunal (the Data Protection Review
+  Court) that is itself NOT an Article III court and reports, per its own governing order, to the
+  ODNI's Civil Liberties Protection Officer rather than to any judiciary. See the intra-era
+  `undermines_adequacy_of` coupling below for the differentiated substance (the CERTIFICATION
+  MECHANISM itself, not the alliance's collection posture in general, which Five Eyes' own card
+  already carries).
+
+  DISTINCT FROM machine:mss-china-state-security-1983 [DM, session sibling, NOT on disk]: this
+  machine operates through a PUBLISHED statute (50 U.S.C. § 1881a, an Act of Congress with a
+  public legislative history, floor votes, and a codified text any lawyer can read) reviewed by a
+  standing, judicially-staffed court applying a named legal doctrine (the "special-needs"
+  exception to the Fourth Amendment's warrant clause) and bounded by an explicit, repeatedly-
+  litigated sunset clause that this card's own PHASE FIVE shows actually bit. A single-party
+  state security ministry's domestic-surveillance authority characteristically has none of these
+  features: no equivalent reviewing court independent of the security apparatus itself, no
+  published statute subject to floor amendment, and no sunset clause a legislature can simply
+  decline to renew. This machine's own institutional design — public statute, reviewing court,
+  sunset clause — is precisely what makes its own 2026 non-reauthorisation a LEGIBLE, documented
+  event rather than an internal administrative decision invisible to outside observers.
+
+  WHAT THIS MACHINE IS. Section 702 of the Foreign Intelligence Surveillance Act (FISA), enacted
+  as Title VII of the FISA Amendments Act of 2008 (Public Law 110-261, "FAA"), is the STATUTORY
+  PROGRAMME under which the US Attorney General and the Director of National Intelligence (DNI)
+  jointly authorise, for renewable one-year periods, the targeting of non-US persons reasonably
+  believed to be located outside the United States, for the purpose of acquiring foreign
+  intelligence information — compelling US electronic-communication service providers to assist.
+  [CANON] "Section 702 permits the Attorney General and the Director of National Intelligence to
+  jointly authorize targeting of non-US persons reasonably believed to be located outside the
+  United States." [FISA Amendments Act of 2008, Wikipedia, retrieved 2026-09-12] The statutory
+  language itself, quoted directly from the case record: [CANON] "the Attorney General and
+  Director of National Intelligence ('DNI') may 'authorize jointly, for a period of up to one
+  year... the targeting of persons reasonably believed to be located outside the United States to
+  acquire foreign intelligence information.' 50 U.S.C. § 1881(a)." [Clapper v. Amnesty
+  International USA, Wikipedia, retrieved 2026-09-12] Unlike the pre-2008 FISA regime, no
+  individual warrant naming a specific target is required; the FISC instead reviews the
+  government's TARGETING and MINIMISATION PROCEDURES as a category, in an annual order good for
+  one year. [CANON] "Under section 702, the target must be a foreigner 'reasonably believed' to
+  be outside the United States, and the court must approve the targeting procedures in an order
+  good for one year. But a warrant for each target would thus no longer be required." [Foreign
+  Intelligence Surveillance Court, Wikipedia, retrieved 2026-09-12] This card is about that
+  LEGAL-INSTITUTIONAL MACHINE — the statute, the certification cycle, the FISC's reviewing role,
+  and the reauthorisation politics that eventually killed it — not about any one collection tool.
+  PRISM (provider-compelled downstream collection) and Upstream (backbone interception) are
+  carried in `notable_instances` below, as are the successive reauthorisations.
+
+  THE FOUR STATUTORY LIMITS (§702(b)). [CANON] "an acquisition: May not intentionally target any
+  person known at the time of acquisition to be located in the United States; May not
+  intentionally target a person reasonably believed to be located outside the United States if
+  the purpose of such acquisition is to target a particular, known person reasonably believed to
+  be in the United States; May not intentionally target a U.S. person reasonably believed to be
+  located outside the United States; May not intentionally acquire any communication as to which
+  the sender and all intended recipients are known at the time of the acquisition to be located
+  in the United States; Must be conducted in a manner consistent with the Fourth Amendment to the
+  United States Constitution." [FISA Amendments Act of 2008, Wikipedia, retrieved 2026-09-12]
+  None of these limits forbids the INCIDENTAL collection of a US person's communications when
+  that person communicates with a targeted non-US person abroad: [CANON] "This does not mean the
+  communications of US persons can not be collected, as they are subject to what is known as
+  incidental collection under some circumstances, such as when they communicate with non-US
+  persons who are the targets of the collection." [FISA Amendments Act of 2008, Wikipedia,
+  retrieved 2026-09-12] This single sentence is the statutory root of every dispute this card
+  carries below.
+
+  THE "SPECIAL NEEDS" DOCTRINE AND THE FOURTH AMENDMENT. The machine's own claim to Fourth
+  Amendment consistency (the fourth statutory limit above) rests on an extension, by the FISA
+  Court of Review, of an exception originally developed for drug-testing and railway-safety
+  cases: [CANON] "The U.S. Foreign Intelligence Surveillance Court of Review concluded on August
+  22, 2008, in the case In re Directives [redacted text] Pursuant to Section 105B of the Foreign
+  Intelligence Surveillance Act, that the 'special-needs' doctrine applied by analogy to justify a
+  foreign intelligence exception to the warrant requirement for surveillance undertaken for
+  national security purposes and directed at a foreign power or an agent of a foreign power
+  reasonably believed to be located outside the U.S." [Foreign Intelligence Surveillance Court,
+  Wikipedia, retrieved 2026-09-12] This ruling — issued nineteen days before this machine's own
+  formal enactment — is this card's own basis for the `adapted_inheritance` cross-era coupling to
+  machine:us-constitutional-convention-1787 below: an individualised, probable-cause warrant
+  doctrine reterritorialised by analogy to license programmatic, category-level authorisation.
+
+  PRECURSOR: THE PROTECT AMERICA ACT OF 2007. This machine's own statutory root predates its own
+  `t_active_start`. [CANON] "Effective / August 5, 2007" [Protect America Act of 2007, Wikipedia,
+  retrieved 2026-09-12] provided a temporary bridge authority with its own explicit sunset:
+  [CANON] "In the strict sense, the PAA-2008 expired on February 17, 2008, due to the sunset
+  provision, but for purposes of practical application, the Protect America Act of 2007 remains
+  functional as part of the 'FISA Amendments Act of 2008'." [Protect America Act of 2007,
+  Wikipedia, retrieved 2026-09-12] The Protect America Act's own certification-continuation
+  mechanic — existing authorisations remaining in force pending FISC review of a replacement
+  certification rather than lapsing instantly at the sunset date — is this card's own [EXTRAP]
+  structural analogy for the April-vs-June 2026 gap noted in the MAJOR FINDING above; it is NOT
+  asserted as confirmed for the 2024-2026 cycle specifically, only as a documented precedent for
+  how this machine's own statutory family has handled sunset dates before.
+
+  PHASE ONE — ENACTMENT (2007-2008). Title VII of FISA, containing this machine's own core text,
+  was added by the FAA: [CANON] "The FISA Amendments Act also added a new Title VII to FISA which
+  contained provisions similar, but not identical to, provisions in the Protect America Act of
+  2007 which had expired earlier in 2008." [FISA Amendments Act of 2008, Wikipedia, retrieved
+  2026-09-12] Passage and signing are independently and precisely dated: [CANON] "June 20, 2008:
+  Passed the U.S. House of Representatives, by a 293 to 129 vote." [FISA Amendments Act of 2008,
+  Wikipedia, retrieved 2026-09-12] [CANON] "July 10, 2008: President George W. Bush signed the
+  bill into law." [FISA Amendments Act of 2008, Wikipedia, retrieved 2026-09-12] The Act also
+  granted retroactive civil immunity to telecommunications carriers for their prior cooperation
+  with warrantless surveillance: [CANON] "Release from liability.—No cause of action shall lie
+  in any court against any electronic communication service provider for providing any
+  information, facilities, or assistance in accordance with [an order/request/directive issued by
+  the Attorney General or the Director of National Intelligence]" [FISA Amendments Act of 2008,
+  Wikipedia, retrieved 2026-09-12] — the immunity-and-compulsion pairing this card's own
+  `compels_and_indemnifies` couplings to Meta and Google below are built on. The ACLU challenged
+  the Act the same day it was signed; see PHASE TWO.
+
+  PHASE TWO — PRE-DISCLOSURE OPERATION AND THE STANDING BARRIER (2008-2013). PRISM went
+  operational under this machine's authority within a year of enactment, onboarding major US
+  providers on a staggered timetable: [CANON] "The documents identified several technology
+  companies as participants in the PRISM program, including Microsoft in 2007, Yahoo! in 2008,
+  Google in 2009, Facebook in 2009, Paltalk in 2009, YouTube in 2010, AOL in 2011, Skype in 2011
+  and Apple in 2012." [PRISM, Wikipedia, retrieved 2026-09-12] The mechanism, independently
+  documented: [CANON] "The actual collection process is done by the Data Intercept Technology
+  Unit (DITU) of the FBI, which on behalf of the NSA sends the selectors to the U.S. internet
+  service providers, which were previously served with a Section 702 Directive. Under this
+  directive, the provider is legally obliged to hand over (to DITU) all communications to or from
+  the selectors provided by the government." [PRISM, Wikipedia, retrieved 2026-09-12] The
+  authority was renewed without substantive change five years into its own life: [CANON]
+  "December 28, 2012: By a vote of 73 to 23, the U.S. Senate voted to extend the FISA Amendments
+  Act for five years until December 31, 2017" [FISA Amendments Act of 2008, Wikipedia, retrieved
+  2026-09-12]. The ACLU's own founding-day challenge was decided in this window on STANDING
+  grounds, without reaching the underlying Fourth Amendment question: [CANON] "Respondents
+  cannot manufacture standing merely by inflicting harm on themselves based on their fears of
+  hypothetical future harm that is not certainly impending," Justice Samuel Alito wrote in the
+  majority opinion." [Clapper v. Amnesty International USA, Wikipedia, retrieved 2026-09-12] —
+  this ruling is this card's own basis for the `heretic_incubation`-adjacent legitimacy problem
+  named in Tensions below: no US person could ever prove standing to challenge the statute
+  because the government would not disclose who had been surveilled under it, a barrier that
+  outlasted the statute itself.
+
+  PHASE THREE — SNOWDEN, WIKIMEDIA, AND THE 2015-2018 REFORM CYCLE (2013-2018). Edward Snowden's
+  June 2013 disclosures made this machine's own operational mechanics public for the first time:
+  [CANON] "The FISA Amendments Act of 2008... has been used as the legal basis for surveillance
+  programs disclosed by Edward Snowden in 2013, including PRISM." [FISA Amendments Act of 2008,
+  Wikipedia, retrieved 2026-09-12] Upstream collection — backbone interception distinct from
+  PRISM's provider-compelled downstream model — was disclosed alongside it: [CANON] "Upstream
+  collection is a term used by the National Security Agency (NSA) of the United States for
+  intercepting telephone and Internet traffic from the Internet backbone, meaning major Internet
+  cables and switches, both domestic and foreign." [Upstream collection, Wikipedia, retrieved
+  2026-09-12] Its documented scale, from the FISC's own 2011 order: [CANON] "In a Foreign
+  Intelligence Surveillance Court (FISC) order from October 3, 2011, it was said that the
+  Upstream collection accounts for approximately 9% of the total number of 250 million Internet
+  communications which NSA collects under the authority of section 702 FAA every year." [Upstream
+  collection, Wikipedia, retrieved 2026-09-12] — the 250-million-per-year figure is the FISC's own
+  characterisation of the government's own submission, carried here as such, not as an
+  independently-audited count. The same order documented that domestic communications could not
+  technically be excluded: a fact this card returns to under `double_click_error` below. The
+  disclosures also confirmed a 2011 EXPANSION of query authority that predates their own public
+  knowledge by two years — this is the machine's own "backdoor search" origin: [CANON] "In 2011,
+  the Obama administration secretly won permission from the Foreign Intelligence Surveillance
+  Court to reverse restrictions on the National Security Agency's use of intercepted phone calls
+  and e-mails, permitting the agency to search deliberately for Americans' communications in its
+  massive databases. The searches take place under a surveillance program Congress authorized in
+  2008, under section 702 of FISA (section 1881a of Title 50 of the United States Code)."
+  [Foreign Intelligence Surveillance Court, Wikipedia, retrieved 2026-09-12] The Wikimedia
+  Foundation sued in this window, specifically over Upstream: [CANON] "Wikimedia Foundation, et
+  al. v. National Security Agency, et al. was a lawsuit filed by the American Civil Liberties
+  Union (ACLU) on behalf of the Wikimedia Foundation and several other organizations against the
+  National Security Agency (NSA), the United States Department of Justice (DOJ), and other named
+  individuals, alleging mass surveillance of Wikipedia users carried out by the NSA." [Wikimedia
+  Foundation v. NSA, Wikipedia, retrieved 2026-09-12] Congress passed a partial reform in 2015
+  that left this machine's own core authority untouched: [CANON] "The act imposes some new limits
+  on the bulk collection of telecommunication metadata on U.S. citizens by American intelligence
+  agencies, including the National Security Agency." [USA Freedom Act, Wikipedia, retrieved
+  2026-09-12] — the USA FREEDOM Act reformed Section 215 bulk telephony-metadata collection, a
+  DIFFERENT FISA authority; this machine's own Section 702 authority was not reformed and was
+  instead reauthorised for a further six years at the end of this phase: [CANON] "January 19,
+  2018: President Donald Trump signed S. 139, FISA Amendments Reauthorization Act of 2017, into
+  law." [FISA Amendments Act of 2008, Wikipedia, retrieved 2026-09-12]
+
+  PHASE FOUR — SCHREMS II AND THE ADEQUACY CRISIS (2018-2022). The disclosures this machine's own
+  operation generated became, five years later, the specific legal basis on which the European
+  Court of Justice struck down the EU-US Privacy Shield data-transfer framework: [CANON] "The
+  EU–US Privacy Shield for data sharing was struck down by the European Court of Justice on the
+  grounds it did not provide adequate protections to EU citizens from government surveillance."
+  [EU-US Privacy Shield, Wikipedia, retrieved 2026-09-12] The US executive branch's own response,
+  specifically engineered to answer the Schrems II ruling, built a new extrajudicial review body:
+  [CANON] "On 7 October 2022, US President Joe Biden signed Executive Order 14086 to implement
+  the framework, including authorizing and directing the creation of the US Data Protection
+  Review Court." [EU-US Data Privacy Framework, Wikipedia, retrieved 2026-09-12] — an "extrajudicial
+  executive branch tribunal, not an Article III court" whose members are appointed by the very
+  Privacy and Civil Liberties Oversight Board (PCLOB) whose own gutting this card documents in
+  PHASE FIVE. See the intra-era `undermines_adequacy_of` coupling to machine:eu-gdpr-regulatory-
+  apparatus-2018 below.
+
+  PHASE FIVE — RISAA, THE HASBAJRAMI RULING, OVERSIGHT COLLAPSE, AND SUNSET (2022-2026). Congress
+  reauthorised the machine once more in 2024, this time for only two years rather than the prior
+  five- and six-year cycles: [CANON] "April 20, 2024: President Joe Biden signed H.R. 7888 which
+  reauthorizes Section 702 for 2 years." [FISA Amendments Act of 2008, Wikipedia, retrieved
+  2026-09-12] Litigation from the 2013 disclosures reached a first-instance resolution in this
+  final phase, on the exact "backdoor search" mechanism the 2011 FISC order above had quietly
+  authorised thirteen years earlier: [CANON] "In January 2025, after over a decade of litigation
+  and a trip to the Second Circuit Court of Appeals, a federal district court held that warrantless
+  searches of Section 702 for Mr. Hasbajrami's communications violated the Fourth Amendment."
+  [EFF, "United States v. Hasbajrami" case page, retrieved 2026-09-12] More plainly, from the same
+  source: [CANON] "In a landmark ruling, a federal district court held that backdoor searches of
+  databases full of Americans' private communications collected under Section 702 ordinarily
+  require a warrant." [EFF, "United States v. Hasbajrami" case page, retrieved 2026-09-12] In the
+  same month, the machine's own two independent oversight bodies were simultaneously hollowed
+  out by the executive branch that operates it. On the PCLOB, the statutory body created to
+  balance counterterrorism power against civil liberties: [CANON] "On January 20, 2025, The Trump
+  White House requested resignation letters from the three Democrats on the PCLOB board, leaving
+  it with just one member: Beth Ann Williams." [Privacy and Civil Liberties Oversight Board,
+  Wikipedia, retrieved 2026-09-12] On the Data Protection Review Court, this machine's own answer
+  to Schrems II: [CANON] "In January 2025, Trump fired Democrat members of the Data Protection
+  Review Court, leaving the five-person board with only one Republican member, short of three
+  required to make any decisions." [EU-US Data Privacy Framework, Wikipedia, retrieved
+  2026-09-12] A further, independently-timed judicial blow to the adequacy bridge followed less
+  than a month before the statute's own expiry: [CANON] "In June 2026, the United States Supreme
+  Court ruled in Trump v. Slaughter that the Federal Trade Commission's (FTC) statutory removal
+  protections were unconstitutional. The FTC is one of the key oversight bodies under the EU–US
+  Data Privacy Framework, and EU law requires data protection authorities to be independent."
+  [EU-US Data Privacy Framework, Wikipedia, retrieved 2026-09-12] Congress did not act to renew
+  the underlying statute before its own two-year clock ran out: [CANON] "June 12, 2026: Section
+  702 expired without being reauthorized." [FISA Amendments Act of 2008, Wikipedia, retrieved
+  2026-09-12] The pinned record does not state WHY Congress declined to act — whether a reform
+  coalition failed to assemble, whether the hollowed oversight bodies removed the political cover
+  needed to negotiate a renewal, or whether the lapse was simple gridlock — and this card does not
+  speculate beyond what PHASE FIVE's own sourced sequence shows: the machine's own legitimating
+  oversight architecture (PCLOB, DPRC) was incapacitated from within in the same month a federal
+  court found its own core query practice unconstitutional, and fifteen months later the statute
+  itself lapsed.
+
+  [STUB-substrate-enum-gap]: `substrate` uses `social` as the live-patched proxy for the missing
+  `institutional` SubstrateType value, per the identical workaround 3.ak's five sibling cards and
+  Five Eyes use. [STUB-commodity-enum-gap]: classified intelligence product, raw intercepted
+  signal traffic, and classified budget appropriations have no Commodity enum member; every
+  input/output below with such a flow sets `commodity: null` with this inline tag.
+
+  # DECLINED / DIFFERENTIATED COUPLINGS
+  A coupling to machine:military-drone-and-cyber-2000 was considered and DECLINED. That target is
+  already claimed FOUR times in this cluster (five-eyes `substrate_provision`, kgb-class
+  `adapted_inheritance`, mossad-class `substrate_provision`, isi `mutualistic_coupling`), and this
+  card's own pinned sources document no mechanism connecting the Section 702 TARGETING-AND-
+  CERTIFICATION authority specifically (as opposed to NSA collection capability generally, which
+  Five Eyes' card already carries the edge for) to drone or offensive-cyber operations. A fifth
+  claim on an already four-times-claimed target needs an exceptional, independently-sourced
+  justification this card does not have.
+
+  A coupling to machine:meta-social-media-platform-2004 was considered and DIFFERENTIATED rather
+  than declined. Five Eyes' own card already carries `hostile_inheritance` on this exact target
+  citing this exact PRISM/Section-702-directive mechanism. Filing the identical fact again under
+  this card's own id would be the "same fact re-filed" error the differentiation rule forbids.
+  Instead, this card's own coupling below (`compels_and_indemnifies`) is built on the STATUTORY
+  COMPULSION-PLUS-IMMUNITY MECHANISM ITSELF — the §702 directive compelling assistance paired with
+  the FAA's own retroactive civil-immunity grant, and the aggregate-band transparency reporting
+  the 2015 USA FREEDOM Act permits providers to publish — a legal relation only the STATUTE card,
+  not the alliance card, can carry. The identical, independently-sourced reasoning and mechanism
+  is applied a second time to machine:google-search-advertising-1998 below, which Five Eyes' own
+  card does not target at all.
+
+  A coupling to machine:icann-ietf-w3c-internet-governance-1998 was considered and DECLINED.
+  Five Eyes' own card already carries `substrate_provision` (target_to_source) on this exact
+  target for the identical substance — this machine's own PRISM/Upstream collection depends on
+  the same open TCP/IP/DNS protocol substrate Five Eyes' own card already argues from. This card
+  has no additional, distinct mechanism to add; re-filing the identical dependency under a new id
+  would not differentiate it.
+
+  A coupling to machine:diffie-hellman-rsa-public-key-1976 was considered and DECLINED. Five
+  Eyes' own card already carries `structural_homology` here (GCHQ's internal 1970-74 discovery vs
+  the 1976 public one); a separate 3.aj card already claims `hostile_inheritance` for the
+  NSA-vs-academic-cryptography relation. This machine's own scope — a legal TARGETING authority,
+  not a cryptanalytic or standards-subversion capability — has no independently-sourced,
+  materially distinct third relation to add to an already twice-claimed target.
+
+  A coupling to machine:kgb-fsb-svr-russian-intelligence-class, machine:mossad-aman-shin-bet-
+  israeli-intelligence-class, machine:isi-pakistani-intelligence-1948 and machine:raw-india-
+  research-analysis-1968 was considered and DECLINED for all four. This card's own pinned sources
+  document Section 702's targeting authority in general terms (any non-US person abroad believed
+  to hold foreign intelligence value) but name no specific documented mechanism connecting this
+  statute to any one of these four named foreign services, as opposed to the general fact that a
+  targeting authority this broad could in principle sweep in persons of interest to any of them.
+  Manufacturing a specific edge from a general targeting-scope claim is exactly what the
+  DIFFERENTIATION rule and the sourcing discipline together forbid.
+
+  A cross-era coupling to machine:capture-resistance-protocol-class [LM] was considered and
+  DECLINED. Five Eyes' own card already carries `sublimation_coupling` here, built on the
+  identical causal story this card would otherwise tell (the 2013 disclosures of THIS machine's
+  own PRISM/Upstream programmes seeding mass-market end-to-end-encryption adoption). This card
+  has no additional documented mechanism — the disclosures that seeded the LM-Dawn response ARE
+  the disclosures of this machine's own operation, which is precisely why the substance is
+  identical rather than merely adjacent, and precisely why it belongs on the alliance card that
+  already carries it rather than re-filed here.
+
+  A coupling to machine:us-new-deal-admin-state-1933 [MM] was considered and DECLINED. This
+  machine's own certification-and-oversight architecture (AG/DNI joint certification, PCLOB,
+  ODNI's Civil Liberties Protection Officer) genuinely resembles New-Deal-style independent-
+  agency administrative practice, but no source fetched this session documents a specific,
+  citable institutional-design lineage from the 1930s administrative state to this machine's own
+  2008 oversight apparatus, as opposed to a generic family resemblance among all modern US
+  regulatory bodies. Manufacturing the edge from resemblance alone is declined; see
+  machine:us-constitutional-convention-1787 below for the cross-era coupling this card's own
+  sources DO support directly.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: machine:us-constitutional-convention-1787
+    claim: The statute's own fourth targeting limit requires that acquisitions be "conducted in a
+      manner consistent with the Fourth Amendment," and its Fourth Amendment consistency rests on
+      an August 2008 "special needs" doctrine extension by the FISA Court of Review — yet the
+      machine's own backdoor-search query practice, secretly authorised in 2011, was found by a
+      federal district court in January 2025 to violate that same Fourth Amendment in the
+      Hasbajrami case. The machine drew constitutional legitimacy from a doctrine it was
+      simultaneously operating outside of.
+    rupture_signal: A circuit-court or Supreme Court ruling on backdoor searches (rather than a
+      single district-court holding), or a subsequent reauthorisation attempt conditioned on a
+      warrant requirement for US-person queries.
+    phase: rupturing
+  - kind: coupling_divergence
+    counterparty: machine:eu-gdpr-regulatory-apparatus-2018
+    claim: Executive Order 14086 and the Data Protection Review Court were built specifically to
+      give the EU-US Data Privacy Framework the "essentially equivalent," independent redress
+      mechanism Schrems II demanded — but the DPRC's own independence was gutted by the January
+      2025 mass dismissal of its Democratic members and further undermined, five months before
+      this machine's own sunset, by the June 2026 Trump v. Slaughter ruling stripping the FTC's
+      own removal protections. The adequacy bridge's founding premise (an independent redress
+      body) eroded while the bridge was still nominally standing.
+    rupture_signal: NOYB's threatened 2026 annulment lawsuit against the Data Privacy Framework
+      actually proceeding to a CJEU ruling, or the European Commission suspending the adequacy
+      decision on its own initiative.
+    phase: loading
+  - kind: zombie_load_bearing
+    counterparty: "the FISC's own repeated, documented compliance findings recurring across
+      successive reauthorisation cycles without a structural fix (the 16,000-identifier FBI query
+      violation and earlier-documented episodes)"
+    claim: The certification-and-minimisation compliance regime remained the machine's chief
+      legitimating mechanism through repeated reauthorisation cycles even as the FISC's own
+      opinions documented the same category of violation recurring — [CANON] "The United States
+      Foreign Intelligence Surveillance Court (FISA Court) ruled that the FBI used the identifiers
+      of 16,000 persons though the FBI could legally justify only seven" [FISA Amendments Act of
+      2008, Wikipedia, retrieved 2026-09-12] — without the underlying query-authorisation
+      mechanism itself ever being restructured before the statute lapsed.
+    rupture_signal: A reauthorisation cycle conditioning renewal on a structurally different
+      query-authorisation mechanism rather than renewing the existing minimisation-procedure
+      framework unchanged; the June 2026 lapse without any such restructuring is this card's own
+      reading of the rupture having already occurred rather than a reform having landed.
+    phase: resolved
+  - kind: heretic_incubation
+    counterparty: "the PCLOB's and the Data Protection Review Court's own internal incapacitation
+      via the January 2025 mass dismissal of their independent members"
+    claim: The machine's own statutorily- and executively-created independent oversight bodies,
+      created in part to legitimate its continued reauthorisation, were hollowed out from within
+      by the same executive branch the statute empowers — removing, in the same month a federal
+      court found the machine's own core query practice unconstitutional, the institutional
+      constituency positioned to negotiate a reform-and-renew coalition ahead of the June 2026
+      sunset.
+    rupture_signal: The PCLOB or the DPRC being reconstituted to a functioning quorum ahead of any
+      future reauthorisation attempt for a successor authority, as opposed to remaining vacant.
+    phase: rupturing
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.62
+
+sources:
+  - &src-faa2008
+    author: "Wikipedia contributors"
+    work: "FISA Amendments Act of 2008"
+    url: "https://en.wikipedia.org/wiki/FISA_of_1978_Amendments_Act_of_2008"
+    oldid: 1368859389
+    retrieved: "2026-09-12"
+    snapshot_sha256: "7ad4337d7238cf4f78cac0991717890a1d0aaa4205ae17bf9881f99b412a9348"
+    confidence: 0.88
+    confidence_class: High
+    notes: "The dedicated article for the statute this card models. Source for the §702 text
+      itself, the §702(b) four limits, the incidental-collection sentence, the enactment and
+      every reauthorisation date through 2024, and the 12 June 2026 expiry entry this card's own
+      MAJOR FINDING is built on."
+  - &src-fisa
+    author: "Wikipedia contributors"
+    work: "Foreign Intelligence Surveillance Act"
+    url: "https://en.wikipedia.org/wiki/Foreign_Intelligence_Surveillance_Act"
+    oldid: 1362085206
+    retrieved: "2026-09-12"
+    snapshot_sha256: "2c5745192102762b8842b2ca8bcd62d421c0413a88341c8bb1333d98145756cb"
+    confidence: 0.78
+    confidence_class: High
+    notes: "General FISA background article; consulted for context, not directly quoted below."
+  - &src-prism
+    author: "Wikipedia contributors"
+    work: "PRISM"
+    url: "https://en.wikipedia.org/wiki/PRISM"
+    oldid: 1363880998
+    retrieved: "2026-09-12"
+    snapshot_sha256: "2d0fac4f325dcdb5223247268638eb665cc7b89b0d6b8815285585aa37f2f8ac"
+    confidence: 0.85
+    confidence_class: High
+    notes: "Source for the PRISM mechanism, provider-onboarding dates, the DITU collection
+      process, the Clapper June 2013 statement, and the provider public statements used in the
+      Meta/Google couplings below."
+  - &src-upstream
+    author: "Wikipedia contributors"
+    work: "Upstream collection"
+    url: "https://en.wikipedia.org/wiki/Upstream_collection"
+    oldid: 1369760489
+    retrieved: "2026-09-12"
+    snapshot_sha256: "72e997a35ace23d89d2b2bb32f9a3a9181b1047a1e0d11dde79fd4d68b7db2a6"
+    confidence: 0.82
+    confidence_class: High
+    notes: "Source for the Upstream collection definition, the FAIRVIEW/BLARNEY/STORMBREW/OAKSTAR
+      programmes, the October 2011 FISC order's 250-million/9% figures, and the Wikimedia
+      dismissal date."
+  - &src-snowden
+    author: "Wikipedia contributors"
+    work: "Global surveillance disclosures (2013-present)"
+    url: "https://en.wikipedia.org/wiki/Snowden_disclosures"
+    oldid: 1371435624
+    retrieved: "2026-09-12"
+    snapshot_sha256: "4a78728ffd73987b6834f079f04d18dd9a7f86804ce2c8e698821bc06852189f"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Source for the broader 2013 disclosure record and the Upstream undersea-cable
+      corporate-partnership description."
+  - &src-fisc
+    author: "Wikipedia contributors"
+    work: "Foreign Intelligence Surveillance Court"
+    url: "https://en.wikipedia.org/wiki/United_States_Foreign_Intelligence_Surveillance_Court"
+    oldid: 1374260679
+    retrieved: "2026-09-12"
+    snapshot_sha256: "5c1e2a9ab0f0056c18facf0508dc730cc49da9f890b0ac2fa3ff7a04d709db52"
+    confidence: 0.82
+    confidence_class: High
+    notes: "Source for the FISC's own targeting-procedure review role, the 2011 backdoor-search
+      authorisation, and Judge Walton's own rebuttal of the 'rubber stamp' characterisation."
+  - &src-privacyshield
+    author: "Wikipedia contributors"
+    work: "EU-US Privacy Shield"
+    url: "https://en.wikipedia.org/wiki/EU%E2%80%93US_Privacy_Shield"
+    oldid: 1357740634
+    retrieved: "2026-09-12"
+    snapshot_sha256: "624d104b8e8ff554fae15420afec2c26fdbd07219e66592bad390a3714cfc383"
+    confidence: 0.82
+    confidence_class: High
+    notes: "Source for the 16 July 2020 Schrems II invalidation, the counter-machine basis for the
+      eu-gdpr-regulatory-apparatus-2018 coupling."
+  - &src-dpf
+    author: "Wikipedia contributors"
+    work: "Data Protection Review Court"
+    url: "https://en.wikipedia.org/wiki/EU%E2%80%93US_Data_Privacy_Framework"
+    oldid: 1369560286
+    retrieved: "2026-09-12"
+    snapshot_sha256: "f219a5a17a0e33acc7abfc9cf129b550ac18cbcd968be351577192ca577447cd"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Source for EO 14086, the DPRC's own extrajudicial status, the January 2025 DPRC
+      dismissals, and the June 2026 Trump v. Slaughter/FTC-independence development."
+  - &src-pclob
+    author: "Wikipedia contributors"
+    work: "Privacy and Civil Liberties Oversight Board"
+    url: "https://en.wikipedia.org/wiki/Privacy_and_Civil_Liberties_Oversight_Board"
+    oldid: 1373571625
+    retrieved: "2026-09-12"
+    snapshot_sha256: "7b1da06430ac5bd561b9113f054fa198cbc88fde87a9ada18b94a671e42b7ab6"
+    confidence: 0.78
+    confidence_class: High
+    notes: "Source for PCLOB's own institutional role, its January 2014 report on NSA mass
+      surveillance (a §215-focused report, cited for institutional posture only), and the January
+      2025 mass-resignation event."
+  - &src-nsa
+    author: "Wikipedia contributors"
+    work: "National Security Agency"
+    url: "https://en.wikipedia.org/wiki/National_Security_Agency"
+    oldid: 1371481003
+    retrieved: "2026-09-12"
+    snapshot_sha256: "d85531f9ec04aecbacaed7bbd2c361cbb1c99ad3bb38c4cf774d6a092d49d862"
+    confidence: 0.78
+    confidence_class: High
+    notes: "General NSA background; consulted for institutional context, not directly quoted
+      below."
+  - &src-schremsii
+    author: "Wikipedia contributors"
+    work: "Schrems II (Max Schrems)"
+    url: "https://en.wikipedia.org/wiki/Max_Schrems"
+    oldid: 1357085300
+    retrieved: "2026-09-12"
+    snapshot_sha256: "b88159cf6d09f073c288736d270b3faaead6a1b7fc02216c8ab5002238eb9554"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Source for the Safe Harbor and Privacy Shield invalidation reasoning and the DPC's own
+      language on the inadequacy of US intelligence-service protections."
+  - &src-wikimedianSA
+    author: "Wikipedia contributors"
+    work: "Wikimedia Foundation v. NSA"
+    url: "https://en.wikipedia.org/wiki/Wikimedia_Foundation_v._NSA"
+    oldid: 1371264633
+    retrieved: "2026-09-12"
+    snapshot_sha256: "c6a068ed756a618347830f1c7cc624268629db649866650ad259bfc5a2d7f3c9"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Source for the Wikimedia litigation's own full lifecycle — filed 2015, vacated in
+      part 2017, dismissed 2019, cert denied 2023 — the machine's clearest documented instance of
+      the standing barrier ultimately holding even against a plausible-harm finding."
+  - &src-clapper
+    author: "Wikipedia contributors"
+    work: "Clapper v. Amnesty International"
+    url: "https://en.wikipedia.org/wiki/Clapper_v._Amnesty_International_USA"
+    oldid: 1370943789
+    retrieved: "2026-09-12"
+    snapshot_sha256: "14056fd9e1d8f6134f08ce9513e19aa42f9f5d94a57cb25e0fb224439dfb6df3"
+    confidence: 0.85
+    confidence_class: High
+    notes: "Source for the 2013 standing dismissal, the direct statutory-text quotation, and the
+      documented post-ruling failure of the government's own notice assurances to Verrilli."
+  - &src-freedomact
+    author: "Wikipedia contributors"
+    work: "USA Freedom Act"
+    url: "https://en.wikipedia.org/wiki/USA_Freedom_Act"
+    oldid: 1366890072
+    retrieved: "2026-09-12"
+    snapshot_sha256: "475f135bbbf67e9ea7b74a8e853444dd7e1b9d937d3fa2c76ff15aada37e1a07"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Source for the 2015 partial reform's own scope (Section 215 bulk metadata, not
+      Section 702) and its June 2, 2015 signing date."
+  - &src-paa2007
+    author: "Wikipedia contributors"
+    work: "Protect America Act of 2007"
+    url: "https://en.wikipedia.org/wiki/Protect_America_Act_of_2007"
+    oldid: 1328859299
+    retrieved: "2026-09-12"
+    snapshot_sha256: "6367f08ae067b1d1632a8b2f762ba35a5cad673762a64691f4c2adb3ddfea838"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Source for this machine's own 2007 precursor authority, its own sunset provision, and
+      the certification-continuation mechanic used as [EXTRAP] structural context for the
+      April/June 2026 date gap."
+  - &src-hasbajrami
+    author: "Electronic Frontier Foundation"
+    work: "United States v. Hasbajrami (case page)"
+    url: "https://www.eff.org/cases/united-states-v-hasbajrami"
+    retrieved: "2026-09-12"
+    snapshot_sha256: "9437a3c5b986fc06bc9ad625e3f161a53410f632b2de71241c75ca91e2cebe34"
+    confidence: 0.75
+    confidence_class: High
+    notes: "No dedicated Wikipedia article exists for this case (confirmed via
+      --wikipedia lookup failure on both 'United States v. Hasbajrami' and 'Agron Hasbajrami');
+      pinned by direct URL fetch instead, no oldid. Source for the January 2025 backdoor-search
+      Fourth Amendment ruling this card's PHASE FIVE and legitimacy_debt tension are built on."
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal   # the machine IS the statute, the annual certification cycle, and the
+                            # FISC's own reviewing procedure — not any one collection tool (PRISM,
+                            # Upstream) or any one agency building, which are substrate/instances
+substrate:
+  - social       # [STUB-substrate-enum-gap] proxy for missing `institutional`; the AG/DNI
+                 # certification apparatus, the FISC's own bench, DOJ NSD, ODNI, PCLOB, and the
+                 # compelled providers' own compliance organisations
+  - semiotic     # the statutory text itself (50 U.S.C. § 1881a), the targeting/minimisation
+                 # procedures, the FISC's own (partly classified) opinions, and the classification
+                 # grammar (TOP SECRET//SI, codeword compartments) governing what is legible to
+                 # whom
+  - cognitive    # the selector-based query and search-term matching this machine's own directives
+                 # compel providers to perform, and the FBI/NSA database-query practice the
+                 # backdoor-search dispute is about
+plasticity: plastic   # amended and reauthorised on a short, substantively-changing cycle across
+                      # its own 18-year life — 2012 clean extension, 2015 partial USA FREEDOM
+                      # carve-out, 2018 six-year reauthorisation, 2024 two-year RISAA
+                      # reauthorisation — unlike a rigid framework amended only by full co-decision
+                      # procedure (contrast machine:eu-gdpr-regulatory-apparatus-2018)
+has_interiority: true   # extensive documented self-monitoring: annual AG/DNI certification review
+                        # by the FISC, PCLOB's own statutory review mandate, the ODNI's Civil
+                        # Liberties Protection Officer, and the ODNI Statistical Transparency
+                        # Report (the agency's own claim, used as such below)
+actant_type: organization
+mode_set:
+  - LAW   # primary mode: a statute with a reviewing court applying a named constitutional doctrine
+  - POL   # explicit joint executive-branch policy instrument: AG + DNI annual certification
+  - TEC   # the compelled technical collection mechanism itself (PRISM directives, Upstream
+          # backbone taps) the statute authorises and the providers must technically implement
+gravitational_weight: 0.80   # HEAVY: a major chokepoint for cross-border data-adequacy
+                             # determinations (this card's own eu-gdpr coupling), for US platform
+                             # legal-compliance obligations, and for allied SIGINT sharing (the
+                             # five-eyes coupling below) — but lighter than Five Eyes' own 0.90,
+                             # being a single national statute rather than a five-nation standing
+                             # arrangement, and now DEAD, which the engine's own PageRank-style
+                             # derivation will reflect once this card is ingested
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: DM   # a DM-Day legal-institutional machine: a short-cycle statute with a sunset
+                     # clause and reauthorisation politics, not an MM-style permanent bureaucratic
+                     # organ — argued from the machine's own form (see the header ERA / SHAPE
+                     # DECISION note), not asserted from the 2008 enactment date
+phase_in_parent: day   # DM-Day throughout its own 2008-2026 life; PHASE FIVE's own collapse is an
+                       # ordinary institutional death within DM-Day, not an era-phase transition
+world_machine_phase: day
+pace_layer: governance   # PRIMARY: a statutory targeting-and-certification authority; SECONDARY
+                         # (infrastructure — the PRISM/Upstream compelled-collection build-out;
+                         # culture — the post-Snowden legitimacy dynamics) carried via
+                         # landscape_pressure entries below per the live-patch scalar-pace_layer
+                         # convention
+regime: complex   # a multi-actor, contested system (Congress, the FISC, the executive
+                  # certification process, litigants, foreign courts via Schrems II) with
+                  # surprising, only retrospectively legible turns (the 2011 secret query
+                  # expansion, the 2025 oversight-body gutting) — DM default per guide §B.9
+machine_lifespan: 18   # HONEST: 2026 - 2008 = 18. Well clear of the 2026-09-10 floor patch's
+                       # minimum of 1. NOT rounded up to treat the machine as still live — see the
+                       # header MAJOR FINDING.
+motor: push   # DM default: independent forces (executive-branch collection demand, congressional
+             # reauthorisation politics, litigation pressure, allied-intelligence demand) rather
+             # than a single externally-directed telos; not `flywheel`, which is reserved for
+             # two-sided network-effect platforms this machine is not
+heavy_or_light: heavy   # a genuine statutory apparatus with a reviewing court, a dedicated FBI
+                        # unit (DITU), multi-agency certification process, and compelled-compliance
+                        # power over major US providers — heavier in formal legal-institutional
+                        # weight than Five Eyes' own informal executive-agreement structure
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Post-9/11 collection-demand urgency driving enactment of a category-level, non-
+      individualised targeting authority to replace the expiring Protect America Act bridge"
+    target_regimes: ["individualized-warrant-requirement", "programmatic-certification-adoption"]
+    intensity: 0.80
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+  - name: "Post-2013 disclosure and cross-border adequacy pressure: the machine's own operational
+      mechanics becoming public specifically undermined the EU-US data-transfer frameworks the
+      compelled providers themselves depended on, creating a feedback loop between this machine's
+      own targeting scope and its own compelled providers' own foreign-market access"
+    target_regimes: ["cross-border-data-transfer-adequacy", "compelled-provider-transparency-
+      reporting"]
+    intensity: 0.75
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+  - name: "Oversight-body capture pressure: the executive branch operating the machine holding
+      appointment or removal power over the very bodies (PCLOB, DPRC) statutorily or executively
+      created to check it"
+    target_regimes: ["independent-oversight-body-composition", "reauthorisation-coalition-
+      formation"]
+    intensity: 0.70
+    pace_layer: governance
+    polity_scope: national
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+pressure_response: collapse   # the machine's own PATTERN across most of its life was `reform`
+                              # (2015 partial USA FREEDOM carve-out, 2018 and 2024 reauthorisations
+                              # each adding incremental compliance requirements) — but its own
+                              # TERMINAL response to the converging pressures documented in PHASE
+                              # FIVE was non-reauthorisation rather than a further reform cycle,
+                              # which `PressureResponse.collapse` names directly and which this
+                              # card's own dead `t_active_end` makes the defining outcome
+collapse_mode: gradual   # a scheduled statutory sunset simply not renewed — no single triggering
+                         # catastrophic event, and no announced successor authority to reorganise
+                         # into; an unforced, process-driven expiration via congressional inaction
+                         # rather than a violent rupture or a planned reorganisation
+transition_pathway: de_alignment_re_alignment   # Geels' term for when regime actors' own
+                                                # alignments and problem-perceptions break down
+                                                # without a clear substitute pathway emerging: the
+                                                # machine's own oversight architecture (PCLOB, DPRC,
+                                                # FISC compliance findings) de-aligned across
+                                                # PHASE FIVE and no realignment (a reauthorisation
+                                                # deal, or a named successor statute) emerged before
+                                                # the June 2026 sunset
+geels_level: regime   # reshaped the operative practice of US foreign-intelligence collection and,
+                      # via Schrems II, global cross-border data-transfer law — without itself
+                      # being the landscape-level shift (the internet-era communications
+                      # infrastructure it depends on is the landscape-level shift)
+
+# ---- §3.6 cyclical / structural position ----
+tep_paradigm_primary: tep5_ict   # squarely an internet-era digital-communications-surveillance
+                                # machine from its own 2008 founding; no earlier paradigm to carry
+                                # as secondary, unlike Five Eyes' own two-paradigm span
+tep_paradigm_contested: false
+secular_cycle_phase: disintegrative   # the machine's own final trajectory — oversight-body
+                                     # hollowing, a Fourth Amendment adverse ruling, and eventual
+                                     # non-reauthorisation — is a genuine disintegration, not a
+                                     # continued accumulation of institutional reach; contrast
+                                     # Five Eyes' own `integrative` reading for a still-live machine
+wallerstein_position_geographic: core   # a US federal statute
+wallerstein_position_functional: core   # a core-state security-and-legal apparatus throughout
+dm_current: late_modernity   # per B.12: `energetic_zombie` — "massive energy, little evolutionary
+                            # intelligence." The machine's own scale and reach continued to expand
+                            # (the 2024 reauthorisation, ongoing PRISM/Upstream operation) even as
+                            # its own FISC-documented compliance violations recurred across cycles
+                            # without a structural fix and its own oversight bodies were hollowed
+                            # out — matching Five Eyes' own identical `late_modernity` diagnosis for
+                            # closely related reasons, right up until the machine actually died
+                            # rather than persisting indefinitely as a zombie form
+artifact_type_in_2026: historical   # DEAD as of 12 June 2026, per the header MAJOR FINDING; the
+                                    # corpus's own "as of 2026" convention is read here as "as of
+                                    # this card's own 2026-09-12 authoring date," three months
+                                    # after the lapse
+
+# ---- §3.7 temporal ----
+t_emerge: 2007   # [CANON] the Protect America Act of 2007, the direct operationally-concrete
+                # precursor providing the temporary bridge authority Title VII replaced
+t_active_start: 2008   # [CANON] the 10 July 2008 FAA signing
+t_active_end: 2026   # [CANON] "June 12, 2026: Section 702 expired without being reauthorized."
+                     # [FISA Amendments Act of 2008, Wikipedia, retrieved 2026-09-12] — see the
+                     # header MAJOR FINDING for the full argument and the honest note on the
+                     # ~7-week gap against a strict "2 years from 20 April 2024" reading
+
+# ---- §3.9 lineage ----
+successor_of: []   # no predecessor CARD exists: the Protect America Act of 2007 is carried in
+                   # prose (PRECURSOR above) and as `t_emerge`, not as a lineage edge, because no
+                   # machine:protect-america-act-2007 card exists on disk and inventing one would
+                   # violate §B.7's prohibition on invented references
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.45   # MODERATE: a single national statute with a single reviewing
+                                   # court (more centralised than Five Eyes' own five-agency,
+                                   # no-shared-headquarters structure at 0.35) but distributed
+                                   # across multiple compelled providers and multiple executing
+                                   # agencies (NSA, FBI/DITU, DOJ NSD, ODNI) rather than a single
+                                   # unified command
+delanda_coding: 0.85   # HIGH: a published statute, court-approved targeting/minimisation
+                       # procedures (redacted but structurally public), FISC opinions
+                       # (increasingly declassified post-2013), PCLOB reports, and an annual ODNI
+                       # Statistical Transparency Report — MORE codified than Five Eyes' own 0.80,
+                       # reflecting a written-law apparatus rather than a classified executive
+                       # agreement
+black_box_depth: 5   # nested classification: TOP SECRET//SI (Special Intelligence) -> codeword
+                     # compartment (PRISM, specific Upstream programme names) -> raw take under
+                     # minimisation-procedure protection -> FISC opinion (sealed, partially
+                     # declassified post-2013) -> annual certification (the most abstract,
+                     # least-classified layer) — two tiers shallower than Five Eyes' own
+                     # black_box_depth=7, reflecting one national apparatus rather than a
+                     # five-nation multilateral tiering structure layered on top of it
+purification_index: null   # no internal ritual/boundary-purity axis is documented for this
+                           # machine's own operation; the classification and minimisation
+                           # discipline is a SECURITY-and-legal-compliance apparatus, not a
+                           # purity/pollution boundary in the DeLanda/Latour sense — matches Five
+                           # Eyes' own identical reasoning
+double_click_error: true   # fires cleanly on the machine's own repeated official self-description:
+                          # [CANON] "It cannot be used to intentionally target any U.S. citizen,
+                          # any other U.S. person, or anyone located within the United States."
+                          # [PRISM, Wikipedia, retrieved 2026-09-12] (Clapper's own June 2013
+                          # statement) — a claim the sourced incidental-collection provision and
+                          # the 2011 backdoor-search authorisation directly complicate, and which a
+                          # federal court found, as applied to query practice, to be a Fourth
+                          # Amendment violation in the January 2025 Hasbajrami ruling
+opp_strength: 0.65   # HIGH but bounded: compelled legal process reaches the major US-headquartered
+                     # providers (Microsoft, Yahoo, Google, Facebook, Apple per the PRISM
+                     # onboarding record) but not universally — Twitter is independently documented
+                     # as having declined to build the enhanced transmission mechanism the
+                     # government sought — and reaches only providers with a US nexus, unlike Five
+                     # Eyes' own broader satellite/fibre-optic physical-interception reach
+proletarianization_risk: null   # null by convention; not an LM or late-DM lineage-substrate
+                                # question for this card
+dynamics_model: hybrid
+
+# ---- state variables (card-level; representative of the machine's own full 2008-2026 run) ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.55
+    unit: fraction
+    note: "The fraction of the machine's own target domain (non-US-person foreign-intelligence-
+      relevant communications routed through, or intercepted at, US-jurisdiction infrastructure)
+      it can in principle render legible to itself: substantial given the FISC's own 250-million-
+      per-year figure and the major-provider PRISM onboarding record, but bounded by the same
+      2011 FISC order's own acknowledgment that domestic communications could not technically be
+      excluded, and by Twitter's own documented non-cooperation."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.48
+    sources: [*src-upstream, *src-prism]
+    wave_source: wave0-dm
+  - name: legibility_overhead
+    value: 0.55
+    unit: fraction
+    note: "MODERATE-HIGH: the annual AG/DNI certification cycle, FISC targeting/minimisation
+      review, PCLOB statutory reporting mandate, and ODNI Statistical Transparency Report all
+      impose a substantial, deliberately engineered compliance cost — higher than a purely
+      classified executive-agreement structure would require, given this machine's own more
+      codified (delanda_coding=0.85) legal form."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources: [*src-fisc, *src-pclob]
+    wave_source: wave0-mm
+  - name: opp_strength
+    value: 0.65
+    unit: fraction
+    canon_flag: '[EXTRAP]'
+    confidence: 0.48
+    sources: [*src-prism]
+    wave_source: wave1-latour
+  - name: black_box_depth
+    value: 5
+    unit: count
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources: [*src-fisc, *src-prism]
+    wave_source: wave1-bryant
+  - name: delanda_territorialization
+    value: 0.45
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.45
+    sources: [*src-faa2008]
+    wave_source: wave1-delanda
+  - name: delanda_coding
+    value: 0.85
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources: [*src-faa2008, *src-fisc]
+    wave_source: wave1-delanda
+  - name: zombie_persistence_index
+    value: 0.55
+    unit: fraction
+    note: "MODERATE: the machine's own documented compliance-violation pattern (the 16,000-
+      identifier FBI query episode) recurred across reauthorisation cycles without a structural
+      fix to the underlying query-authorisation mechanism — institutional energy (reauthorisation,
+      continued operation) persisted through a legitimacy crisis the sourced record shows was
+      never actually resolved by reform, only ended by the 2026 lapse."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.42
+    sources: [*src-faa2008, *src-hasbajrami]
+    wave_source: wave0-dm
+  - name: push_fragmentation_count
+    value: 8
+    unit: count
+    normalization_range: [1, 20]
+    note: "Referent (per the dictionary's own field-declares-referent rule): 8 named, independent
+      litigation-challenge pathways against this machine's own legal authority in the pinned
+      record — ACLU v. NSA, Hepting v. AT&T, Jewel v. NSA, Clapper v. Amnesty International,
+      Klayman v. Obama, ACLU v. Clapper, Wikimedia Foundation v. NSA, and United States v.
+      Hasbajrami — each proceeding on its own separate legal theory without a single coordinating
+      litigation strategy, per the FISA Amendments Act of 2008 article's own 'Lawsuits' sidebar
+      plus this card's own Hasbajrami source. `normalization_range` set per the log-normalize
+      convention; a raw count of 8 against [1,20] is a mid-range value, not saturated."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-faa2008, *src-hasbajrami]
+    wave_source: wave0-dm
+  - name: gravitational_weight
+    value: 0.80
+    unit: fraction
+    canon_flag: '[EXTRAP]'
+    confidence: 0.50
+    sources: [*src-prism, *src-privacyshield]
+    wave_source: wave1-bryant
+  - name: machine_lifespan
+    value: 18
+    unit: years
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.75
+    sources: [*src-faa2008]
+    wave_source: wave0-mm
+  - name: throughput_intensity_index
+    value: 0.85
+    unit: normalized_index
+    note: "Within-corpus ranking (NOT Chaisson's erg/s/g energy_rate_density — §9.4 split,
+      2026-09-10), authored by comparison with this session's own named neighbour: somewhat LOWER
+      than machine:five-eyes-anglo-intelligence-1946's own 0.95 (which spans five nations' worth
+      of collection reach across 80 years) but still very high in absolute terms given this
+      machine's own documented raw volume."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - *src-upstream
+      - author: "Wikipedia contributors"
+        work: "PRISM"
+        url: "https://en.wikipedia.org/wiki/PRISM"
+        oldid: 1363880998
+        retrieved: "2026-09-12"
+        snapshot_sha256: "2d0fac4f325dcdb5223247268638eb665cc7b89b0d6b8815285585aa37f2f8ac"
+        quoted_span: "Documents indicate that PRISM is \"the number one source of raw intelligence used for NSA analytic reports\", and it accounts for 91% of the NSA's internet traffic acquired under FISA section 702 authority.\""
+        confidence: 0.75
+        notes: "Same snapshot Five Eyes' own card cites for the identical statistic, re-pinned on
+          this card's own authority per the mirror-pin pattern; PRISM's own 91% of the NSA's
+          §702-acquired internet traffic is a direct measurement of THIS card's own throughput."
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+  - name: double_click_error
+    value: true
+    unit: bool
+    note: "See the Machine-level field above for the full reasoning and citation."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources: [*src-prism, *src-hasbajrami]
+    wave_source: wave1-latour
+
+# ---- inputs ----
+inputs:
+  - name: "The 2007 Protect America Act's own temporary bridge authority and its certification-
+      continuation mechanic, providing the operational template Title VII replaced"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null   # [STUB-commodity-enum-gap]
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - *src-paa2007
+      - author: "Wikipedia contributors"
+        work: "Protect America Act of 2007"
+        url: "https://en.wikipedia.org/wiki/Protect_America_Act_of_2007"
+        oldid: 1328859299
+        retrieved: "2026-09-12"
+        snapshot_sha256: "6367f08ae067b1d1632a8b2f762ba35a5cad673762a64691f4c2adb3ddfea838"
+        quoted_span: "In the strict sense, the PAA-2008 expired on February 17, 2008, due to the sunset provision, but for purposes of practical application, the Protect America Act of 2007 remains functional as part of the \"FISA Amendments Act of 2008\"."
+        confidence: 0.80
+  - name: "Compelled technical and legal compliance from US electronic-communication service
+      providers under §702 directives (PRISM's own downstream mechanism)"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]
+    is_flow: true
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - *src-prism
+      - author: "Wikipedia contributors"
+        work: "PRISM"
+        url: "https://en.wikipedia.org/wiki/PRISM"
+        oldid: 1363880998
+        retrieved: "2026-09-12"
+        snapshot_sha256: "2d0fac4f325dcdb5223247268638eb665cc7b89b0d6b8815285585aa37f2f8ac"
+        quoted_span: "The actual collection process is done by the Data Intercept Technology Unit (DITU) of the FBI, which on behalf of the NSA sends the selectors to the U.S. internet service providers, which were previously served with a Section 702 Directive."
+        confidence: 0.82
+  - name: "Physical and contractual access to US internet-backbone infrastructure via corporate
+      partnership programmes (Upstream's own FAIRVIEW/BLARNEY/STORMBREW/OAKSTAR mechanism)"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]
+    is_flow: true
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - *src-upstream
+      - author: "Wikipedia contributors"
+        work: "Upstream collection"
+        url: "https://en.wikipedia.org/wiki/Upstream_collection"
+        oldid: 1369760489
+        retrieved: "2026-09-12"
+        snapshot_sha256: "72e997a35ace23d89d2b2bb32f9a3a9181b1047a1e0d11dde79fd4d68b7db2a6"
+        quoted_span: "Upstream collection is a term used by the National Security Agency (NSA) of the United States for intercepting telephone and Internet traffic from the Internet backbone, meaning major Internet cables and switches, both domestic and foreign."
+        confidence: 0.80
+  - name: "Annual budget appropriations and personnel from NSA, FBI (DITU), DOJ National Security
+      Division, and ODNI"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]
+    quantity: null
+    unit: null
+    is_flow: true
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources: [*src-nsa, *src-prism]
+
+# ---- outputs ----
+outputs:
+  - name: "Foreign-intelligence product distributed to policymakers and allied agencies, including
+      via the Five Eyes sharing arrangement (see the mutualistic_coupling below)"
+    flow_type: information
+    commodity: null   # [STUB-commodity-enum-gap]
+    is_flow: true
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - *src-prism
+      - author: "Wikipedia contributors"
+        work: "PRISM"
+        url: "https://en.wikipedia.org/wiki/PRISM"
+        oldid: 1363880998
+        retrieved: "2026-09-12"
+        snapshot_sha256: "2d0fac4f325dcdb5223247268638eb665cc7b89b0d6b8815285585aa37f2f8ac"
+        quoted_span: "Documents indicate that PRISM is \"the number one source of raw intelligence used for NSA analytic reports\", and it accounts for 91% of the NSA's internet traffic acquired under FISA section 702 authority.\""
+        confidence: 0.75
+  - name: "Compelled provider compliance paired with retroactive and prospective civil immunity
+      from suit for that compliance"
+    flow_type: information
+    is_flow: true
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - *src-faa2008
+      - author: "Wikipedia contributors"
+        work: "FISA Amendments Act of 2008"
+        url: "https://en.wikipedia.org/wiki/FISA_of_1978_Amendments_Act_of_2008"
+        oldid: 1368859389
+        retrieved: "2026-09-12"
+        snapshot_sha256: "7ad4337d7238cf4f78cac0991717890a1d0aaa4205ae17bf9881f99b412a9348"
+        quoted_span: "\"Release from liability.—No cause of action shall lie in any court against any electronic communication service provider for providing any information, facilities, or assistance in accordance with [an order/request/directive issued by the Attorney General or the Director of National Intelligence]\""
+        confidence: 0.82
+  - name: "Aggregate-band transparency disclosures — the ODNI Statistical Transparency Report and
+      the provider aggregate-range reporting the 2015 USA FREEDOM Act permits (the agency's own
+      and the providers' own respective claims, carried as such, not independently audited here)"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources:
+      - *src-prism
+      - author: "Wikipedia contributors"
+        work: "PRISM"
+        url: "https://en.wikipedia.org/wiki/PRISM"
+        oldid: 1363880998
+        retrieved: "2026-09-12"
+        snapshot_sha256: "2d0fac4f325dcdb5223247268638eb665cc7b89b0d6b8815285585aa37f2f8ac"
+        quoted_span: "For the six months ending December 31, 2012, the total number of user-data requests Facebook received from any and all government entities in the U.S. (including local, state, and federal, and including criminal and national security-related requests) – was between 9,000 and 10,000."
+        confidence: 0.75
+
+# ---- couplings (intra-era, DM) ----
+couplings:
+  - id: coupling:section702-undermines-adequacy-of-gdpr
+    target_id: machine:eu-gdpr-regulatory-apparatus-2018   # ON DISK; DM; t_start=2018, t_end=null
+    kind: undermines_adequacy_of   # inverse-named (this machine's own targeting/minimisation
+                                   # procedures and lack of an EU-person judicial remedy are what
+                                   # the CJEU's own Schrems II ruling found inadequate); no
+                                   # relation_direction needed — the label already reads
+                                   # source-to-target, matching Five Eyes' own "opposes"/"corrupts"
+                                   # inverse-named-label convention. DIFFERENTIATED from Five
+                                   # Eyes' own cross-era hostile_inheritance edge to this same
+                                   # target (which argues from the alliance's general collection
+                                   # posture): this edge is built specifically on THIS machine's
+                                   # own certification-and-minimisation MECHANISM being the named
+                                   # legal defect, and on this machine's own EO 14086/DPRC response
+                                   # — a statutory relation only this card can carry
+    strength: 0.65
+    canon_flag: '[CANON]'
+    confidence: 0.60
+    causal_kind: structural
+    temporal_window: [2020, 2026]   # family-1 concurrent kind; two-sided check: max(2008,2018)=
+                                    # 2018<=2020; min(2026,null=open)=2026, 2026<=2026. Bounded to
+                                    # the 16 July 2020 Schrems II ruling through this card's own
+                                    # 2026 death
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+  - id: coupling:section702-compels-and-indemnifies-meta
+    target_id: machine:meta-social-media-platform-2004   # ON DISK; DM; t_start=2004, t_end=null
+    kind: compels_and_indemnifies   # inverse-named, asymmetric; no relation_direction needed.
+                                    # DIFFERENTIATED from Five Eyes' own cross-era
+                                    # hostile_inheritance edge to this same target: that edge
+                                    # argues from the ALLIANCE's own collection reach; this edge is
+                                    # the STATUTORY compulsion-plus-immunity mechanism itself
+                                    # (§702 directive + FAA's own civil-immunity grant) plus the
+                                    # 2015 USA FREEDOM Act's own aggregate-band transparency
+                                    # permission — a legal relation only the statute card can carry
+    strength: 0.60
+    canon_flag: '[CANON]'
+    confidence: 0.60
+    causal_kind: structural
+    temporal_window: [2009, 2026]   # family-1 concurrent kind; two-sided check: max(2008,2004)=
+                                    # 2008<=2009; min(2026,null=open)=2026, 2026<=2026. Bounded to
+                                    # Facebook's own 2009 PRISM onboarding date, per [CANON]
+                                    # "Facebook in 2009" [PRISM, Wikipedia, retrieved 2026-09-12],
+                                    # through this card's own 2026 death
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+  - id: coupling:section702-compels-and-indemnifies-google
+    target_id: machine:google-search-advertising-1998   # ON DISK; DM; t_start=1998, t_end=null
+    kind: compels_and_indemnifies   # identical mechanism and reasoning as the Meta edge above,
+                                    # applied to a target NOT already claimed by Five Eyes' own
+                                    # card — no duplication risk
+    strength: 0.60
+    canon_flag: '[CANON]'
+    confidence: 0.60
+    causal_kind: structural
+    temporal_window: [2009, 2026]   # family-1 concurrent kind; two-sided check: max(2008,1998)=
+                                    # 2008<=2009; min(2026,null=open)=2026, 2026<=2026. Bounded to
+                                    # Google's own 2009 PRISM onboarding date, per [CANON] "Google
+                                    # in 2009" [PRISM, Wikipedia, retrieved 2026-09-12], through
+                                    # this card's own 2026 death
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+
+# ---- cross-era couplings (DM -> MM) ----
+cross_era_couplings:
+  - id: cross_era_coupling:section702-mutualistic-five-eyes
+    target_id: machine:five-eyes-anglo-intelligence-1946   # ON DISK; MM; t_start=1946, t_end=null
+    kind: mutualistic_coupling   # SYMMETRIC: this machine supplies the compelled US-jurisdiction
+                                 # collection product (PRISM, Upstream) the alliance's own sharing
+                                 # arrangement channels among its five members, while the alliance
+                                 # in turn supplies this machine's own operators (NSA) the
+                                 # multilateral analytic tooling and geographic collection division
+                                 # (XKeyscore, the ECHELON-descended station network) that make this
+                                 # machine's own product more valuable once shared — both sides
+                                 # materially gain; neither side's own founding logic depends on the
+                                 # other's decay
+    path_type: technological
+    strength: 0.65
+    severity_scalar: 0.50
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    observable_signal: "A documented instance of Five Eyes member-agency analytic tooling
+      (XKeyscore or a successor) being used specifically to process or query Section-702-acquired
+      product, or of a Section-702 certification's own targeting procedures naming allied-agency
+      collection requirements, as opposed to the two machines operating on wholly separate tracks
+      that merely happen to share some of the same named companies as targets."
+    programmer_machine_id: null
+    temporal_window: [2008, 2026]   # family-1 concurrent kind; two-sided check: max(2008,1946)=
+                                    # 2008<=2008; min(2026,null=open)=2026, 2026<=2026. Co-extensive
+                                    # with this card's own full life
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+  - id: cross_era_coupling:section702-substrate-provision-westphalian
+    target_id: machine:westphalian-nation-state-1648   # ON DISK; MM; t_start=1648, t_end=null
+    kind: substrate_provision   # the TERRITORIAL PREDICATE ITSELF (still functional, per §1.5's
+                                # own distinguishing test — the Westphalian nation-state system is
+                                # very much alive) is the substrate this machine's own entire legal
+                                # architecture is written against: [CANON] "Section 702 permits the
+                                # Attorney General and the Director of National Intelligence to
+                                # jointly authorize targeting of non-US persons reasonably believed
+                                # to be located outside the United States." [FISA Amendments Act of
+                                # 2008, Wikipedia, retrieved 2026-09-12] — a targeting rule that is
+                                # LITERALLY UNWRITABLE without a prior, stable concept of bounded
+                                # sovereign territory and legal nationality. DIFFERENTIATED from
+                                # the four existing claims on this target (mossad
+                                # constituted_and_commanded_by; isi
+                                # constituted_by_civilian_state_yet...; raw
+                                # constituted_by_executive_order_and_held_exempt...; five-eyes
+                                # mutualistic_coupling): none of those four is about the
+                                # TERRITORIAL PREDICATE AS SUBSTRATE specifically; this is a fifth,
+                                # genuinely distinct substance
+    path_type: semiotic   # a purely legal-conceptual dependency — the territoriality/nationality
+                          # distinction as written into statutory text — with no technical channel
+                          # of its own
+    relation_direction: target_to_source   # §B.3.2: the ACTIVE party for substrate_provision is
+                                           # the PROVIDER — here the TARGET (the Westphalian
+                                           # nation-state system) is the provider of the
+                                           # territorial-and-nationality substrate this machine's
+                                           # own targeting rule depends on, so target_to_source
+    strength: 0.70
+    severity_scalar: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    observable_signal: "A documented instance of the statute's own targeting or minimisation
+      procedures being reworked specifically because the location-or-nationality determination
+      became unworkable (e.g. for a person whose physical location cannot be established, or a
+      dual-national), as opposed to routine application of a stable territorial/nationality test."
+    programmer_machine_id: null
+    temporal_window: [2008, 2026]   # family-1 concurrent kind; two-sided check: max(2008,1648)=
+                                    # 2008<=2008; min(2026,null=open)=2026, 2026<=2026. Bounded to
+                                    # this card's own full life, since the territorial predicate
+                                    # underlies the statute for its entire span
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+  - id: cross_era_coupling:section702-adapted-inheritance-constitutional-convention
+    target_id: machine:us-constitutional-convention-1787   # ON DISK; MM; t_start=1787, t_end=null
+    kind: adapted_inheritance   # this machine RETERRITORIALIZES the Fourth Amendment's own
+                                # individualised, probable-cause warrant doctrine — via the FISA
+                                # Court of Review's own August 2008 "special needs" extension — to
+                                # license category-level, programmatic authorisation rather than
+                                # individualised warrants: [CANON] "the 'special-needs' doctrine
+                                # applied by analogy to justify a foreign intelligence exception to
+                                # the warrant requirement for surveillance undertaken for national
+                                # security purposes" [Foreign Intelligence Surveillance Court,
+                                # Wikipedia, retrieved 2026-09-12]. UNCLAIMED by this cluster
+                                # (3.aj's diffie-hellman card uses hostile_inheritance toward
+                                # machine:us-new-deal-admin-state-1933, a different MM target
+                                # entirely, checked before authoring this edge)
+    path_type: semiotic   # a purely doctrinal/legal reterritorialization, not a technological or
+                          # corporeal channel
+    relation_direction: source_to_target   # §B.3.2: the ACTIVE reterritorializing party is the
+                                           # NEWER machine adapting the older doctrine to serve a
+                                           # new era's own logic — here, this card itself
+    strength: 0.65
+    severity_scalar: 0.60
+    canon_flag: '[CANON]'
+    confidence: 0.60
+    observable_signal: "A federal appellate or Supreme Court ruling directly revisiting the
+      'special needs' foreign-intelligence exception's own applicability to programmatic §702-style
+      collection, as opposed to a single district-court holding (Hasbajrami, January 2025) that
+      the government did not appeal to that level before the statute itself lapsed."
+    programmer_machine_id: null
+    temporal_window: [2008, 2008]   # family-2a (name carries "inheritance") per the block comment
+                                    # above class Coupling; not required to pass the co-liveness
+                                    # check, but §8.1's floor on the ACTIVE party (this card, start
+                                    # 2008) is satisfied: 2008 >= 2008. Bounded to the single,
+                                    # sharply-dated moment of doctrinal reterritorialization: the
+                                    # 22 August 2008 FISA Court of Review "In re Directives" ruling,
+                                    # nineteen days before this machine's own formal enactment, per
+                                    # the Bletchley->Five-Eyes narrow-inheritance-window convention
+    wave_source: wave9-atlas-dm-cluster-surveillance-legal-statutory
+
+# ---- notable instances (the two named collection tools operating under this statute) ----
+notable_instances:
+  - instance_id: null
+    name: "PRISM — provider-compelled downstream collection under §702 directives (SIGAD
+      US-984XN)"
+    t_active_start: 2007
+    t_active_end: 2026
+    motor: push
+    artifact_type_in_2026: historical
+    notes: >-
+      Operational under the Protect America Act bridge from 2007, continued under this statute
+      from 2008; onboarded Microsoft (2007), Yahoo (2008), Google and Facebook (2009), YouTube
+      (2010), AOL and Skype (2011), Apple (2012). Per [CANON] "the number one source of raw
+      intelligence used for NSA analytic reports" [PRISM, Wikipedia, retrieved 2026-09-12],
+      accounting for 91% of the NSA's own §702-acquired internet traffic. Ends with its own
+      parent statute's 2026 lapse; the pinned record does not document a successor authority.
+  - instance_id: null
+    name: "Upstream collection — backbone interception via FAIRVIEW/BLARNEY/STORMBREW/OAKSTAR"
+    t_active_start: 2007
+    t_active_end: 2026
+    motor: push
+    artifact_type_in_2026: historical
+    notes: >-
+      Distinct from PRISM's provider-compelled model: intercepts traffic directly from internet-
+      backbone cables and switches in cooperation with telecommunications carriers. Per the FISC's
+      own October 2011 order, accounted for approximately 9% of the roughly 250 million internet
+      communications collected annually under this statute's authority — a minority share by
+      volume but, per the same order, one impossible to cleanly separate from domestic traffic on
+      technical grounds. The specific target of the Wikimedia Foundation's own 2015-2023
+      litigation.
