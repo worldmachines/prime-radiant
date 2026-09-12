@@ -22,8 +22,14 @@ Branch: worktree-agent-ae0ab885840465cd3  (base main d9da644, corpus 474)
   Gate 0 hard / 1 soft (dangling dunhuang target — resolves in wave 2).
 
 ## 3. IN PROGRESS
-- Dispatching wave 2 (dunhuang + timbuktu) to Sonnet authors.
-- Uncommitted paths: AGENT_STATE.md (this file).
+- **HOST KILL at ~19:30 PT 2026-09-11**: the Claude Code host process exited and killed the
+  supervisor plus BOTH wave-2 Sonnet authors before either wrote a card file. Nothing was lost
+  beyond in-flight prose: panini and cairo-geniza were already committed. Orphan source snapshots
+  from the dead authors (7 .json/.txt pairs + a modified index.jsonl) were LEFT IN PLACE — the
+  snapshot store is content-addressed, so re-pinning the same URL reuses them; they are swept into
+  the next card commit by staging the whole source_snapshots directory.
+- Wave 2 (dunhuang + timbuktu) **re-dispatched fresh** at ~20:10 PT, 2 Sonnet authors concurrent.
+- Uncommitted paths: AGENT_STATE.md (this file); orphan snapshots as above.
 
 ## 4. NEXT
 1. Wave 2: dunhuang + timbuktu -> gate each -> commit each (hooks on).
