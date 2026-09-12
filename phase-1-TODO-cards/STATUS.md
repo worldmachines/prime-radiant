@@ -790,7 +790,7 @@
       and the **MM `regime` split** — ISO and the IEEE both took `complex` over the `complicated`
       default, following the OED, which qualifies 3.ag's "MM = (pull, complicated)" type signature
       for consensus-document machines.
-- [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network) — **5/14**
+- [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network) — **9/14**
     - **Session 3.ak — sub-batch 1 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ak.md`), the
       cluster's **state-intelligence opener** — five MM machines, all live, two instances and
       three classes, and the first sub-batch in the corpus whose five cards are all the *same
@@ -864,6 +864,89 @@
       (the [1979,1989] madrasah recruitment channel, `opposes` the KGB over the Soviet–Afghan war,
       and the Hamoodur-Rahman-sourced supersession relation). Neither defect is machine-detectable,
       and both were the difference between a passing card and a good one.
+    - **Session 3.al — sub-batch 2 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3al.md`), the
+      cluster's **state-security-and-population-surveillance half** — four **DM** machines against
+      3.ak's five MM ones, all four instances, and the first §1.7.m sub-batch in which the era split
+      runs the other way (the five 3.ak intelligence cards are cross-era targets here, while GDPR,
+      the platforms and the `place:` cards are intra-era):
+      `us-nsa-section-702-surveillance-2008` [DM instance, 2008–**2026, DEAD**, 1303 lines],
+      `mss-china-state-security-1983` [DM instance, 1983–live, 1015 lines],
+      `indian-aadhaar-biometric-id-2009` [DM instance, 2009–live, 1501 lines],
+      `chinese-social-credit-system-2014` [DM instance, 2014–live, 1720 lines]. All four carry
+      `class_card: false` + `class_parent_id: null` under the relaxed §12.1.12; no stub class cards
+      were authored. Corpus 489 -> **493/500 (99%)**. **5 §1.7.m seeds remain** (Blackwater, Wagner,
+      Executive Outcomes, NNSA, Khan Network — the private-military half, for 3.am).
+    - **The through-line, argued in every card's banners: four answers to what a state is allowed to
+      know about a person, and each answer is a different shape of machine.** §702 is a *statute* —
+      a collection authority with a secret court, a certification cycle and a sunset, whose
+      legitimacy is renewed or not by a legislature; it is the only card of the four that could die
+      on a calendar, and it did. The MSS is a *ministry* — foreign intelligence, counter-intelligence
+      and domestic political security fused in one organ under a party committee, with no sunset and
+      no external certification. Aadhaar is a *rail* — it answers "is this person who they claim to
+      be?" and nothing else: it assigns no score, publishes no list, and its coercion is exclusion by
+      authentication failure rather than sanction. Social credit is a *register* — it answers "should
+      this person or firm be allowed to do this?", and its characteristic artefact is a published
+      blacklist with a joint-sanction consequence. The identity-rail-vs-scoring-apparatus line
+      between the last two is the session's load-bearing distinction and both cards argue it from
+      their own side without adjudicating the other's.
+    - **The §702 card overruled its own brief on the evidence.** The brief pre-flighted the window as
+      2008–live. The author's pinned FAA-2008 snapshot reads *"June 12, 2026: Section 702 expired
+      without being reauthorized."*, corroborated independently in the EU–US Data Privacy Framework
+      snapshot, so the card carries `t_active_end: 2026`, `machine_lifespan: 18` (the honest number,
+      not rounded) and `artifact_type_in_2026: historical`, and records the ~7-week gap between the
+      strict "two years from 20 April 2024" reading and the sourced date as an open discrepancy
+      rather than resolving it. The author explicitly refused to bend the sourced date to the brief.
+      **This is the first time in the run that a brief's pre-flighted window has been contradicted by
+      a pinned source, and it is the correct outcome** — but see the surfaces log: every remaining
+      brief that asserts a machine is "live" is asserting it as of 2026-09-10, and machines with
+      sunset clauses need re-checking rather than trusting.
+    - **Gate**: `gate_cards.py` 4/4 PASS (**0 hard, 0 soft**); `--all` PASS at 493, 0 hard, **corpus
+      soft unchanged at 241** (all four cards contributed zero); `validate_card_collection` PASS at
+      493; `snapshot_sources.py --verify` **75/75** quoted spans (7/23/19/26); **44 distinct works,
+      44 PINNED, 0 unpinned — the second consecutive 100%-pinned sub-batch**, though three works
+      needed a fallback after a 403 (NBER w26744 for the Muralidharan/Niehaus/Sukhtankar paper; QUB
+      and FU Berlin repository copies for Mac Síthigh & Siems and Kostka), each recorded on the
+      citation; **11 intra-era + 11 cross-era couplings**; 19 `DISTINCT FROM` banner paragraphs;
+      `test_ingest_e2e` + `test_slugify_properties` 19 passed after every card; all pre-commit hooks
+      Passed on every card commit, **none bypassed**. Full suite credentials-blanked **1867 passed /
+      3 skipped / 1 xfailed in 240 s**, identical to the pre-session worktree baseline measured
+      before the first card landed; no test was edited and no card was edited to satisfy a test.
+    - **Two supervisor interventions, and they are the same defect in two disguises: an edge whose
+      own annotation disclaims the relation it encodes.** (1) The Aadhaar card shipped a `modeled_on`
+      edge to `machine:eu-gdpr-regulatory-apparatus-2018` whose comment said in terms that the
+      sourced claim is about India's DPDP Act 2023 and that "Aadhaar itself predates GDPR by nine
+      years and was not designed against it" — the comment does not travel into the KG, the triple
+      does. (2) The MSS card shipped an `alleged_seed_investment_in_surveillance_infrastructure_of`
+      edge to `machine:tencent-superapp-platform-1998` resting on one unnamed former CIA official,
+      relayed by Foreign Policy, relayed again by a Wikipedia page, denied by the subject and
+      uncorroborated — while the same card declined ByteDance and Alibaba for weaker reasons. Both
+      passed the gate at 0 hard / 0 soft. Both were withdrawn into DECLINED COUPLINGS prose with
+      their sourcing and reasoning preserved. The MSS card was separately sent back for shipping at
+      4 couplings (two of them to `place:` cards) against its siblings' 5–6, and for carrying
+      `artifact_type_in_2026: energetic_zombie` against all five 3.ak siblings' `live` — it returned
+      with 6 couplings, `live`, and a corrected banner.
+    - **Differentiation produced three deliberate non-edges, one of which is the session's most
+      informative finding.** The social-credit card declined a coupling to `mss-china-state-security-1983`
+      because a security ministry and a civil compliance apparatus share no register — *mirroring the
+      MSS card's own decline of the platform companies on the same ground*. Two cards independently
+      reaching the same non-edge from opposite directions is a stronger claim about the graph than
+      any edge either could have written. It also declined `indian-aadhaar-biometric-id-2009`
+      (`parallel_class` fails: not built the same way) and a **seventh** claim on
+      `machine:westphalian-nation-state-1648`, which took a sixth this session from Aadhaar
+      (population legibility) after 3.ak's four and §702's territorial-predicate fifth.
+    - **The mirror-pin pattern generalised from adversary pairs to a comparative cohort.** 3.ak
+      established it for ISI/RAW. Here the MSS author handed six China pins forward and the Aadhaar
+      author handed six India pins forward; the social-credit author reused four of them by sha256
+      without re-fetching. The pattern now covers any set of cards that must be mutually consistent,
+      not only counterparties.
+    - **Process failure worth recording so it is not repeated.** The supervisor dispatched wave 1 as
+      background agents and then ended its turn, which killed both mid-flight — 33 snapshots fetched,
+      no card file written, because neither author had yet written its skeleton to disk. Both were
+      re-dispatched blocking. **Both the killed pair and the re-dispatched pair then completed**, and
+      each pair wrote to the same two paths: a genuine same-file collision, in which the surviving
+      MSS card was the weaker of the two versions and needed the send-back described above. A Tier-1
+      supervisor must not end its turn while authors are in flight, and the "write the card file
+      early and refine in place" instruction is what would have made the kill survivable.
 - [ ] **§1.7.n** — Gift/reciprocity/non-market (~12: ayni / jajmani / potlatch / kula-ring / sikh-langar / shtetl-mutual-aid / time-banks / grameen / BRAC / M-Pesa / WeChat-Alipay / bKash)
 - [ ] **§1.7.o** — Trader-diaspora networks (~8: marwari-gujarati / armenian-julfan / greek-levantine / hokkien-overseas-chinese / lebanese-west-africa / sephardic / parsi-zoroastrian / hokkien-SEA)
 - [ ] **§1.7.p** — Space/extra-terrestrial substrate (~10: NASA / Roscosmos / ISRO / CNSA / ESA / JAXA / ITER / LIGO / CERN / SKA)
