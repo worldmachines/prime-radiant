@@ -29,8 +29,6 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from scripts import generate_future_slate as gfs  # noqa: E402
-
 from prime_radiant.divergence import future as fut  # noqa: E402
 from prime_radiant.divergence.chain import load_records, verify_chain  # noqa: E402
 from prime_radiant.divergence.register import (  # noqa: E402
@@ -38,6 +36,7 @@ from prime_radiant.divergence.register import (  # noqa: E402
     load_sealed,
     seal,
 )
+from scripts import generate_future_slate as gfs  # noqa: E402
 
 # --------------------------------------------------------------------------- #
 # Fixtures                                                                     #

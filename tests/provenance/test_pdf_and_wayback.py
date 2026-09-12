@@ -21,6 +21,7 @@ from __future__ import annotations
 import pytest
 import requests
 
+from prime_radiant.provenance import fetch as fetch_mod
 from prime_radiant.provenance.citations import snapshot_citation
 from prime_radiant.provenance.fetch import (
     TransientFetchError,
@@ -36,8 +37,6 @@ from prime_radiant.provenance.text import (
     pdf_page_count,
     pdf_to_text,
 )
-
-from prime_radiant.provenance import fetch as fetch_mod
 
 from .conftest import RouteSession, StubResponse
 

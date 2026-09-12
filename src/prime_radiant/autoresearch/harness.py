@@ -15,7 +15,8 @@ from typing import Any, Callable, Mapping, Sequence
 
 from . import calibration as calib
 from . import judge as judge_mod
-from . import league, report, runner, slate as slate_mod
+from . import league, report, runner
+from . import slate as slate_mod
 from .cells import CellRun, JudgeTask, TournamentCell, Verdict
 
 

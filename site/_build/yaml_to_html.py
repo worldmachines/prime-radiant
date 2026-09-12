@@ -3,10 +3,9 @@
 Run from repo root: uv run python site/_build/yaml_to_html.py
 """
 
-import os
-import glob
 import html as html_mod
 import re
+from collections import defaultdict
 from pathlib import Path
 
 try:
@@ -478,8 +477,6 @@ print(f"Generated {generated} card pages")
 
 
 # ---------- INDEX PAGE ----------
-
-from collections import defaultdict
 
 era_order = ["MM", "DM", "LM"]
 phase_order = ["dawn", "day", "dusk"]

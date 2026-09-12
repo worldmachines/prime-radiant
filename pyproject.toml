@@ -52,3 +52,102 @@ testpaths = ["tests"]
 
 [tool.kedro_telemetry]
 project_id = "d6b161dcd1124d9eb284ef42eea4ef4b"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.1",
+    "hypothesis>=6.168.0",
+    "jsonschema>=4.26.0",
+    "ruff>=0.16.7",
+]
+mutation = [
+    "mutmut>=3.7.0",
+]
+
+# --------------------------------------------------------------------------- #
+# Ruff — lint + format (added 2026-09-11; rationale in docs/TOOLING.md).
+#
+# `select` is deliberately narrow. This repo reached 36k lines in src/ with no
+# linter at all, so a broad selection would bury the rules that catch real bugs
+# (F821 undefined name, B006 mutable default) under thousands of stylistic
+# findings. A noisy Problems panel is a channel both the author and an agent
+# learn to ignore. Widen only once the current set is clean.
+#
+# line-length is 100 rather than ruff's default 88: the existing style measures
+# p99 = 94 (2026-09-11), so 100 keeps a future `ruff format` from rewriting the
+# whole tree for no reason.
+# --------------------------------------------------------------------------- #
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = [
+    "data",    # derived artefacts + the 474 card YAMLs; no Python here
+    ".viz",    # kedro-viz scratch
+    "archive", # superseded on purpose, frozen
+]
+
+[tool.ruff.lint]
+select = [
+    "F",              # pyflakes: undefined names, unused imports / variables
+    "E4", "E7", "E9", # pycodestyle: import placement, statement, syntax errors
+    "B",              # bugbear: mutable defaults, bare except, loop-var capture
+    "I",              # isort: deterministic import order
+]
+# UP (pyupgrade) is NOT selected yet. It fires 406 times, almost all of it
+# Optional[X] -> X | None in schema.py, and rewriting the pinned schema for
+# cosmetics while card-authoring branches are in flight buys merge conflicts
+# and no correctness. Adopt it as its own commit when no branch is open:
+#   uv run ruff check --select UP --fix && uv run pytest
+ignore = [
+    "E701", "E702", # one-liner colon/semicolon style. 49 of the 54 hits are in
+                    # two deliberately terse tool scripts; not worth the churn.
+    "B905",         # zip() without strict=. A real latent bug class, 27 sites,
+                    # each needing a judgement call about whether the lengths
+                    # are structurally guaranteed. Own pass, tracked in
+                    # docs/TOOLING.md; do not silence it by adding strict=False.
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Every F811 in the suite is pytest's fixture idiom: a module-level
+# @pytest.fixture name reused as a test-function parameter. Ruff reads the
+# parameter as a redefinition. 93 hits across 5 ontology/prophecy test modules,
+# zero of them real.
+"tests/**" = ["F811"]
+# Lazy-import package: the names are imported under `if TYPE_CHECKING:` purely so
+# type checkers and the editor can resolve them, and the runtime exports them
+# through a __getattr__ driven by _EXPORTS, with `__all__ = sorted(_EXPORTS)`.
+# Ruff cannot see a computed __all__, so all 38 hits here are the pattern
+# working as designed.
+"src/prime_radiant/divergence/__init__.py" = ["F401"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["prime_radiant"]
+
+# --------------------------------------------------------------------------- #
+# basedpyright — the same engine Pylance runs in the editor, exposed as a CLI so
+# CI and headless agents see what the editor sees. Report-only for now: 290 of
+# 1,049 defs in src/ carry no return annotation (2026-09-11), so a gating run
+# would be red on day one. Tighten when that number comes down.
+# --------------------------------------------------------------------------- #
+[tool.basedpyright]
+typeCheckingMode = "standard"
+pythonVersion = "3.13"
+include = ["src", "scripts", "tests"]
+exclude = ["**/__pycache__", ".venv", "data", "archive", ".viz", "site"]
+reportMissingTypeStubs = false
+
+# --------------------------------------------------------------------------- #
+# mutmut — mutation testing, scoped on purpose. The question it answers is
+# whether the test suite actually constrains the gate that protects 474 cards,
+# or merely passes alongside it. Pointing it at all of src/ would run for hours;
+# these three files are where a silent regression is most expensive.
+# Install with:  uv sync --group mutation
+# --------------------------------------------------------------------------- #
+[tool.mutmut]
+paths_to_mutate = [
+    "src/prime_radiant/schema.py",
+    "src/prime_radiant/validators.py",
+    "scripts/gate_cards.py",
+]
+tests_dir = ["tests/"]
+runner = "python -m pytest -x -q -p no:cacheprovider tests/test_schema_invariants.py tests/test_roundtrip.py tests/test_gate_cards.py"

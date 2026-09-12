@@ -13,7 +13,6 @@ import pytest
 from prime_radiant.tools import query
 from prime_radiant.tools.dispatcher import ToolContext
 
-
 _VENICE = "machine:venice-1500-maritime-trade"
 _CHURCH = "machine:catholic-church"
 _JSC = "machine:joint-stock-co-1602"

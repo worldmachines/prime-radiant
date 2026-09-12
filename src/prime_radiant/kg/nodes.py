@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .shred import Triple, _card_slug, snapshot_uri
+from .shred import Triple, snapshot_uri
 
 # Predicates whose object is a literal value (string, int) or an internal
 # coupling-id reference. These objects are NOT URIs and must not be

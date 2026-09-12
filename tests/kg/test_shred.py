@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
 import yaml
 
 from prime_radiant.kg.shred import (
@@ -63,7 +62,7 @@ def test_shred_couplings_carry_strength_attrs():
     triples = shred_cards_to_triples([card])
     couplings = [t for t in triples if t[1] == ":coupledTo"]
     assert len(couplings) >= 5
-    for s, p, o, attrs in couplings:
+    for s, _p, o, attrs in couplings:
         assert s == "machine:venice-1500-maritime-trade"
         assert isinstance(o, str) and o.startswith("machine:")
         assert "strength" in attrs
@@ -85,7 +84,7 @@ def test_shred_coupling_strength_override_emitted_as_internal_triple():
     triples = shred_cards_to_triples([card])
     overrides = [t for t in triples if t[1] == ":couplingStrengthOverride"]
     assert len(overrides) >= 2
-    for s, p, o, attrs in overrides:
+    for s, _p, _o, attrs in overrides:
         assert s.startswith(":snap-")
         assert attrs.get("coupling_id")
         assert attrs.get("strength") is not None
@@ -97,7 +96,7 @@ def test_shred_state_var_weights_are_normalized():
     triples = shred_cards_to_triples([card])
     statevar_edges = [t for t in triples if t[1] == ":hasStateVar" and t[0].startswith("machine:")]
     assert statevar_edges
-    for s, p, o, attrs in statevar_edges:
+    for _s, _p, _o, attrs in statevar_edges:
         w = attrs["weight"]
         if w is not None:
             assert 0.0 <= w <= 1.0

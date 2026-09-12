@@ -29,7 +29,6 @@ from typing import Any, Mapping, Optional
 from prime_radiant.provenance.store import SnapshotStore
 from prime_radiant.provenance.text import normalize_loose, normalize_ws
 
-
 #: How much of a failed span is tested on its own to tell a line-break straddle
 #: from a quote that is not in the source at all. ~40 characters is long enough
 #: to be unique in a page and short enough to sit inside one block element.

@@ -25,7 +25,6 @@ from prime_radiant.ledger.registry import (
 )
 from prime_radiant.schema import CANONICAL_STATE_VARIABLE_NAMES
 
-
 # --------------------------------------------------------------------------- #
 # Helpers                                                                      #
 # --------------------------------------------------------------------------- #

@@ -28,7 +28,6 @@ except ImportError:  # pragma: no cover — kedro is a declared dep
 
 from .init_db import init_database
 
-
 # Tables we know how to upsert into and their primary key column.
 _PK: dict[str, str] = {
     "cards": "id",

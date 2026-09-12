@@ -8,7 +8,6 @@ DuckDB file. Verifies the Tier 1 acceptance criteria from
 from __future__ import annotations
 
 import os
-import shutil
 from pathlib import Path
 
 import duckdb

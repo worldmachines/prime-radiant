@@ -22,9 +22,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import augment_tensions as at  # noqa: E402
+
 from prime_radiant import Machine, MachineCardWarning  # noqa: E402
 from prime_radiant.cf_workers import CFAPIError  # noqa: E402
-
 
 # --------------------------------------------------------------------------- #
 # Fixture card builders                                                       #

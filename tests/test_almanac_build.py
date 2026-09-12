@@ -39,9 +39,8 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from scripts import build_almanac as ba  # noqa: E402
-
 from prime_radiant.divergence.chain import append_record  # noqa: E402
+from scripts import build_almanac as ba  # noqa: E402
 
 CARD_PARENT = "machine:fixture-parent-1900"
 CARD_TARGET = "machine:fixture-target-2010"

@@ -17,7 +17,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import duckdb
 import pytest
 
 from prime_radiant.reasoning.adapter import FakeAdapter, final_turn, tool_turn

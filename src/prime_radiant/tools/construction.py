@@ -25,8 +25,8 @@ from typing import Any
 
 import yaml
 
-from .dispatcher import ToolContext
 from ..drafter import registry, spawn
+from .dispatcher import ToolContext
 
 REPO_ROOT = Path(__file__).resolve().parents[3]  # src/prime_radiant/tools/construction.py → repo root
 PROPOSALS_DIR = REPO_ROOT / "proposals"

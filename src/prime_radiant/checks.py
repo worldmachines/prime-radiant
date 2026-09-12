@@ -42,7 +42,7 @@ Checks ported
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Iterable
+from typing import Any
 
 from ._gate import gate_module, is_inheritance_family
 

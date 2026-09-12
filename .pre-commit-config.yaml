@@ -45,3 +45,16 @@ repos:
         language: system
         files: ^(src/prime_radiant/(schema|validators)\.py|tests/test_schema_invariants\.py|data/01_raw/cards/.*\.ya?ml)$
         pass_filenames: false
+
+      - id: ruff
+        name: Ruff lint (changed Python only)
+        # Fixes what it can, then fails on what it cannot, so a commit never
+        # lands a findable defect. Milliseconds per file; it does not threaten
+        # the ~10 s budget above. Rule selection and the deliberate ignores are
+        # in pyproject.toml [tool.ruff.lint].
+        # --force-exclude: pre-commit passes filenames explicitly, and without
+        # it ruff ignores its own extend-exclude for those paths.
+        entry: uv run --no-sync ruff check --fix --force-exclude
+        language: system
+        types: [python]
+

@@ -21,6 +21,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import pin_wikipedia_citations as pin  # noqa: E402
 import snapshot_sources as snap  # noqa: E402
+
 from prime_radiant import Machine, MachineCardWarning  # noqa: E402
 from prime_radiant.provenance.yaml_edit import find_citation_nodes, only_added_keys  # noqa: E402
 

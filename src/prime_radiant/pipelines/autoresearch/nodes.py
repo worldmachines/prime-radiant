@@ -33,7 +33,8 @@ from __future__ import annotations
 
 from typing import Any, Callable, Mapping, Sequence
 
-from ...autoresearch import harness, report as report_mod
+from ...autoresearch import harness
+from ...autoresearch import report as report_mod
 from ...autoresearch.cells import CellRun, JudgeTask, TournamentCell, Verdict, as_records
 from ...autoresearch.league import to_dataframe
 

@@ -75,7 +75,7 @@ def compute_semantic_emb(
     ids: list[str] = []
     inputs: list[str] = []
     blank_indices: set[int] = set()
-    for idx, card in enumerate(cards):
+    for _idx, card in enumerate(cards):
         cid = card.get("id")
         if not cid:
             continue

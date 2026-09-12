@@ -113,7 +113,7 @@ def extract_edges(
     # First pass: collect snapshot-level coupling-strength overrides keyed
     # by coupling_id.
     overrides: dict[str, list[tuple[int, float]]] = {}
-    for s, p, o, attrs in triples:
+    for _s, p, _o, attrs in triples:
         if p != _OVERRIDE_PREDICATE:
             continue
         cid = (attrs or {}).get("coupling_id")

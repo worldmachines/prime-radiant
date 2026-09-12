@@ -5,8 +5,6 @@ CF calls are stubbed via monkeypatch so the suite runs offline.
 
 from __future__ import annotations
 
-import pytest
-
 from prime_radiant.embeddings import semantic as semantic_mod
 from prime_radiant.embeddings.semantic import (
     SEMANTIC_EMB_DIM,

@@ -21,7 +21,7 @@ Modules
 ``docs/PROVENANCE.md`` is the user-facing description.
 """
 
-from prime_radiant.provenance.store import SnapshotStore, SnapshotMeta
+from prime_radiant.provenance.store import SnapshotMeta, SnapshotStore
 from prime_radiant.provenance.text import html_to_text, normalize_ws, pdf_to_text, sha256_text
 from prime_radiant.provenance.verify import find_span, verify_span
 

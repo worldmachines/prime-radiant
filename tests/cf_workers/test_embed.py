@@ -12,7 +12,6 @@ import pytest
 
 from prime_radiant.cf_workers import EXPECTED_EMBED_DIM, embed_batch
 
-
 # ``live`` exempts this file from the suite-wide no-network guard in
 # tests/conftest.py — it is one of the two tests that is *supposed* to go out.
 pytestmark = [

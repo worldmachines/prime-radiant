@@ -23,11 +23,12 @@ from .config import project_root
 from .prediction import prediction_system_prompt
 from .prophecy import (
     PROPHECY_REGISTERS,
-    default_context_assembler as prophecy_context_assembler,
     prophecy_system_prompt,
 )
+from .prophecy import (
+    default_context_assembler as prophecy_context_assembler,
+)
 from .story import STORY_NARRATORS, story_system_prompt
-
 
 QUERY_SYSTEM_PROMPT = """\
 You are the QUERY head of the Prime Radiant — a civilizational machine \

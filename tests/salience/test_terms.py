@@ -16,7 +16,6 @@ from prime_radiant.salience.terms import (
     trim_generic_tail,
 )
 
-
 # --- the individual rules -------------------------------------------------- #
 
 

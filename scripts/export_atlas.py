@@ -676,7 +676,6 @@ def _emergence_from_sealed(entry: dict[str, Any]) -> dict[str, Any] | None:
     if year is None:
         return None
 
-    sidecar = _sidecar_of(entry)
     window = _window_of(entry)
     triggers = _triggers_of(entry)
     summary = window.get("opening_signal") or (triggers[0] if triggers else None)

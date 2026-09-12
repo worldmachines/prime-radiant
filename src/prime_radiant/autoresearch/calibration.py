@@ -27,7 +27,7 @@ silently swallows its own calibration failure is worse than one that shows it.
 from __future__ import annotations
 
 from statistics import mean
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Iterable, Sequence
 
 from .cells import JudgeTask, Verdict
 

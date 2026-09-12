@@ -96,7 +96,7 @@ def validate_cards(cards: list[dict[str, Any]]) -> list[ValidationError]:
         t_end: int | None = card.get("t_active_end")
 
         # --- (a) couplings: t_from >= src.t_active_start AND >= dst.t_active_start
-        for kind, attr in (("coupling", "couplings"), ("cross_era_coupling", "cross_era_couplings")):
+        for _kind, attr in (("coupling", "couplings"), ("cross_era_coupling", "cross_era_couplings")):
             for i, coupling in enumerate(card.get(attr) or []):
                 t_from = _coupling_t_from(coupling)
                 if t_from is None or t_start is None:

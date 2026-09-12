@@ -24,7 +24,6 @@ from prime_radiant.embeddings.triple import TRIPLE_EMB_DIM
 from prime_radiant.kg.init_db import init_database
 from prime_radiant.pipelines.embeddings import nodes as pl_nodes
 
-
 # --- Fixture data --------------------------------------------------------- #
 
 

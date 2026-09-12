@@ -202,7 +202,6 @@ def run_scenario(client: OpenAI, sc: dict, corpus_ids: set[str]) -> dict:
     # Refs sometimes include leading/trailing whitespace; normalize.
     machine_refs_norm = [m.strip() for m in machine_refs]
     retrieved_set = set(retrieved_ids)
-    resolved_in_retrieved = sum(1 for m in machine_refs_norm if m in retrieved_set)
     resolved_in_corpus = sum(1 for m in machine_refs_norm if m in corpus_ids)
     halluc = [m for m in machine_refs_norm if m not in corpus_ids]
 
@@ -265,7 +264,7 @@ def write_report(results: list[dict]):
     lines = []
     lines.append("# Prime Radiant PoC — Scenario Results")
     lines.append("")
-    lines.append(f"_Stage 1, autorun against all 15 scenarios via `/api/retrieve` + `gpt-4o-mini`._")
+    lines.append("_Stage 1, autorun against all 15 scenarios via `/api/retrieve` + `gpt-4o-mini`._")
     lines.append("")
     lines.append("## Verdict")
     lines.append("")

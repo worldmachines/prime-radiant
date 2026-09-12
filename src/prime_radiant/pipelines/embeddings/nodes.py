@@ -13,7 +13,6 @@ into the existing DuckDB ``cards`` (and ``snapshots``) tables.
 from __future__ import annotations
 
 import datetime as _dt
-import json
 import logging
 import uuid
 from pathlib import Path
@@ -22,12 +21,17 @@ from typing import Any
 import duckdb
 import pandas as pd
 
+from prime_radiant.cf_workers import DEFAULT_EMBEDDING_MODEL, DEFAULT_REASONING_MODEL
 from prime_radiant.embeddings.graph import (
     GRAPH_EMB_DIM,
+)
+from prime_radiant.embeddings.graph import (
     compute_graph_embs as _compute_graph_embs,
 )
 from prime_radiant.embeddings.semantic import (
     SEMANTIC_EMB_DIM,
+)
+from prime_radiant.embeddings.semantic import (
     compute_semantic_emb as _compute_semantic_emb,
 )
 from prime_radiant.embeddings.state import (
@@ -38,13 +42,20 @@ from prime_radiant.embeddings.state import (
 from prime_radiant.embeddings.triple import (
     DEFAULT_SVD_MODEL_PATH,
     TRIPLE_EMB_DIM,
+)
+from prime_radiant.embeddings.triple import (
     compute_triple_emb as _compute_triple_emb,
 )
-from prime_radiant.cf_workers import DEFAULT_EMBEDDING_MODEL, DEFAULT_REASONING_MODEL
 from prime_radiant.trunk.digest import (
     build_corpus_digest as build_digest,
+)
+from prime_radiant.trunk.digest import (
     corpus_manifest_hash,
+)
+from prime_radiant.trunk.digest import (
     render_jsonl as render_digest_jsonl,
+)
+from prime_radiant.trunk.digest import (
     render_markdown as render_digest_markdown,
 )
 

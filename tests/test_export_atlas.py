@@ -22,9 +22,8 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from scripts.export_atlas import export_atlas  # noqa: E402
-
 from prime_radiant.ledger.duckdb_io import LEDGER_DDL  # noqa: E402
+from scripts.export_atlas import export_atlas  # noqa: E402
 
 # --------------------------------------------------------------------------- #
 # Fixture DB                                                                   #

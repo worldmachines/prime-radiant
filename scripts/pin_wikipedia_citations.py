@@ -53,7 +53,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from prime_radiant.provenance.citations import (  # noqa: E402
-    WIKIPEDIA_AUTHORS,
     resolve_near_miss,
     snapshot_citation,
     wikipedia_target,

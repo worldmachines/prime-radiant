@@ -19,7 +19,7 @@ from prime_radiant.salience.sources.wikipedia import (
 )
 from prime_radiant.salience.terms import TermSet
 
-from .conftest import FakeTransport, ok
+from .conftest import FakeTransport
 
 
 def _request(term: str = "ChatGPT", **kw) -> HarvestRequest:

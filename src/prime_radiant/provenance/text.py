@@ -165,7 +165,7 @@ def pdf_to_text(data: bytes) -> str:
     """
     if not looks_like_pdf(data):
         raise PdfExtractionError("body does not start with %PDF-")
-    from pypdf import PdfReader          # imported lazily: only PDF fetches pay for it
+    from pypdf import PdfReader  # imported lazily: only PDF fetches pay for it
 
     try:
         reader = PdfReader(io.BytesIO(data))

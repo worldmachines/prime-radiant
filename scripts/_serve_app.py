@@ -33,8 +33,8 @@ import os
 import sys
 import threading
 import time
-import urllib.request
 import urllib.error
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -267,7 +267,7 @@ def _bridge_between(card_a: str, card_b: str, max_hops: int = 2) -> list[str] | 
     visited = {card_a}
     parent: dict[str, str] = {}
     frontier = [card_a]
-    for hop in range(max_hops):
+    for _hop in range(max_hops):
         next_frontier: list[str] = []
         for cur in frontier:
             for eid in _entities_for_card.get(cur, ()):
@@ -307,7 +307,6 @@ def _build_subgraph(card_ids: list[str], with_bridges: bool = True,
     # id was never indexed). Keep order stable.
     known_seeds = [c for c in card_ids if c in _card_meta]
     seed = [c for c in known_seeds if c in _entities_for_card]
-    isolated_seeds = [c for c in known_seeds if c not in _entities_for_card]
 
     nodes_set: set[str] = set(known_seeds)
     edges: list[dict] = []
@@ -794,7 +793,8 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         # Lazy import to keep top-level light.
-        from urllib.request import Request as _Req, urlopen as _open
+        from urllib.request import Request as _Req
+        from urllib.request import urlopen as _open
 
         # Usage accumulator (mutated across nested closures).
         usage = {"embed_tokens": 0, "prompt_tokens": 0, "completion_tokens": 0}

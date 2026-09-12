@@ -14,7 +14,6 @@ import yaml
 from prime_radiant.pipelines.embeddings.nodes import build_corpus_digest as digest_node
 from prime_radiant.trunk import digest as D
 
-
 _CARD = {
     "id": "machine:venice-1500-maritime-trade",
     "name": "Venice Maritime Trade",

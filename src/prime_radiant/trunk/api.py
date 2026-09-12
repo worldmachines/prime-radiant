@@ -61,7 +61,6 @@ from .panel import (
     run_panel,
 )
 from .prediction import finalize as prediction_finalize
-from .prophecy import DEFAULT_PUBLISH_THRESHOLD
 from .prophecy import finalize as prophecy_finalize
 from .prophecy import seal_prophecy
 from .story import story_sidecar

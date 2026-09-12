@@ -62,7 +62,7 @@ optionality cascades down a chain without any special-casing per grammar.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 #: Tables a ``seed`` or ``ledger_join`` hop may read. Anything else is a

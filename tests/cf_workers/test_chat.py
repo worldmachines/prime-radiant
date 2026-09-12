@@ -11,7 +11,6 @@ import pytest
 
 from prime_radiant.cf_workers import chat_with_tools
 
-
 # ``live`` exempts this file from the suite-wide no-network guard in
 # tests/conftest.py — it is one of the two tests that is *supposed* to go out.
 pytestmark = [

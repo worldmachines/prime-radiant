@@ -27,7 +27,6 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from prime_radiant.kg.shred import slugify  # noqa: E402
 
-
 CARDS_DIR = REPO_ROOT / "data" / "01_raw" / "cards"
 ALIASES_DIR = REPO_ROOT / "conf" / "base" / "aliases"
 

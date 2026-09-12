@@ -20,12 +20,10 @@ from prime_radiant.kg.edges import extract_edges as _extract_edges
 from prime_radiant.kg.kedro_datasets import DuckDBTableDataset
 from prime_radiant.kg.nodes import extract_nodes as _extract_nodes
 from prime_radiant.kg.shred import (
-    _card_slug,
     shred_cards_to_triples,
     snapshot_uri,
 )
 from prime_radiant.kg.validate import validate_cards as _validate_cards
-
 
 # --------------------------------------------------------------------------- #
 # 1. parse_card_yamls                                                          #

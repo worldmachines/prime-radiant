@@ -1936,10 +1936,6 @@ class Machine(BaseModel):
 
         # §12.2.1 — DM card with 0 cross-era couplings to MM
         if self.parent_machine == Era.DM:
-            mm_targets = [
-                c for c in self.cross_era_couplings
-                if c.target_id.endswith("-mm")  # weak signal; full check is cross-card
-            ]
             # NOTE: real check is via target lookup in validate_card_collection.
             # Here we just warn if no cross-era couplings at all.
             if not self.cross_era_couplings:

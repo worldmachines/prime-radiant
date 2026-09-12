@@ -22,7 +22,6 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 import generate_cards as G  # noqa: E402
 
-
 # --------------------------------------------------------------------------- #
 # Fixtures: a minimal but complete card, emitted stage by stage                #
 # --------------------------------------------------------------------------- #

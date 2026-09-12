@@ -7,7 +7,6 @@ import json
 import pytest
 
 from prime_radiant.salience.harvest import (
-    STATUS_ERROR,
     STATUS_NOT_FETCHED,
     STATUS_NOT_FOUND,
     STATUS_OK,
@@ -17,7 +16,6 @@ from prime_radiant.salience.harvest import (
     HarvestRequest,
     HarvestResult,
     RequestsTransport,
-    Response,
     TransportError,
     run_harvest,
 )

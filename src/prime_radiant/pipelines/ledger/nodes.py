@@ -20,7 +20,6 @@ from prime_radiant.ledger import prime_movers as pm_mod
 from prime_radiant.ledger import tensions as tensions_mod
 from prime_radiant.ledger.duckdb_io import LEDGER_COLUMNS, LEDGER_JSON_COLS
 
-
 # --------------------------------------------------------------------------- #
 # 1. Prime movers                                                              #
 # --------------------------------------------------------------------------- #

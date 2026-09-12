@@ -1766,8 +1766,8 @@ def widen_cf_timeout(seconds: float = CF_TIMEOUT_SECONDS) -> None:
 
 def build_slate_adapter() -> Any:
     """The live adapter, widened. Built once and shared across the batch."""
-    from prime_radiant.trunk import config as trunk_config
     from prime_radiant.reasoning.adapter import build_adapter
+    from prime_radiant.trunk import config as trunk_config
 
     cfg = trunk_config.reasoning_config(REPO_ROOT)
     return WideAdapter(

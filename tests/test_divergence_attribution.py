@@ -28,9 +28,9 @@ import duckdb
 import pytest
 
 from prime_radiant.divergence.attribution import (
+    attribution_summary,
     build_attributions,
     build_grounding_attributions,
-    attribution_summary,
     classify_condition,
     load_attribution_corpus,
     load_attributions,

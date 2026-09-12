@@ -1729,7 +1729,7 @@ def render_appendix(
         )
 
     grounding_rows = "".join(
-        f'<li class="alm-groundnote">'
+        '<li class="alm-groundnote">'
         + (
             xref(refs.numeral(str(row["entry_id"])), str(row["entry_id"]), str(row["entry_id"]))
             if refs.known(str(row["entry_id"]))

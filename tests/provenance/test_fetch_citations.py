@@ -16,7 +16,6 @@ from prime_radiant.provenance.fetch import RateLimiter, fetch_url
 
 from .conftest import StubResponse
 
-
 # --------------------------------------------------------------------------- #
 # fetcher                                                                     #
 # --------------------------------------------------------------------------- #

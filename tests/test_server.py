@@ -280,7 +280,7 @@ def test_unknown_route_is_a_404(server) -> None:
 
 def test_cors_headers_are_present_on_every_response(server) -> None:
     server.scripts.append(_cited_script())
-    for status, _, headers in (
+    for _status, _, headers in (
         server.get("/api/health"),
         server.post("/api/ask", {"question": "q"}),
         server.get("/api/nope"),

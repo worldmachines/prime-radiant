@@ -22,7 +22,6 @@ from prime_radiant.reasoning.adapter import (
     tool_turn,
 )
 
-
 # --- wire types ------------------------------------------------------------- #
 
 

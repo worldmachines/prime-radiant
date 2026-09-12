@@ -18,8 +18,7 @@ from prime_radiant.ledger.duckdb_io import (
     LedgerTableDataset,
     init_ledger_schema,
 )
-from prime_radiant.pipelines.ledger import create_pipeline
-from prime_radiant.pipelines.ledger import nodes
+from prime_radiant.pipelines.ledger import create_pipeline, nodes
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CATALOG_LEDGER = REPO_ROOT / "conf" / "base" / "catalog_ledger.yml"

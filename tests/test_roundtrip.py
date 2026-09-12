@@ -22,7 +22,6 @@ from prime_radiant import (
     validate_card_collection,
 )
 
-
 CARDS_DIR = Path(__file__).resolve().parent.parent / "data" / "01_raw" / "cards"
 
 CARD_IDS = [
