@@ -1,0 +1,1291 @@
+# Machine Card — Cairo Geniza (Ben Ezra Synagogue, Fustat)
+# Session 3.ai, §1.7.l Knowledge / epistemic infrastructure
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Instance card: true (one named repository) | class_card: false | class_parent_id: null
+#   §12.1.12 (relaxed 2026-09-10): no "synagogue genizah-practice" class card exists on disk
+#   (verified via `ls data/01_raw/cards/` — no genizah/repository-machine class file), so per the
+#   live patch this card sets class_card:false, class_parent_id:null rather than authoring a stub
+#   class nobody asked for. This is also, per the dispatch brief, ONE named machine (the Ben Ezra
+#   chamber's specific ~9-century accumulation), not the general halakhic genizah custom (which
+#   long predates and outlives this specific site and is not this card's scope).
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/library-of-alexandria-3bc.yaml and
+#   data/01_raw/cards/nalanda-buddhist-university-427.yaml (this same session's/prior session's
+#   closest-shape siblings: dead pre-modern knowledge/repository institutions with a contested,
+#   multi-episode ending and a "no coupling kind for destroys" gap) — imitated for structure,
+#   comment density, and the discipline of refusing to silently resolve source-internal
+#   inconsistencies. UNLIKE either sibling, this card's central claim is an INVERSION of theirs:
+#   Alexandria and Nalanda are both ACQUISITION/CURATION machines (a catalogue; an examined
+#   curriculum) whose value is the editorial work performed on their contents. This machine
+#   performs NO editorial work at all — no selection, no cataloguing, no register was ever kept —
+#   and its documented historical and scholarly value derives PRECISELY from that absence. Concretely:
+#   `has_interiority: false` and a near-zero `delanda_coding` are the load-bearing, deliberately
+#   unusual choices on this card (contrast Alexandria's `true`/0.75 and Nalanda's `true`/0.85 for
+#   the same fields) — see the field-level comments below for the sourced argument.
+#
+# CENTRAL CLAIM (per the dispatch brief): a halakhic prohibition on destroying writing that bears
+#   the divine name — an ordinary, empire-wide Jewish custom ("genizah") of periodically clearing
+#   such writing into a storeroom for eventual ritual burial — was, at THIS specific site, converted
+#   into a physical DEPOSIT CHAMBER that was never periodically cleared. [CANON] "The normal
+#   practice for genizot (pl. of genizah) was to remove the contents periodically and bury them in
+#   a cemetery." [Wikipedia, Cairo Geniza, retrieved 2026-09-11] The Ben Ezra geniza did not follow
+#   this normal practice — nothing was ever removed for burial — and instead accumulated for roughly
+#   nine centuries: [CANON] "Documents continued to accumulate there for about 850 years."
+#   [Wikipedia, Ben Ezra Synagogue, retrieved 2026-09-11] The resulting ~400,000-fragment mass is
+#   overwhelmingly NOT sacred text: commercial letters, court records, marriage contracts, accounts
+#   and school exercises of the Fustat Jewish trading community dominate by volume, because the
+#   community's own practice broadened "bears the divine name" far past its strict halakhic
+#   reading to cover essentially anything written in Hebrew characters. [CANON] "As the Jews
+#   considered Hebrew to be the language of God, and the Hebrew script to be the literal writing of
+#   God, the texts could not be destroyed even long after they had served their purpose."
+#   [Wikipedia, Cairo Geniza, retrieved 2026-09-11] This machine's throughput is the DEPOSIT ACT
+#   itself, not any editorial transformation of what is deposited — the anti-library, per the
+#   dispatch brief's own framing: a repository whose value is precisely the ABSENCE of an editorial
+#   gate that would have filtered out the mundane material later scholarship most prizes.
+#
+# THE TERMINATION — WHY EMPTYING THE REPOSITORY KILLS THE MACHINE (per the dispatch brief's own
+#   explicit instruction to argue this, not merely assert it): this card's `t_active_end: 1897`
+#   marks Solomon Schechter's extraction, not a destruction of the deposited documents (which
+#   survive, are extensively catalogued, and underwrite an entire modern scholarly field — Goitein's
+#   six-volume "A Mediterranean Society" foremost among it). The argument: the MACHINE this card
+#   models is the deposit-and-accumulate LOOP — [CANON] "The Genizah remained in use until it was
+#   emptied by Western scholars eager for its material." [Wikipedia, Cairo Geniza, retrieved
+#   2026-09-11] — not the corpus of documents, and not the Ben Ezra Synagogue building (which still
+#   stands and now functions as a museum). A loop that runs by accumulating without curating cannot
+#   continue to exist once its accumulated contents are removed to institutions that DO curate
+#   (Cambridge University Library's Taylor-Schechter Collection, the Bodleian, the Jewish
+#   Theological Seminary and others): [CANON] "he sorted and removed the greater part of the
+#   contents of the Genizah chamber." [Wikipedia, Cairo Geniza, retrieved 2026-09-11] Once sorted,
+#   catalogued, and dispersed across curated academic special collections, the material is no
+#   longer inside an UNCURATED accumulation — the defining feature this card's whole argument rests
+#   on is gone, even though every individual fragment persists. This is the exact inverse of
+#   Alexandria's and Nalanda's own endings (where the INSTITUTION died but its documented OUTPUTS —
+#   a catalogue, a trained-scholar lineage — meaningfully continued): here the SITE persists (as a
+#   museum) and the DOCUMENTS persist (better preserved than ever, in climate-controlled special
+#   collections), but the MACHINE — the specific, described mechanism of undifferentiated,
+#   uncurated accumulation-without-a-gate — does not, because curation is definitionally
+#   incompatible with what this card's machine was. `machine_lifespan: 897` (1897–1000); floor is 1,
+#   never rounded up, per the live patch.
+#
+# THE EXTRACTION WAS NOT INSTANTANEOUS — CARRIED AS AN EPISODE, NOT A CLEAN SINGLE DAY (matching
+#   Alexandria's and Nalanda's own terminus-of-convenience discipline): Schechter's own expedition
+#   ran from December 1896 into early 1897 — [CANON] "Schechter quickly found support for another
+#   expedition to the Cairo Geniza, and arrived there in December 1896 with an introduction from the
+#   Chief Rabbi, Hermann Adler, to the Chief Rabbi of Cairo, Aaron Raphael Ben Shim'on. He carefully
+#   selected for the Cambridge University Library a trove three times the size of any other
+#   collection." [Wikipedia, Solomon Schechter, retrieved 2026-09-11] — but a SEPARATE, later
+#   campaign by Egyptologist Count Riamo d'Hulst continued excavating material Schechter had not
+#   reached (much of it stored in the open synagogue courtyard during the building's 1889–1892
+#   renovation) well into 1898: [CANON] "By May 1898, he was able to send to the Bodleian Library 16
+#   large sacks of documents." [Wikipedia, Cairo Geniza, retrieved 2026-09-11] This card adopts
+#   1897 — the point by which Schechter's own primary extraction (the "greater part of the
+#   contents") had concluded and the bulk of the Cambridge accession had arrived — as the modelling
+#   terminus, while recording d'Hulst's 1898 residual courtyard campaign as an explicitly
+#   non-primary epilogue rather than folding it into `t_active_end`.
+#
+# `collapse_mode` / `pressure_response` / `transition_pathway` LEFT UNSET (per the live patch's own
+#   explicit instruction for exactly this case): `CollapseMode` has three members —
+#   `gradual`, `catastrophic`, `reorganization` — and none honestly fits a repository whose
+#   contents were neither destroyed (ruling out `catastrophic`; the opposite happened — the
+#   material was preserved, better than before) nor allowed to decline into gradual institutional
+#   irrelevance before ending (ruling out `gradual`; the deposit rate was still active, if reduced,
+#   right up to 1896) nor restructured into a continuing new institutional form on-site (ruling out
+#   `reorganization`). The true mechanism — an external party's DELIBERATE, ONE-TIME EXTRACTION of
+#   the accumulated contents to a new custodian — is a conquest-shaped nor bankruptcy-shaped ending;
+#   it is its own thing, and the live patch instructs leaving the field unset rather than forcing a
+#   poor fit. `pressure_response` and `transition_pathway` are left unset for the same reason: the
+#   ending was not this machine's own RESPONSE to a landscape pressure (Geels/Turner-style) so much
+#   as an act performed ON it from outside by a Cambridge scholar backed by his university library —
+#   none of `absorb`/`reform`/`restructure`/`collapse`/`reorganize` nor any `TransitionPathway`
+#   value describes an external party unilaterally extracting a repository's contents.
+#
+# FORBIDDEN-STYLE DISCIPLINE (self-imposed, matching the sibling cards' own practice): the
+#   ~400,000-fragment figure is reported as the infobox/lead figure the sourced record itself gives
+#   — [CANON] "a collection of some 400,000 Jewish manuscript fragments" [Wikipedia, Cairo Geniza,
+#   retrieved 2026-09-11] — and is NOT treated as a precise census of what was ever physically in
+#   the chamber at any one time (no such count was ever taken; see `legibility_coverage` below).
+#   Solomon Schechter's own page gives a different, lower estimate for HIS OWN specific extraction
+#   ("over 100,000 pages (around 300,000 documents)"), which this card records as a second, distinct
+#   figure rather than silently reconciling the two.
+#
+# SOURCING: Wikipedia sources fetched and snapshotted this session via scripts/snapshot_sources.py
+#   (`Cairo Geniza`, `Ben Ezra Synagogue`, `Solomon Schechter`, `History of the Jews in Egypt`,
+#   `Shelomo Dov Goitein`). Goitein's own six-volume "A Mediterranean Society" (1967-1993, University
+#   of California Press) is the print monograph named in the dispatch brief; recorded in `sources`
+#   as unpinned (no stable single fetchable URL/DOI for the six-volume set) per guide §B.4.1's
+#   "leave the pin fields unset and say so" rule — no figure on this card rests on it beyond what
+#   the pinned Wikipedia articles about Goitein and the Geniza already independently attest. No
+#   oldid/DOI/hash below is fabricated.
+#
+# COMMODITY ENUM GAP (recurring across this cluster's ancient/medieval knowledge-machine cards,
+#   matching library-of-alexandria-3bc's and nalanda-buddhist-university-427's own logged
+#   workaround): this machine's primary throughput — deposited paper/parchment/vellum documents of
+#   every genre — has no Commodity enum member (no "paper", no "manuscript", no "documents").
+#   `commodity: null` plus inline `[STUB-commodity-enum-gap]` notes are used throughout; count
+#   reported at the end of this file and in the reply.
+#
+# NO COUPLING KIND FOR "DESTROYS" (known open gap, carried forward from this session's and the
+#   prior session's sibling cards): the original, pre-1012 Ben Ezra Synagogue building was
+#   deliberately torn down under Fatimid caliph al-Hakim bi-Amr Allah's decree against Jewish and
+#   Christian places of worship — [CANON] "In about 1012, the Fatimid caliph Al-Hakim bi-Amr Allah
+#   ordered the destruction of all Jewish and Christian places of worship. The original Ben Ezra
+#   Synagogue was torn down." [Wikipedia, Ben Ezra Synagogue, retrieved 2026-09-11] — a destructive
+#   act with no plausible-fitting `Coupling.kind` (it is not extraction, not inheritance, not
+#   dependency) and no on-disk Fatimid Caliphate card to target even if a fitting kind existed.
+#   Carried as a DECLINED COUPLING below, tagged `[STUB-coupling-kind-gap]` + `[STUB-target:
+#   machine:fatimid-caliphate-969]` (not authored — no such card exists or is requested this
+#   session), and fed into the `zombie_load_bearing` / `coupling_divergence` Tensions instead. Note
+#   this predates this card's own `t_active_start: 1000` — see the t_active_start comment below for
+#   why the 1012 destruction of the FIRST building does not itself gate this card's start date.
+#
+# [STUB-substrate-enum-gap]: `substrate` uses `corporeal`/`social`/`semiotic` as the live-patched
+#   proxy for the missing `institutional` SubstrateType value — see the field comment below for why
+#   `cognitive` is DELIBERATELY OMITTED here, unlike Alexandria's and Nalanda's own substrate lists.
+
+id: machine:cairo-geniza-1000
+name: "Cairo Geniza (Ben Ezra Synagogue, Fustat)"
+
+description: |
+  DISTINCT FROM machine:second-temple-judaism-rabbinic-70 [MM, on disk]: that card's own
+  description frames Rabbinic Judaism as the halakhic-authority-and-transmission SYSTEM —
+  ordination lineages (semikha), the Mishnah/Talmud/responsa corpus, the kahal — that
+  authoritatively INTERPRETS and TRANSMITS Jewish law, including the prohibition (rooted in
+  treating Hebrew as "the language of God" and Hebrew script as "the literal writing of God") on
+  destroying certain sacred writing. THIS card's machine is not that system; it is the DISPOSAL
+  INFRASTRUCTURE that prohibition forced into existence at one specific site — a storeroom, not a
+  legal-interpretive institution. Structurally, the two are near-inverses in what they select for:
+  the rabbinic machine's whole apparatus (responsa, codification, ordination) exists to decide what
+  Jewish law REQUIRES and PRESERVES as authoritative doctrine; THIS machine preserves everything
+  indiscriminately BECAUSE no one at Fustat ever exercised that kind of authoritative selection over
+  its contents — court records, marriage contracts, merchants' accounts and children's school
+  exercises accumulated right alongside Biblical and Talmudic fragments, undifferentiated, for
+  nine centuries. The geniza is authorized BY rabbinic halakha but selects for exactly what the
+  rabbinic machine's own interpretive apparatus does not trouble itself to curate. An
+  `instrumented_by` coupling to the rabbinic card is authored below for this authorization
+  relationship specifically (not a claim that the two are the same machine).
+
+  DISTINCT FROM machine:dunhuang-mogao-cave-manuscripts-class [MM, session sibling, NOT on disk]:
+  per the dispatch brief, the Library Cave at Dunhuang was a DELIBERATE, SEALED deposit of a
+  curated Buddhist manuscript collection, closed once, around the turn of the first millennium, and
+  left untouched (not fed, not added to) for roughly nine subsequent centuries until its own
+  Western-scholarly emptying (Aurel Stein, 1907). THIS card's machine is the structural opposite on
+  the two axes that matter: it was an OPEN, CONTINUOUSLY FED chamber — receiving fresh deposits from
+  a living community across the SAME roughly nine-century span Dunhuang instead spent sealed and
+  static — and its contents were never curated at deposit time (no equivalent of a monastic
+  library's own selection of what belonged in a sealed cave). Both were emptied by Western
+  scholarship at almost exactly the same historical moment (Dunhuang 1907; the Cairo Geniza
+  1896-97), which is the resemblance the `parallel_class` coupling below captures — narrowly
+  windowed to the single point where the two machines' own active spans actually touch, since
+  Dunhuang's own sealing (~1000) falls right at this card's own opening `t_active_start`. It is a
+  resemblance in OUTCOME (both emptied by outsiders around 1900) built on two structurally opposite
+  MECHANISMS (sealed-once vs. open-continuous; curated-at-closure vs. never-curated), and the
+  coupling's own strength is set low to reflect that.
+
+  DISTINCT FROM machine:library-of-alexandria-3bc [MM, on disk, session sibling]: that card's own
+  central claim is a STATE-FUNDED ACQUISITION-AND-COLLATION machine — royal agents purchasing and
+  seizing an existing Greek corpus, salaried scholars editing and correcting it, a catalogue (the
+  Pinakes) as the machine's signature, defining output. THIS card's machine is Alexandria's near
+  exact inverse: no state funding, no acquisition budget, no salaried editorial staff, and
+  critically NO CATALOGUE was ever compiled — the geniza chamber was, per the sourced record, a
+  "window- and doorless room... filled with manuscripts and printed books thrown in through the
+  opening over the centuries, mangled and sometimes glued to each other" [Wikipedia, Cairo Geniza,
+  retrieved 2026-09-11], with no index of contents kept at any point across its nine-century life.
+  Alexandria's value, per that card's own framing, is the EDITORIAL WORK performed on its holdings;
+  THIS machine's value, per the dispatch brief's own framing and per Goitein's own scholarly
+  practice of building an entirely NEW index from scratch decades after the fact, derives precisely
+  from the ABSENCE of any editorial gate at the point of deposit. The two machines do not overlap in
+  time (Alexandria's own honest end, `t_active_end: 297`, predates this card's own
+  `t_active_start: 1000` by seven centuries) and no coupling is authored between them for want of
+  any co-liveness window — see DECLINED COUPLINGS below.
+
+  THE MACHINE. A storeroom (Hebrew/Judeo-Arabic: genizah) attached to the Ben Ezra Synagogue in
+  Fustat (Old Cairo), Egypt, that accumulated Jewish manuscript material — overwhelmingly NOT
+  limited to sacred texts — without ever being periodically cleared for ritual burial, the normal
+  practice for a genizah elsewhere. [CANON] "The Cairo Geniza, alternatively spelled the Cairo
+  Genizah, is a collection of some 400,000 Jewish manuscript fragments and Fatimid administrative
+  documents that were kept in the genizah or storeroom of the Ben Ezra Synagogue in Fustat or Old
+  Cairo, Egypt." [Wikipedia, Cairo Geniza, retrieved 2026-09-11] The general halakhic custom this
+  site's practice instantiates long predates this specific chamber and is common to synagogues
+  generally: [CANON] "Historically, synagogues have included a genizah, or repository for
+  abandoned or outdated documents containing the name of God, since Jewish teaching is that such
+  papers had to be stored with reverence, and then eventually buried in a cemetery." [Wikipedia, Ben
+  Ezra Synagogue, retrieved 2026-09-11] What makes THIS site distinctive, per the sourced record, is
+  precisely that the normal "eventually buried" step never happened here across nine centuries.
+
+  DATING — TWO IMPRECISE ANCHORS, CARRIED HONESTLY RATHER THAN SILENTLY RESOLVED (matching
+  Alexandria's and Nalanda's own founding-date disputes). The Ben Ezra Synagogue's own founding
+  date is unknown: [CANON] "The Ben Ezra Synagogue's founding date is unknown, although there is
+  good evidence from documents found in the geniza that it predates 882 CE and is probably
+  pre-Islamic." [Wikipedia, Ben Ezra Synagogue, retrieved 2026-09-11] The FIRST building was
+  destroyed in a documented persecution episode — [CANON] "In about 1012, the Fatimid caliph
+  Al-Hakim bi-Amr Allah ordered the destruction of all Jewish and Christian places of worship. The
+  original Ben Ezra Synagogue was torn down." [Wikipedia, Ben Ezra Synagogue, retrieved 2026-09-11]
+  — and rebuilt over the following decades: [CANON] "The next caliph, al-Zahir li-i'zaz Din Allah,
+  allowed the reconstruction of Christian and Jewish institutions, and the synagogue was rebuilt in
+  the 1025-1040 period." [Wikipedia, Ben Ezra Synagogue, retrieved 2026-09-11] It is THIS
+  11th-century building that housed the large geniza chamber this card models, and some of ITS
+  contents predate the chamber itself, having been carried over from the destroyed first building:
+  [CANON] "The 11th-century building incorporated an unusually large geniza, 'two stories high, more
+  silo than attic - with a rooftop opening accessible from above.' Some documents added to it had
+  been stored in the previous building, and the oldest dated document is about 150 years older than
+  the geniza itself. Documents continued to accumulate there for about 850 years." [Wikipedia, Ben
+  Ezra Synagogue, retrieved 2026-09-11] Read literally, "about 850 years" ending in 1896-97 points to
+  a start closer to the LATE end of the 1025-1040 rebuilding (roughly 1046-1047) than to 1000; this
+  card nonetheless adopts `t_active_start: 1000` as the round, defensible modelling anchor the
+  dispatch brief specifies, bridging (a) the imprecise pre-1012 continuity of SOME deposited
+  material from the earlier, undated first building and (b) the source's own "about 850 years"
+  approximation for the specific 11th-century chamber. The discrepancy between a literal 1046-1047
+  reading and the adopted round 1000 is recorded here rather than silently resolved, in the same
+  spirit as Alexandria's own infobox-vs-body-text 285/283 BC discrepancy and Nalanda's own
+  seal-attribution inference chain.
+
+  BROADENED CONTENTS — WHY THIS IS A TRADING COMMUNITY'S ARCHIVE, NOT A SCRIPTURE ARCHIVE. Because
+  Hebrew SCRIPT itself, not merely sacred CONTENT, was treated as untouchable, the deposit practice
+  broadened far past strict halakhic necessity: [CANON] "As the Jews considered Hebrew to be the
+  language of God, and the Hebrew script to be the literal writing of God, the texts could not be
+  destroyed even long after they had served their purpose." [Wikipedia, Cairo Geniza, retrieved
+  2026-09-11] The resulting mass is dominated by mundane material: [CANON] "Among the non-literary
+  items there are legal documents and private letters. Also found were school exercises and
+  merchants' account books, as well as communal records of various sorts." [Wikipedia, Cairo Geniza,
+  retrieved 2026-09-11] Goitein's own life's work reconstructed an entire functioning medieval
+  Mediterranean trading world from this material: [CANON] "The importance of these materials for
+  reconstructing the social and economic history for the period between 950 and 1250 cannot be
+  overemphasized. Judaic scholar Shelomo Dov Goitein created an index for this time period which
+  covers about 35,000 individuals." [Wikipedia, Cairo Geniza, retrieved 2026-09-11] — an index
+  Goitein himself had to build from scratch nearly a millennium after the fact, because none existed
+  at the point of deposit (see `legibility_coverage` and `delanda_coding` below). Even a documented
+  case of accounting-technique priority survives purely as an accidental byproduct of the
+  no-selection deposit practice, not as a deliberate institutional output: [CANON] "Jewish bankers
+  in Old Cairo used a double-entry bookkeeping system which predated any known usage of such a form
+  in Italy, and whose records remain from the 11th century AD, found amongst the Cairo Geniza."
+  [Wikipedia, Cairo Geniza, retrieved 2026-09-11] — the sourced basis for this card's DECLINED
+  coupling to machine:double-entry-bookkeeping-1494 below.
+
+  POLITICAL CONTEXT — FATIMID, THEN MAMLUK, THEN OTTOMAN (NOT ABBASID). Fustat/Cairo's actual
+  sovereign across this card's opening centuries was the Fatimid Caliphate, a rival Ismaili Shia
+  caliphate that had already broken from Abbasid authority over a century before this card's own
+  `t_active_start`: [CANON] "Rule of the Fatimid Caliphs (969 to 1169)... The rule of the Fatimid
+  Caliphate was in general favorable for the Jewish communities, except the latter portion of
+  al-Hakim bi-Amr Allah's reign." [Wikipedia, History of the Jews in Egypt, retrieved 2026-09-11] —
+  the 1012 destruction above is precisely that exception. No card exists on disk for the Fatimid
+  Caliphate itself (see DECLINED COUPLINGS below for why this rules out a coupling to
+  machine:caliphate-abbasid-administration-750, which governed a different, earlier, and — for
+  Egypt specifically after 969 — politically RIVAL jurisdiction). Political authority over the
+  community passed to the Mamluk Sultanate from 1250, attested at this exact site by the physical
+  fabric of the synagogue itself: [CANON] "The style of the carving on the Torah ark door is
+  incompatible with that of the Fatimid Caliphate (909-1171 CE), and is more representative of the
+  Mamluk Sultanate (1250-1571 CE)... The synagogue was repaired and renovated in 1488." [Wikipedia,
+  Ben Ezra Synagogue, retrieved 2026-09-11] Ottoman conquest in 1517 restructured the community's own
+  governance directly: [CANON] "On January 22, 1517, the Ottoman sultan, Selim I, defeated Tuman
+  Bey, the last of the Mamelukes. He made radical changes in the governance of the Jewish community,
+  abolishing the office of nagid, making each community independent, and placing David ben Solomon
+  ibn Abi Zimra at the head of that of Cairo." [Wikipedia, History of the Jews in Egypt, retrieved
+  2026-09-11] Both political-subjection relationships are authored below as `instrumented_by`
+  couplings.
+
+  DEPOSIT-RATE TRAJECTORY — NOT A CONSTANT TRICKLE. The sourced record documents a real fluctuation
+  in the deposit rate tied to the community's own demographic movement, which this card's
+  phase_snapshots carry rather than compressing into one flat figure: [CANON] "The number of
+  documents added to the Genizah changed throughout the years. For example, the number of documents
+  added were fewer between 1266 and circa 1500, when most of the Jewish community had moved north to
+  the city of Cairo proper, and saw a rise around 1500 when the local community was increased by
+  refugees from Spain." [Wikipedia, Cairo Geniza, retrieved 2026-09-11]
+
+  THE EXTRACTION, 1896-97 — CARRIED AS AN EPISODE. Jewish book collector Elkan Nathan Adler made the
+  first Western removal in 1896, but the systematic extraction is Solomon Schechter's: [CANON]
+  "Schechter quickly found support for another expedition to the Cairo Geniza, and arrived there in
+  December 1896 with an introduction from the Chief Rabbi, Hermann Adler, to the Chief Rabbi of
+  Cairo, Aaron Raphael Ben Shim'on. He carefully selected for the Cambridge University Library a
+  trove three times the size of any other collection." [Wikipedia, Solomon Schechter, retrieved
+  2026-09-11] The scale claims differ across sources and are recorded as distinct figures rather than
+  reconciled: [CANON] "His greatest academic fame came from his excavation in 1896 of the papers of
+  the Cairo Geniza, an extraordinary collection of over 100,000 pages (around 300,000 documents)...
+  The find revolutionized the study of Medieval Judaism." [Wikipedia, Solomon Schechter, retrieved
+  2026-09-11] A separate, later campaign recovered material Schechter had not reached: [CANON]
+  "Egyptologist Count Riamo d'Hulst... hired a team of workers and spent 55 days excavating and
+  examining as much of the documents as he could, and in May 1898 sent 16 large sacks of material to
+  the Bodleian Library." [Wikipedia, Cairo Geniza, retrieved 2026-09-11] This card treats 1897 as the
+  modelling terminus (Schechter's own primary extraction concluding, the bulk of the Cambridge
+  accession arriving) and records d'Hulst's 1898 residual campaign as an explicit epilogue, matching
+  Alexandria's and Nalanda's own discipline of naming a terminus-of-convenience rather than a single
+  dated fact.
+
+  AFTERMATH. The Ben Ezra Synagogue building itself survives, no longer as an active congregation:
+  [CANON] "Given the small population of Egyptian Jews, the synagogue is no longer active and is
+  largely a tourism site and Jewish museum." [Wikipedia, Ben Ezra Synagogue, retrieved 2026-09-11]
+  This is not treated as a lineage successor to this card's machine (no `successor_of` is authored):
+  the museum function bears no resemblance to the deposit-and-accumulate mechanism this card
+  describes, matching the discipline machine:library-of-alexandria-3bc applies to the modern
+  Bibliotheca Alexandrina and machine:nalanda-buddhist-university-427 applies to the modern Nalanda
+  University.
+
+  # DECLINED COUPLINGS
+  A coupling to represent the 1012 CE destruction of the first Ben Ezra Synagogue building under
+  Fatimid caliph al-Hakim bi-Amr Allah was considered and declined: no `Coupling.kind` or
+  `CrossEraCouplingKind` fits a deliberate act of religious persecution that destroyed a building
+  without either sustaining, extracting from, or inheriting from it, and inventing a kind is
+  forbidden by the live patch. `[STUB-coupling-kind-gap]`. No card exists on disk for the Fatimid
+  Caliphate; the missing target is recorded as `[STUB-target: machine:fatimid-caliphate-969]` and is
+  NOT authored this session. The episode instead feeds the `zombie_load_bearing` and
+  `coupling_divergence` Tensions below.
+
+  A coupling to machine:caliphate-abbasid-administration-750 was considered and declined: although
+  its own window (750-1258) arithmetically overlaps this card's, Fustat/Cairo's actual governing
+  power across this card's opening centuries was the Fatimid Caliphate — a rival Ismaili Shia
+  polity that had already broken from Abbasid authority by 969, over a century before this card's
+  own `t_active_start` — not the Abbasid administration itself, per the sourced record's own
+  chronology above. Authoring a coupling to the wrong sovereign because a window happens to overlap
+  is precisely the error the two-sided arrow-of-time check is meant to prevent authors from
+  committing by arithmetic alone (guide §B.3.1); no Fatimid Caliphate card exists on disk to
+  substitute. Declined for want of the correct target, not for want of a window.
+
+  A coupling to machine:double-entry-bookkeeping-1494 was considered and declined: the sourced
+  record documents that an 11th-century double-entry-like bookkeeping system used by Jewish bankers
+  in Old Cairo "predated any known usage of such a form in Italy" — a chronological PRIORITY claim,
+  not a claim of institutional transmission or influence. No source fetched this session documents
+  any mechanism by which this specific accounting practice reached the Italian merchant tradition
+  Pacioli later codified; asserting `adapted_inheritance` or `template_inheritance` on chronological
+  priority alone, absent a documented transmission path, is exactly the kind of unsupported
+  inheritance claim machine:library-of-alexandria-3bc's own card declines against Bologna and the
+  Royal Society for the same reason. This is also not a `parallel_class` candidate: this card's own
+  machine is a repository (deposit-and-accumulate), not an accounting-method machine, and the
+  bookkeeping system is a documented CONTENT found within the repository's holdings, not this
+  card's own machine-level structural identity.
+
+  A coupling to machine:library-of-alexandria-3bc was considered and declined for the reasons given
+  in the DISTINCT FROM banner above: no temporal overlap exists between the two cards' own active
+  spans (Alexandria's own `t_active_end` of 297 predates this card's own `t_active_start` of 1000 by
+  seven centuries), and `parallel_class` — the only intra-era kind that could name the resemblance —
+  is NOT exempt from the two-sided co-liveness check (guide's 2026-09-10 patch: only cross-era
+  `structural_homology` is exempt, and that kind cannot be used between two MM cards per §12.1.6).
+  The resemblance-as-inverse is instead carried as a DISTINCT FROM banner in prose, not a coupling.
+
+  A coupling to machine:hebrew-jewish-calendar-class was considered and declined: pure temporal
+  co-existence and shared community membership with no sourced mechanism specific to the deposit
+  practice itself (unlike, say, the Sabbath-observance mechanism that would motivate such a
+  coupling on a liturgical-practice card); declined for want of a sourced, specific mechanism.
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM, which carries no cross-era floor (unlike DM >=1 / LM >=3
+  per guide §B.3). One edge is authored below (`structural_homology` to
+  machine:public-interest-internet-archive-class); the extraction itself is checked against the
+  obvious cross-era candidate and declined:
+  (1) A `parasitic_extraction` coupling representing Solomon Schechter's 1896-97 extraction — the
+  NEWER party (Cambridge University's scholarly apparatus) extracting value from the OLDER
+  (this card's machine) is exactly the newer-extracts-older shape `parasitic_extraction` names, and
+  was seriously considered per the dispatch brief's own suggestion. It is declined for want of an
+  on-disk target: no card exists for Cambridge University, the Taylor-Schechter Genizah Research
+  Unit, or any comparably specific Western-scholarly-apparatus institution; the closest on-disk
+  candidate, machine:post-humboldtian-research-university-1810, is a generic MM-era (not DM/LM)
+  class card for the research-university FORM in general and does not capture the specific
+  extracting institution with enough precision to ground a `[CANON]`-flagged coupling, and — being
+  itself MM — could not carry a `CrossEraCouplingKind` value against this card regardless (§12.1.6:
+  same-era pairs take `Coupling`, not `CrossEraCoupling`). Recorded as `[STUB-target:
+  machine:cambridge-university-library]`, not authored this session, per the brief's own explicit
+  instruction to decline rather than reach for a dangling or mismatched target.
+  (2) machine:public-interest-internet-archive-class [LM, on disk, 1996-]: AUTHORED below as
+  `structural_homology` — see the coupling itself for the argument.
+
+  ## Tensions
+  - kind: coupling_divergence
+    counterparty: "[STUB-target: machine:fatimid-caliphate-969]"
+    claim: The geniza's founding premise — that a community living under a tolerant sovereign could
+      safely accumulate its own writing indefinitely in a fixed, undisturbed location — was directly
+      falsified once within this card's own span, when Fatimid caliph al-Hakim bi-Amr Allah ordered
+      the destruction of the very building that housed it in 1012. The chamber's contents evidently
+      survived (some pre-1012 material carried into the rebuilt 11th-century geniza is itself dated
+      "about 150 years older than the geniza itself"), but the premise that the site itself was safe
+      from state action did not hold.
+    rupture_signal: A sourced instance of al-Hakim's decree specifically targeting the geniza
+      chamber's CONTENTS (rather than the building generally), as opposed to the sourced record
+      showing later material demonstrably surviving the 1012 destruction and being carried into the
+      successor building — checkable against the dated document strata Wikipedia's own synthesis
+      already reports.
+    phase: resolved
+  - kind: zombie_load_bearing
+    counterparty: "the Fustat Jewish community's own demographic decline, no dedicated on-disk card"
+    claim: The deposit PRACTICE persisted at reduced volume through a period when the community it
+      served had itself substantially relocated away from the physical site — "the number of
+      documents added were fewer between 1266 and circa 1500, when most of the Jewish community had
+      moved north to the city of Cairo proper" — the storeroom continuing to receive material from a
+      community no longer centered there, before a demographic rise (Spanish-expulsion refugees,
+      post-1492) partially reversed the decline.
+    rupture_signal: A sourced instance of the Fustat geniza chamber being formally decommissioned or
+      superseded by a new storeroom nearer the relocated community's own center, as opposed to the
+      sourced record showing the original chamber continuing to receive (reduced) deposits through
+      the relocation — checkable against the same source's own account of deposit-rate fluctuation.
+    phase: resolved
+  - kind: telos_flow_contradiction
+    counterparty: machine:second-temple-judaism-rabbinic-70
+    claim: The halakhic prohibition's own telos is preservation of SACRED writing from desecration,
+      but the machine's actual, dominant throughput — by the sourced record's own account — is
+      overwhelmingly SECULAR: commercial letters, court documents, school exercises and merchants'
+      account books, because Hebrew SCRIPT rather than sacred CONTENT was what triggered the
+      deposit obligation in practice. The stated purpose (protect the divine name) and the actual
+      dominant flow (an undifferentiated community archive) pulled apart almost from the outset.
+    rupture_signal: A sourced instance of the Fustat community itself formally distinguishing sacred
+      from secular Hebrew-script material for differential handling (e.g., separate storage, earlier
+      burial of the secular material), as opposed to the sourced record showing all categories
+      accumulating together undifferentiated for nine centuries — checkable against the geniza's own
+      documented content taxonomy.
+    phase: latent
+  - kind: legitimacy_debt
+    counterparty: machine:public-interest-internet-archive-class
+    claim: This machine's entire retrospective scholarly legitimacy — the "cannot be overemphasized"
+      importance Goitein and successors have drawn from it — rests on the ABSENCE of exactly the
+      kind of curatorial judgment that legitimates most archival institutions; its authority as a
+      historical source is parasitic on having had no gatekeeper, which is also precisely why no
+      one, at any point across nine centuries, could have told a contemporary what the chamber
+      actually contained (see `legibility_coverage` below).
+    rupture_signal: The single fact that Goitein had to construct his own 35,000-person index nearly
+      a millennium after the material was deposited, rather than inheriting one from the machine
+      itself, already IS the rupture signal — realized and sourced — showing the legitimacy the
+      machine now enjoys was never available to anyone operating it in real time.
+    phase: resolved
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: session-3ai-1.7.l
+canon_flag: '[CANON-episodes; EXTRAP-terminus]'
+schema_version: v0.1
+confidence: 0.55
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Cairo Geniza"
+    url: "https://en.wikipedia.org/wiki/Cairo_Geniza"
+    oldid: 1363610127
+    retrieved: "2026-09-11"
+    snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b"
+    confidence_class: High
+    confidence: 0.78
+  - author: "Wikipedia contributors"
+    work: "Ben Ezra Synagogue"
+    url: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue"
+    oldid: 1369106261
+    retrieved: "2026-09-11"
+    snapshot_sha256: "c643f696ccb7824886501377d0e9d434da14fca7122829091b34c4a7512ffb8a"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Solomon Schechter"
+    url: "https://en.wikipedia.org/wiki/Solomon_Schechter"
+    oldid: 1368935499
+    retrieved: "2026-09-11"
+    snapshot_sha256: "a365b274aa1c460b109a355736cbc27cf2d64a0dea183966d14502f9a87216ab"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "History of the Jews in Egypt"
+    url: "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Egypt"
+    oldid: 1372999681
+    retrieved: "2026-09-11"
+    snapshot_sha256: "edb52189cc9b7e32ed47341f7afc4103b5c3a55665525c45b1ab949f4ac06389"
+    confidence_class: High
+    confidence: 0.72
+  - author: "Wikipedia contributors"
+    work: "Shelomo Dov Goitein"
+    url: "https://en.wikipedia.org/wiki/Shelomo_Dov_Goitein"
+    oldid: 1372541346
+    retrieved: "2026-09-11"
+    snapshot_sha256: "5881d1aab7fd602f0be780d9f6231c02468d9379aa57b34826a5cca72be09ff8"
+    confidence_class: High
+    confidence: 0.7
+  - author: "Goitein, Shelomo Dov"
+    work: "A Mediterranean Society: The Jewish Communities of the Arab World as Portrayed in the Documents of the Cairo Geniza (6 vols.)"
+    year: 1993
+    confidence_class: High
+    confidence: 0.75
+    notes: >-
+      [STUB-unpinned-print] Six-volume monograph, University of California Press, 1967-1993; no
+      single stable fetchable URL/DOI for the set. No specific figure on this card rests solely on
+      this work beyond what the pinned Wikipedia articles on Goitein and the Cairo Geniza already
+      independently attest (the 950-1250 index of ~35,000 individuals; the "cannot be
+      overemphasized" characterization); recorded per guide §B.4.1's "leave the pin fields unset and
+      say so" rule.
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal              # the machine's central artefact is a physical storeroom (the
+                                     # attic/silo-like chamber above the Ben Ezra Synagogue) holding
+                                     # a physical accumulation of paper/parchment/vellum — corporeal
+                                     # instantiation from the outset, matching
+                                     # machine:library-of-alexandria-3bc's and
+                                     # machine:nalanda-buddhist-university-427's own call for a
+                                     # comparable pre-modern physical repository
+substrate:
+  - corporeal                       # the physical chamber ("two stories high, more silo than
+                                     # attic"), the accumulated paper/parchment/vellum mass itself
+  - social                          # the Fustat Jewish trading community whose ordinary documentary
+                                     # life (letters, contracts, accounts, school exercises) is what
+                                     # actually fills the chamber; the congregation maintaining the
+                                     # synagogue that houses it
+  - semiotic                        # Hebrew-script writing as the trigger condition for deposit —
+                                     # the "the Hebrew script [as] the literal writing of God"
+                                     # premise that governs what goes in
+  # DELIBERATELY OMITTED: `cognitive`. Alexandria and Nalanda both include `cognitive` because both
+  # machines perform genuine scholarly/editorial cognition on their holdings (Alexandria's textual
+  # criticism and cataloguing; Nalanda's examined curriculum). THIS machine performs no cognitive
+  # processing on what it holds — no reading, no classification, no editorial judgment was ever
+  # applied to material at the point of deposit (see `has_interiority: false` and `delanda_coding`
+  # below) — the omission is the single clearest structural marker distinguishing this card from
+  # its two closest on-disk exemplars, and is deliberate rather than an oversight.
+  # [STUB-substrate-enum-gap]: no `institutional` SubstrateType value exists; [corporeal, social,
+  # semiotic] is the live-patched proxy, matching the workaround this session's sibling cards log.
+plasticity: rigid                    # the "deposit anything Hebrew-scripted, curate nothing, never
+                                     # clear" rule held completely unchanged for roughly nine
+                                     # centuries — arguably a MORE rigid case than either sibling
+                                     # card, since there is no active editorial or curricular
+                                     # content that could itself evolve (Alexandria's cataloguing
+                                     # method and Nalanda's curriculum both had internal room to
+                                     # develop; this machine's single rule never varied at all)
+has_interiority: false                # THE load-bearing distinguishing choice on this card, set
+                                     # opposite to both Alexandria's and Nalanda's own `true`. No
+                                     # register, index, or catalogue of the chamber's contents was
+                                     # ever kept by anyone operating it: the geniza was, in the
+                                     # sourced record's own words, a room "filled with manuscripts
+                                     # and printed books thrown in through the opening over the
+                                     # centuries, mangled and sometimes glued to each other, covered
+                                     # in dust" — no self-monitoring apparatus of any kind. The
+                                     # nearest thing to an index (Goitein's own 35,000-person
+                                     # reconstruction) was built by an outside scholar EIGHT DECADES
+                                     # after the machine's own death, which is exactly why it cannot
+                                     # count as this machine's own interiority.
+actant_type: infrastructure           # NOT `organization`: unlike Alexandria's Mouseion (a staffed,
+                                     # royally-supervised institution) or Nalanda's examining
+                                     # mahavihara (a staffed, admission-gated institution), this
+                                     # machine has no staff, no officers, and no decision-making
+                                     # body of its own — it is a passive physical facility the
+                                     # synagogue congregation maintains as a background utility,
+                                     # closer in kind to a piece of infrastructure than to a staffed
+                                     # organization
+mode_set: [REL, ATT]                 # REL: constitutively a religious-observance mechanism — the
+                                     # deposit obligation is a halakhic one, and the chamber is
+                                     # physically part of a synagogue; ATT: the community's own
+                                     # sustained, reflexive attention-discipline of depositing rather
+                                     # than discarding Hebrew-script writing, exercised without any
+                                     # organizational (ORG) apparatus of officers or procedure behind
+                                     # it — deliberately NOT [ORG], unlike Alexandria's and Nalanda's
+                                     # own [ORG, ...] mode_sets, since this machine has no comparable
+                                     # administrative structure (see `actant_type` above)
+gravitational_weight: 0.35           # LOW relative to Alexandria's 0.85 and Nalanda's 0.86 —
+                                     # deliberately so: during its OPERATIVE life this was an
+                                     # obscure communal storeroom that mattered to essentially no one
+                                     # outside the Fustat congregation itself (contrast the "capital
+                                     # of knowledge and learning" and "undisputed scholarly centre"
+                                     # framing on the two sibling cards). Its enormous RETROSPECTIVE
+                                     # salience (Goitein's scholarship; an entire modern academic
+                                     # field) is a property of the extracted, curated COLLECTION now
+                                     # held at Cambridge and elsewhere, not of the deposit-and-
+                                     # accumulate MACHINE this card scopes itself to, which had
+                                     # already stopped running by the time that salience accrued —
+                                     # see the `legitimacy_debt` Tension above for the argument in
+                                     # full
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM                   # schema has no pre-MM era; this card follows the precedent set
+                                     # by machine:library-of-alexandria-3bc,
+                                     # machine:nalanda-buddhist-university-427 and
+                                     # machine:second-temple-judaism-rabbinic-70 in classifying a
+                                     # pre-1200 institution as MM-Dawn precursor rather than
+                                     # inventing an unschematized era
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: culture                  # MM default for a knowledge/religious-observance institution
+                                     # (guide §B.9 table), matching both sibling cards' own call;
+                                     # the political-subjection register is carried in couplings
+                                     # rather than by a second top-level pace_layer value
+regime: complicated                  # MM default; a fixed, expert-tractable (if entirely
+                                     # unexamined) custodial arrangement, not the complex/chaotic
+                                     # regimes of later eras
+machine_lifespan: 897                # [EXTRAP-terminus] 1897 - 1000 = 897 nominal years from
+                                     # `t_active_start` to the modelled `t_active_end`. Floor is 1,
+                                     # not 25 (guide's live patch); this is the honest span of the
+                                     # chosen modelling window, not rounded — and, per the
+                                     # description's own dating discussion, arguably conservative
+                                     # against a literal "about 850 years" reading of the sourced
+                                     # record, which would place the true span closer to 850 than to
+                                     # 897; both readings are carried honestly rather than the
+                                     # discrepancy being silently resolved in either direction.
+motor: pull                          # MM canonical: the halakhic prohibition functions as a
+                                     # preservation-as-sacred-duty pull-telos (protect the divine
+                                     # name from desecration) rather than a Progress-telos in the
+                                     # Enlightenment sense, but it occupies the same structural
+                                     # "pull" role the guide's MM default names — matching
+                                     # Alexandria's and Nalanda's own analogous, non-literal reading
+                                     # of `motor: pull` for a pre-modern institution
+heavy_or_light: light                  # no fixed industrial capital; a single storeroom maintained
+                                     # by ordinary congregational upkeep, matching
+                                     # machine:library-of-alexandria-3bc's and
+                                     # machine:nalanda-buddhist-university-427's own `light` call
+wallerstein_position_geographic: core # Fustat/Cairo was a preeminent Islamic Mediterranean capital
+                                     # across the Fatimid, Mamluk and (initially) Ottoman periods —
+                                     # per Goitein's own reconstructed trade network reaching from
+                                     # Samarkand to Seville and India to Kyiv, a genuinely central
+                                     # node of the medieval Mediterranean and Indian Ocean world
+wallerstein_position_functional: periphery # split per guide P9: THIS machine itself — the
+                                     # deposit-and-accumulate storeroom, as opposed to the city
+                                     # around it — coordinated no flows, exercised no administrative
+                                     # function of its own, and was, in the sourced record's own
+                                     # framing, a passive, marginal, uncurated dumping practice
+                                     # inside an otherwise-central city; a structural backwater by
+                                     # design, not despite its surroundings
+wallerstein_position_trajectory:
+  - [1000, core]                     # opening era: Fustat/Cairo at the height of Fatimid-era
+                                     # Mediterranean and Indian Ocean trade centrality (Goitein's
+                                     # "classical Geniza period", c. 950-1250)
+  - [1266, semi_periphery]           # community relocation north to Cairo proper reduces Fustat's
+                                     # own centrality even as the city of Cairo itself remains
+                                     # significant; deposit rate falls correspondingly
+  - [1517, semi_periphery]           # Ottoman conquest restructures communal governance; Cairo's
+                                     # own relative weight within a much larger multi-continental
+                                     # empire is lower than its Fatimid/Mamluk-era centrality
+artifact_type_in_2026: historical    # DEAD; no institutional continuity to the present. The Ben
+                                     # Ezra Synagogue building survives as a museum/tourist site
+                                     # (per the description's own Aftermath section) but this is
+                                     # explicitly NOT treated as a lineage successor — see
+                                     # `successor_of` below and the discipline both sibling cards
+                                     # apply to their own modern namesake institutions
+# collapse_mode: intentionally UNSET — see the header comment's full argument. None of
+#   CollapseMode's three members (gradual, catastrophic, reorganization) honestly fits a
+#   deliberate, external, one-time EXTRACTION that preserved rather than destroyed the contents.
+#   Per the live patch's own explicit instruction for exactly this case: left unset with a note
+#   rather than forced.
+
+# ---- §3.6 cyclical / structural ----
+tep_paradigm_primary: pre_tep_commercial   # earliest MM-Dawn paradigm stage, matching both sibling
+                                     # cards' own call; Goitein's own reconstruction of this
+                                     # machine's HOLDINGS documents a genuinely sophisticated
+                                     # international commercial network centuries before any
+                                     # Atlantic-commercial paradigm, even though the machine ITSELF
+                                     # (the deposit practice) performed no commercial function
+tep_paradigm_contested: false
+secular_cycle_phase: integrative     # the deposit PRACTICE itself never underwent an internal
+                                     # crisis or disintegrative dynamic of its own across its whole
+                                     # span — it simply ran, at a fluctuating but never-zero rate,
+                                     # until externally emptied; the demographic and political
+                                     # fluctuations affecting deposit RATE are carried in the
+                                     # phase_snapshots and Tensions rather than by flipping this
+                                     # single card-level field to a disintegrative reading
+
+# ---- §3.7 temporal ----
+# t_emerge intentionally left unset: unlike machine:library-of-alexandria-3bc's own Demetrius-
+# groundwork narrative, there is no sourced groundwork phase specific to the Ben Ezra chamber
+# itself preceding `t_active_start` — the GENERAL halakhic genizah custom long predates this
+# specific site by centuries (it is a standing feature of synagogue practice generally, per the
+# description's own "historically, synagogues have included a genizah" quote), but that is a
+# background custom common to the whole tradition, not a groundwork phase FOR THIS MACHINE, which
+# has no comparable named precursor project the way Demetrius's c. 295 BC work does for Alexandria.
+t_active_start: 1000                 # [EXTRAP-terminus; CANON-anchors] round modelling anchor
+                                     # bridging two imprecise sourced anchors — see the dating
+                                     # discussion in `description` above and in the header comment.
+                                     # Neither the Ben Ezra Synagogue's own unknown founding date
+                                     # nor the "about 850 years" retrospective figure pins an exact
+                                     # year; 1000 is adopted per the dispatch brief's own explicit
+                                     # instruction, carrying the imprecision honestly rather than
+                                     # resolving it toward either the 882 negative-evidence floor or
+                                     # the 1046-1047 implied-by-"850-years" reading.
+t_active_end: 1897                   # [EXTRAP-terminus] NOT a single dated destruction event in the
+                                     # sense of a securely attested final day — Schechter's own
+                                     # expedition ran December 1896 into 1897, and a separate,
+                                     # smaller d'Hulst campaign continued into May 1898 (see
+                                     # description). 1897 is adopted as the terminus marking the
+                                     # conclusion of the PRIMARY extraction (the "greater part of
+                                     # the contents") rather than the very last sack removed from
+                                     # the site by any party. See the header comment's full argument
+                                     # for why the removal, not any destruction, is what terminates
+                                     # this machine.
+
+# ---- §3.9 lineage ----
+successor_of: []                     # no lineage successor authored; the Ben Ezra Synagogue's own
+                                     # continuation as a museum/tourist site is explicitly NOT
+                                     # treated as continuing this machine (see `artifact_type_in_2026`
+                                     # and the description's own Aftermath section) — matching the
+                                     # discipline both sibling cards apply to their own modern
+                                     # namesake institutions
+preceded_by: []
+identity_lineage_id: null
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "1012 CE Fatimid persecution under al-Hakim bi-Amr Allah — destruction of the first Ben
+      Ezra Synagogue building"
+    target_regimes: ["Fustat-Jewish-communal-continuity", "geniza-site-physical-continuity"]
+    intensity: 0.65
+    pace_layer: governance
+    polity_scope: national
+    wave_source: session-3ai-1.7.l
+  - name: "1266-c.1500 relocation of the bulk of the Fustat Jewish community north to Cairo proper —
+      reduced deposit rate at the original site"
+    target_regimes: ["Fustat-as-community-center"]
+    intensity: 0.45
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: session-3ai-1.7.l
+  - name: "Late 19th-century rise of Western manuscript-collecting interest (Adler, Lewis and
+      Gibson, Schechter) converging on the chamber"
+    target_regimes: ["geniza-site-physical-continuity", "chamber-contents-undisturbed-status"]
+    intensity: 0.85
+    pace_layer: culture
+    polity_scope: planetary
+    wave_source: session-3ai-1.7.l
+# pressure_response / transition_pathway / geels_level: intentionally UNSET — see the header
+#   comment's full argument. The ending was an external party's unilateral extraction, not this
+#   machine's own response to a landscape pressure in the Geels/Turner sense; none of
+#   PressureResponse's members nor any TransitionPathway value describes that shape of ending.
+
+# ---- inputs ----
+inputs:
+  - name: "Community-generated Hebrew/Judeo-Arabic/Aramaic-script writing obligated for deposit
+      under the halakhic prohibition on destroying writing bearing (or believed to bear) the
+      divine name"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null                  # [STUB-commodity-enum-gap]: no Commodity enum value for
+                                     # deposited manuscript/document material
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Ben Ezra Synagogue", url: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", oldid: 1369106261, retrieved: "2026-09-11", snapshot_sha256: "c643f696ccb7824886501377d0e9d434da14fca7122829091b34c4a7512ffb8a", quoted_span: "Historically, synagogues have included a genizah, or repository for abandoned or outdated documents containing the name of God, since Jewish teaching is that such papers had to be stored with reverence, and then eventually buried in a cemetery.", confidence: 0.75}
+
+  - name: "The broadened, in-practice deposit stream — commercial letters, court records, marriage
+      contracts, accounts, and school exercises, triggered by Hebrew SCRIPT rather than sacred
+      CONTENT alone"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "Also found were school exercises and merchants' account books, as well as communal records of various sorts.", confidence: 0.78}
+
+  - name: "The Ben Ezra Synagogue's physical fabric — the fixed 11th-century chamber ('two stories
+      high, more silo than attic') maintained by ordinary congregational upkeep"
+    flow_type: matter
+    commodity: null                  # [STUB-commodity-enum-gap]: no Commodity enum value for a
+                                     # fixed masonry storage structure
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Ben Ezra Synagogue", url: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", oldid: 1369106261, retrieved: "2026-09-11", snapshot_sha256: "c643f696ccb7824886501377d0e9d434da14fca7122829091b34c4a7512ffb8a", quoted_span: "The 11th-century building incorporated an unusually large geniza, \"two stories high, more silo than attic – with a rooftop opening accessible from above.\"", confidence: 0.7}
+
+# ---- outputs ----
+outputs:
+  - name: "The undifferentiated, uncatalogued accumulation itself — approximately 400,000 fragments
+      deposited without selection, curation, or index, this machine's PRIMARY output per the
+      dispatch brief's own framing"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "a collection of some 400,000 Jewish manuscript fragments and Fatimid administrative documents that were kept in the genizah or storeroom of the Ben Ezra Synagogue in Fustat or Old Cairo, Egypt", confidence: 0.75}
+
+  - name: "Satisfaction of the halakhic prohibition — preservation of Hebrew-script writing from
+      desecration/destruction without requiring its eventual ritual burial"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.7
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "the texts could not be destroyed even long after they had served their purpose", confidence: 0.7}
+
+  - name: "An unintentional, undifferentiated documentary record of medieval Mediterranean Jewish
+      social, economic and communal life — realized as scholarly value only after the machine's own
+      1897 termination, via Goitein's reconstruction"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-realization]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "The importance of these materials for reconstructing the social and economic history for the period between 950 and 1250 cannot be overemphasized.", confidence: 0.6}
+
+# ---- state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.05
+    unit: fraction
+    note: >-
+      NEAR-ZERO by design, not by data-loss: no register, index, or inventory of the chamber's own
+      contents was ever kept at any point across nine centuries of operation — contrast Alexandria's
+      0.55/0.6 (a real, if incomplete, Pinakes catalogue existed) and Nalanda's 0.5 (site seals and
+      pilgrim accounts at least attest curriculum and endowment in detail). This machine's own
+      legibility over itself was essentially nil; what legibility exists (Goitein's 35,000-person
+      index) was constructed by an outside scholar decades after the machine had already stopped
+      running, and is a property of the extracted collection, not of this machine.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "filled with manuscripts and printed books thrown in through the opening over the centuries, mangled and sometimes glued to each other, covered in dust and infested with insects.", confidence: 0.55}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.15
+    unit: fraction
+    note: >-
+      LOW: unlike Alexandria's coordinated "repository of all knowledge" telos or Nalanda's
+      coordinated examined-curriculum telos, this machine had no coordinating narrative at all
+      beyond the single, passively-applied deposit rule — an unplanned, undirected accumulation by
+      definition, not a mission pursued.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: fiat_progress_credibility
+    value: 0.1
+    unit: fraction
+    note: >-
+      [EXTRAP] analogical use of an MM-Day-coined variable on a pre-MM institution, matching both
+      sibling cards' own treatment. Held LOWER than either sibling: neither a state-backed
+      civilizational-prestige narrative (Alexandria) nor a royal-patronage prestige narrative
+      (Nalanda) attaches to an ordinary synagogue storeroom; no source fetched this session frames
+      the geniza's own operation in progress-narrative terms at all.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.3
+    sources:
+      - {author: "Wikipedia contributors", work: "Ben Ezra Synagogue", url: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", oldid: 1369106261, retrieved: "2026-09-11", snapshot_sha256: "c643f696ccb7824886501377d0e9d434da14fca7122829091b34c4a7512ffb8a", confidence: 0.3}
+    wave_source: wave0-mm
+
+  - name: opp_strength
+    value: 0.75
+    unit: fraction
+    note: >-
+      HIGH: once a piece of Hebrew-script writing was judged to bear or possibly bear the divine
+      name, the geniza was, in practice, the near-obligatory routing point for its disposal within
+      the Fustat community — the halakhic prohibition left destruction and ordinary discard as the
+      unavailable alternatives, forcing deposit as the default path. Held slightly below
+      Alexandria's 0.75/0.85 peak and Nalanda's 0.85, since — unlike either sibling's own
+      active/enforced gate (seizure-by-decree; competitive examination) — this OPP operated by
+      passive default rather than active enforcement.
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "As the Jews considered Hebrew to be the language of God, and the Hebrew script to be the literal writing of God, the texts could not be destroyed even long after they had served their purpose.", confidence: 0.55}
+    wave_source: wave1-latour
+
+  - name: delanda_territorialization
+    value: 0.4
+    unit: fraction
+    note: >-
+      MODERATE-LOW: a single fixed physical chamber at one site (some territorialization) but no
+      formal charter, no legally defined jurisdiction, and no administrative apparatus of its own —
+      well below Alexandria's 0.7 (a royally chartered institution with a formal administrative
+      form) and Nalanda's 0.78 (a multi-dynasty land-grant endowment structure); this machine is a
+      customary practice occupying a fixed space, not a chartered institution.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Ben Ezra Synagogue", url: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", oldid: 1369106261, retrieved: "2026-09-11", snapshot_sha256: "c643f696ccb7824886501377d0e9d434da14fca7122829091b34c4a7512ffb8a", confidence: 0.45}
+    wave_source: wave1-delanda
+
+  - name: delanda_coding
+    value: 0.08
+    unit: fraction
+    note: >-
+      VERY LOW — the single most load-bearing number on this card. Alexandria (0.75) and Nalanda
+      (0.85) both score high because both machines apply a genuine rule-governed selection/editing
+      grammar to their holdings (alphabetized cataloguing; an examined curriculum). This machine
+      applies NO selection rule beyond "Hebrew script, deposit it": sacred and secular material,
+      literary and non-literary, accumulated side by side with no organizing code whatsoever. The
+      dispatch brief's own "anti-library" framing IS this number: the machine's value derives
+      precisely from the absence of a coding/selection rule that would otherwise have filtered out
+      the mundane material later scholarship prizes most.
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "Also found were school exercises and merchants' account books, as well as communal records of various sorts.", confidence: 0.6}
+    wave_source: wave1-delanda
+
+  - name: gravitational_weight
+    value: 0.35
+    unit: fraction
+    note: >-
+      See the field-level comment above (§3.3): low relative to Alexandria's 0.85 and Nalanda's
+      0.86, reflecting this machine's operative-era obscurity as against its large but strictly
+      RETROSPECTIVE research salience, which belongs to the extracted collection rather than to the
+      deposit-and-accumulate machine itself.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.5}
+    wave_source: wave6-machine-substitution-lineage
+
+  - name: throughput_intensity_index
+    value: 0.2
+    unit: normalized_index
+    normalization_range: [0.0, 1.0]
+    note: >-
+      Within-corpus ranking against sibling pre-print knowledge/repository-institution cards: LOWER
+      than both machine:library-of-alexandria-3bc (0.55) and machine:nalanda-buddhist-university-427
+      (0.65). Both siblings run an ACTIVE production process (acquisition-and-editing; admission-
+      and-teaching) with a measurable institutional throughput rate; this machine's own "throughput"
+      is a passive trickle of whatever the surrounding community happens to write and no longer
+      needs, with a documented rate that itself fell for over two centuries (1266-c.1500) as the
+      community relocated — a structurally lower-intensity process than either sibling's own active
+      institutional production.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "the number of documents added were fewer between 1266 and circa 1500, when most of the Jewish community had moved north to the city of Cairo proper", confidence: 0.4}
+    wave_source: session-3ai-1.7.l
+
+  - name: zombie_persistence_index
+    value: 0.1
+    unit: fraction
+    note: >-
+      LOW, and deliberately so relative to Nalanda's own 0.2 terminal-phase reading: this card's own
+      argument (see header comment) is that the ending here is comparatively CLEAN — a discrete
+      external extraction rather than a slow hollowing-out of institutional form outliving function.
+      There is no post-1897 remnant community still nominally "running" the geniza at reduced
+      capacity the way Nalanda's post-1200 remnant persisted under Rahula Sribhadra; the practice
+      simply stopped once emptied.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.4
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "The Genizah remained in use until it was emptied by Western scholars eager for its material.", confidence: 0.4}
+    wave_source: wave-1-dm-four-current
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:cairo-geniza-instrumented-by-rabbinic-judaism
+    target_id: machine:second-temple-judaism-rabbinic-70    # ON DISK; MM; t_active [70, null]
+    kind: instrumented_by    # concurrent-interaction kind; the deposit practice's entire mandate
+                             # derives from and operates as an instrument of rabbinic halakhic
+                             # authority over the status of Hebrew-script writing — the geniza does
+                             # not itself interpret Jewish law, it executes a disposal consequence
+                             # that law imposes (see the DISTINCT FROM banner above for the full
+                             # argument distinguishing the two machines)
+    strength: 0.7
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [1000, 1897]    # window[0]=1000 >= max(1000,70)=1000; <= min(1897,null-open)=
+                                     # 1897 — passes the two-sided check (§B.3.1); forced by THIS
+                                     # card's own full active span since the target is still alive
+    wave_source: session-3ai-1.7.l
+
+  - id: coupling:cairo-geniza-parallel-class-dunhuang
+    target_id: machine:dunhuang-mogao-cave-manuscripts-class    # [STUB-target] session sibling, NOT
+                                                                  # yet on disk this session; MM
+                                                                  # class card, ~400-~1000, DEAD per
+                                                                  # the dispatch brief's own tag
+    kind: parallel_class     # intra-era twin of cross-era `structural_homology` — two manuscript-
+                             # repository machines emptied by Western scholarship within a decade of
+                             # each other (Cairo 1896-97; Dunhuang 1907), built on OPPOSITE
+                             # mechanisms (open-continuous-uncurated vs. sealed-once-curated) — a
+                             # resemblance in outcome, not in mechanism, hence the low strength
+    strength: 0.3
+    severity_scalar: 0.2
+    canon_flag: '[EXTRAP]'
+    confidence: 0.35
+    causal_kind: associational
+    temporal_window: [1000, 1000]    # THE narrow admissible window per the dispatch brief's own
+                                     # instruction: window[0]=1000 >= max(this card's own
+                                     # t_active_start=1000, target's own t_active_start=~400)=1000;
+                                     # <= min(this card's own t_active_end=1897, target's own
+                                     # t_active_end=~1000)=1000. The two cards' own active spans
+                                     # touch at exactly one point — this card's own opening and the
+                                     # target's own closing both fall at the turn of the first
+                                     # millennium — so [1000, 1000] is the honest, non-stretched
+                                     # admissible window, not a rounding convenience. No wider window
+                                     # is available and none is claimed.
+    wave_source: session-3ai-1.7.l
+
+  - id: coupling:cairo-geniza-instrumented-by-mamluk-egypt
+    target_id: machine:mamluk-egypt-bahri-1250    # ON DISK; MM; t_active [1250, 1517], DEAD
+    kind: instrumented_by    # concurrent-interaction kind; direct political subjection — the Fustat
+                             # Jewish community, and by extension this site, operated under Mamluk
+                             # sovereign administration for the whole of this period, attested
+                             # physically at this exact site by the Torah ark door's own
+                             # Mamluk-period carving style and the synagogue's 1488 renovation
+    strength: 0.5
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.5
+    causal_kind: structural
+    temporal_window: [1250, 1517]    # window[0]=1250 >= max(1000,1250)=1250; <= min(1897,1517)=1517
+                                     # — passes the two-sided check (§B.3.1); the full overlap,
+                                     # forced narrow by the TARGET card's own t_active_end
+    wave_source: session-3ai-1.7.l
+
+  - id: coupling:cairo-geniza-instrumented-by-ottoman-millet
+    target_id: machine:ottoman-millet-system-1453    # ON DISK; MM; t_active [1453, 1839], DEAD
+    kind: instrumented_by    # concurrent-interaction kind; after the 1517 Ottoman conquest of
+                             # Egypt, governance of the Jewish community was directly restructured
+                             # under Ottoman authority (abolition of the office of nagid;
+                             # independent per-community administration) — the same target and
+                             # relation-shape machine:second-temple-judaism-rabbinic-70's own card
+                             # authors for its own Ottoman-era coupling
+    strength: 0.55
+    canon_flag: '[CANON-episode; EXTRAP-mechanism]'
+    confidence: 0.55
+    causal_kind: structural
+    temporal_window: [1517, 1839]    # window[0]=1517 >= max(1000,1453)=1453 (using the historically
+                                     # precise 1517 Ottoman conquest-of-Egypt date rather than the
+                                     # target card's own broader empire-wide 1453 founding, which
+                                     # predates Ottoman rule actually reaching Egypt by 64 years);
+                                     # <= min(1897,1839)=1839 — passes the two-sided check (§B.3.1)
+    wave_source: session-3ai-1.7.l
+
+# ---- cross-era couplings (MM has no floor; one authored, rest declined above) ----
+cross_era_couplings:
+  - id: cross_era_coupling:cairo-geniza-structural-homology-internet-archive
+    target_id: machine:public-interest-internet-archive-class    # ON DISK; LM; t_active [1996,null]
+    kind: structural_homology    # this machine's own defining logic — indiscriminate, non-selective
+                                 # accumulation of written material without an editorial gate, whose
+                                 # research value derives precisely from that absence — and the
+                                 # target's own sourced mission (comprehensive, non-curatorial
+                                 # capture and preservation of the web "on behalf of readers,
+                                 # researchers, and machines that do not yet exist") are built on the
+                                 # SAME underlying move: a repository that deliberately does NOT
+                                 # apply an acquisition-worthiness filter at the point of capture,
+                                 # eight centuries apart, with no interaction between the two.
+                                 # `structural_homology` is the cross-era twin of intra-era
+                                 # `parallel_class` for exactly this case (guide's 2026-09-10
+                                 # patch); no source fetched this session documents any claimed
+                                 # institutional lineage between the two, so this edge is an
+                                 # author-asserted structural resemblance, marked accordingly at
+                                 # lower confidence and [EXTRAP]. Distinguishing note: this is an
+                                 # EVEN STRONGER homology fit than machine:library-of-alexandria-3bc's
+                                 # own edge to the same target, since Alexandria's own machine DID
+                                 # apply an acquisition-and-cataloguing filter (the Pinakes) — THIS
+                                 # card's machine, like the Internet Archive, deliberately applies
+                                 # none.
+    path_type: semiotic    # the resemblance is legible through shared institutional grammar
+                           # (non-selective, gate-free accumulation), not a corporeal, technological
+                           # or energetic causal path, since no direct interaction exists between
+                           # the two machines
+    temporal_window: [1996, null]    # structural_homology is exempt from the co-liveness check (the
+                                     # window marks the period over which the resemblance is
+                                     # ASSERTED) but gate_cards.py still requires window[0] to be >=
+                                     # the target's own t_active_start; 1996 is
+                                     # machine:public-interest-internet-archive-class's own
+                                     # t_active_start, matching the convention
+                                     # machine:library-of-alexandria-3bc's own structural_homology
+                                     # edge to the same target sets for an exempt-kind window's lower
+                                     # bound
+    strength: 0.5
+    severity_scalar: 0.25
+    confidence: 0.42
+    canon_flag: '[EXTRAP]'
+    observable_signal: >-
+      Both machines run a comprehensive, gate-free capture mandate ("take in whatever qualifies —
+      Hebrew-script writing; a crawled web resource — without judging it worth keeping") funded by a
+      patron with no profit motive (a congregation's ordinary upkeep; donation/grant funding) rather
+      than a market or state-acquisition mechanism, and both derive their documented scholarly and
+      civic value specifically from NOT having filtered their intake — the mundane, ordinary record
+      (merchants' accounts; an archived personal blog) that a curatorial gate would have discarded is
+      exactly what later research prizes most in each case.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: session-3ai-1.7.l
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot:cairo-geniza-fatimid-growth-1000-1266
+    era: MM
+    phase: dawn
+    year_range: [1000, 1266]
+    year_uncertainty: 40
+    regime: complicated
+    state_variables:
+      - name: narrative_coherence
+        value: 0.2
+        unit: fraction
+        note: >-
+          Opening/growth phase, coinciding with Goitein's own "classical Geniza period" (c. 950-1250)
+          of peak documented trading-network activity — still low in absolute terms (no coordinating
+          mission existed) but marginally higher than the card-level compressed value, reflecting a
+          demographically stable, undisrupted community steadily feeding the chamber.
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "The importance of these materials for reconstructing the social and economic history for the period between 950 and 1250 cannot be overemphasized.", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: throughput_intensity_index
+        value: 0.3
+        unit: normalized_index
+        normalization_range: [0.0, 1.0]
+        note: >-
+          Peak deposit-rate phase relative to the card's own later snapshots, tracking the
+          undisrupted Fustat community's own commercial and demographic vigor documented by Goitein.
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.4}
+        wave_source: session-3ai-1.7.l
+      - name: delanda_coding
+        value: 0.08
+        unit: fraction
+        note: "Flat across all three snapshots — the no-selection rule never varied (see the card-level note)."
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.55}
+        wave_source: wave1-delanda
+    coupling_strengths:
+      coupling:cairo-geniza-instrumented-by-rabbinic-judaism: 0.7
+      coupling:cairo-geniza-parallel-class-dunhuang: 0.3
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.6}
+      - {author: "Wikipedia contributors", work: "History of the Jews in Egypt", url: "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Egypt", oldid: 1372999681, retrieved: "2026-09-11", snapshot_sha256: "edb52189cc9b7e32ed47341f7afc4103b5c3a55665525c45b1ab949f4ac06389", confidence: 0.6}
+    wave_source: session-3ai-1.7.l
+
+  - id: snapshot:cairo-geniza-relocation-decline-1266-1500
+    era: MM
+    phase: dawn
+    year_range: [1266, 1500]
+    year_uncertainty: 30
+    regime: complicated
+    state_variables:
+      - name: throughput_intensity_index
+        value: 0.15
+        unit: normalized_index
+        normalization_range: [0.0, 1.0]
+        note: >-
+          Documented low point: the deposit rate fell as most of the community relocated north to
+          Cairo proper, leaving the Fustat chamber receiving reduced material from a community no
+          longer centered there.
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "the number of documents added were fewer between 1266 and circa 1500, when most of the Jewish community had moved north to the city of Cairo proper", confidence: 0.55}
+        wave_source: session-3ai-1.7.l
+      - name: zombie_persistence_index
+        value: 0.35
+        unit: fraction
+        note: >-
+          The physical chamber and the deposit rule persisted at the original Fustat site through a
+          period when the community it primarily served had itself relocated — a documented
+          form-outliving-function period, though not yet the terminal, machine-ending kind (see the
+          `zombie_load_bearing` Tension above and the card-level `zombie_persistence_index` note on
+          why this card's overall ending is nonetheless comparatively clean).
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.45}
+        wave_source: wave-1-dm-four-current
+      - name: delanda_coding
+        value: 0.08
+        unit: fraction
+        note: "Flat across all three snapshots — the no-selection rule never varied (see the card-level note)."
+        canon_flag: '[CANON]'
+        confidence: 0.55
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.55}
+        wave_source: wave1-delanda
+    coupling_strengths:
+      coupling:cairo-geniza-instrumented-by-mamluk-egypt: 0.5
+    pace_layer_mismatch_stress: true    # governance-pace Mamluk administrative continuity vs.
+                                        # commerce-pace demographic relocation of the community away
+                                        # from the site itself: a real mismatch across this phase
+    regime_fragility_counter: 1
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.55}
+      - {author: "Wikipedia contributors", work: "Ben Ezra Synagogue", url: "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue", oldid: 1369106261, retrieved: "2026-09-11", snapshot_sha256: "c643f696ccb7824886501377d0e9d434da14fca7122829091b34c4a7512ffb8a", confidence: 0.5}
+    wave_source: session-3ai-1.7.l
+
+  - id: snapshot:cairo-geniza-ottoman-revival-and-extraction-1500-1897
+    era: MM
+    phase: dawn
+    year_range: [1500, 1897]
+    year_uncertainty: 20
+    regime: complicated
+    state_variables:
+      - name: throughput_intensity_index
+        value: 0.25
+        unit: normalized_index
+        normalization_range: [0.0, 1.0]
+        note: >-
+          Partial recovery: the deposit rate rose again as Sephardi refugees from the 1492 Alhambra
+          Decree swelled the local community, before the practice was terminated altogether by
+          Schechter's 1896-97 extraction at the close of this phase.
+        canon_flag: '[CANON]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "saw a rise around 1500 when the local community was increased by refugees from Spain", confidence: 0.5}
+        wave_source: session-3ai-1.7.l
+      - name: legibility_coverage
+        value: 0.05
+        unit: fraction
+        note: "Flat and near-zero to the very end — no register was ever kept, right up to the 1896-97 extraction that finally made the chamber's contents legible to anyone, via an outside scholar's own retrospective work."
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: zombie_persistence_index
+        value: 0.1
+        unit: fraction
+        note: "Drops back down from the relocation-era 0.35 as the revived Ottoman-era community re-centers demand on the original site, right up until the clean, external 1897 termination (see card-level note)."
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.4}
+        wave_source: wave-1-dm-four-current
+    throughputs:
+      - name: "Solomon Schechter's 1896-97 extraction — 'the greater part of the contents' removed to Cambridge University Library"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1897
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", quoted_span: "he sorted and removed the greater part of the contents of the Genizah chamber", confidence: 0.75}
+    coupling_strengths:
+      coupling:cairo-geniza-instrumented-by-ottoman-millet: 0.55
+    class_agency_delta:
+      Fustat-Jewish-Community: -0.9    # the community's own custodial role over the chamber ends
+                                        # entirely with the 1896-97 extraction; Cambridge/Western
+                                        # academic institutions become the sole custodians of the
+                                        # (now curated, catalogued) former contents
+      Western-Academic-Custodians: 0.85   # Cambridge University Library's Taylor-Schechter
+                                        # Collection, the Bodleian, and the Jewish Theological
+                                        # Seminary become the new, curating custodians — a complete
+                                        # inversion of the deposit-and-accumulate machine's own
+                                        # no-curation logic
+    pace_layer_mismatch_stress: true    # culture-pace halakhic deposit custom vs. the sudden,
+                                        # governance/institution-pace arrival of a modern academic
+                                        # library apparatus (accessioning, cataloguing, conservation)
+                                        # that terminates the older custom outright
+    regime_fragility_counter: 2
+    canon_flag: '[CANON-episodes; EXTRAP-terminus]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Cairo Geniza", url: "https://en.wikipedia.org/wiki/Cairo_Geniza", oldid: 1363610127, retrieved: "2026-09-11", snapshot_sha256: "da5620e67268810519c4c1acb40a494ed1138182a574d57f3c2d09fe2f390c5b", confidence: 0.65}
+      - {author: "Wikipedia contributors", work: "Solomon Schechter", url: "https://en.wikipedia.org/wiki/Solomon_Schechter", oldid: 1368935499, retrieved: "2026-09-11", snapshot_sha256: "a365b274aa1c460b109a355736cbc27cf2d64a0dea183966d14502f9a87216ab", confidence: 0.75}
+    wave_source: session-3ai-1.7.l

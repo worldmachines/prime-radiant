@@ -629,7 +629,7 @@
       corpus-shape finding — all five cards carry the identical (`motor: pull`,
       `regime: complicated`, `pace_layer: culture`) triple, so those three fields discriminate
       nothing inside this cluster.
-- [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED) — **5/15 IN PROGRESS**
+- [ ] **§1.7.l** — Knowledge/epistemic-infrastructure (~15: bayt-al-hikma / toledo-translators / LXX / alexandria-library / cairo-geniza / dunhuang / timbuktu / nalanda / bletchley / RSA / ISO / IEEE / BIPM / Pāṇini / OED) — **10/15 IN PROGRESS**
     - **Session 3.ah — sub-batch 1 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ah.md`), the
       cluster's **ancient-and-medieval opener** and the corpus's **first all-DEAD sub-batch** —
       five MM instances, every one of them a machine that has stopped:
@@ -664,6 +664,63 @@
       honestly, because its end is a patron-succession rupture rather than a completed task); the
       line budget over nominal for a **ninth**; the corpus's first **arithmetically** empty
       cross-era lists; and a self-contradictory `structural_homology` window rule.
+    - **Session 3.ai — sub-batch 2 of 3** (`docs/briefs/2026-09-10/AUTHOR-cards-3ai.md`), the
+      cluster's **repositories-and-rule-systems batch** and the first §1.7.l sub-batch to mix
+      living machines with dead ones — three MM classes and two MM instances, three of them dead,
+      two still running: `panini-sanskrit-grammar-class` [MM class, -500-live, 1045 lines],
+      `cairo-geniza-1000` [MM instance, 1000-1897, DEAD, 1291 lines],
+      `dunhuang-mogao-cave-manuscripts-class` [MM class, 400-1002, DEAD, 1341 lines],
+      `timbuktu-manuscripts-mali-class` [MM class, 1300-live, 1344 lines],
+      `oed-oxford-english-dictionary-1857` [MM instance, 1857-live, 1686 lines]. The two instances
+      carry `class_card: false` + `class_parent_id: null` under the relaxed §12.1.12; no stub class
+      cards were authored. Corpus 474 -> **479/500 (96%)**. **5 §1.7.l seeds remain** in
+      `outputs/batch-3-plan.md` §1.7.l.
+    - **The through-line, argued in every card's banners: five answers to what a knowledge machine
+      does with the evidence it cannot read.** Pāṇini closes the rule-set and makes the commentary
+      the living part; the Geniza refuses to select at all and becomes valuable *because* nothing
+      was curated; Mogao curates, then seals the result shut in one act; Timbuktu makes the unit of
+      custody the family, so the collection survives four states and an occupation by dispersing
+      rather than concentrating; the OED puts unpaid strangers on the evidence side of a
+      centralised editorial gate and keeps the pen. Two of the five were emptied by Western
+      scholarship within four years of each other (1896-97, 1900-08) and carry a reciprocal
+      `parallel_class` edge at the single-year overlap their sourced spans allow.
+    - **Gate**: `gate_cards.py` 5/5 PASS (0 hard, **0 soft**) and `--all` PASS at 479 with the
+      ratchet unchanged at **397 waived / 0 hard**; `validate_card_collection` PASS at 479;
+      `snapshot_sources.py --verify` **104/104** quoted spans (23/15/21/21/24); 49 top-level works,
+      **42 pinned, 7 not** (all print monographs, each with edition + page in `notes` and no figure
+      resting on any of them); 16 intra-era + 6 cross-era couplings; 34 `DISTINCT FROM` banner
+      paragraphs; 20 Tension items (4 per card); 20 phase-snapshots; zero fabricated identifiers;
+      `test_ingest_e2e` 7 passed; all four pre-commit hooks Passed on every card commit, **none
+      bypassed**. Full suite credentials-blanked **1850 passed / 3 skipped / 1 xfailed in 217 s**,
+      identical to the pre-session baseline, so no frozen-count test needed relaxing and no test
+      was edited.
+    - **The `structural_homology` fix landed and immediately paid.** Commit `829979d` (pre-session)
+      made the kind exempt from the two-sided window check in all three guide passages. All five
+      cards then reached for it and **four wrote one** — Pāṇini to `icann-ietf-w3c-internet-governance-1998`
+      (the Pāṇini-Backus Form lineage, sourced to Ingerman 1967), the Geniza and Mogao to
+      `public-interest-internet-archive-class` on deliberately different arguments, and Timbuktu to
+      `indigenous-data-sovereignty-class`. **Not one homology was declined on window grounds**,
+      which is exactly the failure 3.ah predicted and the fix was made to prevent. Cross-era degree
+      for this sub-batch is 6 against 3.ah's 1.
+    - **Host kill, and the state-file protocol held a second time.** The Claude Code host process
+      exited at ~19:30 PT and killed the supervisor plus both wave-2 Sonnet authors before either
+      had written a card file. A successor resumed from the branch's `AGENT_STATE.md` and
+      `git log`, left the dead authors' content-addressed snapshots in place (re-pinning reuses
+      them), re-dispatched wave 2 fresh and lost **nothing but two in-flight drafts**. Distinct
+      from 3.ah's API-session-limit death: here nothing had been written, so there was no WIP
+      checkpoint to reset.
+    - **v0.2 surfaces** (`outputs/v0.2-surfaces.md`, batch-3.ai section): the
+      destructive-interference kind gap for a **ninth** consecutive session (3 cards, 7 tags, and
+      three more suppressing-machine names for the missing-endpoint cohort); `Commodity` for a
+      **thirteenth** (17 tags, all five cards); `Substrate.institutional` on four of five; the
+      `collapse_mode` success/task-termination gap **bounded again** from the other side (the OED
+      set all three honestly because it reforms rather than ends, Mogao left all three unset
+      because forcing one would pick a winner in the sealing dispute); the `phase_snapshots` 2-4
+      soft ceiling hit twice; a **new positive** — the OED author settling the brief's open
+      `structural_homology`-vs-`adapted_inheritance` question against the stronger claim for want
+      of sourced transmission; and a **new cross-card defect note**: the on-disk
+      `machine:mali-empire-mansa-musa-1312` repeats the al-Sahili-as-architect story as fact where
+      this session's pinned sources call it a myth (not fixed — existing cards are immutable here).
 - [ ] **§1.7.m** — Surveillance/security/private-military (~14: chinese-social-credit / aadhaar / NSA-702 / Five-Eyes / KGB-FSB-SVR / Mossad / ISI / RAW / MSS / Blackwater / Wagner / Executive-Outcomes / NNSA / Khan-Network)
 - [ ] **§1.7.n** — Gift/reciprocity/non-market (~12: ayni / jajmani / potlatch / kula-ring / sikh-langar / shtetl-mutual-aid / time-banks / grameen / BRAC / M-Pesa / WeChat-Alipay / bKash)
 - [ ] **§1.7.o** — Trader-diaspora networks (~8: marwari-gujarati / armenian-julfan / greek-levantine / hokkien-overseas-chinese / lebanese-west-africa / sephardic / parsi-zoroastrian / hokkien-SEA)

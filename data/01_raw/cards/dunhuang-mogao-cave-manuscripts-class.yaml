@@ -1,0 +1,1341 @@
+# Machine Card — Mogao Caves Scriptorium-and-Deposit Machine (Dunhuang, Cave 17 "Library Cave")
+# Session 3.ai, §1.7.l Knowledge / epistemic infrastructure
+# Schema: src/prime_radiant/schema.py (v0.1/v0.2)
+# Class card: true (the machine described is a TYPE — the Mogao scriptorium-and-deposit apparatus:
+#   copying, donating, cave-building and eventually sealing manuscripts across an oasis monastic
+#   complex — not one named institution) | class_parent_id: null (no "Silk-Road scriptorium-and-
+#   deposit" class card exists on disk; verified via `ls data/01_raw/cards/`).
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.14
+# Structural model: data/01_raw/cards/cairo-geniza-1000.yaml (this session's committed sibling —
+#   the closest shape on disk: MM, DEAD, a manuscript-repository machine whose terminus is argued
+#   rather than asserted) and data/01_raw/cards/library-of-alexandria-3bc.yaml (MM, DEAD, contested
+#   terminus carried as a live historiographical dispute with no date picked as [CANON]). Imitated
+#   for structure, comment density, and — per both siblings' own discipline — the refusal to
+#   silently resolve a source-internal disagreement.
+#
+# CENTRAL CLAIM (per the dispatch brief): this is a SCRIPTORIUM-AND-DEPOSIT machine, not an
+#   encyclopaedia entry about a famous cave complex. An oasis node on the Silk Road where monastic
+#   and lay copying, merit-donation of sutra copies, and cave patronage by rulers, clergy, merchants
+#   and ordinary households produced and accumulated a manuscript stock in Chinese, Tibetan, Old
+#   Uyghur, Sogdian, Khotanese, Sanskrit and more across roughly six centuries. The machine's
+#   distinctive, defining act — the one this card is scoped to — is Cave 17 (the "Library Cave"):
+#   a side-chamber, built earlier as a memorial shrine for the monk Hongbian (d. 862), REPURPOSED to
+#   hold an already-organized deposit of manuscripts and paraphernalia, then DELIBERATELY WALLED UP
+#   early in the 11th century. [CANON] "Cave 17, discovered by Wang Yuanlu in the early 1900s, came
+#   to be known as the Library Cave. It is located off the entrance leading to cave 16 and was
+#   originally used as a memorial cave for a local monk Hongbian on his death in 862." [Wikipedia,
+#   Mogao Caves, retrieved 2026-09-11] The sealing is this card's own `t_active_end`; everything
+#   after it (Wang Yuanlu's 1900 rediscovery, Stein's 1907 and Pelliot's 1908 removals) is POST-
+#   MORTEM archaeological recovery of an already-inert, already-sealed deposit — the copying-and-
+#   deposit LOOP itself had already stopped decades to centuries earlier. The machine is DEAD.
+#
+# WHY THE CAVE WAS SEALED — GENUINELY CONTESTED, NO WINNER PICKED (per the dispatch brief's own
+#   explicit instruction). Three families of hypothesis are carried side by side in `description`
+#   below, none flagged [CANON] as a resolution: (1) Aurel Stein's own "sacred waste" / disused-
+#   library hypothesis — obsolete or venerated-but-unusable material retired from active use, later
+#   endorsed by Fujieda Akira; (2) an invasion-threat evacuation hypothesis, itself internally split
+#   between Paul Pelliot's original candidate threat (the Tangut Xi Xia state, which did not
+#   annex the Dunhuang region until 1036) and a later-proposed alternative candidate threat (the
+#   Karakhanid conquest of the Buddhist kingdom of Khotan, dated by the sourced record to 1006);
+#   (3) Yoshiro Imaeda's plain storage-exhaustion hypothesis — the chamber was simply full. This
+#   card additionally surfaces, rather than smooths over, a CHRONOLOGICAL TENSION inside hypothesis
+#   family (2b) that neither pinned source resolves: Rong Xinjiang's own philological dating of the
+#   cave's sealing to c. 1002 (the standard reference for the dispute, per the dispatch brief) would
+#   place the sealing FOUR YEARS BEFORE the 1006 Karakhanid conquest of Khotan the same hypothesis
+#   names as its trigger — an ordering problem for a simple causal reading of that specific variant,
+#   carried explicitly as a Tension below rather than resolved by adjusting either date.
+#
+# DATING — t_active_start ≈ 400, t_active_end = 1002 (HARD CONSTRAINT SATISFIED). Per the dispatch
+#   brief: the traditional 366 CE founding legend (the monk Le Zun's vision) and the earliest
+#   datable manuscript strata found inside Cave 17 itself (documents "dating from 406 to 1002")
+#   bracket t_active_start at 400 — an honest round anchor inside that span, not a claim that 400
+#   itself is independently attested. t_active_end is set at 1002, Rong Xinjiang's own philologically
+#   argued sealing date (the "standard reference for the dispute" per the brief) and also the date
+#   the Mogao Caves article's own synthesis converges on independently ("The latest date recorded in
+#   the documents found in the cave is believed to be 1002 ... the cave was likely to have been
+#   sealed not long after that date") — chosen over Huntington's rival early-/mid-13th-century
+#   reading (also carried, not erased, in `description`). `machine_lifespan: 602` (1002 − 400);
+#   floor is 1, never rounded. **This t_active_end (1002) is ≥ 1000, so the already-committed
+#   `machine:cairo-geniza-1000` card's `parallel_class` coupling with `temporal_window: [1000, 1000]`
+#   remains valid** — see the reciprocal coupling authored below, whose own window is the honest,
+#   slightly wider [1000, 1002] the two-sided check actually admits given this card's precise 1002
+#   end date; both windows are simultaneously valid two-sided-checked subsets of the true overlap,
+#   and nothing on the geniza card needs to change.
+#
+# `collapse_mode` / `pressure_response` / `transition_pathway` LEFT UNSET (per the live patch's own
+#   explicit instruction for exactly this case, and per this card's own refusal to pick a sealing-
+#   motive winner): `CollapseMode` has three members — `gradual`, `catastrophic`, `reorganization`
+#   — and forcing any one of them would implicitly endorse one sealing hypothesis over the other two
+#   (`gradual` reads as endorsing Imaeda's storage-exhaustion account; `catastrophic` fits no
+#   attested destructive event at the site itself in this period; `reorganization` fits none of the
+#   three hypotheses, none of which describes the machine restructuring into a continuing new
+#   institutional form on-site). Left unset with this note rather than forced; `pressure_response`
+#   and `transition_pathway` are left unset for the same reason — none of `absorb`/`reform`/
+#   `restructure`/`collapse`/`reorganize` nor any `TransitionPathway` value describes a machine
+#   whose own end is the very fact in dispute.
+#
+# COMMODITY ENUM GAP (recurring across this cluster's ancient/medieval knowledge-machine cards,
+#   matching library-of-alexandria-3bc's and cairo-geniza-1000's own logged workaround): this
+#   machine's primary throughputs — copied manuscripts, painted/carved cave shrines, silk and hemp
+#   paintings — have no Commodity enum member (no "paper", no "manuscript", no "silk"). `commodity:
+#   null` plus inline `[STUB-commodity-enum-gap]` notes are used throughout; count reported in the
+#   reply.
+#
+# NO COUPLING KIND FOR "VANDALIZES / DAMAGES" (known open gap, carried forward from this session's
+#   and the prior session's sibling cards, matching library-of-alexandria-3bc's identical gap for
+#   Caesar's fire): White Russian civil-war refugee soldiers housed at the site in 1921 and
+#   Kuomintang soldiers stationed there in 1939 each caused documented damage to murals and statues,
+#   with no plausible-fitting `Coupling.kind` or `CrossEraCouplingKind` (neither is extraction,
+#   inheritance, or dependency) and no on-disk card for either military body even if a fitting kind
+#   existed. Carried as DECLINED COUPLINGS below, tagged `[STUB-coupling-kind-gap]`.
+#
+# [STUB-substrate-enum-gap]: `substrate` uses `corporeal`/`social`/`semiotic`/`cognitive` as the
+#   live-patched proxy for the missing `institutional` SubstrateType value, matching
+#   library-of-alexandria-3bc's own convention for a comparable pre-modern knowledge institution
+#   that (unlike cairo-geniza-1000) performs genuine cognitive/devotional work on what it produces.
+#
+# SOURCING: three Wikipedia articles fetched and snapshotted this session via
+#   scripts/snapshot_sources.py (`Mogao Caves`, `International Dunhuang Programme`, `Dunhuang
+#   manuscripts`), plus Rong Xinjiang's own sealing-hypothesis paper (trans. Valerie Hansen),
+#   fetched and snapshotted by DOI per the live patch's preference for DOI'd scholarship over
+#   Wikipedia alone on the sealing dispute. No oldid/DOI/hash below is fabricated. One further
+#   print monograph (Rong, "Eighteen Lectures on Dunhuang Studies", 2013) is named in `sources` as
+#   background context and recorded unpinned per guide §B.4.1 — no figure on this card rests on it.
+
+id: machine:dunhuang-mogao-cave-manuscripts-class
+name: "Mogao Caves Scriptorium-and-Deposit Machine (Dunhuang, Cave 17 \"Library Cave\")"
+
+description: |
+  DISTINCT FROM machine:cairo-geniza-1000 [MM, on disk]: read in full before writing this banner,
+  per the dispatch brief. The Cairo Geniza was an OPEN, CONTINUOUSLY FED, UNCURATED disposal
+  chamber that ran for roughly nine centuries (1000-1897 on that card's own dating) and was
+  terminated by an external scholar's removal of an already-accumulated mass that no one had ever
+  organized. THIS machine is the structural opposite on the two axes that matter most: Cave 17 was
+  a SINGLE, DELIBERATE SEALING of an already-assembled collection that had itself been organized at
+  the point of closure — per Rong and Hansen's own philological finding, "Buddhist texts that had
+  been divided into sections, labeled, and then placed in wrapped bundles" — not an indiscriminate
+  accumulation with no editorial act at any point. And the machine that FED Cave 17 was a
+  productive scriptorium-and-patronage complex (monks copying sutras for merit; rulers, clergy,
+  merchants and lay households funding cave construction and decoration across roughly six
+  centuries) — not a passive disposal rule triggered by a script taboo. Both machines were
+  eventually emptied by Western scholarship within a decade of each other (Dunhuang: Wang Yuanlu's
+  1900 discovery, Stein's 1907 and Pelliot's 1908 removals; Cairo: Schechter's 1896-97 extraction) —
+  that is a resemblance in OUTCOME, not in MECHANISM, and it is exactly what the reciprocal
+  `parallel_class` coupling below (and the geniza card's own matching edge) is scoped to capture,
+  at low strength, for precisely that reason.
+
+  DISTINCT FROM machine:buddhist-sangha-monastic-economy-500bce [MM, on disk]: that card's own
+  machine is the pan-Asian, ~2,500-year vinaya-plus-dana-plus-merit-economy grammar that reproduces
+  monastic communities everywhere Buddhism took institutional root — a portable operational code,
+  not a place. THIS card's machine is one geographically bounded PRODUCTION-AND-STORAGE PLANT that
+  the sangha's own dana-merit economy fed at a single oasis node: local ruling elites, clergy,
+  foreign dignitaries, Chinese emperors, merchants, military officers and women's groups funded
+  individual cave shrines here for exactly the merit-accumulation reasons the sangha card's own
+  "field of merit" doctrine names. [CANON] "The major caves were sponsored by patrons such as
+  important clergy, local ruling elite, foreign dignitaries, as well as Chinese emperors. Other
+  caves may have been funded by merchants, military officers, and other local people such as
+  women's groups." [Wikipedia, Mogao Caves, retrieved 2026-09-11] This machine's OUTPUT is copied
+  text and painted/carved cave shrine, not ordained monks or a portable rule-set — it is a single
+  instance of the sangha economy's patronage logic operating at one Silk Road node, never the
+  reproducing mechanism itself. A `substrate_provision` coupling to the sangha card is authored
+  below for exactly this dependency.
+
+  DISTINCT FROM machine:library-of-alexandria-3bc [MM, on disk, session sibling]: that card's own
+  machine is a STATE-FUNDED, ACQUISITIVE, CATALOGUED library — royal agents purchasing and seizing
+  an existing Greek corpus under direct dynastic control, salaried scholars editing it, a
+  bibliographic catalogue (the Pinakes) as its signature output. THIS machine acquired nothing from
+  outside itself in that sense: its manuscript stock is overwhelmingly self-produced (copied by its
+  own resident and visiting monks, largely for merit rather than for a state acquisition mandate)
+  or donated in already-finished form by patrons, and it never composed a catalogue of its own
+  holdings — the closest thing to one is the Cave 17 sealing-time sorting Rong and Hansen document,
+  a one-time closing act, not an ongoing finding system a reader could consult while the cave was in
+  use. The two machines do not overlap in time (Alexandria's own honest end, `t_active_end: 297`,
+  predates this card's own `t_active_start: 400` by a century) and no coupling is authored between
+  them for want of a co-liveness window — see DECLINED COUPLINGS below. Both are, however, dead and
+  world-famous chiefly for what was later lost to and by Western scholarship, which is the
+  resemblance each card's own reciprocal `structural_homology` edge to
+  machine:public-interest-internet-archive-class independently captures, on two different grounds
+  — see this card's own cross-era coupling below for how its argument differs from Alexandria's.
+
+  THE MACHINE. A system of Buddhist cave temples cut into a cliff face 25 km southeast of Dunhuang,
+  an oasis garrison town on the Silk Road in Gansu, China, that accumulated painted and carved
+  shrines and a body of copied manuscripts across roughly six centuries. [CANON] "The Mogao Caves,
+  also known as the Thousand Buddha Grottoes or Caves of the Thousand Buddhas, form a system of 500
+  temples 25 km (16 mi) southeast of the center of Dunhuang, an oasis located at a religious and
+  cultural crossroads on the Silk Road, in Gansu province, China." [Wikipedia, Mogao Caves, retrieved
+  2026-09-11] Founding is traditionally dated by legend to a single monk's vision: [CANON] "a
+  Buddhist monk named Le Zun (樂尊, which may also be pronounced Yuezun) had a vision of a thousand
+  Buddhas bathed in golden light at the site in 366 AD, inspiring him to build a cave here."
+  [Wikipedia, Mogao Caves, retrieved 2026-09-11] — a legend, not an independently attested
+  institutional start date, which is why this card sets `t_active_start` at 400: inside both the
+  366 legendary founding and the earliest datable manuscript strata later found sealed in Cave 17
+  itself. Construction and patronage continued under successive dynasties — Northern Liang, Northern
+  Wei, Northern Zhou, Sui, Tang — with the number of caves reaching over a thousand at the Tang
+  peak, though only 735 survive today (487 in the pilgrimage-and-worship southern section, 248
+  monastic-residential caves to the north).
+
+  THE PRODUCTION-AND-PATRONAGE MECHANISM. Caves were commissioned by individual and family patrons
+  seeking religious merit and social standing, not centrally administered as a single acquisition
+  program the way Alexandria's Mouseion was: [CANON] "From the 4th until the 14th century, caves
+  were constructed by monks to serve as shrines with funds from donors. These caves were elaborately
+  painted, the cave paintings and architecture serving as aids to meditation, as visual
+  representations of the quest for enlightenment, as mnemonic devices, and as teaching tools to
+  inform those illiterate about Buddhist beliefs and stories." [Wikipedia, Mogao Caves, retrieved
+  2026-09-11] "Local rich clans built several of the caves in Dunhuang as 'family caves.' People
+  used these caves to show their religious devotion and strengthen their family's sense of identity.
+  Inscriptions from patrons and images of donors in the caverns generally focus on family ties and
+  social status." [Wikipedia, Mogao Caves, retrieved 2026-09-11] Political overlordship shifted
+  repeatedly across this span without interrupting the underlying patronage-and-copying convention:
+  the site fell under Tibetan control from 787 to 848, which — in an irony the sourced record
+  itself preserves — SPARED it from a persecution that struck Buddhist institutions elsewhere in
+  China: [CANON] "The site escaped the persecution of Buddhists ordered by Emperor Wuzong in 845 as
+  it was then under Tibetan control." [Wikipedia, Mogao Caves, retrieved 2026-09-11] After 848 the
+  Zhang and then Cao families ruled the Dunhuang region as a quasi-autonomous local regime (the
+  Guiyijun, "Return to Righteousness Army") under nominal Tang and then successor suzerainty, and
+  cave-building continued at reduced volume through the Song and into the Western Xia (Tangut)
+  period before ceasing entirely after the Yuan dynasty: [CANON] "After the Tang dynasty, the site
+  went into a gradual decline, and construction of new caves ceased entirely after the Yuan
+  dynasty." [Wikipedia, Mogao Caves, retrieved 2026-09-11]
+
+  CAVE 17 — ORIGIN AS A MEMORIAL SHRINE, REPURPOSED AS A DEPOSIT CHAMBER. [CANON] "Cave 17,
+  discovered by Wang Yuanlu in the early 1900s, came to be known as the Library Cave. It is located
+  off the entrance leading to cave 16 and was originally used as a memorial cave for a local monk
+  Hongbian on his death in 862. Hongbian, from a wealthy Wu family, was responsible for the
+  construction of cave 16, and the Library Cave may have been used as his retreat in his lifetime."
+  [Wikipedia, Mogao Caves, retrieved 2026-09-11] The chamber's statue of Hongbian was moved aside
+  when the cave was repurposed to hold manuscripts, "some of which bear Hongbian's seal" — the
+  clearest single sourced link between the memorial-cave phase and the deposit-chamber phase. The
+  scale of the eventual deposit: [CANON] "A large number of documents dating from 406 to 1002 were
+  found in the cave, heaped up in closely packed layers of bundles of scrolls. In addition to the
+  1,100 bundles of scrolls, there were also over 15,000 paper books and shorter texts ... An
+  estimated 50,000 ancient documents were discovered inside, on topics ranging from literature to
+  philosophy, art and medicine." [Wikipedia, Mogao Caves, retrieved 2026-09-11] Stein's own
+  eyewitness description of the sealed chamber's interior, as first opened, is preserved on the same
+  page: [CANON] "Heaped up in layers, but without any order, there appeared in the dim light of the
+  priest's little lamp a solid mass of manuscript bundles rising to a height of nearly ten feet, and
+  filling, as subsequent measurement showed, close on 500 cubic feet. The area left clear within the
+  room was just sufficient for two people to stand in." [Wikipedia, Mogao Caves, retrieved 2026-09-11,
+  attributed on the page to Aurel Stein, "Ruins of Desert Cathay: Vol. II"] Stein's own impression of
+  disorder is itself part of the historiographical dispute below: Rong and Hansen's later philological
+  reading of the SAME material found a genuine organizing principle Stein's first-glance account
+  missed — "Buddhist texts that had been divided into sections, labeled, and then placed in wrapped
+  bundles" [Wikipedia, Dunhuang manuscripts, retrieved 2026-09-11, citing Rong and Hansen 1999] —
+  which is the sourced basis for this card's `has_interiority: true`.
+
+  THE MULTILINGUAL CORPUS. [CANON] "While most of them are in Chinese, a large number of documents
+  are in various other languages such as Tibetan, Uighur, Sanskrit, Avestan, and Sogdian, including
+  the then little-known Khotanese." [Wikipedia, Mogao Caves, retrieved 2026-09-11] The Dunhuang
+  manuscripts article adds Hebrew, Kuchean and Old Turkic to the same list and records the
+  Bibliothèque nationale de France's own Pelliot holdings alone at "3,000 texts" in Chinese and
+  "4,000 texts" in Tibetan. [Wikipedia, Dunhuang manuscripts, retrieved 2026-09-11] Content is
+  overwhelmingly but not exclusively Buddhist: [CANON] "Along with the expected Buddhist canonical
+  works are original commentaries, apocryphal works, workbooks, books of prayers, Confucian works,
+  Taoist works, Christian works, works from the Chinese government, administrative documents,
+  anthologies, glossaries, dictionaries, and calligraphic exercises." [Wikipedia, Mogao Caves,
+  retrieved 2026-09-11] — including, per the Dunhuang manuscripts article, Jewish Selihot penitential
+  prayers and a Hebrew Old Testament fragment, Manichaean texts, and "social documents, such as
+  contracts, account books and loan receipts." The Library Cave also preserves the world's earliest
+  dated printed book: [CANON] "The manuscripts found in the Library Cave include the earliest dated
+  printed book, the Diamond Sutra from 868, which was first translated from Sanskrit into Chinese in
+  the fourth century." [Wikipedia, Mogao Caves, retrieved 2026-09-11]
+
+  WHY THE CAVE WAS SEALED — THREE FAMILIES OF HYPOTHESIS, CARRIED AS A LIVE DISPUTE. (1) SACRED
+  WASTE / DISUSED LIBRARY: [CANON] "Aurel Stein suggested that the manuscripts were 'sacred waste',
+  an explanation that found favour with later scholars including Fujieda Akira." [Wikipedia,
+  Dunhuang manuscripts, retrieved 2026-09-11] The Mogao Caves article frames a closely related
+  variant of the same family: "Following this interpretation some suggested that the handwritten
+  manuscripts of the Tripitaka became obsolete when printing became widespread, the older manuscripts
+  were therefore stored away." [Wikipedia, Mogao Caves, retrieved 2026-09-11] (2) INVASION-THREAT
+  EVACUATION, itself split between two candidate threats: Paul Pelliot's original candidate was the
+  Tangut Xi Xia state — [CANON] "Others, such as Pelliot, suggested an alternative scenario, that the
+  monks hurriedly hid the documents in advance of an attack by invaders, perhaps when Xi Xia invaded
+  in 1035." [Wikipedia, Mogao Caves, retrieved 2026-09-11] — though the Xi Xia state did not in fact
+  annex the Dunhuang region until 1036, decades after this card's own adopted 1002 sealing date. A
+  later-proposed alternative candidate threat is the Karakhanid conquest of Buddhist Khotan:
+  [CANON] "This theory proposes that the monks of a nearby monastery heard about the fall of the
+  Buddhist kingdom of Khotan to Karakhanids invaders from Kashgar in 1006 and the destruction it
+  caused, so they sealed their library to avoid it being destroyed." [Wikipedia, Mogao Caves,
+  retrieved 2026-09-11] The Dunhuang manuscripts article frames the same candidate more skeptically
+  as an invasion "that never occurred" at Dunhuang itself: [CANON] "later scholars followed with the
+  alternative suggestion that it was sealed in fear of an invasion by Islamic Kharkhanids that never
+  occurred." [Wikipedia, Dunhuang manuscripts, retrieved 2026-09-11] THIS CARD SURFACES, RATHER THAN
+  RESOLVES, A CHRONOLOGICAL PROBLEM NEITHER PINNED SOURCE ADDRESSES: Rong Xinjiang's own sealing
+  date of c. 1002 — [CANON] "Rong (2000) provided evidence to support 1002 as the date for sealing
+  the cave, while Huntington (1986) supported a closing around the early- to mid-thirteenth century."
+  [Wikipedia, Mogao Caves, retrieved 2026-09-11] — would place the sealing FOUR YEARS BEFORE the
+  1006 Karakhanid conquest of Khotan the same hypothesis names as its trigger. A monastery cannot
+  seal its library against a threat that, on the sourced dating, had not yet occurred; this is
+  carried below as a Tension rather than resolved by silently adjusting either date. (3) PLAIN
+  STORAGE EXHAUSTION: [CANON] "Against these hypotheses, Yoshiro Imaeda suggested cave 17 was sealed
+  simply because it ran out of room to function as storage." [Wikipedia, Dunhuang manuscripts,
+  retrieved 2026-09-11] — echoed independently on the Mogao Caves page: "Another suggestion is that
+  the cave was simply used as a book storehouse for documents which accumulated over a century and a
+  half, then sealed up when it became full." No hypothesis is flagged `[CANON]` as the resolution;
+  all three are `[CANON]`-sourced AS DISPUTED CLAIMS, per the dispatch brief's own explicit
+  instruction to carry, not settle, this dispute. Rong Xinjiang's own paper (trans. Hansen), the
+  standard scholarly reference for the dispute, itself frames the question as still open at the time
+  of writing: [CANON] "The reasons for the sealing of the cave on the northern wall of Cave 16, and
+  its timing, have long [been debated]." [Rong, trans. Hansen, "The Nature of the Dunhuang Library
+  Cave and the Reasons for Its Sealing", Cahiers d'Extrême-Asie 11 (1999), retrieved 2026-09-11]
+
+  DISCOVERY AND EXTRACTION, 1900-1914 — CARRIED AS A SEQUENCE OF EPISODES, NOT ONE EVENT.
+  [CANON] "In one such cave, on 25 June 1900, Wang followed the drift of smoke from a cigarette, and
+  discovered a walled up area behind one side of a corridor leading to a main cave. Behind the wall
+  was a small cave stuffed with an enormous hoard of manuscripts." [Wikipedia, Mogao Caves, retrieved
+  2026-09-11] Wang re-sealed the cave in 1904 over transport-cost concerns before Western expeditions
+  began arriving in force: [CANON] "Words of Wang's discovery drew the attention of a joint
+  British/Indian group led by the Hungarian-born British archaeologist Aurel Stein who was on an
+  archaeological expedition in the area in 1907. Stein negotiated with Wang to allow him to remove a
+  significant number of manuscripts as well as the finest paintings and textiles in exchange for a
+  donation to Wang's restoration effort. He was followed by a French expedition under Paul Pelliot
+  who acquired many thousands of items in 1908, and then by a Japanese expedition under Otani Kozui
+  in 1911 and a Russian expedition under Sergei F. Oldenburg in 1914." [Wikipedia, Mogao Caves,
+  retrieved 2026-09-11] Stein's Dunhuang acquisitions came specifically from his second of four
+  Central Asian expeditions: [CANON] "Aurel Stein (1862–1943) made four expeditions to Central Asia
+  (1900–1901, 1906–1908, 1913–1916, and 1930–1931), during which he collected a vast amount of
+  material, including a large number of manuscripts that he acquired from the 'Library Cave' (Cave
+  17) of the Mogao Caves at Dunhuang during his second expedition." [Wikipedia, International
+  Dunhuang Programme, retrieved 2026-09-11] Relative scale and selection method differed sharply
+  between the two principal collectors: [CANON] "Stein had the first pick and he was able to collect
+  around 7,000 complete manuscripts and 6,000 fragments for which he paid £130 ... Pelliot took
+  almost 10,000 documents for the equivalent of £90, but, unlike Stein, Pelliot was a trained
+  sinologist literate in Chinese, and he was allowed to examine the manuscripts freely, so he was
+  able to pick a better selection of documents than Stein." [Wikipedia, Mogao Caves, retrieved
+  2026-09-11] "Hundreds more of the manuscripts were sold by Wang to Otani Kozui and Sergei
+  Oldenburg." [Wikipedia, Mogao Caves, retrieved 2026-09-11] Material dispersed to institutions on
+  four continents: the British Library, British Museum and Victoria and Albert Museum (Stein), the
+  Bibliothèque nationale de France (Pelliot), the National Library of China (the remainder recovered
+  to Beijing from 1910), the Institute of Oriental Manuscripts and Hermitage Museum in St Petersburg
+  (Oldenburg), and — via the Otani expeditions — the Tokyo National Museum and other Japanese, Korean
+  and Chinese collections: [CANON] "Those acquired by Western and Japanese scholars are now held in
+  institutions around the world, including the British Library, the Tokyo National Museum, and the
+  Bibliothèque nationale de France." [Wikipedia, Dunhuang manuscripts, retrieved 2026-09-11]
+
+  LATER DAMAGE EPISODES (fed into DECLINED COUPLINGS below, no fitting kind exists). [CANON]
+  "Some of the caves were damaged and vandalized by White Russian soldiers when they were used by
+  the local authority in 1921 to house Russian soldiers fleeing the civil war following the Russian
+  Revolution. ... In 1939 Kuomintang soldiers stationed at Dunhuang caused some damage to the murals
+  and statues at the site." [Wikipedia, Mogao Caves, retrieved 2026-09-11]
+
+  REPATRIATION AND THE "PLUNDER" CHARACTERIZATION. [CANON] "The removal of the manuscripts has since
+  been described by some scholars as 'plunder,' with the Chinese government calling for their
+  return, including eight volumes that were repatriated by a Japanese businessman in 1997."
+  [Wikipedia, Dunhuang manuscripts, retrieved 2026-09-11] A contemporary British sinologist's own
+  characterization, quoted on the same page: [CANON] "The Chinese regard Stein and Pelliot as
+  robbers," wrote the British sinologist Arthur Waley. [Wikipedia, Dunhuang manuscripts, retrieved
+  2026-09-11] The International Dunhuang Programme article records the same tension from the British
+  Library's own institutional side: [CANON] "The removal by Stein of so much cultural and
+  archaeological material from China has caused anger in China, and there have been calls for the
+  texts and artefacts collected by Stein from Dunhuang that are now in the British Museum and
+  British Library to be repatriated to China." [Wikipedia, International Dunhuang Programme,
+  retrieved 2026-09-11]
+
+  AFTERMATH — DIGITIZATION AS RECONCILIATION-BY-ACCESS, NOT A LINEAGE SUCCESSOR. The Research
+  Institute of Dunhuang Art (from 1944 the Dunhuang Academy) was founded to conserve the site itself,
+  and in 1994 the British Library and six partner institutions founded the International Dunhuang
+  Programme (IDP) specifically to reunite the dispersed corpus digitally: [CANON] "The International
+  Dunhuang Programme (IDP), formerly the International Dunhuang Project, is an international
+  collaboration dedicated to the digitisation, preservation and study of manuscripts, artefacts and
+  visual materials from the central and eastern Silk Road, particularly those originating from the
+  Western Chinese city of Dunhuang and the Mogao Caves." [Wikipedia, International Dunhuang
+  Programme, retrieved 2026-09-11] "The programme was established by the British Library in 1994,
+  and now includes over forty institutions in fifteen countries and territories." [Wikipedia,
+  International Dunhuang Programme, retrieved 2026-09-11] Neither the Dunhuang Academy nor the IDP
+  is treated as a `successor_of` this card's machine: both are modern custodial-and-access
+  institutions built around an already-dispersed, already-dead deposit, not a continuation of the
+  scriptorium-and-deposit loop itself — matching the discipline machine:cairo-geniza-1000 applies to
+  the Ben Ezra Synagogue's own modern museum function and machine:library-of-alexandria-3bc applies
+  to the modern Bibliotheca Alexandrina.
+
+  # DECLINED COUPLINGS
+  A coupling to machine:silk-spice-route-eastward-1500 was seriously considered — Dunhuang's whole
+  reason for existing is its Silk Road position — and declined for want of a co-liveness window:
+  that card's own `t_active_start` of 1300 postdates this card's own `t_active_end` of 1002 by nearly
+  three centuries, so no window satisfies the two-sided check (guide §B.3.1) however thematically
+  tempting the link. No earlier-period Silk Road MM card exists on disk to substitute.
+
+  A coupling to machine:library-of-alexandria-3bc was considered and declined for the reason given in
+  the DISTINCT FROM banner above: Alexandria's own honest end (`t_active_end: 297`) predates this
+  card's own `t_active_start` (400) by a century, and `parallel_class` — the only intra-era kind that
+  could name the resemblance — is NOT exempt from the two-sided co-liveness check (only cross-era
+  `structural_homology` is, and that kind cannot be used between two MM cards per §12.1.6). The
+  resemblance is instead carried in prose via the DISTINCT FROM banner above.
+
+  A coupling to machine:bayt-al-hikma-abbasid-translation-832 [MM, on disk, 750-950, DEAD] was
+  considered: the two cards' windows genuinely overlap (750-950 falls entirely inside 400-1002), and
+  both are pre-modern manuscript-producing knowledge institutions. Declined for want of a sourced
+  mechanism: Bayt al-Hikma is a state-funded, Arabic-language TRANSLATION apparatus converting Greek
+  and Persian scientific texts for an Abbasid court audience; nothing fetched this session documents
+  any exchange, shared personnel, or shared textual tradition between it and this card's
+  Buddhist-devotional, multilingual-but-not-translation-centered scriptorium. Temporal overlap alone,
+  absent a sourced link, is exactly the trap the two-sided check is meant to prevent authors from
+  falling into by arithmetic alone (guide §B.3.1's own worked caution).
+
+  A coupling to machine:toledo-school-of-translators-1085 [MM, on disk, 1085-1284, DEAD] was
+  considered and declined for want of a co-liveness window (1085 postdates this card's own 1002 end
+  by 83 years) and for want of any sourced inheritance-family link (no source fetched this session
+  documents Toledo's translators drawing on Dunhuang material specifically, as opposed to the
+  separate and much larger Greek-Arabic-Latin translation movement Toledo's own card documents).
+
+  A coupling to machine:chinese-lunisolar-calendar-class [MM, on disk] was considered and declined:
+  pure temporal co-existence (the calendar the site's own dynastic patrons used) with no sourced
+  mechanism specific to this machine's own scriptorium-and-deposit function.
+
+  machine:timbuktu-manuscripts-mali-class [MM class, session sibling, NOT on disk, ~1300-live per
+  the dispatch brief] is thematically the single closest sibling on the corpus's own horizon — both
+  are manuscript-repository machines in multiple languages at a remote trade-route node, and
+  Wikipedia's own "Dunhuang manuscripts" article independently lists the Timbuktu manuscripts under
+  "See also" as a comparable case. No coupling is authored: the two cards' windows do not overlap
+  (this card's own 1002 end predates Timbuktu's own ~1300 start by three centuries) and per
+  SIBLINGS.md's guidance against dangling targets to not-yet-committed session siblings, a
+  resemblance to an uncommitted card is not coupled this session regardless. Flagged here for a
+  possible future `structural_homology`-shaped argument once Timbuktu's card is committed (note both
+  are MM, so any such edge would in fact need to be `parallel_class`, and would fail the co-liveness
+  check for the reason just given — an inheritance-family kind is the only shape that could work,
+  and no sourced inheritance link exists).
+
+  A `Coupling.kind` or `CrossEraCouplingKind` to represent the 1921 White Russian and 1939 Kuomintang
+  damage episodes was considered and declined: no kind fits a documented act of vandalism/damage
+  without either inventing one (forbidden by the live patch) or mischaracterizing an occupying
+  army's incidental damage as sustained extraction, inheritance, or dependency, none of which fits.
+  `[STUB-coupling-kind-gap]`. No on-disk card exists for either military body regardless. Carried in
+  `description` above and fed into no Tension of its own, since neither episode bears on this card's
+  own `t_active_end` (both postdate 1002 by 900+ years and concern the post-mortem site, not the
+  machine this card scopes itself to).
+
+  # DECLINED CROSS-ERA COUPLINGS
+  This machine's `parent_machine` is MM, which carries no cross-era floor (unlike DM >=1 / LM >=3
+  per guide §B.3). One edge is authored below (`structural_homology` to
+  machine:public-interest-internet-archive-class, argued differently from
+  machine:cairo-geniza-1000's own edge to the same target — see that coupling's own comment for how);
+  every other DM/LM candidate this session surfaced is declined:
+  (1) A `parasitic_extraction` coupling representing Stein's 1907 and Pelliot's 1908 removals — the
+  NEWER party (the British and French Orientalist-archaeological apparatus of the 1900s-1910s)
+  extracting value from the OLDER (this card's already-sealed, already-dead deposit) is exactly the
+  newer-extracts-older shape `parasitic_extraction` names, and was seriously considered per the
+  dispatch brief's own suggestion. Declined for want of an on-disk target: no card exists for the
+  British Museum, the Bibliothèque nationale de France, the Archaeological Survey of India (which
+  funded Stein), or any comparably specific early-20th-century Orientalist-expedition institution.
+  Recorded as `[STUB-target: machine:western-orientalist-expedition-apparatus-1900s]`, not authored
+  this session.
+  (2) machine:decentralized-science-platform-class [LM, on disk, 2013-]: considered for a
+  preservation/open-access resemblance to the IDP's own digitization mission, but declined as a
+  weaker fit than the authored target — decentralized science is built around ongoing, live
+  research-publication infrastructure, not a one-time-sealed deposit later reopened, which is this
+  card's own defining shape.
+  (3) machine:indigenous-data-sovereignty-class [LM, on disk, 2016-]: considered given the
+  repatriation/"plunder" tension documented above, but declined: that LM class concerns living
+  communities' own present-tense control over data generated about or by them, not a modern
+  nation-state's retrospective repatriation claim over a pre-modern corpus whose original producing
+  community (the Guiyijun-era Dunhuang Buddhist laity and clergy) has no institutional continuity
+  with the claimant — a materially different mechanism.
+
+  ## Tensions
+  - kind: coupling_divergence
+    counterparty: "the Karakhanid-conquest-of-Khotan (1006) invasion-threat hypothesis for the
+      sealing, no dedicated on-disk card"
+    claim: The widely cited explanation that the monks sealed Cave 17 out of fear of the 1006
+      Karakhanid conquest of the Buddhist kingdom of Khotan is chronologically incompatible with
+      Rong Xinjiang's own philologically dated sealing of c. 1002 — four years BEFORE the event
+      supposedly motivating it. A monastery cannot evacuate its library against a threat that, on
+      the sourced dating, had not yet materialized; the hypothesis's own causal premise and the
+      corpus's own best-evidenced closing date are, on the current sourced record, in the wrong
+      order.
+    rupture_signal: A revised dating of either the latest document found in Cave 17 (currently
+      c. 1002) or the Karakhanid conquest of Khotan itself that closes this four-year gap, as
+      opposed to the current sourced record which leaves the hypothesized trigger occurring after
+      its own supposed effect.
+    phase: loading
+  - kind: zombie_load_bearing
+    counterparty: machine:buddhist-sangha-monastic-economy-500bce
+    claim: This card's own scriptorium-and-deposit machine functioned only as long as the wider
+      sangha's dana-merit economy kept feeding it lay and royal patronage. Per the sourced record,
+      the DEPOSIT function (Cave 17) froze in c. 1002 while the broader cave-construction-and-
+      patronage shell that had fed it persisted in visibly reduced form for centuries afterward —
+      "After the Tang dynasty, the site went into a gradual decline, and construction of new caves
+      ceased entirely after the Yuan dynasty" — an echo, running the opposite direction, of
+      machine:cairo-geniza-1000's own "form outlives function" logic: here the deposit FUNCTION died
+      first while the wider institutional FORM (cave-building, monastic residence) persisted for
+      thereafter over three centuries in attenuated form.
+    rupture_signal: Sourced attestation of major new cave construction or comparable-scale donor
+      patronage at Mogao specifically after c. 1002, continuing at pre-decline volumes, as opposed
+      to the sourced record's own account of gradual decline and eventual complete cessation of new
+      caves after the Yuan dynasty.
+    phase: resolved
+  - kind: legitimacy_debt
+    counterparty: "the early-20th-century Orientalist-expedition apparatus (Stein 1907, Pelliot
+      1908, Otani 1911, Oldenburg 1914), no dedicated on-disk card"
+    claim: The corpus's entire modern scholarly accessibility — and the IDP's own stated mission to
+      make it "completely accessible to all people who have internet access" — rests on a removal
+      that a contemporary sinologist called being regarded by the Chinese "as robbers," that the
+      Chinese government has formally sought the return of material from, and that has produced
+      exactly one attested repatriation (eight volumes returned by a Japanese businessman in 1997)
+      against a corpus of tens of thousands of items still held by the removing institutions.
+    rupture_signal: A formal repatriation of a significant Stein or Pelliot holding to a PRC
+      institution beyond the 1997 precedent, as opposed to the current sourced arrangement in which
+      the IDP's digitization-and-access compromise is the operative resolution and the underlying
+      physical custody has not otherwise changed.
+    phase: loading
+  - kind: telos_flow_contradiction
+    counterparty: "the individual caves' own stated merit-and-devotion telos, no dedicated on-disk
+      card"
+    claim: Individual caves were commissioned and funded for religious merit and devotional
+      expression, per the sourced record's own framing ("aids to meditation," "visual
+      representations of the quest for enlightenment"). Yet Cave 17's sealed deposit — the specific
+      act this card is scoped to — drew Western scholarly attention as much for its SECULAR content
+      as its devotional content: Pelliot himself was "interested in the more unusual and exotic of
+      the Dunhuang manuscripts, such as those dealing with the administration and financing of the
+      monastery and associated lay men's groups," and the deposit itself bundled sacred and mundane
+      material together undifferentiated — "contracts, account books and loan receipts" alongside
+      Buddhist canonical works, sealed in the same wrapped bundles Rong and Hansen document.
+    rupture_signal: A sourced finding that the secular administrative material was deliberately set
+      apart from the devotional/canonical material at the point of sealing, as opposed to the
+      current sourced record showing both bundled and sealed together within the same organized but
+      undifferentiated-by-category deposit.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: true
+class_parent_id: null
+wave_source: session-3ai-1.7.l
+canon_flag: '[CANON-episodes; EXTRAP-terminus]'
+schema_version: v0.1
+confidence: 0.55
+
+sources:
+  - author: "Wikipedia contributors"
+    work: "Mogao Caves"
+    url: "https://en.wikipedia.org/wiki/Mogao_Caves"
+    oldid: 1373712116
+    retrieved: "2026-09-11"
+    snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e"
+    confidence_class: High
+    confidence: 0.78
+  - author: "Wikipedia contributors"
+    work: "International Dunhuang Programme"
+    url: "https://en.wikipedia.org/wiki/International_Dunhuang_Programme"
+    oldid: 1374189498
+    retrieved: "2026-09-11"
+    snapshot_sha256: "6ed801a35189fdc75927502b67815b8439d91281b6057ae855343774833ac0a8"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Wikipedia contributors"
+    work: "Dunhuang manuscripts"
+    url: "https://en.wikipedia.org/wiki/Dunhuang_manuscripts"
+    oldid: 1374211337
+    retrieved: "2026-09-11"
+    snapshot_sha256: "bdaa3a9f76f99a4a887be767b131cce6da582b8e418af7fbb533d1376b172470"
+    confidence_class: High
+    confidence: 0.75
+  - author: "Rong, Xinjiang (trans. Hansen, Valerie)"
+    work: "The Nature of the Dunhuang Library Cave and the Reasons for Its Sealing"
+    year: 1999
+    doi: "10.3406/asie.1999.1155"
+    url: "https://www.persee.fr/doc/asie_0766-1177_1999_num_11_1_1155"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "8ece194bb586366392fedc1e3e536998619581e3e0cd532ecec7e944b4f5052a"
+    confidence_class: High
+    confidence: 0.8
+    notes: >-
+      Standard scholarly reference for the sealing dispute per the dispatch brief. Cahiers
+      d'Extrême-Asie 11 (1999), pp. 247-275; originally published in Chinese in Dunhuang Tulufan
+      yanjiu vol. II (1997). The persee.fr landing page (snapshotted) carries the abstract and DOI;
+      the full text is not openly hosted there, so the `quoted_span` used on this card is drawn from
+      that abstract, not the article body.
+  - author: "Rong, Xinjiang"
+    work: "Eighteen Lectures on Dunhuang Studies"
+    year: 2013
+    confidence_class: Medium-High
+    confidence: 0.6
+    notes: >-
+      [STUB-unpinned-print] Brill, translated by Imre Galambos. No stable single fetchable URL
+      attempted this session (print monograph). No figure on this card rests on this work beyond
+      what the pinned Wikipedia articles and the Rong/Hansen DOI'd paper already independently
+      attest; recorded per guide §B.4.1's "leave the pin fields unset and say so" rule.
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: corporeal              # the machine's central artefact is a physical system of
+                                     # rock-cut cave shrines and an accumulated physical manuscript
+                                     # deposit — corporeal instantiation from the outset, matching
+                                     # machine:library-of-alexandria-3bc's and
+                                     # machine:cairo-geniza-1000's own call for a comparable
+                                     # pre-modern physical repository
+substrate:
+  - corporeal                       # the rock-cut cliff complex itself, painted/sculpted cave
+                                     # shrines, the physical manuscript-and-textile deposit in Cave 17
+  - social                          # the monastic residential community, lay-donor patronage
+                                     # network (clergy, ruling elites, merchants, women's groups),
+                                     # successive political overlordships (Tang, Tibetan, Guiyijun)
+  - semiotic                        # the multilingual manuscript corpus itself (Chinese, Tibetan,
+                                     # Old Uyghur, Sogdian, Khotanese, Sanskrit and more); iconographic
+                                     # conventions (stencilled "thousand Buddha" motifs, standardized
+                                     # cave-shrine layouts)
+  - cognitive                       # genuine devotional-scholarly work performed on what the machine
+                                     # produces: sutra copying and commentary, meditation-aid mural
+                                     # programs, doctrinal study — UNLIKE cairo-geniza-1000, which
+                                     # deliberately omits `cognitive` because no comparable processing
+                                     # was ever applied to its own contents
+  # [STUB-substrate-enum-gap]: no `institutional` SubstrateType value exists; [corporeal, social,
+  # semiotic, cognitive] is the live-patched proxy, matching library-of-alexandria-3bc's own
+  # four-substrate convention for a comparable knowledge-and-devotion institution.
+plasticity: rigid                    # the core donor-funds-a-cave / monks-decorate-and-copy
+                                     # mechanism held recognizably constant across roughly six
+                                     # centuries and five-plus dynasties, even as art style and
+                                     # political overlordship changed repeatedly around it
+has_interiority: true                 # THE load-bearing distinguishing choice against
+                                     # cairo-geniza-1000's own `false`: Rong and Hansen's
+                                     # philological finding that Cave 17's contents were "divided
+                                     # into sections, labeled, and then placed in wrapped bundles" is
+                                     # a genuine, if thin, self-organizing act at the point of
+                                     # sealing — unlike the geniza's total absence of any organizing
+                                     # act across nine centuries. Set well below
+                                     # library-of-alexandria-3bc's own `true` in practical weight,
+                                     # however: this is a one-time closing-act sort, not an ongoing,
+                                     # consultable finding system comparable to the Pinakes.
+actant_type: organization             # a staffed monastic residential community with resident and
+                                     # visiting monks, unlike cairo-geniza-1000's unstaffed
+                                     # `infrastructure` storeroom
+mode_set: [REL, ORG, ATT]             # REL: constitutively Buddhist devotional/meritorious practice
+                                     # (sutra copying and cave-building as merit-generating acts);
+                                     # ORG: a resident monastic community with successive political
+                                     # overlordship structuring its patronage; ATT: the
+                                     # meditation-aid/devotional-attention function the murals and
+                                     # copying practice themselves serve, per the sourced "aids to
+                                     # meditation" framing
+gravitational_weight: 0.6             # MODERATE — below library-of-alexandria-3bc's own 0.85 (this
+                                     # machine was one of many Buddhist scriptorium-and-shrine
+                                     # complexes along the Silk Road during its own operative life,
+                                     # not the singular civilizational reference point Alexandria was
+                                     # for Hellenistic scholarship) but well above
+                                     # cairo-geniza-1000's own 0.35 (an obscure communal storeroom):
+                                     # Dunhuang was a genuinely significant, though not unique, Silk
+                                     # Road religious-and-commercial crossroads throughout this span.
+                                     # Its large RETROSPECTIVE salience (UNESCO World Heritage status,
+                                     # 1987; a whole modern scholarly field) is, as with both sibling
+                                     # cards, a property of the recovered, curated COLLECTION now held
+                                     # across a dozen institutions, not of the deposit-and-seal MACHINE
+                                     # this card scopes itself to, which had already stopped running
+                                     # nine centuries before that salience accrued.
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM                   # schema has no pre-MM era; this card follows the precedent set
+                                     # by machine:library-of-alexandria-3bc,
+                                     # machine:cairo-geniza-1000 and
+                                     # machine:buddhist-sangha-monastic-economy-500bce in classifying
+                                     # a pre-1200 institution as MM-Dawn precursor rather than
+                                     # inventing an unschematized era
+phase_in_parent: dawn
+world_machine_phase: dawn
+pace_layer: culture                  # MM default for a knowledge/religious institution (guide §B.9
+                                     # table), matching all three sibling cards' own call; the
+                                     # commerce-crossroads register is carried in couplings and
+                                     # `wallerstein_position_functional` rather than a second
+                                     # top-level pace_layer value
+regime: complicated                  # MM default; an expert-tractable (monastic, artisanal) but
+                                     # entirely unexamined production-and-donation arrangement, not
+                                     # the complex/chaotic regimes of later eras
+machine_lifespan: 602                # [EXTRAP-terminus] 1002 - 400 = 602 nominal years from
+                                     # `t_active_start` to the modelled `t_active_end`. Floor is 1,
+                                     # not 25 (guide's live patch); this is the honest span of the
+                                     # chosen modelling window, not rounded.
+motor: pull                          # MM canonical: a merit-and-soteriological pull-telos (donor
+                                     # patronage seeking religious merit; monastic copying seeking
+                                     # devotional/karmic benefit), matching the analogous non-literal
+                                     # reading of `motor: pull` all three sibling/precedent cards
+                                     # apply to pre-modern institutions
+heavy_or_light: heavy                 # UNLIKE both cairo-geniza-1000's and
+                                     # library-of-alexandria-3bc's own `light`: this machine's fixed
+                                     # capital is substantial and physically irreducible — 500+
+                                     # rock-cut cave temples, ~2,400 surviving clay sculptures, an
+                                     # estimated 490,000 square feet of murals across a cliff face
+                                     # nearly two kilometers long
+wallerstein_position_geographic: periphery   # Dunhuang was founded as a Han frontier garrison
+                                     # outpost (111 BC) and remained a remote oasis far from any
+                                     # dynastic capital throughout this card's span
+wallerstein_position_functional: core        # functionally a crucial Silk Road transmission node
+                                     # for commerce, religion and cultural exchange between Central
+                                     # Asia and China, per the sourced "important gateway to the
+                                     # West, a centre of commerce along the Silk Road" framing
+wallerstein_position_trajectory:
+  - [400, periphery]                 # early Northern Liang/Wei formative phase: a localized
+                                     # meditation-and-worship site, not yet a major regional hub
+  - [618, core]                      # Sui-Tang peak: "Dunhuang became the main hub of commerce of
+                                     # the Silk Road and a major religious centre"
+  - [848, semi_periphery]            # Guiyijun-era local autonomy following the 787-848 Tibetan
+                                     # occupation: regionally significant but no longer an
+                                     # empire-wide hub on the scale of the Tang peak
+artifact_type_in_2026: historical    # DEAD; no institutional continuity to the present. The modern
+                                     # Dunhuang Academy (1944-) and the International Dunhuang
+                                     # Programme (1994-) are explicitly NOT treated as lineage
+                                     # successors — see `successor_of` below and the Aftermath
+                                     # section of `description`
+# collapse_mode / pressure_response / transition_pathway: intentionally UNSET — see the header
+#   comment's full argument. Forcing any CollapseMode member would implicitly endorse one of the
+#   three disputed sealing hypotheses this card is instructed to carry without resolving.
+
+# ---- §3.6 cyclical / structural ----
+tep_paradigm_primary: pre_tep_commercial   # earliest MM-Dawn paradigm stage, matching all three
+                                     # sibling cards' own call; a genuinely significant pre-Atlantic
+                                     # long-distance commercial-and-religious node centuries before
+                                     # any Atlantic-commercial paradigm
+tep_paradigm_contested: false
+secular_cycle_phase: integrative     # the production-and-patronage PRACTICE itself ran, at a
+                                     # fluctuating but not obviously disintegrative rate, from
+                                     # founding through the Guiyijun period; the post-Tang decline and
+                                     # eventual sealing are carried in phase_snapshots and Tensions
+                                     # rather than by flipping this single card-level field
+
+# ---- §3.7 temporal ----
+t_emerge: 366                        # [CANON, legendary] the traditional founding date (the monk Le
+                                     # Zun's vision), carried as a legend rather than an independently
+                                     # attested institutional start — see `t_active_start` below and
+                                     # the dating discussion in `description`
+t_active_start: 400                  # [EXTRAP-anchor; CANON-bracket] a round modelling anchor inside
+                                     # both the 366 CE legendary founding and the earliest datable
+                                     # manuscript strata later found sealed in Cave 17 itself
+                                     # ("documents dating from 406 to 1002"). Per the dispatch
+                                     # brief's own instruction, carries the imprecision honestly
+                                     # rather than picking either bracket edge as if independently
+                                     # attested.
+t_active_end: 1002                   # [CANON-episode; EXTRAP-terminus] Rong Xinjiang's own
+                                     # philologically argued sealing date — the standard scholarly
+                                     # reference for the dispute per the dispatch brief — and also
+                                     # the date the Mogao Caves article's own synthesis converges on
+                                     # independently ("the cave was likely to have been sealed not
+                                     # long after that date"). Huntington's rival early-/mid-13th-
+                                     # century reading is carried in `description`, not erased. This
+                                     # value is >= 1000, satisfying the hard constraint that
+                                     # machine:cairo-geniza-1000's own `parallel_class` coupling
+                                     # (temporal_window [1000, 1000]) requires.
+
+# ---- §3.9 lineage ----
+successor_of: []                     # no lineage successor authored; the modern Dunhuang Academy and
+                                     # International Dunhuang Programme are explicitly NOT treated as
+                                     # continuing this machine — see `artifact_type_in_2026` and the
+                                     # Aftermath section of `description`, matching the discipline
+                                     # both sibling cards apply to their own modern namesake
+                                     # institutions
+preceded_by: []
+identity_lineage_id: null
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "845 CE Huichang Suppression under Tang Emperor Wuzong — persecution of Buddhist
+      institutions across China, from which this site was shielded by Tibetan control"
+    target_regimes: ["chinese-buddhist-institutional-legitimacy"]
+    intensity: 0.3
+    pace_layer: governance
+    polity_scope: trans_national
+    wave_source: session-3ai-1.7.l
+  - name: "Post-Tang political fragmentation and Guiyijun-era local autonomy (848-1036) — reduced
+      imperial-scale patronage relative to the Tang peak"
+    target_regimes: ["mogao-cave-construction-patronage"]
+    intensity: 0.5
+    pace_layer: governance
+    polity_scope: regional
+    wave_source: session-3ai-1.7.l
+  - name: "Disputed regional threat (Tangut Xi Xia rise, or the 1006 Karakhanid conquest of Khotan,
+      per the two variants of the invasion-threat sealing hypothesis)"
+    target_regimes: ["cave-17-deposit-physical-security"]
+    intensity: 0.55
+    pace_layer: governance
+    polity_scope: regional
+    wave_source: session-3ai-1.7.l
+  - name: "Early 20th-century rise of Western Orientalist manuscript-collecting interest (Stein,
+      Pelliot, Otani, Oldenburg) converging on the rediscovered cave"
+    target_regimes: ["cave-17-deposit-physical-custody"]
+    intensity: 0.85
+    pace_layer: culture
+    polity_scope: planetary
+    wave_source: session-3ai-1.7.l
+# pressure_response / transition_pathway / geels_level: intentionally UNSET — see the header
+#   comment's full argument.
+
+# ---- inputs ----
+inputs:
+  - name: "Donor capital funding individual cave construction and decoration (rulers, clergy,
+      foreign dignitaries, merchants, military officers, women's groups) sought for religious merit"
+    flow_type: capital
+    commodity: gold                  # nearest precious-metal proxy for pre-modern elite patronage
+                                     # capital, matching the convention
+                                     # machine:library-of-alexandria-3bc and
+                                     # machine:buddhist-sangha-monastic-economy-500bce both use for
+                                     # comparable royal/lay patronage capital
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "The major caves were sponsored by patrons such as important clergy, local ruling elite, foreign dignitaries, as well as Chinese emperors. Other caves may have been funded by merchants, military officers, and other local people such as women's groups.", confidence: 0.75}
+
+  - name: "Monastic and lay scribal, painting and carving labor (resident and visiting monks,
+      artisans)"
+    flow_type: information
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "From the 4th until the 14th century, caves were constructed by monks to serve as shrines with funds from donors.", confidence: 0.72}
+
+  - name: "Multilingual canonical and secular source texts for copying (Buddhist sutras and
+      commentaries; Confucian, Taoist, Manichaean, Nestorian Christian and Jewish material;
+      administrative and commercial documents) in Chinese, Tibetan, Old Uyghur, Sogdian, Khotanese,
+      Sanskrit and other languages"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null                  # [STUB-commodity-enum-gap]: no Commodity enum value for
+                                     # manuscript/textual material
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "Along with the expected Buddhist canonical works are original commentaries, apocryphal works, workbooks, books of prayers, Confucian works, Taoist works, Christian works, works from the Chinese government, administrative documents, anthologies, glossaries, dictionaries, and calligraphic exercises.", confidence: 0.75}
+
+  - name: "Raw materials for cave excavation and decoration (soft gravel-conglomerate rock unsuited
+      to fine carving, hence clay/stucco sculpture; pigments; paper, silk and hemp for manuscripts
+      and paintings)"
+    flow_type: matter
+    commodity: null                  # [STUB-commodity-enum-gap]: no Commodity enum value for
+                                     # conglomerate rock, stucco, or silk/hemp as art/writing
+                                     # substrate
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "the local rock is a rather soft gravel conglomerate that is not suitable for either sculpture or elaborate architectural details.", confidence: 0.6}
+
+# ---- outputs ----
+outputs:
+  - name: "Painted and carved cave shrines (murals, clay/stucco sculpture) as devotional and
+      meditation-aid artifacts"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "These caves were elaborately painted, the cave paintings and architecture serving as aids to meditation, as visual representations of the quest for enlightenment, as mnemonic devices, and as teaching tools to inform those illiterate about Buddhist beliefs and stories.", confidence: 0.78}
+
+  - name: "Copied multilingual manuscripts (sutras, commentaries, secular and administrative texts) —
+      this machine's DISTINCTIVE terminal output, the Cave 17 sealed deposit"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "An estimated 50,000 ancient documents were discovered inside, on topics ranging from literature to philosophy, art and medicine.", confidence: 0.75}
+
+  - name: "Merit production (dana-field-of-merit) for cave-patrons and manuscript-donors, per the
+      wider sangha economy's own doctrine"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "People used these caves to show their religious devotion and strengthen their family's sense of identity.", confidence: 0.6}
+
+  - name: "A locally organized (bundled, labeled, sealed) documentary deposit — Cave 17 itself, the
+      machine's own final, distinctive act"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    commodity: null
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources:
+      - {author: "Wikipedia contributors", work: "Dunhuang manuscripts", url: "https://en.wikipedia.org/wiki/Dunhuang_manuscripts", oldid: 1374211337, retrieved: "2026-09-11", snapshot_sha256: "bdaa3a9f76f99a4a887be767b131cce6da582b8e418af7fbb533d1376b172470", quoted_span: "Buddhist texts that had been divided into sections, labeled, and then placed in wrapped bundles.", confidence: 0.65}
+
+target: >-
+  Fund and build cave shrines along the Mogao cliff for religious merit and devotional expression;
+  copy and preserve a multilingual, largely Buddhist manuscript corpus through resident and lay
+  monastic labor; organize and seal a defining portion of that corpus (Cave 17) as a closed,
+  time-capsuled deposit early in the 11th century.
+
+# ---- §3.10 state variables ----
+state_variables:
+  - name: legibility_coverage
+    value: 0.15
+    unit: fraction
+    note: >-
+      Low but not zero — UNLIKE cairo-geniza-1000's near-zero 0.05: Cave 17's contents were
+      organized (divided into sections, labeled, bundled) at the point of sealing, a genuine if
+      thin self-monitoring act, but no comprehensive register of the wider complex's total holdings
+      across six centuries was ever kept or is even claimed by the sourced record.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Dunhuang manuscripts", url: "https://en.wikipedia.org/wiki/Dunhuang_manuscripts", oldid: 1374211337, retrieved: "2026-09-11", snapshot_sha256: "bdaa3a9f76f99a4a887be767b131cce6da582b8e418af7fbb533d1376b172470", quoted_span: "Buddhist texts that had been divided into sections, labeled, and then placed in wrapped bundles.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: narrative_coherence
+    value: 0.55
+    unit: fraction
+    note: >-
+      Moderate: the donor-merit-and-devotion telos coordinated cave-building consistently across
+      the whole span, but the corpus's own documented religious diversity (Buddhist, Taoist,
+      Confucian, Manichaean, Nestorian Christian and Jewish material co-existing in the same sealed
+      deposit) caps this below a single-tradition institution's own comparable figure.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "Along with the expected Buddhist canonical works are original commentaries, apocryphal works, workbooks, books of prayers, Confucian works, Taoist works, Christian works, works from the Chinese government, administrative documents, anthologies, glossaries, dictionaries, and calligraphic exercises.", confidence: 0.5}
+    wave_source: wave0-mm
+
+  - name: opp_strength
+    value: 0.5
+    unit: fraction
+    note: >-
+      Moderate: a genuinely significant Silk Road religious-and-commercial crossroads throughout
+      its operative life, but not a singular obligatory passage point for Buddhist transmission the
+      way Alexandria's Mouseion was for Hellenistic scholarship — one major node among several along
+      the Silk Road's Buddhist-transmission corridor.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "Dunhuang was established as a frontier garrison outpost by the Han dynasty Emperor Wudi to protect against the Xiongnu in 111 BC. It also became an important gateway to the West, a centre of commerce along the Silk Road, as well as a meeting place of various people and religions such as Buddhism.", confidence: 0.5}
+    wave_source: wave1-latour
+
+  - name: delanda_coding
+    value: 0.6
+    unit: fraction
+    note: >-
+      Moderately rule-governed: standardized iconographic conventions (stencilled "thousand Buddha"
+      motifs allowing identical figures to be replicated), donor-inscription conventions focused on
+      family ties and status, and — at the point of sealing — an organized bundling-and-labeling
+      scheme, though nothing approaching Alexandria's Pinakes-grade cataloguing apparatus.
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "These small Buddhas were drawn using stencils so that identical figures may be replicated.", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: delanda_territorialization
+    value: 0.65
+    unit: fraction
+    note: >-
+      Fairly high: a fixed cliff-face site, standardized cave-architecture forms (chaitya-derived
+      central-column caves; hall caves; meditation viharas), and continuous physical accretion at
+      one location across six centuries — below a modern nation-state's own figure but a genuinely
+      territorialized assemblage for its era.
+    canon_flag: '[CANON]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.5}
+    wave_source: wave1-delanda
+
+  - name: gravitational_weight
+    value: 0.6
+    unit: fraction
+    note: >-
+      A regionally significant but not singularly dominant MM knowledge/religious-infrastructure
+      node at operative peak — see the top-level field comment for the full argument distinguishing
+      operative-era from retrospective salience.
+    canon_flag: '[CANON]'
+    confidence: 0.55
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.55}
+    wave_source: wave6-machine-substitution-lineage
+
+  - name: excess_complexity_index
+    value: 0.5
+    unit: normalized_index
+    normalization_range: [0.0, 1.0]
+    note: >-
+      Moderate: seven-plus attested languages and scripts, multiple co-existing religious
+      traditions, and repeated changes of political overlordship (Tang, Tibetan, Guiyijun) impose
+      real coordination overhead on a single site with no central cataloguing authority of its own.
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources:
+      - {author: "Wikipedia contributors", work: "Dunhuang manuscripts", url: "https://en.wikipedia.org/wiki/Dunhuang_manuscripts", oldid: 1374211337, retrieved: "2026-09-11", snapshot_sha256: "bdaa3a9f76f99a4a887be767b131cce6da582b8e418af7fbb533d1376b172470", quoted_span: "Other languages represented are Khotanese, Sanskrit, Sogdian, Old Uyghur, and Hebrew, as well as Old Turkic (e.g. Irk Bitig).", confidence: 0.45}
+    wave_source: session-3ai-1.7.l
+
+# ---- notable instances (class card) ----
+notable_instances:
+  - name: "Cave 17 (the \"Library Cave\")"
+    t_active_start: 862
+    t_active_end: 1002
+    promotion_candidate: false
+    notes: >-
+      Originally a memorial shrine for the monk Hongbian (d. 862); repurposed to hold the sealed
+      manuscript deposit this card is centrally scoped to, then walled up c. 1002 (Rong's dating;
+      Huntington's rival reading places closure in the early-to-mid 13th century). Kept as an
+      InstanceRef per guide §B.1 rather than promoted to its own card: it is the class card's own
+      single defining act, not a separately load-bearing institution with its own distinct
+      motor/wallerstein/scope.
+
+# ---- intra-era couplings (MM <-> MM) ----
+couplings:
+  - id: coupling:mogao-substrate-provision-buddhist-sangha
+    target_id: machine:buddhist-sangha-monastic-economy-500bce   # ON DISK; MM; t_active [-500, null]
+    kind: substrate_provision    # STILL FUNCTIONAL throughout this card's whole span (§1.5 test):
+                                 # the sangha's own dana-merit economy is the operative substrate
+                                 # that recruits monks, funds cave construction, and motivates
+                                 # copying-for-merit at this one Silk Road node — this machine does
+                                 # not itself reproduce the sangha's own vinaya/dana grammar, it
+                                 # depends on that grammar already running elsewhere
+    relation_direction: target_to_source   # §B.3.2 — preferred authoring position: edge sits on the
+                                 # DEPENDENT (this card, the newer/narrower machine), target is the
+                                 # older PROVIDER (the sangha); the active party (the provider) is
+                                 # the TARGET
+    strength: 0.7
+    canon_flag: '[CANON-framing; EXTRAP-mechanism]'
+    confidence: 0.6
+    causal_kind: structural
+    temporal_window: [400, 1002]   # window[0]=400 >= max(this card's own t_active_start=400,
+                                   # sangha's own t_active_start=-500)=400; <= min(this card's own
+                                   # t_active_end=1002, sangha's own t_active_end=null-open)=1002 —
+                                   # passes the two-sided check (§B.3.1); forced by THIS card's own
+                                   # full active span since the sangha is still alive
+    wave_source: session-3ai-1.7.l
+
+  - id: coupling:mogao-parallel-class-nalanda
+    target_id: machine:nalanda-buddhist-university-427    # ON DISK; MM; t_active [427, 1200], DEAD
+    kind: parallel_class     # two co-eval MM Buddhist knowledge institutions, structurally
+                             # different (Nalanda: an examined, curriculum-based residential
+                             # mahavihara producing trained scholars; this card: a devotional
+                             # scriptorium-and-deposit complex producing copied text and painted
+                             # cave) but occupying analogous positions within the same transnational
+                             # Silk-Road Buddhist textual-and-pilgrimage network across an
+                             # overlapping four-plus centuries — an associational resemblance, not a
+                             # documented direct institutional link (no source fetched this session
+                             # attests a specific monk or text moving between the two sites), hence
+                             # held at moderate strength and [EXTRAP]
+    strength: 0.4
+    severity_scalar: 0.2
+    canon_flag: '[EXTRAP]'
+    confidence: 0.4
+    causal_kind: associational
+    temporal_window: [427, 1002]   # window[0]=427 >= max(this card's own t_active_start=400,
+                                   # Nalanda's own t_active_start=427)=427; <= min(this card's own
+                                   # t_active_end=1002, Nalanda's own t_active_end=1200)=1002 —
+                                   # passes the two-sided check (§B.3.1); forced by NALANDA's own
+                                   # later start and THIS card's own earlier end
+    wave_source: session-3ai-1.7.l
+
+  - id: coupling:mogao-parallel-class-cairo-geniza
+    target_id: machine:cairo-geniza-1000    # ON DISK; MM; t_active [1000, 1897], DEAD
+    kind: parallel_class     # the reciprocal of machine:cairo-geniza-1000's own
+                             # coupling:cairo-geniza-parallel-class-dunhuang — see that card's own
+                             # comment and this card's DISTINCT FROM banner above for the full
+                             # argument: a resemblance in OUTCOME (both emptied by Western
+                             # scholarship within a decade of one another, c. 1900-1908) built on
+                             # OPPOSITE mechanisms (this card: a single deliberate sealing of an
+                             # already-organized, largely devotional deposit; the geniza: an open,
+                             # continuously fed, never-curated accumulation), hence the low strength
+    strength: 0.3
+    severity_scalar: 0.2
+    canon_flag: '[EXTRAP]'
+    confidence: 0.35
+    causal_kind: associational
+    temporal_window: [1000, 1002]   # window[0]=1000 >= max(this card's own t_active_start=400,
+                                    # geniza's own t_active_start=1000)=1000; <= min(this card's own
+                                    # t_active_end=1002, geniza's own t_active_end=1897)=1002 — passes
+                                    # the two-sided check (§B.3.1). This is the HONEST, slightly wider
+                                    # overlap the two-sided check actually admits given this card's
+                                    # own precise 1002 sealing date, rather than the geniza card's own
+                                    # already-committed [1000, 1000] (authored when this card's own
+                                    # end date was only estimated at "~1000"). Both windows remain
+                                    # simultaneously valid: the geniza card's own [1000, 1000] still
+                                    # satisfies window[0]=1000 <= min(1897, 1002)=1002, so nothing on
+                                    # that already-committed card needs to change.
+    wave_source: session-3ai-1.7.l
+
+# ---- cross-era couplings (MM has no floor; one authored, rest declined above) ----
+cross_era_couplings:
+  - id: cross_era_coupling:mogao-structural-homology-internet-archive
+    target_id: machine:public-interest-internet-archive-class    # ON DISK; LM; t_active [1996,null]
+    kind: structural_homology    # ARGUED DIFFERENTLY FROM machine:cairo-geniza-1000's own edge to
+                                 # the same target, per the dispatch brief's explicit instruction not
+                                 # to duplicate that reasoning: the geniza's own homology argument
+                                 # rests on GATE-FREE, NON-SELECTIVE accumulation — value from the
+                                 # ABSENCE of any editorial filter. THIS card's machine is the
+                                 # opposite on exactly that axis (Cave 17's contents were organized,
+                                 # bundled and labeled at closure). The homology this edge names
+                                 # instead: a DELIBERATE, DATED, TIME-CAPSULED SEALING — a curated
+                                 # deposit closed at a specific moment and addressed to an unknown
+                                 # future reader, engineered (whichever of the three sealing
+                                 # hypotheses is correct — sacred-waste, invasion-threat, or
+                                 # storage-exhaustion) as a hedge against loss of the material it
+                                 # contains — which structurally resembles the Internet Archive's own
+                                 # explicit design as a resilience hedge against digital-information
+                                 # loss and format obsolescence (fixity-checking, format migration,
+                                 # geographically mirrored copies), held "on behalf of readers,
+                                 # researchers, and machines that do not yet exist" per that target
+                                 # card's own framing (quoted on machine:library-of-alexandria-3bc's
+                                 # own identical-target coupling). The mechanism (a one-time physical
+                                 # seal vs. an ongoing, continuously-operating digital-preservation
+                                 # apparatus) differs sharply; the STRUCTURAL MOVE — organize what you
+                                 # hold, then commit it against future loss for readers who do not yet
+                                 # exist — is the shared logic this edge names, over roughly a
+                                 # millennium, with no interaction between the two machines.
+    path_type: semiotic    # the resemblance is legible through shared institutional grammar
+                           # (curate-then-commit-against-loss), not a corporeal, technological or
+                           # energetic causal path, since no direct interaction exists between the
+                           # two machines
+    temporal_window: [1996, null]    # structural_homology is exempt from the co-liveness check (the
+                                     # window marks the period over which the resemblance is
+                                     # ASSERTED) but gate_cards.py still requires window[0] to be >=
+                                     # the target's own t_active_start; 1996 is
+                                     # machine:public-interest-internet-archive-class's own
+                                     # t_active_start, matching the convention both
+                                     # machine:library-of-alexandria-3bc's and
+                                     # machine:cairo-geniza-1000's own structural_homology edges to
+                                     # the same target set for an exempt-kind window's lower bound
+    strength: 0.45
+    severity_scalar: 0.2
+    confidence: 0.4
+    canon_flag: '[EXTRAP]'
+    observable_signal: >-
+      Both machines commit an organized body of material against future loss on behalf of an
+      unspecified future reader rather than a known present-day one: Cave 17 was sealed as a
+      physically inert, self-contained deposit for roughly nine centuries before anyone read it
+      again; the Internet Archive runs continuous fixity-checking and format migration specifically
+      to keep material readable for "researchers and machines that do not yet exist." Neither
+      machine's own contemporary operators could specify who would eventually open the deposit or
+      why — the commitment is to preservation-against-an-unknown-future-reader as such, not to any
+      named beneficiary.
+    programmer_machine_id: null
+    causal_kind: associational
+    wave_source: session-3ai-1.7.l
+
+# ---- phase snapshots (3) ----
+phase_snapshots:
+  - id: snapshot:mogao-formative-northern-dynasties-400-581
+    era: MM
+    phase: dawn
+    year_range: [400, 581]
+    year_uncertainty: 40
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.05
+        unit: fraction
+        note: >-
+          Near-zero at founding: isolated meditation caves dug by hermit monks, predating any
+          organized deposit or bundling practice.
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "The caves initially served only as a place of meditation for hermit monks, but developed to serve the monasteries that sprang up nearby.", confidence: 0.4}
+        wave_source: wave0-mm
+      - name: narrative_coherence
+        value: 0.7
+        unit: fraction
+        note: >-
+          High: a simple, singular meditation-and-worship founding telos, not yet complicated by
+          the corpus's later religious and administrative diversity.
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.45}
+        wave_source: wave0-mm
+      - name: opp_strength
+        value: 0.2
+        unit: fraction
+        note: "Low: a small, localized founding community, not yet the regional crossroads it became."
+        canon_flag: '[EXTRAP]'
+        confidence: 0.4
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.4}
+        wave_source: wave1-latour
+    throughputs:
+      - name: "Earliest surviving decorated caves (268, 272, 275) — Northern Liang period, 419-439 CE"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 430
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "The earliest decorated Mogao Caves remaining to this day (caves 268, 272 and 275), were built and decorated in the Northern Liang period between 419 and 439 CE, before the invasion of the Northern Wei.", confidence: 0.65}
+    coupling_strengths:
+      coupling:mogao-substrate-provision-buddhist-sangha: 0.5
+    class_agency_delta:
+      Mogao-Founding-Monks: 0.3    # hermit-monk agency dominant at founding; no significant lay
+                                    # patronage apparatus yet
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON-framing; EXTRAP-metric]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.5}
+    wave_source: session-3ai-1.7.l
+
+  - id: snapshot:mogao-sui-tang-peak-and-tibetan-occupation-581-848
+    era: MM
+    phase: dawn
+    year_range: [581, 848]
+    year_uncertainty: 25
+    regime: complicated
+    state_variables:
+      - name: opp_strength
+        value: 0.65
+        unit: fraction
+        note: >-
+          Peak: "the main hub of commerce of the Silk Road and a major religious centre" under the
+          Tang, with over a thousand caves at the dynasty's height.
+        canon_flag: '[CANON]'
+        confidence: 0.65
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "During the Tang dynasty, Dunhuang became the main hub of commerce of the Silk Road and a major religious centre.", confidence: 0.65}
+        wave_source: wave1-latour
+      - name: delanda_territorialization
+        value: 0.75
+        unit: fraction
+        note: "Peak physical build-out: the two giant Buddha statues (695 and 713-741) and the bulk of the surviving 735 caves date from this era."
+        canon_flag: '[CANON]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "The earlier and larger one in cave 96, at 35.5 m high, was constructed in 695 under the edicts from Empress Wu Zetian who instructed the constructions of monasteries in 689 and giant statues in 694.", confidence: 0.6}
+        wave_source: wave1-delanda
+      - name: narrative_coherence
+        value: 0.6
+        unit: fraction
+        note: "Moderate-high: a broadly coherent Tang-imperial Buddhist-patronage telos, though already carrying the religious/administrative diversity later found in Cave 17."
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.45}
+        wave_source: wave0-mm
+    throughputs:
+      - name: "Escape from the 845 Huichang persecution of Buddhism (under Tibetan control at the time)"
+        flow_type: information
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 845
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "The site escaped the persecution of Buddhists ordered by Emperor Wuzong in 845 as it was then under Tibetan control.", confidence: 0.7}
+      - name: "Giant Maitreya Buddha statues (695; 713-741) under imperial edict"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 695
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.7
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.7}
+    coupling_strengths:
+      coupling:mogao-substrate-provision-buddhist-sangha: 0.75
+      coupling:mogao-parallel-class-nalanda: 0.4
+    class_agency_delta:
+      Mogao-Tang-Imperial-Patronage: 0.6    # imperial and elite patronage dominant at Tang peak
+      Mogao-Tibetan-Administration: 0.3     # 787-848 Tibetan occupation restructures political
+                                             # overlordship without interrupting the underlying
+                                             # cave-building convention
+    pace_layer_mismatch_stress: false
+    regime_fragility_counter: 1
+    canon_flag: '[CANON]'
+    confidence: 0.6
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.6}
+    wave_source: session-3ai-1.7.l
+
+  - id: snapshot:mogao-guiyijun-era-and-sealing-848-1002
+    era: MM
+    phase: dusk
+    year_range: [848, 1002]
+    year_uncertainty: 15
+    regime: complicated
+    state_variables:
+      - name: legibility_coverage
+        value: 0.3
+        unit: fraction
+        note: >-
+          Rises sharply at the very end of this phase relative to the card-level compressed value:
+          the Cave 17 bundling-and-labeling act (Rong and Hansen's finding) is a real, if late and
+          narrow, organizing event confined to this final snapshot.
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Dunhuang manuscripts", url: "https://en.wikipedia.org/wiki/Dunhuang_manuscripts", oldid: 1374211337, retrieved: "2026-09-11", snapshot_sha256: "bdaa3a9f76f99a4a887be767b131cce6da582b8e418af7fbb533d1376b172470", quoted_span: "Buddhist texts that had been divided into sections, labeled, and then placed in wrapped bundles.", confidence: 0.5}
+        wave_source: wave0-mm
+      - name: opp_strength
+        value: 0.4
+        unit: fraction
+        note: "Declining from the Tang-peak figure as post-Tang fragmentation reduces the site's empire-wide centrality, even as regional Guiyijun-era patronage continues."
+        canon_flag: '[CANON-framing; EXTRAP-metric]'
+        confidence: 0.5
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "After the Tang dynasty, the site went into a gradual decline, and construction of new caves ceased entirely after the Yuan dynasty.", confidence: 0.5}
+        wave_source: wave1-latour
+      - name: excess_complexity_index
+        value: 0.6
+        unit: normalized_index
+        normalization_range: [0.0, 1.0]
+        note: >-
+          Rises toward the sealing: multiple co-existing threat-hypotheses, a genuinely
+          multilingual final deposit, and (per this card's own surfaced chronological problem) an
+          internally disputed causal account of the closing act itself.
+        canon_flag: '[EXTRAP]'
+        confidence: 0.45
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.45}
+        wave_source: session-3ai-1.7.l
+    throughputs:
+      - name: "Cave 17 organized bundling-and-sealing — the machine's own terminal act, c. 1002"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        quantity: null
+        unit: null
+        year: 1002
+        is_flow: false
+        canon_flag: '[CANON-episode; EXTRAP-terminus]'
+        confidence: 0.6
+        sources:
+          - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", quoted_span: "The latest date recorded in the documents found in the cave is believed to be 1002, and although some have proposed later dates for some of the documents, the cave was likely to have been sealed not long after that date.", confidence: 0.6}
+    coupling_strengths:
+      coupling:mogao-substrate-provision-buddhist-sangha: 0.55
+      coupling:mogao-parallel-class-cairo-geniza: 0.3
+    class_agency_delta:
+      Mogao-Guiyijun-Local-Autonomy: 0.5    # Zhang and Cao family local rule structures patronage
+                                             # after the Tibetan occupation, at reduced imperial
+                                             # scale relative to Tang peak
+      Mogao-Monastic-Custodians: -0.3        # the deposit function itself passes out of anyone's
+                                              # active custody the moment the wall goes up — no
+                                              # subsequent custodian exercises any agency over Cave
+                                              # 17's own contents for the next nine centuries
+    pace_layer_mismatch_stress: true    # culture-pace devotional deposit convention vs. the
+                                        # governance-pace regional insecurity (Guiyijun local
+                                        # autonomy, disputed invasion threats) that the sealing
+                                        # hypotheses themselves point to
+    regime_fragility_counter: 3
+    canon_flag: '[CANON-episode; EXTRAP-terminus]'
+    confidence: 0.5
+    sources:
+      - {author: "Wikipedia contributors", work: "Mogao Caves", url: "https://en.wikipedia.org/wiki/Mogao_Caves", oldid: 1373712116, retrieved: "2026-09-11", snapshot_sha256: "594b7e7131a8bd8c733af8c8c02bead8303b9926b96515e274fe68b31de8818e", confidence: 0.55}
+      - {author: "Rong, Xinjiang (trans. Hansen, Valerie)", work: "The Nature of the Dunhuang Library Cave and the Reasons for Its Sealing", doi: "10.3406/asie.1999.1155", url: "https://www.persee.fr/doc/asie_0766-1177_1999_num_11_1_1155", retrieved: "2026-09-11", snapshot_sha256: "8ece194bb586366392fedc1e3e536998619581e3e0cd532ecec7e944b4f5052a", confidence: 0.6}
+    wave_source: session-3ai-1.7.l
