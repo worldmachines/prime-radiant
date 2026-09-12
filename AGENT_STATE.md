@@ -14,7 +14,10 @@ Branch: `worktree-agent-ad8ad9cf419e1b721`, base `fabfac9` (corpus 479).
 - Card 1 `bipm-weights-measures-paris-1875` (MM instance, 1875-live, 1522 lines) — committed here.
 - Card 2 `iso-international-standards-1947` (MM instance, 1947-live, 1628 lines) — committed `fe4af21`.
 - Card 3 `ieee-electrical-electronics-standards-1963` (MM instance, 1963-live, 1407 lines) — committed here.
-- Card 4 `bletchley-park-cryptanalysis-1939` (MM instance, 1939-1946 DEAD, lifespan 7, 1543 lines) — next.
+- Card 4 `bletchley-park-cryptanalysis-1939` (MM instance, 1939-1946 DEAD, lifespan 7, 1543 lines) — committed `b5e8796`.
+- **HOST-PROCESS KILL ~22:30 PT** took the supervisor and the wave-3 author before either wrote
+  anything. Tree was clean, 483 cards, tip `b5e8796`; nothing lost but the in-flight draft.
+  Card 5 re-dispatched FRESH (Sonnet) at resume; no memory of the dead attempt was trusted.
 - Gate on both: round-trip OK, `gate_cards.py` 0 hard / 0 soft, `--verify` **45/45** spans,
   `bootstrap_aliases.py` clean, `test_ingest_e2e` + `test_slugify_properties` 19 passed,
   `uvx pre-commit` all Passed.
@@ -22,8 +25,15 @@ Branch: `worktree-agent-ad8ad9cf419e1b721`, base `fabfac9` (corpus 479).
 ## IN PROGRESS
 - Nothing uncommitted beyond the card being committed in this same commit.
 
+## IN PROGRESS
+- Card 5 `diffie-hellman-rsa-public-key-1976` (DM instance, 1976-live) is being authored by a
+  Sonnet agent into `data/01_raw/cards/diffie-hellman-rsa-public-key-1976.yaml` (uncommitted).
+  If that file is absent or fails the gate, re-dispatch it fresh from
+  scratchpad `3aj/DISPATCH-NOTES.md` wave-3 block.
+
 ## NEXT
-1. Wave 3: `diffie-hellman-rsa-public-key-1976` (DM - needs >=1 cross-era coupling to an MM card).
+1. Gate + commit card 5 (round-trip, `gate_cards.py`, PIN GATE, `bootstrap_aliases.py`,
+   `test_ingest_e2e` + `test_slugify_properties`, `uvx pre-commit run --files ...`), hooks ON.
 2. Close-out commit: STATUS.md §1.7.l -> 15/15, PROGRESS.md 3.aj row, v0.2-surfaces 3.aj section,
    delete this file. Full suite credentials-blanked first (>=1865 passed; baseline here 1867/3/1).
 
