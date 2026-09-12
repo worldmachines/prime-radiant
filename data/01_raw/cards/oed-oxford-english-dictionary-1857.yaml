@@ -1,0 +1,1686 @@
+# Machine Card — Oxford English Dictionary (distributed-reading / volunteer-slip machine,
+#   1857-live)
+# Bucket: Phase 1 session 3.ai, cluster §1.7.l Knowledge / epistemic infrastructure — LAST card
+#   of the session.
+# Schema: src/prime_radiant/schema.py (v0.2)
+# Instance card: true (one named, dated machine) | parent_machine: MM | class_card: false,
+#   class_parent_id: null — no "historical-principles reading-programme dictionary" class card
+#   exists on disk (§12.1.12, relaxed 2026-09-10); authored as a singular instance, not a type.
+# Authoring guide: phase-1-TODO-cards/prompts/card-authoring-guide.md §B, §C.1, §B.2, §B.14
+# Structural model: data/01_raw/cards/encyclopaedia-britannica-1768.yaml (MM, 1768-live, closest
+#   on-disk shape: a long phase-structured reference-work machine with a live-to-digital
+#   transition) and data/01_raw/cards/wikipedia-2001.yaml (DM, the crowd-sourcing counterpart
+#   this card banners against and couples to). Provenance/DISTINCT-FROM/DECLINED-COUPLINGS
+#   grammar follows this session's four committed siblings, most closely
+#   toledo-school-of-translators-1085.yaml (a comparable multi-phase, patron-succession MM
+#   knowledge machine with pinned Wikipedia + one DOI-abstract-only citation).
+# Session siblings (all four committed and on disk; no other author running):
+#   machine:library-of-alexandria-3bc, machine:lxx-septuagint-jewish-greek-3bc,
+#   machine:nalanda-buddhist-university-427, machine:bayt-al-hikma-abbasid-translation-832,
+#   machine:toledo-school-of-translators-1085, machine:panini-sanskrit-grammar-class (banner
+#   target below; read before choosing the third DISTINCT FROM).
+#
+# SOURCING CAUTION (per dispatch brief): the OED's popular history is unusually anecdote-rich
+#   (Murray's Scriptorium, W. C. Minor writing from Broadmoor, "six million slips", the lost
+#   "bondmaid" slip). Every figure and story below is attributed to a NAMED source; nothing is
+#   asserted [CANON] on a trade-book's authority alone. Trade-book sourcing (Winchester 1998,
+#   2003; Ogilvie 2013) is cited unpinned, per guide §B.4.1's allowance for physical books with no
+#   stable online extract, and used only as secondary corroboration alongside pinned Wikipedia
+#   articles and one pinned OUP-authored history page (Wayback capture) and one pinned
+#   DOI-abstract-only academic monograph (Gilliver 2016, Oxford Academic) — never as the sole
+#   basis for a load-bearing figure. The "six million slips" figure specifically rests on the
+#   unpinned Gilliver/Ogilvie scholarship, not on a pinned digital source; see WHAT THIS MACHINE IS
+#   below for the exact hedge.
+#
+# THE OED->WIKIPEDIA VERDICT (the one argument this card exists to make): structural_homology,
+#   not adapted_inheritance. See cross_era_couplings below and the DISTINCT FROM
+#   machine:wikipedia-2001 banner for the evidence that decided it.
+#
+# Authored: 2026-09-11
+
+# ---- §3.1 identity / metadata ----
+id: machine:oed-oxford-english-dictionary-1857
+name: "Oxford English Dictionary (distributed-reading machine, 1857-live)"
+
+description: |
+  DISTINCT FROM machine:encyclopaedia-britannica-1768 [MM, on disk, 1768-live]: Britannica is a
+  COMMISSIONED-EXPERT compilation machine whose unit of production is a signed article by a paid
+  authority — T. H. Huxley and Lord Kelvin in the 9th edition, Hugh Chisholm's contributors in the
+  11th — and whose claim to authority is the authority's own credential. This machine's unit of
+  production is an UNSIGNED QUOTATION SLIP from an unpaid stranger, and its claim to authority is
+  evidentiary: a dated, citable record of how a word has actually been used, assembled from
+  volunteer reading rather than commissioned expertise. Both are MM-Day English-language reference
+  machines with real, extended co-liveness (1857-present, per the `parallel_class` coupling
+  below) occupying the same Cluster-G information niche — but where Britannica's entries assert
+  what a paid authority says a thing IS, this machine's entries assert, chronologically and with
+  the evidence attached, WHEN and HOW a word has been used.
+
+  DISTINCT FROM machine:wikipedia-2001 [DM, on disk, 2001-live]: Wikipedia's volunteer
+  contributors write and publish directly — there is no centralized sorting apparatus and no
+  editorial gate standing between a submitted edit and its appearance on the page. This machine's
+  volunteers, from the 1857 reading programme through the roughly 200,000 reader-submitted
+  quotations OED still receives each year [CANON] "the department currently receives about
+  200,000 a year" [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11], have only ever fed
+  EVIDENCE — a quotation slip, now more often an emailed citation — into a CENTRALIZED editorial
+  machine that alone decides what an entry says: Coleridge's pigeon-holes, then Furnivall, then
+  Murray's Scriptorium, then a chief editor (Simpson, then Proffitt) presiding over a professional
+  OED3 staff. Crowd-sourced THROUGHPUT is the resemblance the `structural_homology` coupling below
+  names; WHO HOLDS THE PEN is the difference, and it is exactly why this card does not assert
+  `adapted_inheritance` — see THE OED-WIKIPEDIA QUESTION below for the sourced argument in full.
+
+  DISTINCT FROM machine:panini-sanskrit-grammar-class [MM, on disk, session sibling, -500-live]:
+  Pāṇini's Aṣṭādhyāyī is a closed, PRESCRIPTIVE generative rule-system — a fixed phoneme
+  inventory plus roughly 4,000 metarule-governed derivation rules that specify which Sanskrit
+  utterances are LICENSED, with correctness tested by derivability from the rule-set rather than
+  by a citable record of what speakers actually wrote. This machine is the DESCRIPTIVE mirror
+  image: an open, ever-growing record of what English speakers and writers are independently
+  attested to have actually written, with no rule anywhere in it that licenses or forbids a usage
+  in advance — indeed the OED3 Guide explicitly disclaims the opposite reading (see THE
+  PRESCRIPTIVE/DESCRIPTIVE TENSION below). Where Pāṇini's machine GENERATES well-formed strings,
+  this machine COLLECTS and DATES them after the fact. No coupling is authored between the two
+  cards below (see DECLINED COUPLINGS) for lack of any documented mechanism connecting them beyond
+  the generic fact of both being large-scale MM lexical projects.
+
+  WHAT THIS MACHINE IS. Not lexicography as a finished-book genre, but THROUGHPUT ORGANISED AS
+  VOLUNTEER LABOUR: a diagnosis of what existing English dictionaries lacked, followed by a
+  reading programme in which unpaid readers, assigned particular books, copied illustrative
+  quotations onto slips and mailed them to a central sorting apparatus that alone decided what the
+  finished entries said. [CANON] "This book tells the history of the Oxford English Dictionary
+  from its beginnings in the middle of the nineteenth century to the present." [Gilliver, "The
+  Making of the Oxford English Dictionary", Oxford Academic, retrieved 2026-09-11] — the modern
+  scholarly synthesis this card leans on for the one-machine-five-phases argument below, alongside
+  the OED's own pinned institutional history and eleven Wikipedia articles. DIAGNOSIS (1857):
+  [CANON] "When the members of the Philological Society of London decided, in 1857, that existing
+  English language dictionaries were incomplete and deficient, and called for a complete
+  re-examination of the language from Anglo-Saxon times onward, they knew they were embarking on
+  an ambitious project." [OED history, public.oed.com (Wayback 2023-05-30), retrieved 2026-09-11]
+  The Society's own "Unregistered Words Committee" and Trench's paper are the pinned mechanism:
+  [CANON] "The dictionary began as a Philological Society project of a small group of
+  intellectuals in London (and unconnected to Oxford University): Richard Chenevix Trench,
+  Herbert Coleridge, and Frederick Furnivall, who were dissatisfied with the existing English
+  dictionaries." [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11] Trench's own paper
+  is independently attested on his biographical page: [CANON] "Another great service to English
+  philology was rendered by his paper, read before the Philological Society, On some Deficiencies
+  in our English Dictionaries (1857), which gave the first impulse to the great Oxford English
+  Dictionary." [Richard Chenevix Trench, Wikipedia, retrieved 2026-09-11] Trench's own vision was
+  explicitly for a wholly new work, not a patched one: [CANON] "it would be 'an entirely new
+  Dictionary; no patch upon old garments, but a new garment throughout'." [Richard Chenevix
+  Trench, Wikipedia, retrieved 2026-09-11] The project was explicitly conceived as REPLACING the
+  standing reference of the day: Murray was invited "to edit a new dictionary of the English
+  language, to replace Johnson's Dictionary and to capture all the words then extant in the
+  English speaking world in all their various shades of meaning" [James Murray (lexicographer),
+  Wikipedia, retrieved 2026-09-11] — Samuel Johnson's own dictionary, [CANON] "A Dictionary of the
+  English Language, sometimes published as Johnson's Dictionary, was published on 15 April 1755
+  and written by Samuel Johnson" [A Dictionary of the English Language, Wikipedia, retrieved
+  2026-09-11], is this machine's own `t_emerge` marker below.
+
+  THE READING PROGRAMME ITSELF. [CANON] "Volunteer readers would be assigned particular books,
+  copying passages illustrating word usage onto quotation slips." [Oxford English Dictionary,
+  Wikipedia, retrieved 2026-09-11] Herbert Coleridge, the first editor, built the first sorting
+  apparatus: [CANON] "He arrayed 100,000 quotation slips in a 54 pigeon-hole grid." [Oxford
+  English Dictionary, Wikipedia, retrieved 2026-09-11] Coleridge himself was, per his own
+  dedicated biography, [CANON] "an English philologist, technically the first editor of what
+  ultimately became the Oxford English Dictionary" [Herbert Coleridge, Wikipedia, retrieved
+  2026-09-11], and — a detail this card's `relies_on_expertise_from` coupling below rests on in
+  part — [CANON] "He earned a double first in Classics and Mathematics at Balliol College,
+  Oxford." [Herbert Coleridge, Wikipedia, retrieved 2026-09-11] Coleridge died of tuberculosis at
+  30 in 1861; Furnivall succeeded him and ran the reading programme for two disorganised decades:
+  [CANON] "Furnivall was one of the three founders and, from 1861 to 1870, the second editor of
+  the Oxford English Dictionary (OED)." [Frederick James Furnivall, Wikipedia, retrieved
+  2026-09-11] Furnivall's own tenure lost slips and volunteers alike, and Murray himself later
+  described the scale of what Furnivall nonetheless contributed personally: [CANON] "the slips in
+  his handwriting and the clippings by him from printed books, and from newspapers and magazines,
+  form a very large fraction of the millions in the Scriptorium." [Frederick James Furnivall,
+  Wikipedia, quoting Murray, retrieved 2026-09-11] — the pinned anchor for "millions" of slips;
+  see SOURCING CAUTION ON THE SLIP COUNT below for why this card does not assert the more precise
+  "six million" figure as flatly [CANON]. Furnivall's own handover to Murray is independently
+  documented: [CANON] "Furnivall handed over nearly two tons of quotation slips and other
+  materials to his successor." [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11]
+
+  MURRAY, THE SCRIPTORIUM, AND THE OUP CONTRACT (1878-1879). [CANON] "In 1878, Oxford University
+  Press agreed with Murray to proceed with the massive project; the agreement was formalized the
+  following year." [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11] — corroborated
+  independently on Murray's own page with the more precise date and the honest scale of the
+  original estimate against what the project actually became: [CANON] "On 1 March 1879, a formal
+  agreement was put in place to the effect that Murray was to edit a new English Dictionary...
+  It was expected to take ten years to complete and be some 7,000 pages long, in four volumes. In
+  fact, when the final results were published in 1928, it ran to twelve volumes, with 414,825
+  words defined and 1,827,306 citations employed to illustrate their meanings." [James Murray
+  (lexicographer), Wikipedia, retrieved 2026-09-11] — the pinned source for the "four times its
+  planned span" framing in this card's own dispatch brief (ten years estimated; forty-nine years,
+  1879-1928, actually elapsed). Murray's own sorting apparatus, the corrugated-iron Scriptorium,
+  is independently and identically described across two pinned sources: [CANON] "Murray started
+  the project, working in a corrugated iron outbuilding called the 'Scriptorium' which was lined
+  with wooden planks, bookshelves, and 1,029 pigeon-holes for the quotation slips." [Oxford
+  English Dictionary, Wikipedia, retrieved 2026-09-11] The submission rate reached industrial
+  scale within a year: [CANON] "1,000 quotation slips arrived daily to the Scriptorium and, by
+  1880, there were 2,500,000." [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11] The
+  first published output followed in 1884: [CANON] "The first dictionary fascicle was published
+  on 1 February 1884" [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11], a slim,
+  commercially modest object — the 352-page volume, words from A to Ant, cost 12s 6d, with total
+  sales of only 4,000 copies (same source) — a useful corrective to any retrospective image of
+  the project as an instant landmark rather than a slow-built one.
+
+  W. C. MINOR: A DOCUMENTED CONTRIBUTOR, TREATED WITH CAUTION. [CANON] "Late in his editorship,
+  Murray learned that one especially prolific reader, W. C. Minor, was confined to a mental
+  hospital for (in modern terminology) schizophrenia." [Oxford English Dictionary, Wikipedia,
+  retrieved 2026-09-11] Minor's own dedicated article corroborates the substance independently:
+  [CANON] "While incarcerated, Minor became an important contributor to the Oxford English
+  Dictionary. He was one of the project's most effective volunteers, reading through his large
+  personal library of antiquarian books and compiling quotations that illustrated how particular
+  words were used." [William Chester Minor, Wikipedia, retrieved 2026-09-11] Murray's own
+  contemporary assessment of Minor's contribution is independently pinned: [CANON] "In 1899,
+  Murray paid compliment to Minor's enormous contributions to the dictionary, stating, 'we could
+  easily illustrate the last four centuries from his quotations alone'." [James Murray
+  (lexicographer), Wikipedia, retrieved 2026-09-11] Minor's release is likewise independently
+  documented: [CANON] "In 1910, responding to protests about Minor's treatment, Winston Churchill,
+  then British home secretary, ordered Minor deported to the United States." [William Chester
+  Minor, Wikipedia, retrieved 2026-09-11] The popular retelling of this story (Simon Winchester's
+  1998 "The Surgeon of Crowthorne"/"The Professor and the Madman", its 2019 film adaptation) is
+  real and is cited below, but every factual claim this card makes about Minor rests on his own
+  and Murray's pinned Wikipedia biographies, not on the trade book's narrative framing.
+
+  COMPLETION (1928) AND THE FOUR EDITORS. [CANON] "The 125th and last fascicle covered words from
+  Wise to the end of W and was published on 19 April 1928" [Oxford English Dictionary, Wikipedia,
+  retrieved 2026-09-11], forty-four years after the first fascicle and forty-nine years after the
+  1879 contract — the "vastly over budget, four times its planned span" outcome this card's own
+  dispatch brief names, now grounded in the pinned ten-year estimate above. Neither Murray (died
+  1915) nor his successor-editor Henry Bradley (died 1923) lived to see completion; the finished
+  work is the product of four editors working in parallel — Murray, Bradley, William Craigie, and
+  Charles Talbut Onions — a structural detail load-bearing for why this remains ONE machine rather
+  than a personal project ending at Murray's death (see B.2 DISCRIMINATION below).
+
+  THE 1933 SUPPLEMENT, THE BONDMAID SLIP, AND THE SOURCING-CAUTION IT DEMANDS. Additional material
+  continued to accumulate after each fascicle was printed, and a one-volume Supplement collected
+  it in 1933, at which point the whole work was formally retitled: [CANON] "In 1933, the title The
+  Oxford English Dictionary fully replaced the former name in all occurrences in its reprinting as
+  12 volumes with a one-volume supplement." [Oxford English Dictionary, Wikipedia, retrieved
+  2026-09-11] The famous "bondmaid" omission is itself stated as settled fact on the OED's own
+  Wikipedia article, not merely repeated from a trade book, so this card carries it as [CANON]
+  rather than as an unverifiable anecdote: [CANON] "The supplement included at least one word
+  (bondmaid) accidentally omitted when its slips were misplaced" [Oxford English Dictionary,
+  Wikipedia, retrieved 2026-09-11] — though the appendicitis (coined 1886, missing from the 1885
+  fascicle) and radium (omitted 1903, months before the Curies' Nobel Prize) omissions in the same
+  sentence of that source are cited here for context, not independently re-verified against a
+  second source.
+
+  THE SUPPLEMENTS, 1933-1986: BURCHFIELD RE-ARMS THE READING PROGRAMME. [CANON] "Robert Burchfield
+  was hired in 1957 to edit the second supplement" [Oxford English Dictionary, Wikipedia, retrieved
+  2026-09-11], and — the single fact this card treats as the clearest evidence that "reading
+  programme" names a recurring MACHINE STATE rather than a one-off 1857-1928 episode — [CANON]
+  "He re-established the network of volunteer readers sending in records of words that had helped
+  to create the original OED but had been allowed to fall away." [Robert Burchfield, Wikipedia,
+  retrieved 2026-09-11] The Supplement itself ran far past its own estimate, in the identical
+  pattern as the first edition: [CANON] "The work on the supplement was expected to take about
+  seven years. It actually took 29 years, by which time the new supplement (OEDS) had grown to
+  four volumes" [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11], published 1972,
+  1976, 1982 and 1986. A genuine scholarly correction to Burchfield's own record belongs here for
+  the same sourcing-caution reason the dispatch brief names: [CANON] "In 2012, an analysis by
+  lexicographer Sarah Ogilvie revealed that many of these entries were foreign loan words, despite
+  Burchfield's claim that he included more such words." [Oxford English Dictionary, Wikipedia,
+  retrieved 2026-09-11] — carried here as a documented editorial-practice critique, not smoothed
+  over.
+
+  OED2 AND ELECTRONIC CONVERSION (1989). Computerising a century-old print reference was, by OUP's
+  own account, an unprecedented undertaking: [CANON] "By spending $13.5 million over five years in
+  the most adventurous computerization project seen in the publishing industry at that time."
+  [OED history, public.oed.com (Wayback 2023-05-30), retrieved 2026-09-11] The second edition
+  itself integrated the original text with the accumulated Supplements into twenty volumes in
+  1989 (see phase_snapshots below for the exact page/entry counts, which differ slightly between
+  two sections of the same pinned Wikipedia article — carried honestly rather than silently
+  reconciled).
+
+  OED3 AND CONTINUOUS ONLINE REVISION (2000-). [CANON] "On 14 March 2000, the Oxford English
+  Dictionary Online (OED Online) became available to subscribers." [Oxford English Dictionary,
+  Wikipedia, retrieved 2026-09-11] The ongoing third-edition revision is explicitly framed, in the
+  same pinned source, as a continuation of the identical slip-evidence logic re-implemented as a
+  database: [CANON] "Beginning with the launch of the first OED Online site in 2000, the editors
+  of the dictionary began a major revision project to create a completely revised third edition of
+  the dictionary (OED3), expected to be completed in 2037 at a projected cost of circa £34
+  million." [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11] Editorial succession
+  continues in the same single-chief-editor pattern Murray established: [CANON] "John Simpson was
+  the first chief editor of the OED3. He retired in 2013 and was replaced by Michael Proffitt, who
+  is the eighth chief editor of the dictionary." [Oxford English Dictionary, Wikipedia, retrieved
+  2026-09-11] The reading programme's volunteer-evidence logic is explicitly continuous into the
+  present: [CANON] "the department currently receives about 200,000 a year" [Oxford English
+  Dictionary, Wikipedia, retrieved 2026-09-11] (of reader-submitted quotations). By early 2026 the
+  cumulative evidentiary corpus stood at [CANON] "520,779 entries, 888,251 meanings, 3,927,862
+  quotations, and 821,712 thesaurus entries" [Oxford English Dictionary, Wikipedia, retrieved
+  2026-09-11].
+
+  SOURCING CAUTION ON THE SLIP COUNT ("ROUGHLY SIX MILLION"). This card's own dispatch brief
+  states "roughly six million slips underwrote a first edition"; no PINNED digital source fetched
+  this session states that precise figure. The pinned record supports "millions" (Murray's own
+  quote above) and the specific counted figures at defined points (100,000 under Coleridge;
+  2,500,000 by 1880; 1,827,306 citations actually EMPLOYED in the finished 1928 text, which is
+  necessarily fewer than the number of slips SUBMITTED, since many were rejected or duplicated).
+  The "six million" total-submitted figure is carried here as [CANON-framing; EXTRAP-threshold],
+  attributed to the unpinned print scholarship (Gilliver 2016 and Ogilvie 2013, both cited below
+  with no further stable online extract), not asserted on the pinned Wikipedia record alone.
+
+  THE PRESCRIPTIVE/DESCRIPTIVE TENSION AND THE REGIME/SCOPE CRITICISM. This machine's own claim to
+  be a purely EVIDENTIARY (descriptive) machine is itself contested in its own record. Founding
+  editor Murray excluded on subjective judgement, not evidentiary absence: [CANON] "Founding editor
+  James Murray was also reluctant to include scientific terms, despite their documentation, unless
+  he felt that they were widely enough used. In 1902, he declined to add the word radium to the
+  dictionary." [Oxford English Dictionary, Wikipedia, retrieved 2026-09-11] Yet the OED's own
+  current self-description insists on the opposite: the Guide to the Third Edition states, per the
+  same pinned article, that "Oxford English Dictionary is not an arbiter of proper usage, despite
+  its widespread reputation to the contrary" and that the dictionary "is intended to be
+  descriptive, not prescriptive" — carried here as [CANON-framing; EXTRAP-threshold] since it
+  paraphrases rather than quotes verbatim a nested attribution in the source. This is precisely
+  the machine's own cultural authority at work: [CANON] "British prime minister Stanley Baldwin
+  described the OED as a 'national treasure'." [Oxford English Dictionary, Wikipedia, retrieved
+  2026-09-11] — carried into this card's `opp_strength` and `purification_index` state variables
+  below, and into the `legitimacy_debt` tension.
+
+  B.2 DISCRIMINATION — WHY THIS IS ONE CARD, NOT A LINEAGE CHAIN. Applying the guide's five-point
+  test explicitly, rather than assuming continuity: (1) INPUT CATEGORIES — unchanged throughout:
+  printed (later also digital and internet-sourced) English-language text, read for illustrative
+  quotations of actual usage, from the 1857 reading programme through the 200,000-a-year
+  submissions of 2026. (2) SUBSTRATE SET — stable across all five phases (`corporeal`, `social`,
+  `semiotic`, `cognitive` per `substrate` below); only the CORPOREAL channel's specific medium
+  shifts, from paper quotation slips and pigeon-holes to a tagged electronic database and an
+  online subscription platform — a medium change, not a substrate-set change. (3) MACHINE_TYPE —
+  `incorporeal` (the evidentiary-editorial PROCESS, not any one physical or digital artifact it has
+  produced) throughout every phase. (4) COUPLING TYPOLOGY — stable: always coupled to Oxford
+  University Press as publisher/underwriter (`relies_on_expertise_from` below dates from
+  Coleridge's own Oxford training in 1857, and the OUP contract itself from 1879) and to the
+  English-reading volunteer public as evidentiary supply, across all five phases. (5) DELANDA
+  CODING — the evidentiary-quotation grammar (headword, pronunciation, etymology, senses in
+  chronological order of first attested use, each backed by a dated, sourced illustrative
+  quotation) is the SAME rule-set Gilliver's own 2016 synthesis traces "from the first attempts to
+  collect quotation evidence in the 1850s, under the auspices of the Philological Society of
+  London, through the engagement of Oxford University Press as the Dictionary's publisher, the
+  appearance of the first printed fascicle in 1884, and various other publishing developments, to
+  the launching of the OED as an online database in 2000 and beyond." [Gilliver, "The Making of the
+  Oxford English Dictionary", Oxford Academic, retrieved 2026-09-11] None of the five criteria show
+  even one clean break, let alone the discrimination rule's ≥2-break threshold — so this card
+  authors `phase_snapshots` for the five phases named in this card's own dispatch brief (reading
+  programme and false starts, 1857-1879; Murray/OUP fascicle publication, 1879-1928; Supplements,
+  1933-1986; OED2 and electronic conversion, 1989-2000; OED3 and continuous online revision,
+  2000-) rather than a `successor_of` lineage chain.
+
+  THE OED-WIKIPEDIA QUESTION — THE ONE ARGUMENT THIS CARD EXISTS TO MAKE. Two candidate kinds:
+  `adapted_inheritance` would claim genuine DESCENT — that Wikipedia's design took something from
+  this machine's own volunteer-slip programme, by however indirect a transmission. No source this
+  session fetched documents any such transmission: neither Wikipedia's own founding accounts (Wales
+  and Sanger) nor this card's own eleven pinned sources name the OED as a design precedent for
+  Wikipedia's edit-and-publish model. The retrospective popular comparison ("the OED invented
+  crowdsourcing before Wikipedia") is real and widespread, but "everyone says Wikipedia is the
+  OED's heir" is explicitly NOT a transmission per this card's own authoring brief, and asserting
+  `adapted_inheritance` on that basis alone would be exactly the unsourced inference the brief
+  warns against. `structural_homology` instead claims the SAME CONSTRUCTION WITH NO INTERACTION:
+  both machines solved the same throughput problem — producing a reference work at a scale no
+  single paid team could achieve — by routing UNPAID, DISTRIBUTED CONTRIBUTION into a finished
+  text, without one machine drawing on the other. That resemblance is real and citable (both are
+  volunteer-evidence-at-scale reference machines), but it is thinner than it first looks, for
+  exactly the reason named in the DISTINCT FROM machine:wikipedia-2001 banner above: this machine
+  keeps its volunteers on the EVIDENCE side of a centralized editorial gate that alone decides what
+  ships, while Wikipedia's volunteers hold the pen directly. `structural_homology` is chosen as the
+  correct AND the honest, weaker claim here — not merely the fallback when evidence runs out.
+
+  [STUB-commodity-enum-gap]: a quotation slip, a finished dictionary entry, and a licensed lexical
+  database are three flows the Commodity enum has no member for; `commodity: null` plus this
+  inline tag on the relevant inputs/outputs below, per the standing instruction, rather than
+  stretching an existing member (e.g. `capital_florin`) to cover institutional patronage capital
+  that is not a market trade flow.
+
+  DECLINED COUPLINGS (intra-era). A coupling to machine:linnaean-taxonomy-1735 (1735-live, MM) —
+  also a closed, rank-governed formal nomenclature system persisting past its founder's death —
+  was considered and declined as REDUNDANT with the DISTINCT FROM machine:panini-sanskrit-grammar-
+  class banner above: both Linnaean taxonomy and Pāṇini's grammar make the identical
+  "prescriptive-closed-system versus this machine's descriptive-open-record" contrast, and
+  authoring a second `parallel_class`-style edge to Linnaeus would restate the same resemblance
+  against a second target rather than add a new documented mechanism. A coupling to
+  machine:french-academy-of-sciences-1666 was considered and declined on a more basic ground: that
+  is the SCIENCES academy, a different institution from the Académie française (the body that
+  actually maintains a prescriptive French-language dictionary, founded 1635) — no card for the
+  Académie française exists on disk, and forcing an edge onto the pre-flighted but institutionally
+  wrong target would be a category error, not a real coupling. A coupling to
+  machine:royal-society-1660 was considered and declined for want of any documented mechanism: the
+  Philological Society is independently attested as "unconnected to Oxford University" [Philological
+  Society, Wikipedia, retrieved 2026-09-11] and nothing in this card's sources connects it to the
+  Royal Society specifically, as opposed to the general Victorian learned-society milieu both
+  inhabited.
+
+  DECLINED CROSS-ERA COUPLINGS. A coupling to machine:google-search-advertising-1998 was
+  considered and declined on a specific, sourced ground: Google's own dictionary/"define:" panel is
+  powered by Oxford Languages' New Oxford Dictionary of English lineage, NOT by the OED — per the
+  OED's own Wikipedia article, "NODE was not based on the OED... NODE... continues to be principal
+  source for Oxford's product line of current-English dictionaries... with the OED now only
+  serving as the basis for scholarly historical dictionaries" [Oxford English Dictionary,
+  Wikipedia, retrieved 2026-09-11]. Asserting a `sublimation_coupling` or `substrate_provision` edge
+  from this card to Google Search would conflate two distinct Oxford products; this card declines
+  the edge rather than make that conflation. A coupling to
+  machine:info-substrate-genai-EXTRAP (2022-, LM-EXTRAP, confidence <=0.45 by its own card) was
+  considered — the dispatch brief itself floats "a generative-AI system trained on a lexicographic
+  corpus" as a possible `parasitic_extraction` fit — and declined: unlike Wikipedia's openly
+  CC-BY-SA-licensed text (routinely and admittedly used in LLM pretraining corpora), this machine's
+  OED3 text sits behind a subscription paywall, and no source this session fetched documents a
+  genAI lab licensing or scraping OED text specifically for model training. The presumed mechanism
+  (open corpus -> training data) does not transfer to a paywalled one without a specific citation
+  this card does not have. A coupling to machine:arxiv-preprint-infrastructure-1991 was considered
+  and declined for want of any mechanism: arXiv is physics/mathematics/CS preprint infrastructure,
+  disjoint in subject domain and readership from historical English lexicography. A coupling to
+  machine:edit-language-collective-class (2014-, LM-Dawn) was considered and declined: that card
+  is a speculative, project-internal ([EXTRAP], confidence 0.30-0.45) construct describing a
+  collective that emits and validates THIS SIMULATOR's own primitive-grammar tokens, not a
+  real-world institution with any documented historical connection to this machine — matching on
+  the word "edit" alone would not be a sourced claim. A second `structural_homology` edge to
+  machine:wikipedia-as-lm-commons-instance-2001 was considered and declined as double-counting: that
+  card's own description states it is the SAME historical Wikipedia, "viewed through the LM lens"
+  rather than a distinct machine, so a second homology edge would restate the identical resemblance
+  authored below against machine:wikipedia-2001 under a second representation of one target.
+
+  ## Tensions
+  - kind: legitimacy_debt
+    counterparty: "the OED's popular reputation for scope-neutral completeness (no dedicated
+      on-disk card; see THE PRESCRIPTIVE/DESCRIPTIVE TENSION above)"
+    claim: Stanley Baldwin's "national treasure" framing and the machine's own claimed
+      evidentiary neutrality rest uneasily against founding editor Murray's own documented,
+      subjective exclusions (radium declined in 1902 "unless he felt [words] were widely enough
+      used") and against the sourced, British-centred, historically under-including-World-Englishes
+      shape of the corpus itself — the machine draws cultural authority from a claim to
+      completeness and neutrality that its own documented editorial history complicates.
+    rupture_signal: A widely cited external audit (academic or journalistic) quantifying a
+      specific, large, still-uncorrected gap in OED coverage along the lines Roy Harris and Sarah
+      Ogilvie have already identified, rather than the piecemeal corrections (Ogilvie's 17%
+      loanword finding; the in-progress Oxford Dictionary of African American English) already
+      under way.
+    phase: loading
+  - kind: coupling_divergence
+    counterparty: "the Guide to the Third Edition's own descriptive-not-prescriptive claim (no
+      dedicated on-disk card)"
+    claim: The OED3 Guide's own stated position — "not an arbiter of proper usage... intended to
+      be descriptive, not prescriptive" — diverges from the machine's own founding and
+      long-standing editorial practice of excluding attested-but-disfavoured usages (Murray's
+      radium decision; the DISTINCT FROM machine:panini-sanskrit-grammar-class banner's own
+      observation that this machine collects rather than licenses usage) and from Roy Harris's
+      documented 1982 critique that "black-and-white lexicography... takes it upon itself to
+      pronounce authoritatively on the rights and wrongs of usage."
+    rupture_signal: A completed OED3 revision pass (the project is not expected to finish until
+      2037) that measurably ceases marking any usage as "erroneous" or non-standard anywhere in
+      the dictionary, versus the currently incomplete, in-progress removal of such labels the
+      pinned Wikipedia source itself describes.
+    phase: loading
+  - kind: zombie_load_bearing
+    counterparty: "the 1857-1928 volunteer-amateur reading-programme origin myth (no dedicated
+      on-disk card)"
+    claim: The machine's public legitimacy still rests heavily on the founding image of unpaid
+      amateur volunteers (Minor, the Mozarab-style network of ordinary readers) assembling the
+      dictionary slip by slip, but the actual OED3 production process is now a professional,
+      salaried editorial staff working from digitized corpora and internet search, with volunteer
+      submission (200,000/year) supplying a comparatively small fraction of total evidentiary
+      throughput relative to 1857-1928 — the founding mechanism persists as origin story more than
+      as the dominant present-day production method.
+    rupture_signal: OUP's own public materials or the OED3 Guide explicitly quantifying what
+      share of current entries/quotations derive from public volunteer submission versus
+      professional in-house corpus research, rather than continuing to foreground the volunteer-
+      reader narrative without that breakdown.
+    phase: loading
+  - kind: heretic_incubation
+    counterparty: machine:wikipedia-2001
+    claim: The `structural_homology` coupling below documents a genuine resemblance (distributed,
+      unpaid, evidentiary throughput at scale) between this machine and Wikipedia without any
+      claim of descent — but the machine's own continuing shift of its volunteer-submission
+      channel onto internet-era infrastructure (email, online forms, the 2005 Wordhunt public
+      appeal) narrows the gap the DISTINCT FROM machine:wikipedia-2001 banner names (a centralized
+      editorial gate versus none): each incremental move toward faster, more open, more
+      internet-native evidence intake is a small step in the direction of the fully open model this
+      machine has so far never adopted.
+    rupture_signal: OUP publicly proposing or piloting a public, pre-publication editing or review
+      layer for OED3 entries (as opposed to evidence submission alone), which would be the first
+      structural narrowing of the editorial-gate difference this card's banner currently asserts.
+    phase: latent
+
+lifecycle_status: proposed
+class_card: false
+class_parent_id: null
+wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+canon_flag: '[CANON]'
+schema_version: v0.1
+confidence: 0.72
+
+sources:
+  - &src-wiki-oed
+    author: "Wikipedia contributors"
+    work: "Oxford English Dictionary"
+    url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary"
+    oldid: 1372869225
+    retrieved: "2026-09-11"
+    snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609"
+    confidence: 0.85
+    confidence_class: High
+    notes: "The dedicated article for the machine this card models; primary basis for the
+      history/timeline, the current (Jan 2026) entry/quotation statistics, the bondmaid/
+      appendicitis/radium anecdotes (stated as fact by this source, not merely by a trade book),
+      the Google/NODE relationship used in DECLINED CROSS-ERA COUPLINGS, and the reception/
+      criticism section."
+  - &src-wiki-murray
+    author: "Wikipedia contributors"
+    work: "James Murray (lexicographer)"
+    url: "https://en.wikipedia.org/wiki/James_Murray_(lexicographer)"
+    oldid: 1371730776
+    retrieved: "2026-09-11"
+    snapshot_sha256: "b567928b3be1e44cbe8cb9346c80bfb31b9ad35968b53d903e1894d17dd91ca3"
+    confidence: 0.82
+    confidence_class: High
+    notes: "Independent corroboration of the 1879 contract's exact date and the ten-year/
+      7,000-page original estimate against the 1928 actual outcome; the 'replace Johnson's
+      Dictionary' framing; Murray's own 1899 tribute to Minor."
+  - &src-wiki-coleridge
+    author: "Wikipedia contributors"
+    work: "Herbert Coleridge"
+    url: "https://en.wikipedia.org/wiki/Herbert_Coleridge"
+    oldid: 1371704929
+    retrieved: "2026-09-11"
+    snapshot_sha256: "4a2a0219ea1a4c07aba7fc260261ffd1f92ecf2d67620467bcc4713aa7f5da62"
+    confidence: 0.75
+    confidence_class: Medium-High
+    notes: "First editor's own biography; source for his Balliol College, Oxford training, used in
+      the relies_on_expertise_from coupling below."
+  - &src-wiki-furnivall
+    author: "Wikipedia contributors"
+    work: "Frederick James Furnivall"
+    url: "https://en.wikipedia.org/wiki/Frederick_James_Furnivall"
+    oldid: 1313180072
+    retrieved: "2026-09-11"
+    snapshot_sha256: "9910689e84d98c57b5ec200621c6dac9ab72483d33fa94e26117d0035167f35f"
+    confidence: 0.78
+    confidence_class: Medium-High
+    notes: "Second editor's own biography; source for Murray's own 'millions in the Scriptorium'
+      quote, the pinned anchor this card uses instead of the unpinned 'six million' figure."
+  - &src-wiki-minor
+    author: "Wikipedia contributors"
+    work: "William Chester Minor"
+    url: "https://en.wikipedia.org/wiki/William_Chester_Minor"
+    oldid: 1372512386
+    retrieved: "2026-09-11"
+    snapshot_sha256: "50351c6dc90586f64cde0fc6ee5eae6d0eec47f880ab3957f907199303654dc3"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Independent biography of the Broadmoor contributor; used so no claim about Minor rests
+      on the Winchester trade book alone."
+  - &src-wiki-burchfield
+    author: "Wikipedia contributors"
+    work: "Robert Burchfield"
+    url: "https://en.wikipedia.org/wiki/Robert_Burchfield"
+    oldid: 1365937732
+    retrieved: "2026-09-11"
+    snapshot_sha256: "4bf3c80d43e7ff5e26316db10afa8835791a1889883e024468fea93e0dcb63c2"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Source for Burchfield re-establishing the lapsed volunteer-reader network — the
+      single strongest piece of evidence for treating 1857-2026 as one continuous machine
+      rather than a one-off 1857-1928 episode."
+  - &src-wiki-trench
+    author: "Wikipedia contributors"
+    work: "Richard Chenevix Trench"
+    url: "https://en.wikipedia.org/wiki/Richard_Chenevix_Trench"
+    oldid: 1366430238
+    retrieved: "2026-09-11"
+    snapshot_sha256: "3d3b44f09e57d516847c7f88a0eaa1b5b54b219b3d9e6fa89d7f1e8d636e3cdf"
+    confidence: 0.80
+    confidence_class: High
+    notes: "Independent confirmation of the 1857 paper and its 'first impulse' framing, plus
+      Trench's own 'entirely new Dictionary' quote."
+  - &src-wiki-philsoc
+    author: "Wikipedia contributors"
+    work: "Philological Society"
+    url: "https://en.wikipedia.org/wiki/Philological_Society"
+    oldid: 1361846118
+    retrieved: "2026-09-11"
+    snapshot_sha256: "3182ead4862e78e3043ac48500573f592f88b4ce6406e6148b26df587a27299c"
+    confidence: 0.78
+    confidence_class: Medium-High
+    notes: "Confirms the Society's own 1842 founding (distinct from the 1857-1858 dictionary
+      proposal specifically) and its explicit non-connection to Oxford University, used in
+      DECLINED COUPLINGS against the Royal Society."
+  - &src-oup-history
+    author: "Oxford University Press"
+    work: "History of the OED"
+    url: "https://public.oed.com/history/"
+    archive_url: "https://web.archive.org/web/20230530031925/https://public.oed.com/history/"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "9f7b39097846b4a40f0845ad8b15c859702de9cacfb0ee4311490a19d18e9595"
+    confidence: 0.85
+    confidence_class: High
+    notes: "The OED/OUP's own institutional history page; live fetch returned HTTP 403 so this is
+      a Wayback capture (2023-05-30) per `scripts/snapshot_sources.py`'s automatic fallback. Primary
+      source for the 1857 diagnosis quote, the ten-year/six-thousand-four-hundred-page original
+      estimate, the 'reached ant' five-year checkpoint, the $13.5M computerization cost, and the
+      'never been profitable commercially' + GBP34m funding figures. Internal evidence (the '140
+      years' since 1857 = c.1997 framing near the end of the page) suggests this specific page's
+      prose dates from the late 1990s and was left live under the current URL through the 2023
+      capture; nothing this card cites from it is time-sensitive in a way that periodization
+      matters."
+  - &src-doi-gilliver2016
+    author: "Gilliver, Peter"
+    work: "The Making of the Oxford English Dictionary"
+    year: 2016
+    doi: "10.1093/acprof:oso/9780199283620.001.0001"
+    url: "https://doi.org/10.1093/acprof:oso/9780199283620.001.0001"
+    archive_url: "https://web.archive.org/web/20251208145543/https://academic.oup.com/book/26554"
+    retrieved: "2026-09-11"
+    snapshot_sha256: "6ea2d12cd3b95b2b37dbe4cac51fc9ee05320d32e71388946f3ee4c671ef9dd9"
+    confidence: 0.85
+    confidence_class: High
+    notes: "Oxford Academic (Oxford Scholarship Online) landing page for Gilliver's monograph
+      (Gilliver is an OED Associate Editor); live fetch returned HTTP 403 so this is a Wayback
+      capture, per the same automatic fallback as the OUP history page. Only the publicly visible
+      abstract and chapter list are available as [CANON] — the book's own chapter titles ('Beginnings:
+      to 1861', 'Furnivall's Dictionary: 1861-1875', 'The road to Ant: 1879-1884', 'Interregnum:
+      1933-1957', 'Towards OED3: 1989-') independently corroborate this card's own five-phase
+      periodization. This card's claims about the precise 'six million slips' total and other
+      interpretive framing beyond the visible abstract are attributed to this work (and to Ogilvie
+      2013 below) as unpinned print scholarship, per guide §B.4.1, since the full text is paywalled."
+  - &src-wiki-johnsondict
+    author: "Wikipedia contributors"
+    work: "A Dictionary of the English Language"
+    url: "https://en.wikipedia.org/wiki/A_Dictionary_of_the_English_Language"
+    oldid: 1367372599
+    retrieved: "2026-09-11"
+    snapshot_sha256: "c119b0eda2ea65c138acdbe8682260727e255389ab551f34d5ebe7c829c05fee"
+    confidence: 0.82
+    confidence_class: High
+    notes: "Source for Samuel Johnson's 1755 dictionary's exact publication date, used for this
+      card's own t_emerge."
+  - &src-winchester1998-print
+    author: "Winchester, Simon"
+    work: "The Professor and the Madman: A Tale of Murder, Insanity, and the Making of the Oxford
+      English Dictionary (US title; UK title The Surgeon of Crowthorne)"
+    year: 1998
+    confidence: 0.65
+    confidence_class: Medium
+    notes: "Print monograph (HarperCollins). Popular trade-book account of Minor and Murray; not
+      fetched this session, no stable URL/DOI for the full text — pin fields left unset per guide
+      §B.4.1. Cited only as the origin of the popular retelling named in W. C. MINOR above; no
+      factual claim on this card rests on this source alone (every Minor-related [CANON] claim is
+      independently pinned to Wikipedia's own Minor and Murray articles)."
+  - &src-winchester2003-print
+    author: "Winchester, Simon"
+    work: "The Meaning of Everything: The Story of the Oxford English Dictionary"
+    year: 2003
+    confidence: 0.70
+    confidence_class: Medium
+    notes: "Print monograph (Oxford University Press). Broader popular history of the whole
+      project; not fetched this session, no stable URL/DOI — pin fields left unset per guide
+      §B.4.1. Secondary corroboration only, alongside Gilliver 2016 and Ogilvie 2013, for framing
+      claims that go beyond the pinned Wikipedia record (e.g. the 'six million slips' figure)."
+  - &src-ogilvie2013-print
+    author: "Ogilvie, Sarah"
+    work: "Words of the World: a global history of the Oxford English Dictionary"
+    year: 2013
+    confidence: 0.78
+    confidence_class: Medium-High
+    notes: "Print monograph (Cambridge University Press), by a later OED editor. Not fetched this
+      session, no stable URL/DOI — pin fields left unset per guide §B.4.1. The source (via the
+      pinned main OED Wikipedia article, which cites her 2012 analysis) for the documented Burchfield
+      loanword-removal correction; also secondary corroboration, alongside Gilliver 2016, for the
+      unpinned 'six million slips' framing."
+
+# ---- §3.2 discriminators ----
+is_place: false
+is_path: false
+
+# ---- §3.3 Bryant primitives ----
+machine_type: incorporeal   # the machine IS the evidentiary-editorial process — diagnosis,
+                            # volunteer reading, slip submission, centralized sorting and
+                            # drafting — across its five phases; the physical slips, the
+                            # Scriptorium building, the printed fascicles/volumes, and the OED3
+                            # online database are its substrate and outputs, not the machine
+                            # itself, matching this session's own Toledo/Bayt-al-Hikma reasoning
+                            # for text-production-and-transmission complexes
+substrate:
+  - corporeal    # six-million-plus physical quotation slips (see SOURCING CAUTION ON THE SLIP
+                 # COUNT above), the pigeon-hole grids, the corrugated-iron Scriptorium, the
+                 # printed fascicles/volumes, and — its modern corporeal channel — the server
+                 # infrastructure behind OED Online
+  - social       # [STUB-substrate-enum-gap] proxy for the missing `institutional` SubstrateType
+                 # value; the shifting, multi-generational community of volunteer readers
+                 # (Coleridge's, Furnivall's, Murray's, Burchfield's, and today's ~200,000-a-year
+                 # online contributors) plus the OUP/Philological Society institutional apparatus
+  - semiotic     # the English language itself as the object of record; headwords, senses,
+                 # etymologies, and the dated illustrative quotations that constitute an entry
+  - cognitive    # sub-editorial selection and drafting labour — deciding, from the accumulated
+                 # evidence, which quotations illustrate which sense in which chronological order;
+                 # explicitly a described, reflexive editorial judgement, not rote transcription
+plasticity: rigid   # the evidentiary-quotation grammar (headword + pronunciation + etymology +
+                    # senses in chronological order of first attested use, each backed by a dated
+                    # sourced quotation) is the SAME rule-set from Coleridge's 1860 pigeon-holes to
+                    # OED3's 2026 online entries per Gilliver's own periodization (see B.2
+                    # DISCRIMINATION in `description`); the corporeal MEDIUM changes (paper slips ->
+                    # electronic database) but the coding does not
+has_interiority: true   # the machine explicitly monitors and revises its own past output: OED3 is,
+                        # per its own Wikipedia article, "the first time material written by
+                        # Murray and the early editors has been changed since they finished in
+                        # 1928" — a documented, described self-revision apparatus, not merely
+                        # externally-imposed correction
+actant_type: organization
+mode_set:
+  - REF   # reference-fixing: the machine's core function is establishing, with dated evidence,
+          # what a word has meant and when
+  - ORG   # organizational form: the Philological Society's committee structure, then OUP's
+          # editorial apparatus under a chief editor
+  - TEC   # the technical apparatus itself — the pigeon-hole/slip sorting system, then SGML/XML
+          # markup and the "Pasadena" editorial database — as a described, evolving technology
+gravitational_weight: 0.85   # very high and, unlike Britannica's own declining 0.72, essentially
+                             # UNCHALLENGED within its specific niche: the OED remains, per its own
+                             # Wikipedia article, "the principal historical dictionary of the
+                             # English language" with no credible substitute for its specific
+                             # evidentiary-historical-record function, even though its general
+                             # public reach is far smaller than Wikipedia's (subscription paywall
+                             # vs. free access)
+
+# ---- §3.4 era / phase / pace ----
+parent_machine: MM   # matches machine:encyclopaedia-britannica-1768's own parent_machine and this
+                     # cluster's convention for MM information/reference machinery
+phase_in_parent: day   # MM-Day: matches Britannica's own phase_in_parent for a peak-era reference
+                       # institution founded within the guide's MM-Day window
+world_machine_phase: day
+pace_layer: culture   # the machine produces and sustains a shared evidentiary record of the
+                      # language itself — the paradigm culture-pace-layer function
+regime: complex   # NOT this cluster's simpler `complicated` default: a century-and-a-half-old,
+                  # loosely-coordinated volunteer network feeding a centralized editorial process
+                  # that has itself changed patron structure (Philological Society committee ->
+                  # OUP-employed chief editor), target medium (paper -> electronic database), and
+                  # method (slip-and-pigeonhole -> SGML/XML-tagged online revision) while
+                  # remaining recognizably one machine — matches Wikipedia's own `regime: complex`
+                  # for the identical reason (genuinely emergent, not fully centrally planned,
+                  # volunteer-supply dynamics)
+machine_lifespan: 169   # HONEST: 2026 - 1857 = 169. Well clear of the 2026-09-10 floor patch's
+                        # minimum of 1; not rounded.
+motor: pull   # MM canonical: the Enlightenment-descended telos of a complete, authoritative
+             # historical record of the English language, first stated as Trench's own diagnosis
+             # of "deficiencies" to be remedied
+heavy_or_light: light   # despite the Scriptorium's own physical infrastructure and six-million-
+                        # plus slips, the machine's primary and continuing cost is editorial
+                        # LABOUR (volunteer and professional), not heavy manufacturing capital;
+                        # matches Britannica's own identical reasoning
+
+# ---- §3.5 stress / pressure / pathway ----
+landscape_pressure:
+  - name: "Volunteer-reader recruitment and motivation cycles: the reading programme has
+      documentedly collapsed and had to be re-armed more than once (Furnivall's volunteers
+      'eventually lost interest'; Burchfield had to re-establish a network that 'had been allowed
+      to fall away') rather than sustaining itself automatically"
+    target_regimes: ["volunteer-evidence-supply", "reading-programme-continuity"]
+    intensity: 0.60
+    pace_layer: culture
+    polity_scope: trans_national
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Commercial non-viability of the core product: the dictionary has never itself turned a
+      profit for its own publisher across 169 years, requiring continuous cross-subsidy"
+    target_regimes: ["historical-dictionary-publishing-economics"]
+    intensity: 0.55
+    pace_layer: commerce
+    polity_scope: national
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Scope/bias criticism: documented critique (Roy Harris 1982; the AAVE-origin-word
+      omission critique; Ogilvie's 2012 loanword-removal finding) of the machine's British-
+      centredness, prescriptive residue, and uneven coverage of World Englishes"
+    target_regimes: ["corpus-scope-legitimacy", "world-englishes-coverage"]
+    intensity: 0.55
+    pace_layer: culture
+    polity_scope: planetary
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - name: "Free digital reference substitution: Wikipedia, general web search, and increasingly
+      generative-AI summarisation offer free alternatives for the general-reference-lookup
+      function this machine's subscription paywall does not serve"
+    target_regimes: ["general-reference-lookup", "subscription-dictionary-model"]
+    intensity: 0.50
+    pace_layer: fashion
+    polity_scope: planetary
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+pressure_response: reform   # the machine has repeatedly reformed its own method (paper slips ->
+                            # electronic database -> continuous online revision) and its own
+                            # editorial standards (removing "erroneous"/prescriptive labels;
+                            # broadening World Englishes coverage under Burchfield and beyond)
+                            # rather than collapsing or being restructured externally
+transition_pathway: reconfiguration   # the underlying evidentiary-quotation logic persists while
+                                     # the surrounding technical and organizational configuration
+                                     # (patron, medium, method) has been repeatedly rebuilt — matches
+                                     # Wikipedia's own `transition_pathway: reconfiguration`
+geels_level: regime   # over 169 years this machine has constituted and repeatedly reformed the
+                      # entire regime of historical-principles English lexicography, not a single
+                      # localized niche innovation
+
+# ---- §3.6 cyclical / structural position ----
+tep_paradigm_primary: tep3_steel_electricity   # the machine's peak institutional formation
+                                               # (Murray's Scriptorium; the 1884-1928 fascicle
+                                               # publication) is concurrent with the steel-
+                                               # electricity TEP3 wave, matching Britannica's own
+                                               # identical periodization choice
+tep_paradigm_secondary: tep5_ict   # the OED2 computerization (1983-1989) and OED3 online
+                                  # continuous revision (2000-) adopt TEP5 ICT tools
+tep_paradigm_contested: true   # the machine spans the TEP3 -> TEP5 boundary
+tep_phase: maturity
+tep_period: deployment
+secular_cycle_phase: integrative   # unlike Britannica's own eventual disintegrative turn, this
+                                   # machine's evidentiary corpus has been continuously
+                                   # ACCUMULATING across all five phases (100,000 slips in 1860 ->
+                                   # 2,500,000 by 1880 -> 1,827,306 citations employed by 1928 ->
+                                   # 3,927,862 quotations by 2026) with no disintegrative reversal
+wallerstein_position_geographic: core   # Oxford/London, UK, throughout
+wallerstein_position_functional: core   # the definitive historical-principles reference machine
+                                        # for the English language, still globally authoritative
+                                        # within its specific scholarly niche
+dm_current: divergentism   # per B.12: the positive, no-pathology case, matching this card's own
+                           # `artifact_type_in_2026: live` diagnosis — unlike Britannica's
+                           # `intelligent_ghost`/postmodernity, this machine's editorial capacity
+                           # and its cultural-authority function are BOTH intact and active
+artifact_type_in_2026: live   # matches Wikipedia's own designation: continuously updated,
+                              # editorially active, no displacement of its specific
+                              # historical-principles-lexicography function
+
+# ---- §3.7 temporal ----
+t_emerge: 1755   # [CANON] Samuel Johnson's "A Dictionary of the English Language", published 15
+                # April 1755 — the standing reference this machine's own founders explicitly set
+                # out to replace ("to replace Johnson's Dictionary", per Murray's own biography
+                # above), and the deficient precedent Trench's 1857 paper diagnosed
+t_active_start: 1857   # [CANON] the Philological Society's Unregistered Words Committee (formed
+                       # June 1857) and Trench's diagnostic paper (read November 1857) — this
+                       # card's own dispatch brief's chosen start year. HONEST NOTE: the Society's
+                       # own FORMAL vote to adopt a comprehensive new dictionary did not come until
+                       # 7 January 1858 (per the Philological Society's own Wikipedia article,
+                       # pinned above) — a several-month gap between diagnosis and formal adoption,
+                       # carried here rather than silently smoothed, in the same spirit as this
+                       # session's own Toledo card's RAYMOND'S DATES discrepancy-handling. The
+                       # PUBLICATION machine (the first fascicle) does not begin until 1884, twenty-
+                       # seven years later — see B.2 DISCRIMINATION above for why this is still one
+                       # machine and not two.
+t_active_end: null   # [CANON] LIVE. OED3 continuous online revision is ongoing, not expected to
+                     # complete before 2037 per the dictionary's own Wikipedia article.
+
+# ---- §3.9 lineage ----
+successor_of: []
+preceded_by: []
+identity_lineage_id: null
+
+# ---- DeLanda / Latour per-machine indices ----
+delanda_territorialization: 0.55   # moderate: Oxford/OUP is a stable, named institutional home
+                                   # throughout, but the CONTENT is deliberately about the whole
+                                   # English-speaking world (explicitly broadened under Burchfield
+                                   # to "North America, Australia, New Zealand, South Africa, South
+                                   # Asia, and the Caribbean"), reducing territorialization below a
+                                   # purely national institution — matches Britannica's own 0.60
+                                   # for the identical reason at a slightly lower value given the
+                                   # even broader explicit World-Englishes remit
+delanda_coding: 0.88   # VERY HIGH: the historical-principles entry format (headword, pronunciation,
+                       # etymology, senses in strict chronological order of first attested use, each
+                       # backed by a dated, sourced illustrative quotation) is an extraordinarily
+                       # rigid, explicitly described rule-set, arguably even more formalized than
+                       # Britannica's own 0.82 expert-editorial grammar, since the OED's format
+                       # additionally requires an evidentiary CITATION for every claim rather than
+                       # resting on an authority's own say-so
+black_box_depth: 3   # volunteer reader (submits a slip/citation) -> sub-editor (selects and drafts
+                     # from accumulated evidence) -> chief editor (Murray, then Bradley/Craigie/
+                     # Onions in parallel, then Burchfield, then Simpson, then Proffitt) approves
+                     # the finished entry — one tier shallower than a fully hierarchical
+                     # institution, since the reader-to-entry path is short and, per OED3, the
+                     # reasoning behind a given entry (etymology notes, quotation selection) is
+                     # substantially more visible to the public than Britannica's own opaque
+                     # editorial-board deliberations
+purification_index: 0.85   # VERY HIGH: the machine's whole method is an explicit purification
+                           # apparatus — separating attested, dated, sourced usage from casual or
+                           # unverifiable claim — arguably even higher than Britannica's own 0.78
+                           # expert-authority model, since OED requires a documented CITATION for
+                           # every sense rather than resting on an authority's own credential; see
+                           # Baldwin's "national treasure" quote and the coupling_divergence tension
+                           # above for the documented tension this purification claim sits inside
+double_click_error: false   # the machine explicitly resists it via its evidentiary-citation
+                            # requirement — no sense is asserted without a dated, sourced quotation
+                            # demonstrating actual use
+opp_strength: 0.80   # HIGH and, unlike Britannica's collapsed 0.30, essentially UNCHALLENGED within
+                     # its specific niche (the definitive historical record of English usage) —
+                     # though narrower in reach than Britannica's own peak general-reference OPP,
+                     # since OED's subscription paywall and specialist/scholarly audience mean it is
+                     # not the OPP for GENERAL reference queries the way Wikipedia and Google now are
+proletarianization_risk: null   # field is LM-relevant per oq-6-14 patch; null for this MM card
+dynamics_model: hybrid   # the editorial-production process is systems-dynamics (SD) at the
+                         # institutional level (patron -> editor -> sub-editor pipeline); the
+                         # historical spread and recruitment of volunteer readers is better modeled
+                         # as agent-based (ABM); hybrid, matching Britannica's own identical choice
+
+# ---- state variables (card-level; representative of the machine's current, OED3-era state —
+#      contrast against the founding-era baseline in phase_snapshots below) ----
+state_variables:
+  - name: narrative_coherence
+    value: 0.68
+    unit: fraction
+    note: "MODERATE-HIGH: a genuinely shared evidentiary-historical-record standard across 169
+      years and four-then-many editors, but complicated by the documented prescriptive/
+      descriptive tension (see `description`) and by the honest internal inconsistency in the
+      OED's own Wikipedia article between 290,500 and 291,500 OED2 entries (see phase_snapshot 4
+      below) — a small but real coherence gap even within the pinned record."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-oed, *src-doi-gilliver2016]
+    wave_source: wave0-mm
+  - name: legibility_coverage
+    value: 0.55
+    unit: fraction
+    note: "MODERATE: a subscription paywall (GBP100/US$100 per year for an individual) caps direct
+      public reach far below Wikipedia's free-access model, though most subscribers are large
+      institutions (universities, libraries) extending effective reach to their patrons at no
+      individual cost."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-oed]
+    wave_source: wave0-mm
+  - name: mutual_intelligibility
+    value: 0.78
+    unit: fraction
+    note: "HIGH: the machine's own core output is precisely establishing, with dated evidence, what
+      a word has meant across seven centuries of English, directly serving the mutual-
+      intelligibility function this variable names."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-oed]
+    wave_source: wave0-mm
+  - name: fiat_progress_credibility
+    value: 0.60
+    unit: fraction
+    note: "MODERATE: a genuine Enlightenment-descended Progress narrative (comprehensively
+      documenting and completing the historical record of English) tempered by the documented
+      British-centredness and prescriptive-residue criticism (Roy Harris et al.) named in
+      `landscape_pressure` above."
+    canon_flag: '[EXTRAP]'
+    confidence: 0.45
+    sources: [*src-wiki-oed]
+    wave_source: wave0-mm
+  - name: opp_strength
+    value: 0.80
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-oed]
+    wave_source: wave1-latour
+  - name: gravitational_weight
+    value: 0.85
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-oed]
+    wave_source: wave9-atlas
+  - name: delanda_territorialization
+    value: 0.55
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources: [*src-wiki-oed]
+    wave_source: wave1-delanda
+  - name: delanda_coding
+    value: 0.88
+    unit: fraction
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.60
+    sources: [*src-wiki-oed, *src-doi-gilliver2016]
+    wave_source: wave1-delanda
+  - name: black_box_depth
+    value: 3
+    unit: count
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.50
+    sources: [*src-wiki-oed, *src-wiki-murray]
+    wave_source: wave1-bryant
+  - name: machine_lifespan
+    value: 169
+    unit: years
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources: [*src-wiki-oed, *src-wiki-philsoc]
+    wave_source: wave0-mm
+  - name: throughput_intensity_index
+    value: 0.82
+    unit: normalized_index
+    note: "Within-corpus ranking (NOT Chaisson's erg/s/g energy_rate_density — §9.4 split,
+      2026-09-10), authored by comparison with this session's named siblings: HIGHER than
+      machine:toledo-school-of-translators-1085's own 0.72, machine:panini-sanskrit-grammar-
+      class's own 0.70, and machine:bayt-al-hikma-abbasid-translation-832's own 0.68, because
+      this machine's documented evidentiary throughput (3,927,862 quotations, 520,779 entries as
+      of Jan 2026, sustained continuously for 169 years and STILL ACCELERATING under OED3's
+      quarterly online revision cadence) is an order of magnitude larger and more continuously
+      active than any of those three session-sibling translation/grammar machines, all of which
+      are either dead or (Pāṇini) far lower-throughput in absolute textual output."
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.55
+    sources: [*src-wiki-oed]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- inputs ----
+inputs:
+  - name: "Volunteer reader labour: unpaid contributors assigned particular books (later, any
+      accessible text) who copy or submit passages illustrating word usage as quotation slips or
+      citations"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "Volunteer readers would be assigned particular books, copying passages illustrating word usage onto quotation slips.", confidence: 0.85}
+  - name: "The prior and continuing printed (later also digital) corpus of English-language books,
+      periodicals, and newspapers, spanning Early Middle English (c.1150) onward, as the raw
+      evidentiary material volunteer and professional readers draw quotations from"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.80
+    sources:
+      - {author: "Oxford University Press", work: "History of the OED", url: "https://public.oed.com/history/", archive_url: "https://web.archive.org/web/20230530031925/https://public.oed.com/history/", retrieved: "2026-09-11", snapshot_sha256: "9f7b39097846b4a40f0845ad8b15c859702de9cacfb0ee4311490a19d18e9595", quoted_span: "The new dictionary was planned as a four-volume, 6,400-page work that would include all English language vocabulary from the Early Middle English period (1150 AD) onward, plus some earlier words if they had continued to be used into Middle English.", confidence: 0.80}
+  - name: "Oxford University Press institutional patronage and subsidy, sustained across every
+      phase despite the dictionary never itself being commercially profitable"
+    flow_type: capital
+    commodity: null   # [STUB-commodity-enum-gap]: cross-generational institutional-press subsidy
+                      # is not a market trade flow the Commodity enum has a member for
+    quantity: null
+    unit: null
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Oxford University Press", work: "History of the OED", url: "https://public.oed.com/history/", archive_url: "https://web.archive.org/web/20230530031925/https://public.oed.com/history/", retrieved: "2026-09-11", snapshot_sha256: "9f7b39097846b4a40f0845ad8b15c859702de9cacfb0ee4311490a19d18e9595", quoted_span: "At no period in its history has the Oxford English Dictionary been profitable commercially for Oxford University Press.", confidence: 0.85}
+  - name: "Trained professional lexicographer and philologist labour (Murray, Bradley, Craigie,
+      Onions, Burchfield, Simpson, Weiner, Proffitt and the sub-editorial staff beneath them)"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.82
+    sources:
+      - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "John Simpson was the first chief editor of the OED3. He retired in 2013 and was replaced by Michael Proffitt, who is the eighth chief editor of the dictionary.", confidence: 0.85}
+  - name: "Digital corpus-search and internet infrastructure (from the 1980s computerization
+      onward), enabling internet searches for evidence of current usage and email submission of
+      quotations"
+    flow_type: information
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources:
+      - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "Other important computer uses include internet searches for evidence of current usage and email submissions of quotations by readers and the general public.", confidence: 0.78}
+
+# ---- outputs ----
+outputs:
+  - name: "The dictionary text itself: entries giving headword, pronunciation, etymology, and
+      senses in historical order of first attested use, each backed by dated illustrative
+      quotations"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.90
+    sources:
+      - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "As a historical dictionary, the Oxford English Dictionary features entries in which the earliest ascertainable recorded sense of a word, whether current or obsolete, is presented first, and each additional sense is presented in historical order according to the date of its earliest ascertainable recorded use.", confidence: 0.88}
+  - name: "A historical-principles lexicographic FORMAT that has influenced numerous other
+      historical-dictionary projects"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "The format of the OED's entries has influenced numerous other historical lexicography projects.", confidence: 0.80}
+  - name: "An authoritative citation standard for English usage in scholarship, law, and public
+      life ('a national treasure')"
+    flow_type: semiotic
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.85
+    sources:
+      - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "British prime minister Stanley Baldwin described the OED as a \"national treasure\".", confidence: 0.82}
+  - name: "A derivative Oxford dictionary product line (Shorter Oxford, Concise Oxford, Pocket
+      Oxford) spun off from the OED corpus for non-scholarly audiences"
+    flow_type: information
+    delanda_flow: linguistic
+    is_flow: false
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    sources:
+      - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "The Shorter Oxford English Dictionary, originally started in 1902 and completed in 1933, is an abridgement of the full work that retains the historical focus", confidence: 0.78}
+
+target: >-
+  Compile and continuously maintain the definitive historical record of the English language:
+  every word's earliest ascertainable sense and its subsequent senses in chronological order,
+  each licensed not by an authority's own credential but by a dated, sourced illustrative
+  quotation drawn from volunteer and professional reading of the printed (and later digital)
+  record — a diagnosis-then-reading-programme-then-centralized-synthesis machine, not a
+  credentialing or licensing body (see DISTINCT FROM machine:panini-sanskrit-grammar-class above).
+
+# ---- intra-era couplings (MM <-> MM; both this card and every listed target are parent_machine:
+#      MM) ----
+couplings:
+  - id: coupling:oed-parallel-class-britannica
+    target_id: machine:encyclopaedia-britannica-1768   # ON DISK; MM; t_active [1768, null] —
+                                                        # confirmed via gate_cards.py --targets
+    kind: parallel_class   # resemblance during genuine, extended co-liveness (1857-present)
+                           # without one machine depending on or extracting from the other — both
+                           # are MM-Day Cluster-G information-reference machines, but built by
+                           # different mechanisms (commissioned-expert vs. evidentiary-crowd); see
+                           # DISTINCT FROM machine:encyclopaedia-britannica-1768 above
+    strength: 0.55
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    causal_kind: associational
+    temporal_window: [1857, null]   # family-1 concurrent kind; two-sided check: max(1857,1768)
+                                    # =1857 <= 1857; min(null,null)=open >= 1857. Window opens at
+                                    # this card's own birth since both machines are alive
+                                    # throughout its full run.
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:oed-relies-on-expertise-from-humboldtian-university
+    target_id: machine:post-humboldtian-research-university-1810   # ON DISK; MM; t_active [1810, null]
+    kind: relies_on_expertise_from   # inverse-named, self-evident direction (matches
+                                     # encyclopaedia-britannica-1768's own identical coupling kind
+                                     # to the same target); Coleridge's own Balliol College, Oxford
+                                     # training (double first, Classics and Mathematics) is this
+                                     # machine's earliest documented instance, and university-
+                                     # credentialed philologists (Bradley moved to Oxford 1896;
+                                     # Craigie a professor at Oxford then Chicago) staff every
+                                     # subsequent phase; OUP itself is, per its own Wikipedia
+                                     # description, "a University of Oxford publishing house"
+    strength: 0.70
+    canon_flag: '[CANON]'
+    confidence: 0.78
+    causal_kind: structural
+    temporal_window: [1857, null]   # family-1 concurrent kind; two-sided check: max(1857,1810)
+                                    # =1857 <= 1857; min(null,null)=open >= 1857. Coleridge's own
+                                    # Oxford training predates even the 1879 OUP contract, so the
+                                    # window opens at this card's own birth.
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+  - id: coupling:oed-substrate-provision-newspaper-broadcast
+    target_id: machine:info-substrate-newspaper-broadcast-1830   # ON DISK; MM; t_active [1830, null] —
+                                                                  # confirmed STILL FUNCTIONAL (not
+                                                                  # DEAD), unlike info-substrate-
+                                                                  # print-gutenberg-1450 (ended
+                                                                  # 1830, before this card's own
+                                                                  # 1857 start — the same re-
+                                                                  # pointing wikipedia-2001's own
+                                                                  # card documents for the identical
+                                                                  # reason)
+    kind: substrate_provision   # the ever-growing corpus of printed (and broadcast-adjacent)
+                                # English-language books, periodicals, and newspapers is genuine,
+                                # STILL-FUNCTIONAL foundational substrate this machine's reading
+                                # programme processes for evidentiary quotations — matches
+                                # wikipedia-2001's own identical coupling to the identical target
+    relation_direction: target_to_source   # §B.3.2: the ACTIVE party for substrate_provision is
+                                           # the PROVIDER — here the TARGET (the print/newspaper
+                                           # substrate) is the provider, so target_to_source
+    strength: 0.55
+    canon_flag: '[CANON-framing; EXTRAP-threshold]'
+    confidence: 0.65
+    causal_kind: structural
+    temporal_window: [1857, null]   # family-1 concurrent kind; two-sided check: max(1857,1830)
+                                    # =1857 <= 1857; min(null,null)=open >= 1857.
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- cross-era couplings (MM -> DM; this card's parent_machine is MM, which carries no
+#      cross-era floor per guide §B.3 — but this is the one edge the whole card exists to argue) ----
+cross_era_couplings:
+  - id: cross_era_coupling:oed-structural-homology-wikipedia
+    target_id: machine:wikipedia-2001   # ON DISK; DM; t_active [2001, null] — confirmed via
+                                        # gate_cards.py --targets
+    kind: structural_homology   # family 2c, non-interacting: BOTH machines solved the same
+                                # throughput problem (a reference work at a scale no single paid
+                                # team could achieve) by routing UNPAID, DISTRIBUTED contribution
+                                # into a finished text, without one machine drawing design lessons
+                                # from the other — no source this session fetched documents any
+                                # transmission from this machine to Wikipedia's own design (see
+                                # THE OED-WIKIPEDIA QUESTION in `description` for the full
+                                # argument). EXEMPT from the two-sided co-liveness check (guide
+                                # §B.3.1); the window below marks the span over which the
+                                # resemblance is asserted (from Wikipedia's own founding), not a
+                                # period the two machines interacted — though in this case, unlike
+                                # most structural_homology edges, both machines happen to be
+                                # genuinely co-live throughout that entire span anyway.
+    path_type: semiotic   # the resemblance is in how meaning/reference is produced and
+                          # legitimated (distributed evidentiary throughput), not a physical or
+                          # technological dependency
+    temporal_window: [2001, null]   # the span over which the resemblance is asserted, from
+                                    # Wikipedia's own founding (the later of the two terms) onward
+    strength: 0.45
+    confidence: 0.55
+    observable_signal: >-
+      Both machines are cited, independently and repeatedly in the secondary literature and
+      popular press, as landmark cases of unpaid, distributed, at-scale contribution producing a
+      reference work no single paid team could match; both explicitly require dated/sourced
+      evidence for their claims (OED's illustrative quotations; Wikipedia's verifiability policy).
+      The resemblance is real but bounded: this machine's volunteers only ever submit evidence to
+      a centralized editorial gate (Coleridge, Furnivall, Murray, then a chief editor) that alone
+      decides what an entry says, while Wikipedia's contributors publish directly with no
+      equivalent gate — the DISTINCT FROM machine:wikipedia-2001 banner above states this
+      difference explicitly, which is exactly why the coupling below is `structural_homology`
+      (same construction, no interaction) and not `adapted_inheritance` (which would require a
+      documented transmission neither this card's eleven pinned sources nor Wikipedia's own
+      founding accounts supply).
+    programmer_machine_id: null   # non-interacting kind; neither machine programs the other's
+                                  # output flows
+    canon_flag: '[CANON-framing; EXTRAP-strength]'
+    causal_kind: associational
+    wave_source: session-3ai-1.7.l
+
+# ---- phase snapshots (5, per this card's own dispatch brief) ----
+phase_snapshots:
+  - id: snapshot-oed-reading-programme-false-starts-1857-1879
+    era: MM
+    phase: dawn
+    year_range: [1857, 1879]
+    year_uncertainty: 1
+    regime: complex   # genuinely disorganized in this phase: lost slips, disengaged volunteers,
+                      # two changes of editor, no publisher contract yet
+    state_variables:
+      - {name: narrative_coherence, value: 0.15, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.40, sources: [*src-wiki-oed], wave_source: wave0-mm, note: "No unified editorial standard yet; Furnivall's own volunteers made 'inconsistent and arbitrary selections' per the pinned source."}
+      - {name: legibility_coverage, value: 0.03, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.35, sources: [*src-wiki-coleridge], wave_source: wave0-mm, note: "Coleridge's 100,000 slips remained unpublished; no publication reached readers in this phase."}
+      - {name: mutual_intelligibility, value: 0.10, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.35, sources: [*src-wiki-oed], wave_source: wave0-mm}
+    throughputs:
+      - name: "Unregistered Words Committee formed (June 1857); Trench's paper 'On Some
+          Deficiencies in our English Dictionaries' delivered November 1857, diagnosing seven
+          shortcomings of existing dictionaries; Society formally adopts a comprehensive new
+          dictionary 7 January 1858"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1857
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Philological Society", url: "https://en.wikipedia.org/wiki/Philological_Society", oldid: 1361846118, retrieved: "2026-09-11", snapshot_sha256: "3182ead4862e78e3043ac48500573f592f88b4ce6406e6148b26df587a27299c", quoted_span: "This proposal, issued by Richard Chenevix Trench, Herbert Coleridge, and Frederick Furnivall, members of the Unregistered Words Committee, and an article by Trench, entitled On Some Deficiencies in our English Dictionaries, eventually led the Society to formally adopt the idea of creating a comprehensive new dictionary on 7 January 1858.", confidence: 0.82}
+      - name: "Herbert Coleridge appointed first editor; arrays 100,000 quotation slips in a
+          54 pigeon-hole grid; dies of tuberculosis, aged 30, April 1861"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1860
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "He arrayed 100,000 quotation slips in a 54 pigeon-hole grid.", confidence: 0.85}
+      - name: "Furnivall's editorship (1861-1879): recruits 800+ volunteers, many slips
+          misplaced, founds Early English Text Society (1864) and Chaucer Society (1868) as a
+          source-text workaround; hands nearly two tons of quotation slips to Murray"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1878
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "Furnivall handed over nearly two tons of quotation slips and other materials to his successor.", confidence: 0.85}
+    coupling_strengths: {}
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.65
+    sources: [*src-wiki-oed, *src-wiki-philsoc, *src-wiki-coleridge, *src-wiki-furnivall]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-oed-murray-oup-fascicle-publication-1879-1928
+    era: MM
+    phase: day
+    year_range: [1879, 1928]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - {name: narrative_coherence, value: 0.55, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-murray], wave_source: wave0-mm, note: "Murray's historical-principles method unifies the standard, though four editors working in parallel (Murray, Bradley, Craigie, Onions) introduce some documented variance."}
+      - {name: legibility_coverage, value: 0.30, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [*src-wiki-oed], wave_source: wave0-mm, note: "First fascicle sold only 4,000 copies (1884); reach grows across the 44-year publication run but remains a scholarly/library audience, not a mass one."}
+      - {name: opp_strength, value: 0.55, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.45, sources: [*src-wiki-oed], wave_source: wave1-latour}
+      - {name: fiat_progress_credibility, value: 0.75, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [*src-oup-history, *src-wiki-murray], wave_source: wave0-mm}
+      - {name: gravitational_weight, value: 0.55, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [*src-wiki-murray], wave_source: wave9-atlas}
+    throughputs:
+      - name: "First fascicle published 1 February 1884 (A-Ant, 352 pages, 12s 6d, 4,000 copies
+          sold); 1,000 slips/day arriving at the Scriptorium, 2,500,000 by 1880"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 352
+        unit: pages
+        year: 1884
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "The first dictionary fascicle was published on 1 February 1884—twenty-three years after Coleridge's sample pages.", confidence: 0.85}
+      - name: "W. C. Minor's contributions from Broadmoor Asylum come to Murray's attention;
+          Murray visits Minor January 1891 and, by 1899, credits him among the most prolific
+          readers"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1891
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "William Chester Minor", url: "https://en.wikipedia.org/wiki/William_Chester_Minor", oldid: 1372512386, retrieved: "2026-09-11", snapshot_sha256: "50351c6dc90586f64cde0fc6ee5eae6d0eec47f880ab3957f907199303654dc3", quoted_span: "While incarcerated, Minor became an important contributor to the Oxford English Dictionary. He was one of the project's most effective volunteers, reading through his large personal library of antiquarian books and compiling quotations that illustrated how particular words were used.", confidence: 0.82}
+      - name: "Completion: 125th and last fascicle (Wise-W) published 19 April 1928; full
+          dictionary in 10 (later reissued as 12) bound volumes, 414,825 words defined, 1,827,306
+          citations employed"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 1827306
+        unit: quotations
+        year: 1928
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "James Murray (lexicographer)", url: "https://en.wikipedia.org/wiki/James_Murray_(lexicographer)", oldid: 1371730776, retrieved: "2026-09-11", snapshot_sha256: "b567928b3be1e44cbe8cb9346c80bfb31b9ad35968b53d903e1894d17dd91ca3", quoted_span: "In fact, when the final results were published in 1928, it ran to twelve volumes, with 414,825 words defined and 1,827,306 citations employed to illustrate their meanings.", confidence: 0.85}
+    coupling_strengths:
+      coupling:oed-relies-on-expertise-from-humboldtian-university: 0.65
+      coupling:oed-parallel-class-britannica: 0.50
+    class_agency_delta:
+      Volunteer-Reader-vs-Editorial-Staff: -0.15   # editorial control concentrates in Murray and
+                                                    # the three co-editors as the project
+                                                    # professionalizes; individual volunteers'
+                                                    # relative agency over what ships declines even
+                                                    # as their aggregate evidentiary contribution
+                                                    # (millions of slips) grows
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.72
+    sources: [*src-wiki-oed, *src-wiki-murray, *src-wiki-minor, *src-oup-history]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-oed-supplements-1933-1986
+    era: MM
+    phase: day
+    year_range: [1933, 1986]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - {name: narrative_coherence, value: 0.62, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-oed], wave_source: wave0-mm}
+      - {name: legibility_coverage, value: 0.50, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-oed], wave_source: wave0-mm}
+      - {name: opp_strength, value: 0.68, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.48, sources: [*src-wiki-oed], wave_source: wave1-latour}
+      - {name: gravitational_weight, value: 0.62, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.50, sources: [*src-wiki-oed], wave_source: wave9-atlas}
+    throughputs:
+      - name: "1933: one-volume Supplement published (Craigie/Onions); original fascicles
+          reissued bound in 12 volumes under the now-official title 'The Oxford English
+          Dictionary'; bondmaid accidentally omitted from the original edition when its slips
+          were misplaced, corrected here"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1933
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "The supplement included at least one word (bondmaid) accidentally omitted when its slips were misplaced", confidence: 0.82}
+      - name: "Robert Burchfield hired 1957 to edit a new four-volume Supplement, re-establishing
+          the lapsed volunteer-reader network; published in four volumes, 1972/1976/1982/1986,
+          after 29 years against a 7-year original estimate"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 4
+        unit: volumes
+        year: 1972
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Robert Burchfield", url: "https://en.wikipedia.org/wiki/Robert_Burchfield", oldid: 1365937732, retrieved: "2026-09-11", snapshot_sha256: "4bf3c80d43e7ff5e26316db10afa8835791a1889883e024468fea93e0dcb63c2", quoted_span: "He re-established the network of volunteer readers sending in records of words that had helped to create the original OED but had been allowed to fall away.", confidence: 0.85}
+      - name: "2012 (retrospective on this phase): Sarah Ogilvie's analysis finds Burchfield's
+          Supplement removed a disproportionate share (est. 17%) of foreign loan words and
+          regional-English entries from the 1933 Supplement it incorporated"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1986
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "In 2012, an analysis by lexicographer Sarah Ogilvie revealed that many of these entries were foreign loan words, despite Burchfield's claim that he included more such words.", confidence: 0.78}
+    coupling_strengths:
+      coupling:oed-parallel-class-britannica: 0.55
+      coupling:oed-substrate-provision-newspaper-broadcast: 0.50
+    class_agency_delta:
+      Burchfield-Editorial-Discretion: 0.30   # a single chief editor's own documented, contested
+                                              # discretionary removals (the loanword-removal
+                                              # finding) visibly shape the corpus in this phase
+    pace_layer_mismatch_stress: false
+    canon_flag: '[CANON]'
+    confidence: 0.70
+    sources: [*src-wiki-oed, *src-wiki-burchfield]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-oed-oed2-electronic-conversion-1989-2000
+    era: MM
+    phase: day
+    year_range: [1989, 2000]
+    year_uncertainty: 1
+    regime: complex
+    state_variables:
+      - {name: narrative_coherence, value: 0.70, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-oed], wave_source: wave0-mm, note: "Integration of the first edition and all Supplements into one text (OED2) measurably raised internal consistency versus the 1933-1986 phase's separately-published Supplements."}
+      - {name: legibility_coverage, value: 0.62, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [*src-wiki-oed], wave_source: wave0-mm}
+      - {name: opp_strength, value: 0.75, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [*src-wiki-oed], wave_source: wave1-latour}
+      - {name: delanda_coding, value: 0.85, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-oed], wave_source: wave1-delanda, note: "SGML structural tagging (headword, pronunciation, etymology, sense, quotation) formalized the same entry grammar into an explicit, machine-readable rule-set."}
+      - {name: gravitational_weight, value: 0.72, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.52, sources: [*src-wiki-oed], wave_source: wave9-atlas}
+    throughputs:
+      - name: "New Oxford English Dictionary Project formed (1983-1984); $13.5 million
+          computerization over five years; text re-keyed and SGML-tagged"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 13500000
+        unit: usd
+        year: 1985
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Oxford University Press", work: "History of the OED", url: "https://public.oed.com/history/", archive_url: "https://web.archive.org/web/20230530031925/https://public.oed.com/history/", retrieved: "2026-09-11", snapshot_sha256: "9f7b39097846b4a40f0845ad8b15c859702de9cacfb0ee4311490a19d18e9595", quoted_span: "By spending $13.5 million over five years in the most adventurous computerization project seen in the publishing industry at that time.", confidence: 0.85}
+      - name: "OED2 published 30 March 1989: 20 volumes. NOTE ON AN INTERNAL SOURCE
+          INCONSISTENCY, carried honestly rather than reconciled: the same pinned Wikipedia
+          article states both '291,500 entries in 21,730 pages' (Entries and relative size
+          section) and '290,500 entries... 21,730 pages' (History section) for OED2 -- a 1,000-
+          entry discrepancy within one source, not resolved here"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 21730
+        unit: pages
+        year: 1989
+        is_flow: false
+        canon_flag: '[CANON-framing; EXTRAP-threshold]'
+        confidence: 0.75
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "The word \"new\" was again dropped from the name, and the OED2 was published on paper in 20 volumes in March 1989, with 21,730 pages, 290,500 entries, and 59 million words of text.", confidence: 0.80}
+      - name: "CD-ROM edition of OED2 published 1992, later revised (v3.0, 2002; v4.0, 2009)"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 1992
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.80
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "Once the dictionary was digitized and online, it was also available to be published on CD-ROM. The text of the first edition was made available in 1987.", confidence: 0.78}
+    coupling_strengths:
+      coupling:oed-relies-on-expertise-from-humboldtian-university: 0.72
+    pace_layer_mismatch_stress: true   # a century-old print reference apparatus computerized
+                                      # under an infrastructure-pace-layer technology shift
+                                      # (SGML, database systems) faster than its own
+                                      # culture-pace editorial tradition had ever changed before
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.55
+      collapse: 0.05
+      disciplined: 0.20
+      transformation: 0.20
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources: [*src-wiki-oed, *src-oup-history]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+  - id: snapshot-oed-oed3-online-continuous-revision-2000-2026
+    era: MM
+    phase: dusk
+    year_range: [2000, 2026]
+    year_uncertainty: 0
+    regime: complex
+    state_variables:
+      - {name: narrative_coherence, value: 0.68, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-oed], wave_source: wave0-mm}
+      - {name: legibility_coverage, value: 0.55, unit: fraction, canon_flag: '[EXTRAP]', confidence: 0.50, sources: [*src-wiki-oed], wave_source: wave0-mm, note: "Subscription paywall caps direct individual reach even as institutional-subscriber access broadens; By April 2014 the site was 'receiving over two million visits per month' per the pinned source."}
+      - {name: opp_strength, value: 0.80, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-oed], wave_source: wave1-latour}
+      - {name: mutual_intelligibility, value: 0.80, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-oed], wave_source: wave0-mm}
+      - {name: gravitational_weight, value: 0.85, unit: fraction, canon_flag: '[CANON-framing; EXTRAP-threshold]', confidence: 0.55, sources: [*src-wiki-oed], wave_source: wave9-atlas}
+    throughputs:
+      - name: "OED Online launches 14 March 2000 to subscribers; revision begins at letter M and
+          proceeds continuously thereafter"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 2000
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "On 14 March 2000, the Oxford English Dictionary Online (OED Online) became available to subscribers.", confidence: 0.85}
+      - name: "John Simpson (first OED3 chief editor) retires 2013; Michael Proffitt becomes
+          eighth chief editor; 'Pasadena' XML editorial system in use since June 2005"
+        flow_type: information
+        delanda_flow: linguistic
+        commodity: null
+        quantity: null
+        unit: null
+        year: 2013
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.82
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "John Simpson was the first chief editor of the OED3. He retired in 2013 and was replaced by Michael Proffitt, who is the eighth chief editor of the dictionary.", confidence: 0.85}
+      - name: "As of January 2026: 520,779 entries, 888,251 meanings, 3,927,862 quotations,
+          821,712 thesaurus entries; ~200,000 reader-submitted quotations per year"
+        flow_type: semiotic
+        delanda_flow: linguistic
+        commodity: null
+        quantity: 3927862
+        unit: quotations
+        year: 2026
+        is_flow: false
+        canon_flag: '[CANON]'
+        confidence: 0.85
+        sources:
+          - {author: "Wikipedia contributors", work: "Oxford English Dictionary", url: "https://en.wikipedia.org/wiki/Oxford_English_Dictionary", oldid: 1372869225, retrieved: "2026-09-11", snapshot_sha256: "3982a5e9d0309a87de8db102e9d89ef8665dbc5ba1132cb63e9bbe8b0a8f3609", quoted_span: "As of January 2026, the Oxford English Dictionary contained 520,779 entries, 888,251 meanings, 3,927,862 quotations, and 821,712 thesaurus entries.", confidence: 0.85}
+    coupling_strengths:
+      coupling:oed-parallel-class-britannica: 0.50
+      coupling:oed-substrate-provision-newspaper-broadcast: 0.55
+    class_agency_delta:
+      Professional-Editorial-Staff-vs-Public-Volunteer-Submitters: 0.20   # the ~200,000/year
+                                                                          # public submissions
+                                                                          # remain evidentiary
+                                                                          # input only; professional
+                                                                          # OED3 staff retain
+                                                                          # editorial agency over
+                                                                          # what ships, per the
+                                                                          # zombie_load_bearing
+                                                                          # tension above
+    pace_layer_mismatch_stress: true   # continuous quarterly online revision (a fashion/
+                                      # infrastructure-pace cadence) against a subscription/
+                                      # institutional-access commercial model (commerce-pace) that
+                                      # has never itself been profitable
+    regime_fragility_counter: 2
+    archetype_distribution:
+      continuation: 0.60
+      collapse: 0.05
+      disciplined: 0.15
+      transformation: 0.20
+    signposts:
+      - "oed3_revision_completion_target_2037"
+      - "reader_submission_volume_vs_professional_corpus_research_ratio_undisclosed"
+    canon_flag: '[CANON]'
+    confidence: 0.75
+    sources: [*src-wiki-oed]
+    wave_source: wave9-atlas-mm-cluster-knowledge-epistemic-infrastructure
+
+# ---- notable instances ----
+notable_instances:
+  - instance_id: null
+    name: "Richard Chenevix Trench, Dean of Westminster, diagnostician and founding figure"
+    t_active_start: 1857
+    t_active_end: 1858
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Delivered "On Some Deficiencies in our English Dictionaries" before the Philological
+      Society, November 1857, diagnosing seven shortcomings of existing English dictionaries;
+      withdrew from active project leadership on his appointment as Dean of Westminster, but his
+      paper is independently credited as giving "the first impulse to the great Oxford English
+      Dictionary." Envisioned "an entirely new Dictionary; no patch upon old garments, but a new
+      garment throughout."
+  - instance_id: null
+    name: "Herbert Coleridge, first editor, 1830-1861"
+    t_active_start: 1859
+    t_active_end: 1861
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Grandson of Samuel Taylor Coleridge; double first in Classics and Mathematics, Balliol
+      College, Oxford. Built the first sorting apparatus (100,000 slips, 54 pigeon-holes) and
+      published the first sample pages, May 1860. Died of tuberculosis, aged 30, April 1861,
+      before any fascicle was published.
+  - instance_id: null
+    name: "Frederick James Furnivall, second editor, 1825-1910"
+    t_active_start: 1861
+    t_active_end: 1879
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Enthusiastic but, per his own successor's later account, "temperamentally ill-suited" to
+      sustained editorial discipline; many slips were misplaced and volunteer engagement lapsed.
+      Founded the Early English Text Society (1864) and Chaucer Society (1868) to supply source
+      texts. Recruited Murray as his own successor and handed over "nearly two tons" of
+      accumulated quotation slips.
+  - instance_id: null
+    name: "Sir James Murray, editor 1879-1915, principal architect of the historical-principles
+      method"
+    t_active_start: 1879
+    t_active_end: 1915
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Built the corrugated-iron "Scriptorium" (first at Mill Hill, then at 78 Banbury Road,
+      Oxford); received up to 1,000 slips a day (2,500,000 by 1880). Edited words starting with
+      A-D, H-K, O-P, and T -- nearly half the finished dictionary -- before his death in 1915,
+      thirteen years before completion. Knighted 1908.
+  - instance_id: null
+    name: "William Chester Minor, volunteer contributor, 1834-1920"
+    t_active_start: 1872
+    t_active_end: 1910
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: periphery
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      American army surgeon confined to Broadmoor Asylum for the Criminally Insane from 1872;
+      became, per Murray's own 1899 assessment, one of the project's most prolific volunteer
+      readers ("we could easily illustrate the last four centuries from his quotations alone").
+      Deported to the United States in 1910 on the order of Home Secretary Winston Churchill. His
+      story is the subject of Simon Winchester's 1998 trade book and its 2019 film adaptation, cited
+      separately and unpinned above; every factual claim about him on this card rests on his own
+      and Murray's independently pinned Wikipedia biographies.
+  - instance_id: null
+    name: "Robert Burchfield, Editor of the Supplement, 1923-2004"
+    t_active_start: 1957
+    t_active_end: 1986
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: historical
+    notes: >-
+      Hired 1957; re-established the lapsed volunteer-reader network and broadened coverage to
+      North American, Australian, New Zealand, South African, South Asian, and Caribbean English.
+      A 2012 analysis by Sarah Ogilvie found his supplement had disproportionately removed foreign
+      loan words present in the 1933 supplement it incorporated -- a documented, contested
+      editorial-discretion episode.
+  - instance_id: null
+    name: "John Simpson and Michael Proffitt, OED3 chief editors, 2000-present"
+    t_active_start: 2000
+    t_active_end: null
+    wallerstein_position_geographic: core
+    wallerstein_position_functional: core
+    motor: pull
+    artifact_type_in_2026: live
+    notes: >-
+      Simpson served as the first chief editor of the OED3 continuous-revision project (launched
+      2000), retiring in 2013; Proffitt, the eighth chief editor overall, has led the project since.
+      Presides over a professional editorial staff processing roughly 200,000 reader-submitted
+      quotations a year alongside internet-corpus research, within the Pasadena XML editorial
+      system in use since 2005.
+
+# ---- tool-set generations ----
+tool_set_generations:
+  - generation_id: tools-oed-1857-1879-pigeonholes-committee
+    year_range: [1857, 1879]
+    era: MM
+    tools:
+      - "Unregistered Words Committee proposal and Trench's diagnostic paper (1857)"
+      - "Coleridge's 54-pigeon-hole quotation-slip grid (from 1860)"
+      - "Volunteer postal correspondence: readers assigned books, mailing slips to the editor"
+      - "Furnivall's Early English Text Society (1864) and Chaucer Society (1868) as source-text
+        infrastructure"
+    notes: >-
+      Pre-institutional, pre-publisher phase: no OUP contract, no fixed sorting building, two
+      changes of editor, and documented volunteer attrition and slip loss.
+  - generation_id: tools-oed-1879-1928-scriptorium-fascicle
+    year_range: [1879, 1928]
+    era: MM
+    tools:
+      - "Murray's corrugated-iron Scriptorium (Mill Hill, then Banbury Road, Oxford), 1,029
+        pigeon-holes"
+      - "Historical-principles entry method: headword, pronunciation, etymology, senses in
+        chronological order of first attested use, each with dated illustrative quotations"
+      - "Fascicle serial publication (quarterly instalments from 1895)"
+      - "Four-editor parallel production (Murray, Bradley, Craigie, Onions) after 1888/1896/1901/1914"
+    notes: >-
+      The founding historical-principles method, print-and-postal-slip era; completed 19 April
+      1928, forty-nine years after the OUP contract against a ten-year original estimate.
+  - generation_id: tools-oed-1933-1986-supplements
+    year_range: [1933, 1986]
+    era: MM
+    tools:
+      - "1933 one-volume Supplement (Craigie/Onions) plus 12-volume reissue under the formalized
+        title 'The Oxford English Dictionary'"
+      - "Burchfield's re-established volunteer-reader network (from 1957)"
+      - "Four-volume second Supplement (1972/1976/1982/1986), broadened World Englishes coverage"
+    notes: >-
+      Post-completion maintenance-and-extension generation; demonstrates that the reading
+      programme is a recurring machine state rather than a one-off 1857-1928 episode (see B.2
+      DISCRIMINATION in `description`).
+  - generation_id: tools-oed-1989-2000-oed2-electronic-conversion
+    year_range: [1989, 2000]
+    era: MM
+    tools:
+      - "New Oxford English Dictionary Project (est. 1983-1984): SGML markup, bespoke
+        pre-processing and editing software"
+      - "International Computaprint Corporation re-keying; IBM UK hardware/software; University
+        of Waterloo database design (LEXX/OEDIPUS editing system)"
+      - "CD-ROM distribution (1992 onward)"
+    notes: >-
+      $13.5 million, five-year computerization integrating the first edition and all Supplements
+      into one text (OED2, 1989, 20 volumes) and converting the whole corpus to an electronic,
+      taggable database for the first time.
+  - generation_id: tools-oed-2000-2026-oed3-online-continuous-revision
+    year_range: [2000, 2026]
+    era: MM
+    tools:
+      - "OED Online subscription platform (launched 14 March 2000), quarterly continuous revision"
+      - "'Pasadena' XML editorial system (in use since June 2005)"
+      - "Internet corpus search plus email/online reader-quotation submission (~200,000/year)"
+      - "Wordhunt (2005) public antedating appeal, reported via BBC's Balderdash and Piffle"
+    notes: >-
+      The same evidentiary-quotation grammar re-implemented as a continuously-updated online
+      database; a professional chief-editor-led staff (Simpson, then Proffitt) synthesizes public
+      submissions and internet-corpus research into revised entries, targeting completion by 2037.
