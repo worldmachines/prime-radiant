@@ -19,15 +19,28 @@ No push, no merge, no touching main.
   3 banners, 4 tensions, 5 phase_snapshots. gate 0 hard / 0 soft. Supervisor made the author
   WITHDRAW a `parasitic_extraction` edge to meta-social-media-platform-2004 (older-extracts-newer
   polarity + attribution gap) into DECLINED prose before commit.
-- Corpus now **486**. `bootstrap_aliases.py` no drift; `test_ingest_e2e` + `test_slugify_properties`
-  19 passed after each card; all hooks Passed on both commits, none bypassed.
+- **Card 3/5 committed `44ce4f7`** — `mossad-aman-shin-bet-israeli-intelligence-class` (MM class,
+  1948–live, 1462 lines). 16/16 works pinned, 24/24 spans, 3 intra + 2 cross couplings, 4 banner
+  mentions, 4 tensions, 5 phase_snapshots. gate 0 hard / 0 soft. `--verify` caught a FABRICATED
+  Eli Cohen quoted_span the author had written from memory; rewritten from a freshly pinned source.
+- **Card 4/5 committed `7aa28cb`** — `isi-pakistani-intelligence-1948` (MM instance, 1948–live,
+  1311 lines). 18/18 works pinned, 17/17 spans, 4 intra + 1 cross couplings, 4 banner mentions,
+  4 tensions, 5 phase_snapshots. gate 0 hard / 0 soft. Supervisor sent it back once: it first
+  carried only 2 couplings against its siblings' 5–6, and three more were added on the second pass
+  (madrasah recruitment channel, `opposes` the KGB over the Soviet-Afghan war, and the
+  constituted-yet-superseding relation to the Westphalian state).
+- Corpus now **488**. `bootstrap_aliases.py` no drift; `test_ingest_e2e` + `test_slugify_properties`
+  19 passed after every card; all hooks Passed on all four commits, **none bypassed**.
+- **Mirror-image pins handed from the ISI author to the RAW author** (reuse by sha, never re-fetch):
+  India–Pakistan war of 1965 `3ca4adbd…91c`; Bangladesh Liberation War `db5f7f55…724`;
+  Kashmir conflict `cfb28331…242`; Kargil War `e7763bf2…5f5`; Soviet–Afghan War `53abbf23…980`.
 
 ## 3. IN PROGRESS
 
-- **Wave 2 dispatched** (2 concurrent Sonnet authors via the Agent tool, `model: sonnet`, no
-  worktree isolation, writing into this worktree):
-  - `machine:mossad-aman-shin-bet-israeli-intelligence-class` -> `data/01_raw/cards/mossad-aman-shin-bet-israeli-intelligence-class.yaml`
-  - `machine:isi-pakistani-intelligence-1948` -> `data/01_raw/cards/isi-pakistani-intelligence-1948.yaml`
+- **Wave 3 dispatched — the LAST card**: `machine:raw-india-research-analysis-1968` ->
+  `data/01_raw/cards/raw-india-research-analysis-1968.yaml` (one Sonnet author, no worktree
+  isolation, writing into this worktree). It has the five shared ISI pins and the ISI card's
+  final coupling list so the mirror pair is complementary rather than duplicative.
 - Authors do NOT commit; the supervisor gates and commits each card as it lands.
 - On resume after a kill: a card file present but uncommitted must be gated and committed; a card
   file absent must be re-dispatched FRESH (never trust a dead author's partial draft). Orphan
