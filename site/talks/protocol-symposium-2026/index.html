@@ -422,7 +422,440 @@ body.editing [contenteditable="true"]{outline:1px dashed rgba(240,194,79,.6);out
 <main class="deck-stage" id="deckStage">
 <canvas id="field" width="1920" height="1080" aria-hidden="true"></canvas>
 
-<section class="slide revised intro" data-section="The Prime Radiant · Aneesh Sathe" aria-label="Slide 1: We need to understand how the future could take shape"><div class="wrap"><div class="kicker">The Prime Radiant · Aneesh Sathe</div><h2>We need to understand <em>how the future could take shape</em></h2><div class="body"><div class="opening-layout"><div class="premises"><div class="argument " data-point="1"><span class="point-num">01</span><div><h3>We prepare for change</h3><p>Stories and forecasts help us decide what to do.</p></div></div><div class="argument " data-point="2"><span class="point-num">02</span><div><h3>The world responds</h3><p>Universities, markets, and governments depend on one another. People change their plans.</p></div></div></div><div class="big-question" data-point="3"><span class="point-num">03 · The question</span><p>What might emerge—<br>and what should<br>we <em>build?</em></p></div></div></div></div><div class="foot"><span>Prime Radiant · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">1:30 · Situation, complication and question. Begin with the human need to anticipate change. The future includes institutions such as universities, markets, courts and public services, not just individual events. Ingold distinguishes anticipation—attending and responding to a world still taking shape—from prediction. Here, prophecy means a specific imagined future that directs attention toward a possibility; this is our use of the term, not Ingold’s endorsement of a causal model. Source: Ingold (2023), https://doi.org/10.1177/07916035221088546.</aside></section>
+<style>
+/* Current talk outline: a deliberately spare 15-slide treatment. */
+.simpledeck .wrap{padding:92px 110px 100px;gap:26px}
+.simpledeck h2{font-size:70px;max-width:1600px}
+.simpledeck .body{justify-content:center;gap:34px}
+.simpledeck .lede{font-size:34px;max-width:1350px}
+.simpledeck .simple-lead{font:300 62px/1.18 var(--font-display);max-width:1460px}
+.simpledeck .simple-lead em,.simpledeck .simple-quote em{color:var(--gold)}
+.simple-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;max-width:1550px}
+.simple-grid.two{grid-template-columns:repeat(2,1fr)}
+.simple-block{border-top:1px solid var(--line-strong);padding-top:22px}
+.staged-columns{align-items:start}
+.staged-columns .simple-block{transition:opacity .45s ease,transform .45s ease}
+.staged-columns .simple-block:nth-child(1){transform:translateY(0)}
+.staged-columns .simple-block:nth-child(2){transform:translateY(-56px)}
+.staged-columns .simple-block:nth-child(3){transform:translateY(-112px)}
+.staged-columns .simple-block:not(.shown){opacity:0;pointer-events:none;transform:translateY(18px)}
+.staged-columns .simple-block.shown:nth-child(2){transform:translateY(-56px)}
+.staged-columns .simple-block.shown:nth-child(3){transform:translateY(-112px)}
+.materials-columns{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.materials-columns .simple-block:nth-child(2),.materials-columns .simple-block.shown:nth-child(2){transform:translateY(0)}
+.data-fabric-sequence{display:flex;flex-direction:column;gap:30px;width:100%;max-width:1550px}
+.data-fabric-sequence .simple-block{border-top:0;padding-top:0;max-height:1000px;overflow:hidden;transition:opacity .45s ease,transform .45s ease,max-height .45s ease}
+.data-fabric-sequence .simple-block:not(.shown){max-height:0}
+.data-fabric-sequence .oracle-block{order:-1}
+.data-fabric-sequence .simple-block.shown:nth-child(2){transform:translateY(0)}
+.oracle-link{display:inline-block;margin-top:24px;color:var(--ink);font:26px/1.3 var(--font-body);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.simple-block h3{font:500 35px/1.18 var(--font-display);margin-bottom:12px}
+.simple-block p,.simple-block li{font:28px/1.4 var(--font-body);color:var(--ink-2)}
+.simple-block ul{padding-left:28px}.simple-block li+li{margin-top:8px}
+.simple-block .label{display:block;font:16px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.machine-sequence{display:flex;flex-direction:column;gap:16px;width:100%;max-width:1550px}
+.machine-plot{width:100%;height:270px;display:block;overflow:visible}
+.machine-plot .plot-grid{stroke:var(--line);stroke-width:1;opacity:.7}
+.machine-plot .plot-axis{stroke:var(--line-strong);stroke-width:1.5}
+.machine-plot .plot-present{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 8;opacity:.8}
+.machine-plot .density{opacity:0;transition:opacity .55s ease}
+.machine-plot .density.shown{opacity:1}
+.machine-plot .future-curve{fill:none;stroke-width:3;stroke-dasharray:12 12;opacity:0;transition:opacity .55s ease}
+.machine-plot .future-curve.shown{opacity:.9}
+.machine-plot .density-mm{fill:rgba(240,194,79,.2);stroke:var(--gold);stroke-width:3}
+.machine-plot .density-dm{fill:rgba(100,210,200,.18);stroke:#64d2c8;stroke-width:3}
+.machine-plot .density-lm{fill:rgba(170,130,245,.18);stroke:#aa82f5;stroke-width:3}
+.machine-plot text{font-family:var(--font-mono);font-size:16px;letter-spacing:.12em;text-transform:uppercase;fill:var(--mute)}
+.machine-plot .plot-caption{display:none;fill:var(--ink);font-size:19px;letter-spacing:.08em}
+.machine-plot .plot-caption.shown{display:block}
+.machine-list{width:100%;max-width:none}
+.machine-list .simple-block{opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .55s ease,transform .55s ease}
+.machine-list .simple-block.shown{opacity:1;transform:translateY(0);pointer-events:auto}
+.simple-quote{display:flex;flex-direction:column;justify-content:space-between;height:720px;max-width:1550px}
+.simple-quote blockquote{font:300 67px/1.16 var(--font-display);max-width:1000px}
+.simple-quote blockquote::before{content:'“';color:var(--gold);font-size:1.2em}
+.simple-quote blockquote::after{content:'”';color:var(--gold);font-size:1.2em}
+.simple-quote .attribution{font:20px var(--font-mono);letter-spacing:.08em;color:var(--ink-2);margin-top:16px}
+.simple-quote .quote-two{align-self:flex-end;text-align:right}
+.simple-quote .quote-two blockquote{max-width:780px}
+.simple-chain{display:flex;align-items:center;gap:20px;max-width:1600px}
+.simple-chain .node{flex:1;border:1px solid var(--line-strong);padding:28px 30px;border-radius:8px;background:var(--panel)}
+.simple-chain .node strong{display:block;font:500 32px var(--font-display);margin-bottom:10px}.simple-chain .node span{font:22px/1.35 var(--font-body);color:var(--ink-2)}
+.simple-chain .link{font:28px var(--font-mono);color:var(--gold)}
+.topology-interaction-slide .body{justify-content:flex-start;gap:18px}
+.topology-space{width:100%;height:390px;display:block;overflow:visible}
+.topology-image{width:100%;height:450px;display:block;object-fit:cover;object-position:center 54%;border:1px solid rgba(236,229,212,.12);background:#070a10;box-shadow:inset 0 0 60px rgba(7,10,16,.75)}
+.topology-space text{font-family:var(--font-body);fill:var(--ink)}
+.topology-space .topology-k{font:15px var(--font-mono);letter-spacing:.14em;fill:var(--gold)}
+.topology-space .topology-label{font:24px var(--font-display);fill:var(--ink)}
+.topology-space .topology-small{font:18px var(--font-body);fill:var(--ink-2)}
+.topology-space .state-field{fill:url(#topologyField);opacity:.4}
+.topology-space .state-field.secondary{fill:url(#topologyFieldSecondary);opacity:.3}
+.topology-space .state-glow{fill:url(#topologyGlow);opacity:.22;filter:url(#topologyBlur)}
+.topology-space .terrain-grid{fill:none;stroke:rgba(236,229,212,.18);stroke-width:1}
+.topology-space .terrain-edge{fill:none;stroke:rgba(236,229,212,.34);stroke-width:2}
+.topology-space .state-ridge{fill:none;stroke:rgba(236,229,212,.2);stroke-width:1.5}
+.topology-space .possible-route{fill:none;stroke:var(--lm);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.topology-space .secondary-route{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:9 12;opacity:.9}
+.topology-space .blocked-route{fill:none;stroke:var(--rose);stroke-width:4;stroke-linecap:round;stroke-dasharray:8 12;opacity:.8}
+.topology-space .barrier{stroke:var(--rose);stroke-width:3;stroke-dasharray:7 8;opacity:.9}
+.topology-space .barrier-mark{stroke:var(--rose);stroke-width:4;stroke-linecap:round}
+.topology-space .state-node{fill:var(--slide-bg);stroke:var(--ink);stroke-width:3}
+.topology-space .state-node.possible{stroke:var(--lm);fill:#101a22}
+.topology-space .state-node.future{stroke:var(--gold);fill:#1a1710}
+.topology-space .state-node.blocked{stroke:var(--rose);fill:#1b1218}
+.topology-space .route-halo{fill:none;stroke:rgba(95,208,194,.13);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+.topology-space .route-label{font:16px var(--font-mono);letter-spacing:.08em;fill:var(--ink-2)}
+.topology-space .traveller{display:none}
+.topology-lower{width:100%;display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.topology-interaction-slide .simple-chain{max-width:none;width:100%}
+.topology-caption{font:300 32px/1.25 var(--font-display);color:var(--ink-2);text-align:center;max-width:1480px;align-self:center}
+.simple-kicker{font:18px var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.simple-note{font:20px/1.45 var(--font-body);color:var(--mute);max-width:1300px}
+.simple-card{border:1px solid var(--line-strong);padding:30px 34px;border-radius:8px;background:linear-gradient(180deg,rgba(240,194,79,.09),rgba(240,194,79,.025));max-width:1550px}
+.simple-card h3{font:400 47px var(--font-display);margin-bottom:18px}.simple-card p{font:29px/1.45 var(--font-body);color:var(--ink-2)}
+/* Slide 10: the framing statement gives way to the project's intellectual map. */
+.radiant-sequence{width:100%;height:100%;min-height:0;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:26px}
+.radiant-intro,.radiant-influences{transition:opacity .55s ease,transform .55s var(--ease),filter .55s ease}
+.radiant-intro{transform:none;opacity:1}
+.radiant-influences{width:100%;max-width:none;flex:1;opacity:0;transform:translateY(18px);filter:blur(3px);pointer-events:none;position:absolute;inset:0;display:flex;align-items:center}
+.radiant-sequence[data-stage="2"] .radiant-intro{opacity:0;transform:translateY(-18px);filter:blur(3px);pointer-events:none}
+.radiant-sequence[data-stage="2"] .radiant-influences{opacity:1;transform:none;filter:none;pointer-events:auto;position:relative}
+.radiant-table-slide .body{justify-content:flex-start;align-items:stretch}
+.radiant-table-slide .radiant-influences{position:relative;inset:auto;opacity:1;transform:none;filter:none;pointer-events:auto;display:flex;flex-direction:column;width:100%;max-width:none;flex:1;align-items:stretch}
+.radiant-table-slide .influence-table{width:100%;flex:none}
+.influence-table{width:100%;max-width:none;border-collapse:collapse;table-layout:fixed}
+.influence-table th,.influence-table td{border-bottom:1px solid var(--line-strong);vertical-align:top;text-align:left;padding:10px 20px}
+.influence-table thead th{font:16px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding-top:0;padding-bottom:10px;border-bottom:1px solid var(--gold)}
+.influence-table thead th:first-child{width:18%}.influence-table thead th:nth-child(2){width:30%}.influence-table tbody th{font:500 23px/1.1 var(--font-display);color:var(--ink);font-weight:500}.influence-table tbody td{font:20px/1.22 var(--font-body);color:var(--ink-2)}
+.influence-table tr:last-child th,.influence-table tr:last-child td{border-bottom:0}
+.influence-table .cluster{color:var(--lm);font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-mono);display:block;margin-bottom:4px}
+.radiant-controls{font:15px var(--font-mono);letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-top:3px}
+.additional-influences{border-top:1px solid var(--line-strong);margin-top:10px;margin-bottom:42px;padding-top:8px;display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start;color:var(--ink-2)}
+.additional-influences .label{font:15px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.additional-influences p{font:17px/1.28 var(--font-body);margin:0}
+.closing-quote-only .wrap{justify-content:center;align-items:center}
+.closing-quote-only .body{width:100%;justify-content:center;align-items:center}
+.closing-quote-only .simple-quote{height:auto;max-width:none;width:100%;align-items:center}
+.closing-quote-only .quote-two{align-self:center;text-align:center;width:100%}
+.closing-quote-only .quote-two blockquote{max-width:none;white-space:nowrap;text-align:center;font-size:64px;line-height:1.25}
+.closing-quote-only .quote-two .attribution{margin-top:24px}
+@media print{.radiant-intro{display:none!important}.radiant-influences{opacity:1!important;transform:none!important;filter:none!important;position:relative!important}.radiant-controls{display:none!important}}
+/* Slide 13: one prophecy, its causal ecology, and the machine's affordances. */
+.lethe-slide .wrap{padding:58px 94px 84px;gap:12px}
+.lethe-slide .body{justify-content:flex-start;gap:0}
+.lethe-sequence{display:grid;grid-template-rows:210px 178px 1fr;gap:18px;width:100%;min-height:0}
+.lethe-prophecy{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:46px;align-items:end;border-bottom:1px solid rgba(240,194,79,.48);padding:4px 0 22px}
+.lethe-prophecy blockquote{font:300 39px/1.2 var(--font-display);letter-spacing:-.012em;max-width:1320px}
+.lethe-prophecy blockquote::before{content:'\201C';color:var(--gold);margin-right:.08em}
+.lethe-prophecy blockquote::after{content:'\201D';color:var(--gold);margin-left:.05em}
+.lethe-machine{padding-left:24px;border-left:1px solid var(--line-strong)}
+.lethe-machine .window{display:block;font:14px var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
+.lethe-machine strong{display:block;font:500 28px/1.08 var(--font-display);margin-bottom:8px}
+.lethe-machine p{font:17px/1.35 var(--font-body);color:var(--ink-2)}
+.lethe-causal{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:42px;padding:20px 0 6px}
+.lethe-causal::before{content:"";position:absolute;left:18px;right:18px;top:37px;height:1px;background:linear-gradient(90deg,var(--gold),var(--lm));opacity:.42}
+.lethe-step{position:relative;padding:36px 8px 0 0;opacity:.16;transform:translateY(12px);transition:opacity .5s ease,transform .5s var(--ease)}
+.lethe-step::before{content:"";position:absolute;top:10px;left:0;width:13px;height:13px;border:2px solid var(--gold);border-radius:50%;background:var(--slide-bg);box-shadow:0 0 0 7px rgba(240,194,79,.05)}
+.lethe-step.shown{opacity:1;transform:none}
+.lethe-step .n{font:13px var(--font-mono);letter-spacing:.13em;color:var(--gold);margin-bottom:7px}
+.lethe-step h3{font:500 24px/1.08 var(--font-display);margin-bottom:7px}
+.lethe-step p{font:16px/1.32 var(--font-body);color:var(--ink-2);max-width:360px}
+.lethe-synopsis{display:grid;grid-template-columns:repeat(3,1fr);gap:42px;border-top:1px solid var(--line-strong);padding-top:20px;opacity:.12;transform:translateY(10px);transition:opacity .55s ease,transform .55s var(--ease)}
+.lethe-sequence[data-stage="6"] .lethe-synopsis,.lethe-sequence[data-stage="7"] .lethe-synopsis{opacity:1;transform:none}
+.lethe-column{min-width:0}
+.lethe-column .label{display:block;font:14px var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:11px}
+.lethe-column h3{font:500 25px/1.1 var(--font-display);margin-bottom:10px}
+.lethe-column ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.lethe-column li{position:relative;padding-left:20px;font:17px/1.28 var(--font-body);color:var(--ink-2)}
+.lethe-column li::before{content:"";position:absolute;left:0;top:.63em;width:9px;height:1px;background:var(--gold)}
+.lethe-value{grid-column:1/-1;display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:start;border-top:1px solid var(--line);padding-top:17px;margin-top:4px;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s var(--ease)}
+.lethe-sequence[data-stage="7"] .lethe-value{opacity:1;transform:none}
+.lethe-value span{font:15px/1.25 var(--font-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--gold);padding-top:5px}
+.lethe-value p{font:27px/1.25 var(--font-display);color:var(--ink);letter-spacing:-.006em}
+.lethe-slide .foot{display:grid;grid-template-columns:280px minmax(0,1fr) auto;align-items:end;gap:28px}
+.lethe-footer-quote{font:20px/1.25 var(--font-body);letter-spacing:0;color:var(--ink-2);text-align:center;max-width:1120px;justify-self:center}
+.lethe-footer-quote cite{display:inline-block;font:13px var(--font-mono);font-style:normal;letter-spacing:.08em;color:var(--mute);white-space:nowrap;margin-left:7px}
+@media print{.lethe-step,.lethe-synopsis,.lethe-value{opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.lethe-step,.lethe-synopsis,.lethe-value{opacity:1!important;transform:none!important}}
+.about-layout{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center;max-width:1600px}
+.profile-avatar{width:320px;height:320px;border-radius:50%;object-fit:cover;display:block;border:1px solid rgba(240,194,79,.65);box-shadow:0 0 0 12px rgba(240,194,79,.06),0 0 55px rgba(240,194,79,.12)}
+.about-layout .simple-grid{max-width:none}
+.comparison-table{width:100%;max-width:1640px;border-collapse:collapse;table-layout:fixed;color:var(--ink)}
+.comparison-table th,.comparison-table td{border-bottom:1px solid var(--line-strong);vertical-align:top;text-align:left;padding:20px 24px}
+.comparison-table thead th{font:17px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-top:0}
+.comparison-table thead th:first-child{width:19%;color:var(--mute)}
+.comparison-table tbody th{font:500 29px/1.18 var(--font-display);color:var(--ink);font-weight:500}
+.comparison-table tbody td{font:23px/1.35 var(--font-body);color:var(--ink-2)}
+.comparison-table tbody tr:last-child th,.comparison-table tbody tr:last-child td{border-bottom:0}
+.title-slide h2{font-size:78px;max-width:1600px;letter-spacing:-.025em}
+.title-slide .body{justify-content:space-between;gap:28px}
+.title-hero{display:block;max-width:1640px;border-top:1px solid var(--line-strong);padding-top:42px}
+.title-slide .simple-lead{font-size:56px;line-height:1.08;max-width:720px;color:var(--ink)}
+.title-slide .title-accent{color:var(--gold);font-style:italic}
+.title-slide .simple-note{font-size:26px;line-height:1.45;color:var(--ink-2);max-width:1400px}
+.machine-making-slide .wrap{position:relative;padding:72px 72px 72px 110px;gap:0}
+.machine-making-slide h2{position:absolute;top:122px;left:110px;width:410px;font-size:62px;line-height:1.02}
+.machine-making-slide .body{justify-content:flex-start;gap:0;min-height:840px}
+.machine-making-layout{position:relative;display:grid;grid-template-columns:410px minmax(0,1fr);gap:12px;align-items:start;width:100%;min-height:840px}
+.machine-making-copy{display:flex;flex-direction:column;gap:28px;align-self:start;padding-top:244px}
+.machine-making-copy .simple-block{padding:20px 0 0 22px;border-top:1px solid var(--line-strong);border-left:2px solid rgba(240,194,79,.28)}
+.machine-making-copy .simple-block:last-child{border-left-color:rgba(100,210,200,.34)}
+.machine-making-copy .simple-block h3{font-size:32px}
+.machine-making-copy .simple-block p{font-size:21px;line-height:1.4}
+.machine-making-visual{position:relative;height:840px;margin-top:-30px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.machine-making-visual::before{content:"";position:absolute;inset:5% 0;background:radial-gradient(circle at 51% 47%,rgba(100,210,200,.09),transparent 34%),radial-gradient(circle at 50% 49%,rgba(240,194,79,.08),transparent 54%);filter:blur(10px);z-index:-1}
+.machine-assembly{width:100%;height:830px;overflow:visible}
+.machine-assembly text{font-family:var(--font-mono);fill:var(--ink)}
+.machine-assembly .micro{font-size:14px;letter-spacing:.12em;text-transform:uppercase;fill:var(--mute)}
+.machine-assembly .node-title{font-size:19px;fill:var(--ink)}
+.machine-assembly .ancestor .node-title{font-size:16px}
+.machine-assembly .node-year{font-size:14px;fill:var(--gold)}
+.machine-assembly .flow-label{font-size:14px;fill:var(--ink-2)}
+.machine-assembly .card-title{font:500 40px var(--font-display);fill:var(--ink)}
+.machine-assembly .card-subtitle{font-size:14px;letter-spacing:.08em;fill:var(--gold)}
+.machine-assembly .section-label{font-size:13px;letter-spacing:.16em;fill:var(--mute)}
+.machine-assembly .section-copy{font-size:16px;fill:var(--ink-2)}
+.machine-assembly .port-text-label{font-size:10px;letter-spacing:.1em;fill:var(--gold)}
+.machine-assembly .port.output + text .port-text-label{fill:#64d2c8}
+.machine-assembly .port-text-value{font-size:12px;fill:var(--ink)}
+.machine-assembly .shell{fill:rgba(9,16,27,.92);stroke:#64d2c8;stroke-width:1.5}
+.machine-assembly .inner-line{stroke:rgba(236,229,212,.18);stroke-width:1}
+.machine-assembly .port{fill:#0b1420;stroke:rgba(240,194,79,.68);stroke-width:1.2}
+.machine-assembly .port.output{stroke:#64d2c8}
+.machine-assembly .niche{fill:none;stroke:rgba(170,130,245,.5);stroke-width:1;stroke-dasharray:5 8}
+.machine-assembly .niche-soft{fill:rgba(170,130,245,.025);stroke:rgba(170,130,245,.13);stroke-width:22}
+.machine-assembly .graph-edge{stroke:rgba(100,210,200,.48);stroke-width:1.2}
+.machine-assembly .graph-node{fill:#64d2c8}
+.machine-assembly .graph-node.gold{fill:var(--gold)}
+.machine-assembly .flow{fill:none;stroke:rgba(240,194,79,.55);stroke-width:1.5;stroke-dasharray:6 7;marker-end:url(#assemblyArrow)}
+.machine-assembly .flow.future{stroke:rgba(170,130,245,.72)}
+.machine-assembly .ancestor rect,.machine-assembly .future-node rect{fill:rgba(8,14,24,.94);stroke:rgba(236,229,212,.28);stroke-width:1}
+.machine-assembly .future-node rect{stroke:rgba(170,130,245,.5)}
+.machine-assembly .future-node .node-title{font-size:14px}
+.machine-assembly .future-node .future-copy{font-size:12px;fill:var(--ink-2)}
+.machine-assembly .assembly-arm{fill:none;stroke:rgba(236,229,212,.12);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.machine-assembly .assembly-joint{fill:#111a25;stroke:rgba(236,229,212,.18);stroke-width:2}
+.machine-assembly .scan{stroke:#64d2c8;stroke-width:1;opacity:.12}
+.machine-assembly .weld-sparks,.machine-assembly .weld-point{display:none}
+.cyborg-card-assembly{position:absolute;left:2px;bottom:-28px;width:390px;height:190px;opacity:.34;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 13px rgba(240,194,79,.08))}
+.cyborg-card-assembly .rig{fill:none;stroke:rgba(236,229,212,.19);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cyborg-card-assembly .joint{fill:#090f18;stroke:rgba(240,194,79,.32);stroke-width:1.5}
+.cyborg-card-assembly .card-frame{fill:rgba(6,11,18,.5);stroke:rgba(240,194,79,.7);stroke-width:1.4}
+.cyborg-card-assembly .card-layer{fill:rgba(240,194,79,.035);stroke:rgba(240,194,79,.28);stroke-width:1}
+.cyborg-card-assembly .trace{fill:none;stroke:rgba(240,194,79,.48);stroke-width:1;stroke-linecap:round}
+.cyborg-card-assembly .node{fill:var(--gold)}
+.cyborg-card-assembly .assembly-scan{stroke:rgba(240,194,79,.55);stroke-width:1;filter:drop-shadow(0 0 4px rgba(240,194,79,.45))}
+.cyborg-card-assembly .assembly-caption{font:10px var(--font-mono);letter-spacing:.16em;fill:rgba(240,194,79,.48)}
+.machine-making-slide.active .cyborg-card-assembly .frame-cycle{animation:cyborgFrame 7.2s ease-in-out infinite}
+.machine-making-slide.active .cyborg-card-assembly .upper-layer{animation:cyborgUpper 7.2s ease-in-out infinite}
+.machine-making-slide.active .cyborg-card-assembly .lower-layer{animation:cyborgLower 7.2s ease-in-out infinite}
+.machine-making-slide.active .cyborg-card-assembly .trace-cycle{stroke-dasharray:180;animation:cyborgTrace 7.2s ease-in-out infinite}
+.machine-making-slide.active .cyborg-card-assembly .left-rig{transform-origin:72px 69px;animation:cyborgArmLeft 7.2s ease-in-out infinite}
+.machine-making-slide.active .cyborg-card-assembly .right-rig{transform-origin:328px 69px;animation:cyborgArmRight 7.2s ease-in-out infinite}
+.machine-making-slide.active .cyborg-card-assembly .assembly-scan{animation:cyborgScan 7.2s ease-in-out infinite}
+.machine-making-slide.active .cyborg-card-assembly .node-cycle{animation:cyborgNode 7.2s ease-in-out infinite}
+.machine-assembly .ancestor,.machine-assembly .ancestor-flow,.machine-assembly .machine-shell,.machine-assembly .machine-content,.machine-assembly .future-flow,.machine-assembly .future-node{opacity:0}
+.machine-construction[data-stage="2"] .ancestor,.machine-construction[data-stage="3"] .ancestor,.machine-construction[data-stage="4"] .ancestor{animation:machineDrop .65s cubic-bezier(.2,.75,.2,1) forwards}
+.machine-construction[data-stage="2"] .ancestor-flow,.machine-construction[data-stage="3"] .ancestor-flow,.machine-construction[data-stage="4"] .ancestor-flow{animation:fadeAssembly .5s .45s ease forwards}
+.machine-construction[data-stage="3"] .machine-shell,.machine-construction[data-stage="4"] .machine-shell{animation:drawMachine .9s cubic-bezier(.25,.7,.2,1) forwards}
+.machine-construction[data-stage="3"] .machine-content,.machine-construction[data-stage="4"] .machine-content{animation:riseAssembly .7s .55s ease forwards}
+.machine-construction[data-stage="4"] .future-flow{animation:fadeAssembly .5s .4s ease forwards}
+.machine-construction[data-stage="4"] .future-node{animation:futureRise .65s cubic-bezier(.2,.75,.2,1) forwards}
+.machine-construction[data-stage="2"] .ancestor:nth-of-type(2),.machine-construction[data-stage="3"] .ancestor:nth-of-type(2),.machine-construction[data-stage="4"] .ancestor:nth-of-type(2){animation-delay:.12s}
+.machine-construction[data-stage="2"] .ancestor:nth-of-type(3),.machine-construction[data-stage="3"] .ancestor:nth-of-type(3),.machine-construction[data-stage="4"] .ancestor:nth-of-type(3){animation-delay:.24s}
+.machine-construction[data-stage="4"] .future-node:nth-of-type(2){animation-delay:.12s}
+.machine-construction[data-stage="4"] .future-node:nth-of-type(3){animation-delay:.24s}
+.machine-construction[data-stage="3"] .weld-sparks{animation:weldBurst 1.25s .15s ease-out both}
+.machine-construction[data-stage="3"] .weld-point{animation:weldPoint 1.25s .1s ease-out both}
+.machine-making-slide.active .assembly-arm.left{animation:armWork 4.8s ease-in-out infinite}
+.machine-making-slide.active .assembly-arm.right{animation:armWorkRight 5.4s .4s ease-in-out infinite}
+.machine-making-slide.active .scan{animation:scanMachine 4.2s linear infinite}
+@keyframes machineDrop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes futureRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeAssembly{to{opacity:1}}
+@keyframes riseAssembly{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes drawMachine{0%{opacity:0;stroke-dasharray:0 2400}20%{opacity:1}100%{opacity:1;stroke-dasharray:2400 0}}
+@keyframes weldBurst{0%,100%{opacity:0}18%,55%{opacity:1}70%{opacity:.3}}
+@keyframes weldPoint{0%,100%{opacity:0;r:3}25%,55%{opacity:1;r:10}70%{opacity:.35;r:5}}
+@keyframes armWork{0%,100%{transform:translate(0,0) rotate(0deg)}48%{transform:translate(18px,10px) rotate(1.5deg)}}
+@keyframes armWorkRight{0%,100%{transform:translate(0,0) rotate(0deg)}52%{transform:translate(-16px,9px) rotate(-1.5deg)}}
+@keyframes scanMachine{from{transform:translateY(-210px)}to{transform:translateY(250px)}}
+@keyframes cyborgFrame{0%,8%,100%{opacity:0;stroke-dasharray:0 700}24%,82%{opacity:.85;stroke-dasharray:700 0}92%{opacity:0}}
+@keyframes cyborgUpper{0%,12%,100%{opacity:0;transform:translateY(-24px)}32%,82%{opacity:.7;transform:translateY(0)}92%{opacity:0}}
+@keyframes cyborgLower{0%,24%,100%{opacity:0;transform:translateY(24px)}44%,82%{opacity:.7;transform:translateY(0)}92%{opacity:0}}
+@keyframes cyborgTrace{0%,38%,100%{opacity:0;stroke-dashoffset:180}58%,82%{opacity:.75;stroke-dashoffset:0}92%{opacity:0}}
+@keyframes cyborgArmLeft{0%,100%{transform:rotate(-4deg) translate(-8px,-3px)}28%,74%{transform:rotate(0) translate(0,0)}90%{transform:rotate(-4deg) translate(-8px,-3px)}}
+@keyframes cyborgArmRight{0%,100%{transform:rotate(4deg) translate(8px,-3px)}28%,74%{transform:rotate(0) translate(0,0)}90%{transform:rotate(4deg) translate(8px,-3px)}}
+@keyframes cyborgScan{0%,48%,100%{opacity:0;transform:translateY(-38px)}56%{opacity:.75}76%{opacity:.12;transform:translateY(52px)}82%{opacity:0}}
+@keyframes cyborgNode{0%,52%,100%{opacity:0}62%,78%{opacity:.85}67%,73%{opacity:.28}70%,76%{opacity:1}90%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.machine-making-slide.active .assembly-arm,.machine-making-slide.active .scan{animation:none}.machine-construction[data-stage] .ancestor,.machine-construction[data-stage] .ancestor-flow,.machine-construction[data-stage] .machine-shell,.machine-construction[data-stage] .machine-content,.machine-construction[data-stage] .future-flow,.machine-construction[data-stage] .future-node{animation-duration:.01ms!important;animation-delay:0ms!important}.cyborg-card-assembly .frame-cycle,.cyborg-card-assembly .upper-layer,.cyborg-card-assembly .lower-layer,.cyborg-card-assembly .trace-cycle,.cyborg-card-assembly .left-rig,.cyborg-card-assembly .right-rig,.cyborg-card-assembly .assembly-scan,.cyborg-card-assembly .node-cycle{animation:none!important;opacity:.45!important;transform:none!important}}
+.simulation-slide{background:#020713!important}
+.simulation-slide::before{display:none}
+.simulation-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#020713}
+@media print{.simple-quote{height:700px}}
+</style>
+
+<script>
+/* The authored outline in content.md is the source for this talk. Replace the
+   older visible sequence at runtime so the deck remains one self-contained file. */
+(function(){
+  const stage=document.getElementById('deckStage');
+  stage.querySelectorAll(':scope > .slide').forEach(s=>s.remove());
+  stage.insertAdjacentHTML('beforeend', `
+<section class="slide revised simpledeck" data-section="Opening" aria-label="Slide 1: World Machines and The Prime Radiant"><div class="wrap"><div class="kicker">Protocol Symposium 2026 · Psychohistory session</div><h2>World Machines and <em>The Prime Radiant</em></h2><div class="body"><p class="simple-lead">A civilizational machine simulator, explained from the bottom up.</p><p class="lede">Three eras, one card format, a causal graph, a machine you already know, and three prophecies that grow out of it.</p><p class="simple-note">Aneesh Sathe · September 2026 · Built on Venkatesh Rao’s world-machines theory</p></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">Open with the Asimov image: an instrument you walk around inside. Say up front: this is a working system, not a proposal. 420 cards, a graph, a ledger of sealed prophecies. The talk goes bottom-up: eras, cards, links, a case study, prophecy, then what we need.</aside></section>
+
+<section class="slide revised simpledeck" data-section="Opening" aria-label="Slide 2: Two quotes"><div class="wrap"><div class="body"><div class="simple-quote"><div><blockquote>I want to step through the door full or curiosity, wondering:<br>What is it going to be like, that cottage of darkness?</blockquote><div class="attribution">Mary Oliver</div></div><div class="quote-two"><blockquote>I know I've seen the scythe in its sheath</blockquote><div class="attribution">The Last Dinner Party</div></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">Love for the unknown is most human thing, it is the expression and liberation of an inner wildness.<br><br>There is nothing more wild then, to set out into the unknown and to be afraid while doing so.<br><br>We have always borrowed a little courage from the future. From the possibility that everything's gonna be alright. <br>And with that courage we take our first steps</aside></section>
+
+<section class="slide revised simpledeck" data-section="The setup" aria-label="Slide 3: Imagination plus analysis equals Crane"><div class="wrap"><div class="kicker">The setup</div><h2>Imagination + Analysis = Crane</h2><div class="body"><div class="simple-grid staged-columns" data-stage="1"><div class="simple-block shown"><span class="label">Personal scale</span><h3>Astrology, divinations, MBTI</h3><p>We teach ourselves how to be</p></div><div class="simple-block"><span class="label">Civilizational scale</span><h3>Projections, strategy, plans</h3><p>Coordination technology lets a species decide to act.</p></div><div class="simple-block"><span class="label">The condition</span><h3>Prophecy</h3><p>We borrow courage from futures we have not yet made.</p></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">This fear is large and small. We do not even know how to be ourselves, so we make use of divinations, astrology and psychometric profiles. This creates a hook in the future. A future that already is and the present self steps toward.<br><br>This is also true at the civilizational scale. As technologies go, we have perfected coordination technology, even though the adoption is often lacking. We, as a species, can decide but those decisions induce fear and so we borrow a little courage from the future. Projections, strategies, and for the past few hundered years, plans.<br><br>Courage to step into the unknown, a future that we create as forces of nature.</aside></section>
+
+<section class="slide revised simpledeck" data-section="The frame" aria-label="Slide 4: World Machines and The Prime Radiant"><div class="wrap"><div class="kicker">The frame</div><h2>World Machines and <em>The Prime Radiant</em></h2><div class="body"><div class="simple-card"><h3>Two mechanical tools for seeing the woods we live in</h3><p>World-machines describe the systems that build the future. The Prime Radiant applies that idea to historical trends, technologies, events, and culture as machinic systems with inputs, outputs, forces, constraints, and affordances.</p></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">All this is a set up for the some new technology and a novel approach which is entirely mechanical in its design, constructed from artificial objects and abstract ideas.<br><br>Both the idea of world-machines and its special application, the Prime Radiant, are entirely mechanical things.<br><br>However, they are the tools that give us a glimpse of the woods, of the jungle we live in and that our actions create.</aside></section>
+
+<section class="slide revised simpledeck" data-section="Introduction" aria-label="Slide 5: Introduction and SIGPSY"><div class="wrap"><div class="kicker">Introduction</div><h2>Three reasons I am here</h2><div class="body"><div class="simple-grid"><div class="simple-block"><span class="label">01 · Aneesh</span><h3>Biophysicist by training</h3><p>I apply ML tools to aid drug discovery and look at biology through an engineering lens.</p></div><div class="simple-block"><span class="label">02 · SIGPSY</span><h3>A community of readers</h3><p>The Psychohistory Special Interest Group grew out of the Contraptions Book Club.</p></div><div class="simple-block"><span class="label">03 · The work</span><h3>World Machines Oracle + Prime Radiant</h3><p>Two tools to help us understand the present and reach into possible futures.</p></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">So why am I talking about all this? For the new who are watching Hi, I'm Aneesh. I'm a biophysicist by training, and in my professional life I apply ML tools to aid drug discovery. I've been trained to look at biology through an engineering lens. As if all of life was made of little machines, which as it turns out, it is.<br><br>So, for me, it is natural to use AI to look at history and human activity as forces of life that create machines. Machines that interact with each other and create larger machines which is how I interpreted Venkat's idea of World Machines.<br><br>As Venkat said, the Psychohistory Special Interest Group grew out of the Contraptions Book Club. Intially, we were just reading history and writing essays about how we could use what we read to understand how the world worked. As we bounced ideas off of each other it became apparent that we should build infrastrucutre that took advantage of new LLM tech and each other's explorations to help us see further.<br><br>That's where the ideas for the World Machines Oracle and the Prime Radiant were born and I will discuss those two today. Both are tools to aid us in understanding the present to help us reach into possible futures.</aside></section>
+
+<section class="slide revised simpledeck" data-section="World Machines Oracle" aria-label="Slide 6: World Machines Genesis Installation Death"><div class="wrap"><div class="kicker">World Machines Oracle</div><h2>World Machines: Genesis-Installation-Death</h2><div class="body"><div class="machine-sequence" data-stage="1"><svg class="machine-plot" viewBox="0 0 1550 300" role="img" aria-labelledby="machine-plot-title machine-plot-desc"><title id="machine-plot-title">Overlapping density plots for the Modernity, Divergence, and Liveness machines</title><desc id="machine-plot-desc">The present sits left of the plot’s right edge: MM remains in its tail, DM is near its peak, and LM is beginning to rise. Dashed future curves show MM dying, DM declining, and LM ascending.</desc><line class="plot-grid" x1="40" y1="70" x2="1510" y2="70"/><line class="plot-grid" x1="40" y1="130" x2="1510" y2="130"/><line class="plot-grid" x1="40" y1="190" x2="1510" y2="190"/><line class="plot-axis" x1="40" y1="245" x2="1510" y2="245"/><line class="plot-present" x1="1080" y1="34" x2="1080" y2="245"/><path class="density density-mm shown" data-plot-step="1" d="M40 245 C110 230 170 105 300 58 C420 14 560 72 680 145 C800 200 920 215 1080 205 L1080 245 L40 245 Z"/><path class="density density-dm" data-plot-step="2" d="M40 245 C240 245 420 240 600 220 C780 195 920 135 1060 92 C1080 86 1080 86 1080 86 L1080 245 L40 245 Z"/><path class="density density-lm" data-plot-step="3" d="M40 245 C900 245 1000 245 1080 190 L1080 245 L40 245 Z"/><path class="future-curve density-mm" data-plot-step="3" d="M1080 205 C1190 218 1320 235 1510 245"/><path class="future-curve density-dm" data-plot-step="3" d="M1080 86 C1190 100 1320 145 1510 188"/><path class="future-curve density-lm" data-plot-step="3" d="M1080 190 C1200 170 1320 110 1510 42"/><text class="plot-caption shown" data-plot-caption="1" x="52" y="34">DUSK + MM</text><text class="plot-caption" data-plot-caption="2" x="52" y="34">DAY + DM</text><text class="plot-caption" data-plot-caption="3" x="52" y="34">DAWN + LM · FUTURE PATHS DASHED</text><text x="1030" y="282">PRESENT</text><text x="1450" y="282">FUTURE</text></svg><div class="simple-grid machine-list"><div class="simple-block shown" data-machine-step="1"><span class="label">Dusk · MM · ~950 years</span><h3>Modernity Machine</h3><p>Legibility, progress, bureaucracy, and mass institutions. ~1200–2150.</p></div><div class="simple-block" data-machine-step="2"><span class="label">Day · DM · ~750 years</span><h3>Divergence Machine</h3><p>Pluralism, distributed information, and push-based coordination. ~1650–2400.</p></div><div class="simple-block" data-machine-step="3"><span class="label">Dawn · LM · ~300 years</span><h3>Liveness Machine</h3><p>AI-enabled liveness and generative cohabitation. Begins around 2000 and runs toward ~2300.</p></div></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">A world machine is a civilizational configuration: a way of organizing institutions, technologies, and the experience of how the world works. The present marker now sits before the plot’s right edge so all three machines can overlap: MM remains in its tail, DM is near peak operation, and LM is in its initial rise. The dashed future curves show MM reaching full death, DM declining, and LM ascending. This remains an illustrative density sketch, not a measured probability curve.<br><br>Approximate windows shown here are MM ~1200–2150, DM ~1650–2400, and LM ~2000–2300. Source: https://contraptions.venkateshrao.com/p/ai-in-world-machine-theory and the World Machines project’s local theory pages.</aside></section>
+
+<section class="slide revised simpledeck" data-section="World Machines Oracle" aria-label="Slide 7: Bookclubs blend the blind"><div class="wrap"><div class="kicker">World Machines Oracle · 01</div><h2>Bookclubs blend the blind</h2><div class="body"><div class="simple-grid staged-columns materials-columns" data-stage="1" data-max-stage="2"><div class="simple-block shown"><span class="label">Raw materials</span><p class="simple-lead">Books, essays, notes, chats, meetings, and articulated points of view.</p></div><div class="simple-block"><div class="simple-card"><h3>Contributing is as easy as writing</h3><p>We do not begin with signal versus noise. We gather the material and look for emergence: patterns that become visible when ideas are ingested and connected.</p></div></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">This project started off as a bookclub. It was my first bookclub ever. I discovered that what I get from a book is very different from what others get. So, similar to the parable of the blind men and the elephant the bookclub becomes a way of combining many points of view.<br><br>A year ago this is where bookclubs would have stopped, but this is 2026, we are living in the future. So, we thought why waste all these ideas and ways of seeing?<br><br>To do this, we have ingested books, essays, notes, chats etc.<br><br>In fact contributing is as easy as writing an essay or even a well articulated point of view.<br><br>We don't think in Signal vs Noise terms. There is no signal that we are hunting for. If anything we aim to discover a kind of emergence.</aside></section>
+
+<section class="slide revised simpledeck" data-section="World Machines Oracle" aria-label="Slide 8: Data fabric"><div class="wrap"><div class="kicker">World Machines Oracle · 02</div><h2>Data fabric</h2><div class="body"><div class="simple-chain"><div class="node"><strong>Text</strong><span>Notes, essays, conversations, books</span></div><div class="link">↔</div><div class="node"><strong>Connections</strong><span>Deliberate links and syntheses</span></div><div class="link">↔</div><div class="node"><strong>Retrieval</strong><span>Standard RAG makes the fabric searchable</span></div></div><p class="simple-note">A visual of the data fabric as understood from the wm-site repo.</p></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">At the base of the WM-oracle sits a fabric of interconnected text.<br><br>These are notes, deliberate interconnections, and synthses we make to spot common and rhyming patterns.<br><br>Right now we perform fairly standard RAG operations on this text to make it easy to search.</aside></section>
+
+<section class="slide revised simpledeck" data-section="World Machines Oracle" aria-label="Slide 9: The Oracle"><div class="wrap"><div class="kicker">World Machines Oracle · 03</div><h2>The Oracle</h2><div class="body"><div class="simple-card"><h3>A thin interaction layer over a connected world</h3><p>Ask a question. The model uses the concept of world machines, the relevant notes, and one or two degrees of connection to create a more nuanced response.</p></div><div class="simple-grid two"><div class="simple-block"><span class="label">Online</span><h3>A little chat interface</h3><p>Explore the fabric through a direct conversation.</p></div><div class="simple-block"><span class="label">Open</span><h3>Connect your own LLM</h3><p>Use the MCP server for a deeper exploration.</p></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">On top of the fabric sits an LLM model as a thin interaction layer. This AI layer uses the data fabric as a tool.<br><br>So when we ask it a question it takes in the concept of world machines, the relevant notes but also 1-2 hops, degrees of connection, from the surfaced text to create a more nuanced response. This functions as a little chat interface where users can interact online or connect their own LLMs through our MCP server for a deeper exploration.</aside></section>
+
+<section class="slide revised simpledeck radiant-slide" data-section="The Prime Radiant" aria-label="Slide 10: The Prime Radiant Crystallization"><div class="wrap"><div class="kicker">The Prime Radiant · 01</div><h2>The Prime Radiant Crystallization</h2><div class="body"><div class="radiant-sequence" data-stage="1" data-max-stage="2"><div class="radiant-intro"><p class="simple-lead">Treat historical trends, technologies, events, and culture as machinic systems.</p><div class="simple-grid"><div class="simple-block"><span class="label">Inputs + outputs</span><h3>Machines do work</h3><p>They transform conditions into consequences.</p></div><div class="simple-block"><span class="label">Forces + constraints</span><h3>Machines arise</h3><p>Their creation follows pressures, limits, and affordances.</p></div><div class="simple-block"><span class="label">An ecology</span><h3>Machines interact</h3><p>Each machine changes the environment for others.</p></div></div></div><div class="radiant-influences"><table class="influence-table"><thead><tr><th>Layer</th><th>Influences</th><th>What the card takes from them</th></tr></thead><tbody><tr><th><span class="cluster">World-machine canon</span>Era and purpose</th><td>Venkatesh Rao · Isaac Asimov · Velitchkov · Lohse · Atwater</td><td>Three world-machine eras; Dawn, Day and Dusk; machine succession; the Radiant as an instrument for probability flows and intervention.</td></tr><tr><th><span class="cluster">Ontology</span>What is a machine?</th><td>Levi Bryant · Manuel DeLanda · Bruno Latour · Doreen Massey</td><td>Machines, places, paths and substrates; assemblages and territorialization; actants, translation and black boxes; relational space and power geometry.</td></tr><tr><th><span class="cluster">Causal substrate</span>How does it move?</th><td>Judea Pearl · Donella Meadows · framework-native generators</td><td>Structural causal models, interventions and counterfactuals; stocks, flows, feedback and leverage points; heretic-finding, bug-to-feature inversion and machine-space adjacency.</td></tr><tr><th><span class="cluster">Historical dynamics</span>Why do machines turn?</th><td>Peter Turchin · Carlota Perez · Frank Geels · Joseph Tainter · Fernand Braudel</td><td>Elite and fiscal stress; techno-economic paradigms and turning points; niche–regime–landscape transitions; declining returns to complexity; longue durée and pace layers.</td></tr><tr><th><span class="cluster">Physical substrate + world systems</span>What constrains and distributes it?</th><td>Vaclav Smil · Geoffrey West · César Hidalgo · Immanuel Wallerstein · Giovanni Arrighi · Christopher Chase-Dunn · Saskia Sassen</td><td>Energy and material throughputs; urban scaling; economic complexity and capability bundles; core, periphery, systemic cycles of accumulation, hegemonic succession and global-city command functions.</td></tr><tr><th><span class="cluster">Networks, futures + story</span>How does it travel and speak?</th><td>Manuel Castells · Jim Dator · James Ritchey · Brander · Philip Tetlock · Tim Ingold · Conrad Waddington · Italo Calvino · Le Guin · Robinson · Stephenson · McLuhan · Toffler</td><td>Space of flows and network power; future archetypes; morphological analysis; signposts and deep-future strategy; calibration; anticipation; landscapes of possibility; graph-constrained fiction and prophecy registers.</td></tr><tr><th><span class="cluster">Technical memory</span>What survives?</th><td>Bernard Stiegler · Peter Sloterdijk · Vannevar Bush · Kıcıman et al.</td><td>Technical memory and proletarianization; the memex; language models as assistants inside causal analysis rather than substitutes for causal structure.</td></tr></tbody></table><div class="radiant-controls">Advance once to return to the machinic frame · advance again to continue</div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">The Prime Radiant crystallizes a large set of intellectual influences into a common machine-card grammar. Begin with the machinic frame. On the next advance, let the statement unfurl into a dense table showing the layer of the model, the thinkers or traditions behind it, and the operational commitments that survive in the card schema. Related fields are grouped so the full table remains visible and aligned. Advance again to continue to the machine-card construction slide.</aside></section>
+
+<section class="slide revised simpledeck machine-making-slide" data-section="The Prime Radiant" aria-label="Slide 11: Making of a machine card"><div class="wrap"><div class="kicker">The Prime Radiant · 02</div><h2>Making of a machine card</h2><div class="body"><div class="machine-making-layout"><div class="machine-making-copy"><div class="simple-block"><span class="label">Intellectual influences</span><h3>History as machinery</h3><p>Trace the systems a machine inherits from—and the older institutions it extracts from, depends on, or displaces.</p></div><div class="simple-block"><span class="label">The card</span><h3>A shared grammar</h3><p>Inputs become outputs through a motor. The resulting niche is expressed as an ontology and a knowledge graph.</p></div></div><div class="machine-making-visual machine-construction" data-stage="1" data-max-stage="4"><svg class="machine-assembly" viewBox="0 0 1020 700" role="img" aria-label="An animated machine-card diagram showing three historical influences flowing into ChatGPT and three successor machines flowing out"><defs><marker id="assemblyArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="context-stroke"/></marker><filter id="weldGlow" x="-200%" y="-200%" width="400%" height="400%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g aria-hidden="true"><path class="assembly-arm left" d="M40 226 L92 252 L128 327 L177 348"/><circle class="assembly-joint" cx="92" cy="252" r="17"/><circle class="assembly-joint" cx="128" cy="327" r="13"/><path class="assembly-arm right" d="M980 226 L927 252 L892 327 L843 348"/><circle class="assembly-joint" cx="927" cy="252" r="17"/><circle class="assembly-joint" cx="892" cy="327" r="13"/><line class="scan" x1="190" y1="350" x2="830" y2="350"/></g><g class="ancestor"><rect x="106" y="24" width="232" height="66" rx="5"/><text class="node-year" x="124" y="47">1450</text><text class="node-title" x="124" y="72">Gutenberg Print</text></g><g class="ancestor"><rect x="394" y="24" width="232" height="66" rx="5"/><text class="node-year" x="412" y="47">1810</text><text class="node-title" x="412" y="72">Humboldtian University</text></g><g class="ancestor"><rect x="682" y="24" width="232" height="66" rx="5"/><text class="node-year" x="700" y="47">1830</text><text class="node-title" x="700" y="72">Newspaper / Broadcast</text></g><g class="ancestor-flow"><path class="flow" d="M222 90 C222 118 282 126 328 153"/><path class="flow" d="M510 90 L510 143"/><path class="flow" d="M798 90 C798 118 738 126 692 153"/><text class="micro" x="510" y="119" text-anchor="middle">INHERITANCE / EXTRACTION</text></g><g class="machine-shell"><rect class="niche-soft" x="165" y="146" width="690" height="402" rx="26"/><rect class="niche" x="165" y="146" width="690" height="402" rx="26"/><rect class="shell" x="190" y="160" width="640" height="374" rx="8"/></g><g class="machine-content"><text class="card-subtitle" x="220" y="195">MACHINE:CHATGPT-INSTANCE-2022 · DM / DAY</text><text class="card-title" x="220" y="236">ChatGPT</text><text class="flow-label" x="220" y="258">Flywheel motor · prompts → preference data → better model → more use</text><line class="inner-line" x1="220" y1="276" x2="800" y2="276"/><text class="section-label" x="220" y="302">INPUTS</text><rect class="port" x="220" y="316" width="165" height="32" rx="4"/><text class="section-copy" x="234" y="337">prompts + context</text><rect class="port" x="220" y="358" width="165" height="32" rx="4"/><text class="section-copy" x="234" y="379">internet + books</text><rect class="port" x="220" y="400" width="165" height="32" rx="4"/><text class="section-copy" x="234" y="421">RLHF + compute</text><text class="section-label" x="635" y="302">OUTPUTS</text><rect class="port output" x="635" y="316" width="165" height="32" rx="4"/><text class="section-copy" x="649" y="337">conversational text</text><rect class="port output" x="635" y="358" width="165" height="32" rx="4"/><text class="section-copy" x="649" y="379">behavioral signal</text><rect class="port output" x="635" y="400" width="165" height="32" rx="4"/><text class="section-copy" x="649" y="421">attention + rents</text><g transform="translate(465 326)"><line class="graph-edge" x1="45" y1="25" x2="10" y2="66"/><line class="graph-edge" x1="45" y1="25" x2="78" y2="64"/><line class="graph-edge" x1="10" y1="66" x2="43" y2="96"/><line class="graph-edge" x1="78" y1="64" x2="43" y2="96"/><line class="graph-edge" x1="78" y1="64" x2="104" y2="32"/><circle class="graph-node gold" cx="45" cy="25" r="6"/><circle class="graph-node" cx="10" cy="66" r="5"/><circle class="graph-node" cx="78" cy="64" r="7"/><circle class="graph-node" cx="43" cy="96" r="5"/><circle class="graph-node gold" cx="104" cy="32" r="4"/></g><text class="section-label" x="510" y="447" text-anchor="middle">NICHE CREATED</text><text class="section-copy" x="510" y="471" text-anchor="middle">conversational knowledge interface · epistemic dependency</text><text class="section-copy" x="510" y="493" text-anchor="middle">incorporeal · cognitive · semiotic · social</text><text class="micro" x="510" y="519" text-anchor="middle">ONTOLOGY + KNOWLEDGE GRAPH</text></g><g class="future-flow"><path class="flow future" d="M328 534 C305 565 234 570 222 594"/><path class="flow future" d="M510 534 L510 594"/><path class="flow future" d="M692 534 C715 565 786 570 798 594"/><text class="micro" x="510" y="574" text-anchor="middle">SUCCESSOR NICHE</text></g><g class="future-node"><rect x="82" y="604" width="280" height="68" rx="5"/><text class="node-year" x="100" y="627">LM · DAWN</text><text class="node-title" x="100" y="651">Ontological Doubt Infrastructure</text></g><g class="future-node"><rect x="370" y="604" width="280" height="68" rx="5"/><text class="node-year" x="388" y="627">LM · DAWN</text><text class="node-title" x="388" y="651">Capture-Resistant AI</text></g><g class="future-node"><rect x="658" y="604" width="280" height="68" rx="5"/><text class="node-year" x="676" y="627">LM · DAWN</text><text class="node-title" x="676" y="651">LLM Public-Good Cooperative</text></g><g class="weld-sparks" filter="url(#weldGlow)" fill="none" stroke="#f0c24f" stroke-width="2" opacity="0"><path d="M178 348 l-24 -14 M178 348 l-29 4 M178 348 l-18 20 M842 348 l24 -14 M842 348 l29 4 M842 348 l18 20"/></g><circle class="weld-point" cx="178" cy="348" r="4" fill="#e9fbff" opacity="0" filter="url(#weldGlow)"/><circle class="weld-point" cx="842" cy="348" r="4" fill="#e9fbff" opacity="0" filter="url(#weldGlow)"/></svg></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">Start with the shared grammar on the left. Advance once to reveal three older machines that shape ChatGPT: Gutenberg print, the Humboldtian university, and newspaper/broadcast. Advance again to assemble the card: prompts, corpus, preference data and compute enter; conversational completions, behavioral signals, attention and revenue leave. The niche is a conversational interface to knowledge that also creates epistemic dependency. Advance a final time to show three successor-era forms named directly in the card’s cross-era couplings: Ontological Doubt Infrastructure, Capture-Resistant AI Infrastructure, and the LLM Public-Good Cooperative.</aside></section>
+
+<section class="slide revised simpledeck" data-section="The Prime Radiant" aria-label="Slide 12: Machine cards and interactions"><div class="wrap"><div class="kicker">The Prime Radiant · 03</div><h2>Machine cards and their interactions</h2><div class="body"><div class="simple-chain"><div class="node"><strong>Machine card</strong><span>Function, inputs, outputs, forces, constraints</span></div><div class="link">↔</div><div class="node"><strong>Topology</strong><span>Geography and intellectual distance</span></div><div class="link">↔</div><div class="node"><strong>Interaction</strong><span>Blockages, affordances, feedback</span></div></div><p class="simple-note">Topological maps of interaction. Geography and intellectual distance can enable or inhibit interactions.</p></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">Topological maps of interaction. How both geography but also intellectual distance can enable for block interactions.</aside></section>
+
+<section class="slide revised simpledeck lethe-slide" data-section="A Prophecy" aria-label="Slide 13: The Lethe Registry"><div class="wrap"><div class="kicker">A Prophecy</div><div class="body"><div class="lethe-sequence" data-stage="1" data-max-stage="6"><div class="lethe-prophecy"><blockquote>In 2267, Nia visits a community archive to hear songs from the migration that founded her city. The Lethe Registry keeps the memories available there, while civic systems stop using the old exodus to decide who counts as native today.</blockquote><div class="lethe-machine"><span class="window">Future machine · 2210–2450</span><strong>The Lethe Registry</strong><p>Decides which authenticated histories can still shape law, prediction, and identity.</p></div></div><div class="lethe-causal" aria-label="Four-stage causal ecology leading to the Lethe Registry"><div class="lethe-step" data-lethe-step="1"><div class="n">01 · ABUNDANCE</div><h3>Everything can be generated</h3><p>Synthetic records multiply faster than people can judge them.</p></div><div class="lethe-step" data-lethe-step="2"><div class="n">02 · PROVENANCE</div><h3>Reality gets receipts</h3><p>Sensor-signed histories establish what institutions accept as real.</p></div><div class="lethe-step" data-lethe-step="3"><div class="n">03 · ARBITRATION</div><h3>History gets a court</h3><p>Conflicting records receive judgments and losing versions lose institutional force.</p></div><div class="lethe-step" data-lethe-step="4"><div class="n">04 · OBLIVION</div><h3>Memory gets an expiry layer</h3><p>The Registry retires old records from active civilization.</p></div></div><div class="lethe-synopsis"><div class="lethe-column"><span class="label">Forces</span><h3>Why this world remembers too much</h3><ul><li>Synthetic records reproduce at negligible cost</li><li>Sensors make more of life permanent</li><li>Verification moves from people to machines</li><li>Artificial agents remember across generations</li></ul></div><div class="lethe-column"><span class="label">Challenges</span><h3>Perfect memory prevents closure</h3><ul><li>Courts cannot exhaust the available past</li><li>Old conflicts remain politically active</li><li>Reputation becomes hereditary</li><li>More memory produces less shared meaning</li></ul></div><div class="lethe-column"><span class="label">Affordances</span><h3>Forgetting becomes infrastructure</h3><ul><li>Retire a record's power without denying it happened</li><li>Give judgments and reputations an endpoint</li><li>Keep obsolete histories out of civic AI</li><li>Make room for repair and reinvention</li></ul></div><div class="lethe-value"><span>What the Prime Radiant shows</span><p>Existing machines create pressures. Pressures create new institutional needs. A prophecy makes those needs concrete enough to question, test, or build for.</p></div></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">Begin with Nia. The prophecy separates memory from continuing institutional power. The community archive preserves the migration through songs and testimony, while civic systems no longer use that historical exodus to decide who belongs in the city. This is an inferred humane affordance used to explain the machine, not a literal claim in the sealed record.<br><br>Advance four times through the causal ecology. First, synthetic records become cheaper to produce than to judge. Second, the Causal-Provenance Ledger answers that crisis by giving physical events sensor-signed histories. Third, the Chronometric Provenance Arbiter settles conflicts between authenticated histories and strips losing branches of institutional force. Fourth, centuries of permanent verified memory create a new problem: nothing reaches closure, so the Lethe Registry governs which histories remain actionable.<br><br>Advance once more for the synopsis. The left column names the environmental forces. The middle names what fails if nothing changes. The right names the useful affordances a humane version of the Registry could provide. Emphasize the unresolved danger: whoever governs forgetting can also govern censorship. The Prime Radiant does not endorse this institution. It shows how existing machines and tensions could create a future institutional need, then gives us something concrete to challenge.<br><br>Sources: Future Slate records 12, 27, and 40; the GenAI information-substrate card; the Ontological Doubt Infrastructure card; and the Wikipedia commons card. The Lethe record itself specifies systematic excision to prevent semantic collapse. The distinction between archival preservation and loss of institutional force is explanatory synthesis based on the preceding Arbiter record.</aside></section>
+
+<section class="slide revised simpledeck" data-section="Where we need help" aria-label="Slide 14: Where we need help"><div class="wrap"><div class="kicker">Where we need help</div><h2>Three ways to extend the work</h2><div class="body"><div class="simple-grid"><div class="simple-block"><span class="label">01 · World Machines</span><h3>More raw material</h3><p>Bring human perspectives and ideas. Write essays and notes, or participate deeply in discussion.</p></div><div class="simple-block"><span class="label">02 · Prime Radiant</span><h3>More machinery</h3><p>Add historical machines, better AI approaches, causal AI, graph neural networks, and new ways to model the future.</p></div><div class="simple-block"><span class="label">03 · The intersection</span><h3>Connect the two</h3><p>Turn syntheses from the World Machines fabric into machine cards.</p></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">Sections:<br>1. World Machines<br>   - We need raw materials, the human perspectives, and ideas to create that underlying fabric<br>   - How to contribute: engage deeply in our community, write essays, and notes which well articulated thoughts, or even just participate deeply in discussions<br>   - The unique perspective is the raw material that helps us see<br>2. Prime Radiant<br>   - More types of historical machines<br>   - Better AI approaches -- both LLMs but also Causal AI and Graph Neural Networks<br>   - New ways of thinking of the problem altogether with the aim of modeling the future<br>3. Intersections: World Machines and the Prime Radiant are not connected now, but we plan to work towards a way where we can take synthesis from the World Machines fabric and pose them as machine cards.</aside></section>
+
+<section class="slide revised simpledeck" data-section="Closing" aria-label="Slide 15: So tell me"><div class="wrap"><div class="kicker">Closing</div><h2>So tell me</h2><div class="body"><div class="simple-quote"><div class="quote-two"><blockquote>So tell me where to put my love<br>Do I wait for time to do what it does?</blockquote><div class="attribution">Florence + The Machine</div></div></div></div></div><div class="foot"><span>World Machines · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes"></aside></section>
+  `);
+})();
+</script>
+
+<script>
+const titleSlide=document.querySelector('#deckStage > .simpledeck');
+if(titleSlide){
+  titleSlide.classList.add('title-slide');
+  titleSlide.querySelector('h2').innerHTML='Building Infrastructure to <span class="title-accent">Invent Psychohistory</span>';
+  titleSlide.querySelector('.body').innerHTML=`<div class="title-hero"><p class="simple-lead">World Machines &amp;<br>The Prime Radiant</p></div><p class="simple-note">Aneesh Sathe · September 2026<br>Expanding on Venkatesh Rao’s idea of world machines</p>`;
+}
+const aboutSlide=document.querySelectorAll('#deckStage > .simpledeck')[4];
+if(aboutSlide){
+  aboutSlide.querySelector('h2').textContent='About Me: Aneesh Sathe';
+  aboutSlide.querySelector('.body').innerHTML=`<div class="about-layout"><img class="profile-avatar" src="skull_profile.jpeg" alt="Aneesh Sathe profile avatar"><div class="simple-grid"><div class="simple-block"><span class="label">01 · Aneesh</span><h3>Biophysicist by training</h3><p>I apply ML tools to aid drug discovery and look at biology through an engineering lens.</p></div><div class="simple-block"><span class="label">02 · SIGPSY</span><h3>A community of readers</h3><p>The Psychohistory Special Interest Group grew out of the Contraptions Book Club.</p></div><div class="simple-block"><span class="label">03 · The work</span><h3>World Machines Oracle + Prime Radiant</h3><p>Two tools to help us understand the present and reach into possible futures.</p></div></div></div>`;
+}
+const radiantSlide=document.querySelectorAll('#deckStage > .simpledeck')[9];
+if(radiantSlide) radiantSlide.querySelector('h2').textContent='The Prime Radiant Crystallization';
+const slides=document.querySelectorAll('#deckStage > .simpledeck');
+if(radiantSlide){
+  const intro=radiantSlide.querySelector('.radiant-intro')?.cloneNode(true);
+  const tableSlide=radiantSlide.cloneNode(true);
+  tableSlide.classList.add('radiant-table-slide');
+  tableSlide.setAttribute('aria-label','Slide 11: Intellectual influences');
+  tableSlide.querySelector('.kicker').textContent='The Prime Radiant · 02';
+  tableSlide.querySelector('h2').textContent='Intellectual Influences';
+  const table=tableSlide.querySelector('.radiant-influences');
+  table?.insertAdjacentHTML('beforeend','<div class="additional-influences"><span class="label">Additional lenses</span><p>Karl Marx · Friedrich Hayek · Dave Snowden / Cynefin · Nikolai Kondratiev · Robert K. Merton · George Soros · Donald MacKenzie · Seshat / Global History Databank · Seldon and Delphic traditions</p></div>');
+  table?.querySelector('.radiant-controls')?.remove();
+  if(table) tableSlide.querySelector('.body').replaceChildren(table);
+  if(intro) radiantSlide.querySelector('.body').replaceChildren(intro);
+  radiantSlide.after(tableSlide);
+}
+const closingSlide=document.querySelector('[data-section="Closing"]');
+if(closingSlide){
+  closingSlide.classList.add('closing-quote-only');
+  closingSlide.querySelector('.kicker')?.remove();
+  closingSlide.querySelector('h2')?.remove();
+  closingSlide.querySelector('.foot')?.remove();
+}
+const makingSlide=slides[10];
+if(makingSlide){
+  makingSlide.querySelector('h2').innerHTML='Making of a<br>machine card';
+  makingSlide.querySelector('.machine-making-layout').insertAdjacentHTML('beforeend',`<svg class="cyborg-card-assembly" viewBox="0 0 390 190" aria-hidden="true"><g class="left-rig"><path class="rig" d="M16 42 L51 58 L72 92 L99 102"/><circle class="joint" cx="51" cy="58" r="8"/><circle class="joint" cx="72" cy="92" r="6"/><path class="rig" d="M91 96 L104 104"/></g><g class="right-rig"><path class="rig" d="M374 42 L339 58 L318 92 L291 102"/><circle class="joint" cx="339" cy="58" r="8"/><circle class="joint" cx="318" cy="92" r="6"/><path class="rig" d="M299 96 L286 104"/></g><g class="upper-layer"><path class="card-layer" d="M112 54 H278 L286 61 H120 Z"/><path class="rig" d="M147 31 V54 M243 31 V54"/><circle class="joint" cx="147" cy="29" r="4"/><circle class="joint" cx="243" cy="29" r="4"/></g><g class="lower-layer"><path class="card-layer" d="M120 142 H286 L278 149 H112 Z"/><path class="rig" d="M147 149 V169 M243 149 V169"/><circle class="joint" cx="147" cy="171" r="4"/><circle class="joint" cx="243" cy="171" r="4"/></g><g class="frame-cycle"><rect class="card-frame" x="105" y="58" width="180" height="84" rx="3"/><rect class="card-layer" x="112" y="65" width="166" height="70" rx="2"/></g><g class="trace-cycle"><path class="trace" d="M128 83 H164 L179 98 H211 L227 82 H260"/><path class="trace" d="M128 118 H153 L169 103 H217 L233 119 H260"/><path class="trace" d="M195 65 V88 M195 112 V135"/></g><g class="node-cycle"><circle class="node" cx="128" cy="83" r="2.5"/><circle class="node" cx="179" cy="98" r="2.5"/><circle class="node" cx="211" cy="98" r="2.5"/><circle class="node" cx="260" cy="82" r="2.5"/><circle class="node" cx="153" cy="118" r="2.5"/><circle class="node" cx="233" cy="119" r="2.5"/><circle class="node" cx="195" cy="100" r="3.5"/></g><line class="assembly-scan" x1="111" y1="92" x2="279" y2="92"/><text class="assembly-caption" x="105" y="184">CARD FABRICATION · LOOP</text></svg>`);
+  makingSlide.querySelector('.cyborg-card-assembly .assembly-caption')?.remove();
+  const successorLabel=makingSlide.querySelector('.future-flow .micro');
+  if(successorLabel) successorLabel.textContent='IDENTITY SUCCESSION';
+  const successors=[
+    `<rect x="82" y="584" width="280" height="114" rx="5"/><text class="node-year" x="100" y="604">NEAR · 2042–2055</text><text class="node-title" x="100" y="627">The Generative Lineage Trust</text><text class="future-copy" x="100" y="651"><tspan x="100">A family appoints an AI agent</tspan><tspan x="100" dy="15">to preserve its memories, stories</tspan><tspan x="100" dy="15">and cultural inheritance.</tspan></text>`,
+    `<rect x="370" y="584" width="280" height="114" rx="5"/><text class="node-year" x="388" y="604">MID · 2085–2150</text><text class="node-title" x="388" y="627">Synthetic Patrimony Registry</text><text class="future-copy" x="388" y="651"><tspan x="388">A registry controls how identity,</tspan><tspan x="388" dy="15">property and digital inheritance</tspan><tspan x="388" dy="15">pass to a household’s successors.</tspan></text>`,
+    `<rect x="658" y="584" width="280" height="114" rx="5"/><text class="node-year" x="676" y="604">FAR · 2240–2350</text><text class="node-title" x="676" y="625"><tspan x="676">Office of Ontological</tspan><tspan x="676" dy="16">Succession</tspan></text><text class="future-copy" x="676" y="660"><tspan x="676">A legal office decides when a</tspan><tspan x="676" dy="15">non-biological intelligence counts</tspan><tspan x="676" dy="15">as a person and may inherit.</tspan></text>`
+  ];
+  makingSlide.querySelectorAll('.future-node').forEach((node,index)=>{node.innerHTML=successors[index];});
+  const card=makingSlide.querySelector('.machine-content');
+  card.querySelector('.flow-label').textContent='Turns stored culture + compute into on-demand conversational cognition';
+  const sectionLabels=card.querySelectorAll('.section-label');
+  sectionLabels[0].textContent='ECOLOGICAL INPUTS';
+  sectionLabels[1].textContent='ECOLOGICAL OUTPUTS';
+  sectionLabels[1].setAttribute('x','610');
+  const portCopy=[
+    ['CULTURE','digitized knowledge'],
+    ['INSTITUTIONS','research + feedback'],
+    ['INFRASTRUCTURE','compute + capital'],
+    ['AFFORDANCE','on-demand cognition'],
+    ['OPPORTUNITY','synthetic creation'],
+    ['PRESSURE','trust + provenance']
+  ];
+  card.querySelectorAll('.port').forEach((port,index)=>{
+    const isOutput=port.classList.contains('output');
+    const x=isOutput?610:220;
+    const y=[312,357,402][index%3];
+    port.setAttribute('x',String(x));
+    port.setAttribute('y',String(y));
+    port.setAttribute('width','190');
+    port.setAttribute('height','36');
+    const label=port.nextElementSibling;
+    label.setAttribute('x',String(x+12));
+    label.setAttribute('y',String(y+13));
+    label.innerHTML=`<tspan class="port-text-label" x="${x+12}">${portCopy[index][0]}</tspan><tspan class="port-text-value" x="${x+12}" dy="14">${portCopy[index][1]}</tspan>`;
+  });
+  const nicheLines=[...card.querySelectorAll('.section-copy')].filter(el=>el.getAttribute('text-anchor')==='middle');
+  nicheLines[0].textContent='conversational cognition becomes everyday infrastructure';
+  nicheLines[1].textContent='selects for scale · verification · open alternatives';
+  makingSlide.querySelector('.notes').innerHTML='Start with the shared grammar on the left. Advance once to reveal three older machines that shape ChatGPT: Gutenberg print, the Humboldtian university, and newspaper/broadcast. Advance again to assemble the card as a unit in an ecology. Its raw materials are digitized knowledge, research institutions and human feedback, plus cloud compute and capital. It creates the affordance of on-demand cognition, new opportunities for synthetic creation, and selection pressure for trust, provenance and open alternatives. Advance a final time to show an identity succession across three horizons: the Generative Lineage Trust, the Synthetic Patrimony Registry, and the Office of Ontological Succession.';
+}
+const topologySlide=[...document.querySelectorAll('.slide')].find(s=>s.querySelector('h2')?.textContent.trim()==='Machine cards and their interactions');
+if(topologySlide){
+  topologySlide.className='slide revised simpledeck simulation-slide';
+  topologySlide.dataset.section='The Prime Radiant';
+  topologySlide.setAttribute('aria-label','Slide 13: Machines change what can meet');
+  topologySlide.innerHTML='<iframe class="simulation-frame" src="terrarium-simulation.html" title="Interactive simulation of historical machine interactions" loading="eager"></iframe><aside class="notes">Activate the Internet Archive, couple Wikipedia, and then start AI crawling. The three controls expose different relationships: inheritance, mutual repair, and extraction. ChatGPT appears only after the full substrate forms. Use the counterfactual to remove AI crawling and compare capability with commons health. The visual-language controls show the same ecology as a projection plate, spectrometer, or interference field.</aside>';
+}
+if(false&&topologySlide){
+  topologySlide.classList.add('topology-interaction-slide');
+  topologySlide.querySelector('.body').innerHTML=`<svg class="topology-space" viewBox="0 0 1728 390" role="img" aria-labelledby="topology-title topology-desc"><title id="topology-title">A topological state space of possible and blocked interactions</title><desc id="topology-desc">A moving state travels along permitted routes through an interaction landscape. A red barrier blocks another route, showing that predictions depend on the topology and interactions available.</desc><defs><linearGradient id="topologyField" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0c24f" stop-opacity=".34"/><stop offset=".52" stop-color="#5fd0c2" stop-opacity=".22"/><stop offset="1" stop-color="#aa82f5" stop-opacity=".3"/></linearGradient><marker id="topologyArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5fd0c2"/></marker><marker id="topologyArrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#f0c24f"/></marker></defs><path class="state-field" d="M30 214 C170 78 295 94 425 160 C560 230 650 302 800 214 C950 126 1036 94 1175 154 C1330 220 1450 302 1690 190 L1690 340 L30 340 Z"/><path class="state-field" d="M30 235 C180 330 300 295 430 218 C560 140 660 128 790 214 C935 310 1034 326 1178 240 C1326 152 1460 120 1690 246 L1690 340 L30 340 Z" opacity=".45"/><path class="state-ridge" d="M30 214 C170 78 295 94 425 160 C560 230 650 302 800 214 C950 126 1036 94 1175 154 C1330 220 1450 302 1690 190"/><path class="possible-route" d="M112 258 C270 258 278 126 468 126 C644 126 672 286 850 286 C1020 286 1035 118 1224 118 C1400 118 1430 242 1608 242" marker-end="url(#topologyArrowCyan)"/><path class="secondary-route" d="M112 258 C260 258 328 304 478 304 C620 304 670 174 850 174 C1020 174 1100 282 1250 282 C1405 282 1460 196 1608 196" marker-end="url(#topologyArrowGold)"/><path class="blocked-route" d="M468 126 C620 126 710 80 850 82 C1002 84 1050 72 1224 118"/><line class="barrier" x1="850" y1="44" x2="850" y2="150"/><path class="barrier-mark" d="M836 78 L864 106 M864 78 L836 106"/><circle class="state-node possible" cx="112" cy="258" r="14"/><circle class="state-node possible" cx="468" cy="126" r="14"/><circle class="state-node future" cx="850" cy="286" r="14"/><circle class="state-node future" cx="1224" cy="118" r="14"/><circle class="state-node blocked" cx="850" cy="82" r="14"/><circle class="traveller" r="9"><animateMotion dur="6s" repeatCount="indefinite" path="M112 258 C270 258 278 126 468 126 C644 126 672 286 850 286 C1020 286 1035 118 1224 118 C1400 118 1430 242 1608 242"/></circle><text class="topology-k" x="36" y="32">TOPOLOGICAL STATE SPACE</text><text class="topology-label" x="74" y="302">current state</text><text class="topology-label" x="414" y="92">permitted transition</text><text class="topology-label" x="890" y="74">blocked interaction</text><text class="topology-small" x="890" y="98">the route exists conceptually, but the topology does not permit it</text><text class="topology-label" x="1168" y="96">reachable future</text><text class="topology-small" x="1454" y="274">prediction envelope</text></svg><div class="topology-lower"><div class="simple-chain"><div class="node"><strong>Machine card</strong><span>Function, inputs, outputs, forces, constraints</span></div><div class="link">↔</div><div class="node"><strong>Topology</strong><span>Geography and intellectual distance</span></div><div class="link">↔</div><div class="node"><strong>Interaction</strong><span>Blockages, affordances, feedback</span></div></div><p class="topology-caption">Topological maps of interaction: geography and intellectual distance can enable or inhibit interactions. Prediction depends on the routes the topology makes available.</p></div>`;
+  const topologyGraphic=topologySlide.querySelector('.topology-space');
+  topologyGraphic.innerHTML=`<title id="topology-title">A looping topological state space of possible and blocked interactions</title><desc id="topology-desc">A closed cyan trajectory loops through a folded interaction landscape, returning toward its starting region. Branches lead to reachable futures while a red barrier blocks a shortcut.</desc><defs><linearGradient id="topologyField" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0c24f" stop-opacity=".42"/><stop offset=".48" stop-color="#5fd0c2" stop-opacity=".3"/><stop offset="1" stop-color="#aa82f5" stop-opacity=".42"/></linearGradient><linearGradient id="topologyFieldSecondary" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#aa82f5" stop-opacity=".3"/><stop offset=".5" stop-color="#ef8d89" stop-opacity=".32"/><stop offset="1" stop-color="#f0c24f" stop-opacity=".34"/></linearGradient><radialGradient id="topologyGlow"><stop offset="0" stop-color="#f0c24f" stop-opacity=".75"/><stop offset="1" stop-color="#f0c24f" stop-opacity="0"/></radialGradient><filter id="topologyBlur"><feGaussianBlur stdDeviation="18"/></filter><marker id="topologyArrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#5fd0c2"/></marker><marker id="topologyArrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#f0c24f"/></marker></defs><ellipse class="state-glow" cx="760" cy="238" rx="430" ry="120"/><path class="state-field" d="M24 274 C170 170 286 116 430 154 C566 190 614 300 782 294 C960 288 1004 140 1172 132 C1340 124 1454 224 1702 186 L1702 342 C1480 318 1350 286 1180 310 C1016 334 908 382 740 344 C560 302 420 360 250 326 C150 306 86 286 24 274 Z"/><path class="state-field secondary" d="M24 310 C194 354 330 304 454 232 C600 148 700 72 848 126 C1002 182 1054 326 1228 312 C1396 298 1496 184 1702 226 L1702 342 C1502 338 1370 374 1200 350 C1042 328 934 278 786 302 C610 330 468 380 296 354 C168 336 92 320 24 310 Z"/><path class="state-ridge" d="M24 274 C170 170 286 116 430 154 C566 190 614 300 782 294 C960 288 1004 140 1172 132 C1340 124 1454 224 1702 186"/><path class="state-ridge" d="M24 310 C194 354 330 304 454 232 C600 148 700 72 848 126 C1002 182 1054 326 1228 312 C1396 298 1496 184 1702 226"/><g class="terrain-grid"><path d="M92 326 C270 252 380 246 546 302 S856 366 1040 300 S1370 246 1648 274"/><path d="M152 348 C316 290 438 286 590 326 S884 372 1066 326 S1370 282 1586 300"/><path d="M204 216 C354 174 470 184 604 238 M1042 210 C1190 178 1340 190 1530 238"/><path d="M210 330 L430 154 M468 346 L614 300 M734 348 L848 126 M1010 340 L1172 132 M1298 342 L1454 224 M1530 334 L1702 186"/></g><path class="route-halo" d="M156 276 C264 288 332 252 392 172 C474 62 656 74 776 160 C882 236 918 318 1092 320 C1254 322 1396 246 1370 164 C1346 88 1188 94 1076 164 C946 246 822 294 682 254 C554 218 520 144 430 158 C326 174 330 284 156 276 Z"/><path class="possible-route" d="M156 276 C264 288 332 252 392 172 C474 62 656 74 776 160 C882 236 918 318 1092 320 C1254 322 1396 246 1370 164 C1346 88 1188 94 1076 164 C946 246 822 294 682 254 C554 218 520 144 430 158 C326 174 330 284 156 276 Z"/><path class="possible-route" d="M776 160 C930 112 1044 104 1176 126" marker-end="url(#topologyArrowCyan)"/><path class="possible-route" d="M1092 320 C1210 286 1282 242 1328 202" marker-end="url(#topologyArrowCyan)"/><path class="possible-route" d="M1370 164 C1470 158 1544 188 1624 226" marker-end="url(#topologyArrowCyan)"/><path class="secondary-route" d="M156 276 C340 342 480 338 630 278 C806 208 910 178 1064 230 C1214 280 1388 306 1608 248" marker-end="url(#topologyArrowGold)"/><path class="blocked-route" d="M430 158 C606 118 772 76 950 82 C1082 86 1138 104 1176 126"/><line class="barrier" x1="938" y1="48" x2="938" y2="132"/><path class="barrier-mark" d="M924 72 L952 100 M952 72 L924 100"/><circle class="state-node possible" cx="156" cy="276" r="14"/><circle class="state-node possible" cx="430" cy="158" r="14"/><circle class="state-node future" cx="776" cy="160" r="14"/><circle class="state-node future" cx="1092" cy="320" r="14"/><circle class="state-node future" cx="1176" cy="126" r="14"/><circle class="state-node future" cx="1370" cy="164" r="14"/><circle class="state-node blocked" cx="950" cy="82" r="14"/><text class="topology-k" x="36" y="32">TOPOLOGICAL STATE SPACE</text><text class="topology-label" x="92" y="254">current state</text><text class="topology-label" x="366" y="126">permitted transition</text><text class="topology-label" x="982" y="62">blocked shortcut</text><text class="topology-small" x="982" y="88">barrier: no available path</text><text class="topology-label" x="1170" y="108">reachable futures</text><text class="route-label" x="714" y="352">TRAJECTORY RETURNS THROUGH THE STATE SPACE</text>`;
+  topologyGraphic.querySelector('.traveller')?.remove();
+  const topologyImage=document.createElement('img');
+  topologyImage.className='topology-image';
+  topologyImage.src='assets/topological-state-space-v2.png';
+  topologyImage.alt='A shared historical path moves left to right through layered manifold surfaces, branching into possible cyan and gold futures while a rose path ends at a barrier.';
+  topologyGraphic.replaceWith(topologyImage);
+  topologySlide.querySelector('.notes').innerHTML='This is a static, illustrative three-dimensional landscape of possible interactions. The ridges and contour lines represent a topology shaped by machines, paths and barriers. The cyan and gold routes are permitted interactions; the red route is blocked by a missing connection, incompatible institutions or insufficient capability. Prediction depends on the routes the topology makes available. The graphic is not a measured probability surface.';
+}
+const fabricSlide=slides[7];
+if(fabricSlide){
+  fabricSlide.querySelector('.kicker').textContent='World Machines Oracle';
+  fabricSlide.querySelector('h2').textContent='From data fabric to the Oracle';
+  fabricSlide.querySelector('.body').innerHTML=`<div class="data-fabric-sequence staged-columns" data-stage="1" data-max-stage="2"><div class="simple-block shown"><span class="label">Data Fabric</span><div class="simple-chain"><div class="node"><strong>Text</strong><span>Notes, essays, conversations, books</span></div><div class="link">↔</div><div class="node"><strong>Connections</strong><span>Deliberate links and syntheses</span></div><div class="link">↔</div><div class="node"><strong>Retrieval</strong><span>Standard RAG makes the fabric searchable</span></div></div><a class="oracle-link" href="https://worldmachines.org/oracle">https://worldmachines.org/oracle</a></div><div class="simple-block oracle-block"><div class="simple-card"><h3>The Oracle</h3><p>thin interaction layer. Chat online or connect your own AI through MCP server.</p></div></div></div>`;
+  fabricSlide.querySelector('.notes').innerHTML='At the base of the WM-oracle sits a fabric of interconnected text.<br><br>These are notes, deliberate interconnections, and syntheses we make to spot common and rhyming patterns. While we use standard RAG practices the data we input into the data fabric makes it a unique application.<br><br>On top of the fabric sits an LLM model as a thin interaction layer. This AI layer uses the data fabric as a tool. When we ask it a question it takes in the concept of world machines, the relevant notes, and 1-2 hops from the surfaced text to create a more nuanced response. This functions as a little chat interface where users can interact online or connect their own LLMs through our MCP server for a deeper exploration.';
+}
+const contrastSlide=slides[8];
+if(contrastSlide){
+  contrastSlide.dataset.section='The transition';
+  contrastSlide.setAttribute('aria-label','Slide 9: Asimov’s Prime Radiant and WM-Prime Radiant');
+  contrastSlide.querySelector('.kicker').textContent='The transition';
+  contrastSlide.querySelector('h2').textContent='Asimov’s Prime Radiant and WM-Prime Radiant';
+  contrastSlide.querySelector('.body').innerHTML=`<table class="comparison-table"><thead><tr><th>Section</th><th>Asimov’s Prime Radiant</th><th>WM-Prime Radiant</th></tr></thead><tbody><tr><th scope="row">01 · What it models</th><td>Population-scale mathematical behavior: aggregate masses, probability flows, crisis points, and convergent trajectories.</td><td>Civilizational machinery: typed institutions and world machines with inputs, outputs, constraints, couplings, lifecycles, and failures.</td></tr><tr><th scope="row">02 · Who controls knowledge</th><td>An opaque instrument controlled by a hidden psychohistorical elite. The public receives conclusions but cannot meaningfully inspect or revise the model.</td><td>A shared, revisable substrate of machine cards, graphs, sources, and assumptions, with multiple heads for querying, prediction, prophecy, and storytelling.</td></tr><tr><th scope="row">03 · What it does with the future</th><td>It narrows uncertainty toward a managed path and uses knowledge of that path to intervene in history.</td><td>It keeps futures inspectable and plural, helping people decide what to build, test, or change.</td></tr></tbody></table>`;
+  contrastSlide.querySelector('.notes').innerHTML='Once we started to think of history as a machine it was natural to want to run that machine forward in time, to create a machine which can give us prophecies. But I\'m a scientist and I don\'t like black-box outcomes like what many of the forecasting AIs are using. What was more attractive to me was the ability to see the general shape of the future with a prophecy as a pilot reading. So, we borrowed the name "Prime Radiant" but didn\'t keep with what Asimov Imagined.<br><br>Then go through the 3 main points of the table.';
+}
+</script>
+
+<!-- Legacy reference slides retained outside the rendered deck for reference only.
 
 <section class="slide revised method" data-section="The answer" aria-label="Slide 2: Prime Radiant builds possible futures from how institutions work"><div class="wrap"><div class="kicker">The answer</div><h2>Prime Radiant builds possible futures<br><em>from how institutions work</em></h2><div class="body"><p class="definition">A tool for exploring how institutions could change.</p><div class="method-stairs"><div class="argument " data-point="1"><span class="point-num">01</span><div><h3>Describe an institution</h3><p>Record what it needs, what it does, and what it produces.</p></div></div><div class="argument " data-point="2"><span class="point-num">02</span><div><h3>Connect it to others</h3><p>Ask what their relationships could create or put under strain.</p></div></div><div class="argument " data-point="3"><span class="point-num">03</span><div><h3>Explore and check the future</h3><p>Use AI to assemble possibilities, then test their assumptions.</p></div></div></div><p class="aside-line">A “history machine” is an arrangement that repeatedly turns inputs into outcomes.</p></div></div><div class="foot"><span>Prime Radiant · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">1:30 · Give the answer early, then preview the three sections: how the model works, one AI example, and why it needs contributors. The cards give language models a shared structure for describing and connecting institutions. A prophecy is a specific imagined future worth examining. Quasi-causal means explicit hypotheses about how things affect one another; the arrows are not proof. LLMs reduce some effort in constructing causal analyses; predictive quality remains to be tested. Source: Kıcıman et al., https://arxiv.org/abs/2305.00050.</aside></section>
 
@@ -494,6 +927,8 @@ body.editing [contenteditable="true"]{outline:1px dashed rgba(240,194,79,.6);out
 
 <section class="slide revised final-slide" data-section="Join us · Aneesh Sathe" aria-label="Slide 12: Help us map institutions and test what follows"><div class="wrap"><div class="kicker">Join us · Aneesh Sathe</div><h2>Help us map institutions <em>and test what follows</em></h2><div class="body"><div class="closing-layout"><div class="closing-invitation"><p>Bring one thing<br>you know<br><em>better than we do.</em></p><a href="mailto:mail@aneeshsathe.com">mail@aneeshsathe.com</a><a href="https://worldmachines.org/">worldmachines.org</a></div><div class="vertical-points"><div class="argument " data-point="1"><span class="point-num">01</span><div><h3>Add a history-machine card</h3><p>Describe an institution you understand.</p></div></div><div class="argument " data-point="2"><span class="point-num">02</span><div><h3>Test a causal relationship</h3><p>Help establish whether one institution changes another—and how.</p></div></div><div class="argument " data-point="3"><span class="point-num">03</span><div><h3>Improve the AI</h3><p>Help measure and improve retrieval, reasoning, and forecast quality.</p></div></div></div></div></div></div><div class="foot"><span>Prime Radiant · Protocol Symposium 2026</span><span class="num"></span></div><aside class="notes">1:00 · Invite historians, domain experts, causal researchers and ML practitioners. Make the next step small: one card, one disputed link or one test. Contact: mail@aneeshsathe.com. Planned speaking time remains about 18 minutes with two minutes for pauses.</aside></section>
 
+</section>
+-->
 </main>
 </div>
 
@@ -568,12 +1003,22 @@ class SlidePresentation{
     const notes=this.slides[this.i].querySelector('.notes');
     document.getElementById('notesBody').innerHTML=notes?notes.innerHTML:'<span style="color:#7d796f">No notes for this slide.</span>';
   }
-  next(){this.show(this.i+1)}prev(){this.show(this.i-1)}
+  next(){
+    const staged=this.slides[this.i]?.querySelector('.staged-columns,.machine-sequence,.machine-construction,.lethe-sequence,.radiant-sequence');
+    const maxStage=Number(staged?.dataset.maxStage||3);
+    if(staged&&Number(staged.dataset.stage||1)<maxStage){staged.dispatchEvent(new CustomEvent('stage-next'));return;}
+    this.show(this.i+1);
+  }
+  prev(){
+    const staged=this.slides[this.i]?.querySelector('.staged-columns,.machine-sequence,.machine-construction,.lethe-sequence,.radiant-sequence');
+    if(staged&&Number(staged.dataset.stage||1)>1){staged.dispatchEvent(new CustomEvent('stage-prev'));return;}
+    this.show(this.i-1);
+  }
   setupKeys(){
     document.addEventListener('keydown',e=>{
       if(e.target.closest&&e.target.closest('button,a,input,textarea,select,[contenteditable="true"]'))return;
       switch(e.key){
-        case 'ArrowRight':case ' ':case 'PageDown':e.preventDefault();this.next();break;
+        case 'ArrowRight':case 'ArrowDown':case ' ':case 'PageDown':e.preventDefault();this.next();break;
         case 'ArrowLeft':case 'PageUp':e.preventDefault();this.prev();break;
         case 'Home':this.show(0);break;case 'End':this.show(this.slides.length-1);break;
         case 'n':case 'N':document.getElementById('notesPanel').classList.toggle('show');break;
@@ -592,6 +1037,90 @@ class SlidePresentation{
   }
 }
 const deck=new SlidePresentation();
+
+/* Keep deck navigation available after the audience interacts with slide 13. */
+document.querySelectorAll('.simulation-frame').forEach(frame=>{
+  const connect=()=>{
+    try{
+      frame.contentDocument?.addEventListener('keydown',e=>{
+        const interactive=e.target?.closest?.('button,a,input,textarea,select,[contenteditable="true"]');
+        if(interactive&&(e.key===' '||e.key==='Enter'))return;
+        switch(e.key){
+          case 'ArrowRight':case 'ArrowDown':case 'PageDown':e.preventDefault();deck.next();break;
+          case 'ArrowLeft':case 'PageUp':e.preventDefault();deck.prev();break;
+          case 'Home':deck.show(0);break;
+          case 'End':deck.show(deck.slides.length-1);break;
+        }
+      });
+    }catch(_error){}
+  };
+  frame.addEventListener('load',connect,{once:true});
+  try{if(frame.contentDocument?.readyState==='complete')connect();}catch(_error){}
+});
+
+/* Slide 3 reveals its three columns one click at a time. */
+(()=>{
+  const letheSlide=document.querySelector('.lethe-slide');
+  if(letheSlide){
+    const sequence=letheSlide.querySelector('.lethe-sequence');
+    const value=letheSlide.querySelector('.lethe-value');
+    const footer=letheSlide.querySelector('.foot');
+    const notes=letheSlide.querySelector('.notes');
+    if(sequence)sequence.dataset.maxStage='7';
+    if(value){
+      value.querySelector('span').textContent='What the Prime Radiant is for';
+      value.querySelector('p').textContent='The Prime Radiant makes causally plausible future ecologies of institutions, infrastructure, and ideas available as a public good. By modeling how these systems might interact, it helps us find points of intervention and test which actions could succeed under prevailing conditions.';
+    }
+    if(footer){
+      const quote=document.createElement('span');
+      quote.className='lethe-footer-quote';
+      quote.innerHTML='“Anticipation opens a path and improvises a passage. It is a seeing into the future, not the projection of a future state in the present.” <cite>— Tim Ingold</cite>';
+      footer.insertBefore(quote,footer.querySelector('.num'));
+    }
+    if(notes)notes.insertAdjacentHTML('beforeend','<br><br>On the final advance, reveal “What the Prime Radiant is for.” Keep the Tim Ingold quotation visible throughout. Quote source: Tim Ingold, “On not knowing and paying attention: How to walk in a possible world,” first published online March 17, 2022, https://doi.org/10.1177/07916035221088546.');
+  }
+  const staged=[...document.querySelectorAll('.staged-columns,.machine-sequence,.machine-construction,.lethe-sequence,.radiant-sequence')];
+  const render=(group,step)=>{
+    group.dataset.stage=String(step);
+    if(group.classList.contains('staged-columns'))group.querySelectorAll('.simple-block').forEach((block,i)=>block.classList.toggle('shown',i<step));
+    group.querySelectorAll('[data-machine-step]').forEach(block=>block.classList.toggle('shown',Number(block.dataset.machineStep)<=step));
+    group.querySelectorAll('[data-plot-step]').forEach(plot=>plot.classList.toggle('shown',Number(plot.dataset.plotStep)<=step));
+    group.querySelectorAll('[data-plot-caption]').forEach(caption=>caption.classList.toggle('shown',Number(caption.dataset.plotCaption)===step));
+    group.querySelectorAll('[data-lethe-step]').forEach(block=>block.classList.toggle('shown',Number(block.dataset.letheStep)<=step-1));
+  };
+  staged.forEach(group=>{
+    if(group.classList.contains('machine-sequence')){
+      group.dataset.maxStage='4';
+      group.querySelectorAll('.future-curve').forEach(plot=>plot.dataset.plotStep='4');
+      const futureCaption=group.querySelector('[data-plot-caption="3"]');
+      if(futureCaption){
+        futureCaption.dataset.plotCaption='4';
+        futureCaption.textContent='PRIME RADIANT TERRITORY';
+        futureCaption.insertAdjacentHTML('beforebegin','<text class="plot-caption" data-plot-caption="3" x="52" y="34">DAWN + LM</text>');
+      }
+    }
+    group.querySelector('.future-curve.density-mm')?.setAttribute('d','M1080 205 C1160 204 1350 235 1510 245 L1510 245 L1080 245 Z');
+    group.querySelector('.future-curve.density-dm')?.setAttribute('d','M1080 86 C1160 62 1320 82 1510 188 L1510 245 L1080 245 Z');
+    group.querySelector('.future-curve.density-lm')?.setAttribute('d','M1080 190 C1160 130 1320 70 1510 42 L1510 245 L1080 245 Z');
+    render(group,1);
+    group.addEventListener('stage-next',()=>{
+      const step=Number(group.dataset.stage||1);
+      const maxStage=Number(group.dataset.maxStage||3);
+      if(step<maxStage)render(group,step+1);
+    });
+    group.addEventListener('stage-prev',()=>{
+      const step=Number(group.dataset.stage||1);
+      if(step>1)render(group,step-1);
+    });
+    const slide=group.closest('.slide');
+    let wasActive=slide.classList.contains('active');
+    new MutationObserver(()=>{
+      const active=slide.classList.contains('active');
+      if(active&&!wasActive)render(group,1);
+      wasActive=active;
+    }).observe(slide,{attributes:true,attributeFilter:['class']});
+  });
+})();
 
 /* ===========================================
    INLINE EDITING — E key or hover top-left corner.
