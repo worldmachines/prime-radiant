@@ -23,10 +23,13 @@ WORKDIR /app
 # Runtime deps only — the trunk server imports duckdb, pydantic, pyyaml,
 # requests, tenacity and python-dotenv, and nothing else. (Verified by
 # importing prime_radiant.trunk.server and diffing sys.modules: no kedro, no
-# numpy, no networkx.) duckdb is pinned to the version that built the .duckdb
-# file — the HNSW/VSS on-disk format is tied to the extension version.
+# numpy, no networkx.) duckdb is pinned EXACTLY and must match the 2.0.x
+# series in pyproject.toml (duckdb>=2.0.1,<2.1), which is what builds the
+# .duckdb file: 2.0 reads 1.5-written files, but once a 2.0 writer touches
+# the file a 1.x reader cannot open it, so this pin and the build move
+# together. The HNSW/VSS on-disk format is tied to the extension version too.
 RUN pip install --no-cache-dir \
-      'duckdb==1.5.3' \
+      'duckdb==2.0.1' \
       'pydantic>=2.13,<3' \
       'PyYAML>=6' \
       'requests>=2.32' \
